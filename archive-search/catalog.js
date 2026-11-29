@@ -409,6 +409,8 @@ function goPage(n) {
 el("form").onsubmit = (e) => {
   e.preventDefault();
   search(readForm());
+  el("heading").focus({ preventScroll: true });
+  el("matches").scrollIntoView({ block: "start" });
 };
 el("prev").onclick = () => goPage(Number(active.page) - 1);
 el("next").onclick = () => goPage(Number(active.page) + 1);
@@ -443,7 +445,7 @@ function restore() {
     f.variants ||
     f.type !== "any"
   )
-    search(f, { push: false });
+    search(f, { push: false, scroll: location.hash === "#matches" });
   else {
     controller?.abort();
     controller = null;

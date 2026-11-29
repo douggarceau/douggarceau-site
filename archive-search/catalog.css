@@ -757,6 +757,7 @@ footer {
 }
 
 .search-guide {
+  scroll-margin-block-start: min(14rem, 35vh);
   margin: 0 0 16px;
   padding: 0 14px;
   border-inline-start: 2px solid var(--green);
@@ -775,4 +776,12 @@ footer {
 .search-guide strong,
 .search-guide b {
   color: var(--text);
+}
+
+.search-guide a {
+  color: var(--green);
+  text-decoration: underline;
+}
+#matches {
+  scroll-margin-block-start: 1rem;
 }
