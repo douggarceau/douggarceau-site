@@ -60,10 +60,19 @@ export function buildQuery(f, source = f.source) {
   const options = spellings(f);
   const term = f.q.trim();
   const alternatives = [];
-  if (term)
-    alternatives.push(
-      f.match === "exact" || options.length ? quoted(term) : term,
-    );
+  if (term) {
+    let searchTerm = term;
+    if (f.match === "exact" || options.length) searchTerm = quoted(term);
+    else if (
+      source === "text" &&
+      /^[\p{L}\p{N}]+(?:\s+[\p{L}\p{N}]+)+$/u.test(term) &&
+      !/\b(?:AND|OR|NOT)\b/.test(term)
+    ) {
+      // The full-text service otherwise treats consecutive words as a phrase.
+      searchTerm = term.split(/\s+/).join(" AND ");
+    }
+    alternatives.push(searchTerm);
+  }
   alternatives.push(...options.map(quoted));
   if (alternatives.length) parts.push("(" + alternatives.join(" OR ") + ")");
   if (f.context?.trim()) parts.push(quoted(f.context.trim()));

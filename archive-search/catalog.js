@@ -183,6 +183,8 @@ function fromURL() {
   }
   if (f.title || f.creator || f.collection || f.variants)
     el("fieldFilters").open = true;
+  issues.monthChanged();
+  if (f.title) el("paper").value = f.title;
   const anchor = f.from || f.to;
   if (validDay(anchor)) month = utc(anchor.slice(0, 7) + "-01");
   setCalendarMode(Boolean(f.from && f.to && f.from !== f.to));
