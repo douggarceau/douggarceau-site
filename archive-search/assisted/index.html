@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-assisted Archive Search · Doug Garceau AI Labs</title>
+<meta name="description" content="Search the Internet Archive for books, recordings, films, images and archived websites.">
+<link rel="canonical" href="https://douggarceau.com/archive-search/assisted/">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #f7f5f0; }
+  iframe { display: block; flex: 1; min-height: 0; width: 100%; border: 0; }
+  nav { padding: 8px 16px; font: 14px/1.5 system-ui, sans-serif; background: #141719; }
+  nav a { color: #e2e6e9; }
+</style>
+</head>
+<body>
+<nav aria-label="Site navigation"><a href="/archive-search/">Archive Search · Catalog</a></nav>
+<iframe id="archive" title="Search the Internet Archive"></iframe>
+<noscript><p>Search the <a href="https://archive.org/search">Internet Archive</a>.</p></noscript>
+<script>
+  const frame = document.getElementById('archive');
+  const app = new URL('https://douggarceau.github.io/archive-search/');
+  const filters = ['q', 'type', 'years', 'sort'];
+  function copyFilters(source, destination) {
+    for (const key of filters) {
+      const value = source.get(key);
+      if (value) destination.set(key, value);
+      else destination.delete(key);
+    }
+  }
+  copyFilters(new URLSearchParams(location.search), app.searchParams);
+  window.addEventListener('message', event => {
+    if (event.source !== frame.contentWindow || event.origin !== app.origin) return;
+    if (event.data?.type !== 'archive-search-query' || typeof event.data.query !== 'string') return;
+    const page = new URL(location.href);
+    copyFilters(new URLSearchParams(event.data.query), page.searchParams);
+    history.replaceState(null, '', page);
+  });
+  frame.src = app.href;
+</script>
+</body>
+</html>

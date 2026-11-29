@@ -1,44 +1,247 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Archive Search · Doug Garceau AI Labs</title>
-<meta name="description" content="Search the Internet Archive for books, recordings, films, images and archived websites.">
-<link rel="canonical" href="https://douggarceau.com/archive-search/">
-<style>
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body { display: flex; flex-direction: column; background: #f7f5f0; }
-  iframe { display: block; flex: 1; min-height: 0; width: 100%; border: 0; }
-  nav { padding: 8px 16px; font: 14px/1.5 system-ui, sans-serif; background: #141719; }
-  nav a { color: #e2e6e9; }
-</style>
-</head>
-<body>
-<nav aria-label="Site navigation"><a href="/showcase/#search-tools">Search tools</a></nav>
-<iframe id="archive" title="Search the Internet Archive"></iframe>
-<noscript><p>Search the <a href="https://archive.org/search">Internet Archive</a>.</p></noscript>
-<script>
-  const frame = document.getElementById('archive');
-  const app = new URL('https://douggarceau.github.io/archive-search/');
-  const filters = ['q', 'type', 'years', 'sort'];
-  function copyFilters(source, destination) {
-    for (const key of filters) {
-      const value = source.get(key);
-      if (value) destination.set(key, value);
-      else destination.delete(key);
-    }
-  }
-  copyFilters(new URLSearchParams(location.search), app.searchParams);
-  window.addEventListener('message', event => {
-    if (event.source !== frame.contentWindow || event.origin !== app.origin) return;
-    if (event.data?.type !== 'archive-search-query' || typeof event.data.query !== 'string') return;
-    const page = new URL(location.href);
-    copyFilters(new URLSearchParams(event.data.query), page.searchParams);
-    history.replaceState(null, '', page);
-  });
-  frame.src = app.href;
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Archive Search · Doug Garceau AI Labs</title>
+    <meta
+      name="description"
+      content="Search the Internet Archive catalog with exact dates, field filters and paginated results."
+    />
+    <link rel="canonical" href="https://douggarceau.com/archive-search/" />
+    <link rel="stylesheet" href="./catalog.css" />
+    <script type="module" src="./catalog.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/showcase/"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          >Doug Garceau <b>AI Labs</b></a
+        >
+        <nav aria-label="Tools">
+          <a href="/showcase/#search-tools">Search tools</a
+          ><a href="./assisted/"
+            >AI-assisted search <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Archive <em>Search</em></h1>
+        <p>
+          Search the Internet Archive catalog by subject, creator and exact
+          date.
+        </p>
+      </div>
+      <form id="form" role="search">
+        <div class="searchline">
+          <label class="sr" for="q">Keywords or Archive query</label
+          ><span class="magnify" aria-hidden="true"></span
+          ><input
+            id="q"
+            name="q"
+            type="search"
+            placeholder="Keywords, a phrase, or an Archive query"
+            maxlength="700"
+          /><button class="primary" type="submit">
+            Search <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="desk">
+          <div class="controls">
+            <div class="pair">
+              <label
+                >Media type<select id="type" name="type">
+                  <option value="any">All media</option>
+                  <option value="texts">Books and texts</option>
+                  <option value="audio">Audio and music</option>
+                  <option value="concerts">Live concert recordings</option>
+                  <option value="video">Video and film</option>
+                  <option value="images">Images and photos</option>
+                  <option value="software">Software and games</option>
+                  <option value="web">Web archive items</option>
+                  <option value="collection">Collections</option>
+                </select></label
+              ><label
+                >Sort by<select id="sort" name="sort">
+                  <option value="best">Best match</option>
+                  <option value="newest">Newest original date</option>
+                  <option value="oldest">Oldest original date</option>
+                  <option value="added">Recently added</option>
+                  <option value="downloads">Most downloaded</option>
+                  <option value="title">Title A–Z</option>
+                </select></label
+              >
+            </div>
+            <div class="datetop">
+              <label for="field">Filter dates by</label
+              ><select id="field" name="field">
+                <option value="date">Original publication or recording</option>
+                <option value="publicdate">
+                  First public on Internet Archive
+                </option>
+              </select>
+            </div>
+            <div class="pair dates">
+              <label
+                >From<input
+                  type="date"
+                  id="from"
+                  name="from"
+                  min="0001-01-01"
+                  max="9999-12-31" /></label
+              ><label
+                >Through<input
+                  type="date"
+                  id="to"
+                  name="to"
+                  min="0001-01-01"
+                  max="9999-12-31"
+              /></label>
+            </div>
+            <div class="dateactions">
+              <button id="oneDay" type="button">Use From as a single day</button
+              ><button id="clearDates" type="button">Clear dates</button>
+            </div>
+            <details id="fieldFilters">
+              <summary>Title, creator and collection</summary>
+              <div class="fieldgrid">
+                <label>Title contains<input id="title" maxlength="180" /></label
+                ><label
+                  >Creator contains<input id="creator" maxlength="180" /></label
+                ><label
+                  >Collection identifier<input
+                    id="collection"
+                    placeholder="e.g. americana"
+                    maxlength="180"
+                /></label>
+              </div>
+            </details>
+          </div>
+          <aside class="calendar" aria-label="Date picker">
+            <div class="calhead">
+              <button type="button" id="prevMonth" aria-label="Previous month">
+                ‹</button
+              ><strong id="month" aria-live="polite"></strong
+              ><button type="button" id="nextMonth" aria-label="Next month">
+                ›
+              </button>
+            </div>
+            <div class="week" aria-hidden="true">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span
+              ><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div id="days" class="days"></div>
+            <div class="calset" role="group" aria-label="Calendar selection">
+              <button id="setDay" type="button" aria-pressed="true">
+                Single day</button
+              ><button id="setRange" type="button" aria-pressed="false">
+                Date range
+              </button>
+            </div>
+            <div id="calHint" class="hint"></div>
+          </aside>
+        </div>
+      </form>
+      <details class="othersearch">
+        <summary>More Archive searches</summary>
+        <div class="special">
+          <p>Use your keywords in the Archive’s specialized collections.</p>
+          <div class="tools">
+            <a
+              id="fulltext"
+              href="https://archive.org/search?sin=TXT"
+              target="_blank"
+              rel="noopener"
+              >Inside scanned texts ↗</a
+            ><a
+              id="tv"
+              href="https://archive.org/details/tv"
+              target="_blank"
+              rel="noopener"
+              >TV news captions ↗</a
+            ><a
+              href="https://archive.org/advancedsearch.php"
+              target="_blank"
+              rel="noopener"
+              >Archive advanced search ↗</a
+            >
+          </div>
+          <form id="wayback">
+            <label for="address">Archived website address</label>
+            <div>
+              <input
+                type="text"
+                id="address"
+                placeholder="example.org"
+                required
+              /><button type="submit">View Wayback captures ↗</button>
+            </div>
+            <p id="wbStatus" role="status"></p>
+          </form>
+        </div>
+      </details>
+      <section id="matches" aria-label="Catalog results">
+        <div class="resultsbar">
+          <div>
+            <h2 id="heading">Catalog results</h2>
+            <p id="status" role="status">
+              Enter search terms or choose dates to find items.
+            </p>
+          </div>
+          <label class="size viewchoice"
+            >View<select id="view">
+              <option value="list">List</option>
+              <option value="covers">Covers</option>
+            </select></label
+          >
+          <label class="size"
+            >Per page<select id="size">
+              <option>25</option>
+              <option>50</option>
+              <option>100</option>
+            </select></label
+          >
+        </div>
+        <div id="resultsTools" class="tools" hidden>
+          <a id="archiveLink" target="_blank" rel="noopener"
+            >Open this query on archive.org ↗</a
+          ><button id="copy" type="button">Copy search link</button
+          ><span id="copyStatus" role="status"></span>
+          <div id="topPager" hidden>
+            <button id="prevTop" type="button">← Previous</button
+            ><button id="nextTop" type="button">Next →</button>
+          </div>
+        </div>
+        <ol id="list" aria-label="Search results"></ol>
+        <div id="pager" class="pager" hidden>
+          <button id="prev" type="button">← Previous</button>
+          <form id="jump">
+            <label
+              >Page
+              <input id="page" type="number" min="1" step="1" required /></label
+            ><span id="pages"></span><button type="submit">Go</button>
+          </form>
+          <button id="next" type="button">Next →</button>
+        </div>
+        <p id="deep" class="hint" hidden>
+          The Archive provides ranked pages for the first 10,000 matches. Narrow
+          the dates or add a field to reach a smaller set.
+        </p>
+      </section>
+      <noscript
+        ><p>
+          <a href="https://archive.org/advancedsearch.php"
+            >Open Internet Archive Advanced Search</a
+          >
+        </p></noscript
+      >
+    </main>
+    <footer>
+      <a href="https://archive.org/">Internet Archive</a
+      ><span>Doug Garceau AI Labs</span>
+    </footer>
+  </body>
 </html>
