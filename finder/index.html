@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finder · Craigslist search · Doug Garceau AI Labs</title>
+<meta name="description" content="Search Craigslist listings nationwide, by state, or near a ZIP code.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{color-scheme:dark;--bg:#090D12;--s1:#111821;--s2:#18222E;--ink:#E7EDF3;--mut:#9CAAB8;--g:#A6FF3F;--line:#293544;--warn:#FF5D5D;--amb:#FFB547}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:6px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{width:min(1200px,calc(100% - 32px));margin:auto}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(166,255,63,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(166,255,63,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 70%)}
+header{position:sticky;top:0;z-index:1000;background:rgba(9,13,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}.brand span{color:var(--g)}
+nav{display:flex;gap:20px;font-size:14px}nav a{text-decoration:none;color:var(--mut);padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--g)}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:36px 0 4px;font-weight:800}
+h1 b{color:var(--g)}
+.lede{color:var(--mut);margin:0 0 22px;font-size:15px}
+h2{font-size:18px;margin:36px 0 10px}
+/* controls */
+.searchbar{display:flex;gap:10px}
+input,select,button{font:inherit;color:var(--ink)}
+input[type=text],input[type=search],input[type=number],input[type=password],select{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+input:focus,select:focus{border-color:var(--g);outline:none}
+#q{flex:1;font-size:17px;padding:12px 14px}
+.btn{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--g)}
+.btn.pri{background:var(--g);color:#0B1206;border-color:var(--g)}.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:12px;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:4px}
+.f>span{font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.f input[type=number]{width:110px}.f #zip{width:110px}
+details.states{position:relative}
+details.states summary{list-style:none;cursor:pointer;background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:170px}
+details.states summary::-webkit-details-marker{display:none}
+details.states summary::after{content:" ▾";color:var(--mut)}
+.statebox{position:absolute;z-index:1100;top:calc(100% + 4px);left:0;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:10px;width:320px;max-height:300px;overflow:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 8px;font:500 13px "JetBrains Mono",monospace}
+.statebox label{display:flex;gap:5px;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--g)}
+.hide{display:none!important}
+/* results */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.count{font-weight:700}.meta{color:var(--mut);font:500 12px "JetBrains Mono",monospace}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--s1);border:0;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--g)}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:92px 1fr 96px 190px;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);align-items:start}
+.row:hover{background:rgba(255,255,255,.02)}
+.row .d{color:var(--mut);font:500 12px "JetBrains Mono",monospace;padding-top:3px}
+.row .t a{font-weight:600;text-decoration:none}.row .t a:hover{color:var(--g);text-decoration:underline}
+.row .s{color:var(--mut);font-size:13px;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row .p{font:600 15px "JetBrains Mono",monospace;text-align:right}
+.row .loc{font-size:13px;color:var(--mut)}.row .loc b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font:600 11px "JetBrains Mono",monospace;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--mut)}
+.tag.low{color:var(--g);border-color:rgba(166,255,63,.45)}
+.tag.high{color:var(--amb);border-color:rgba(255,181,71,.45)}
+.tag.flag{color:var(--warn);border-color:rgba(255,93,93,.5)}
+.tag.new{background:var(--g);color:#0B1206;border-color:var(--g)}
+.also{font-size:12px;color:var(--mut);margin-top:4px}.also a{color:var(--mut)}
+.note{color:var(--mut);padding:20px 4px;font-size:15px}
+.note.err{color:var(--warn)}
+#map{height:560px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.leaflet-container{background:#0d131a;font:13px Sora,sans-serif}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--s2);color:var(--ink)}
+.leaflet-popup-content a{color:var(--g)}
+.panel{border-top:1px solid var(--line);padding-top:6px}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.wl{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:center}
+.wl small{color:var(--mut);font:500 12px "JetBrains Mono",monospace;display:block}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px;color:var(--mut);font-size:14px}
+@media(max-width:760px){.row{grid-template-columns:1fr auto}.row .d{grid-column:1/-1;order:-1;padding:0}.row .loc{grid-column:1/-1}.searchbar{flex-wrap:wrap}nav{gap:12px}}
+</style>
+</head><body>
+<div class="grid-bg"></div>
+<header><div class="wrap hbar">
+  <a class="brand" href="/showcase/">Doug Garceau <span>AI Labs</span></a>
+  <nav><a href="#search" class="on">Search</a><a href="#watchlists">Watchlists</a><a href="#alerts">Alerts</a></nav>
+</div></header>
+
+<main class="wrap">
+<section id="search">
+  <h1>Finder <b>·</b> Craigslist search</h1>
+  <p class="lede">Search Craigslist listings nationwide, by state, or near a ZIP code. Every result links to the original post on Craigslist.</p>
+
+  <form id="form" autocomplete="off">
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="What are you looking for?" aria-label="Search terms" required>
+      <button class="btn pri" type="submit">Search</button>
+    </div>
+    <div class="filters">
+      <label class="f"><span>Area</span>
+        <select id="area">
+          <option value="local">Near a ZIP code</option>
+          <option value="states">Pick states</option>
+          <option value="new-england">New England</option>
+          <option value="mid-atlantic">Mid-Atlantic</option>
+          <option value="southeast">Southeast</option>
+          <option value="midwest">Midwest</option>
+          <option value="southwest">Southwest</option>
+          <option value="west">West</option>
+          <option value="national">Nationwide</option>
+        </select></label>
+      <label class="f" data-for="local"><span>ZIP code</span><input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="02835"></label>
+      <label class="f" data-for="local"><span>Within</span>
+        <select id="radius"><option>10</option><option>25</option><option selected>50</option><option>100</option><option>200</option><option>300</option></select></label>
+      <div class="f" data-for="states"><span>States</span>
+        <details class="states" id="statesDd"><summary id="statesSum">Choose states</summary><div class="statebox" id="stateBox"></div></details></div>
+      <label class="f"><span>Category</span><select id="cat"></select></label>
+      <label class="f"><span>Price min ($)</span><input id="min" type="number" min="0" step="1"></label>
+      <label class="f"><span>Price max ($)</span><input id="max" type="number" min="0" step="1"></label>
+      <label class="f"><span>Posted within</span>
+        <select id="within"><option value="any">Any time</option><option value="day">Past day</option><option value="week">Past week</option><option value="month" selected>Past month</option><option value="year">Past year</option></select></label>
+    </div>
+  </form>
+
+  <div class="bar">
+    <div><span class="count" id="count">No search yet</span> <span class="meta" id="meta"></span></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn sm hide" id="saveBtn" type="button">Save as watchlist</button>
+      <div class="seg" role="group" aria-label="View"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div>
+    </div>
+  </div>
+  <ul class="rows" id="rows"></ul>
+  <div id="map" class="hide"></div>
+</section>
+
+<section id="watchlists" class="panel">
+  <h2>Watchlists</h2>
+  <p class="lede">Saved searches re-run every 6 hours. New matches show under Alerts.</p>
+  <div class="keyrow"><span>Access key</span><input id="key" type="password" placeholder="Admin access key" style="width:240px"><button class="btn sm" id="keySave" type="button">Use key</button><button class="btn sm" id="runNow" type="button">Run watchlists now</button></div>
+  <div id="wlList"><p class="note">Enter the access key to see watchlists.</p></div>
+</section>
+
+<section id="alerts" class="panel">
+  <h2>Alerts</h2>
+  <p class="lede" id="alertsLede">New watchlist matches since your last visit are marked New.</p>
+  <ul class="rows" id="alertRows"><li class="note">Enter the access key to see alerts.</li></ul>
+</section>
+</main>
+
+<footer><div class="wrap">Built by Doug Garceau · A product of Doug Garceau AI Labs</div></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+// Worker address. Set after the Worker is deployed; ?api= overrides for testing.
+const API = (new URLSearchParams(location.search).get('api') || 'https://finder-worker.douggarceau.workers.dev').replace(/\/$/,'');
+const CATS = {sss:'All for sale',msa:'Musical instruments',cta:'Cars and trucks',mca:'Motorcycles',pta:'Auto parts',rva:'RVs and campers',boo:'Boats',bia:'Bicycles',fua:'Furniture',ela:'Electronics',sya:'Computers',pha:'Photo and video',tla:'Tools',sga:'Sporting goods',ata:'Antiques',cba:'Collectibles',bka:'Books',hhh:'Housing',jjj:'Jobs'};
+const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+
+$('cat').innerHTML = Object.entries(CATS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+$('stateBox').innerHTML = STATES.map(s => `<label><input type="checkbox" value="${s}">${s}</label>`).join('');
+const checkedStates = () => [...$('stateBox').querySelectorAll('input:checked')].map(i => i.value);
+$('stateBox').addEventListener('change', () => { const s = checkedStates(); $('statesSum').textContent = s.length ? s.join(', ') : 'Choose states'; });
+document.addEventListener('click', e => { if (!$('statesDd').contains(e.target)) $('statesDd').open = false; });
+function showArea(){ const a = $('area').value; document.querySelectorAll('[data-for]').forEach(el => el.classList.toggle('hide', !((el.dataset.for==='local'&&a==='local')||(el.dataset.for==='states'&&a==='states')))); }
+$('area').addEventListener('change', showArea);
+
+// Prefill from URL / last search
+const up = new URLSearchParams(location.search);
+const last = JSON.parse(store.get('finder:last') || '{}');
+const pre = k => up.get(k) ?? last[k] ?? '';
+$('q').value = pre('q'); if (pre('area')) $('area').value = pre('area'); if (pre('zip')) $('zip').value = pre('zip');
+if (pre('radius')) $('radius').value = pre('radius'); if (pre('cat')) $('cat').value = pre('cat');
+$('min').value = pre('min'); $('max').value = pre('max'); if (pre('within')) $('within').value = pre('within');
+String(pre('states')).split(',').filter(Boolean).forEach(s => { const i = $('stateBox').querySelector(`input[value="${s}"]`); if (i) i.checked = true; });
+$('stateBox').dispatchEvent(new Event('change')); showArea();
+
+function formState(){
+  return { q: $('q').value.trim(), area: $('area').value, zip: $('zip').value.trim(), radius: $('radius').value, states: checkedStates().join(','),
+           cat: $('cat').value, min: $('min').value, max: $('max').value, within: $('within').value };
+}
+function apiParams(f){
+  const p = { q: f.q, cat: f.cat, within: f.within };
+  if (f.min) p.min = f.min; if (f.max) p.max = f.max;
+  if (f.area === 'local') { p.scope = 'local'; p.zip = f.zip; p.radius = f.radius; }
+  else if (f.area === 'states') { p.scope = 'state'; p.states = f.states; }
+  else if (f.area === 'national') p.scope = 'national';
+  else { p.scope = 'state'; p.region = f.area; }
+  return p;
+}
+
+let items = [], lastParams = null, map = null, layer = null, view = 'list';
+const fmtDate = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date unknown';
+const money = n => n == null ? '—' : '$' + Number(n).toLocaleString('en-US');
+
+function rowHTML(i, isNew){
+  const tags = [];
+  if (isNew) tags.push('<span class="tag new">New</span>');
+  if (i.deal) tags.push(`<span class="tag ${i.deal.toLowerCase()}">Price: ${i.deal}</span>`);
+  if (i.catName) tags.push(`<span class="tag">${esc(i.catName)}</span>`);
+  (i.flags || []).forEach(f => tags.push(`<span class="tag flag" title="Possible scam sign">⚠ ${esc(f)}</span>`));
+  const also = (i.also && i.also.length) ? `<div class="also">Also posted in ${i.also.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener nofollow">${esc(a.city)}${a.state ? ', ' + a.state : ''}</a>`).join(' · ')}</div>` : '';
+  return `<li class="row">
+    <div class="d">${fmtDate(i.date)}</div>
+    <div class="t"><a href="${esc(i.url)}" target="_blank" rel="noopener nofollow">${esc(i.title)}</a>
+      <div class="s">${esc(i.snippet)}</div><div class="tags">${tags.join('')}</div>${also}</div>
+    <div class="p">${money(i.price)}</div>
+    <div class="loc"><b>${esc(i.city)}</b>${i.state ? ', ' + esc(i.state) : ''}${i.miles != null ? `<br>about ${i.miles} miles away` : ''}<br><span class="mono">${esc(i.sub)}.craigslist.org</span></div>
+  </li>`;
+}
+
+async function call(path, opts = {}){
+  const key = store.get('finder:key');
+  const headers = Object.assign({}, opts.headers || {}, key ? { authorization: 'Bearer ' + key } : {});
+  const r = await fetch(API + path, Object.assign({}, opts, { headers }));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `Search service error (${r.status})`);
+  return j;
+}
+
+async function runSearch(){
+  const f = formState(); if (!f.q) return;
+  store.set('finder:last', JSON.stringify(f));
+  const qs = new URLSearchParams(Object.entries(f).filter(([,v]) => v)); history.replaceState(null, '', '?' + qs + location.hash);
+  lastParams = apiParams(f);
+  $('count').textContent = 'Searching…'; $('meta').textContent = ''; $('rows').innerHTML = '';
+  try {
+    const j = await call('/api/search?' + new URLSearchParams(lastParams));
+    items = j.items || [];
+    const m = j.meta || {};
+    $('count').textContent = `${items.length} result${items.length === 1 ? '' : 's'}`;
+    $('meta').textContent = `· ${m.sitesSearched} Craigslist sites · ${m.cached ? 'from cache (no API calls)' : m.calls + ' API call' + (m.calls === 1 ? '' : 's')}${m.origin ? ' · from ' + m.origin.place : ''}`;
+    $('saveBtn').classList.remove('hide');
+    render();
+  } catch (e) {
+    items = []; $('count').textContent = 'No results';
+    $('rows').innerHTML = `<li class="note err">${esc(e.message === 'Failed to fetch' ? 'Search service is not connected yet.' : e.message)}</li>`;
+    if (map) layer.clearLayers();
+  }
+}
+
+function render(){
+  $('rows').innerHTML = items.length ? items.map(i => rowHTML(i)).join('') : '<li class="note">No listings matched. Try fewer words, a wider area or a longer time range.</li>';
+  if (view === 'map') drawMap();
+}
+
+function drawMap(){
+  if (!window.L) { $('map').innerHTML = '<p class="note">Map could not load.</p>'; return; }
+  if (!map) {
+    map = L.map('map', { scrollWheelZoom: true }).setView([39.5, -96], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  setTimeout(() => map.invalidateSize(), 50);
+  layer.clearLayers();
+  const groups = {};
+  items.filter(i => i.lat != null).forEach(i => (groups[i.sub] ||= []).push(i));
+  const pts = [];
+  Object.values(groups).forEach(g => {
+    const { lat, lon, siteName, state } = g[0]; pts.push([lat, lon]);
+    const html = `<b>${esc(siteName)}, ${esc(state)}</b> · ${g.length} listing${g.length > 1 ? 's' : ''}<br>` +
+      g.slice(0, 12).map(i => `<a href="${esc(i.url)}" target="_blank" rel="noopener nofollow">${esc(i.title)}</a> ${money(i.price)}`).join('<br>');
+    L.circleMarker([lat, lon], { radius: 6 + Math.min(g.length, 10), color: '#A6FF3F', weight: 2, fillColor: '#A6FF3F', fillOpacity: .35 }).bindPopup(html, { maxWidth: 320 }).addTo(layer);
+  });
+  if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 9 });
+}
+
+function setView(v){ view = v; $('vList').setAttribute('aria-pressed', v === 'list'); $('vMap').setAttribute('aria-pressed', v === 'map');
+  $('rows').classList.toggle('hide', v !== 'list'); $('map').classList.toggle('hide', v !== 'map'); if (v === 'map') drawMap(); }
+$('vList').onclick = () => setView('list'); $('vMap').onclick = () => setView('map');
+$('form').addEventListener('submit', e => { e.preventDefault(); runSearch(); });
+
+// Watchlists + alerts
+$('key').value = store.get('finder:key') || '';
+$('keySave').onclick = () => { store.set('finder:key', $('key').value.trim()); loadAdmin(); };
+$('saveBtn').onclick = async () => {
+  if (!store.get('finder:key')) { location.hash = '#watchlists'; $('key').focus(); return; }
+  try { await call('/api/watchlists', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: describe(formState()), params: lastParams }) });
+    $('saveBtn').textContent = 'Saved ✓'; setTimeout(() => $('saveBtn').textContent = 'Save as watchlist', 1800); loadAdmin(); }
+  catch (e) { $('saveBtn').textContent = e.message; }
+};
+$('runNow').onclick = async () => { $('runNow').textContent = 'Running…'; try { await call('/api/watchlists/run', { method: 'POST' }); } catch (e) {} $('runNow').textContent = 'Run watchlists now'; loadAdmin(); };
+function describe(f){
+  const area = f.area === 'local' ? `within ${f.radius} miles of ${f.zip}` : f.area === 'states' ? f.states : $('area').selectedOptions[0].text;
+  return `${f.q}, ${area}${f.max ? ', under $' + f.max : ''}${f.min ? ', over $' + f.min : ''}`;
+}
+async function loadAdmin(){
+  if (!store.get('finder:key')) return;
+  try {
+    const wl = await call('/api/watchlists');
+    $('wlList').innerHTML = wl.length ? wl.map(w => `<div class="wl"><div>${esc(w.name)}<small>${CATS[w.params.cat] || ''} · last run ${w.lastRun ? fmtDate(w.lastRun) : 'not yet'}</small></div>
+      <a class="btn sm" href="?${new URLSearchParams({ q: w.params.q, area: w.params.region || (w.params.scope === 'local' ? 'local' : w.params.scope === 'national' ? 'national' : 'states'), zip: w.params.zip || '', radius: w.params.radius || '', states: (w.params.states || []).join ? w.params.states.join(',') : '', cat: w.params.cat, max: w.params.max ?? '', min: w.params.min ?? '', within: w.params.within })}">Open</a>
+      <button class="btn sm" data-del="${w.id}">Remove</button></div>`).join('') : '<p class="note">No watchlists yet. Run a search, then press Save as watchlist.</p>';
+    $('wlList').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await call('/api/watchlists?id=' + b.dataset.del, { method: 'DELETE' }); loadAdmin(); });
+    const lastVisit = store.get('finder:lastVisit') || '';
+    const a = await call('/api/alerts');
+    const list = (a.alerts || []).slice().sort((x, y) => (y.foundAt).localeCompare(x.foundAt));
+    const nNew = list.filter(x => x.foundAt > lastVisit).length;
+    $('alertsLede').textContent = `${nNew} new since your last visit${lastVisit ? ' (' + fmtDate(lastVisit) + ')' : ''}.`;
+    $('alertRows').innerHTML = list.length ? list.slice(0, 200).map(x => rowHTML(x.item, x.foundAt > lastVisit).replace('<div class="d">', `<div class="d">${esc(x.watchName)}<br>`)).join('') : '<li class="note">No alerts yet.</li>';
+    store.set('finder:lastVisit', new Date().toISOString());
+  } catch (e) { $('wlList').innerHTML = `<p class="note err">${esc(e.message === 'Failed to fetch' ? 'Search service is not connected yet.' : e.message)}</p>`; }
+}
+loadAdmin();
+
+if (up.get('q')) runSearch();
+})();
+</script>
+</body></html>
