@@ -408,7 +408,7 @@ function goPage(n) {
 }
 el("form").onsubmit = (e) => {
   e.preventDefault();
-  search(readForm());
+  search(readForm(), { scroll: true });
   el("heading").focus({ preventScroll: true });
   el("matches").scrollIntoView({ block: "start" });
 };
