@@ -1,4 +1,4 @@
-import { apiUrl, buildQuery, defaults } from "./query.js";
+import { apiUrl, buildQuery, defaults } from "./query.js?v=2.1";
 
 export function issueCalendar(el, getMonth, redraw) {
   let job,

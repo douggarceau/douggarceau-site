@@ -5,10 +5,10 @@ import {
   limit,
   savedQuery,
   validDay,
-} from "./query.js";
-import { catalogPage, textPage } from "./indexes.js";
-import { excerpt, pageSearch } from "./scans.js";
-import { issueCalendar } from "./issues.js";
+} from "./query.js?v=2.1";
+import { catalogPage, textPage } from "./indexes.js?v=2.1";
+import { excerpt, pageSearch } from "./scans.js?v=2.1";
+import { issueCalendar } from "./issues.js?v=2.1";
 const el = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat();
 const fmtMonth = new Intl.DateTimeFormat("en-US", {

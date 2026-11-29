@@ -1,4 +1,4 @@
-import { apiUrl, buildQuery } from "./query.js";
+import { apiUrl, buildQuery } from "./query.js?v=2.1";
 
 async function json(url, signal) {
   const res = await fetch(url, { signal, credentials: "omit" });
