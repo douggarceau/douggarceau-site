@@ -442,7 +442,7 @@ function show(){const h=location.hash.slice(1);let html;const m=h.match(/^chapte
  const cur=m?'contents':(h==='person-shieldhill'?'person-shieldhill':(h.startsWith('person-')?'people':(h||'start')));
  document.querySelectorAll('#side a,#rside a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+h)));
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===cur)));
- let y=0; if(CUR){try{y=+localStorage.getItem('cds-pos-'+CUR)||0}catch(e){}} scrollTo(0,y);
+ try{Object.keys(localStorage).filter(k=>k.startsWith('cds-pos-')).forEach(k=>localStorage.removeItem(k))}catch(e){} scrollTo(0,0); requestAnimationFrame(()=>scrollTo(0,0));
  const hd=document.querySelector('#view h2,#view h1'); if(hd){hd.setAttribute('tabindex','-1'); hd.focus({preventScroll:true})}}
 let st=0;addEventListener('scroll',()=>{if(!CUR)return;clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem('cds-pos-'+CUR,Math.round(scrollY))}catch(e){}},300)},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const g=b.dataset.go;
