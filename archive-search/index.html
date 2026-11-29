@@ -31,8 +31,8 @@
       <div class="intro">
         <h1>Archive <em>Search</em></h1>
         <p>
-          Search the Internet Archive catalog by subject, creator and exact
-          date.
+          Find recordings, films, books and the passages inside them. Search by
+          name, phrase or exact date.
         </p>
       </div>
       <form id="form" role="search">
@@ -49,6 +49,16 @@
             Search <span aria-hidden="true">→</span>
           </button>
         </div>
+        <div class="indexSwitch" role="group" aria-label="Search index">
+          <input type="hidden" id="source" value="catalog" />
+          <button type="button" id="catalogIndex" aria-pressed="true">
+            Catalog records <span id="catalogCount"></span>
+          </button>
+          <button type="button" id="textIndex" aria-pressed="false">
+            Inside texts <span id="textCount"></span>
+          </button>
+        </div>
+        <p id="scopeHint" class="hint"></p>
         <div class="desk">
           <div class="controls">
             <div class="pair">
@@ -74,6 +84,21 @@
                   <option value="title">Title A–Z</option>
                 </select></label
               >
+            </div>
+            <div class="pair">
+              <label
+                >Match<select id="match">
+                  <option value="words">All words</option>
+                  <option value="exact">Exact name or phrase</option>
+                </select></label
+              >
+              <label
+                >Also require<input
+                  id="context"
+                  type="search"
+                  maxlength="150"
+                  placeholder="e.g. KISS"
+              /></label>
             </div>
             <div class="datetop">
               <label for="field">Filter dates by</label
@@ -106,9 +131,17 @@
               ><button id="clearDates" type="button">Clear dates</button>
             </div>
             <details id="fieldFilters">
-              <summary>Title, creator and collection</summary>
+              <summary>
+                Title, creator, collection and alternate spellings
+              </summary>
               <div class="fieldgrid">
-                <label>Title contains<input id="title" maxlength="180" /></label
+                <label
+                  >Alternate names or spellings<input
+                    id="variants"
+                    maxlength="400"
+                    placeholder="Separate alternatives with |" /></label
+                ><label
+                  >Title contains<input id="title" maxlength="180" /></label
                 ><label
                   >Creator contains<input id="creator" maxlength="180" /></label
                 ><label
@@ -142,6 +175,20 @@
               </button>
             </div>
             <div id="calHint" class="hint"></div>
+            <details class="issueTools">
+              <summary>Find issues of a newspaper</summary>
+              <label
+                >Publication title<input
+                  id="paper"
+                  maxlength="150"
+                  placeholder="e.g. Newark Advocate"
+              /></label>
+              <button id="loadIssues" type="button">
+                Find issues this month
+              </button>
+              <p id="issueStatus" role="status"></p>
+              <div id="issueLinks"></div>
+            </details>
           </aside>
         </div>
       </form>
@@ -215,6 +262,13 @@
             ><button id="nextTop" type="button">Next →</button>
           </div>
         </div>
+        <div id="applied" class="filterSummary" hidden></div>
+        <div
+          id="facets"
+          class="mediaFacets"
+          aria-label="Filter by media type"
+          hidden
+        ></div>
         <ol id="list" aria-label="Search results"></ol>
         <div id="pager" class="pager" hidden>
           <button id="prev" type="button">← Previous</button>

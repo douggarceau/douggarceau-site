@@ -1,11 +1,14 @@
 import {
-  apiUrl,
+  spellings,
   buildQuery,
   defaults,
   limit,
   savedQuery,
   validDay,
 } from "./query.js";
+import { catalogPage, textPage } from "./indexes.js";
+import { excerpt, pageSearch } from "./scans.js";
+import { issueCalendar } from "./issues.js";
 const el = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat();
 const fmtMonth = new Intl.DateTimeFormat("en-US", {
@@ -34,6 +37,7 @@ let month = utc(today.slice(0, 7) + "-01"),
 let active = null,
   controller = null,
   total = 0;
+const issues = issueCalendar(el, () => iso(month).slice(0, 7), drawCalendar);
 function status(msg, error = false) {
   el("status").textContent = msg;
   el("status").classList.toggle("error", error);
@@ -81,6 +85,7 @@ function drawCalendar() {
     }
     if (day === from || day === to) b.classList.add("edge");
     else if (from && to && day > from && day < to) b.classList.add("between");
+    issues.mark(b, day);
     days.append(b);
     cur.setUTCDate(cur.getUTCDate() + 1);
   }
@@ -91,6 +96,7 @@ for (const [id, step] of [
   ["nextMonth", 1],
 ])
   el(id).onclick = () => {
+    issues.monthChanged();
     month.setUTCMonth(month.getUTCMonth() + step);
     drawCalendar();
   };
@@ -99,6 +105,7 @@ el("setRange").onclick = () => setCalendarMode(true);
 el("days").onclick = (e) => {
   const day = e.target.closest("button")?.dataset.day;
   if (!day) return;
+  issues.show(day);
   const start = el("from"),
     end = el("to");
   if (!rangeMode) {
@@ -122,7 +129,10 @@ el("days").onclick = (e) => {
 for (const id of ["from", "to"])
   el(id).addEventListener("change", () => {
     const v = el(id).value;
-    if (validDay(v)) month = utc(v.slice(0, 7) + "-01");
+    if (validDay(v)) {
+      if (v.slice(0, 7) !== iso(month).slice(0, 7)) issues.monthChanged();
+      month = utc(v.slice(0, 7) + "-01");
+    }
     choosingEnd = false;
     drawCalendar();
   });
@@ -162,6 +172,7 @@ function fromURL() {
   };
   if (!f.from && !f.to && Object.hasOwn(years, p.get("years")))
     [f.from, f.to] = years[p.get("years")];
+  if (!["catalog", "text"].includes(f.source)) f.source = "catalog";
   for (const k of filters) {
     const node = el(k);
     node.value = f[k];
@@ -170,7 +181,8 @@ function fromURL() {
       f[k] = defaults[k];
     }
   }
-  if (f.title || f.creator || f.collection) el("fieldFilters").open = true;
+  if (f.title || f.creator || f.collection || f.variants)
+    el("fieldFilters").open = true;
   const anchor = f.from || f.to;
   if (validDay(anchor)) month = utc(anchor.slice(0, 7) + "-01");
   setCalendarMode(Boolean(f.from && f.to && f.from !== f.to));
@@ -200,7 +212,8 @@ function setView() {
   if (covers) el("list").querySelectorAll("a[data-cover]").forEach(addCover);
 }
 el("view").onchange = setView;
-function listItem(item, position, field) {
+function listItem(item, position, f) {
+  const field = f.field;
   const row = document.createElement("li");
   row.className = "result";
   row.value = position;
@@ -231,6 +244,32 @@ function listItem(item, position, field) {
     p.textContent = detail;
     body.append(p);
   }
+  if (item.passages?.length) body.append(excerpt(item.passages[0]));
+  const variants = spellings(f);
+  const proof = [
+    item.title,
+    item.creator,
+    item.subject,
+    item.description,
+    ...(item.passages || []),
+  ]
+    .map(textOf)
+    .join(" ")
+    .replace(/[{}]/g, "")
+    .toLowerCase();
+  const matched = variants.length
+    ? [...new Set([f.q, ...variants])].filter(
+        (s) => s && proof.includes(s.toLowerCase()),
+      )
+    : [];
+  if (matched.length) {
+    const tag = document.createElement("p");
+    tag.className = "matched";
+    tag.textContent = "Matched spelling · " + matched.join(", ");
+    body.append(tag);
+  }
+  if (textOf(item.mediatype) === "texts")
+    body.append(pageSearch(item, matched[0] || f.q.replace(/^"|"$/g, "")));
   const meta = document.createElement("div");
   meta.className = "item-meta";
   const val =
@@ -260,6 +299,9 @@ function clearResults() {
   el("topPager").hidden = true;
   el("deep").hidden = true;
   el("resultsTools").hidden = true;
+  el("applied").hidden = true;
+  el("facets").hidden = true;
+  el("facets").replaceChildren();
   el("copyStatus").textContent = "";
   el("heading").textContent = "Catalog results";
 }
@@ -269,9 +311,10 @@ async function search(f, { push = true, scroll = false } = {}) {
   active = null;
   clearResults();
   el("matches").removeAttribute("aria-busy");
+  showMode(f);
   let q;
   try {
-    q = buildQuery(f);
+    q = buildQuery(f, "catalog");
   } catch (e) {
     status(e.message, true);
     return;
@@ -281,29 +324,30 @@ async function search(f, { push = true, scroll = false } = {}) {
   if (push) syncURL(f);
   const link = new URL("https://archive.org/search");
   link.searchParams.set("query", q);
+  if (f.source === "text") link.searchParams.set("sin", "TXT");
   el("archiveLink").href = link.href;
+  renderFilters(f);
   el("resultsTools").hidden = false;
   status("Searching Internet Archive…");
   el("matches").setAttribute("aria-busy", "true");
   const timeout = setTimeout(() => job.abort("timeout"), 30000);
   try {
-    const r = await fetch(apiUrl(q, f), { signal: job.signal });
-    if (!r.ok) throw Error("Internet Archive returned HTTP " + r.status + ".");
-    const data = await r.json();
-    if (data.error || !Array.isArray(data.response?.docs))
-      throw Error(
-        typeof data.error === "string"
-          ? data.error
-          : "The Archive returned an invalid response.",
-      );
+    const page = await loadPage(f, job.signal);
     if (controller !== job) return;
-    const docs = data.response.docs;
-    total = Number(data.response.numFound);
-    const offset = Number(data.response.start);
+    const { docs, offset } = page;
+    total = page.total;
+    el(f.source + "Count").textContent = number.format(total);
+    renderFacets(page.facets || [], f);
     active = { ...f };
     el("heading").textContent =
       number.format(total) +
-      (total === 1 ? " matching item" : " matching items");
+      (f.source === "text"
+        ? total === 1
+          ? " full-text match"
+          : " full-text matches"
+        : total === 1
+          ? " catalog record"
+          : " catalog records");
     if (!docs.length && total > 0 && Number(f.page) > 1) {
       const last = Math.max(
         1,
@@ -326,7 +370,7 @@ async function search(f, { push = true, scroll = false } = {}) {
     );
     el("list").start = offset + 1;
     el("list").replaceChildren(
-      ...docs.map((v, i) => listItem(v, offset + i + 1, f.field)),
+      ...docs.map((v, i) => listItem(v, offset + i + 1, f)),
     );
     const pages = Math.max(
       1,
@@ -342,6 +386,7 @@ async function search(f, { push = true, scroll = false } = {}) {
     el("prevTop").disabled = el("prev").disabled;
     el("nextTop").disabled = el("next").disabled;
     el("deep").hidden = total <= limit;
+    updateOtherCount(f, job);
     if (scroll) el("matches").scrollIntoView({ block: "start" });
   } catch (e) {
     if (controller !== job) return;
@@ -372,7 +417,7 @@ el("jump").onsubmit = (e) => {
   goPage(Number(el("page").value));
 };
 el("size").onchange = () => {
-  if (active) search({ ...active, size: el("size").value, page: "1" });
+  if (active) search(readForm());
 };
 el("copy").onclick = async () => {
   try {
@@ -384,6 +429,7 @@ el("copy").onclick = async () => {
 };
 function restore() {
   const f = fromURL();
+  showMode(f);
   if (
     f.q ||
     f.from ||
@@ -391,6 +437,8 @@ function restore() {
     f.title ||
     f.creator ||
     f.collection ||
+    f.context ||
+    f.variants ||
     f.type !== "any"
   )
     search(f, { push: false });
@@ -404,6 +452,186 @@ function restore() {
     status("Enter search terms or choose dates to find items.");
   }
 }
+const recentPages = new Map(),
+  counts = new Map();
+const sources = { catalog: catalogPage, text: textPage };
+const sourceNames = { catalog: "Catalog records", text: "Inside texts" };
+const types = {
+  texts: "texts",
+  audio: "audio",
+  etree: "concerts",
+  movies: "video",
+  image: "images",
+  software: "software",
+  web: "web",
+  collection: "collection",
+};
+const labels = {
+  texts: "Books and texts",
+  audio: "Audio",
+  etree: "Live concerts",
+  movies: "Video",
+  image: "Images",
+  software: "Software",
+  web: "Web",
+  collection: "Collections",
+};
+function countKey(f) {
+  return f.source + " " + buildQuery(f, f.source);
+}
+function remember(map, key, value, max) {
+  map.delete(key);
+  map.set(key, { value, expires: Date.now() + 300000 });
+  if (map.size > max) map.delete(map.keys().next().value);
+}
+function recall(map, key) {
+  const item = map.get(key);
+  if (item && item.expires > Date.now()) return item.value;
+  map.delete(key);
+}
+async function loadPage(f, signal) {
+  const key = savedQuery(f),
+    cached = recall(recentPages, key);
+  if (cached) return cached;
+  const result = await sources[f.source](f, signal);
+  signal.throwIfAborted();
+  remember(recentPages, key, result, 10);
+  remember(counts, countKey(f), result.total, 40);
+  return result;
+}
+function showMode(f) {
+  for (const mode of Object.keys(sources)) {
+    const btn = el(mode + "Index");
+    btn.setAttribute("aria-pressed", String(mode === f.source));
+    let count;
+    try {
+      count = recall(counts, countKey({ ...f, source: mode }));
+    } catch {}
+    el(mode + "Count").textContent =
+      count === undefined ? "" : number.format(count);
+  }
+  el("scopeHint").textContent =
+    f.source === "text"
+      ? "Search words inside digitized material. A single item can have multiple matching files. Results are ranked by relevance."
+      : "Search titles, creators, subjects and descriptions across the selected media.";
+  el("sort").disabled = f.source === "text";
+}
+async function updateOtherCount(f, job) {
+  const other = f.source === "text" ? "catalog" : "text";
+  const args = { ...f, source: other, page: "1", size: "1", sort: "best" };
+  if (!f.q.trim() && !f.variants.trim()) return;
+  const key = countKey(args),
+    loading = el(other + "Count");
+  if (recall(counts, key) !== undefined) return;
+  try {
+    const result = await loadPage(
+      args,
+      AbortSignal.any([job.signal, AbortSignal.timeout(20000)]),
+    );
+    if (controller === job) loading.textContent = number.format(result.total);
+  } catch {
+    /* The other index remains available even if its count times out. */
+  }
+}
+function runFormIfReady() {
+  const f = readForm();
+  showMode(f);
+  if (
+    f.q ||
+    f.from ||
+    f.to ||
+    f.context ||
+    f.variants ||
+    f.collection ||
+    f.title ||
+    f.creator ||
+    f.type !== "any"
+  )
+    search(f);
+}
+for (const mode of Object.keys(sources))
+  el(mode + "Index").onclick = () => {
+    el("source").value = mode;
+    runFormIfReady();
+  };
+for (const id of ["type", "match", "sort"])
+  el(id).addEventListener("change", runFormIfReady);
+function renderFilters(f) {
+  const out = el("applied");
+  out.replaceChildren();
+  out.hidden = false;
+  const bits = [
+    sourceNames[f.source],
+    el("type").selectedOptions[0].textContent,
+    f.match === "exact" ? "Exact phrase" : null,
+  ];
+  if (f.from || f.to)
+    bits.push(
+      (f.field === "publicdate" ? "Added " : "Dated ") +
+        (f.from || "earliest") +
+        " – " +
+        (f.to || "latest"),
+    );
+  for (const [k, label] of [
+    ["title", "Title"],
+    ["creator", "Creator"],
+    ["collection", "Collection"],
+    ["context", "Also requires"],
+    ["variants", "Alternate names"],
+  ])
+    if (f[k]) bits.push(label + " · " + f[k]);
+  out.append(document.createTextNode(bits.filter(Boolean).join("  /  ")));
+  if (
+    f.from ||
+    f.to ||
+    f.context ||
+    f.variants ||
+    f.title ||
+    f.creator ||
+    f.collection ||
+    f.type !== "any"
+  ) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Clear filters";
+    b.onclick = () => {
+      for (const k of [
+        "from",
+        "to",
+        "context",
+        "variants",
+        "title",
+        "creator",
+        "collection",
+        "type",
+      ])
+        el(k).value = defaults[k];
+      setCalendarMode(false);
+      search(readForm());
+    };
+    out.append(b);
+  }
+}
+function renderFacets(facets, f) {
+  const out = el("facets");
+  out.replaceChildren();
+  out.hidden = true;
+  if (f.type !== "any") return;
+  for (const { key, doc_count } of facets) {
+    if (!Object.hasOwn(types, key) || !Number.isFinite(doc_count) || !doc_count)
+      continue;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = labels[key] + " " + number.format(doc_count);
+    b.onclick = () => {
+      el("type").value = types[key];
+      runFormIfReady();
+    };
+    out.append(b);
+  }
+  out.hidden = !out.childNodes.length;
+}
+
 window.addEventListener("popstate", restore);
 restore();
 

@@ -18,6 +18,10 @@ const sorting = {
 export const limit = 10000;
 export const defaults = {
   q: "",
+  source: "catalog",
+  match: "words",
+  variants: "",
+  context: "",
   type: "any",
   sort: "best",
   field: "date",
@@ -35,21 +39,45 @@ export function validDay(value) {
   const d = new Date(value + "T00:00:00Z");
   return Number.isFinite(+d) && d.toISOString().slice(0, 10) === value;
 }
-export function buildQuery(f) {
+export function spellings(f) {
+  return [
+    ...new Set(
+      (f.variants || "")
+        .split("|")
+        .map((v) => v.trim())
+        .filter(Boolean),
+    ),
+  ];
+}
+const quoted = (value) => '"' + value.replace(/["\\]/g, "\\$&") + '"';
+export function buildQuery(f, source = f.source) {
+  const prefix = source === "text" ? "meta_" : "";
   for (const value of [f.from, f.to])
     if (value && !validDay(value)) throw Error("Enter a complete, valid date.");
   if (f.from && f.to && f.from > f.to)
     throw Error("Through must be on or after From.");
   const parts = [];
-  if (f.q.trim()) parts.push("(" + f.q.trim() + ")");
+  const options = spellings(f);
+  const term = f.q.trim();
+  const alternatives = [];
+  if (term)
+    alternatives.push(
+      f.match === "exact" || options.length ? quoted(term) : term,
+    );
+  alternatives.push(...options.map(quoted));
+  if (alternatives.length) parts.push("(" + alternatives.join(" OR ") + ")");
+  if (f.context?.trim()) parts.push(quoted(f.context.trim()));
   for (const key of ["title", "creator", "collection"]) {
     const value = f[key].trim();
-    if (value) parts.push(key + ':"' + value.replace(/["\\]/g, "\\$&") + '"');
+    if (value)
+      parts.push(prefix + key + ':"' + value.replace(/["\\]/g, "\\$&") + '"');
   }
-  if (Object.hasOwn(media, f.type)) parts.push("mediatype:" + media[f.type]);
+  if (Object.hasOwn(media, f.type))
+    parts.push(prefix + "mediatype:" + media[f.type]);
   if (f.from || f.to)
     parts.push(
-      (f.field === "publicdate" ? "publicdate" : "date") +
+      prefix +
+        (f.field === "publicdate" ? "publicdate" : "date") +
         ":[" +
         (f.from || "*") +
         " TO " +
@@ -71,6 +99,8 @@ export function apiUrl(query, f) {
     "identifier",
     "title",
     "creator",
+    "subject",
+    "description",
     "date",
     "publicdate",
     "year",
