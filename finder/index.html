@@ -85,11 +85,11 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px;colo
 [hidden]{display:none!important}.finder-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center;margin:18px 0 28px}.finder-hero h1{font-size:clamp(64px,8vw,108px);letter-spacing:-.09em;line-height:1.05;margin:8px 0}.finder-hero .lede{margin:14px 0}.finder-hero figure{margin:0}.finder-hero canvas{width:100%;height:auto;display:block}.overline,.finder-hero figcaption{font:500 11px/1.6 "JetBrains Mono",monospace;letter-spacing:.08em;color:#a8b4bf}.overline{text-transform:uppercase}.overline::before,.finder-hero figcaption::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#a6ff3f;margin-right:9px}.finder-hero figcaption{text-align:right;letter-spacing:0}.bar{flex-wrap:wrap}#map{isolation:isolate}
 @media(max-width:620px){.finder-hero{display:block}.finder-hero figure{display:none}.finder-hero h1{font-size:66px}}
 </style>
-</head><body>
+<link rel="stylesheet" href="buyer-tools.css"></head><body>
 <div class="grid-bg"></div>
 <header><div class="wrap hbar">
   <a class="brand" href="/showcase/">Doug Garceau <span>AI Labs</span></a>
-  <nav><a href="#search" class="on">Search</a><a href="#watchlists">Watchlists</a><a href="#alerts">Alerts</a></nav>
+  <nav><a href="#search" class="on">Search</a><a href="#watchlists">Watchlists</a><a href="#alerts">Alerts</a><a href="#shortlist">Shortlist</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -127,6 +127,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px;colo
       <label class="f"><span>Posted within</span>
         <select id="within"><option value="any">Any time</option><option value="day">Past day</option><option value="week">Past week</option><option value="month" selected>Past month</option><option value="year">Past year</option></select></label>
     </div>
+    <div class="buyerbar"><label class="f">Item type<select id="itemType"></select></label><label class="f">Exclude words or phrases<input id="exclude" maxlength="180" placeholder="stands, electronic kit"></label></div>
   </form>
 
   <div class="bar">
@@ -136,8 +137,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px;colo
       <div class="seg" role="group" aria-label="View"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div>
     </div>
   </div>
+  <div id="coverage-info"></div><div id="result-options" hidden><div class="buyerbar"><label>Sort by<select id="sort"><option value="newest">Newest first</option><option value="distance">Nearest first</option><option value="price">Lowest price first</option></select></label></div><details class="watch-opts"><summary>Watchlist preferences</summary><div class="buyerbar"><label>Notify me about<select id="watch-events"><option value="both">New posts and price drops</option><option value="new">New posts</option><option value="drop">Price drops</option></select></label><label>Delivery<select id="watch-delivery"><option value="as-found">When found</option><option value="daily">Daily digest · noon UTC</option></select></label></div></details></div><p id="buyer-feedback" role="status"></p>
   <ul class="rows" id="rows"></ul>
-  <div id="map" class="hide"></div><p class="note">Dates reflect the search index. Pins and distances use market centers. Open the original post for current availability.</p>
+  <div id="map" class="hide"></div><p class="note">Dates reflect the search index. Distances use town estimates when available and otherwise use market centers. Open the original post for current availability.</p>
 </section>
 
 <section id="watchlists" class="panel">
@@ -152,13 +154,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px;colo
   <p class="lede" id="alertsLede">New watchlist matches since your last visit are marked New.</p>
   <ul class="rows" id="alertRows"><li class="note">Enter the access key to see alerts.</li></ul>
 </section>
+<section id="shortlist" class="panel" hidden><h2>Shortlist</h2><p class="lede" id="shortlist-note"></p><div id="shortlist-rows"></div><div id="comparison"></div></section>
 </main>
 
 <footer><div class="wrap">Built by Doug Garceau · A product of Doug Garceau AI Labs</div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
+<script src="buyer-tools.js"></script><script>
 (function(){
+const Buyer=window.FinderBuyer; const marketNames=new Map();
+Buyer.bind();
 // The destination for authenticated requests is fixed by the site owner.
 const API = 'https://finder-worker.douggarceau.workers.dev';
 const CATS = {sss:'All for sale',msa:'Musical instruments',cta:'Cars and trucks',mca:'Motorcycles',pta:'Auto parts',rva:'RVs and campers',boo:'Boats',bia:'Bicycles',fua:'Furniture',ela:'Electronics',sya:'Computers',pha:'Photo and video',tla:'Tools',sga:'Sporting goods',ata:'Antiques',cba:'Collectibles',bka:'Books',hhh:'Housing',jjj:'Jobs'};
@@ -167,6 +172,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
 
+$('itemType').innerHTML=Object.entries(Buyer.types).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('cat').innerHTML = Object.entries(CATS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
 $('stateBox').innerHTML = STATES.map(s => `<label><input type="checkbox" value="${s}">${s}</label>`).join('');
 const checkedStates = () => [...$('stateBox').querySelectorAll('input:checked')].map(i => i.value);
@@ -181,16 +187,16 @@ const last = JSON.parse(store.get('finder:last') || '{}');
 const pre = k => up.get(k) ?? last[k] ?? '';
 $('q').value = pre('q'); if (pre('area')) $('area').value = pre('area'); if (pre('zip')) $('zip').value = pre('zip');
 if (pre('radius')) $('radius').value = pre('radius'); if (pre('cat')) $('cat').value = pre('cat');
-$('min').value = pre('min'); $('max').value = pre('max'); if (pre('within')) $('within').value = pre('within');
+$('min').value = pre('min'); $('max').value = pre('max'); if (pre('within')) $('within').value = pre('within');if(pre('itemType'))$('itemType').value=pre('itemType');$('exclude').value=pre('exclude');
 String(pre('states')).split(',').filter(s=>STATES.includes(s)).forEach(s => { const i = $('stateBox').querySelector(`input[value="${s}"]`); if (i) i.checked = true; });
 $('stateBox').dispatchEvent(new Event('change')); showArea();
 
 function formState(){
-  return { q: $('q').value.trim(), area: $('area').value, zip: $('zip').value.trim(), radius: $('radius').value, states: checkedStates().join(','),
+  return { q: $('q').value.trim(), itemType:$('itemType').value, exclude:$('exclude').value, area: $('area').value, zip: $('zip').value.trim(), radius: $('radius').value, states: checkedStates().join(','),
            cat: $('cat').value, min: $('min').value, max: $('max').value, within: $('within').value };
 }
 function apiParams(f){
-  const p = { q: f.q, cat: f.cat, within: f.within };
+  const p = { q: f.q, itemType:f.itemType, exclude:f.exclude, cat: f.cat, within: f.within };
   if (f.min) p.min = f.min; if (f.max) p.max = f.max;
   if (f.area === 'local') { p.scope = 'local'; p.zip = f.zip; p.radius = f.radius; }
   else if (f.area === 'states') { p.scope = 'state'; p.states = f.states; }
@@ -199,24 +205,24 @@ function apiParams(f){
   return p;
 }
 
+let partialCoverage=false;
 let items = [], lastParams = null, map = null, layer = null, view = 'list';
 const fmtDate = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date unknown';
 const money = n => n == null ? '—' : '$' + Number(n).toLocaleString('en-US');
 
-function rowHTML(i, isNew){
+function rowHTML(i, isNew, keywords=lastParams?.q){
   const tags = [];
   if (isNew) tags.push('<span class="tag new">New</span>');
   if (i.deal) tags.push(`<span class="tag ${i.deal.toLowerCase()}">Price: ${i.deal}</span>`);
   if (!i.deal && i.price != null) tags.push('<span class="tag">Price history building</span>');
   if (i.catName) tags.push(`<span class="tag">${esc(i.catName)}</span>`);
   (i.flags || []).forEach(f => tags.push(`<span class="tag flag" title="Possible scam sign">⚠ ${esc(f)}</span>`));
-  const also = (i.also && i.also.length) ? `<div class="also">Also posted in ${i.also.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener nofollow">${esc(a.city)}${a.state ? ', ' + a.state : ''}</a>`).join(' · ')}</div>` : '';
   return `<li class="row">
     <div class="d">${fmtDate(i.date)}</div>
-    <div class="t"><a href="${esc(i.url)}" target="_blank" rel="noopener nofollow">${esc(i.title)}</a>
-      <div class="s">${esc(i.snippet)}</div><div class="tags">${tags.join('')}</div>${also}</div>
+    <div class="t"><a href="${esc(Buyer.safe(i.url))}" target="_blank" rel="noopener noreferrer nofollow">${Buyer.highlight(i.title,keywords)}</a>
+      <div class="s">${Buyer.highlight(i.snippet,keywords)}</div><div class="tags">${tags.join('')}</div>${Buyer.details(i)}</div>
     <div class="p">${money(i.price)}</div>
-    <div class="loc"><b>${esc(i.city)}</b>${i.state ? ', ' + esc(i.state) : ''}${i.miles != null ? `<br>${i.miles} miles to market center` : ''}<br><span class="mono">${esc(i.sub)}.craigslist.org</span></div>
+    <div class="loc"><b>${esc(i.city)}</b>${i.state ? ', ' + esc(i.state) : ''}${i.miles != null ? `<br>${i.miles} miles · ${esc(i.distanceBasis||'Market center')}` : ''}<br><span class="mono">${esc(i.sub)}.craigslist.org</span></div>
   </li>`;
 }
 
@@ -236,16 +242,19 @@ async function runSearch(){
   const qs = new URLSearchParams(Object.entries(f).filter(([,v]) => v)); history.replaceState(null, '', '?' + qs + location.hash);
   const requestId=++searchVersion;
   lastParams = apiParams(f);
+  $('coverage-info').replaceChildren();$('result-options').hidden=true;$('sort').value='newest';
   $('saveBtn').classList.add('hide');
   $('count').textContent = 'Searching…'; $('meta').textContent = ''; $('rows').innerHTML = '';
   try {
     const j = await call('/api/search?' + new URLSearchParams(lastParams));
     if(requestId!==searchVersion)return;
-    items = j.items || [];
+    items = j.items || [];partialCoverage=!!j.meta?.partial;
     const m = j.meta || {};
     $('count').textContent = `${items.length} result${items.length === 1 ? '' : 's'}`;
     $('meta').textContent = `· ${m.sitesSearched} Craigslist sites · ${m.cached ? 'from cache (no API calls)' : m.calls + ' API call' + (m.calls === 1 ? '' : 's')}${m.origin ? ' · from ' + m.origin.place : ''}`;
-    $('saveBtn').classList.remove('hide');
+    $('coverage-info').innerHTML=Buyer.coverage(m,marketNames);$('result-options').hidden=false;$('sort').options[1].disabled=!m.origin;
+    if(m.partial){$('count').textContent=items.length+' matches · Coverage incomplete';$('meta').textContent='One or more search batches failed. Retry to check those markets.';}
+    else $('saveBtn').classList.remove('hide');
     render();
   } catch (e) {
     if(requestId!==searchVersion)return;
@@ -256,10 +265,11 @@ async function runSearch(){
 }
 
 function render(){
-  $('rows').innerHTML = items.length ? items.map(i => rowHTML(i)).join('') : '<li class="note">No listings matched. Try fewer words, a wider area or a longer time range.</li>';
+  $('rows').innerHTML = items.length ? [...items].sort((a,b)=>$('sort').value==='distance'?(a.miles??Infinity)-(b.miles??Infinity):$('sort').value==='price'?(a.price??Infinity)-(b.price??Infinity):(b.date||'').localeCompare(a.date||'')).map(i => rowHTML(i)).join('') : (partialCoverage?'<li class="note">Coverage is incomplete. Retry to check the missing markets.</li>':'<li class="note">No indexed listings matched these filters.</li>');
   if (view === 'map') drawMap();
 }
 
+$('sort').onchange=render;
 function drawMap(){
   if (!window.L) { $('map').innerHTML = '<p class="note">Map could not load.</p>'; return; }
   if (!map) {
@@ -270,12 +280,12 @@ function drawMap(){
   setTimeout(() => map.invalidateSize(), 50);
   layer.clearLayers();
   const groups = {};
-  items.filter(i => i.lat != null).forEach(i => (groups[i.sub] ||= []).push(i));
+  items.filter(i => i.lat != null).forEach(i => (groups[i.lat+','+i.lon] ||= []).push(i));
   const pts = [];
   Object.values(groups).forEach(g => {
     const { lat, lon, siteName, state } = g[0]; pts.push([lat, lon]);
-    const html = `<b>${esc(siteName)}, ${esc(state)}</b> · ${g.length} listing${g.length > 1 ? 's' : ''}<br>` +
-      g.slice(0, 12).map(i => `<a href="${esc(i.url)}" target="_blank" rel="noopener nofollow">${esc(i.title)}</a> ${money(i.price)}`).join('<br>');
+    const html = `<b>${esc(g[0].distanceBasis==='Town estimate'?g[0].city:siteName)}, ${esc(state)}</b> · ${g.length} listing${g.length > 1 ? 's' : ''}<br>` +
+      g.slice(0, 12).map(i => `<a href="${esc(Buyer.safe(i.url))}" target="_blank" rel="noopener nofollow">${esc(i.title)}</a> ${money(i.price)}`).join('<br>');
     L.circleMarker([lat, lon], { radius: 6 + Math.min(g.length, 10), color: '#A6FF3F', weight: 2, fillColor: '#A6FF3F', fillOpacity: .35 }).bindPopup(html, { maxWidth: 320 }).addTo(layer);
   });
   if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 9 });
@@ -291,7 +301,7 @@ $('key').value = store.get('finder:key') || '';
 $('keySave').onclick = () => { store.set('finder:key', $('key').value.trim()); loadAdmin(); };
 $('saveBtn').onclick = async () => {
   if (!store.get('finder:key')) { location.hash = '#watchlists'; $('key').focus(); return; }
-  try { await call('/api/watchlists', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: describe(formState()), params: lastParams }) });
+  try { await call('/api/watchlists', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: describe(formState()), params: lastParams,events:$('watch-events').value,delivery:$('watch-delivery').value }) });
     $('saveBtn').textContent = 'Saved ✓'; setTimeout(() => $('saveBtn').textContent = 'Save as watchlist', 1800); loadAdmin(); }
   catch (e) { $('saveBtn').textContent = e.message; }
 };
@@ -305,24 +315,43 @@ async function loadAdmin(){
   try {
     const wl = await call('/api/watchlists');
     $('wlList').innerHTML = wl.length ? wl.map(w => `<div class="wl"><div>${esc(w.name)}<small>${CATS[w.params.cat] || ''} · last run ${w.lastRun ? fmtDate(w.lastRun) : 'not yet'}</small></div>
-      <a class="btn sm" href="?${new URLSearchParams({ q: w.params.q, area: w.params.region || (w.params.scope === 'local' ? 'local' : w.params.scope === 'national' ? 'national' : 'states'), zip: w.params.zip || '', radius: w.params.radius || '', states: (w.params.states || []).join ? w.params.states.join(',') : '', cat: w.params.cat, max: w.params.max ?? '', min: w.params.min ?? '', within: w.params.within })}">Open</a>
+      <a class="btn sm" href="?${new URLSearchParams({ q: w.params.q, area: w.params.region || (w.params.scope === 'local' ? 'local' : w.params.scope === 'national' ? 'national' : 'states'), zip: w.params.zip || '', radius: w.params.radius || '', states: (w.params.states || []).join ? w.params.states.join(',') : '', cat: w.params.cat,itemType:w.params.itemType||'any',exclude:w.params.exclude||'', max: w.params.max ?? '', min: w.params.min ?? '', within: w.params.within })}">Open</a>
+      <label>Alerts<select data-pref="events" data-watch="${esc(w.id)}">${Object.entries({both:"New and price drops",new:"New only",drop:"Price drops only"}).map(([k,v])=>`<option value="${k}" ${(w.events||'both')===k?'selected':''}>${v}</option>`).join('')}</select></label>
+      <label>Delivery<select data-pref="delivery" data-watch="${esc(w.id)}">${Object.entries({"as-found":"When found",daily:"Daily digest"}).map(([k,v])=>`<option value="${k}" ${(w.delivery||'as-found')===k?'selected':''}>${v}</option>`).join('')}</select></label>
+      <button class="btn sm" data-pause="${esc(w.id)}" data-paused="${!!w.paused}">${w.paused?'Resume':'Pause'}</button>
       <button class="btn sm" data-del="${w.id}">Remove</button></div>`).join('') : '<p class="note">No watchlists yet. Run a search, then press Save as watchlist.</p>';
     $('wlList').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await call('/api/watchlists?id=' + b.dataset.del, { method: 'DELETE' }); loadAdmin(); });
+    const patch=async(id,data)=>{try{await call('/api/watchlists?id='+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});await loadAdmin();}catch(e){$('wlList').prepend(document.createTextNode(e.message));}};
+    for(const b of $('wlList').querySelectorAll('[data-pause]'))b.onclick=()=>patch(b.dataset.pause,{paused:b.dataset.paused!=='true'});
+    for(const sel of $('wlList').querySelectorAll('[data-pref]'))sel.onchange=()=>patch(sel.dataset.watch,{[sel.dataset.pref]:sel.value});
+    if(location.hash!=='#alerts')return;
     const lastVisit = store.get('finder:lastVisit') || '';
     const a = await call('/api/alerts');
-    const list = (a.alerts || []).slice().sort((x, y) => (y.foundAt).localeCompare(x.foundAt));
-    const nNew = list.filter(x => x.foundAt > lastVisit).length;
+    const list=(a.alerts||[]).map(x=>({...x,released:x.availableAt||x.foundAt})).sort((x,y)=>y.released.localeCompare(x.released));
+    const nNew = list.filter(x => x.released > lastVisit).length;
     $('alertsLede').textContent = `${nNew} new since your last visit${lastVisit ? ' (' + fmtDate(lastVisit) + ')' : ''}.`;
-    $('alertRows').innerHTML = list.length ? list.slice(0, 200).map(x => rowHTML(x.item, x.foundAt > lastVisit).replace('<div class="d">', `<div class="d">${esc(x.watchName)}<br>`)).join('') : '<li class="note">No alerts yet.</li>';
-    if(location.hash === '#alerts' && list.length) store.set('finder:lastVisit', list[0].foundAt);
-  } catch (e) { $('wlList').innerHTML = `<p class="note err">${esc(e.message === 'Failed to fetch' ? 'Search service is not connected yet.' : e.message)}</p>`; }
+    const batches=new Set();
+    $('alertRows').innerHTML=list.length?list.map(x=>{
+      const digest=x.delivery==='daily'&&!batches.has(x.released);
+      if(x.delivery==='daily')batches.add(x.released);
+      const change=x.kind==='drop'?'Price drop '+money(x.from)+' → '+money(x.item.price):'New listing';
+      return (digest?`<li><h3>Daily digest · ${esc(fmtDate(x.released))}</h3></li>`:'')+
+        rowHTML(x.item,x.released>lastVisit,'').replace('<div class="d">',`<div class="d">${esc(x.watchName)}<br>${esc(change)}<br>`);
+    }).join(''):'<li class="note">No alerts yet.</li>';
+    if(location.hash==='#alerts'&&list.length)store.set('finder:lastVisit',list[0].released);
+  } catch (e) { if(location.hash==='#alerts')$('alertsLede').textContent='Alerts could not load. Check the watchlist key and service connection.'; $('wlList').innerHTML = `<p class="note err">${esc(e.message === 'Failed to fetch' ? 'Search service is not connected yet.' : e.message)}</p>`; }
 }
 window.addEventListener('hashchange', () => {if(location.hash==='#alerts') loadAdmin();setNav();});
-function setNav(){for(const a of document.querySelectorAll('nav a')){const current=a.hash===(location.hash||'#search');a.classList.toggle('on',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}}
+function setNav(){
+  const target=['#watchlists','#alerts','#shortlist'].includes(location.hash)?location.hash:'#search';
+  for(const id of ['search','watchlists','alerts','shortlist'])$(id).hidden=('#'+id)!==target;
+  for(const a of document.querySelectorAll('nav a')){const current=a.hash===target;a.classList.toggle('on',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+  if(target==='#shortlist')Buyer.drawShortlist();
+}
 setNav();loadAdmin();
 
 async function coverage(){
-  try{const res=await fetch('sites.json');const areaSites=await res.json();$('coverage-figure').hidden=false;const c=$('coverage'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+  try{const res=await fetch('sites.json');const areaSites=await res.json();for(const site of areaSites)marketNames.set(site.sub,site.name+', '+site.state);$('coverage-figure').hidden=false;const c=$('coverage'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
     // Albers equal-area projection for the contiguous states. Alaska and Hawaii appear in separate insets.
     const rad=Math.PI/180,n=(Math.sin(29.5*rad)+Math.sin(45.5*rad))/2,C=Math.cos(29.5*rad)**2+2*n*Math.sin(29.5*rad);
     const dots=areaSites.filter(m=>!['AK','HI'].includes(m.state)).map(m=>{const r=Math.sqrt(C-2*n*Math.sin(m.lat*rad))/n,t=n*(m.lon+96)*rad;return [r*Math.sin(t),-r*Math.cos(t)];});
