@@ -100,6 +100,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 .bt{font:900 clamp(32px,4.2vw,56px)/1.06 var(--hd);margin:10px 0 16px}
 @media(max-width:980px){nav{display:flex;border-radius:16px;gap:10px 16px}}
 @media(max-width:640px){.mname{white-space:normal}.sbar{flex-wrap:wrap;padding:6px 0}}
+.madeby{margin:14px 0 0;text-align:center;font:italic 15px var(--tx);color:var(--lt);opacity:.85}
 </style></head>
 <body>
 <div class="strip"><div class="wrap sbar"><span id="today"></span><div class="share"><button type="button" class="sbtn" id="copyLink" aria-label="Copy link to this page">Copy link</button><a class="sbtn fb" href="https://www.facebook.com/sharer/sharer.php?u=https://douggarceau.com/" target="_blank" rel="noopener" aria-label="Share on Facebook">Share on Facebook</a></div></div></div>
@@ -109,6 +110,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 <div class="chips" aria-hidden="true"><b style="background:#B5123A"></b><b style="background:#E8B820"></b><b style="background:#F6EFDF"></b><b style="background:#0F4C9A"></b><b style="background:#B5123A"></b><b style="background:#F6EFDF"></b><b style="background:#E8B820"></b><b style="background:#0F4C9A"></b><b style="background:#B5123A"></b><b style="background:#F6EFDF"></b></div>
 </div>
 <nav aria-label="Sections"><a href="#book">Book</a><a href="#drums">Drum School</a><a href="#news">News Sites</a><a href="#power-map">Power Map</a><a href="#enclave">Enclave</a><a href="#more">More</a><a href="#contact">Contact</a></nav>
+<p class="madeby">Site and everything on it built by Doug Garceau, a small sample of his work.</p>
 </header>
 <main id="top"><div class="wrap">
 
@@ -212,7 +214,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 </section>
 
 </div></main>
-<footer id="contact"><div class="wrap"><span>© 2026 Doug Garceau AI Labs</span><a href="mailto:doug@islandnewsmedia.com">doug@islandnewsmedia.com</a></div></footer>
+<footer id="contact"><div class="wrap"><span>© 2026 Doug Garceau AI Labs · Site built by Doug Garceau</span><a href="mailto:doug@islandnewsmedia.com">doug@islandnewsmedia.com</a></div></footer>
 <script>
 (function(){
 document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
