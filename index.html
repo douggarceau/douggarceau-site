@@ -101,6 +101,18 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 @media(max-width:980px){nav{display:flex;border-radius:16px;gap:10px 16px}}
 @media(max-width:640px){.mname{white-space:normal}.sbar{flex-wrap:wrap;padding:6px 0}}
 .madeby{margin:14px 0 0;text-align:center;font:italic 15px var(--tx);color:var(--lt);opacity:.85}
+
+.layout{width:min(1680px,calc(100% - 40px));display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:26px;align-items:start}
+.mid{min-width:0}
+.side{position:sticky;top:16px;margin-top:10px}
+.pocket{padding:16px}
+.pk{font:800 12px var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--lt);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.pi{margin-bottom:18px}.pi:last-child{margin-bottom:0}
+.pi img,.pi video{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#000}
+.pi b{display:block;font:700 17px/1.25 var(--hd);margin:10px 0 2px}
+.pi span{display:block;font-size:14px;color:var(--lt)}
+@media(max-width:1280px){.layout{grid-template-columns:minmax(0,1fr);width:min(1200px,calc(100% - 40px))}.layout>.mid{order:-1}.side{position:static}.pocket{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.pocket .pk{grid-column:1/-1;margin-bottom:0}.pi{margin:0}}
+@media(max-width:640px){.layout{width:calc(100% - 28px)}}
 </style></head>
 <body>
 <div class="strip"><div class="wrap sbar"><span id="today"></span><div class="share"><button type="button" class="sbtn" id="copyLink" aria-label="Copy link to this page">Copy link</button><a class="sbtn fb" href="https://www.facebook.com/sharer/sharer.php?u=https://douggarceau.com/" target="_blank" rel="noopener" aria-label="Share on Facebook">Share on Facebook</a></div></div></div>
@@ -112,7 +124,14 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 <nav aria-label="Sections"><a href="#book">Book</a><a href="#drums">Drum School</a><a href="#news">News Sites</a><a href="#power-map">Power Map</a><a href="#enclave">Enclave</a><a href="#emma">Emma</a><a href="#more">More</a><a href="#contact">Contact</a></nav>
 <p class="madeby">Site and everything on it built by Doug Garceau, a small sample of his work.</p>
 </header>
-<main id="top"><div class="wrap">
+<main id="top"><div class="wrap layout">
+<aside class="side" aria-label="Video work">
+<div class="box pocket"><div class="pk">Video Work</div>
+<div class="pi"><video src="/showcase/files/amadeus-promo.mp4" poster="/showcase/img/amadeus-promo-poster.jpg" controls playsinline preload="none" aria-label="Amadeus School of Drums promo video"></video><b>Amadeus School of Drums promo</b><span>2½-minute promo video</span></div>
+<div class="pi"><a href="#emma"><img src="/showcase/img/emma-poster.jpg" alt="Emma, the Jamestown Island News video host" loading="lazy"></a><b>Emma, the talking video host</b><span>Jamestown Island News</span></div>
+</div>
+</aside>
+<div class="mid">
 
 <section id="book" class="top" aria-labelledby="hb">
 <article class="box feat">
@@ -225,6 +244,13 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 <p class="soon"><span class="k">COMING SOON</span><b>Future Watch</b>, a state-of-the-art system by Doug Garceau.</p>
 </section>
 
+</div>
+<aside class="side" aria-label="Print work">
+<div class="box pocket"><div class="pk">Print Work</div>
+<div class="pi"><a href="/showcase/files/rhode-island-hurricane-holiday-2026.pdf" target="_blank" rel="noopener"><img src="/showcase/img/hurricane-holiday-cover.jpg" alt="Rhode Island Hurricane Holiday 2026 print edition cover" loading="lazy"></a><b>Rhode Island Hurricane, Holiday 2026</b><span>12-page print edition mockup · <a href="/showcase/files/rhode-island-hurricane-holiday-2026.pdf" target="_blank" rel="noopener">Open PDF</a></span></div>
+<div class="pi"><a href="/showcase/files/jamestown-christmas-card.pdf" target="_blank" rel="noopener"><img src="/showcase/img/christmas-card-front.jpg" alt="Season's Greetings from Jamestown Christmas card" loading="lazy"></a><b>Jamestown Christmas card</b><span>5×7 print-ready card · <a href="/showcase/files/jamestown-christmas-card.pdf" target="_blank" rel="noopener">Open PDF</a></span></div>
+</div>
+</aside>
 </div></main>
 <footer id="contact"><div class="wrap"><span>© 2026 Doug Garceau AI Labs · Site built by Doug Garceau</span><a href="mailto:doug@islandnewsmedia.com">doug@islandnewsmedia.com</a></div></footer>
 <script>
