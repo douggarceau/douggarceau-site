@@ -122,6 +122,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 @media(max-width:640px){.layout{width:calc(100% - 28px)}}
 .lk .pk{margin-bottom:4px}.lk details{border-top:1px solid var(--line)}.lk .pk+details{border-top:0}.lk summary{cursor:pointer;list-style:none;font:600 14px var(--lb);color:var(--ink);padding:9px 0}.lk summary::-webkit-details-marker{display:none}.lk summary:before{content:"+ ";color:var(--yel)}.lk details[open] summary:before{content:"– "}.lk ul{list-style:none;margin:0 0 8px;padding:0}.lk li a{display:block;padding:4px 0 4px 14px;font:14px/1.35 var(--lb);color:var(--lt);text-decoration:none}.lk li a:hover{color:#fff;text-decoration:underline}
 @media(max-width:1500px){.lk{row-gap:0}}
+.pj{position:relative}.pj summary{list-style:none;cursor:pointer;color:var(--lt);padding:6px 0;border-bottom:2px solid transparent}.pj summary::-webkit-details-marker{display:none}.pj summary:after{content:" \25BE";font-size:11px}.pj summary:hover,.pj[open] summary{color:#fff}.pj:has(a[aria-current]) summary{color:#fff;border-color:var(--red)}.pj>div{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;min-width:210px;padding:6px 0;background:var(--p2);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}.pj>div a{padding:9px 18px;border:0;white-space:nowrap;text-align:left}.pj>div a:hover,.pj>div a[aria-current]{color:#fff;background:var(--p1)}
 </style></head>
 <body>
 <a class="skip" href="#book">Skip to the work</a>
@@ -131,7 +132,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 <div class="msub"><i></i><span>ISLAND NEWS MEDIA PRODUCTIONS LLC</span><i></i></div>
 <div class="chips" aria-hidden="true"><b style="background:#B5123A"></b><b style="background:#E8B820"></b><b style="background:#F6EFDF"></b><b style="background:#0F4C9A"></b><b style="background:#B5123A"></b><b style="background:#F6EFDF"></b><b style="background:#E8B820"></b><b style="background:#0F4C9A"></b><b style="background:#B5123A"></b><b style="background:#F6EFDF"></b></div>
 </div>
-<nav aria-label="Sections"><a href="#book">Book</a><a href="#drums">Drum School</a><a href="#news">News Sites</a><a href="#power-map">Power Map</a><a href="#enclave">Enclave</a><a href="#emma">Emma</a><a href="#more">More</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#book">Book</a><a href="#drums">Drum School</a><a href="#news">News Sites</a><details class="pj"><summary>Projects</summary><div><a href="#power-map">Tech &amp; AI Power Map</a><a href="#enclave">Enclave</a><a href="#emma">Emma, Video Host</a><a href="#more">More Software</a></div></details><a href="#contact">Contact</a></nav>
 <p class="madeby">Site and everything on it built by Doug Garceau, a small sample of his work.</p>
 </header>
 <main id="top"><div class="wrap layout">
@@ -276,6 +277,7 @@ const cb=document.getElementById('copyLink'),cs=document.getElementById('copySta
 const links=[...document.querySelectorAll('nav a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const i=secs.indexOf(e.target);if(i>-1)links[i].setAttribute('aria-current','true')}})},{rootMargin:'-40% 0px -55% 0px'});
 secs.forEach(s=>s&&io.observe(s));
+const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(pj.open&&(!pj.contains(e.target)||e.target.closest('.pj>div a')))pj.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pj.open){pj.open=false;pj.querySelector('summary').focus()}});
 })();
 </script>
 </body></html>
