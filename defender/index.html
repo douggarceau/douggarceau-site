@@ -6,11 +6,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Defender</title>
-<meta name="description" content="Take an arcade break: play Defender, the 1981 classic, free in your browser.">
+<meta name="description" content="Take an arcade break: play Defender, the 1981 classic, in your browser.">
 <link rel="canonical" href="https://douggarceau.com/defender/">
 <meta property="og:title" content="Defender">
 <meta property="og:url" content="https://douggarceau.com/defender/">
-<meta property="og:description" content="Play Defender, the 1981 arcade classic, free in your browser.">
+<meta property="og:description" content="Play Defender, the 1981 arcade classic, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://douggarceau.com/showcase/img/defender.webp">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Defender arcade game screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://douggarceau.com/showcase/img/defender.webp">
 <style>
 /* Full-window arcade monitor: the 304x248 screen is stretched to fill the whole window, like the original non-square CRT pixels. */
 :root{--cabinet:#000;--ink:#d8d8e8;--dim:#7a7a96;--hot:#ffe14a;color-scheme:dark}
@@ -741,7 +748,7 @@ function drawAttract(){
     else blit(LOGO,96,144);
     if(t<135)pal[12]=0x3F;
   }
-  if(HOFV)txtC('PLAY DEFENDER FOR FREE ONLINE',222);else if((frameN>>5)&1)txtC('PRESS ENTER TO START',236);
+  if(HOFV)txtC('PLAY DEFENDER ONLINE',222);else if((frameN>>5)&1)txtC('PRESS ENTER TO START',236);
 }
 const LOGOSL=[];for(let i=0;i<15;i++){const d=new Uint8Array(8*24);for(let y=0;y<24;y++)for(let x=0;x<8;x++)d[y*8+x]=LOGO.d[y*120+8*i+x];LOGOSL.push(blocksOf({w:8,h:24,d}));}
 const ROLL=[['lander',72,96,'LANDER','150',56,112,68,122],['mutant',136,96,'MUTANT','150',120,112,132,122],['baiter',204,98,'BAITER','200',190,112,202,122],
