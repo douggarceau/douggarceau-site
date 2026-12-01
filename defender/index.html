@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RRYVXZXES0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(!/[?&]hof=1/.test(location.search))gtag('config','G-RRYVXZXES0');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(!/[?&](hof=1|preview)\b/.test(location.search))gtag('config','G-RRYVXZXES0');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Defender</title>
@@ -278,7 +278,8 @@ function toggleMute(){muted=!muted;if(master)master.gain.value=muted?0:0.2;}
 const keys=new Set(),jp=new Set();
 const K=(...c)=>c.some(k=>keys.has(k)),JP=(...c)=>c.some(k=>jp.has(k));
 const PREVENT=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight','Tab']);
-addEventListener('keydown',e=>{audioInit();if(PREVENT.has(e.code))e.preventDefault();
+addEventListener('keydown',e=>{if(PREVIEW)return; // the homepage preview never takes the keyboard
+  audioInit();if(PREVENT.has(e.code))e.preventDefault();
   if(state==='initials'&&initialsKey(e))return;
   if(!e.repeat){keys.add(e.code);jp.add(e.code);}});
 addEventListener('keyup',e=>keys.delete(e.code));
@@ -317,7 +318,7 @@ const HOF=(()=>{const KA='defender.hof.all.v2',KT='defender.hof.today.v2',day=ne
     .then(r=>{if(!r.ok)throw new Error(r.status);return opt&&opt.method==='POST'?null:r.json();});
   const q='defender_scores?select=initials,score&order=score.desc&limit=8';
   return{all:()=>pad8(all),today:()=>pad8(today),
-    refresh(){const now=Date.now();if(now-lastFetch<15000)return;lastFetch=now;const since=new Date(now-864e5).toISOString();
+    refresh(){if(PREVIEW)return;const now=Date.now();if(now-lastFetch<15000)return;lastFetch=now;const since=new Date(now-864e5).toISOString();
       Promise.all([sb(q),sb(q+'&created_at=gte.'+encodeURIComponent(since))]).then(([a,t])=>{all=a.map(r=>[r.initials,r.score]);today=t.map(r=>[r.initials,r.score]);live=true;}).catch(()=>{live=false;});},
     qualifies(s){const t=pad8(today);return s>0&&(t.length<8||s>t[7][1]);},
     submit(n,s,w){today=ins(today,n,s);all=ins(all,n,s);
@@ -904,7 +905,10 @@ const homeEl=document.getElementById('home'),creditEl=document.getElementById('c
 let last=performance.now(),acc=0;
 function frame(now){acc+=Math.min(120,now-last);last=now;while(acc>=1000/60){update();acc-=1000/60;}render();requestAnimationFrame(frame);}
 function hofFit(){const vw=innerWidth,vh=innerHeight,s=Math.min(vw/222,vh/186);Object.assign(cv.style,{width:304*s+'px',height:248*s+'px',left:(vw/2-155*s)+'px',top:(vh/2-141*s)+'px',right:'auto',bottom:'auto'});}
-function start(){attractInit();if(HOFV){hofFit();addEventListener('resize',hofFit);}else cv.focus({preventScroll:true});requestAnimationFrame(frame);}
+function start(){attractInit();if(HOFV){hofFit();addEventListener('resize',hofFit);}else if(PREVIEW){cv.tabIndex=-1;}else cv.focus({preventScroll:true});
+  // Preview: honour reduced motion by drawing one still frame instead of animating.
+  if(PREVIEW&&matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<240;i++)update();render();return;}
+  requestAnimationFrame(frame);}
 start();
 </script>
 
