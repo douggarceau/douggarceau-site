@@ -68,3 +68,11 @@ nav.site a:focus-visible,a:focus-visible,button:focus-visible,input:focus-visibl
 .gap{height:18px}
 button.share{background:none;border:1px solid #6f87a3;color:#fff;border-radius:6px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer}
 .tablewrap{overflow-x:auto}
+
+/* architecture diagrams */
+.archfig{margin:1.2em 0 .5em;background:#0C1830;border:1px solid #13294A;border-radius:6px;padding:16px 14px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+.archfig svg.arch{display:block;width:100%;height:auto}
+.archfig figcaption{margin:10px 2px 0;font-size:.86em;line-height:1.45;color:#C9CED6}
+.legend{font:500 .74em/1.6 'JetBrains Mono',ui-monospace,Menlo,monospace;color:var(--muted);margin:0 0 1.4em}
+.lg{display:inline-block;width:14px;height:9px;border:1.3px solid #8F9AAB;border-radius:2px;margin:0 5px 0 12px;vertical-align:-1px;background:#13294A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lg:first-child{margin-left:0}.lg.ext{border-style:dashed}.lg.store{border-color:#E8B820;border-radius:4px}.lg.out{border-color:#B5123A}
