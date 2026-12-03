@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../site.css"></head><body class="case">
 <nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical breakdown · Built; search-only mode</div>
+<div class="kind">Technical breakdown · Live interface; live search being switched on</div>
 <h1>Finder</h1>
 <p class="sub">A nationwide classifieds search that never scrapes a site: it queries a licensed web-search index across 412 regional markets at once, then filters, deduplicates and prices what comes back.</p>
 <div class="by">A builder who wanted one search across every regional classifieds market in the country, and set the rule that made it lawful: no scraping, only a licensed search index.</div>
@@ -16,7 +16,7 @@
 <main>
 <p class="lede">Classifieds are split into hundreds of regional sites, so finding a vintage snare drum anywhere in the country means searching them one by one. Finder searches them all at once without touching them: it asks a licensed web-search index for posts from the markets a buyer picks, then cleans up the results. The builder's rule, never scrape and never fetch the classifieds site, shaped the whole design.</p>
 <div class="figs"><div><b>412</b><span>regional market centers, 50 states and DC</span></div><div><b>0</b><span>requests to the classifieds site itself</span></div><div><b>1 vs 24</b><span>index requests for a New England vs national search</span></div><div><b>30</b><span>index calls per day, shared cap</span></div><div><b>5 + 25</b><span>unit tests plus a 25-assertion check script in the back end</span></div><div><b>8</b><span>earlier sightings needed for a price label</span></div></div>
-<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder; problem, compliance rule, architecture and scope</p></div><div><p class="lbl">Work type</p><p>Serverless search back end and web front end</p></div><div><p class="lbl">Maturity</p><p>Built and tested; running in search-only mode under the current API plan</p></div></div><div class="gap"></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder; problem, compliance rule, architecture and scope</p></div><div><p class="lbl">Work type</p><p>Serverless search back end and web front end</p></div><div><p class="lbl">Stage</p><p>Live interface; live search being switched on; built and tested, in search-only mode (results shown, not stored) under the current API plan</p></div></div><div class="gap"></div>
 <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Interface</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
 
 <h2 id="design">Architecture and engineering</h2>

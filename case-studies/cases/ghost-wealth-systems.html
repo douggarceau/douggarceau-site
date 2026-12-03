@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../site.css"></head><body class="case">
 <nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical breakdown · Public desk live</div>
+<div class="kind">Technical breakdown · Live: public market desk; owner terminal private</div>
 <h1>Ghost Wealth Systems</h1>
 <p class="sub">A financial terminal in two isolated builds: a private owner terminal, and a public world market desk of markets, official releases, filings and news, where every figure carries its source and its date.</p>
 <div class="by">A builder who wanted a market desk that shows only what its sources actually published, and labels a missing number as missing instead of filling it in.</div>
@@ -16,7 +16,7 @@
 <main>
 <p class="lede">Ghost is a financial terminal. Its public part, the World Market Desk, gathers official economic releases, central-bank announcements, energy and agriculture reports, filings and attributed news into one page, organized by country, market, sector and topic. Its tagline sets the rule: original sources, clear timestamps. The desk says plainly what it is not: not a complete commercial newswire, not a live exchange-price terminal, and not a place to trade.</p>
 <div class="figs"><div><b>2</b><span>isolated builds: private terminal and public desk</span></div><div><b>About 158</b><span>automated tests in the source (unit and browser)</span></div><div><b>251</b><span>entries in the country explorer</span></div><div><b>24</b><span>sources tracked on the desk's status counter</span></div><div><b>10</b><span>market measures in the market readout</span></div><div><b>5</b><span>minutes between refreshes while the tab is visible</span></div></div>
-<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; product scope and sourcing rules</p></div><div><p class="lbl">Work type</p><p>Web application: data gathering, source attribution, edge deployment</p></div><div><p class="lbl">Maturity</p><p>Public desk live; owner terminal private; test count repository-reported</p></div></div><div class="gap"></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Designed and built; product scope and sourcing rules</p></div><div><p class="lbl">Work type</p><p>Web application: data gathering, source attribution, edge deployment</p></div><div><p class="lbl">Stage</p><p>Live: public market desk; owner terminal private; owner terminal private; test count repository-reported</p></div></div><div class="gap"></div>
 <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Data sources seen on the desk</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
 
 <h2 id="design">Architecture and engineering</h2>
@@ -33,7 +33,7 @@
 </ul>
 
 <h3>Stack</h3>
-<p>Node.js 22; esbuild; Cloudflare Workers (workerd); tests in three layers, unit, browser (Playwright) and native workerd runtime checks, run in GitHub Actions: about 158 in the current source.</p>
+<p>Node.js 22; esbuild; Cloudflare Workers (workerd); tests in three layers, unit, browser (Playwright) and native workerd runtime checks, run in hosted CI: about 158 in the current source.</p>
 
 <h3>Five kinds of timestamp</h3>
 <p>Most market pages carry one timestamp, usually when the page last looked. The desk carries up to five, and never substitutes one for another:</p>
@@ -105,7 +105,7 @@
 <p>Market pages are full of numbers with no date and headlines with no origin. The constraints here were the opposite: use public data only; keep each item tied to the organization that published it; show when a figure was observed or a report published, not just when the desk last looked; and when a price or feed is not available, say so rather than show a placeholder that looks real. A second constraint was separation. The project also has a private owner terminal, and nothing from it, code or keys, may reach the public desk.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
-<p>The project reports a test suite of unit tests, browser tests (Playwright) and native workerd runtime checks, run in GitHub Actions, about 158 tests in the current source (about 108 unit and about 50 browser tests), counted on December 3 but not re-run for this study. The build guard also checks that private paths return 404 on the public Worker and that a forged identity header gets no membership.</p>
+<p>The project reports a test suite of unit tests, browser tests (Playwright) and native workerd runtime checks, run in hosted CI, about 158 tests in the current source (about 108 unit and about 50 browser tests), counted on December 3 but not re-run for this study. The build guard also checks that private paths return 404 on the public Worker and that a forged identity header gets no membership.</p>
 <p>The live desk was read on December 3, 2026. It loaded with its title, navigation, section headings, filters and its stated limits: not a complete commercial newswire or a live exchange-price terminal, no fabricated quotes or price charts, no trade execution and no personalized investment recommendations. The reader used for this study does not run page scripts, so the live counters and data panels appeared as loading states and dashes. The populated panels described above come from the screenshots in the project's home-page entry, whose on-screen check times fall on December 1, 2026; those screenshots show, for example, 20 of 24 sources available and each readout figure with its observation and comparison dates.</p>
 
 <h2 id="status">Current status and limitations</h2>

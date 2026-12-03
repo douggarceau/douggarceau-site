@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../site.css"></head><body class="case">
 <nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical breakdown · Working tool; private source</div>
+<div class="kind">Technical breakdown · Built: private source</div>
 <h1>Shared Local News Publishing Code</h1>
 <p class="sub">One source for the code four publications share, with each edition's differences written down as exact, checked replacements, and a read-only check that reports drift.</p>
 <div class="by">A builder who chose to put four publications on one template without merging them into one site, and kept each edition's differences explicit.</div>
@@ -16,7 +16,7 @@
 <main>
 <p class="lede">Four news publications share one design. Rather than merge them into one site, where one bad change could take all four down, each keeps its own repository, and a small tool builds their shared files from a single source. Every difference an edition needs is written down as an exact replacement that must match the shared text in exactly one place. A read-only check reports which sites have drifted.</p>
 <div class="figs"><div><b>4</b><span>publications kept in separate repositories</span></div><div><b>12</b><span>shared files per site</span></div><div><b>48 of 48</b><span>files matching at the Nov 21, 2026 baseline</span></div><div><b>28 of 48</b><span>matching when re-checked Dec 3, 2026</span></div><div><b>1</b><span>match required for every site-specific change</span></div><div><b>0</b><span>files changed by the check</span></div></div>
-<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Owner; design and policy decisions</p></div><div><p class="lbl">Work type</p><p>Shared-code maintenance tool and drift check</p></div><div><p class="lbl">Maturity</p><p>Working tool in a private repository; current drift not yet reconciled</p></div></div><div class="gap"></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Owner; design and policy decisions</p></div><div><p class="lbl">Work type</p><p>Shared-code maintenance tool and drift check</p></div><div><p class="lbl">Stage</p><p>Built: private source; working tool, current drift not yet reconciled</p></div></div><div class="gap"></div>
 <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Covered files and rules</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
 
 <h2 id="design">Architecture and engineering</h2>

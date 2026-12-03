@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../site.css"></head><body class="case">
 <nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical breakdown · Version 0.1 prototype</div>
+<div class="kind">Technical breakdown · Built: prototype; sample report public</div>
 <h1>AI Sentry</h1>
 <p class="sub">A read-only scanner that inventories the AI on a computer (apps, browser extensions, agent tool servers, exposed keys, documents with hidden prompt-injection text and local model servers) and reports the risk in plain language.</p>
 <div class="by">A builder who saw a gap, people running AI agents with access to their files and keys and no inventory of it, and designed a scanner that reports without touching anything.</div>
@@ -16,7 +16,7 @@
 <main>
 <p class="lede">AI assistants now run with the power to read files, run commands and send email, and the keys that pay for them often sit in plain-text files. AI Sentry is a scanner that answers one question for a computer's owner: what AI is on this machine, and what can it get at? It reads, never changes, and sends nothing anywhere. The result is a red, yellow and green report.</p>
 <div class="figs"><div><b>6</b><span>scan modules</span></div><div><b>0</b><span>bytes sent over the network</span></div><div><b>3</b><span>risk frameworks each finding maps to</span></div><div><b>2 + 1</b><span>critical and warning findings in the sample run</span></div><div><b>1</b><span>self-contained script, standard library only</span></div><div><b>v0.1</b><span>macOS-first prototype</span></div></div>
-<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder; problem definition, architecture and design</p></div><div><p class="lbl">Work type</p><p>Defensive security utility; local scanning; report design</p></div><div><p class="lbl">Maturity</p><p>Prototype; scanner logic exercised on synthetic data, accuracy not validated</p></div></div><div class="gap"></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder; problem definition, architecture and design</p></div><div><p class="lbl">Work type</p><p>Defensive security utility; local scanning; report design</p></div><div><p class="lbl">Stage</p><p>Built: prototype; scanner logic exercised on synthetic data, accuracy not validated; sample report public</p></div></div><div class="gap"></div>
 <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Sample run findings</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
 
 <h2 id="design">Architecture and engineering</h2>
