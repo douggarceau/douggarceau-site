@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Controls Tech: the Tech &amp; AI Power Map · Technical case study</title>
+<meta name="description" content="A single-file network map of AI and Big Tech: 140 companies, funds and governments joined by 420 ownership, money and supply links, with contracts and agency ties around them.">
+<meta property="og:title" content="Who Controls Tech: the Tech &amp; AI Power Map · Technical case study"><meta property="og:description" content="A single-file network map of AI and Big Tech: 140 companies, funds and governments joined by 420 ownership, money and supply links, with contracts and agency ties around them."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Live</div>
+<h1>Who Controls Tech: the Tech &amp; AI Power Map</h1>
+<p class="sub">A network map of who owns, funds and supplies whom in AI and Big Tech, with government contracts, military and intelligence ties and company files, built as one self-contained web page with its data embedded.</p>
+<div class="by">A builder who wanted the question "who really controls AI" answered as a graph you can query, not a list, with confirmed, reported and unverified facts kept apart.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="power-map.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">The Power Map treats the AI industry as a network: 140 companies, funds and governments joined by 420 documented ownership stakes, investments and chip, cloud or supply deals. Around that graph sit company files, government contracts, military and intelligence ties, market data and research papers, all embedded in one roughly 2 MB web page with a terminal-style interface and no server behind it.</p>
+<div class="figs"><div><b>140</b><span>companies, funds and governments mapped</span></div><div><b>420</b><span>ownership, money and supply links</span></div><div><b>309</b><span>government awards, each with a source link</span></div><div><b>232</b><span>military and intelligence agency ties</span></div><div><b>17</b><span>screens in one self-contained page</span></div><div><b>9</b><span>spreadsheet (CSV) exports</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; research scope, data model and interface</p></div><div><p class="lbl">Work type</p><p>Data visualization: graph data, network analysis, single-file web app</p></div><div><p class="lbl">Maturity</p><p>Live on the web; source and data inspected for this study; not observed running</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Embedded datasets</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>Power in AI is scattered across filings, press releases, contract databases and news reports. A ranked list of companies hides what matters: who owns whom, whose investment comes back as purchases, and which single supplier everyone depends on. The constraints: no backend, so the dataset travels with the page; usable on a phone; reported and unverified facts labeled as such; contract ceilings marked as ceilings, not money spent; and, in the page's own words, a tie is a fact, not an accusation.</p>
+
+<h2 id="design">Design and implementation</h2>
+<p>The page is one HTML file with no libraries: about 105,000 characters of styling and a single script of about 1.83 million characters, roughly 1.3 million of them embedded data. Network views are inline SVG. Sound plays through the Web Audio interface from 15 MP3 files in the project's <code>snd</code> folder, loaded on first use.</p>
+<h3>The data model</h3>
+<p>Each entity has a sector (chips 27, Big Tech and cloud 21, AI labs 14, apps, robots and defense 41, China 17, money and power 20), a value tier from Apex ($3 trillion and up, 4 entities) to Kingmakers and rising (funds, governments and startups under $20 billion, 46), leaders and a description. Each link is four fields: from, to, kind and a plain-English label, such as Microsoft to OpenAI, ownership, "~27% stake". The kinds are ownership (24), money (187) and supply deals (209), drawn from investor to company and seller to buyer. A core of 62 entities and 105 links is merged at load time with an expansion of 78 entities and 325 links; the merge rejects unknown ids, self-links, unknown kinds and repeats, and dropped 10 duplicates.</p>
+<h3>Computed measures</h3>
+<p>The power ranking is betweenness centrality (Brandes' algorithm) on the undirected graph, scaled so the top entity scores 100: Nvidia 100, OpenAI 35, Anthropic 29, the U.S. Government 28, TSMC 23. Net capital flow is dollars sent out minus dollars received, where a link's dollars are the first figure in its label. The stress test removes one entity and lists every counterparty hit, the documented dollars exposed and a second ring of knock-on firms.</p>
+<h3>Worked example: knocking out ASML</h3>
+<p>The stress test walks every link touching the removed company and names the impact from the other side: a buyer's supply is cut, a seller's revenue is at risk, a recipient loses its funding, a parent's equity is wiped. Removing ASML, the only maker of EUV chipmaking machines, hits six counterparties: five chipmakers lose their supplier (TSMC, Intel, Rapidus, and Samsung and SK Hynix on links marked unverified) and Mistral loses a major shareholder. None of those links carries a dollar figure, so documented exposure is zero. The second ring then follows supply forward to everyone who buys from those chipmakers: 14 more companies, including Nvidia, Apple, AMD, Broadcom, Alphabet, Microsoft and Amazon. The dollar total says ASML barely matters; the network says much of the industry stands on it. That is why the map reports both. Run on OpenAI, the same test finds 37 direct counterparties and $728 billion exposed.</p>
+<h3>The screens</h3>
+<p>A skippable power-on gate opens onto 17 screens: a home terminal with search and a connection web, company files with a link radar, a full tier-by-sector board, stress tests and rankings, defense and intelligence ties, contracts, agencies, surveillance, people, hiring, stock data, policy, news, a research archive, a field manual and Ask AI. Ask AI answers from the page's own data through 14 lookup tools and is told to look up every fact and cite sources; it runs only when the page is opened inside Claude. Nine CSV exports save as files there and copy to the clipboard elsewhere.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>Running the page's own merge code on its data yields exactly 140 entities and 420 links, matching the published counts, and no link points at a missing entity. 139 entities form one connected network; Baidu has no links. Nvidia has the most links (67), then OpenAI (37) and Anthropic (31). The page's ranking, flow and stress-test functions, run on the same data, gave the results above, with $2.94 trillion in counted dollars across all links. Sourcing is strongest outside the graph: all 309 government awards and 231 of 232 agency ties carry their own source link, and 131 of the 132 company files carry caveat notes (362 in all) on fields that are estimates or unconfirmed. In the graph, 64 link labels are marked unverified and 17 reported.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>Live at douggarceau.com/power-map. The data is dated October 15, 2026; the page says it refreshes every Monday, but the copy inspected on December 3 still carries October dates. Graph links have no per-link source, though in-app text says every fact links to one; the home page's technical note says so plainly. The dollar math reads the first figure in a label, which can be a headline deal size rather than money moved: three links to Stripe each mention a $159 billion tender offer, so net flow shows Stripe receiving $477 billion. Only 147 of 420 links carry a counted figure. Some copy lags the data: an Intel label still says "105 links" and the on-page guide says about 120 companies. A membership preview is coded in, but all content starts unlocked and payments are not live. The page was not observed running for this study.</p>
+
+
+<h2 id="appendix-a">Appendix A · Embedded datasets</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Dataset</th><th>Records</th><th>What it holds</th></tr></thead><tbody>
+<tr><td>Entities and links</td><td>140 / 420</td><td>The network: sector, tier, value; from, to, kind, label</td></tr>
+<tr><td>Company files</td><td>132</td><td>Executives, board, owners, risks, news, caveats</td></tr>
+<tr><td>Deep research files</td><td>36</td><td>Bull and bear case, control, supply chain, legal, unknowns</td></tr>
+<tr><td>Government awards</td><td>309</td><td>27 governments; program, amount and type, date, source</td></tr>
+<tr><td>Agency ties</td><td>232</td><td>36 agencies; contracts, partnerships, personnel</td></tr>
+<tr><td>Defense file</td><td>47 / 35 / 40</td><td>Revolving-door people, programs, tech-defense deals</td></tr>
+<tr><td>Market, hiring, contacts</td><td>128 / 30 / 52</td><td>Investment snapshots, hiring records, official channels</td></tr>
+<tr><td>Research papers</td><td>8</td><td>Compute economics, circular financing, power, export controls and more</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Source inspected on December 3, 2026: power-map/index.html (1,999,900 bytes), the 15 MP3 files in power-map/snd and the project's entry on the douggarceau.com home page. The data declarations and the page's own merge code were evaluated in Node.js 22 to count entities, links, sectors, tiers and kinds; the ranking, flow and stress-test functions were copied unchanged and run on the same data. Source coverage counts records whose source field begins with http. The page was not opened in a browser (none was available in the review environment), and Ask AI was not exercised.</p>
+
+</main>
+<footer>Who Controls Tech: the Tech &amp; AI Power Map · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

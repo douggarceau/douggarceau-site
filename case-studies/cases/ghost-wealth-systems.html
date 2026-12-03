@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost Wealth Systems · Technical case study</title>
+<meta name="description" content="A financial terminal whose public part is a world market desk built on official releases, filings and attributed news, with clear dates and nothing invented.">
+<meta property="og:title" content="Ghost Wealth Systems · Technical case study"><meta property="og:description" content="A financial terminal whose public part is a world market desk built on official releases, filings and attributed news, with clear dates and nothing invented."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Public desk live</div>
+<h1>Ghost Wealth Systems</h1>
+<p class="sub">A financial terminal in two isolated builds: a private owner terminal, and a public world market desk of markets, official releases, filings and news, where every figure carries its source and its date.</p>
+<div class="by">A builder who wanted a market desk that shows only what its sources actually published, and labels a missing number as missing instead of filling it in.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="ghost-wealth-systems.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">Ghost is a financial terminal. Its public part, the World Market Desk, gathers official economic releases, central-bank announcements, energy and agriculture reports, filings and attributed news into one page, organized by country, market, sector and topic. Its tagline sets the rule: original sources, clear timestamps. The desk says plainly what it is not: not a complete commercial newswire, not a live exchange-price terminal, and not a place to trade.</p>
+<div class="figs"><div><b>2</b><span>isolated builds: private terminal and public desk</span></div><div><b>129</b><span>automated checks at the time of writing</span></div><div><b>251</b><span>entries in the country explorer</span></div><div><b>24</b><span>sources tracked on the desk's status counter</span></div><div><b>10</b><span>market measures in the market readout</span></div><div><b>5</b><span>minutes between refreshes while the tab is visible</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; product scope and sourcing rules</p></div><div><p class="lbl">Work type</p><p>Web application: data gathering, source attribution, edge deployment</p></div><div><p class="lbl">Maturity</p><p>Public desk live; owner terminal private; test count repository-reported</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Data sources seen on the desk</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>Market pages are full of numbers with no date and headlines with no origin. The constraints here were the opposite: use public data only; keep each item tied to the organization that published it; show when a figure was observed or a report published, not just when the desk last looked; and when a price or feed is not available, say so rather than show a placeholder that looks real. A second constraint was separation. The project also has a private owner terminal, and nothing from it, code or keys, may reach the public desk.</p>
+
+<h2 id="design">Design and implementation</h2>
+<p>Ghost is a Node.js 22 application with two isolated builds, a private owner terminal and the public market desk. Both are bundled with esbuild and deployed to Cloudflare Workers (the workerd runtime). A build guard refuses to ship private code or keys in the public bundle. The private terminal sits behind a sign-in, with signed session cookies and hardened security headers; the sign-in method depends on where it is deployed. The rest of this study covers the public desk only.</p>
+<h3>What the public desk contains</h3>
+<ul>
+<li><b>Global news tape and news list:</b> a scrolling tape of recent releases with a pause control, and a filterable list of market news and releases by region, country, market, sector, topic, time window (24 hours to 90 days) and order.</li>
+<li><b>Quick desks and market explorer:</b> one-click desks for the U.S., Europe, oil, wheat, gold, rates and digital assets, and an explorer of nine markets (economy and policy, equities, bonds and credit, currencies, commodities, digital assets, trade and supply chains, property and infrastructure, country and political risk) that open into sectors and topics.</li>
+<li><b>Country and market explorer:</b> 250 countries, territories and market economies plus the euro area, grouped into eight regions, with a copyable link for each country.</li>
+<li><b>Market readout:</b> ten measures across Treasuries, currencies, overnight funding, oil inventories and crypto, each with its observation date, the date it is compared with, and a link to its source.</li>
+<li><b>Investment workbench:</b> a comparison of stocks, funds and crypto by figures such as annual fee, cost per $10,000 a year, 30-day SEC yield and duration, with an export button and a watchlist kept in the visitor's own browser. Fund figures are labeled as issuer-dated snapshots, and a figure the desk has not verified reads "Not verified / not applicable".</li>
+<li><b>Research shortcuts, upcoming items and source status:</b> links to official data pages for the selected market, scheduled items kept apart from published news, and a status panel that names cached or unavailable sources.</li>
+</ul>
+<h3>Worked example: how one release is dated and attributed</h3>
+<p>Take a statistical release as it appears in the news list. The item opens with its source by name (for example, Statistics Canada) and the publication time in New York time. Below the headline it carries a link to the original source, a short "reading lens" line on how to read that kind of report, and topic tags assigned from the publisher's scope and headline keywords. The list itself carries a status line giving when the desk last checked and how many sources had cached, older or unavailable releases. Where an item was found through GDELT news discovery, the desk notes that GDELT dates mark first observation, not publication; first-indexed times are labeled separately from publication dates, and sources that give only a date are labeled as date-only. The same discipline applies to prices: an unavailable price stays labeled unavailable, and news keeps its original publication date.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>The project reports a test suite of unit tests, browser tests (Playwright) and native workerd runtime checks, run in GitHub Actions, at 129 checks at the time of writing. That count comes from the project's own summary: the source repository is private, and the suite was not re-run for this study. The private build guard and the private terminal's sign-in were likewise not inspected.</p>
+<p>The live desk was read on December 3, 2026. It loaded with its title, navigation, section headings, filters and its stated limits: not a complete commercial newswire or a live exchange-price terminal, no fabricated quotes or price charts, no trade execution and no personalized investment recommendations. The reader used for this study does not run page scripts, so the live counters and data panels appeared as loading states and dashes. The populated panels described above come from the screenshots in the project's home-page entry, whose on-screen check times fall on December 1, 2026; those screenshots show, for example, 20 of 24 sources available and each readout figure with its observation and comparison dates.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>The public desk is live. The owner terminal is a separate private build and is not open to reviewers. By its own description the desk is not a complete newswire and not a live price feed: figures are snapshots with dates, some sources are cached or unavailable at any given time, and fund figures are issuer-dated. Topic labels come from publisher scope and headline keywords, so they can miss. The desk shows three planned ways in, Public, Member and Executive; enrollment in the paid tiers opens after billing is set up. Nothing on the desk places trades or gives investment advice, and this study makes no market claims.</p>
+
+
+<h2 id="appendix-a">Appendix A · Data sources seen on the desk</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Source</th><th>What it supplies</th><th>Where it was seen</th></tr></thead><tbody>
+<tr><td>Coinbase Exchange</td><td>Crypto snapshots with a 24-hour range</td><td>Home-page entry; readout screenshot</td></tr>
+<tr><td>Federal Reserve</td><td>Releases; overnight funding rate (Federal Reserve Bank of New York)</td><td>Home-page entry; readout screenshot</td></tr>
+<tr><td>BLS and BEA</td><td>U.S. labor and economic releases</td><td>Home-page entry; news tape screenshot (BEA)</td></tr>
+<tr><td>SEC EDGAR</td><td>Company filings</td><td>Home-page entry</td></tr>
+<tr><td>European Central Bank</td><td>Euro reference exchange rates; policy decisions</td><td>Readout and releases screenshots</td></tr>
+<tr><td>U.S. Energy Information Administration</td><td>Oil inventories; energy reports</td><td>Readout and releases screenshots</td></tr>
+<tr><td>Statistics Canada, Bank of Japan</td><td>Official releases and speeches</td><td>Releases and news tape screenshots</td></tr>
+<tr><td>USDA, USDA ERS, FAO, USGS, U.S. Treasury</td><td>Research shortcut pages: crops, food prices, minerals, Treasury rates</td><td>Releases screenshot</td></tr>
+<tr><td>GDELT</td><td>News discovery; dates mark first observation</td><td>Live desk, December 3, 2026</td></tr>
+<tr><td>Publisher news feeds</td><td>Attributed headlines with original dates</td><td>Home-page entry; live desk</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Inspected on December 3, 2026: the project's entry on the douggarceau.com home page, including its technical details list and its seven screenshots of the public desk; and the live public desk at ghost-markets.douggarceau.chatgpt.site, read twice as converted page text. The reader does not run scripts, so live figures did not populate, and the review environment's network did not allow a direct download, so the desk's scripts and data endpoints were not inspected. The source repository and the private owner terminal are private and were not reviewed; the 129-check count is repository-reported. No figures from the screenshots other than counts and labels are reported here.</p>
+
+</main>
+<footer>Ghost Wealth Systems · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

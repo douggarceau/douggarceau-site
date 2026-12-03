@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enclave · Technical case study</title>
+<meta name="description" content="A private research workspace whose live radar pulls new papers, trials, preprints and federal grants on a rare cancer from four public sources every morning.">
+<meta property="og:title" content="Enclave · Technical case study"><meta property="og:description" content="A private research workspace whose live radar pulls new papers, trials, preprints and federal grants on a rare cancer from four public sources every morning."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Live radar, member area in progress</div>
+<h1>Enclave</h1>
+<p class="sub">A private research workspace with a live daily radar on one rare cancer: new papers, trials, preprints and federal grants, pulled from four public sources every morning.</p>
+<div class="by">A builder who wanted researchers to open one page each morning and see what changed in their field, every item linked to its source.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="enclave.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">Research on atypical teratoid/rhabdoid tumor (AT/RT), a rare pediatric brain tumor, is scattered across journals, preprint servers, trial registries and grant databases. Enclave gathers all four into one radar. A scheduled job queries the sources every morning, strict filters keep only work about the tumor in the brain, and the results are committed as data files that a static page reads. The member area is being moved to a new back end and is not open yet.</p>
+<div class="figs"><div><b>4</b><span>public research sources queried each morning</span></div><div><b>42</b><span>peer-reviewed papers in the December 3 feed</span></div><div><b>44</b><span>active trials tracked, 9 rhabdoid-specific</span></div><div><b>14</b><span>preprints and federal grants in the same run</span></div><div><b>65</b><span>dated items on the radar on December 3</span></div><div><b>49</b><span>topic filters in 10 categories</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; scope, sources and inclusion rules</p></div><div><p class="lbl">Work type</p><p>Scheduled data pipeline and static web app</p></div><div><p class="lbl">Maturity</p><p>Public radar live and refreshing daily; member area not open</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Feed inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>A search for "rhabdoid" returns mostly noise: case reports, letters, rhabdoid tumors of the kidney and soft tissue, and other tumors described as having "rhabdoid features." The constraints: public sources only, every item linked to where it came from, no server to run, and a page that still shows something sensible when a source is down.</p>
+
+<h2 id="design">Design and implementation</h2>
+<p>Four short Python scripts query the sources and write JSON. A GitHub Actions workflow runs them daily and commits the results. One static HTML page on GitHub Pages loads those files and builds every view in the browser with plain JavaScript.</p>
+<h3>Worked example: one paper's path to the radar</h3>
+<p>On December 3 the newest radar item was a November 30 paper in <i>Neuro-Oncology</i> on relapsed or refractory AT/RT. The PubMed script asked NCBI for English-language papers with abstracts since 2020 whose titles name rhabdoid, atypical teratoid, SMARCB1, INI1 or hSNF5, excluding case reports, letters, editorials, preprints and retractions, and took the newest 120. Title filters then removed single-patient reports, other tumor types and rhabdoid tumors outside the brain. This title names AT/RT, so it passed outright; a title that does not name the brain triggers a second request for the abstract, and the paper stays only if the abstract is about AT/RT or the central nervous system. Before committing, the workflow checks that the new file holds at least 10 papers; otherwise yesterday's file stays. The page then shows the paper with its journal, authors, study type, PubMed and full-text links, and a Cite button.</p>
+<h3>The other feeds and the radar</h3>
+<p>Trials come from the ClinicalTrials.gov API, filtered to the brain and sorted into four working-group categories by their listed interventions. Preprints come from Europe PMC (past year), grants from NIH RePORTER (one entry per core project). The radar merges all four into one dated list, filtered by time window, source and 49 topics. Other tabs show open trials, funded grants, and a curated drug pipeline and research priorities, each tied to a PubMed paper.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>All three data files carry timestamps of 12:34 to 12:35 UTC on December 3, 2026, matching the bot's commit "Daily research refresh 2026-12-03." The page embeds a fallback snapshot from October 3 with 41 papers, 44 trials, 8 preprints and 3 grants; the December files hold 42, 44, 10 and 4, so the feeds moved between the two dates. The filters are strict: PubMed reported 404 matching records since 2020, and of the newest 120 examined, 42 survived, from 31 journals. On December 3 the radar held 13 items in its default 90-day window and 42 in the past year. How many relevant papers the filters miss has not been measured.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>The public radar is live and refreshes daily. The member area (sign-in, profiles, groups, discussions, meetings, messages) is being moved to a Supabase back end and is not open; the public site runs in view-only mode. The run history is unknown, because the clone holds a single commit. A failed feed is replaced silently by yesterday's, and the "Refreshed" stamp shows the newest of the three feed dates, so one stale feed would not show. The page footer still describes trials as an October 3 snapshot, the curated pipeline was last verified October 3, and the repository has no automated tests. The repository and live page still carry an earlier working name.</p>
+
+
+<h2 id="appendix-a">Appendix A · Feed inventory</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Feed</th><th>Source</th><th>Kept Dec 3</th><th>Minimum to replace</th></tr></thead><tbody>
+<tr><td>Peer-reviewed papers</td><td>PubMed</td><td>42 (cap 60)</td><td>10</td></tr>
+<tr><td>Active trials</td><td>ClinicalTrials.gov</td><td>44</td><td>5</td></tr>
+<tr><td>Preprints</td><td>Europe PMC</td><td>10 (cap 40)</td><td rowspan="2">3 combined</td></tr>
+<tr><td>Federal grants</td><td>NIH RePORTER</td><td>4 (cap 40)</td></tr>
+<tr><td>Drug pipeline, priorities</td><td>Curated in the page</td><td>15 agents, 6 priorities</td><td>Not refreshed</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Based on a single-commit clone of the repository as of December 3, 2026: the README, refresh workflow, four Python scripts, three data files and the page's code. Counts were read from the data files with a short Python script; radar counts apply the page's own date-window rule with December 3 as the current date. The live address was fetched once without running scripts and served the page. The page was not run in a browser, and the scripts were not run against the live sources.</p>
+
+</main>
+<footer>Enclave · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>
