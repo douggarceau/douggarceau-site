@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Guitar Doug Report · Technical case study</title>
+<meta name="description" content="A Seattle club-music publication run from a written, dated list of real rooms, with a rule that gives small venues equal space.">
+<meta property="og:title" content="The Guitar Doug Report · Technical case study"><meta property="og:description" content="A Seattle club-music publication run from a written, dated list of real rooms, with a rule that gives small venues equal space."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Running daily</div>
+<h1>The Guitar Doug Report</h1>
+<p class="sub">A Seattle club-music publication whose beat is defined by a ranked list of real rooms, and whose newest rule makes small venues and dive bars share the page with the big halls.</p>
+<div class="by">A former Seattle music columnist who turned his knowledge of the city's rooms into a written source list and coverage rules that scheduled AI runs apply.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="guitar-doug-report.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">The Guitar Doug Report covers one thing: Seattle's club and music-venue scene, rock, punk and rockabilly first. Its editorial knowledge lives in a written source list that ranks real rooms by neighborhood, notes which ones have closed or stopped booking bands, and is re-checked by date. Scheduled AI runs report from it daily; a filter built into the page keeps off-beat items from ever reaching readers.</p>
+<div class="figs"><div><b>30</b><span>new stories, Nov 3 to Dec 2, 2026</span></div><div><b>21</b><span>first published by scheduled runs</span></div><div><b>16</b><span>days with a scheduled run (from Nov 16)</span></div><div><b>15</b><span>rooms on the ranked main venue list</span></div><div><b>3</b><span>stories per big-room story under the new rule</span></div><div><b>1</b><span>in-page filter that hides off-beat items</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder and editor; former Seattle rock columnist</p></div><div><p class="lbl">Work type</p><p>Beat-specific editorial automation</p></div><div><p class="lbl">Maturity</p><p>Running daily; new venue rule first applied Dec 3, 2026</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · How the source list is organized</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>Seattle music coverage gravitates to the largest halls, and generic event feeds are full of DJ nights, tribute acts and venues that closed years ago. The publication needed a beat narrow enough to be useful and a way to keep automated reporting inside it: club and venue news only; no electronic dance music, technology, business, politics or sports; venues confirmed open and booking the right kind of music before anything is listed.</p>
+
+<h2 id="contribution">The builder's contribution</h2>
+<p>The builder, who once wrote a Seattle rock column, wrote the rules and compiled the source list himself: five priority venues, ten more rock and punk rooms, small rooms by neighborhood with notes on which nights to skip, rooms in Tacoma and Everett still being verified, rooms that have closed, names that are bands rather than venues, and a list of dive bars to cover as places rather than as band listings. Each section carries the date it was last checked. On December 3, 2026 he added the rule that a big-room story must run alongside a small-room story and a dive-bar story.</p>
+
+<h2 id="ai">AI assistance</h2>
+<p>Scheduled AI sessions research and publish the daily stories within the source list; builder-directed AI sessions maintain the code and apply new rules. The builder supplies the scene knowledge and the judgment of which rooms matter.</p>
+
+<h2 id="design">Design and implementation</h2>
+<h3>Worked example: big room, small room, dive bar</h3>
+<p>The site already carried a story on Whitechapel's anniversary tour at Showbox SoDo, one of the large halls named in the rule. On December 3 a builder-directed session applied the new rule for the first time. It added a story on The Heels, a Seattle garage-punk band playing Slim's Last Chance, the first room on the priority list, with the show's listing and the bands' own pages as sources; and a story on the Mecca Cafe's holiday toy drive, a dive bar from the list, sourced to the organizer's page. A follow-up change filed the Mecca story under music so the page's own filter would show it.</p>
+<p>That last step shows the filter at work. A script at the very top of the page hides anything outside the beat (technology, DJ and dance-music items) even if it reaches the data files. The toy-drive story was first filed under a topic the filter hides; refiling it under music made it visible.</p>
+<h3>Daily runs</h3>
+<p>Scheduled runs read the rules file first, check the priority venues in order, confirm each show on the venue's own page or a show listing, and write stories as structured records with sources. They publish under the publication's name, and the share pages rebuild so each story previews as itself when posted.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>Scheduled story runs resumed on November 16, 2026 and ran on 16 days of the 30-day window from November 3. Of 30 new stories in the window, 21 were first published by scheduled runs and 9 by builder-directed sessions, which made changes on 8 days. The big-room rule was applied once, by a builder-directed session, on the day it was written.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>Whether scheduled runs apply the big-room rule on their own had not been observed when this study was written. Venue details carry check dates and go stale; several rooms are marked "check before listing." Rejected candidates are not logged. There are no readership figures.</p>
+
+
+<h2 id="appendix-a">Appendix A · How the source list is organized</h2>
+<ul>
+<li><b>Priority venues:</b> five rooms checked first for featured stories.</li>
+<li><b>More rock and punk rooms:</b> ten, each with neighborhood and calendar source, and notes such as "mostly electronic now: use only its rock nights."</li>
+<li><b>South Sound and North Sound:</b> Tacoma rooms verified December 2, 2026; Olympia and Everett partly verified.</li>
+<li><b>Small rooms by neighborhood:</b> with nights to skip (karaoke, tribute bands, DJs, open mic).</li>
+<li><b>Not booking bands now, closed, and not venues:</b> kept so runs do not list them by mistake.</li>
+<li><b>Dive bars:</b> places to cover for owner, staff and venue stories, not band listings.</li>
+</ul>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Counts come from the repository's commit history for November 3 to December 2, 2026, Eastern time. The worked example was traced through the December 3 commits and the published story records.</p>
+
+</main>
+<footer>The Guitar Doug Report · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

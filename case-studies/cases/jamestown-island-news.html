@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamestown Island News · Technical case study</title>
+<meta name="description" content="A one-island town publication with a strict locality rule, scheduled AI reporting and hourly marine data.">
+<meta property="og:title" content="Jamestown Island News · Technical case study"><meta property="og:description" content="A one-island town publication with a strict locality rule, scheduled AI reporting and hourly marine data."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Running daily</div>
+<h1>Jamestown Island News</h1>
+<p class="sub">A one-island publication whose scheduled AI runs publish only what they can prove belongs to Jamestown, Rhode Island, beside hourly marine data and a 1,320-event calendar.</p>
+<div class="by">A builder who defined a town publication's locality rule, its sources and its daily beats, and automated the reporting and data feeds around them.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="jamestown-island-news.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">Jamestown Island News covers one small island town in Narragansett Bay. Its central rule is simple and strict: an item runs only if a page the reporting run actually read shows it belongs to Jamestown, Rhode Island. Around that rule, scheduled AI runs write the day's stories, and plain scripts keep the marine forecast, jobs, calendar and town records current.</p>
+<div class="figs"><div><b>142</b><span>new stories, Nov 3 to Dec 2, 2026</span></div><div><b>106</b><span>first published by scheduled runs</span></div><div><b>1,320</b><span>calendar events from island sources</span></div><div><b>440</b><span>hourly marine-data runs (from Nov 12)</span></div><div><b>43</b><span>town projects and decisions tracked</span></div><div><b>36</b><span>practical news beats in rotation</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder, editor and director</p></div><div><p class="lbl">Work type</p><p>Local news automation, civic data, marine data feeds</p></div><div><p class="lbl">Maturity</p><p>Running daily at jamestownislandnews.com</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Sources and beats</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>Jamestown has one weekly paper and a town website, and practical information is scattered across dozens of official pages: council agendas, the library calendar, ferry schedules, beach passes, tide tables. The publication sets out to gather it in one place a resident or visitor can use daily. The constraints: the town shares its name with several others across the United States; the island's own paper must not be copied or cited; private residents must not be named in permits, property sales or zoning items; and everything must run on a fixed daily budget of AI searches.</p>
+
+<h2 id="contribution">The builder's contribution</h2>
+<p>The builder wrote the locality rule and the source list, and defined the daily shape of the publication: one local event, one place to eat or drink, and one practical island story drawn from a rotation of 36 beats, from trash pickup and harbor moorings to library museum passes and shellfish closures. He chose official sources for civic news, set the arts-and-community focus, and decided what the site will not carry. When a run strayed, as when a national movie story appeared on December 2, he had it removed the same morning and the rule restated.</p>
+
+<h2 id="ai">AI assistance</h2>
+<p>Scheduled AI sessions do the daily reporting: they search, read the source pages, write the stories and publish them. Interactive AI sessions directed by the builder built the site, the data tools and the town-government guide. The builder sets policy and reviews output.</p>
+
+<h2 id="design">Design and implementation</h2>
+<h3>Worked example: one morning run</h3>
+<p>As the morning run was configured on December 3, 2026: at 5:41 a.m. a scheduled run starts in a fresh cloud session and copies the site. It reads the current stories and the archive so it will not repeat a topic from the last 14 days. For the event story it picks a candidate from the calendar, then searches for the organizer's own page rather than trusting the calendar link. The page must show Jamestown, Rhode Island, the 02835 ZIP code or a known island address; a page for Jamestown, New York or North Carolina is rejected. Every date, time, place and price in the story must appear on a page the run read. The run writes the story as a structured record with a short headline, a one-sentence summary, the body, a list of sources, search titles and keywords, and an expiry date so the story leaves the front page after its event.</p>
+<p>Before publishing, the run checks that every script on the page still parses, that story addresses are unique, and that the new text contains none of the banned terms, including the island paper's web address. A failing story is dropped on its own; a broken page discards the run. The run commits under the publication's name, merges any newer changes, publishes, and rebuilds the share pages so the story previews correctly when posted to social media. It reports nothing on success; it posts one line only if publishing fails.</p>
+<h3>Data that needs no AI</h3>
+<ul>
+<li><b>Marine and weather:</b> every hour, a script collects buoy readings from NOAA's data buoy center, Coast Guard notices and the coastal waters forecast; tide predictions come from NOAA's tide stations.</li>
+<li><b>Calendar:</b> 1,320 events from island organizations, from the library and parks department to churches, galleries and studios. A clean-up merges an event listed twice by two sources, keeps the organizer's own listing, and drops listings with no source link.</li>
+<li><b>Jobs:</b> 738 public-sector listings from 88 employers, pulled each morning from official job boards. A separate check removes a listing only when its deadline has passed or the board says it no longer exists; anything uncertain stays.</li>
+<li><b>Town government guide:</b> 130 official contacts, 58 public bodies, 309 indexed meeting records and 43 tracked projects and decisions (see the government data case study).</li>
+</ul>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>From November 3 to December 2, 2026, scheduled story runs published on 28 of 30 days. Of 142 new stories, 106 were first published by scheduled runs and 36 by builder-directed sessions; builder-directed changes landed on 16 days. Workflow records from November 12, when the data jobs began, show 440 successful hourly marine runs and one cancelled, 20 successful job refreshes and 20 listing checks, and 286 successful share-page builds against two failures and one cancellation, each repaired by the next build. Readers can check any story's sources from its page.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>The publication runs daily. Candidate items the runs reject are not logged, so the locality rule's catch rate is unmeasured. The corrections log held no entries in the window even though at least one story was taken down, so corrections are not yet recorded consistently. Readership is low and unmeasured in this study.</p>
+
+
+<h2 id="appendix-a">Appendix A · Sources and beats</h2>
+<p><b>Calendar sources with the most events:</b> a yoga studio, the parks and recreation department, a church, the public library, two galleries. <b>Practical beats (36):</b> town council and town hall, library, churches, recreation and senior centers, yacht club and golf course, Fort Getty and East Ferry, trash and recycling, roads and bridges, storms and outages, water notices, schools, shops and restaurants, markets, harbor, beach and park passes, fire department, tides and sunset, parking, pharmacy and urgent care hours, gas prices, pets, library museum passes, tax deadlines, fishing, public restrooms, Wi-Fi and cell coverage, building permits, property sales, zoning, planning, town jobs, bids and contracts, shellfish and water testing, harbor commission, wildlife, library new arrivals.</p>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Story counts were taken from every version of the page in the window; each story address was counted once and credited to the identity that first added it. Workflow figures come from GitHub's run records for this repository, November 12 to December 2, 2026.</p>
+
+</main>
+<footer>Jamestown Island News · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

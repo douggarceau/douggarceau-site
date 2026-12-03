@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finder · Technical case study</title>
+<meta name="description" content="A nationwide classifieds search that queries a licensed search index across 412 markets instead of scraping.">
+<meta property="og:title" content="Finder · Technical case study"><meta property="og:description" content="A nationwide classifieds search that queries a licensed search index across 412 markets instead of scraping."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Built; search-only mode</div>
+<h1>Finder</h1>
+<p class="sub">A nationwide classifieds search that never scrapes a site: it queries a licensed web-search index across 412 regional markets at once, then filters, deduplicates and prices what comes back.</p>
+<div class="by">A builder who wanted one search across every regional classifieds market in the country, and set the rule that made it lawful: no scraping, only a licensed search index.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="finder.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">Classifieds are split into hundreds of regional sites, so finding a vintage snare drum anywhere in the country means searching them one by one. Finder searches them all at once without touching them: it asks a licensed web-search index for posts from the markets a buyer picks, then cleans up the results. The builder's rule, never scrape and never fetch the classifieds site, shaped the whole design.</p>
+<div class="figs"><div><b>412</b><span>regional market centers, 50 states and DC</span></div><div><b>0</b><span>requests to the classifieds site itself</span></div><div><b>1 vs 24</b><span>index requests for a New England vs national search</span></div><div><b>30</b><span>index calls per day, shared cap</span></div><div><b>10 of 10</b><span>automated tests passed when run for this study</span></div><div><b>8</b><span>earlier sightings needed for a price label</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Product owner; problem, compliance rule and scope</p></div><div><p class="lbl">Work type</p><p>Serverless search back end and web front end</p></div><div><p class="lbl">Maturity</p><p>Built and tested; running in search-only mode under the current API plan</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Interface</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>A buyer looking for a specific item, a Ludwig drum set, say, has to repeat the search in each regional market, and existing aggregators either scrape the site or show stale copies. The constraints: no scraping and no requests to the classifieds site at all, only a licensed search API; respect the API plan's terms, which on the current plan forbid storing results; a hard daily spending cap; and honest labeling of partial results, estimated distances and price comparisons.</p>
+
+<h2 id="contribution">The builder's contribution</h2>
+<p>The builder defined the problem from his own buying, chose local, state, region and national search scopes, and set the compliance rule. When the search provider's regular plan did not permit storing results, he chose to run in search-only mode, with no cache, price history or watchlists, rather than wait for a storage-rights agreement.</p>
+
+<h2 id="ai">AI assistance</h2>
+<p>The back end, front end, market list, tests and documentation were written by AI coding sessions to the builder's requirements. The record does not separate line-level authorship.</p>
+
+<h2 id="design">Design and implementation</h2>
+<p>Finder is a Cloudflare Worker with a small web front end. It holds a hand-compiled list of 412 regional markets, each with its subdomain, home state and coordinates.</p>
+<h3>Worked example: "ludwig drums" across New England</h3>
+<ol class="steps">
+<li><b>Scope.</b> The buyer types "ludwig drums," chooses New England and the musical-instruments category, and optionally a price range and a date window (day, week, month or year).</li>
+<li><b>Source selection.</b> Finder selects every market whose home state is in New England. For a local search it would instead measure straight-line miles from the ZIP code's center to each market.</li>
+<li><b>Batching.</b> It builds queries that restrict results to those markets' addresses, packing each market into an OR batch exactly once while keeping every query under the index's 600-character, 75-word limit. New England fits in one request; the same search nationally takes 24.</li>
+<li><b>Retrieval.</b> Each batch asks the licensed index for one page of up to 20 ranked results. The adapter keeps only the title, address, snippet and date. No post is opened.</li>
+<li><b>Filters.</b> Results must be known US post addresses in the chosen category and price range; results outside the date window, or with no date when one is required, are dropped. Comma-separated exclusions remove whole words and phrases.</li>
+<li><b>Duplicates.</b> The same item cross-posted to several cities, with a near-identical title and the same known price, is grouped under the most recent post.</li>
+<li><b>Results.</b> Listings appear with price, city, a distance (from a matched town where possible, otherwise labeled as a market-center estimate) and any risk flags. A coverage panel shows which markets were in each batch and which batches failed; partial results are labeled.</li>
+</ol>
+<h3>Design decisions</h3>
+<p><b>Search, never scrape.</b> The cost is coverage: posts the index has not yet seen, or has dropped, do not appear, and the index may date a post by publication or by modification. <b>A daily cap that counts failures.</b> Thirty index calls a day, shared by manual searches and watchlists, reserved before each call so a failing provider cannot run up a bill. <b>Price labels need evidence.</b> A "low" or "high" label requires eight comparable earlier asking prices in the same topic and item type, never the listing itself; with storage off, there is no history and therefore no label.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>Both automated test files ran for this study and all 10 tests passed: query building, filtering, product-type identification, comparables that exclude the listing itself, risk-phrase handling, distance fallbacks and watchlist changes during failures. A runtime check against Cloudflare's local worker engine with a simulated search index exists but needs the full toolchain and was not run here. Live search results were not exercised, because they require the provider's API key.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>Search-only mode: results are shown and never kept, so the 30-minute cache, asking-price history, watchlists and alerts stay off until the provider grants storage rights in writing. Coverage depends on what the index has crawled. Distances are straight-line. A cold national search can use most of a day's 30 calls.</p>
+
+
+<h2 id="appendix-a">Appendix A · Interface</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Route</th><th>Use</th></tr></thead><tbody>
+<tr><td>Health</td><td>Provider status, market count, spending cap</td></tr>
+<tr><td>Search</td><td>Keywords, scope, states or region, ZIP and radius in miles, category, price range, date window</td></tr>
+<tr><td>Categories</td><td>Category labels</td></tr>
+<tr><td>Watchlists and alerts</td><td>Owner-only; inactive in search-only mode</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>The two unit-test files were run with Node 22 on December 3, 2026. The worked example follows the query path through the back end's source; the request counts for New England and national searches are those recorded in the project's documentation.</p>
+
+</main>
+<footer>Finder · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

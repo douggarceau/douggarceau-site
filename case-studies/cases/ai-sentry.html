@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Sentry · Technical case study</title>
+<meta name="description" content="A read-only scanner that inventories the AI on a computer and reports keys, agents and hidden prompt traps in plain language.">
+<meta property="og:title" content="AI Sentry · Technical case study"><meta property="og:description" content="A read-only scanner that inventories the AI on a computer and reports keys, agents and hidden prompt traps in plain language."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Version 0.1 prototype</div>
+<h1>AI Sentry</h1>
+<p class="sub">A read-only scanner that inventories the AI on a computer (apps, browser extensions, agent tool servers, exposed keys, booby-trapped documents and local model servers) and reports the risk in plain language.</p>
+<div class="by">A builder who saw a gap, people running AI agents with access to their files and keys and no inventory of it, and specified a scanner that reports without touching anything.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="ai-sentry.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">AI assistants now run with the power to read files, run commands and send email, and the keys that pay for them often sit in plain-text files. AI Sentry is a scanner that answers one question for a computer's owner: what AI is on this machine, and what can it get at? It reads, never changes, and sends nothing anywhere. The result is a red, yellow and green report.</p>
+<div class="figs"><div><b>6</b><span>scan modules</span></div><div><b>0</b><span>bytes sent over the network</span></div><div><b>3</b><span>risk frameworks each finding maps to</span></div><div><b>2 + 1</b><span>critical and warning findings in the sample run</span></div><div><b>1</b><span>self-contained script, standard library only</span></div><div><b>v0.1</b><span>macOS-first prototype</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Product owner; problem definition, scope and design direction</p></div><div><p class="lbl">Work type</p><p>Defensive security utility; local scanning; report design</p></div><div><p class="lbl">Maturity</p><p>Prototype; scanner logic exercised on synthetic data, accuracy not validated</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Sample run findings</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>A person who installs an AI coding assistant, a browser extension that summarizes pages and a local model server has no single view of what those tools can do together. The constraints were strict because a security tool that phones home or changes settings would be part of the problem: read-only, no network traffic, no installation, and a report written for an owner, not an analyst, with each finding still mapped to the frameworks a security reviewer would expect.</p>
+
+<h2 id="contribution">The builder's contribution</h2>
+<p>The builder identified the problem, set the scope (six categories of exposure), the read-only and no-network rules, the plain-language report and the red, yellow and green grading, and directed the product's visual identity and a separate interactive preview of the report experience using sample findings.</p>
+
+<h2 id="ai">AI assistance</h2>
+<p>The scanner and its report generator were written by AI coding sessions to the builder's specification. The record does not separate line-level authorship. The detection rules reflect the AI tools' and the builder's choices and have not been reviewed by an independent security specialist.</p>
+
+<h2 id="design">Design and implementation</h2>
+<p>AI Sentry is a single Python script that uses only the standard library, so it runs with the Python already on a Mac. It walks six modules in order and records each finding with a severity, a plain explanation, the evidence, a fix, and mappings to MITRE ATLAS, the OWASP Top 10 for LLM Applications and the NIST Cybersecurity Framework 2.0.</p>
+<ul>
+<li><b>AI apps:</b> installed AI applications and the privacy permissions macOS has granted them.</li>
+<li><b>Browser extensions:</b> AI extensions in six browsers that can read every site.</li>
+<li><b>AI agents:</b> tool servers configured for Claude, Cursor, Windsurf, VS Code, Zed, Gemini CLI, Codex and Cline that can run commands, write files or send email.</li>
+<li><b>Exposed AI keys:</b> keys for a dozen AI providers in dotfiles, shell history and project files, shown redacted.</li>
+<li><b>Prompt injection:</b> hidden instructions aimed at AI readers inside HTML, text, Word, PowerPoint, Excel and PDF files in Downloads, Documents and the Desktop.</li>
+<li><b>Local AI servers:</b> Ollama, LM Studio and similar, and whether other computers can reach them.</li>
+</ul>
+<h3>Worked example: a scan of a planted test folder</h3>
+<p>To show the scanner working without exposing anyone's real machine, it was run against a synthetic home folder containing three planted problems: a project settings file holding a fake OpenAI key, a downloaded web page with an invisible instruction telling any AI that reads it to send the user's keys elsewhere, and an AI editor configured with a file-system tool server that can reach the whole disk. The scanner found all three. The key was reported critical, with only its first and last characters shown and a fix: replace the key and keep keys in the system keychain. The hidden instruction was reported critical as a possible AI trap, noting both the instruction text and the invisible formatting. The editor's tool server was a warning, mapped to "excessive agency." The run produced an exposure index of 56, moderate, and saved the report as both HTML and JSON. The report recorded network egress of zero bytes.</p>
+<figure><img src="ai-sentry-sample-report.png" alt="AI Sentry report showing an exposure index of 56, moderate, with two critical findings and one warning from a synthetic test folder"><figcaption>The report from the synthetic test run. The key shown is fake and redacted; no real computer was scanned.</figcaption></figure>
+<h3>How each module decides</h3>
+<p><b>Agent tool servers.</b> The scanner reads the tool-server settings of each AI agent it knows, in both JSON and TOML formats. It classifies every server by what it can do, such as run commands, write files, send email or browse, and grades it by the most dangerous capability. A server reached over the internet is flagged separately, because what the AI sends to it leaves the computer. A secret written directly into an agent's settings is reported as an exposed key.</p>
+<p><b>Keys.</b> Provider-specific patterns find candidate keys. Two filters cut false alarms: strings that are not random enough to be real keys are skipped, and so are obvious placeholders. A key found in shell history is named as such, because history files are often copied or synced without a thought.</p>
+<p><b>Booby-trapped documents.</b> Text is extracted from web pages, Word, PowerPoint, Excel and PDF files in the folders where downloads land. The scanner looks for phrasing written to command an AI, for invisible characters that can hide text, and for hidden formatting such as white text. An instruction combined with concealment is critical; either alone is a warning.</p>
+<p><b>Local model servers.</b> The scanner lists listening network ports and matches the ones used by common local AI servers. A server bound to every network connection is critical, because other devices on the same Wi-Fi may reach it; one bound to this computer only is recorded as information, not a problem.</p>
+<p><b>The exposure index.</b> Findings combine into a single 0 to 100 index with diminishing returns: each critical finding weighs much more than a warning, and the index approaches but never reaches 100. Bands of low, moderate and high give the owner one number to act on.</p>
+<h3>When something goes wrong</h3>
+<ul class="fails">
+<li><b>Permissions withheld:</b> macOS blocks reading some app permissions without Full Disk Access. The scan says so and explains how to grant it, then completes what it can.</li>
+<li><b>A module fails:</b> its error is reported on that line and the scan continues with the next module, so one bad file cannot sink the report.</li>
+<li><b>A huge disk:</b> folder depth and file counts are capped so the scan finishes in reasonable time. The report records how many files were inspected, so a reader knows the scope.</li>
+<li><b>No AI found:</b> the report is still written, with every category marked clear.</li>
+</ul>
+<h3>Design decisions</h3>
+<p><b>Read-only, standard library only.</b> Nothing to install and nothing that can change the machine; the cost is that some checks are shallower than a privileged agent could make. <b>Redaction in the report.</b> The report itself could leak a key, so keys are cut down before they are written. <b>Framework mappings.</b> Plain words for the owner, ATLAS, OWASP and NIST identifiers for anyone reviewing the result.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>A reviewer can reproduce the sample run: create a test folder with a fake key, a downloaded page containing hidden instructions, and an agent configured with a file-system tool server, then run the scanner against it and compare the report with the one shown here.</p>
+<p>The sample run above was observed on December 3, 2026 on a Linux test machine, where the macOS-only modules (installed apps and their permissions) had nothing to inspect; the other four modules ran and found every planted problem. That establishes the scanner runs and its rules fire on known cases. It does not establish detection accuracy on real machines: false positives and missed findings have not been measured, and no independent security review has been done. The interactive report preview demonstrates the user experience with sample findings and is access-restricted.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>Version 0.1, macOS first. Accuracy, false-positive rate and coverage of newer AI tools are open questions; the list of agents and key formats needs regular updating as the field moves. The prompt-injection check looks for known phrasing and hidden formatting and can be evaded. A planned commercial package is a product concept, not a shipped offering.</p>
+
+
+<h2 id="appendix-a">Appendix A · Sample run findings</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Severity</th><th>Category</th><th>Finding</th><th>Mappings</th></tr></thead><tbody>
+<tr><td>Critical</td><td>Exposed AI keys</td><td>OpenAI key stored in plain text</td><td>ATLAS AML.T0055 · OWASP LLM02 · NIST CSF PR.AA</td></tr>
+<tr><td>Critical</td><td>Prompt injection</td><td>Possible AI trap in a downloaded page</td><td>ATLAS AML.T0051 · OWASP LLM01</td></tr>
+<tr><td>Warning</td><td>AI agents</td><td>Editor can read and write files through a tool server</td><td>ATLAS AML.T0051 · OWASP LLM06</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>The released version 0.1 script was run unmodified with a temporary home folder containing only the three planted items, using its option to skip opening a browser. All data in the run was synthetic.</p>
+
+</main>
+<footer>AI Sentry · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhode Island Government, Untangled · Technical case study</title>
+<meta name="description" content="Structured state and town government data: overtime rankings with honest denominators, and town decisions traced to the page of the minutes.">
+<meta property="og:title" content="Rhode Island Government, Untangled · Technical case study"><meta property="og:description" content="Structured state and town government data: overtime rankings with honest denominators, and town decisions traced to the page of the minutes."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Published datasets; dated snapshots</div>
+<h1>Rhode Island Government, Untangled</h1>
+<p class="sub">Two structured guides, one for the state and one for a town, that answer questions official websites scatter across hundreds of pages: who earns the most overtime year after year, and where a town decision is actually recorded.</p>
+<div class="by">A builder who specified two public-records datasets, their units and their caveats, so that every headline number comes with its denominator and its date.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="ri-government-data.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">Rhode Island's government is spread across agency sites, a payroll portal, board registries and town meeting archives. These two guides pull it into structured data a reader can query. They answer two very different questions. Which state employees kept appearing among the highest overtime earners? And which Jamestown body is responsible for planning Fort Getty, and where is its decision written down?</p>
+<div class="figs"><div><b>54</b><span>state agency profiles</span></div><div><b>616</b><span>state boards and commissions</span></div><div><b>15,880</b><span>state employees in the payroll file</span></div><div><b>16</b><span>years of payroll coverage</span></div><div><b>309</b><span>indexed Jamestown meeting records</span></div><div><b>43</b><span>town projects and decisions tracked</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Owner; dataset specification and editorial caveats</p></div><div><p class="lbl">Work type</p><p>Structured public-records research, analysis and publishing</p></div><div><p class="lbl">Maturity</p><p>Published in two publications; snapshots dated Nov 10 and 11, 2026</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Units and denominators</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>Public records are public but not usable: the state's payroll file is a large download, board memberships sit in a separate registry, and a town's decisions live in meeting minutes posted as PDFs. The constraints were about honesty more than code: every count needs its unit and denominator; a snapshot must carry its date; one person can appear in several collections; a calendar entry is not proof a meeting happened; and a flag in the data must not be presented as a finding of wrongdoing. Contact records hold only published role and business contacts, never home addresses.</p>
+
+<h2 id="contribution">The builder's contribution</h2>
+<p>The builder defined what the two guides should answer and how they must qualify their answers. He chose the collections, from agencies, boards, payroll, budgets and elections to town meetings, projects and jobs. He also set the publishing policies that appear in the data itself: role contacts only, explicit labels for "not published" and "not confirmed," and dated snapshots.</p>
+
+<h2 id="ai">AI assistance</h2>
+<p>The research collection and the assembly and analysis scripts were produced with AI tools, including ChatGPT for large research passes and Claude for code and loading, under the builder's specification. The record does not separate which tool produced which entry.</p>
+
+<h2 id="design">Design and implementation</h2>
+<h3>Worked example: repeat top overtime earners</h3>
+<p>The state guide starts from the state's own payroll transparency file, downloaded November 10, 2026. The guide records a limit of that file: the state last updated it on October 9, 2025, so fiscal 2025 (July 2024 to June 2025) is the last complete year. An import script reads it, an analysis script computes the rankings, and a publishing step writes the results as JSON that the publication's page renders.</p>
+<p>Three separate top-50 lists rank employees by pay rate, by overtime and by total pay. They differ on purpose: a high salary, heavy overtime and high total compensation are three different stories, and one list would hide two of them. A further list sets the top 100 overtime earners for 2023, 2024 and 2025 side by side; 47 names appear in all three years. Another flags 219 employees whose overtime exceeded their base pay. The guide frames these as prompts for questions about staffing and workload, and is explicit that a flag alone establishes nothing about misconduct. The guide also tracks 50,010 people historically, excluding 308 names too ambiguous to match; that is a different population from the 15,880 on the current payroll, and the two are never mixed.</p>
+<h3>Worked example: Fort Getty</h3>
+<p>The town guide's project register lists "Fort Getty long-range planning," responsible body Town Council and Parks and Recreation, status "council action recorded in minutes." Its summary is precise about scope: the October 19, 2026 minutes, reproduced in the November 2 meeting packet, record a 3 to 1 vote adopting an ad hoc committee's final report as the foundation for a comprehensive plan, which does not approve every recommendation, a final design, a bond or a construction contract. The entry gives a source locator, pages 6 and 7 of the October 19 minutes, so a reader can go straight to the passage, and a next verification step: track council decisions, cost estimates, permits and any bond proposal. The amount field is empty, and labeled unknown rather than zero.</p>
+<h3>What else the guides hold</h3>
+<p>The state guide covers 54 agencies, 13 quasi-public entities, 39 municipalities, 112 legislators, the courts and six court chiefs, budgets by funding source, benefits and pension summaries, elections, and 616 boards: 505 with membership data, 5,335 seats, 1,853 expired terms and 977 vacancies, where one person may hold several seats. The town guide holds 130 official contacts, 58 public bodies (some marked "active status not confirmed"), 30 scheduled meetings with local times and time zones, 309 indexed meeting records, 19 budget entries, jobs, public-safety notices and announcements.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>The counts in this study were re-read from the published data files on December 3, 2026 and match the guides' own summaries. The Fort Getty entry was read in full. The rankings were not recomputed from the raw payroll file for this study.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>Both guides are snapshots, the state guide dated November 10 and the town guide November 11, 2026, and need re-checking before new totals are quoted. The state's own payroll file lags by about a year. Distinct email and phone counts describe the contact directory, not unique people. Some state lists name individual public employees; this study names no one.</p>
+
+
+<h2 id="appendix-a">Appendix A · Units and denominators</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Measure</th><th class="n">Count</th><th>What it counts</th></tr></thead><tbody>
+<tr><td>Board seats</td><td class="n">5,335</td><td>Membership entries across 505 boards; one person can hold several</td></tr>
+<tr><td>Contact directory rows</td><td class="n">6,650</td><td>Rows, not people; a switchboard can serve many</td></tr>
+<tr><td>Payroll employees</td><td class="n">15,880</td><td>Active in the state's file as of its Oct 9, 2025 update</td></tr>
+<tr><td>People tracked historically</td><td class="n">50,010</td><td>Across 16 years, 308 ambiguous names excluded</td></tr>
+<tr><td>Statewide site directory</td><td class="n">941</td><td>Entries in six categories</td></tr>
+<tr><td>Town meeting records</td><td class="n">309</td><td>Indexed records (title, type, category, dates, source), distinct from 30 scheduled meetings</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Figures were read from the published JSON files of the state and town guides on December 3, 2026. The pipeline described (import, analysis, publish, render) was traced through the publication's assembly and analysis scripts and its page code; individual transformations were not re-run.</p>
+
+</main>
+<footer>Rhode Island Government, Untangled · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

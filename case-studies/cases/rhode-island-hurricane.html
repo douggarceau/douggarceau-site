@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhode Island Hurricane · Technical case study</title>
+<meta name="description" content="A statewide editorial desk: daily AI story runs under written rules, plus dated research packages that state their own limits.">
+<meta property="og:title" content="Rhode Island Hurricane · Technical case study"><meta property="og:description" content="A statewide editorial desk: daily AI story runs under written rules, plus dated research packages that state their own limits."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Running daily</div>
+<h1>Rhode Island Hurricane</h1>
+<p class="sub">A statewide editorial desk: daily AI story runs bound by written rules, plus dated research packages for calendars, jobs and services that say exactly what was checked and when.</p>
+<div class="by">A builder who designed a statewide publication's editorial rules and its dated research packages, and automated the daily desk that applies them.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="rhode-island-hurricane.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">Rhode Island Hurricane is a statewide publication built as a recurring editorial desk. Every morning and afternoon, scheduled AI runs research and publish arts, community and civic stories under written rules. Beside them sit dated research packages, for calendars, jobs, grants and government, each recording its verification date and the limits of what it covers. Over 30 days the desk published on every single day.</p>
+<div class="figs"><div><b>204</b><span>new stories, Nov 3 to Dec 2, 2026</span></div><div><b>185</b><span>first published by scheduled runs</span></div><div><b>30 of 30</b><span>days with a scheduled story run</span></div><div><b>4,580</b><span>events in the statewide calendar</span></div><div><b>260</b><span>entry-level remote job groups in one dated package</span></div><div><b>39</b><span>municipalities in the government guide</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder, editor and director</p></div><div><p class="lbl">Work type</p><p>Statewide editorial automation and structured research datasets</p></div><div><p class="lbl">Maturity</p><p>Running daily at rhodeislandhurricane.com</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Package inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>A statewide desk has to cover 39 municipalities without favoring the capital, separate statewide items from local ones, and keep useful listings current long after the day's stories have moved on. The constraints: every item must name its town or be labeled statewide; civic news needs the issuing agency; updates about one event are grouped into one story; sports, crime and politics stay out; and each research package must say when it was checked, so a reader knows how far to trust it.</p>
+
+<h2 id="contribution">The builder's contribution</h2>
+<p>The builder wrote the desk's category rules (government, transportation, community, food and drink; calendar, venues, bands, scene and arts), its source priorities (the state's orchestra, ballet, theaters and museums first, then little-covered community events), and the exclusions. He specified the research packages: what each covers, what counts as verified, and the caveats they must carry. He decides which runs exist and on what schedule, and he directs the corrections.</p>
+
+<h2 id="ai">AI assistance</h2>
+<p>Scheduled AI sessions on Anthropic's Claude models write and publish the daily stories. Large research packages were produced with AI research tools, including ChatGPT, under the builder's specification, then loaded into the site by AI coding sessions. The builder sets the rules, the scope of each package and the caveats.</p>
+
+<h2 id="design">Design and implementation</h2>
+<h3>Worked example: one afternoon story</h3>
+<p>On December 1, 2026 the afternoon run published "Scrooge Haunts the Stadium Theatre in Woonsocket Through Dec. 20." It is the kind of item the desk's rules favor: an arts event in the coming weeks that gets little press. The run found the Stadium Theatre's production of A Christmas Carol, read the theater's own event page, and wrote a 228-word story whose one-sentence summary carries the day, time, venue and town. The record cites the theater's page as its source and sets an expiry of December 20, so the story leaves the front page when the run closes. Woonsocket is named in the headline, satisfying the municipality rule.</p>
+<p>As the afternoon run is configured today, before publishing it checks that every script still parses, that the headline data is valid, that addresses are unique, and that the new text contains none of the banned words (crime, police, court, election, lawsuit and others). It then adds a headline entry, commits under the publication's name, merges newer changes and publishes.</p>
+<h3>Worked example: a dated research package</h3>
+<p>The entry-level remote jobs package shows how the desk handles listings that go stale. Checked on November 12, 2026, it holds 260 role groups drawn from 366 postings at 44 employers. Each entry records its experience level in the employer's own terms, from "no prior experience required" to "two years stated," its engagement type, published pay or "not published," and its location conditions. The package states its own limit at the top: "US remote" does not mean a role is open to Rhode Island residents, and 190 of the 260 groups carry a country or region restriction the reader must confirm. A daily check removes a listing only when its deadline has passed or the job board says it is gone; uncertain listings stay.</p>
+<h3>The packages</h3>
+<ul>
+<li><b>Calendar:</b> about 4,600 events statewide, cleaned daily of duplicate listings and listings without a source.</li>
+<li><b>Jobs:</b> 738 public-sector listings from 88 employers, refreshed each morning from official boards; plus packages for entry-level remote work, AI jobs, technology jobs and jobs for older workers.</li>
+<li><b>Grants and assistance:</b> 114 items in 10 categories, each with a status label.</li>
+<li><b>Government:</b> the statewide guide covered in the government data case study.</li>
+<li><b>Visitor guide and directory:</b> 28 visitor sections and 941 directory entries.</li>
+</ul>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>From November 3 to December 2, 2026, scheduled story runs published on all 30 days. Of 204 new stories, 185 were first published by scheduled runs and 19 by builder-directed sessions, which made changes on 17 of the 30 days. The calendar clean-up committed changes on 23 days, the job refresh on 21 and the listing check on 20, from their mid-November start. Each package states its check date on the page.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>The desk runs daily. Rejected candidates are not logged. Workflow failures that changed nothing are not visible in the commit history used here. A Ticketmaster show feed is built but inactive until an API key is added; by design it merges into the calendar in the reader's browser, so a story run can never overwrite it. The research packages are snapshots dated November 2026 and need re-verification before their totals are quoted again. There are no figures on audience or time saved.</p>
+
+
+<h2 id="appendix-a">Appendix A · Package inventory</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Package</th><th>Size</th><th>Checked</th><th>Upkeep</th></tr></thead><tbody>
+<tr><td>Statewide calendar</td><td class="n">4,580 events</td><td>Daily</td><td>Duplicate merge, source-less listings dropped</td></tr>
+<tr><td>Public-sector jobs</td><td class="n">738 listings, 88 employers</td><td>Daily</td><td>Official boards; dead-listing check</td></tr>
+<tr><td>Entry-level remote work</td><td class="n">260 groups, 366 postings</td><td>Nov 12, 2026</td><td>Listing check; eligibility caveats</td></tr>
+<tr><td>AI jobs</td><td class="n">424 jobs</td><td>Nov 12, 2026</td><td>Snapshot</td></tr>
+<tr><td>Grants and assistance</td><td class="n">114 items</td><td>Nov 12, 2026</td><td>Snapshot with status labels</td></tr>
+<tr><td>Directory</td><td class="n">941 entries</td><td>Oct 29, 2026</td><td>Snapshot</td></tr>
+<tr><td>Government guide</td><td class="n">54 agencies, 39 municipalities</td><td>Nov 10, 2026</td><td>See its own case study</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Story and run counts were taken from the repository's commit history for November 3 to December 2, 2026, Eastern time; each story address was counted once and credited to the identity that first added it. Package sizes were read from the published data files on December 3, 2026.</p>
+
+</main>
+<footer>Rhode Island Hurricane · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive Search · Technical case study</title>
+<meta name="description" content="Plain-English search for the Internet Archive: two AI models plan the searches, the archive answers, and only real results are ranked.">
+<meta property="og:title" content="Archive Search · Technical case study"><meta property="og:description" content="Plain-English search for the Internet Archive: two AI models plan the searches, the archive answers, and only real results are ranked."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"></head><body class="case">
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<header class="mast"><div class="in">
+<div class="kind">Technical case study · Built; live run not observed</div>
+<h1>Archive Search</h1>
+<p class="sub">A plain-English search for the Internet Archive: two AI models each write precise archive searches, a server runs them live, and the real results are pooled, deduplicated and ranked with a reason for each.</p>
+<div class="by">A builder frustrated with the Internet Archive's own search who specified a tool where two different AI models plan the search and only real, retrieved results are shown.</div>
+<div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="archive-search.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
+</div></header>
+<main>
+<p class="lede">The Internet Archive holds millions of books, recordings, films and saved web pages, but its search expects exact field syntax. Archive Search lets a person describe what they want in ordinary English. Two AI models, Claude and ChatGPT, each turn the request into precise archive searches; a server runs them against the real archive; and Claude ranks what actually came back. No result is invented by a model: every item shown was returned by the archive.</p>
+<div class="figs"><div><b>2</b><span>AI models planning each search in parallel</span></div><div><b>4 to 7</b><span>precise searches written by each model</span></div><div><b>50</b><span>results requested per search</span></div><div><b>60 → 25</b><span>pooled items ranked down to the best</span></div><div><b>1</b><span>broader retry for a search that finds nothing</span></div><div><b>30</b><span>searches per visitor per hour</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Product owner; problem and design</p></div><div><p class="lbl">Work type</p><p>Applied AI: query planning, live retrieval, ranking</p></div><div><p class="lbl">Maturity</p><p>Built; front end and server in place; a live end-to-end run was not observed for this study</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Failure handling</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>Good archive searches need the archive's own field names, media types, date ranges and synonyms, which most people do not know. Asking an AI model directly is worse, because a model can describe items that do not exist. The constraints: every result must come from a live archive query; API keys must never reach the browser; the service must survive one model being down; and a single visitor must not be able to run up costs.</p>
+
+<h2 id="contribution">The builder's contribution</h2>
+<p>The builder defined the problem and the approach of using two different models to plan, so that one model's blind spots are covered by the other, with real retrieval and a ranked shortlist with reasons. He also chose the type and year filters visitors can add.</p>
+
+<h2 id="ai">AI assistance</h2>
+<p>AI plays two roles. In the product, Claude and ChatGPT plan searches and Claude ranks results. In the build, the server and front end were written by AI coding sessions to the builder's specification; line-level authorship is not separated.</p>
+
+<h2 id="design">Design and implementation</h2>
+<p>The front end is a single page; a Cloudflare Worker makes every call to Anthropic, OpenAI and the archive, holding the keys as server secrets and answering only requests from the allowed site address.</p>
+<h3>The path of one search</h3>
+<ol class="steps">
+<li><b>Plan twice.</b> The request goes to Claude and ChatGPT in parallel, each asked to return four to seven archive searches as structured data, plus what it understood the request to mean. If one model fails, the search continues with the other and says so; if both fail, the visitor gets a plain error.</li>
+<li><b>Merge and clean.</b> The two lists are merged and duplicate queries removed. Queries are cleaned of characters that break the archive's syntax, and the visitor's type and year choices are added as media-type and year-range filters.</li>
+<li><b>Run live.</b> Every metadata search runs against the archive's search service, requesting 50 rows. A failed search is recorded with its error rather than dropped silently.</li>
+<li><b>Broaden once.</b> Searches that found nothing are sent back, in one batched request, for a single broader rewrite (fewer required terms, synonyms, wildcards), which then runs in their place. If that also fails, the visitor is told.</li>
+<li><b>Check saved web pages.</b> Suggested web addresses are checked against the Wayback Machine and dropped if it has no captures.</li>
+<li><b>Pool and rank.</b> All returned items are pooled and deduplicated; the top 60 go to Claude, which returns the best 25 with a one-line reason each. Full-text searches inside scanned books are offered as links.</li>
+</ol>
+<h3>Design decisions</h3>
+<p><b>Models plan, the archive answers.</b> The models never supply results, only searches; what the visitor sees was retrieved. <b>Two planners.</b> Different models phrase searches differently, which widens coverage; the cost is two AI calls per search. <b>Limits.</b> Thirty searches per visitor per hour, held across server instances when a shared store is configured and in memory otherwise.</p>
+
+<h2 id="evidence">Evidence and evaluation</h2>
+<p>The search path above was traced through the server's source. A live end-to-end search was not run for this study, because it needs the service's AI keys; no result counts or ranking quality figures are claimed. A recorded example query, with the searches each model wrote, the live counts and the final ranking, is the evidence still to be produced.</p>
+
+<h2 id="status">Current status and limitations</h2>
+<p>Built, with the front end on the builder's site and the server configured separately. Ranking quality has not been measured. The model names are set in one place and need updating as models change. Without the shared rate-limit store, limits are weaker across server instances.</p>
+
+
+<h2 id="appendix-a">Appendix A · Failure handling</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Event</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>One model unavailable</td><td>Continue with the other; tell the visitor</td></tr>
+<tr><td>Both models unavailable</td><td>Plain error; nothing invented</td></tr>
+<tr><td>A search returns nothing</td><td>One broader rewrite, run in its place</td></tr>
+<tr><td>Rewrite fails</td><td>Visitor told the empty searches could not be broadened</td></tr>
+<tr><td>Web address never saved</td><td>Dropped from results</td></tr>
+<tr><td>Over the hourly limit</td><td>Message with the minutes until the next search</td></tr>
+<tr><td>Request from another site</td><td>Refused</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B · Methods</h2>
+<p>Behavior was read from the server source and project documentation as of November 29, 2026. No live searches were run.</p>
+
+</main>
+<footer>Archive Search · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
+</body></html>
