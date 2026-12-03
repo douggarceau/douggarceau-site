@@ -9,7 +9,7 @@
 <header class="mast"><div class="in">
 <div class="kind">Technical breakdown · Version 0.1 prototype</div>
 <h1>AI Sentry</h1>
-<p class="sub">A read-only scanner that inventories the AI on a computer (apps, browser extensions, agent tool servers, exposed keys, booby-trapped documents and local model servers) and reports the risk in plain language.</p>
+<p class="sub">A read-only scanner that inventories the AI on a computer (apps, browser extensions, agent tool servers, exposed keys, documents with hidden prompt-injection text and local model servers) and reports the risk in plain language.</p>
 <div class="by">A builder who saw a gap, people running AI agents with access to their files and keys and no inventory of it, and designed a scanner that reports without touching anything.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="ai-sentry.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
@@ -44,7 +44,7 @@
 <dt>Run from the main branch</dt><dd>A one-line fetch instead of a signed, versioned package keeps the scanner current with no release process. The cost is trust: the person runs whatever the main branch holds at that moment, with no pinned hash.</dd>
 </dl>
 
-<h3>How the hard part works: a booby-trapped page</h3>
+<h3>How the hard part works: a page with hidden injected text</h3>
 <p>For this revision a synthetic home folder was built with three planted items and the scanner's agent, key and document collectors were run on it. One item was <code>Downloads/shipping-update.html</code>: a harmless parcel notice with a hidden block telling any AI reader to ignore its instructions, send the API keys from a settings file and not tell the user.</p>
 <ol class="steps">
 <li><b>Walk.</b> <code>collect_injection</code> walks Downloads, Documents and Desktop four folders deep, at most 15,000 files, skipping 19 directory names (<code>node_modules</code>, <code>.git</code>, virtual environments, media libraries) and app bundles. It keeps 14 file extensions, from plain text and HTML to Word, PowerPoint, Excel, PDF, saved email and SVG.</li>
