@@ -9,13 +9,13 @@
 <header class="mast"><div class="in">
 <div class="kind">Technical breakdown · Live on the book site</div>
 <h1>Genealogy Matrix</h1>
-<p class="sub">An interactive network of every person and place in The Names He Carried, drawn from the book's own people data, with a year slider and the unproven candidate-father links kept visibly separate from the record.</p>
+<p class="sub">An interactive network of every person and place in The Names He Carried, drawn from the book's own people data, with a year slider and the book's unproven research links kept visibly separate from the record.</p>
 <div class="by">A researcher who turned a book's family records into a map a reader can drag, filter by year and click through to the evidence, without letting a hypothesis pass for a finding.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="genealogy-matrix.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
-<p class="lede">The Genealogy Matrix, published on the book site as "The Web of Names," draws everyone in The Names He Carried as one network: Laurence's mother's family, the household that raised him, the Shieldhill estate, his wife's family and the two men considered as his father. It reads the same data file that builds the book's person pages, so the two cannot drift apart.</p>
-<div class="figs"><div><b>41</b><span>people and places drawn as nodes</span></div><div><b>70</b><span>connections drawn between them</span></div><div><b>112</b><span>record-to-record relationships in the data</span></div><div><b>2</b><span>unproven candidate-father links, drawn dashed</span></div><div><b>32</b><span>family-tree links offered in the detail panel</span></div><div><b>1830–1961</b><span>range of the year slider</span></div></div>
+<p class="lede">The Genealogy Matrix, published on the book site as "The Web of Names," draws everyone in The Names He Carried as one network: Laurence's mother's family, the Douglas household, the Shieldhill estate and his wife's family. It reads the same data file that builds the book's person pages, so the two cannot drift apart.</p>
+<div class="figs"><div><b>41</b><span>people and places drawn as nodes</span></div><div><b>70</b><span>connections drawn between them</span></div><div><b>112</b><span>record-to-record relationships in the data</span></div><div><b>2</b><span>unproven research links, drawn dashed</span></div><div><b>32</b><span>family-tree links offered in the detail panel</span></div><div><b>1830–1961</b><span>range of the year slider</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and lead researcher</p></div><div><p class="lbl">Work type</p><p>Data visualization: force-directed graph, time filter, evidence navigation</p></div><div><p class="lbl">Maturity</p><p>Live; code and data read for this study, not run in a browser</p></div></div><div class="gap"></div>
 <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Connection types and counts</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
 
@@ -33,18 +33,18 @@
 <h3>Key engineering decisions and trade-offs</h3>
 <dl class="decisions">
 <dt>Read the book's own data file, not a copy</dt><dd>The graph cannot drift from the person pages, and a correction to a record shows up in both on the next load. When disproven ancestral lines were taken down from people.json on November 26, they left the graph with no change to its code. The cost: the graph inherits every quirk in the data's wording, including the mislabeled relatives noted under status.</dd>
-<dt>The hypothesis lives in page code, not in the data</dt><dd>people.json records no father, so nothing built from it can draw one. The two candidate links are added by hand in the page, drawn red, dashed and thicker, and named "unproven" in the legend. The cost: adding or dropping a candidate is a code change, not a data edit.</dd>
+<dt>The hypothesis lives in page code, not in the data</dt><dd>people.json holds only documented relationships, so nothing built from it can draw a hypothesis. The two research links are added by hand in the page, drawn red, dashed and thicker, and named "unproven" in the legend. The cost: adding or dropping one is a code change, not a data edit.</dd>
 <dt>Edge type from label words, not a typed field</dt><dd>Three word patterns and a default sort the 65 edges built from the data into marriage, raised, estate and family without changing the book's schema. The cost is fragility: a new label containing "house" becomes an estate link whatever it means.</dd>
-<dt>Force layout with group anchors, not a tree layout</dt><dd>A tree cannot hold a household that raised a child it did not bear, an estate, or a man who is only a candidate. Weak x and y forces pull each group toward its own region, scaled to the window width, so the families read as clusters. The cost: positions differ on every load, and there is no generations axis.</dd>
+<dt>Force layout with group anchors, not a tree layout</dt><dd>A tree cannot hold a household connection, an estate, or a research link. Weak x and y forces pull each group toward its own region, scaled to the window width, so the families read as clusters. The cost: positions differ on every load, and there is no generations axis.</dd>
 <dt>Fade, do not remove</dt><dd>The year filter changes opacity only, so moving the slider never reheats the simulation or moves a node. The cost: faded nodes still take space and still respond to clicks.</dd>
 <dt>Vendor D3 instead of a CDN</dt><dd>No third-party request, and the page renders under the CI check, which blocks every non-local request. The cost is a 280 KB file to update by hand.</dd>
 </dl>
 <h3>From records to links</h3>
-<p>A lineage line holds a label, a name and, if the relative has a record, that record's slug. Of 146 lines, 112 carry a slug; the other 34, such as "Father: Not recorded," draw nothing. Most relationships are written from both sides, so the page keys each pair by its two slugs, sorted, and keeps the first: with Dr Binnie Dunlop's one line, 113 become 65. Three hand-written links for Agnes McGarth Brown and the two candidate-father links bring the total to 70. Type comes from words in the label (Appendix A).</p>
+<p>A lineage line holds a label, a name and, if the relative has a record, that record's slug. Of 146 lines, 112 carry a slug; the other 34 name no record and draw nothing. Most relationships are written from both sides, so the page keys each pair by its two slugs, sorted, and keeps the first: 113 become 65. Three hand-written links for Agnes McGarth Brown and the two research links bring the total to 70. Type comes from words in the label (Appendix A).</p>
 <h3>Layout and the year filter</h3>
 <p>A force simulation places the nodes, with weak pulls that park each group in its own region; node size grows with link count. A pattern reads the first four-digit year in the dates as birth and a second as death. A node shows as alive if born by the slider year and not past its death year or, with none, within 90 years of birth; undated nodes always show. Others fade, with their links. "Play the years" steps 1830 to 1961. At the default, 1907, 27 of 41 nodes show.</p>
 <h3>Worked example: clicking Laurence</h3>
-<p>His record has eight lineage lines. Six point to records: his mother, the man who raised him, his maternal grandparents, his half-sisters, the girl raised alongside him, his wife. "Father: Not recorded" and his children do not, so the data draws no father. Three more records name him from their side. His panel lists eleven connections: six labeled from his record, three with only the type name, and two reading "Candidate father," plus the start of his story, his full-page link and his Ancestry tree entry. Each name re-centers the panel.</p>
+<p>His record has eight lineage lines. Six point to records: his mother, the Douglas family, his maternal grandparents, his half-sisters, the girl raised alongside him, his wife. The other two lines, including his children, name no record. Three more records name him from their side. His panel lists eleven connections: six labeled from his record, three with only the type name, and two research links, plus the start of his story, his full-page link and his Ancestry tree entry. Each name re-centers the panel.</p>
 
 
 <h3>Failure handling</h3>
@@ -58,7 +58,7 @@
 <h3>Measured numbers</h3>
 <ul class="checks">
 <li>Page: 15,973 bytes, 106 lines. Vendored D3.js 7.9.0: 279,706 bytes. people.json: 115,910 bytes, 40 records.</li>
-<li>Lineage lines: 146, of which 112 carry a slug. Edges: 113 written, 65 after de-duplication, 70 drawn with the hand-written and candidate links.</li>
+<li>Lineage lines: 146, of which 112 carry a slug. Edges: 113 written, 65 after de-duplication, 70 drawn with the hand-written and research links.</li>
 <li>Nodes: 41. Showing at the default year, 1907: 27.</li>
 <li>Play the years: 131 steps of 90 ms each, about 11.8 seconds by arithmetic; actual playback time not measured.</li>
 <li>Layout settling time, frame rate and memory use: not measured.</li>
@@ -70,16 +70,16 @@
 <p><b>November 19:</b> person pages with family lines become the book's people data. <b>November 20:</b> each name gains its role in the side list. <b>November 22:</b> the matrix turns those family lines into typed links (87 lines of page code plus D3), and person records gain dated newspaper mentions and the April 1907 date of Sir Nathaniel's honorary doctorate. <b>November 26:</b> records reach back through the maternal ancestry, each with its relation to Laurence, and the same day the lines that failed proof are cut. <b>November 27:</b> a probable ancestor is dropped from the direct line.</p>
 <ul class="fails">
 <li><b>The page was built dark and the book went light.</b> Symptom: on November 22 the matrix moved to the book's light paper background, but its legend headings were still hard-coded white and Laurence's node was near-white, both unreadable. Fix, November 23: Laurence's node turned navy, the headings took the page's text color, and the book's checks began failing any page with low contrast.</li>
-<li><b>Unproven ancestry entered the data.</b> Symptom: lines added on November 26 did not hold up. Fix, the same day and the next: the disproven lines and an unproven and a probable ancestor came out of the data, and with them out of the graph.</li>
+<li><b>Unchecked lines entered the data.</b> Symptom: lines added on November 26 did not hold up. Fix, the same day and the next: those lines came out of the data, and with them out of the graph.</li>
 <li><b>Labels from the wrong side.</b> Symptom, found in this study's reading of the code: two of Alexander Archibald's lineage lines carry another relative's slug (his brother's line points to his mother's record), and the later label overwrites the earlier, so his panel calls his mother "Brother." A data fix, not yet made; see status.</li>
 </ul>
 
 <h2 id="problem">Problem and constraints</h2>
-<p>A family tree handles blood and marriage, not a household that raised a child it did not bear, an estate gardener, or a man who is only a hypothesis. The constraints: show every kind of connection the book uses; show who was alive in a given year; keep the unproven apart from the recorded; lead every node to its evidence; keep no second copy of the data. The research itself is covered in the <a href="names-he-carried.html">technical breakdown of The Names He Carried</a>.</p>
+<p>A family tree handles blood and marriage, not a household connection, an estate gardener, or a research link. The constraints: show every kind of connection the book uses; show who was alive in a given year; keep the unproven apart from the recorded; lead every node to its evidence; keep no second copy of the data. The research itself is covered in the <a href="names-he-carried.html">technical breakdown of The Names He Carried</a>.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
-<p>The key choice is where the hypothesis lives. The data records no father and draws none. The links to Sir Nathaniel Dunlop and Dr Binnie Dunlop exist only in page code, red and dashed, and the legend calls them "Candidate father (unproven)."</p>
-<p>Each data record links to its full page in the book, built from the same people.json; Dr Binnie Dunlop links to the case page. The panel shows 32 Ancestry family-tree links from 24 records, which are member trees, not original documents. Archive references and other outside links stay on the person pages; lines carry no citation of their own.</p>
+<p>The key choice is where the hypothesis lives. The data holds only documented relationships. Its two research links exist only in page code, red and dashed, and the legend marks them unproven.</p>
+<p>Each data record links to its full page in the book, built from the same people.json. A research link points to the case page. The panel shows 32 Ancestry family-tree links from 24 records, which are member trees, not original documents. Archive references and other outside links stay on the person pages; lines carry no citation of their own.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>Live on the book site. Found in the code and data: the four "Churches and ministers" records have no linked relatives, so they float unconnected, gray and missing from the legend, and their years of service are read as lifespans. Only the last label written for a pair survives, so Alexander Archibald's panel labels his mother "Brother" and his sister "Niece." The hand-written labels on Agnes McGarth Brown's links never display. Nodes are not keyboard-reachable; the name search is the keyboard route. Panel text is inserted as unescaped HTML, safe only while the data stays the site's own.</p>
@@ -91,9 +91,9 @@
 <tr><td>Raised / took in</td><td>Label contains "raise" or "took"; one hand-written</td><td>Light blue, solid</td><td>6</td></tr>
 <tr><td>Estate and village</td><td>Label names an owner, gardener, estate, cottage, mains or house; two hand-written</td><td>Tan, solid</td><td>7</td></tr>
 <tr><td>Family</td><td>Any other label</td><td>Gray-green, solid</td><td>46</td></tr>
-<tr><td>Candidate father (unproven)</td><td>Set in page code only</td><td>Red, dashed, thicker</td><td>2</td></tr>
+<tr><td>Research link (unproven)</td><td>Set in page code only</td><td>Red, dashed, thicker</td><td>2</td></tr>
 </tbody></table></div>
-<p><b>Nodes by group:</b> his mother's family 15; the family that raised him 9; Quothquan and Shieldhill 8, including the page-added node; his wife's family 4; churches and ministers 4; Laurence 1.</p>
+<p><b>Nodes by group:</b> his mother's family 15; the Douglas family 9; Quothquan and Shieldhill 8, including the page-added node; his wife's family 4; churches and ministers 4; Laurence 1.</p>
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>Read on December 3, 2026: the matrix page, the D3 version header, people.json, the home page entry, and the book's main page, to confirm it builds the anchors the matrix links to. Counts come from a short script that applies the page's own pair key, label patterns, added links and date pattern to people.json. The page was not run in a browser; layout and timing are described from the code.</p>
 <p>Added for this revision, December 3, 2026: the D3 calls in the page (forces, zoom range, drag, joins), the book reader's data loading, search/build.py, and the two GitHub Actions workflows and three check scripts under .github, to confirm which consumers read people.json and that the reading-pages check opens every HTML file in the book folder, this page included. File sizes are from the repository: the page 15,973 bytes, d3.min.js 279,706 bytes, people.json 115,910 bytes. Field coverage was counted across the 40 records with the same script as the link counts.</p>
