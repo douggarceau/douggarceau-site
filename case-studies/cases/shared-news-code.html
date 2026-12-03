@@ -1,33 +1,83 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shared Local News Publishing Code · Technical case study</title>
+<title>Shared Local News Publishing Code · Technical breakdown</title>
 <meta name="description" content="One source for four publications&#x27; shared code, with explicit per-edition changes and a read-only drift check.">
-<meta property="og:title" content="Shared Local News Publishing Code · Technical case study"><meta property="og:description" content="One source for four publications&#x27; shared code, with explicit per-edition changes and a read-only drift check."><meta property="og:type" content="article">
+<meta property="og:title" content="Shared Local News Publishing Code · Technical breakdown"><meta property="og:description" content="One source for four publications&#x27; shared code, with explicit per-edition changes and a read-only drift check."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Working tool; private source</div>
+<div class="kind">Technical breakdown · Working tool; private source</div>
 <h1>Shared Local News Publishing Code</h1>
 <p class="sub">One source for the code four publications share, with each edition's differences written down as exact, checked replacements, and a read-only check that reports drift.</p>
 <div class="by">A builder who chose to put four publications on one template without merging them into one site, and kept each edition's differences explicit.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="shared-news-code.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
-<p class="lede">4 autonomous newsrooms share one design. Rather than merge them into one site, where one bad change could take all four down, each keeps its own repository, and a small tool builds their shared files from a single source. Every difference an edition needs is written down as an exact replacement that must match the shared text in exactly one place. A read-only check reports which sites have drifted.</p>
+<p class="lede">Four news publications share one design. Rather than merge them into one site, where one bad change could take all four down, each keeps its own repository, and a small tool builds their shared files from a single source. Every difference an edition needs is written down as an exact replacement that must match the shared text in exactly one place. A read-only check reports which sites have drifted.</p>
 <div class="figs"><div><b>4</b><span>publications kept in separate repositories</span></div><div><b>12</b><span>shared files per site</span></div><div><b>48 of 48</b><span>files matching at the Nov 21, 2026 baseline</span></div><div><b>28 of 48</b><span>matching when re-checked Dec 3, 2026</span></div><div><b>1</b><span>match required for every site-specific change</span></div><div><b>0</b><span>files changed by the check</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Owner; design and policy decisions</p></div><div><p class="lbl">Work type</p><p>Shared-code maintenance tool and drift check</p></div><div><p class="lbl">Maturity</p><p>Working tool in a private repository; current drift not yet reconciled</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Covered files and rules</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Covered files and rules</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>The publications share code at two levels. At run time, one template script and stylesheet read a small configuration object that each site sets in its own front page, so most of what makes an edition different never touches the shared files. At build time, a private tool keeps one source copy of the twelve shared files, applies each site's recorded differences as exact text replacements that must match exactly once, and either writes one named file to one named site or, in its check mode, compares every built file with the site's live copy and changes nothing.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Shared source.</b> One copy of each covered file: <code>theme27.js</code> and <code>theme27.css</code> (the template), <code>posters.js</code> and <code>posters.css</code> (show posters drawn from calendar entries), <code>polish.css</code>, <code>whatson.js</code> (the Today, Tomorrow, This Week and Weekend calendar strip), <code>recovery.js</code>, <code>sw.js</code> (service worker), <code>manifest.webmanifest</code>, <code>tools/share_pages.py</code>, <code>tools/banned_words.py</code> and the share-page workflow.</li>
+<li><b>Per-site changes files.</b> For each site, an ordered list of old-text, new-text replacements per file, plus an explicit opt-out for a site that must keep a whole file to itself.</li>
+<li><b>Three modes.</b> Build (produce a site's version of a file in memory), write (save one named file to one named site, and only when both are named) and check (build everything for every site, compare, report, write nothing).</li>
+<li><b>Run-time configuration.</b> Each front page sets <code>window.T27</code>; the template reads up to 19 settings from it, including accent color, kicker, name, time zone, skin, section colors and a tab list. The five public sites set between 7 and 9 of them. Seattle's sets a Pacific time zone and a list of sister sites; Jamestown's sets six tabs, among them Town Hall.</li>
+<li><b>Preview launcher.</b> Starts each site's preview branch on its own local port with a review page, so a change can be inspected before it is published.</li>
+<li><b>Outside the tool by design.</b> The front page and the data files, which the daily story runs and data jobs edit. The daily jobs find the story list by its literal declaration, so that marker cannot move.</li>
+</ul>
+<p>The public repositories that carry all twelve covered files are Jamestown Island News, Rhode Island Hurricane, New York City Scream and The Boston Rambler. Seattle's repository uses the same template family but has no recovery script.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Separate repositories</dt><dd>Chosen over one site serving four editions or one repository holding all four. A push to a site's main branch publishes it at once, so a bad change stays inside one publication. The cost is that shared code has to be distributed, which is the job this tool exists to do.</dd>
+<dt>Exact-once replacements</dt><dd>Chosen over line-based patches or template placeholders. The shipped files stay plain, working HTML, CSS, JavaScript, Python and YAML with no template syntax, and every site difference is one readable before-and-after pair. A replacement whose old text appears zero times or twice stops the build, so a shared edit that collides with a site's fix fails loudly instead of being merged silently.</dd>
+<dt>Configuration before overrides</dt><dd>Anything that can be a setting (accent, name, time zone, tabs, section colors) is read at run time from the page, so it needs no override at all; the banned-words check gained an optional per-site extras file on November 16 for the same reason. The cost is that those settings live in the front page, which the tool does not track.</dd>
+<dt>Narrow writes</dt><dd>The write mode refuses to run unless both a site and a file are named. Updating one file can never rewrite another file's site-specific fixes as a side effect.</dd>
+<dt>Report, do not repair</dt><dd>The check mode compares and reports; it never writes. Drift is a decision for the owner (fold the change into the shared source or record it as an override), not something to overwrite automatically. The cost is that drift accumulates until someone reconciles it, as the December 3 result shows.</dd>
+</dl>
+
+<h3>How the hard part works: building one site's file</h3>
+<p>To build Jamestown's copy of the poster script, the tool takes the shared text and applies Jamestown's recorded replacements one at a time. Before each replacement it counts how many times the old text appears. It must appear exactly once. If it appears zero times, the shared file has changed underneath the site's fix; if twice, the fix is ambiguous. Either way the tool stops with a message naming the site, the file and the change, rather than produce a half-built file. The check mode runs the same build for every covered file and every site and compares each result with the site's live copy. When the overrides were rebuilt from each site's live code on November 21, 2026, a full check matched 48 of 48 files. Run again on December 3 against the sites' current code, it matched 28 of 48: the template's script and stylesheet, the share-page builder and its workflow, and Jamestown's app manifest had been changed directly in the sites since the baseline.</p>
+
+<h3>Failure handling</h3>
+<ul class="fails">
+<li><b>Shared text changed under a site's fix</b> (zero matches): the build stops and names the site, the file and the replacement; nothing is written.</li>
+<li><b>Ambiguous fix</b> (two or more matches): the same stop, so a replacement can never land in the wrong place.</li>
+<li><b>Accidental wide write:</b> refused unless one site and one file are named.</li>
+<li><b>Someone edits a site directly:</b> not prevented. The check reports the file as drifted (20 of 48 on December 3) and leaves the choice to fold it in or record it.</li>
+<li><b>A bad shared change that does build:</b> the write mode touches one site per run, and each site's preview branch can be reviewed before anything is published.</li>
+</ul>
+
+<h3>What the public files show</h3>
+<p>The overrides themselves are private, but their footprint is visible in the published files. The table counts lines added or removed in each site's copy relative to New York's, which the network uses as its reference, on December 3. It includes both recorded overrides and the drift the check reported.</p>
+<div class="tablewrap"><table class="data"><thead><tr><th>File</th><th class="n">Lines in New York's copy</th><th class="n">Jamestown</th><th class="n">Rhode Island</th><th class="n">Boston</th></tr></thead><tbody>
+<tr><td>Calendar strip, banned-words check</td><td class="n">55, 227</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Template script</td><td class="n">293</td><td class="n">12</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Template stylesheet</td><td class="n">704</td><td class="n">2</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Service worker</td><td class="n">20</td><td class="n">8</td><td class="n">8</td><td class="n">8</td></tr>
+<tr><td>App manifest</td><td class="n">36</td><td class="n">14</td><td class="n">8</td><td class="n">8</td></tr>
+<tr><td>Share-page workflow</td><td class="n">28</td><td class="n">6</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Share-page builder</td><td class="n">315</td><td class="n">56</td><td class="n">30</td><td class="n">20</td></tr>
+</tbody></table></div>
+<p>The small, regular differences are what an override looks like. Boston's service worker differs from New York's only in its app name, cache name, masthead image and site root, and Rhode Island's and Boston's share-page workflows differ only in the name they commit under. Jamestown's copies differ more because the site builds extra page types (places, info pages, a visitor guide), which its workflow and share-page builder carry. Its template script holds the direct change the check flagged, including options on its tab list and a hook that lets the site draw its own side columns. The banned-words check and the calendar strip are byte-identical in all five public repositories, Seattle's included.</p>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>Doug Garceau came up with the idea of one shared source for several separately published sites without knowing whether it would even work, then set out to build it. The tool's build history is private, so only documented facts are used here.</p>
+<ul class="fails">
+<li><b>Outgrowing three sites.</b> The template script's own header still describes it as shared by the three city sites. Five public sites now run it, each told apart by settings in its own page rather than by its own copy.</li>
+<li><b>One site, one exception (November 16, 2026).</b> Problem: Seattle needed its old names replaced and one name banned. Symptom avoided: a Seattle-only copy of the banned-words check. Fix: the shared script reads an optional per-site extras file and stays byte-identical everywhere.</li>
+<li><b>Drift (December 3).</b> Symptom: the check matched 28 of 48 files. Problem: direct edits, among them Jamestown's tab options and side-column hook in the template script, went into the sites instead of the source. Fix so far: the check caught it; reconciling it is still open.</li>
+</ul>
+<p><b>Pass by pass.</b> Nov 16: per-site extras for the banned-words check. Nov 21: overrides rebuilt from each site's live code, 48 of 48 matching. Dec 3: re-check, 28 of 48.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>The builder wanted his publications exactly uniform: same design, same boxes, one accent color apart. But each site is published independently, pushing to its main branch makes a change live at once, and each has fixes of its own: a different accent color, a different calendar label, an edition-specific workflow detail. Copying files by hand between four repositories invites silent divergence; merging the sites into one would make every mistake a four-site outage. Daily story runs also edit each site's front page, so that file cannot be owned by the shared source at all.</p>
-
-<h2 id="design">Design and implementation</h2>
-<p>The shared source holds one copy of each covered file: the 2027 template's script and stylesheet, the poster and calendar components, the service worker, the app manifest, the share-page builder and its workflow, and the banned-words check, twelve files in all. For each site, a changes file lists the exact text replacements that edition needs, and a site that must keep a whole file to itself can do so explicitly.</p>
-<h3>Worked example: building one site's file</h3>
-<p>To build Jamestown's copy of the poster script, the tool takes the shared text and applies Jamestown's recorded replacements one at a time. Before each replacement it counts how many times the old text appears. It must appear exactly once. If it appears zero times, the shared file has changed underneath the site's fix; if twice, the fix is ambiguous. Either way the tool stops with a message naming the site, the file and the change, rather than produce a half-built file. Writing is narrowed deliberately: the write mode refuses to run unless both a site and a file are named, so an update to one file can never overwrite another file's edition-specific fixes.</p>
-<h3>Worked example: the drift check</h3>
-<p>The check mode builds every covered file for every site and compares it with the site's live copy, changing nothing. When the overrides were rebuilt from each site's live code on November 21, 2026, a full check matched 48 of 48 files. Run again on December 3 against the sites' current code, it matched 28 of 48: the template's script and stylesheet, the share-page builder and its workflow, and Jamestown's app manifest had been changed directly in the sites since the baseline. The check did its job; the shared source has not yet been brought up to date.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>Both results above come from running the tool, read-only, against the four sites' published code; the December 3 run was observed while preparing this study. The November 21 baseline is the figure recorded in the tool's documentation. A preview launcher starts each site's preview branch on its own local port with a review page, so changes can be inspected before publishing.</p>
@@ -35,13 +85,14 @@
 <h2 id="status">Current status and limitations</h2>
 <p>The source is in a private repository. Twenty of 48 files have drifted since the baseline and need to be reconciled, either by folding the sites' changes into the shared source or by recording them as overrides. The front page and data files are outside the tool by design, so differences in the most-edited file are not tracked. Seattle's publication uses the same template family but is not one of the four covered sites.</p>
 
-
 <h2 id="appendix-a">Appendix A · Covered files and rules</h2>
 <p><b>Covered:</b> template script and stylesheet, poster script and stylesheet, polish stylesheet, calendar component, recovery script, service worker, app manifest, share-page builder, banned-words check, share-page workflow. <b>Not covered:</b> the front page and data files, edited daily by the story runs. <b>Rules the sites depend on:</b> the daily jobs find the literal start of the story list in each front page, so it must not move; pushing to a site's main branch publishes it immediately.</p>
+
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>The December 3 check was run with the tool's read-only mode against fresh copies of the four sites' main branches. No file was written.</p>
+<p><b>Architecture review for this revision (December 3, 2026).</b> The tool's own repository is private, so its internals are described from its documentation and the observed runs above; its language and line counts are not given and were not measured here. The run-time side was read from public code: shallow copies of the Jamestown, Rhode Island, New York, Seattle and Boston repositories. The twelve covered files were hashed with SHA-1 in each repository to find byte-identical copies; changed lines were counted with Python's <code>difflib</code> as added plus removed lines in a unified diff against New York's copy; each front page's <code>window.T27</code> object was parsed as JSON, and the settings the template reads were listed from its source. These comparisons show the size of each site's differences, not which of them are recorded overrides and which are drift.</p>
 
 </main>
-<footer>Shared Local News Publishing Code · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Shared Local News Publishing Code · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

@@ -1,51 +1,108 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Newspace · Technical case study</title>
+<title>Newspace · Technical breakdown</title>
 <meta name="description" content="A working early-web social network with real persistence, access rules, moderation, backups and a documented 79-check test suite.">
-<meta property="og:title" content="Newspace · Technical case study"><meta property="og:description" content="A working early-web social network with real persistence, access rules, moderation, backups and a documented 79-check test suite."><meta property="og:type" content="article">
+<meta property="og:title" content="Newspace · Technical breakdown"><meta property="og:description" content="A working early-web social network with real persistence, access rules, moderation, backups and a documented 79-check test suite."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Private beta</div>
+<div class="kind">Technical breakdown · Private beta</div>
 <h1>Newspace</h1>
 <p class="sub">A working social network in the style of the classic 2006 profile page, with real persistence, access rules, moderation, backups and a 79-check integration suite.</p>
-<div class="by">A builder who specified a complete small social network, with friends, messages, groups, media and moderation, and insisted it be tested, backed up and recoverable, not just demonstrated.</div>
+<div class="by">A builder who designed a complete small social network, with friends, messages, groups, media and moderation, and insisted it be tested, backed up and recoverable, not just demonstrated.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="newspace.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
 <p class="lede">Newspace recreates the feel of an early social network, with a profile page, a Top 8, a comment wall and a song that plays on your page. Underneath, it behaves like a real service: profiles, friendships and messages persist in a database, uploads in object storage, and every read and write is checked against who is asking. It runs as a private beta.</p>
 <div class="figs"><div><b>79</b><span>integration checks documented</span></div><div><b>20</b><span>database tables in a backup</span></div><div><b>1,000</b><span>labeled sample profiles</span></div><div><b>12 MB</b><span>per-file upload cap (100 MB per account)</span></div><div><b>3</b><span>blog audiences: draft, friends, public</span></div><div><b>0</b><span>custom passwords stored</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Product owner; requirements, scope and review</p></div><div><p class="lbl">Work type</p><p>Full-stack web application: data, authorization, media, moderation</p></div><div><p class="lbl">Maturity</p><p>Private beta; access granted by the owner; test results repository-reported</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Feature inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Feature inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>Newspace is web software he built and runs: a React and TypeScript application built with Vinext, a Next.js-compatible framework on Vite, and deployed to Cloudflare Workers. Social records live in Cloudflare D1, a SQL database, under a Drizzle schema with versioned migrations; photos and music live in R2 object storage. Identity comes from the hosting platform's sign-in, and every privacy, blocking and media rule is enforced in the Worker's handlers, never in the page. The source repository is private; this section is limited to what the project's documentation, schema and tests showed at its October 17, 2026 revision, its home-page entry, and the live site.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Client.</b> A single-page application. Fetched without scripts on December 3, 2026, the home, privacy and community addresses all returned the same home shell, so pages are rendered in the browser. The signed-out home page links 26 top-level sections (home, browse, inbox, profile, blogs, groups, events, photos, music, dating, news, marketplace, elections and others) plus per-member profile and per-post blog addresses.</li>
+<li><b>Edge handlers.</b> One Worker serves the app and its API. Each request arrives with the signed-in identity in headers set by the platform; the handler resolves the member and checks ownership, friendship and blocks before it returns or changes anything.</li>
+<li><b>Relational store.</b> D1 holds the social records: profiles, friendships, blocks, posts with their audiences, messages, groups, events and moderation. The owner backup covers 20 tables.</li>
+<li><b>Object store.</b> R2 holds photos and music. Reading an upload goes through the same handler checks as reading a post.</li>
+<li><b>Polling, not push.</b> The home page's news feeds are checked every 15 minutes while the page is open.</li>
+</ul>
+
+<h3>Stack</h3>
+<p>React, TypeScript, Vinext on Vite, Cloudflare Workers, D1 with Drizzle ORM and migrations, R2. Sign-in is delegated to the platform; on the live site the sign-in link goes to a platform sign-in route, not a Newspace password form. The integration suite runs against an isolated Worker, database and bucket, not production.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Platform identity, no passwords</dt><dd>Chosen over a custom account system. No password hashes, resets or credential stuffing to defend. The cost: the app is tied to the platform's sign-in, and a deployment elsewhere needs a new identity adapter.</dd>
+<dt>Authorization at the API, not the page</dt><dd>Every read and write checks ownership, relationship and blocks in the handler. The page can be wrong or tampered with and still cannot reveal a friends-only post. The cost: each feature needs its own server checks and tests, which is why the suite has 79.</dd>
+<dt>SQL for a social graph</dt><dd>D1 and a typed Drizzle schema over a document store. Friendships, blocks and audiences are joins with constraints, and migrations version the shape. The cost: SQLite-class limits on write concurrency, acceptable at private-beta scale.</dd>
+<dt>Check content, not names</dt><dd>Uploads are accepted by file signature, not extension, capped at 12 MB per file and 100 MB per account. A script renamed as a photo is rejected. The cost: only known media types pass.</dd>
+<dt>All-or-nothing backups</dt><dd>The export reads the database in one transaction and verifies each upload as it streams, failing the whole archive on a changed or missing file rather than producing a partial one. The cost: one bad file blocks the backup until it is fixed.</dd>
+<dt>Restore never touches production</dt><dd>The restore script validates checksums and safe paths and rebuilds into an isolated copy. Recovery is operator-led and slower, but a bad archive cannot overwrite the live site.</dd>
+<dt>Stated non-goals</dt><dd>No end-to-end message encryption and no automatic removal of photo metadata. Both are written down as limits rather than implied.</dd>
+</dl>
+
+<h3>How the hard part works: a friends-only post</h3>
+<p>As the project documents and tests it:</p>
+<ol class="steps">
+<li><b>Write.</b> A member publishes a blog post with audience set to friends. The author is the signed-in identity, and the post is stored with one of three audiences: draft, friends or public.</li>
+<li><b>Read by a friend.</b> Another member opens the author's profile. The handler resolves the viewer, finds an accepted friendship between the two and no block, and returns the post.</li>
+<li><b>Read by anyone else.</b> A stranger, a blocked member or a signed-out visitor gets nothing for that post. A draft is returned only to its author.</li>
+<li><b>Edit or delete.</b> Only the author passes; anyone else is refused.</li>
+<li><b>Same rule elsewhere.</b> Messages are returned only to their two participants; photos and media follow the same ownership, relationship and block checks, and group membership is tested the same way.</li>
+<li><b>Proved by test.</b> The integration suite signs in as different identities against the isolated Worker and asserts each outcome, including rejected signed-out requests, rejected cross-origin requests and rejected spoofed uploads.</li>
+</ol>
+
+<h3>Moderation and recovery</h3>
+<p>Members can report and block. The owner's dashboard resolves reports, suspends and restores accounts, removes content and keeps an audit history. The owner can download an archive of all 20 tables plus every referenced upload; the restore script rebuilds it into an isolated copy. The suite re-reads backup archives independently and compares file bytes by hash.</p>
+
+<h3>Failure handling</h3>
+<ul class="fails">
+<li><b>Signed-out or cross-origin request:</b> rejected by the handler; both are covered by the suite.</li>
+<li><b>Viewer not allowed:</b> a stranger, a blocked member or a signed-out visitor gets nothing for a friends-only post or a draft, and nothing from someone else's messages.</li>
+<li><b>Renamed or spoofed upload:</b> rejected on its file signature. Over 12 MB, or past the 100 MB account total: refused.</li>
+<li><b>An upload changes or disappears during a backup:</b> the whole export fails instead of producing a partial archive.</li>
+<li><b>A bad archive:</b> the restore script checks checksums and paths and rebuilds into an isolated copy, so production is never overwritten.</li>
+<li><b>Known gaps, written down:</b> messages are not end-to-end encrypted, and photos keep their embedded metadata.</li>
+</ul>
+
+<h3>Measured numbers</h3>
+<ul>
+<li>26 top-level sections linked from the signed-out home page, counted December 3, 2026; 6 of them (dating, news, marketplace, spaces, streams, elections) are not in the October 17 inventory.</li>
+<li>Reported by the project and not re-run here: 79 integration checks, 20 tables in a backup, 12 MB and 100 MB upload caps, 1,000 labeled sample profiles.</li>
+<li>Test pass rate today: not measured. Request latency: not measured. Uptime: not measured. Member count: not measured.</li>
+</ul>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>He came up with the concept, the feel of a 2006 profile page with real data rules underneath, without knowing whether it would work, then set out to build it. The build history is private, so this section uses only documented facts: the project's October 17 documentation, its home-page entry and the live site.</p>
+<ul>
+<li><b>A nostalgic look hid the hard part.</b> Problem: a profile page is easy to fake, but private messages, drafts, friends-only posts and blocks are not. Fix: every rule is enforced in the Worker's handlers and has integration checks, 79 in all by October 17; that is the origin of the authorization-at-the-API decision above.</li>
+<li><b>Renamed files.</b> Problem: an extension says nothing about what a file is. Fix: uploads are judged by file signature, and a spoofed-upload test keeps it that way.</li>
+<li><b>Partial backups.</b> Problem: a file that changed or vanished mid-export would leave an archive that looks whole. Fix: one-transaction export that fails outright, and a restore that only builds an isolated copy.</li>
+<li><b>Claims kept honest.</b> The documentation lists what the project does not do (end-to-end encryption, metadata removal, a pixel-perfect copy of the original service) rather than leaving it implied.</li>
+</ul>
+<p><b>Dated record.</b> Oct 17: documentation, schema and tests describe a Next.js app with profiles, friends, blogs in three audiences, messages, groups, events, media, moderation and backups. Dec 3: the home-page entry describes the stack as Vinext on Vite, and the live home page links 26 sections, six of them new: dating, news, marketplace, spaces, streams and elections.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>A nostalgic look is easy to fake; a social network that keeps people's data straight is not. The requirements were the hard parts: identities kept separate; private messages visible only to the two people in them; drafts and friends-only posts hidden from everyone else; blocked people actually blocked; uploads that cannot smuggle in active content; an owner who can moderate and back everything up; and a recovery path that does not touch the live site.</p>
-
-<h2 id="design">Design and implementation</h2>
-<p>Newspace is a Next.js application running as a serverless worker. Social data lives in a SQL database (Cloudflare D1, through the Drizzle schema and migrations); uploads live in object storage (R2). Identity comes only from the hosting platform's sign-in, passed to the application in trusted headers; there are no custom passwords. The browser stores nothing authoritative.</p>
-<h3>Worked example: a friends-only post</h3>
-<p>As the project documents and tests it: a member writes a blog post and sets its audience to friends. The post is stored with that audience. When another member opens the author's profile, the handler checks the viewer's identity against the friendship records and any block, and returns the post only to accepted friends who are not blocked; a stranger, a blocked member or a signed-out visitor gets nothing, and only the author can edit or delete it. A draft goes further: only its author ever sees it. The same pattern of checking ownership, relationship and blocks at the API rather than in the page governs messages, photos and media access.</p>
-<h3>Safeguards</h3>
-<ul>
-<li><b>Uploads:</b> capped at 12 MB per file and 100 MB per account; file signatures are checked, so unsupported active content is rejected even if renamed.</li>
-<li><b>Moderation:</b> members can report and block; the owner's dashboard resolves reports, suspends and restores accounts, removes content and keeps an audit history.</li>
-<li><b>Backups:</b> the owner can download an archive of 20 tables plus every referenced upload. The export reads the database in one transaction and checks each file as it streams, so a changed or missing upload fails the export instead of producing a partial archive. A restore script validates checksums and safe paths and rebuilds into an isolated copy, never production.</li>
-</ul>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>The project documents a 79-check integration suite run against an isolated copy of the worker, database and storage. It covers identity separation, rejection of signed-out requests, friendship transitions, blog audiences, author-only editing, message isolation, group membership, upload access and spoofed-upload rejection, cross-origin rejection, blocks and owner-only backups, with backup archives re-read independently and file bytes compared by hash. That count is repository-reported: the suite was not re-run for this study, and dependencies could not be installed in the review environment. The project also records what it does not claim: no end-to-end message encryption, no automatic removal of photo metadata, no pixel-perfect comparison with the original service.</p>
 
 <h2 id="status">Current status and limitations</h2>
-<p>Private beta; the deployment requires access from the owner, so reviewers see this summary rather than the live site. Messages are not end-to-end encrypted. Uploaded photos keep their embedded metadata. Recovery is an operator-led process. The 1,000 sample profiles are fictional and labeled as such.</p>
-
+<p>Private beta: signed-out visitors see the public home page with labeled sample posts, and member features need access from the owner. Messages are not end-to-end encrypted. Uploaded photos keep their embedded metadata. Recovery is an operator-led process. The 1,000 sample profiles are fictional and labeled as such.</p>
 
 <h2 id="appendix-a">Appendix A · Feature inventory</h2>
 <p>Classic profile with contact box, interests, blurbs, Top 8 and comment wall; mobile single-column view; profile themes; friend requests; favorites; blocking and reporting; blogs with three audiences; bulletins; wall comments and replies; private inbox with unread state; photo albums and profile photo; music upload, player and profile song; member search and directory with 50-per-page results; groups, discussions and invitations; events and RSVPs; owner dashboard; site backup; invitation sharing.</p>
+
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>This study is based on the project's documentation, schema and test files as of its October 17, 2026 revision. The integration suite and live deployment were not exercised for this study.</p>
+<p><b>This revision.</b> The source repository is private and was not available for this revision, so nothing new was taken from code. Sources added: the project's entry on the douggarceau.com home page (its technical details list, which gives the framework as Vinext on Vite, and ten screenshots), and the live site at newspacesocialmedia.com, fetched without running scripts on December 3, 2026. The 26 top-level sections were counted from the links on the signed-out home page; the 15-minute feed check is quoted from that page. The home, privacy and community addresses returned the same shell, which is the basis for describing the app as rendered in the browser. Schema tables, upload limits, backup behavior and the 79-check suite come from the October 17 inspection and were not re-verified.</p>
 
 </main>
-<footer>Newspace · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Newspace · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enclave · Technical case study</title>
+<title>Enclave · Technical breakdown</title>
 <meta name="description" content="A private research workspace whose live radar pulls new papers, trials, preprints and federal grants on a rare cancer from four public sources every morning.">
-<meta property="og:title" content="Enclave · Technical case study"><meta property="og:description" content="A private research workspace whose live radar pulls new papers, trials, preprints and federal grants on a rare cancer from four public sources every morning."><meta property="og:type" content="article">
+<meta property="og:title" content="Enclave · Technical breakdown"><meta property="og:description" content="A private research workspace whose live radar pulls new papers, trials, preprints and federal grants on a rare cancer from four public sources every morning."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Live radar, member area in progress</div>
+<div class="kind">Technical breakdown · Live radar, member area in progress</div>
 <h1>Enclave</h1>
 <p class="sub">A private research workspace with a live daily radar on one rare cancer: new papers, trials, preprints and federal grants, pulled from four public sources every morning.</p>
 <div class="by">A builder who wanted researchers to open one page each morning and see what changed in their field, every item linked to its source.</div>
@@ -17,24 +17,92 @@
 <p class="lede">Research on atypical teratoid/rhabdoid tumor (AT/RT), a rare pediatric brain tumor, is scattered across journals, preprint servers, trial registries and grant databases. Enclave gathers all four into one radar. A scheduled job queries the sources every morning, strict filters keep only work about the tumor in the brain, and the results are committed as data files that a static page reads. The member area is being moved to a new back end and is not open yet.</p>
 <div class="figs"><div><b>4</b><span>public research sources queried each morning</span></div><div><b>42</b><span>peer-reviewed papers in the December 3 feed</span></div><div><b>44</b><span>active trials tracked, 9 rhabdoid-specific</span></div><div><b>14</b><span>preprints and federal grants in the same run</span></div><div><b>65</b><span>dated items on the radar on December 3</span></div><div><b>49</b><span>topic filters in 10 categories</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; scope, sources and inclusion rules</p></div><div><p class="lbl">Work type</p><p>Scheduled data pipeline and static web app</p></div><div><p class="lbl">Maturity</p><p>Public radar live and refreshing daily; member area not open</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Feed inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Feed inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>Enclave is software he built and runs: a scheduled data pipeline feeding a single static page. Three short Python scripts query PubMed, ClinicalTrials.gov, Europe PMC and NIH RePORTER once a day on GitHub Actions, filter the results with brain-tumor relevance rules from a shared fourth module, and commit three JSON files to the repository; GitHub Pages serves those files beside one HTML page that builds every view in the browser. The member area is a second mode of the same page: when a host runtime supplies a document database and a signed-in user, the page switches on realtime collections, presence and encrypted messages, and without one it boots view-only.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Fetch.</b> <code>pubmed.py</code> (45 lines), <code>trials.py</code> (50), <code>sleuth.py</code> (50, preprints and grants) and a shared <code>neuro.py</code> (16) use only the Python 3.12 standard library, so there is nothing to install or pin.</li>
+<li><b>Schedule and gate.</b> The workflow runs at 10:15 UTC every day (about 6:15 in the morning Eastern) and on demand. Each script writes to a temporary path and is retried once after 15 seconds. An inline check then copies a file into <code>data/</code> only if it parses and clears a floor: 10 papers, 5 trials, or 3 preprints and grants combined. The workflow commits, under a bot account, only when the staged diff is non-empty.</li>
+<li><b>Serve.</b> One HTML file of 3,284 lines: about 1,000 lines of CSS, four embedded JSON blocks (the October 3 fallback snapshot of all three feeds plus the curated drug and priorities data), and a 2,137-line inline script with no framework and no build step. Filter and tab state persists in <code>localStorage</code>.</li>
+<li><b>Load.</b> At boot the page fetches the three files in parallel, uncached, and swaps each in only if it holds a non-empty list; otherwise the embedded snapshot stays.</li>
+</ul>
+
+<h3>Data model</h3>
+<p>Each feed file is <code>{updated, items}</code> with compact records: a paper is PMID, title, journal, date, online-first flag, first and last author with a count, DOI, PMC ID and up to two allowlisted study types; a trial adds status, phase, dates, enrollment, sponsor, countries, site count, age limits, a rhabdoid-specific flag, working-group tags and up to eight therapies, supportive drugs stripped. The radar flattens all of them into one shape (source, date, title, link, searchable text), so one filter and sort path serves five source types.</p>
+
+<h3>Worked example: one paper's path to the radar</h3>
+<p>On December 3 the newest radar item was a November 30 paper in <i>Neuro-Oncology</i>: an international retrospective analysis of relapsed or refractory AT/RT in 304 patients.</p>
+<ol class="steps">
+<li><b>Search.</b> NCBI E-utilities <code>esearch</code> asks for English-language papers with abstracts since 2020 whose titles name rhabdoid, atypical teratoid, SMARCB1, INI1 or hSNF5, excluding eight publication types (case reports, letters, comments, editorials, errata, news, preprints, retractions) and three title phrases, sorted by publication date, newest 120. PubMed reported 404 matches.</li>
+<li><b>Summarize.</b> One <code>esummary</code> call returns metadata for all 120. The paper's electronic date, November 30, wins over the print date, so it is dated when readers could first see it and flagged as online-first. Its 12 authors are reduced to first and last.</li>
+<li><b>Title filters.</b> Regular expressions reject case-report journals, single-patient phrasing ("year-old," "in a girl"), "rhabdoid features" in other tumors, and titles naming another tumor type unless they also name rhabdoid or AT/RT. A site test then keeps the title if it names the brain or spine, or names no site outside it (kidney, liver, soft tissue, ovary and others).</li>
+<li><b>Strict brain test.</b> This title names atypical teratoid rhabdoid tumors, which passes outright. A generic title, one that names only SMARCB1 for example, instead goes (a step added after such titles let kidney-model papers through; see Trial and error) to a batched <code>efetch</code> for its XML abstract, 100 IDs per request with a half-second pause, and stays only if the abstract is about AT/RT or the central nervous system and not solely about non-brain models such as the G401 kidney line.</li>
+<li><b>Write and gate.</b> The first 60 survivors are written with a UTC timestamp. On December 3 that was 42 papers from 31 journals, above the floor of 10, so the file replaced the previous day's and the workflow committed "Daily research refresh 2026-12-03."</li>
+<li><b>Render.</b> The browser shows it with journal, first author, study type, PubMed and full-text links, and a Cite button that builds the citation from the record.</li>
+</ol>
+
+<h3>Trials, preprints and grants</h3>
+<p>Trials come from the ClinicalTrials.gov v2 API, condition "rhabdoid," five active statuses, up to 200 studies. A trial is rhabdoid-specific if its title names the tumor and passes the site test; other trials stay only if brain terms appear in the title, conditions or summary. Each is tagged to a working group by its interventions: 64 novel-agent patterns are tried first, then 31 standard-care patterns or a radiation or behavioral intervention type, then liquid-biopsy terms, and observational studies go to data sharing. Two NCT IDs are excluded and three have their group set by hand, a fix for trials the patterns misfiled. On December 3: 44 trials, 9 specific; 39 novel-agent, 4 standard-care, 1 data. Preprints come from Europe PMC (past year); grants from a RePORTER search over three fiscal years, kept if the title names the tumor or the abstract does at least three times, and collapsed to one entry per core project number, a fix for projects that repeated once per award year.</p>
+
+<p>The radar merges papers, preprints, grants and specific trials: a trial counts as new if first posted within a year, otherwise as an update on its last-update date. A date window of 7, 30, 90 or 365 days admits items up to two days in the future, since online-first dates can run ahead. 49 topic filters in 10 categories are regular expressions run against each item's text, combined as match-any, with live counts beside every box.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>The repository is the feed database</dt><dd>Chosen over a hosted database or API. Each day's data is a versioned commit and no server runs. The cost: run history lives only in git.</dd>
+<dt>Hand-written rules over a classifier</dt><dd>Regular expressions and explicit include and exclude lists, rather than MeSH terms or a trained model. Every decision is reviewable and repeatable. The cost: recall is unmeasured and the lists need upkeep.</dd>
+<dt>Keep yesterday over show nothing</dt><dd>A feed that fails or comes back thin is not committed. The page never empties, but staleness is silent: the "Refreshed" stamp shows the newest of the three feed timestamps.</dd>
+<dt>A snapshot inside the page</dt><dd>All three feeds are embedded as JSON, so the page renders even when <code>data/</code> cannot be fetched. The cost: a larger HTML file and a snapshot that ages, now two months.</dd>
+<dt>No framework, no build</dt><dd>One file deploys by commit and runs anywhere. The cost: a 2,137-line script with no modules and no tests.</dd>
+<dt>One page, two modes</dt><dd>The page feature-detects a host runtime. With one, it opens 13 realtime listeners, eight of them on per-member collections (members, projects, posts, meetings, RSVPs, likes, connections, messages); a member writes only documents keyed to their own ID, and the page offers moderation of other members' posts, projects, meetings and directory entries only to the owner account. Without one, it is a view-only radar. The member area is moving to Supabase.</dd>
+</dl>
+
+<h3>Security</h3>
+<p>Direct messages are encrypted in the browser with Web Crypto. Each member has an ECDH P-256 key pair; a pair's shared secret goes through HKDF-SHA-256 to a 256-bit AES-GCM key and a separate 96-bit tag, so the shared message store holds only ciphertext, a random 12-byte IV and a tag that does not name the recipient. The private key is kept in the member's own private record on the host, so the scheme protects messages from other members, not from the host, and there is no forward secrecy. Before anything is posted, a privacy check scans for four patterns (Social Security numbers, record or patient IDs, dates of birth, passwords and keys) and blocks the post. Account deletion is scheduled 30 days out and carried out by the member's own browser on the first visit after that date.</p>
+
+<h3>Failure handling</h3>
+<ul class="fails">
+<li><b>A source is down or slow:</b> requests time out after 30 to 90 seconds, each script is retried once after 15 seconds, and the step runs with errors tolerated so one failed feed does not stop the others.</li>
+<li><b>Output is malformed or thin:</b> it fails the floor check and is not copied; yesterday's file stays.</li>
+<li><b>The push fails:</b> the workflow does not retry it; the data stays unpublished until the next run.</li>
+<li><b>The browser cannot load a feed:</b> the embedded October 3 snapshot is shown.</li>
+<li><b>Browser storage or clipboard is blocked:</b> filters fall back to defaults; a citation opens in a selectable box.</li>
+<li><b>A message recipient has no key yet:</b> the sender is told; a message that will not decrypt is skipped, never shown garbled.</li>
+<li><b>Not handled:</b> a feed that goes stale is not flagged on the page.</li>
+</ul>
+
+<h3>Measured numbers</h3>
+<ul>
+<li>PubMed query: 404 matches since 2020; newest 120 examined; 42 kept (35 percent), from 31 journals.</li>
+<li>Trials: 44 kept, 9 rhabdoid-specific; 39 novel-agent, 4 standard-care, 1 data; 43 of the 44 were also in the October 3 snapshot.</li>
+<li>Preprints: 10 (7 bioRxiv, 2 Research Square, 1 medRxiv). Grants: 4.</li>
+<li>Radar: 65 dated items; 1, 5, 13 and 42 inside the 7, 30, 90 and 365-day windows.</li>
+<li>Run timing: the December 3 files were written at 12:34 to 12:35 UTC, about 2 hours 20 minutes after the 10:15 schedule; the clone does not record whether that was a delayed scheduled run or a manual one.</li>
+<li>Code: 161 lines of Python in four files; a 3,284-line page with a 2,137-line script.</li>
+<li>Filter precision and recall: not measured. Refresh success rate over time: not measured. Page load time: not measured.</li>
+</ul>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>He came up with the concept, one morning page that shows what changed in a rare-tumor field, without knowing whether public sources could be filtered tightly enough to be worth reading, then set out to build it. The repository keeps a single commit, so the record below comes from the fixes visible in the code and the two dated snapshots of the data.</p>
+<ul>
+<li><b>Keyword search was noise.</b> Symptom: "rhabdoid" returned case reports, kidney and soft-tissue tumors, and other cancers with "rhabdoid features." Fix: the query now drops eight publication types and three case-report title phrases, and title filters reject single-patient phrasing and other tumor types.</li>
+<li><b>Generic titles slipped through.</b> Symptom: a title naming only SMARCB1 says nothing about the brain, and such papers can be about kidney models such as the G401 line. Fix: those titles alone trigger an abstract fetch and a strict brain test.</li>
+<li><b>Pattern grouping misfiled trials.</b> Symptom: some trials landed in the wrong working group or did not belong. Fix: three are assigned by hand and two excluded by ID, on top of the patterns.</li>
+<li><b>Grants repeated.</b> Symptom: RePORTER returns a record per award year. Fix: one entry per core project number.</li>
+<li><b>Messaging arrived after members.</b> Symptom: a member who had not visited since had no key to receive with. Fix: keys are made on the next visit, and the sender is told why a message cannot go yet.</li>
+</ul>
+<p><b>Dated record.</b> Oct 3: first full snapshot (41 papers, 44 trials, 8 preprints, 3 grants) and the curated pipeline verified, then embedded in the page as its fallback. Dec 3: daily refresh at 42, 44, 10 and 4. The record field set is identical in both, so the clone shows no finer breakdown of the data between those dates. The member area is now being moved to Supabase.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>A search for "rhabdoid" returns mostly noise: case reports, letters, rhabdoid tumors of the kidney and soft tissue, and other tumors described as having "rhabdoid features." The constraints: public sources only, every item linked to where it came from, no server to run, and a page that still shows something sensible when a source is down.</p>
-
-<h2 id="design">Design and implementation</h2>
-<p>Four short Python scripts query the sources and write JSON. A GitHub Actions workflow runs them daily and commits the results. One static HTML page on GitHub Pages loads those files and builds every view in the browser with plain JavaScript.</p>
-<h3>Worked example: one paper's path to the radar</h3>
-<p>On December 3 the newest radar item was a November 30 paper in <i>Neuro-Oncology</i> on relapsed or refractory AT/RT. The PubMed script asked NCBI for English-language papers with abstracts since 2020 whose titles name rhabdoid, atypical teratoid, SMARCB1, INI1 or hSNF5, excluding case reports, letters, editorials, preprints and retractions, and took the newest 120. Title filters then removed single-patient reports, other tumor types and rhabdoid tumors outside the brain. This title names AT/RT, so it passed outright; a title that does not name the brain triggers a second request for the abstract, and the paper stays only if the abstract is about AT/RT or the central nervous system. Before committing, the workflow checks that the new file holds at least 10 papers; otherwise yesterday's file stays. The page then shows the paper with its journal, authors, study type, PubMed and full-text links, and a Cite button.</p>
-<h3>The other feeds and the radar</h3>
-<p>Trials come from the ClinicalTrials.gov API, filtered to the brain and sorted into four working-group categories by their listed interventions. Preprints come from Europe PMC (past year), grants from NIH RePORTER (one entry per core project). The radar merges all four into one dated list, filtered by time window, source and 49 topics. Other tabs show open trials, funded grants, and a curated drug pipeline and research priorities, each tied to a PubMed paper.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>All three data files carry timestamps of 12:34 to 12:35 UTC on December 3, 2026, matching the bot's commit "Daily research refresh 2026-12-03." The page embeds a fallback snapshot from October 3 with 41 papers, 44 trials, 8 preprints and 3 grants; the December files hold 42, 44, 10 and 4, so the feeds moved between the two dates. The filters are strict: PubMed reported 404 matching records since 2020, and of the newest 120 examined, 42 survived, from 31 journals. On December 3 the radar held 13 items in its default 90-day window and 42 in the past year. How many relevant papers the filters miss has not been measured.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>The public radar is live and refreshes daily. The member area (sign-in, profiles, groups, discussions, meetings, messages) is being moved to a Supabase back end and is not open; the public site runs in view-only mode. The run history is unknown, because the clone holds a single commit. A failed feed is replaced silently by yesterday's, and the "Refreshed" stamp shows the newest of the three feed dates, so one stale feed would not show. The page footer still describes trials as an October 3 snapshot, the curated pipeline was last verified October 3, and the repository has no automated tests. The repository and live page still carry an earlier working name.</p>
-
 
 <h2 id="appendix-a">Appendix A · Feed inventory</h2>
 <div class="tablewrap"><table class="data"><thead><tr><th>Feed</th><th>Source</th><th>Kept Dec 3</th><th>Minimum to replace</th></tr></thead><tbody>
@@ -44,10 +112,12 @@
 <tr><td>Federal grants</td><td>NIH RePORTER</td><td>4 (cap 40)</td></tr>
 <tr><td>Drug pipeline, priorities</td><td>Curated in the page</td><td>15 agents, 6 priorities</td><td>Not refreshed</td></tr>
 </tbody></table></div>
+
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>Based on a single-commit clone of the repository as of December 3, 2026: the README, refresh workflow, four Python scripts, three data files and the page's code. Counts were read from the data files with a short Python script; radar counts apply the page's own date-window rule with December 3 as the current date. The live address was fetched once without running scripts and served the page. The page was not run in a browser, and the scripts were not run against the live sources.</p>
+<p><b>This revision.</b> The workflow and all four scripts were re-read in full and their line counts taken with <code>wc</code>. In the page, the sections were located by their script and style tags; topic filters (49 regular expressions in 10 categories), privacy patterns (4), realtime listeners (13) and the collections written and purged were counted with <code>grep</code> and a short Python pass; the alternatives in the trial-grouping patterns (64 novel-agent, 31 standard-care) were counted by splitting each pattern. Radar window counts (1, 5, 13 and 42 items for 7, 30, 90 and 365 days, 65 in all) were recomputed from the data files with the page's own date rule. Trial groups and preprint servers were tallied from <code>trials.json</code> and <code>sleuth.json</code>. The member-area code (messages, privacy check, deletion) was read but not run.</p>
 
 </main>
-<footer>Enclave · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Enclave · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

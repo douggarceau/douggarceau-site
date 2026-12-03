@@ -1,37 +1,79 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New York City Scream · Technical case study</title>
+<title>New York City Scream · Technical breakdown</title>
 <meta name="description" content="A New York arts and music publication where 93 of 95 stories in 30 days were published by scheduled runs.">
-<meta property="og:title" content="New York City Scream · Technical case study"><meta property="og:description" content="A New York arts and music publication where 93 of 95 stories in 30 days were published by scheduled runs."><meta property="og:type" content="article">
+<meta property="og:title" content="New York City Scream · Technical breakdown"><meta property="og:description" content="A New York arts and music publication where 93 of 95 stories in 30 days were published by scheduled runs."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Running daily</div>
+<div class="kind">Technical breakdown · Running daily</div>
 <h1>New York City Scream</h1>
-<p class="sub">A New York arts and music publication that runs almost entirely on scheduled AI reporting, and the design reference for a four-site shared template.</p>
+<p class="sub">A New York arts and music publication that runs almost entirely on scheduled reporting software, and the design reference for a four-site shared template.</p>
 <div class="by">A builder who set a city publication's borough-level rules and daily formats and made its design the template for his other publications.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="new-york-city-scream.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
 <p class="lede">New York City Scream is the most self-running of the four publications: in 30 days, 93 of its 95 new stories were first published by scheduled runs. Its rules put the borough, and where verified the neighborhood, on every local item. Its design, chosen by the builder as the best of his sites, became the shared template the other publications now use.</p>
-<div class="figs"><div><b>95</b><span>new stories, Nov 3 to Dec 2, 2026</span></div><div><b>93</b><span>first published by scheduled runs</span></div><div><b>29 of 30</b><span>days with a scheduled story run</span></div><div><b>11</b><span>days with builder-directed changes</span></div><div><b>5</b><span>picks in each Today and Tonight roundup</span></div><div><b>4</b><span>sites built from its template</span></div></div>
+<div class="figs"><div><b>95</b><span>new stories, Nov 3 to Dec 2, 2026</span></div><div><b>93</b><span>first published by scheduled runs</span></div><div><b>29 of 30</b><span>days with a scheduled story run</span></div><div><b>11</b><span>days with his own changes</span></div><div><b>5</b><span>picks in each Today and Tonight roundup</span></div><div><b>4</b><span>sites built from its template</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder, editor and director</p></div><div><p class="lbl">Work type</p><p>City arts and music editorial automation; template design</p></div><div><p class="lbl">Maturity</p><p>Running daily at newyorkcityscream.com</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Daily formats</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Daily formats</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>New York City Scream is the network's thinnest repository and its reference build: a 637 KB index.html carrying the live stories as a JSON array, eight JSON data files, a shared front-end template configured by one object, and a single GitHub Actions workflow that builds share pages. All content arrives through two scheduled story jobs a day, each calling a model for research and drafting within a fixed brief and budget; everything else is static files on GitHub Pages, published by a push to main. The template, share-page builder and banned-words check are shared with the other editions (see <a href="shared-news-code.html">shared publishing code</a> and <a href="news-network.html">the news network</a>); this section covers what this edition does with them.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Writers.</b> Two scheduled runs, Eastern time as configured on December 3, 2026. 7:17 a.m.: the daily update, capped at 28 web searches and 40 page fetches overall, with separate sub-budgets for the lead story, the night's top event, the big-night stories, the insider picks and the Today and Tonight table. 9:37 a.m.: the shared national run, which writes the same technology and national stories into every network site. There is no data workflow: the calendar, headlines and stories all come from these runs, and the daily run drops expired stories itself, so data/archive.json has stayed empty since it was added on November 7.</li>
+<li><b>Data.</b> <code>STORIES</code> held 27 records (83.6 KB of JSON) on December 3: 13 culture, 7 music, 6 stage, 1 family. A record carries slug, topic, beat, date, an <code>until</code> expiry, title, dek, body paragraphs, sources and reading minutes. data/cal.json held 40 events from December 3 to January 2, each with date, time, performers, venue, neighborhood, genre, price, ages, address, source and link. data/headlines.json is a ranked feed: headline, summary, outlet, address, town, date, a 1 to 100 rank and, for the site's own stories, the story's slug.</li>
+<li><b>Publish.</b> share-pages.yml runs on any push that touches the page, the data or the two tools: banned_words.py, then share_pages.py, then a commit only if something changed, pushed with up to three rebase retries.</li>
+</ul>
+
+<h3>Stack</h3>
+<p>HTML, CSS and vanilla JavaScript with no build step. The shared template is four files: theme27.js (47,580 bytes), theme27.css (126,090), posters.js (47,769) and whatson.js (7,539). The page is configured by a <code>window.T27</code> object: accent color, kicker and name, the America/New_York time zone, a skin, section colors and six tabs (Now, News, Music, Tech, Calendar, Explore). The workflow uses the runner's Python with Pillow and DejaVu fonts for share cards. A web app manifest and a service worker (cache nyc-v36) make it installable.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Template by config</dt><dd>Each edition sets one <code>T27</code> object and inherits layout, tabs, calendar filters and cards. Jamestown overrides the tab list and Seattle changes the time zone; New York runs the defaults. The alternative, a fork per site, would let four copies drift. The cost: a template change ships to four sites at once, which is how one scrolling bug reached all four on November 21.</dd>
+<dt>Tables as data in the body</dt><dd>A listings table is one body paragraph starting <code>#T </code> followed by JSON (title, head, rows). The reader, the poster cards and the share builder each parse it their own way, so a story can be a table without a new schema field. The cost is three parsers for one format: the share builder and the poster cards skip a table that fails to parse, but the reader assumes valid JSON.</dd>
+<dt>Ranked headlines, not a feed reader</dt><dd>The morning run writes 14 to 24 headline items, at most 120, no more than two per topic, each ranked 1 to 100, with exactly one lead and one box item. A ranked file is cheap to render and easy to diff. On December 3 the file held 18 items, 17 tied to the site's own stories, and no item carried the lead or box flag, so the rule is not enforced anywhere after the run.</dd>
+<dt>Drop, don't archive</dt><dd>New York keeps no archive: expired stories leave the page and their share pages stay at their addresses. That keeps the page small for a site that adds about three stories a day, at the cost of no browsable back issue.</dd>
+<dt>Standard library for builds</dt><dd>The share builder needs only Python and Pillow. It once also imported numpy, and the build crashed whenever a new story needed a card; the November 4 fix removed that dependency, and the workflow has installed nothing but Pillow and fonts since.</dd>
+<dt>One offline copy per file</dt><dd>The service worker serves pages and data network-first and keys its cache on the path without the query string, because cache-busting queries made copies pile up until November 12. Images are served stale-while-revalidate.</dd>
+</dl>
+
+<h3>How the hard part works: one Today and Tonight story</h3>
+<ol class="steps">
+<li><b>Record.</b> On December 1 the daily run wrote a story with slug <code>today-and-tonight-2026-12-01</code>, two body paragraphs of 58 and 10 words around one <code>#T </code> table titled Tonight with three columns (Time, What, Where) and five rows: a world premiere at David Geffen Hall at 7:30 p.m., then shows at Madison Square Garden, Brooklyn Steel, Brooklyn Paramount and Webster Hall. Four of the five rows read "Check listing" in the time column. Five source links were attached: four Songkick listings and the orchestra's season listing.</li>
+<li><b>Front page.</b> The reader renders the table as a captioned figure. posters.js builds a card's detail panel from the first table in the body whose header is not weather, taking up to eight rows and three columns.</li>
+<li><b>Share page.</b> The push triggered share-pages.yml. share_pages.py wrote s/today-and-tonight-2026-12-01/index.html, a 4,901-byte page with the headline, dek, body and the table as a plain HTML table, the five sources, NewsArticle data and a redirect to the story on the front page; and a 1200 by 630 preview card whose name carries eight hex digits of a hash of headline, topic and image.</li>
+<li><b>Expiry.</b> The record carried <code>until</code> December 1. By December 3 it was off the page; the share page still resolves, one of 15 Today and Tonight pages from November 4 to December 1.</li>
+</ol>
+
+<h3>Failure handling and measured numbers</h3>
+<ul class="fails">
+<li>A run that finds nothing adds nothing: the daily update's commits on November 21 and 22 reported zero new stories, and the page kept what it had.</li>
+<li>A malformed table is skipped by the share builder and the poster cards; the reader has no such guard, a known gap.</li>
+<li>Share builds commit only real changes and retry pushes three times.</li>
+</ul>
+<p>Measured from the repository: 95 new stories in the 30 days to December 2 (about 3.2 a day), 93 first published by scheduled runs; 121 share pages and 120 preview cards on December 3, 22 of them shared national stories. Reader traffic and load times were not measured.</p>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>Doug Garceau came up with the idea of a New York nightlife paper produced by scheduled publishing software without knowing whether it would even work, then set out to build it. The repository's history shows what tripped it up and what changed each time.</p>
+<ul class="fails">
+<li><b>Share builds crashing (November 4, 2026).</b> Symptom: the build failed whenever a new story needed a preview card. Problem: an unneeded numpy dependency. Fix: dropped; the same change added story text and NewsArticle data to share pages, rebuilt the sitemap and feed with them, and replaced a dead address in share links, the installed app and its icons.</li>
+<li><b>Tonight showing last night (November 7).</b> Symptom: shows already over still listed under Tonight, ticket links to the wrong date, events listed twice. Fix: Tonight shows only what is still ahead, ticket links corrected, duplicates merged.</li>
+<li><b>Dead clicks (November 12).</b> Symptom: headlines for the site's own stories led nowhere, and calendar listings with no published link reloaded the site. Fix: own headlines open the story; unlinked listings are no longer links. The same day the service worker stopped storing a copy per cache-busting query.</li>
+<li><b>Scrolling (November 21).</b> Symptom: pages would not scroll. Problem: the shared template re-inserted the page content in a loop. Fix: corrected in theme27.js for all four sites.</li>
+<li><b>Old layout flash (November 27).</b> Symptom: the previous design showed for a moment on load. Fix: the theme stylesheet moved into the head, and the page is shown only once the new layout is built.</li>
+</ul>
+<p><b>Getting more granular, pass by pass.</b> Oct 31: a What's On box split into Today and Tonight, Tomorrow, This Week and This Weekend. Nov 1: an activities box with separate When and Show menus and a full-day list grouped by hour. Nov 21: a News page with one lead and a newest-first list grouped by day, and a Calendar page with date buttons and place, category and search filters. Dec 3: local reporting and venue-level beats written into the rules file.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>New York has more events every night than any publication can list. The site needed a small number of useful daily formats, rules that keep items tied to real places in the city, and a design good enough to serve as the model for the builder's other sites. The constraints: name the borough; distinguish citywide policy from neighborhood effects; group updates about one event into one story; and confirm every performance on the organizer's or venue's current listing.</p>
 
-<h2 id="design">Design and implementation</h2>
-<h3>Worked example: Today and Tonight</h3>
-<p>On December 1, 2026 the daily run published "New York Today and Tonight: Kevin Puts, Doja Cat, LCD Soundsystem," five picks for that Tuesday night from a world premiere to a Madison Square Garden show. Each pick is tied to a named room, among them Brooklyn Steel, Brooklyn Paramount and the Garden, and each links its show listing as a source. The roundup is short by design, 127 words, because its job is to answer one question fast: what is worth leaving the house for tonight.</p>
-<h3>Shared stories</h3>
-<p>Some stories are not local by nature: a new film, a stadium tour, a technology story. A separate daily run writes these once and places them on each city site, so the same research is not paid for three times. On November 30, for example, the shared run carried U2's 2027 stadium dates, which include two New Jersey stadium shows serving the New York market.</p>
-<h3>The template</h3>
-<p>Because the builder chose this site's design as the reference, its versions of the shared files became the single source for all four publications. Each other site's differences are recorded explicitly, and a read-only check reports any file that has drifted (see the shared publishing code case study).</p>
-
 <h2 id="evidence">Evidence and evaluation</h2>
-<p>From November 3 to December 2, 2026, scheduled story runs published on 29 of 30 days; 93 of 95 new stories were first published by those runs; builder-directed changes landed on 11 days, mostly design and template work. Every story links its sources on the page.</p>
+<p>From November 3 to December 2, 2026, scheduled story runs published on 29 of 30 days; 93 of 95 new stories were first published by those runs; his own changes landed on 11 days, mostly design and template work. Every story links its sources on the page.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>The local-reporting rules say state or national items need a concrete New York consequence, while the shared national stories are a separate decision to run them on every city site; the two policies sit side by side, and a reader may notice the difference. Rejected candidates are not logged. There are no readership figures.</p>
@@ -43,8 +85,8 @@
 <li><b>Shared stories:</b> national technology, tour and film stories written once for all city sites.</li></ul>
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>Counts come from the repository's commit history for November 3 to December 2, 2026, Eastern time; each story address was counted once and credited to the identity that first added it.</p>
-
+<p>For the architecture section (revised December 3, 2026), the repository was read at its 14:46 UTC commit that day: the share workflow, both tools, the data files, the template files and the page's inline configuration. Story counts and sizes were made by parsing the STORIES array with a JSON decoder; the Today and Tonight example was traced through the December 1 share page, whose paragraphs and table were counted directly. Schedules, budgets and the headline rules were read from the scheduled-task settings on December 3. Stories per day divide the 30-day story count above by 30. The trial-and-error section was taken from the dates and messages of every commit in the repository's public history (October 30 to December 3, 2026) and from the diffs of the commits it names; no commit is identified by hash. </p>
 </main>
-<footer>New York City Scream · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>New York City Scream · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

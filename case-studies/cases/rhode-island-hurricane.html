@@ -1,44 +1,85 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rhode Island Hurricane · Technical case study</title>
+<title>Rhode Island Hurricane · Technical breakdown</title>
 <meta name="description" content="A statewide editorial desk: daily AI story runs under written rules, plus dated research packages that state their own limits.">
-<meta property="og:title" content="Rhode Island Hurricane · Technical case study"><meta property="og:description" content="A statewide editorial desk: daily AI story runs under written rules, plus dated research packages that state their own limits."><meta property="og:type" content="article">
+<meta property="og:title" content="Rhode Island Hurricane · Technical breakdown"><meta property="og:description" content="A statewide editorial desk: daily AI story runs under written rules, plus dated research packages that state their own limits."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Running daily</div>
+<div class="kind">Technical breakdown · Running daily</div>
 <h1>Rhode Island Hurricane</h1>
 <p class="sub">A statewide editorial desk: daily AI story runs bound by written rules, plus dated research packages for calendars, jobs and services that say exactly what was checked and when.</p>
 <div class="by">A builder who designed a statewide publication's editorial rules and its dated research packages, and automated the daily desk that applies them.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="rhode-island-hurricane.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
-<p class="lede">Rhode Island Hurricane is a statewide publication built as a recurring editorial desk. Every morning and afternoon, scheduled AI runs research and publish arts, community and civic stories under written rules. Beside them sit dated research packages, for calendars, jobs, grants and government, each recording its verification date and the limits of what it covers. Over 30 days the desk published on every single day.</p>
+<p class="lede">Rhode Island Hurricane is a statewide publication built as a recurring editorial desk. Every morning and afternoon, scheduled story jobs research and publish arts, community and civic stories under written rules. Beside them sit dated research packages, for calendars, jobs, grants and government, each recording its verification date and the limits of what it covers. Over 30 days the desk published on every single day.</p>
 <div class="figs"><div><b>204</b><span>new stories, Nov 3 to Dec 2, 2026</span></div><div><b>185</b><span>first published by scheduled runs</span></div><div><b>30 of 30</b><span>days with a scheduled story run</span></div><div><b>4,580</b><span>events in the statewide calendar</span></div><div><b>260</b><span>entry-level remote job groups in one dated package</span></div><div><b>39</b><span>municipalities in the government guide</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder, editor and director</p></div><div><p class="lbl">Work type</p><p>Statewide editorial automation and structured research datasets</p></div><div><p class="lbl">Maturity</p><p>Running daily at rhodeislandhurricane.com</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Package inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Package inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>Rhode Island Hurricane runs on the same static architecture as the other editions: an index.html carrying the live stories as a JSON array, JSON data files beside it, GitHub Pages, and publishing by pushing to main (see <a href="shared-news-code.html">shared publishing code</a> and <a href="news-network.html">the news network</a>). It has the network's largest data layer: an 868 KB page with 69 live stories, 25 data files including a statewide calendar of about 4,500 events and five dated research packages, and five GitHub Actions workflows. What is specific is the desk's shape: three daily story jobs, each calling a model for research and drafting under its own brief and budget, a link checker that tests 644 job links against the job boards' own APIs every morning, and three event feeds merged in the reader's browser so that no writer can overwrite another.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Story jobs</b> (scheduled, Eastern time, as configured December 3, 2026; each gives a model a written brief and a search and fetch budget, then checks and commits the result). 5:47 a.m.: a freshness sweep that runs tools/fresh.py, moving expired stories to data/archive.json. 7:24 a.m.: the daily update, capped at 28 web searches and 40 page fetches, which on December 3 produced that day's Today and Tonight story. 8:23 a.m.: four full news articles of 450 to 700 words, capped at 16 searches and 20 fetches. 9:37 a.m.: the shared national stories, written once for every network site with an expiry four days out. 12:47 p.m.: an afternoon story run capped at 20 searches and 30 fetches.</li>
+<li><b>Deterministic writers.</b> events.yml (10:30 UTC, Ticketmaster), jobs.yml (11:15 UTC, official job boards, then Adzuna), check-listings.yml (11:45 UTC), clean-calendar.yml on any push to data/cal.json, and share-pages.yml on any push to the page or data.</li>
+<li><b>Data.</b> data/headlines.json is a ranked feed of items with headline, summary, outlet, address, town, date and a rank from 1 to 100; items that point to the site's own stories carry the story's slug, and exactly one is flagged lead and one box. The jobs area is five research packages (major employers, senior jobs, technology, AI and remote entry-level work), the daily public-sector feed of 751 listings from 88 employers on December 3, grants (114 items) and a 941-entry directory.</li>
+</ul>
+
+<h3>Stack</h3>
+<p>Vanilla JavaScript, HTML and CSS on the shared template; Python 3.12 on ubuntu-latest (actions/checkout@v4, actions/setup-python@v5), standard library only; Pillow for share images. Three keyed APIs are wired in through repository secrets: the Ticketmaster Discovery API v2, the Adzuna jobs API and the federal USAJOBS Search API. None of the keys was set on December 3, so each step exits cleanly without writing: data/tm.json holds an empty feed, data/alljobs.json does not exist, and the federal source is skipped. A service worker (cache hurricane-v533) and an app manifest make the site installable.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Merge feeds in the browser</dt><dd>The page fetches data/cal.json, data/sports.json and data/tm.json, each cache-busted every 10 minutes, and one function merges them: it skips past and cancelled events, dedupes on the feed's external ID or else date, time, venue and performers, and sorts by date and start minute. The alternative, merging into one file at build time, would let the daily story job that rewrites cal.json wipe or duplicate machine-fed shows. The cost is client work over about 4,500 rows per page load.</dd>
+<dt>Keyed feeds fail closed</dt><dd>ticketmaster.py exits without writing when there is no key, stops on a 401 or 403 with nothing changed, backs off on a 429, and fails the step before writing if the API stays down through four tries, so the last good file stands. It drops cancelled, postponed and undated shows, collapses duplicate ticket listings of one show, skips a show the organizer already lists (same day, same venue prefix, a shared title word), tags each row with a <code>ticketmaster:</code> external ID, and stops paging before the API's 1,000-result depth limit. An empty data/tm.json was committed on November 16, after the calendar's fetch of the missing file kept returning 404. The cost of failing closed: with no key set, the feed has never populated.</dd>
+<dt>Dated packages</dt><dd>Each research package carries its own check date and a <code>listing_check</code> block (date, removed, unverified, held), and the page shows that date. A package is a snapshot that shrinks under the daily check; it is not claimed as live.</dd>
+<dt>Columnar JSON</dt><dd>The two largest packages store rows as arrays under a <code>cols</code> header (16 columns for remote work, 15 for AI jobs) and are written without whitespace; object-shaped packages are written indented so diffs stay readable. The checker reads both shapes through one row reader.</dd>
+<dt>Ask the board, not the page</dt><dd>Many job pages answer 200 for a filled job. check_listings.py therefore asks the board's own API: Greenhouse's embed endpoint, Lever's postings API and Workday's job endpoint by posting ID, and for Ashby and Workable it reads the whole board once and checks membership. Only other sites fall back to the page's status or a redirect to a parent listings page.</dd>
+<dt>One brief per run</dt><dd>Three story runs with different briefs and caps rather than one long run, so a failed run costs one slot, not the day. The 8:23 a.m. run marks its records <code>"news": true</code>, which lets it find and retire only its own expired stories without touching another run's work. The cost is three prompts to keep consistent.</dd>
+</dl>
+
+<h3>How the hard part works: the morning listing check</h3>
+<ol class="steps">
+<li><b>Collect.</b> At 11:45 UTC check-listings.yml runs check_listings.py over the five packages. A specification maps each file and section to the field holding its link and its deadline. On December 3 that gave 648 rows and 644 distinct links: 199 on Ashby, 185 on Greenhouse hosts, 88 on Lever.</li>
+<li><b>Fan out politely.</b> Twelve worker threads check links in parallel, but a per-host lock and a one-second gap mean no board sees more than one request a second. A 429 waits 20 seconds and tries once more.</li>
+<li><b>Classify.</b> A remote-work listing for a junior linguist on a Lever board, for example, became a call to Lever's v0 postings API for that company and posting ID; it answered 404, so the row was marked closed with the reason "Lever: posting removed". A 200 is open; any other answer, a timeout or an exception is unverified.</li>
+<li><b>Hold on outages.</b> Per file, if link-based closures exceed a quarter of the rows, none are applied and the file is flagged held. Past deadlines are always removed, since no outage can cause one; that exception was added in a November 12 review.</li>
+<li><b>Archive.</b> Removed rows are appended to data/closed-listings.json with date, file, section and reason, and pruned after 60 days. On December 3 the check removed 15 rows (three shipyard requisitions in the major-employers package whose pages returned 404, six AI jobs and six remote jobs gone from Greenhouse, Ashby, Workable or Lever) and left 52 unverified, none held.</li>
+<li><b>Publish.</b> The workflow commits the data files only if they changed and pushes with three rebase retries. The archive held 180 removals between November 12 and December 3.</li>
+</ol>
+
+<h3>Calendar upkeep</h3>
+<p>Both clean-up scripts came out of a November 7 audit that found duplicate listings and wrong-date ticket links. Each push to data/cal.json triggers clean-calendar.yml. clean_cal.py drops any listing without a real source address (a rule added November 16, when stories built on stale pages slipped through), then merges an event listed twice (same date and start time, compatible venue, and titles that match by token overlap, a sequence-similarity ratio of at least 0.6 or a shared title core), keeps the organizer's own listing and fills its blanks from the duplicate. fix_ticket_dates.py then replaces ticket links whose encoded date does not match the listing's date. Because the workflow commits only when the file changed, the clean-up is idempotent and cannot loop on its own push.</p>
+
+<h3>Failure handling and measured numbers</h3>
+<ul class="fails">
+<li>A missing key, a refused key or a dead API leaves the previous file in place; Adzuna runs with continue-on-error so it cannot block the public-sector refresh.</li>
+<li>A board outage that would close more than a quarter of a file is held, not applied; removals stay 60 days in the archive so a wrong one can be restored.</li>
+<li>Concurrent writers settle collisions by rebase and up to three push attempts.</li>
+</ul>
+<p>Measured from the repository: 204 new stories in the 30 days to December 2 (about 6.8 a day), 185 of them from scheduled runs; on December 3 the page weighed 868 KB with 69 live stories, the calendar held 4,527 events and headlines.json 22 items. Reader-side load time and API error rates were not measured.</p>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>Doug Garceau came up with the idea of a statewide arts and civic paper produced by scheduled publishing software without knowing whether it would even work, then set out to build it. The repository's history shows what tripped it up and what changed each time.</p>
+<ul class="fails">
+<li><b>Duplicates and wrong ticket dates (November 7, 2026).</b> Symptom: events listed twice by two sources, and ticket links pointing to another night. Fix: clean_cal.py and fix_ticket_dates.py, which now run on every calendar change.</li>
+<li><b>Links that could not open (November 11).</b> Symptom: 68 source links in the government and mental-health data joined several addresses with semicolons, so none of them opened. Fix: each now points to its first official address.</li>
+<li><b>Offline copies piling up (November 12).</b> Symptom: the service worker stored a new copy of a file for every cache-busting query. Fix: one cached copy per path. The same review made past deadlines always removable; the outage hold applies only to link checks.</li>
+<li><b>Old pages read as new (November 16).</b> Symptom: stories built on stale listings, including a holiday event taken from a library's 2024 page and a concert from 2019. Fix: those stories came down, and the calendar clean-up began dropping any listing without a real source address (71 that day). On December 1 a daily freshness sweep followed.</li>
+<li><b>Missing files (November 16).</b> Symptom: every story card's art returned 404 (the images existed only in the Jamestown repository), and so did the calendar's Ticketmaster fetch, because that feed had never run. Fix: the 12 images were copied over and an empty data/tm.json was committed for the workflow to replace.</li>
+<li><b>Scrolling (November 21).</b> Symptom: pages would not scroll, because the shared template re-inserted the page content in a loop. Fix: corrected in theme27.js on all four sites.</li>
+</ul>
+<p><b>Getting more granular, pass by pass.</b> Nov 11: one Jobs tab of public-sector listings from official boards, refreshed daily. Nov 12: separate packages for major employers, senior jobs, technology jobs, AI jobs and entry-level remote work (260 rows at first, 271 by evening), and a daily check that removes closed listings. Dec 3: each package states its own check date and its removal counts.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>A statewide desk has to cover 39 municipalities without favoring the capital, separate statewide items from local ones, and keep useful listings current long after the day's stories have moved on. The constraints: every item must name its town or be labeled statewide; civic news needs the issuing agency; updates about one event are grouped into one story; sports, crime and politics stay out; and each research package must say when it was checked, so a reader knows how far to trust it.</p>
 
-<h2 id="design">Design and implementation</h2>
-<h3>Worked example: one afternoon story</h3>
-<p>On December 1, 2026 the afternoon run published "Scrooge Haunts the Stadium Theatre in Woonsocket Through Dec. 20." It is the kind of item the desk's rules favor: an arts event in the coming weeks that gets little press. The run found the Stadium Theatre's production of A Christmas Carol, read the theater's own event page, and wrote a 228-word story whose one-sentence summary carries the day, time, venue and town. The record cites the theater's page as its source and sets an expiry of December 20, so the story leaves the front page when the run closes. Woonsocket is named in the headline, satisfying the municipality rule.</p>
-<p>As the afternoon run is configured today, before publishing it checks that every script still parses, that the headline data is valid, that addresses are unique, and that the new text contains none of the banned words (crime, police, court, election, lawsuit and others). It then adds a headline entry, commits under the publication's name, merges newer changes and publishes.</p>
-<h3>Worked example: a dated research package</h3>
-<p>The entry-level remote jobs package shows how the desk handles listings that go stale. Checked on November 12, 2026, it holds 260 role groups drawn from 366 postings at 44 employers. Each entry records its experience level in the employer's own terms, from "no prior experience required" to "two years stated," its engagement type, published pay or "not published," and its location conditions. The package states its own limit at the top: "US remote" does not mean a role is open to Rhode Island residents, and 190 of the 260 groups carry a country or region restriction the reader must confirm. A daily check removes a listing only when its deadline has passed or the job board says it is gone; uncertain listings stay.</p>
-<h3>The packages</h3>
-<ul>
-<li><b>Calendar:</b> about 4,600 events statewide, cleaned daily of duplicate listings and listings without a source.</li>
-<li><b>Jobs:</b> 738 public-sector listings from 88 employers, refreshed each morning from official boards; plus packages for entry-level remote work, AI jobs, technology jobs and jobs for older workers.</li>
-<li><b>Grants and assistance:</b> 114 items in 10 categories, each with a status label.</li>
-<li><b>Government:</b> the statewide guide covered in the government data case study.</li>
-<li><b>Visitor guide and directory:</b> 28 visitor sections and 941 directory entries.</li>
-</ul>
-
 <h2 id="evidence">Evidence and evaluation</h2>
-<p>From November 3 to December 2, 2026, scheduled story runs published on all 30 days. Of 204 new stories, 185 were first published by scheduled runs and 19 by builder-directed sessions, which made changes on 17 of the 30 days. The calendar clean-up committed changes on 23 days, the job refresh on 21 and the listing check on 20, from their mid-November start. Each package states its check date on the page.</p>
+<p>From November 3 to December 2, 2026, scheduled story runs published on all 30 days. Of 204 new stories, 185 were first published by scheduled runs and 19 by his own editing sessions, which made changes on 17 of the 30 days. The calendar clean-up committed changes on 23 days, the job refresh on 21 and the listing check on 20, from their mid-November start. Each package states its check date on the page.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>The desk runs daily. Rejected candidates are not logged. Workflow failures that changed nothing are not visible in the commit history used here. A Ticketmaster show feed is built but inactive until an API key is added; by design it merges into the calendar in the reader's browser, so a story run can never overwrite it. The research packages are snapshots dated November 2026 and need re-verification before their totals are quoted again. There are no figures on audience or time saved.</p>
@@ -52,12 +93,12 @@
 <tr><td>AI jobs</td><td class="n">424 jobs</td><td>Nov 12, 2026</td><td>Snapshot</td></tr>
 <tr><td>Grants and assistance</td><td class="n">114 items</td><td>Nov 12, 2026</td><td>Snapshot with status labels</td></tr>
 <tr><td>Directory</td><td class="n">941 entries</td><td>Oct 29, 2026</td><td>Snapshot</td></tr>
-<tr><td>Government guide</td><td class="n">54 agencies, 39 municipalities</td><td>Nov 10, 2026</td><td>See its own case study</td></tr>
+<tr><td>Government guide</td><td class="n">54 agencies, 39 municipalities</td><td>Nov 10, 2026</td><td>See its own technical breakdown</td></tr>
 </tbody></table></div>
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>Story and run counts were taken from the repository's commit history for November 3 to December 2, 2026, Eastern time; each story address was counted once and credited to the identity that first added it. Package sizes were read from the published data files on December 3, 2026.</p>
-
+<p>For the architecture section (revised December 3, 2026), the repository was read at its 14:46 UTC commit that day: the five workflow files, tools/events, tools/jobs, tools/listings, the calendar scripts, the data files and the page's calendar-merge code. Rows, distinct links and link hosts were counted by running the listing check's file specification over the packages offline, without network calls; removals were read from data/closed-listings.json and each package's listing_check block. Schedules and search and fetch budgets for the story jobs were read from the scheduled-task settings on December 3. Stories per day divide the 30-day story count above by 30. The trial-and-error section was taken from the dates and messages of every commit in the repository's public history (October 24 to December 3, 2026) and from the diffs of the commits it names; no commit is identified by hash. The data files change daily, so some counts here differ from Appendix A.</p>
 </main>
-<footer>Rhode Island Hurricane · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Rhode Island Hurricane · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

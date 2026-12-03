@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amadeus School of Drums · Technical case study</title>
+<title>Amadeus School of Drums · Technical breakdown</title>
 <meta name="description" content="A browser drum school whose recorded drum set answers to a student&#x27;s own MIDI pads, with a 100-chapter playable method.">
-<meta property="og:title" content="Amadeus School of Drums · Technical case study"><meta property="og:description" content="A browser drum school whose recorded drum set answers to a student&#x27;s own MIDI pads, with a 100-chapter playable method."><meta property="og:type" content="article">
+<meta property="og:title" content="Amadeus School of Drums · Technical breakdown"><meta property="og:description" content="A browser drum school whose recorded drum set answers to a student&#x27;s own MIDI pads, with a 100-chapter playable method."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Working site</div>
+<div class="kind">Technical breakdown · Working site</div>
 <h1>Amadeus School of Drums</h1>
 <p class="sub">A drum school that plays back: a 100-chapter method, a full orchestral percussion section, and a recorded drum set that answers to your own pads.</p>
 <div class="by">How a founder designed a browser drum school whose recorded drum set answers to a student's own MIDI pads, note by note and velocity by velocity.</div>
@@ -19,13 +19,28 @@
 
 <div class="figs"><div><b>100</b><span>chapters in the drum method</span></div><div><b>216</b><span>playable notation examples</span></div><div><b>59</b><span>orchestral percussion instruments</span></div><div><b>40</b><span>rudiments, the full standard list</span></div><div><b>163</b><span>recorded jazz grooves</span></div><div><b>8</b><span>great drum solos on film</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder and creative director</p></div><div><p class="lbl">Work type</p><p>Browser audio, MIDI input, interactive notation, curriculum</p></div><div><p class="lbl">Maturity</p><p>Working site; MIDI path source-inspected, physical-controller demo to be recorded</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Instrument and sound inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Instrument and sound inventory</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
 
-<h2 id="problem">Problem and constraints</h2>
-<p>Drum students mostly learn from video and printed notation they cannot hear. Amadeus makes every figure on the page audible, on a real drum, at the right tempo. The constraints: run in an ordinary browser with nothing to install, sound credible to working drummers, accept whatever pad or electronic set a student owns, never hand out the licensed recordings as files, and keep the lessons and the book one curriculum.</p>
-
-<h2 id="design">Design and implementation</h2>
-<h3>Worked example: one pad, a ghost note and an accent</h3>
+<h2 id="design">Architecture and engineering</h2>
+<p>Amadeus is software he built and runs: a static website of 196 HTML pages and 620 recorded sound files, with no application server: every sound, every notation example and the MIDI path run in the visitor's browser on the Web Audio and Web MIDI interfaces. One shared sampler module plays the licensed drum set for every page that needs it, and a lookahead scheduler on the audio clock keeps playback in time. The only scheduled work is a GitHub Actions job that refreshes the news feeds.</p>
+<h3>Architecture</h3>
+<p><b>Delivery.</b> Plain HTML, CSS and JavaScript served as files under its own domain, with a GitHub Pages configuration that keeps build tools and CI files off the live site; a Netlify configuration is also in the repository. A web app manifest and a service worker make the school installable. The worker serves pages and JSON network-first, keeping one saved copy per path so query strings do not multiply entries (an October 3 fix after copies piled up on phones), and falls back to an offline page; sounds, images and scripts come from cache first and refresh in the background; ranged audio and video requests bypass the cache. On iPhones the page sets the audio session to playback so sound is heard with the silent switch on, a fix from October 3.</p>
+<p><b>The shared sampler.</b> sounds/kit/kit.js holds the 28 drum-set recordings behind three calls: load, play and ready. Load fetches and decodes every file once, after the first user gesture creates the audio context. Play picks the recording (alternating where alternates exist), applies retuning, small random pitch and level variation and stereo placement, handles the hi-hat choke, and returns false if the recording is not decoded yet, so each caller decides what to do: The Drum Set page skips the hit, while the method's player falls back to a drum it synthesizes. The Drum Set page, the Groove Library, the home page pads and the method's player all play through this one module, and the Drum Room loads it too.</p>
+<p><b>The method book.</b> _book_src/build.py imports four chapter modules (25, 35, 25 and 15 chapters) in which each chapter is a list of typed blocks: paragraph, heading, list, table, tip, box, raw markup and playable example. It writes book/ch-001.html to ch-100.html and the index, and versions the stylesheet and player in every page by a short MD5 hash of their contents, so browsers fetch them again only when they change; this was added on September 29 after browsers kept stale copies. Each example is emitted as a JSON spec in a data attribute: time signature, subdivision, bars, tempo, swing and compound-meter flags, one pattern string per instrument for eight instruments (crash, hi-hat, ride, rack tom, snare, floor tom, bass drum, hi-hat foot), plus sticking and accent strings. Pattern characters mark a hit, ghost note, flam, drag, buzz roll, double-stroke roll or open hi-hat. book/player.js checks that every line has exactly the right number of steps, draws the staff as SVG, and wires the controls; a malformed spec shows a notation error in that example only.</p>
+<p><b>The Drum Set page.</b> It runs on a small in-page component runtime of about 75 lines: a state object with setState, a template with double-brace bindings and repeat and condition elements, delegated event handlers, and a re-render batched to the next animation frame and patched into the live DOM node by node. The clickable areas over the kit photo are generated by _kit_src/build_kit.py from rectangles measured on the 766 by 501 pixel photo and written as percentages, so they line up at any width. The audio graph is per-hit source, gain and stereo panner into a bus; the bus feeds a compressor directly and through a convolution reverb whose impulse is generated in the page as decaying noise; the compressor feeds the master gain.</p>
+<p><b>Scheduled work.</b> A GitHub Actions workflow runs every four hours. Three Python scripts read 14 drum-industry RSS feeds, drum brands' public YouTube channel feeds, and 27 feeds that his script filters for stories on AI in music (a news topic of the site, not a tool used to build it), and write news.json, videos.json and ai.json; the workflow commits only when a file changed. The news script refuses to overwrite the file when no feed answers, a guard added on October 3.</p>
+<h3>Stack</h3>
+<p>HTML, CSS and JavaScript with no framework or bundler; Web Audio (AudioBufferSourceNode, GainNode, StereoPannerNode, ConvolverNode, DynamicsCompressorNode, BiquadFilterNode); Web MIDI; inline SVG for notation; service worker and web app manifest; Python 3 for the book and kit builders and the feed scripts; GitHub Actions for the schedule; Google Analytics for traffic.</p>
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Recordings, not synthesis</dt><dd>A professional jazz drum set recorded by Andreas Klein, licensed through Splice, instead of drums synthesized in the browser. Authentic sound is what separates the school from the field. The cost is weight: 28 files must download and decode before the first MIDI hit sounds, and the 620 sound files as a whole come to about 75 MB.</dd>
+<dt>Layers where the ear hears them</dt><dd>Dynamic layers go to the snare and bass drum, whose tone carries a groove; cymbals and toms answer to velocity in level only. Recording every voice at every dynamic would multiply downloads for differences most listeners would not hear in a cymbal wash.</dd>
+<dt>Forgiving input</dt><dd>Any channel, any General MIDI drum device, nothing to configure: 27 note numbers map to the eleven voices. There is no per-device learning mode, so a set that sends nonstandard numbers for some pads plays nothing on those pads rather than the wrong drum.</dd>
+<dt>Notation as data, drawn in the browser</dt><dd>The 216 examples are text specs, not engraved images. One spec draws the staff and drives the sound, so score and playback cannot disagree, and a fix to the renderer reaches every chapter. The cost: the notation is limited to what the spec language and renderer support.</dd>
+<dt>Scheduling on the audio clock</dt><dd>In the method's player, a 25 ms timer queues every note that falls in the next 120 ms at exact Web Audio times, after a one-bar count-in, instead of firing each note from a JavaScript timer. Notes stay in time through main-thread hiccups shorter than the window. The cost: a tempo change is heard only after the notes already queued, and the note highlighting, which runs on ordinary timers, can trail the sound slightly.</dd>
+<dt>Static files and a service worker, not an app server</dt><dd>Nothing to run or patch on a server, and pages that open offline once visited. The cost: changing content means a commit, which is why the news refresh is a scheduled job that commits JSON, and a first visit downloads every sound it plays.</dd>
+</dl>
+<h3>How the hard part works: one pad, a ghost note and an accent</h3>
 <p>A student plugs an electronic drum set into a laptop by USB, opens The Drum Set page in Chrome or Edge and presses <b>Connect MIDI Pads</b>. They play the snare pad twice: a feather-light ghost note, then a hard accent on the backbeat.</p>
 
 <div class="chainwrap"><svg class="chain" viewBox="0 0 700 92" role="img" aria-label="Signal path: pad, note on, drum voice, recording, level and variation, placement and room, speakers">
@@ -53,14 +68,20 @@
 <li><b>Permission refused</b> or <b>no device found</b>: the page says which, and how to fix it. A device plugged in later attaches on its own.</li>
 <li><b>A note the set does not have:</b> ignored, never mapped to the wrong drum.</li>
 <li><b>A strike before the recordings finish loading:</b> that hit is skipped rather than faked. Loading starts when the student presses Connect.</li>
+<li><b>A recording too loud:</b> in the Drum Room an output limiter catches peaks before the speakers.</li>
+<li><b>Offline:</b> pages already visited open from the service worker's cache; others fall back to an offline page.</li>
+<li><b>Every news feed down:</b> the scheduled job keeps the last news file instead of writing an empty one.</li>
+<li><b>A malformed notation spec:</b> that one example shows a notation error and the rest of the chapter plays.</li>
 </ul>
-
-<h3>Design decisions</h3>
-<dl class="decisions">
-<dt>Recordings, not synthesis</dt><dd>A professional jazz drum set recorded by Andreas Klein, licensed through Splice. Authentic sound is what separates the school from the field.</dd>
-<dt>Layers where the ear hears them</dt><dd>Dynamic layers go to the snare and bass drum, whose tone carries a groove. Cymbals and toms answer to velocity in level.</dd>
-<dt>Forgiving input</dt><dd>Any channel, any General MIDI drum device, nothing to configure.</dd>
-</dl>
+<h3>Measured numbers</h3>
+<ul class="checks">
+<li>196 HTML pages; 620 MP3 sound files totaling 74,894,946 bytes.</li>
+<li>28 drum-set recordings in the shared sampler; 27 MIDI note numbers mapped to 11 voices.</li>
+<li>100 chapters and 216 playable examples in the method; 59 Drum Room instruments; 163 recorded jazz grooves.</li>
+<li>Feeds: 14 drum-industry and 27 AI-in-music feeds, refreshed every 4 hours.</li>
+<li>Scheduler settings, as configured: a 25 ms timer and a 120 ms lookahead. Actual timing accuracy: not measured.</li>
+<li>Pad-to-sound latency, first-load and decode time, and memory use: not measured. No automated test suite is in the repository; its one workflow is the feed refresh.</li>
+</ul>
 
 <h3>The Amadeus Drum Method</h3>
 <p>The center of the school is a method in 100 chapters and eight parts, from holding the sticks to reading a chart with a band. Its 216 examples are real drum notation, and each has a Play button that counts in, keeps a metronome going, lights each note as it sounds and lets the student change tempo. Score and sound agree: in a rock beat the backbeat snare is a plain notehead and plays full, a ghost note sits in parentheses and plays far softer, an accent mark plays louder, and the closed hi-hat is an x above the staff. Flams and drags place their grace notes just ahead of the main note, rolls fill their written value, and tied notes are not struck twice.</p>
@@ -75,6 +96,22 @@
 <ul class="solos cols">
 <li><b>Elvin Jones</b> How a solo grows out of the melody.</li><li><b>Papa Jo Jones</b> “Caravan,” 1978: touch, space and humor.</li><li><b>Joe Morello</b> “Take Five”: a solo built in 5/4.</li><li><b>Neil Peart</b> “YYZ,” 1981: composed rock drumming.</li><li><b>John Bonham</b> “Moby Dick,” 1970: power and bare hands.</li><li><b>Peter Criss</b> “100,000 Years,” 1975: arena showmanship.</li><li><b>Carl Palmer</b> 1970: rudimental speed in rock.</li><li><b>Mike Mangini</b> Odd groupings at the edge of precision.</li>
 </ul>
+
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>He came up with the idea of a drum school whose every lesson plays real drums in the browser without knowing whether it would even work, then set out to build it. The dated passes show the sound and the lessons getting finer:</p>
+<p><b>September 28:</b> the notation player and chapters 1 to 25, then all 100 chapters with 216 playable examples. <b>September 29:</b> one recorded 22-inch ride for every ride note, then a separate jazz ride, kick and toms for the jazz examples. <b>September 30:</b> the real kit with velocity layers and a sticks or brushes switch; 28 more grooves in the Groove Library with ghost notes and ride bell. <b>October 2:</b> the Groove Library plays the kit with velocity layers, accents and feel. <b>November 22 and 25:</b> the school moves off douggarceau.com onto its own domain. <b>December 2:</b> clean-up of a solo video and a script.</p>
+<ul class="fails">
+<li><b>Stale book files.</b> Symptom: browsers kept old copies of the book's stylesheet and player after an update. Fix, September 29: the build stamps each with a hash of its contents.</li>
+<li><b>Floor tom too high.</b> Symptom: the recorded floor tom sat almost at the rack tom's pitch. Fix, September 30: it plays back tuned down below the rack tom.</li>
+<li><b>Crackle in the Drum Room.</b> Problem: many orchestral recordings peaked above full scale. Symptom: clipping. Fix, September 30: the files were re-leveled below full scale, an output limiter added, and the tambourine jingles built at page load so the first tap plays at once.</li>
+<li><b>Cache copies piling up on phones.</b> Problem: the service worker saved a page once for each query string. Fix, October 3: one saved copy per path, and a new cache name to clear old entries.</li>
+<li><b>Silent iPhones and blank news.</b> Fixes, October 3: the audio session is set to playback so the silent switch does not mute lessons, and the news script keeps the last news file when every feed fails.</li>
+<li><b>Mixed content.</b> Problem: a third-party verification script was referenced over plain http on the https site. Fix, December 2: loaded over https.</li>
+</ul>
+
+<h2 id="problem">Problem and constraints</h2>
+<p>Drum students mostly learn from video and printed notation they cannot hear. Amadeus makes every figure on the page audible, on a real drum, at the right tempo. The constraints: run in an ordinary browser with nothing to install, sound credible to working drummers, accept whatever pad or electronic set a student owns, never hand out the licensed recordings as files, and keep the lessons and the book one curriculum.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>The MIDI path, sampler and player were checked by inspecting the implementation at the December 2, 2026 revision; a video of a physical controller playing the ghost-note and accent example is still to be made. Counts here are scope, not outcomes: there are no published figures for students or usage. A reviewer can check each behavior on the site:</p>
@@ -114,8 +151,10 @@
 <p>Recordings load in the browser on first use. Playback layers velocity-chosen recordings, a level curve, alternating cymbal recordings, per-hit variation, hi-hat choke, corrective retuning, stereo placement and a shared room stage.</p>
 <h3>Upkeep and delivery</h3>
 <p>A static site that installs as an app, with an offline page. A scheduled job refreshes the news and video feeds every four hours and publishes only on change.</p>
+<h3>What was inspected for this revision</h3>
+<p>Read on December 3, 2026 from the public repository at its December 2, 2026 commit: the sampler module, the method player, the book builder and its common helpers, the kit-area builder, the Drum Set page's component runtime, audio graph and MIDI handler, the Drum Room's audio setup, the service worker, the app script, the publishing and Netlify configuration, the scheduled workflow and its three feed scripts. Counted by script: HTML files (196) and MP3 files (620) across the repository; chapters per source module (25, 35, 25, 15); generated chapter pages (100) and data-spec examples in them (216); note numbers in the MIDI map (27); feeds listed in the news script (14) and the AI-in-music script (27). The sound size is the byte total of the 620 MP3 files (74,894,946 bytes, about 75 MB); history dates are from the repositories' commit logs. Nothing was run.</p>
 
 </main>
-<footer>Amadeus School of Drums · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Amadeus School of Drums · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

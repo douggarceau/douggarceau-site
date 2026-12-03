@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ghost Wealth Systems · Technical case study</title>
+<title>Ghost Wealth Systems · Technical breakdown</title>
 <meta name="description" content="A financial terminal whose public part is a world market desk built on official releases, filings and attributed news, with clear dates and nothing invented.">
-<meta property="og:title" content="Ghost Wealth Systems · Technical case study"><meta property="og:description" content="A financial terminal whose public part is a world market desk built on official releases, filings and attributed news, with clear dates and nothing invented."><meta property="og:type" content="article">
+<meta property="og:title" content="Ghost Wealth Systems · Technical breakdown"><meta property="og:description" content="A financial terminal whose public part is a world market desk built on official releases, filings and attributed news, with clear dates and nothing invented."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Public desk live</div>
+<div class="kind">Technical breakdown · Public desk live</div>
 <h1>Ghost Wealth Systems</h1>
 <p class="sub">A financial terminal in two isolated builds: a private owner terminal, and a public world market desk of markets, official releases, filings and news, where every figure carries its source and its date.</p>
 <div class="by">A builder who wanted a market desk that shows only what its sources actually published, and labels a missing number as missing instead of filling it in.</div>
@@ -17,24 +17,91 @@
 <p class="lede">Ghost is a financial terminal. Its public part, the World Market Desk, gathers official economic releases, central-bank announcements, energy and agriculture reports, filings and attributed news into one page, organized by country, market, sector and topic. Its tagline sets the rule: original sources, clear timestamps. The desk says plainly what it is not: not a complete commercial newswire, not a live exchange-price terminal, and not a place to trade.</p>
 <div class="figs"><div><b>2</b><span>isolated builds: private terminal and public desk</span></div><div><b>129</b><span>automated checks at the time of writing</span></div><div><b>251</b><span>entries in the country explorer</span></div><div><b>24</b><span>sources tracked on the desk's status counter</span></div><div><b>10</b><span>market measures in the market readout</span></div><div><b>5</b><span>minutes between refreshes while the tab is visible</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; product scope and sourcing rules</p></div><div><p class="lbl">Work type</p><p>Web application: data gathering, source attribution, edge deployment</p></div><div><p class="lbl">Maturity</p><p>Public desk live; owner terminal private; test count repository-reported</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Data sources seen on the desk</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Data sources seen on the desk</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>Ghost is software he built and runs: a Node.js 22 codebase that produces two isolated builds, a private owner terminal and the public World Market Desk, each bundled with esbuild and deployed to Cloudflare Workers on the workerd runtime. A build guard refuses to ship private code or keys in the public bundle. The desk gathers public data only (exchange snapshots, central-bank and statistical releases, filings and attributed news), keeps a separate timestamp for each kind of time an item can have, and labels a missing figure as missing. The source repository is private; this section describes only what the home-page entry, its screenshots and the live desk show, and covers the public desk, not the owner terminal.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Two builds from one codebase.</b> The terminal and the desk ship as separate Worker bundles. Separation is enforced at build time, not by a runtime role check: the guard fails the public build if private code or keys would be included.</li>
+<li><b>Private terminal.</b> Sign-in, signed session cookies and hardened security headers; the sign-in method depends on where it is deployed. Not reviewed here.</li>
+<li><b>Sources.</b> Coinbase Exchange, Federal Reserve and the Federal Reserve Bank of New York, BLS, BEA, the European Central Bank, the U.S. Energy Information Administration, SEC EDGAR, statistical agencies and central banks abroad, GDELT news discovery and publisher feeds. The desk tracks each source's state and counts them: 20 of 24 available in the December 1 screenshot.</li>
+<li><b>Refresh.</b> The page refreshes every five minutes while the tab is visible and stops when it is hidden. The readout and the country view also have manual refresh buttons.</li>
+<li><b>Client state.</b> The investment watchlist is kept in the visitor's own browser ("saved in this browser"); there is no public account. The comparison exports, and the readout downloads as a brief.</li>
+</ul>
+
+<h3>Stack</h3>
+<p>Node.js 22; esbuild; Cloudflare Workers (workerd); tests in three layers, unit, browser (Playwright) and native workerd runtime checks, run in GitHub Actions, 129 at the time of writing.</p>
+
+<h3>Five kinds of timestamp</h3>
+<p>Most market pages carry one timestamp, usually when the page last looked. The desk carries up to five, and never substitutes one for another:</p>
+<ul>
+<li><b>Published:</b> when the source released it, in New York time ("Published Dec 1, 2026, 8:30 AM EST").</li>
+<li><b>First indexed:</b> for items found through GDELT, the time GDELT first observed them, labeled separately because it is not publication.</li>
+<li><b>Observation:</b> the date a measured value refers to; for weekly series, the week ending.</li>
+<li><b>Compared with:</b> the date of the prior observation behind a change figure.</li>
+<li><b>Retrieved:</b> for exchange snapshots, the moment fetched, with the 24-hour range beside it.</li>
+</ul>
+<p>Sources that give only a date are labeled date-only, and scheduled items are kept in an Upcoming panel, apart from published news.</p>
+
+<h3>How the hard part works: one readout card</h3>
+<p>The market readout shows ten measures in five groups: Treasuries, currencies, overnight funding, oil inventories and crypto. Trace the yen card:</p>
+<ol class="steps">
+<li><b>Fetch.</b> The currency card reads the European Central Bank's euro reference rates. The ECB publishes rates against the euro, so there is no direct dollar-yen figure from that source.</li>
+<li><b>Derive.</b> Yen per dollar is computed from the euro rates and labeled on the card as a calculated cross rate, so a reader knows it is derived, not quoted.</li>
+<li><b>Date.</b> The card carries the observation date of the reference rates and the date of the prior observation it is compared with.</li>
+<li><b>Change.</b> The change is shown against that prior observation as a percentage "vs prior"; the overnight funding card shows its change in basis points; oil inventory cards show week-over-week changes in barrels.</li>
+<li><b>Attribute.</b> The card links to its source by name.</li>
+<li><b>Degrade.</b> The readout's header counts feeds that are cached or unavailable ("1 feed(s) cached or unavailable" in the December 1 screenshot), so a stale value is flagged, not passed off as current. Daily and weekly figures keep their observation dates.</li>
+</ol>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Build-time isolation over a runtime switch</dt><dd>Chosen over one app that hides private features by role. The public bundle cannot leak what it does not contain. The cost: two builds and two deployments to keep in step.</dd>
+<dt>Edge runtime, tested natively</dt><dd>Workers instead of a long-running Node server. The desk needs no server to manage, but workerd is not Node, so a third test layer runs the code in the real runtime rather than trusting a Node test pass.</dd>
+<dt>Label missing data instead of filling it</dt><dd>No invented prices, placeholders or fabricated charts. A gap is visible on the page. The cost: the desk looks less complete than a terminal that papers over gaps, and it says so.</dd>
+<dt>One official source per measure</dt><dd>Currency cards come from ECB reference rates, with cross rates derived and labeled. Every card has one date and one source. The cost: reference rates are daily, not live.</dd>
+<dt>Keyword topic tags</dt><dd>Topics come from the publisher's scope and headline keywords, as the page states, rather than a classifier. Transparent and cheap; it can miss, and the page says that too.</dd>
+<dt>Browser-local watchlist</dt><dd>The public tier needs no account; the watchlist stays on the visitor's device. The cost: it does not follow them to another one.</dd>
+</dl>
+
+<h3>What the desk contains</h3>
+<p>A scrolling news tape with a pause control; a news list filtered by region, country, market, sector, topic and a 24-hour to 90-day window; quick desks for the U.S., Europe, oil, wheat, gold, rates and digital assets; a market explorer of nine markets that open into sectors and topics; a country explorer of 251 entries (250 countries, territories and market economies plus the euro area) in eight regions, each with a copyable link; the ten-measure readout; an investment workbench comparing stocks, funds and crypto (8, 7 and 8 entries in the screenshot) by annual fee, cost per $10,000 a year computed from that fee, 30-day SEC yield and duration, with unverified figures shown as "Not verified / not applicable"; research shortcuts to official data pages; and a source status panel.</p>
+
+<h3>Failure handling</h3>
+<ul class="fails">
+<li><b>A source is unreachable or stale:</b> its items are marked cached, older or unavailable, counted in the status line and named in the source status panel.</li>
+<li><b>A price is missing:</b> labeled unavailable; nothing is filled in or charted.</li>
+<li><b>A fund figure is not verified:</b> shown as "Not verified / not applicable."</li>
+<li><b>A source gives only a date, or only a discovery time:</b> labeled date-only, or first indexed, never presented as a publication time.</li>
+<li><b>The tab is hidden:</b> the five-minute refresh pauses. A slow first load shows a notice instead of an empty desk.</li>
+<li><b>Private code or keys headed for the public bundle:</b> the build guard refuses the build.</li>
+<li><b>Code that passes in Node but not in workerd:</b> caught by the native runtime checks in CI.</li>
+</ul>
+
+<h3>Measured numbers</h3>
+<ul>
+<li>Country explorer: 251 entries, matching the sum of its eight region counts (6, 53, 32, 29, 51, 19, 60, 1).</li>
+<li>Market readout: 10 measures under 5 tabs; on December 1, 1 feed cached or unavailable.</li>
+<li>Sources: 20 of 24 available in the December 1 front-page screenshot; the releases list that day named 4 sources with cached, older or unavailable releases.</li>
+<li>Workbench: 8 stocks, 7 funds and gold, 8 crypto; cost per $10,000 equals the annual fee times $10,000 on the 5 fully visible fund rows.</li>
+<li>Stated by the project, not re-run: 129 automated checks; a five-minute refresh.</li>
+<li>Source availability over time: not measured. Delay from publication to appearance on the desk: not measured. Page load time: not measured.</li>
+</ul>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>He came up with the concept, a market desk that shows only what its sources published and says so when something is missing, without knowing whether public data alone could fill it, then set out to build it. The build history is private, so this section uses only what the home-page entry, its screenshots and the live desk document; no dated sequence of passes is public.</p>
+<ul>
+<li><b>Undated numbers and headlines.</b> Problem: typical market pages show figures without dates and headlines without origins. Fix: every item carries its source by name and its own timestamps, the origin of the five-timestamp model above.</li>
+<li><b>Discovery time mistaken for publication.</b> Problem: GDELT dates mark when a story was first observed, not when it was published. Fix: first-indexed times are labeled separately, and date-only sources are labeled as such.</li>
+<li><b>Gaps that look like data.</b> Problem: a placeholder price reads as a real one. Fix: unavailable prices stay labeled unavailable, and unverified fund figures say so.</li>
+<li><b>Private code near public code.</b> Problem: one codebase serves a private terminal and a public desk. Fix: two isolated builds and a guard that refuses to ship private code or keys publicly, the origin of the build-time isolation decision.</li>
+<li><b>Workers are not Node.</b> Problem: code written and tested under Node 22 runs on workerd. Fix: a third test layer of native workerd checks beside unit and Playwright tests.</li>
+</ul>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>Market pages are full of numbers with no date and headlines with no origin. The constraints here were the opposite: use public data only; keep each item tied to the organization that published it; show when a figure was observed or a report published, not just when the desk last looked; and when a price or feed is not available, say so rather than show a placeholder that looks real. A second constraint was separation. The project also has a private owner terminal, and nothing from it, code or keys, may reach the public desk.</p>
-
-<h2 id="design">Design and implementation</h2>
-<p>Ghost is a Node.js 22 application with two isolated builds, a private owner terminal and the public market desk. Both are bundled with esbuild and deployed to Cloudflare Workers (the workerd runtime). A build guard refuses to ship private code or keys in the public bundle. The private terminal sits behind a sign-in, with signed session cookies and hardened security headers; the sign-in method depends on where it is deployed. The rest of this study covers the public desk only.</p>
-<h3>What the public desk contains</h3>
-<ul>
-<li><b>Global news tape and news list:</b> a scrolling tape of recent releases with a pause control, and a filterable list of market news and releases by region, country, market, sector, topic, time window (24 hours to 90 days) and order.</li>
-<li><b>Quick desks and market explorer:</b> one-click desks for the U.S., Europe, oil, wheat, gold, rates and digital assets, and an explorer of nine markets (economy and policy, equities, bonds and credit, currencies, commodities, digital assets, trade and supply chains, property and infrastructure, country and political risk) that open into sectors and topics.</li>
-<li><b>Country and market explorer:</b> 250 countries, territories and market economies plus the euro area, grouped into eight regions, with a copyable link for each country.</li>
-<li><b>Market readout:</b> ten measures across Treasuries, currencies, overnight funding, oil inventories and crypto, each with its observation date, the date it is compared with, and a link to its source.</li>
-<li><b>Investment workbench:</b> a comparison of stocks, funds and crypto by figures such as annual fee, cost per $10,000 a year, 30-day SEC yield and duration, with an export button and a watchlist kept in the visitor's own browser. Fund figures are labeled as issuer-dated snapshots, and a figure the desk has not verified reads "Not verified / not applicable".</li>
-<li><b>Research shortcuts, upcoming items and source status:</b> links to official data pages for the selected market, scheduled items kept apart from published news, and a status panel that names cached or unavailable sources.</li>
-</ul>
-<h3>Worked example: how one release is dated and attributed</h3>
-<p>Take a statistical release as it appears in the news list. The item opens with its source by name (for example, Statistics Canada) and the publication time in New York time. Below the headline it carries a link to the original source, a short "reading lens" line on how to read that kind of report, and topic tags assigned from the publisher's scope and headline keywords. The list itself carries a status line giving when the desk last checked and how many sources had cached, older or unavailable releases. Where an item was found through GDELT news discovery, the desk notes that GDELT dates mark first observation, not publication; first-indexed times are labeled separately from publication dates, and sources that give only a date are labeled as date-only. The same discipline applies to prices: an unavailable price stays labeled unavailable, and news keeps its original publication date.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>The project reports a test suite of unit tests, browser tests (Playwright) and native workerd runtime checks, run in GitHub Actions, at 129 checks at the time of writing. That count comes from the project's own summary: the source repository is private, and the suite was not re-run for this study. The private build guard and the private terminal's sign-in were likewise not inspected.</p>
@@ -42,7 +109,6 @@
 
 <h2 id="status">Current status and limitations</h2>
 <p>The public desk is live. The owner terminal is a separate private build and is not open to reviewers. By its own description the desk is not a complete newswire and not a live price feed: figures are snapshots with dates, some sources are cached or unavailable at any given time, and fund figures are issuer-dated. Topic labels come from publisher scope and headline keywords, so they can miss. The desk shows three planned ways in, Public, Member and Executive; enrollment in the paid tiers opens after billing is set up. Nothing on the desk places trades or gives investment advice, and this study makes no market claims.</p>
-
 
 <h2 id="appendix-a">Appendix A · Data sources seen on the desk</h2>
 <div class="tablewrap"><table class="data"><thead><tr><th>Source</th><th>What it supplies</th><th>Where it was seen</th></tr></thead><tbody>
@@ -57,10 +123,12 @@
 <tr><td>GDELT</td><td>News discovery; dates mark first observation</td><td>Live desk, December 3, 2026</td></tr>
 <tr><td>Publisher news feeds</td><td>Attributed headlines with original dates</td><td>Home-page entry; live desk</td></tr>
 </tbody></table></div>
+
 <h2 id="appendix-b">Appendix B · Methods</h2>
-<p>Inspected on December 3, 2026: the project's entry on the douggarceau.com home page, including its technical details list and its seven screenshots of the public desk; and the live public desk at ghost-markets.douggarceau.chatgpt.site, read twice as converted page text. The reader does not run scripts, so live figures did not populate, and the review environment's network did not allow a direct download, so the desk's scripts and data endpoints were not inspected. The source repository and the private owner terminal are private and were not reviewed; the 129-check count is repository-reported. No figures from the screenshots other than counts and labels are reported here.</p>
+<p>Inspected on December 3, 2026: the project's entry on the douggarceau.com home page, including its technical details list and its seven screenshots of the public desk; and the live public desk, read twice as converted page text. The reader does not run scripts, so live figures did not populate, and the review environment's network did not allow a direct download, so the desk's scripts and data endpoints were not inspected. The source repository and the private owner terminal are private and were not reviewed; the 129-check count is repository-reported. No figures from the screenshots other than counts and labels are reported here.</p>
+<p><b>This revision.</b> The source repository is still private, so the architecture section is limited to what can be seen. The live desk was fetched again on December 3, 2026 without running scripts, which confirmed the section list, filters, the five-minute visible-tab refresh, the GDELT first-indexed labeling and the stated limits. Five of the home-page screenshots (front page, readout, workbench, country explorer, releases) were read at full size. From them: the 251 country entries were checked by summing the eight region counts (6, 53, 32, 29, 51, 19, 60 and 1); the workbench's cost per $10,000 was checked against each listed annual fee; the timestamp kinds, the "calculated cross rate" label, the source attributions and the cached-feed counter were read from the cards. No prices or yields from the screenshots are reported. Build tooling, the build guard and the test layers come from the home-page entry and were not inspected in code.</p>
 
 </main>
-<footer>Ghost Wealth Systems · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Ghost Wealth Systems · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Who Controls Tech: the Tech &amp; AI Power Map · Technical case study</title>
+<title>Who Controls Tech: the Tech &amp; AI Power Map · Technical breakdown</title>
 <meta name="description" content="A single-file network map of AI and Big Tech: 140 companies, funds and governments joined by 420 ownership, money and supply links, with contracts and agency ties around them.">
-<meta property="og:title" content="Who Controls Tech: the Tech &amp; AI Power Map · Technical case study"><meta property="og:description" content="A single-file network map of AI and Big Tech: 140 companies, funds and governments joined by 420 ownership, money and supply links, with contracts and agency ties around them."><meta property="og:type" content="article">
+<meta property="og:title" content="Who Controls Tech: the Tech &amp; AI Power Map · Technical breakdown"><meta property="og:description" content="A single-file network map of AI and Big Tech: 140 companies, funds and governments joined by 420 ownership, money and supply links, with contracts and agency ties around them."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Live</div>
+<div class="kind">Technical breakdown · Live</div>
 <h1>Who Controls Tech: the Tech &amp; AI Power Map</h1>
 <p class="sub">A network map of who owns, funds and supplies whom in AI and Big Tech, with government contracts, military and intelligence ties and company files, built as one self-contained web page with its data embedded.</p>
 <div class="by">A builder who wanted the question "who really controls AI" answered as a graph you can query, not a list, with confirmed, reported and unverified facts kept apart.</div>
@@ -17,28 +17,84 @@
 <p class="lede">The Power Map treats the AI industry as a network: 140 companies, funds and governments joined by 420 documented ownership stakes, investments and chip, cloud or supply deals. Around that graph sit company files, government contracts, military and intelligence ties, market data and research papers, all embedded in one roughly 2 MB web page with a terminal-style interface and no server behind it.</p>
 <div class="figs"><div><b>140</b><span>companies, funds and governments mapped</span></div><div><b>420</b><span>ownership, money and supply links</span></div><div><b>309</b><span>government awards, each with a source link</span></div><div><b>232</b><span>military and intelligence agency ties</span></div><div><b>17</b><span>screens in one self-contained page</span></div><div><b>9</b><span>spreadsheet (CSV) exports</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; research scope, data model and interface</p></div><div><p class="lbl">Work type</p><p>Data visualization: graph data, network analysis, single-file web app</p></div><div><p class="lbl">Maturity</p><p>Live on the web; source and data inspected for this study; not observed running</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Embedded datasets</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Embedded datasets</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>The Power Map is one static HTML file, <code>power-map/index.html</code> (1,999,900 bytes), served from the main site with no framework, no build step and no server. Its data is declared as JavaScript literals inside the page's single script; at load the browser merges the graph, computes every measure and renders 17 screens as inline SVG and HTML. Two features call capabilities of the chat app that hosts the page when it is opened there (a model API for Ask AI, a file saver for exports) and fall back cleanly everywhere else.</p>
+
+<h3>Architecture</h3>
+<p><b>The file.</b> One head with a canonical address (a duplicate head that blocked search indexing was merged on December 1), a JSON-LD block describing the site, three style blocks totaling about 105,000 characters, and one script of 1,833,718 characters. The largest data declarations are market data (about 480,000 characters), deep research files (230,000), the research library (195,000), company files (188,000) and government contracts (159,000), followed by surveillance, military ties, the defense file, investment snapshots, the graph expansion, hiring and contacts. After the data come the engine (merge, measures) and one renderer per screen; each screen is a section with an id of the form <code>c-home</code>, <code>c-target</code>, <code>c-war</code> and so on.</p>
+<p><b>Data model.</b> An entity is <code>{id, n, c, t, b, v, p, ppl, d}</code>: short id, name, sector (one of six), tier (1 to 5), value in billions, display value, a private-company flag (48 entities), leaders as name and role pairs (195 in all) and a description. A link is a four-field tuple: from, to, kind and a plain-English label. Kinds are stored as <code>own</code>, <code>money</code> and <code>compute</code> and shown as ownership, money and supply.</p>
+<p><b>Merge.</b> A core of 62 entities and 105 links is extended at load by an expansion object of 78 entities and 325 links. Expansion entities with a known id are skipped; fields are coerced to strings and numbers, tiers clamped to 1 to 5 and unknown sectors moved to "apps". An expansion link is accepted only if it has four fields, both ends exist, it is not a self-link, its kind is one of the three, and its from-to-kind key is new. Ten duplicates are dropped.</p>
+<p><b>Navigation.</b> An in-page history stack of up to 60 entries gives back and forward with scroll restored; the selected company is written to the address hash, so a company file can be linked directly. Motion respects the reduced-motion preference.</p>
+
+<h3>Stack</h3>
+<p>Plain HTML, CSS and JavaScript, no libraries. SVG built with <code>createElementNS</code> for the connection web, the tier-by-sector board (5 tiers by 6 sectors) and the link radar. Web Audio for sound. Browser storage for a handful of interface preferences, such as sound. The host app's page runtime for a model call and file downloads, when available.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<p>Each entry is a choice the founder made, the alternative, and what it costs.</p>
+<dl class="decisions">
+<dt>One file, data inside</dt><dd>Instead of an API and a database, the dataset ships with the page: one request, no backend to run or secure, and every copy is a consistent snapshot. The cost is a 2 MB page parsed on every visit, and any data change means republishing the whole file.</dd>
+<dt>Compute at load</dt><dd>Rankings, flows and stress tests are computed in the browser from the data, never stored, so they cannot drift from it. At 140 nodes that is 140 breadth-first searches over 408 node pairs, measured at about 15 milliseconds in Node.js; the approach would not scale to a graph thousands of times larger.</dd>
+<dt>Betweenness, not link count</dt><dd>The power ranking measures brokerage: how often an entity lies on shortest paths between others. Nvidia has 67 links to OpenAI's 37, but scores 100 to 35 because so much of the graph routes through it. The cost: the graph is unweighted and undirected, so a $100 billion deal and an unverified partnership count the same.</dd>
+<dt>Dollars parsed from labels</dt><dd>Amounts are read from link text rather than a structured field, which let money analysis be added without re-entering 420 links. The cost shows in the data: only 147 links yield a counted figure, and a headline number can be counted as money moved.</dd>
+<dt>Ask AI through the host</dt><dd>Having the page's script call the host app's model API instead of a server with its own API key means no keys, no backend and no per-question cost to the publisher. The cost: Ask AI works only when the page is opened inside its host chat app, which its tile has said since December 1.</dd>
+<dt>Synthesized sound</dt><dd>Interface sounds are generated by oscillators, so they add no bytes; only two ambient loops are audio files, fetched on first use.</dd>
+</dl>
+
+<h3>How the measures work</h3>
+<p><b>Amounts.</b> The first dollar figure with a T, B or M suffix in a label is converted to billions. Labels that begin with "led", "co-led", "in the", "series", "investor" or "sold", or that mention talks, count as zero; 60 links are zeroed this way.</p>
+<p><b>Betweenness.</b> Brandes' algorithm on an undirected adjacency of sets: one breadth-first search per entity counts shortest paths, then a reverse pass accumulates each node's dependency. Sets collapse parallel links, so the 420 links become 408 distinct pairs. Scores are scaled so the top entity is 100.</p>
+<p><b>Flow.</b> For money and ownership links the "from" side sends dollars; for supply links the buyer sends and the seller receives. Net flow is sent minus received.</p>
+
+<h3>How the hard part works: knocking out ASML</h3>
+<ol class="steps">
+<li><b>Collect direct links.</b> The stress test scans all 420 links for the removed entity. ASML appears on six.</li>
+<li><b>Name each impact from the other side.</b> The kind and direction of a link give one of six impacts: supply cut, revenue at risk, funding gone, investment at risk, loses parent, equity wiped. Five chipmakers lose their supplier (TSMC, Intel, Rapidus, and Samsung and SK Hynix on links marked unverified); Mistral loses a major shareholder.</li>
+<li><b>Sum documented dollars.</b> None of the six labels carries a counted figure, so exposure is zero.</li>
+<li><b>Walk the second ring.</b> For each counterparty whose supply was cut, follow its own supply links forward to its buyers, excluding ASML and the first ring. That adds 14 companies, including Nvidia, Apple, AMD, Broadcom, Alphabet, Microsoft and Amazon.</li>
+<li><b>Report both.</b> Zero dollars and fourteen dependent giants: the dollar total says ASML barely matters, the network says much of the industry stands on it. The same test on OpenAI finds 37 direct counterparties and $728 billion exposed; on TSMC, 20 direct and 20 in the second ring.</li>
+</ol>
+
+<h3>Ask AI and exports</h3>
+<p>Ask AI is the page's own script calling the host's model API for one step: phrasing an answer. The script sends the question with his rules and 14 tool definitions, each a JSON-schema function whose code runs in the page against its own data: <code>find</code>, <code>dossier</code>, <code>links</code>, <code>stress_test</code>, <code>rankings</code>, <code>analysis</code>, <code>agency_ties</code>, <code>contracts</code>, <code>investment</code>, <code>contact</code>, <code>jobs</code>, <code>deep_file</code>, <code>library</code> and <code>person</code>. The facts come from those lookups, not from the model; his rules require a lookup before any fact and a flag on anything reported or unverified, and the panel shows each lookup as it runs. The last eight turns are sent; the streamed answer is escaped first, then a small Markdown subset (bold, code, web links) is allowed back. Nine CSV generators (companies, connections, government contracts, agency ties, news, boards and executives, market data, hiring, contacts) quote fields that contain commas, quotes or line breaks, and save through the host's file capability or copy to the clipboard elsewhere.</p>
+
+<h3>Sound</h3>
+<p>Six synthesized voices serve twelve interface events, throttled to one every 45 milliseconds. Two looped beds, <code>drone</code> and <code>think</code> (the latter while Ask AI is working), are fetched from <code>power-map/snd</code> on first use, decoded once, cached and faded in over 2.5 seconds. The folder holds 17 MP3 files; the page references only those two.</p>
+<h3>Failure handling</h3>
+<ul class="fails">
+<li><b>Bad data rows:</b> expansion links with a missing end, a self-link, an unknown kind or a repeat are dropped at merge rather than drawn wrong; 10 were dropped.</li>
+<li><b>Outside the host app:</b> Ask AI shows a note saying where it works, and the rest of the page runs normally. Inside it, each host error (access not allowed, rate limited, signed out, declined, empty answer) has its own plain message, and a stopped answer keeps the text received so far.</li>
+<li><b>Exports:</b> without the host's file capability, or if saving fails, the CSV is copied to the clipboard; if the clipboard is blocked, a notice asks the reader to select and copy.</li>
+<li><b>Sound:</b> no Web Audio means no sound and no error; a failed audio fetch is forgotten so the next use retries.</li>
+</ul>
+<h3>Measured numbers</h3>
+<ul class="fails">
+<li><b>Page weight:</b> 1,999,900 bytes for the page; the two audio loops it fetches total 318,574 bytes (the full folder of 17 files is 2,309,082 bytes).</li>
+<li><b>Compute:</b> the page's betweenness code, copied unchanged, took a median of 15 milliseconds over 20 runs on all 140 entities in Node.js 22 on the review machine. Time in a browser and page load time were not measured.</li>
+<li><b>Coverage:</b> 147 of 420 links carry a counted dollar figure; 64 link labels are marked unverified and 17 reported.</li>
+<li><b>Tests:</b> no automated tests ship with the page.</li>
+</ul>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>The founder came up with the concept without knowing whether a whole industry's ownership and supply web could be made legible on one page, then set out to build it. Its history before November 27, 2026 is not in the public record; the site repository shows it arriving at its current address that day, with data dated October 15.</p>
+<ul class="fails">
+<li><b>Hidden from search (November 27 to December 1).</b> The moved page carried a second head ahead of its real one, telling search engines not to index it. Fix: one head with title, description, canonical address and social image.</li>
+<li><b>Shares pointed at the old address.</b> Share and citation links still used the page's earlier location. Fix, December 1: both use the main site's address.</li>
+<li><b>A made-up number on screen.</b> The status strip showed an "analyst latency" generated at random. Fix, December 1: real counts, the data date and a line stating the display is animation, not live system status.</li>
+<li><b>Dead ends.</b> The page loaded a script that did not exist on the site, and the Ask AI tile did not say it works only inside its host app. Both fixed December 1.</li>
+<li><b>Insecure outside links.</b> December 2: outside links moved to HTTPS, and links to sites with no working HTTPS were dropped.</li>
+</ul>
+<p><b>Iteration by date:</b> Oct 15, data snapshot; Oct 20, the map promoted on the Boston and New York editions; Nov 27, on the main site with a back button; Dec 1, status readouts tied to the real counts; Dec 2, link hygiene. The graph's growth from a 62-entity core to 140 through a second, validated layer is documented in the page but not dated.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>Power in AI is scattered across filings, press releases, contract databases and news reports. A ranked list of companies hides what matters: who owns whom, whose investment comes back as purchases, and which single supplier everyone depends on. The constraints: no backend, so the dataset travels with the page; usable on a phone; reported and unverified facts labeled as such; contract ceilings marked as ceilings, not money spent; and, in the page's own words, a tie is a fact, not an accusation.</p>
-
-<h2 id="design">Design and implementation</h2>
-<p>The page is one HTML file with no libraries: about 105,000 characters of styling and a single script of about 1.83 million characters, roughly 1.3 million of them embedded data. Network views are inline SVG. Sound plays through the Web Audio interface from 15 MP3 files in the project's <code>snd</code> folder, loaded on first use.</p>
-<h3>The data model</h3>
-<p>Each entity has a sector (chips 27, Big Tech and cloud 21, AI labs 14, apps, robots and defense 41, China 17, money and power 20), a value tier from Apex ($3 trillion and up, 4 entities) to Kingmakers and rising (funds, governments and startups under $20 billion, 46), leaders and a description. Each link is four fields: from, to, kind and a plain-English label, such as Microsoft to OpenAI, ownership, "~27% stake". The kinds are ownership (24), money (187) and supply deals (209), drawn from investor to company and seller to buyer. A core of 62 entities and 105 links is merged at load time with an expansion of 78 entities and 325 links; the merge rejects unknown ids, self-links, unknown kinds and repeats, and dropped 10 duplicates.</p>
-<h3>Computed measures</h3>
-<p>The power ranking is betweenness centrality (Brandes' algorithm) on the undirected graph, scaled so the top entity scores 100: Nvidia 100, OpenAI 35, Anthropic 29, the U.S. Government 28, TSMC 23. Net capital flow is dollars sent out minus dollars received, where a link's dollars are the first figure in its label. The stress test removes one entity and lists every counterparty hit, the documented dollars exposed and a second ring of knock-on firms.</p>
-<h3>Worked example: knocking out ASML</h3>
-<p>The stress test walks every link touching the removed company and names the impact from the other side: a buyer's supply is cut, a seller's revenue is at risk, a recipient loses its funding, a parent's equity is wiped. Removing ASML, the only maker of EUV chipmaking machines, hits six counterparties: five chipmakers lose their supplier (TSMC, Intel, Rapidus, and Samsung and SK Hynix on links marked unverified) and Mistral loses a major shareholder. None of those links carries a dollar figure, so documented exposure is zero. The second ring then follows supply forward to everyone who buys from those chipmakers: 14 more companies, including Nvidia, Apple, AMD, Broadcom, Alphabet, Microsoft and Amazon. The dollar total says ASML barely matters; the network says much of the industry stands on it. That is why the map reports both. Run on OpenAI, the same test finds 37 direct counterparties and $728 billion exposed.</p>
-<h3>The screens</h3>
-<p>A skippable power-on gate opens onto 17 screens: a home terminal with search and a connection web, company files with a link radar, a full tier-by-sector board, stress tests and rankings, defense and intelligence ties, contracts, agencies, surveillance, people, hiring, stock data, policy, news, a research archive, a field manual and Ask AI. Ask AI answers from the page's own data through 14 lookup tools and is told to look up every fact and cite sources; it runs only when the page is opened inside Claude. Nine CSV exports save as files there and copy to the clipboard elsewhere.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>Running the page's own merge code on its data yields exactly 140 entities and 420 links, matching the published counts, and no link points at a missing entity. 139 entities form one connected network; Baidu has no links. Nvidia has the most links (67), then OpenAI (37) and Anthropic (31). The page's ranking, flow and stress-test functions, run on the same data, gave the results above, with $2.94 trillion in counted dollars across all links. Sourcing is strongest outside the graph: all 309 government awards and 231 of 232 agency ties carry their own source link, and 131 of the 132 company files carry caveat notes (362 in all) on fields that are estimates or unconfirmed. In the graph, 64 link labels are marked unverified and 17 reported.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>Live at douggarceau.com/power-map. The data is dated October 15, 2026; the page says it refreshes every Monday, but the copy inspected on December 3 still carries October dates. Graph links have no per-link source, though in-app text says every fact links to one; the home page's technical note says so plainly. The dollar math reads the first figure in a label, which can be a headline deal size rather than money moved: three links to Stripe each mention a $159 billion tender offer, so net flow shows Stripe receiving $477 billion. Only 147 of 420 links carry a counted figure. Some copy lags the data: an Intel label still says "105 links" and the on-page guide says about 120 companies. A membership preview is coded in, but all content starts unlocked and payments are not live. The page was not observed running for this study.</p>
-
 
 <h2 id="appendix-a">Appendix A · Embedded datasets</h2>
 <div class="tablewrap"><table class="data"><thead><tr><th>Dataset</th><th>Records</th><th>What it holds</th></tr></thead><tbody>
@@ -51,10 +107,12 @@
 <tr><td>Market, hiring, contacts</td><td>128 / 30 / 52</td><td>Investment snapshots, hiring records, official channels</td></tr>
 <tr><td>Research papers</td><td>8</td><td>Compute economics, circular financing, power, export controls and more</td></tr>
 </tbody></table></div>
+
 <h2 id="appendix-b">Appendix B · Methods</h2>
-<p>Source inspected on December 3, 2026: power-map/index.html (1,999,900 bytes), the 15 MP3 files in power-map/snd and the project's entry on the douggarceau.com home page. The data declarations and the page's own merge code were evaluated in Node.js 22 to count entities, links, sectors, tiers and kinds; the ranking, flow and stress-test functions were copied unchanged and run on the same data. Source coverage counts records whose source field begins with http. The page was not opened in a browser (none was available in the review environment), and Ask AI was not exercised.</p>
+<p>Source inspected on December 3, 2026: power-map/index.html (1,999,900 bytes), the 17 MP3 files in power-map/snd and the project's entry on the douggarceau.com home page. The data declarations and the page's own merge code were evaluated in Node.js 22 to count entities, links, sectors, tiers and kinds; the ranking, flow and stress-test functions were copied unchanged and run on the same data. Source coverage counts records whose source field begins with http. The page was not opened in a browser (none was available in the review environment), and Ask AI was not exercised.</p>
+<p><b>This revision (December 3, 2026).</b> The 2 MB file was sampled, not read whole: each top-level data declaration was located and sized, and the merge, measure, stress-test, navigation, sound, Ask AI tool list and export code were read in place. The 14 tool names, 9 export generators and 17 screen ids were listed from the source. References to each file in <code>power-map/snd</code> were counted: the folder holds 17 MP3 files and the page fetches two. The ASML, OpenAI and TSMC stress tests were rerun with the page's own functions.</p>
 
 </main>
-<footer>Who Controls Tech: the Tech &amp; AI Power Map · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Who Controls Tech: the Tech &amp; AI Power Map · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

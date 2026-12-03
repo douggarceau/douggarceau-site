@@ -1,42 +1,97 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rhode Island Government, Untangled · Technical case study</title>
+<title>Rhode Island Government, Untangled · Technical breakdown</title>
 <meta name="description" content="Structured state and town government data: overtime rankings with honest denominators, and town decisions traced to the page of the minutes.">
-<meta property="og:title" content="Rhode Island Government, Untangled · Technical case study"><meta property="og:description" content="Structured state and town government data: overtime rankings with honest denominators, and town decisions traced to the page of the minutes."><meta property="og:type" content="article">
+<meta property="og:title" content="Rhode Island Government, Untangled · Technical breakdown"><meta property="og:description" content="Structured state and town government data: overtime rankings with honest denominators, and town decisions traced to the page of the minutes."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Published datasets; dated snapshots</div>
+<div class="kind">Technical breakdown · Published datasets; dated snapshots</div>
 <h1>Rhode Island Government, Untangled</h1>
 <p class="sub">Two structured guides, one for the state and one for a town, that answer questions official websites scatter across hundreds of pages: who earns the most overtime year after year, and where a town decision is actually recorded.</p>
-<div class="by">A builder who specified two public-records datasets, their units and their caveats, so that every headline number comes with its denominator and its date.</div>
+<div class="by">A builder who designed two public-records datasets, their units and their caveats, so that every headline number comes with its denominator and its date.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="ri-government-data.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
 <p class="lede">Rhode Island's government is spread across agency sites, a payroll portal, board registries and town meeting archives. These two guides pull it into structured data a reader can query. They answer two very different questions. Which state employees kept appearing among the highest overtime earners? And which Jamestown body is responsible for planning Fort Getty, and where is its decision written down?</p>
 <div class="figs"><div><b>54</b><span>state agency profiles</span></div><div><b>616</b><span>state boards and commissions</span></div><div><b>15,880</b><span>state employees in the payroll file</span></div><div><b>16</b><span>years of payroll coverage</span></div><div><b>309</b><span>indexed Jamestown meeting records</span></div><div><b>43</b><span>town projects and decisions tracked</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Owner; dataset specification and editorial caveats</p></div><div><p class="lbl">Work type</p><p>Structured public-records research, analysis and publishing</p></div><div><p class="lbl">Maturity</p><p>Published in two publications; snapshots dated Nov 10 and 11, 2026</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Units and denominators</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Units and denominators</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>Both guides are static JSON files served by the publications' GitHub Pages sites and drawn in the browser by one plain JavaScript module each. The state guide is built offline by a five-script Python pipeline that turns the state's payroll export and a set of researched source files into one assembled document, then splits it into three copies by access tier: a public file committed to the repository and two fuller copies written outside it for signed-in readers and members. The town guide is a single hand-researched snapshot with explicit rules for time zones, missing values and privacy written into its own metadata.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Payroll build</b> (<code>build_payroll.py</code>, 138 lines). Reads the Transparency Portal CSV, writes one roster file per agency, an index of agency statistics and pay bands, an overtime review, and per-agency efficiency signals.</li>
+<li><b>Cross-year insights</b> (<code>insights.py</code>, 95 lines). Follows people across fiscal years for turnover, raises, tenure, overtime concentration and manager counts.</li>
+<li><b>Research import</b> (<code>v2_import.py</code>, 131 lines). Folds a nine-section research set gathered November 10 (unofficial election results, quasi-public authorities and more) into the assembled document.</li>
+<li><b>Assembly and tier split</b> (<code>assemble_gov.py</code>, 272 lines). Joins agencies to their payroll departments and budget lines through explicit lookup tables, attaches town tax rates and budgets, builds the board rosters, then writes the three tiers. A separate 27-line publisher handles the payroll layer on its own.</li>
+<li><b>Browser module</b> (<code>gov.js</code>, about 109 KB). Registered as the Government view, reachable at <code>?go=gov</code>. It fetches the 1.3 MB public file the first time the view opens, with a cache key that changes every ten minutes, and fetches a fuller copy only when the reader is signed in.</li>
+<li><b>Town guide</b> (<code>data/gov.json</code> in the Jamestown site, about 248 KB, and a 13.8 KB module). Fifteen sections, from contacts and meetings to a public-body registry and a 309-record meeting index, shown in six tabs: People and contacts, Meetings, Projects and decisions, Budget and taxes, Offices and boards, Records and services. No build script for it is in the repository; it is a dated research snapshot.</li>
+</ul>
+
+<h3>Stack</h3>
+<p>Python 3 standard library only (<code>csv</code>, <code>json</code>, <code>re</code>, <code>collections</code>, <code>statistics</code>, <code>datetime</code>), run with <code>python3 -I</code> against local inputs outside GitHub Actions (no workflow calls them); the publications' static pages and plain JavaScript; GitHub Pages hosting. The two upper tiers are written to a folder the repository ignores; the assembly script documents them as uploaded to a members-only Supabase storage bucket, and the module asks for them only when a reader is signed in.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Three tiers from one build</dt><dd>One assembly produces every copy. The members' file is the full document; the public file is a deep copy of it with fields deleted; the signed-in copy is the public file with selected fields restored from the full one. No tier is a second build, so the tiers cannot disagree on a number. The public layer keeps who runs each office and how to reach its front door; a signed-in reader adds service desks, findings and budget detail; members add the people and the payroll. The cost is a two-step publish (commit the public file, upload the others) that has to be repeated together.</dd>
+<dt>Names never in the public repository</dt><dd>Adopted after name-level rosters had first been written to a public folder (see Trial and error). The repository's ignore file excludes the members-only folder, and the public file replaces every name-level list with its count: 219 for overtime at or above base pay, 100 for the overtime top list, 47 for repeat earners. Board rosters go public as per-board counts of seats, vacancies, members and expired terms.</dd>
+<dt>Placeholders, not blurred data</dt><dd>Locked rows are drawn as blurred previews filled from a seeded pseudo-random generator. Blur is only visual, so no real name, title or amount is ever placed in the page for a reader who may not see it.</dd>
+<dt>Two identity keys, on purpose</dt><dd>Year-over-year comparisons for one job match on last name, first name, middle initial and department. People tracking across the whole file drops department, so transfers are followed, and drops any key that appears twice in the same fiscal year rather than guess which person is which: 308 keys removed, 50,010 people tracked.</dd>
+<dt>The source's own clock</dt><dd>The newest fiscal year in the file is treated as partial and the one before it as the last complete year, so fiscal 2025 is the basis for every full-year figure while fiscal 2026 holds pay only through the state's October 9, 2025 update.</dd>
+<dt>Unknown is a value</dt><dd>The town guide distinguishes "not published" (absent from the cited source), "not confirmed" (conflicting or unverified) and null (unknown, with the reason in a neighboring field). Of 43 projects, 32 carry no amount; the other 11 label exactly what their figure is, such as "first year contract amount, not five-year total" or "maximum authorized borrowing."</dd>
+</dl>
+
+<h3>How the hard part works: repeat top overtime earners</h3>
+<ol class="steps">
+<li><b>Read a dirty export.</b> The state's payroll CSV, downloaded November 10, 2026, is read as Latin-1. A row with more than 13 columns had a comma inside a name or title, so the extra pieces are joined back into the title column. A row whose fiscal year is not four digits, or whose regular, overtime, other, total or annual pay does not parse as a number, is skipped and counted.</li>
+<li><b>Pick the years.</b> The file runs from fiscal 2011 to 2026. The newest, 2026, is partial; 2025 is the last complete year; the comparison window is the three complete years before the partial one, 2023 to 2025.</li>
+<li><b>Rank each year separately.</b> For each of the three years, every row is sorted by overtime and the top 100 are kept, each keyed by name, middle initial and department.</li>
+<li><b>Intersect.</b> A key that appears in all three top-100 lists is a repeat earner. There are 47.</li>
+<li><b>Related checks on the same year.</b> In fiscal 2025, 7,168 people earned any overtime, 523 earned at least $50,000 of it and 97 at least $100,000; 219 had overtime at or above their regular pay. The top tenth of overtime earners took 48.1 percent of all overtime dollars.</li>
+<li><b>Split and publish.</b> The 47 names go only to the members' copy. The public file carries the count, the years and the agency and title totals, and the guide frames every list as a prompt for questions about staffing and workload, not a finding of misconduct.</li>
+</ol>
+<p>Three separate top-50 lists rank employees by pay rate, by full-year overtime and by full-year total pay. They differ on purpose: a high salary, heavy overtime and high total compensation are three different stories. The 50,010 people tracked historically are a different population from the 15,880 active on the current payroll, and the two are never mixed.</p>
+
+<h3>Worked example: Fort Getty</h3>
+<p>The town guide's project register lists "Fort Getty long-range planning," responsible body Town Council and Parks and Recreation, status "council action recorded in minutes." Its summary is precise about scope: the October 19, 2026 minutes, reproduced in the November 2 meeting packet, record a 3 to 1 vote adopting an ad hoc committee's final report as the foundation for a comprehensive plan, which does not approve every recommendation, a final design, a bond or a construction contract. The entry gives a source locator, pages 6 and 7 of the October 19 minutes, so a reader can go straight to the passage, and a next verification step: track council decisions, cost estimates, permits and any bond proposal. The amount field is empty, and labeled unknown rather than zero.</p>
+
+<h3>Failure handling, security and privacy</h3>
+<ul class="fails">
+<li><b>Malformed payroll rows:</b> rejoined when a comma split a name or title, otherwise skipped and counted, never guessed.</li>
+<li><b>Missing research file:</b> the assembler reports it and continues with that section empty rather than failing the whole build.</li>
+<li><b>Upper-tier fetch fails:</b> the cached request is discarded and the tier marker reset, so the next view tries again and the reader keeps the public copy meanwhile.</li>
+<li><b>Untrusted text:</b> both modules escape values from the data files before drawing them and turn any script or data link into a dead link; the town module draws source links only for https addresses.</li>
+<li><b>Contacts:</b> the town guide holds role and business contacts only, with no home addresses, applicant files, victim identities or private correspondence. Staff work emails and phones in the state guide sit in the members' copy.</li>
+<li><b>Tier races:</b> if the public file arrives after a fuller copy has loaded, the module keeps the fuller copy instead of downgrading it.</li>
+<li><b>Calendar honesty:</b> meeting times use the event's own start, not the web page's posting date, and a past calendar entry is labeled "occurrence not independently established" rather than marked held.</li>
+</ul>
+
+<h3>What else the guides hold</h3>
+<p>The state guide covers 54 agencies, 13 quasi-public entities, 39 municipalities, 112 legislators, the courts and six court chiefs, budgets by funding source, benefits and pension summaries, elections, and 616 boards: 505 with membership data, 5,335 seats, 1,853 expired terms and 977 vacancies, where one person may hold several seats. A key-boards list selects 100 of the 616 by a written rule: created by statute, still operating, and holding binding power over an agency, rates, funds, appeals or a professional license. The town guide holds 130 official contacts, 58 public bodies (some marked "active status not confirmed"), 30 scheduled meetings with local times and time zones, 309 indexed meeting records, 19 budget entries, jobs, public-safety notices and announcements.</p>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>Doug Garceau came up with the idea of making state and town records answerable in one place without knowing whether it would even work, then set out to build it. The code and data carry the record of what changed.</p>
+<ul class="fails">
+<li><b>Names in public.</b> Problem: name-level payroll rosters were once written to a public folder in the repository. Fix: the assembly script now deletes that folder ("name-level rosters are members-only now"), the ignore file excludes the members-only folder, and the public file keeps counts.</li>
+<li><b>A dirty export.</b> Symptom: payroll rows with too many columns. Problem: commas inside names and titles. Fix: the extra pieces are rejoined, and rows that still do not parse are skipped and counted.</li>
+<li><b>Same name, two people.</b> Problem: matching by name alone merges different employees. Fix: a key seen twice in one fiscal year is dropped (308 of them) rather than guessed.</li>
+<li><b>Boards that no longer exist.</b> Symptom: the requested key-boards list named bodies the statutes had replaced or repealed. Fix: the Housing Resources Commission was swapped for its successor council; the Housing Appeals Board and the Well Drilling Board came out.</li>
+<li><b>Insecure links (December 2, 2026).</b> The town's video server is http-only, so its links left the Town Hall tab.</li>
+</ul>
+<p><b>Pass by pass.</b> Nov 10: payroll downloaded and the state guide assembled, then a nine-section research set (elections, authorities and more) folded in. Nov 11: the town guide snapshot, with typed amounts and missing-value states. Dec 1: a town meetings story built from the guide led Jamestown's front page.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>Public records are public but not usable: the state's payroll file is a large download, board memberships sit in a separate registry, and a town's decisions live in meeting minutes posted as PDFs. The constraints were about honesty more than code: every count needs its unit and denominator; a snapshot must carry its date; one person can appear in several collections; a calendar entry is not proof a meeting happened; and a flag in the data must not be presented as a finding of wrongdoing. Contact records hold only published role and business contacts, never home addresses.</p>
-
-<h2 id="design">Design and implementation</h2>
-<h3>Worked example: repeat top overtime earners</h3>
-<p>The state guide starts from the state's own payroll transparency file, downloaded November 10, 2026. The guide records a limit of that file: the state last updated it on October 9, 2025, so fiscal 2025 (July 2024 to June 2025) is the last complete year. An import script reads it, an analysis script computes the rankings, and a publishing step writes the results as JSON that the publication's page renders.</p>
-<p>Three separate top-50 lists rank employees by pay rate, by overtime and by total pay. They differ on purpose: a high salary, heavy overtime and high total compensation are three different stories, and one list would hide two of them. A further list sets the top 100 overtime earners for 2023, 2024 and 2025 side by side; 47 names appear in all three years. Another flags 219 employees whose overtime exceeded their base pay. The guide frames these as prompts for questions about staffing and workload, and is explicit that a flag alone establishes nothing about misconduct. The guide also tracks 50,010 people historically, excluding 308 names too ambiguous to match; that is a different population from the 15,880 on the current payroll, and the two are never mixed.</p>
-<h3>Worked example: Fort Getty</h3>
-<p>The town guide's project register lists "Fort Getty long-range planning," responsible body Town Council and Parks and Recreation, status "council action recorded in minutes." Its summary is precise about scope: the October 19, 2026 minutes, reproduced in the November 2 meeting packet, record a 3 to 1 vote adopting an ad hoc committee's final report as the foundation for a comprehensive plan, which does not approve every recommendation, a final design, a bond or a construction contract. The entry gives a source locator, pages 6 and 7 of the October 19 minutes, so a reader can go straight to the passage, and a next verification step: track council decisions, cost estimates, permits and any bond proposal. The amount field is empty, and labeled unknown rather than zero.</p>
-<h3>What else the guides hold</h3>
-<p>The state guide covers 54 agencies, 13 quasi-public entities, 39 municipalities, 112 legislators, the courts and six court chiefs, budgets by funding source, benefits and pension summaries, elections, and 616 boards: 505 with membership data, 5,335 seats, 1,853 expired terms and 977 vacancies, where one person may hold several seats. The town guide holds 130 official contacts, 58 public bodies (some marked "active status not confirmed"), 30 scheduled meetings with local times and time zones, 309 indexed meeting records, 19 budget entries, jobs, public-safety notices and announcements.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>The counts in this study were re-read from the published data files on December 3, 2026 and match the guides' own summaries. The Fort Getty entry was read in full. The rankings were not recomputed from the raw payroll file for this study.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>Both guides are snapshots, the state guide dated November 10 and the town guide November 11, 2026, and need re-checking before new totals are quoted. The state's own payroll file lags by about a year. Distinct email and phone counts describe the contact directory, not unique people. Some state lists name individual public employees; this study names no one.</p>
-
 
 <h2 id="appendix-a">Appendix A · Units and denominators</h2>
 <div class="tablewrap"><table class="data"><thead><tr><th>Measure</th><th class="n">Count</th><th>What it counts</th></tr></thead><tbody>
@@ -47,10 +102,12 @@
 <tr><td>Statewide site directory</td><td class="n">941</td><td>Entries in six categories</td></tr>
 <tr><td>Town meeting records</td><td class="n">309</td><td>Indexed records (title, type, category, dates, source), distinct from 30 scheduled meetings</td></tr>
 </tbody></table></div>
+
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>Figures were read from the published JSON files of the state and town guides on December 3, 2026. The pipeline described (import, analysis, publish, render) was traced through the publication's assembly and analysis scripts and its page code; individual transformations were not re-run.</p>
+<p><b>Architecture review for this revision (December 3, 2026).</b> The state guide's source was found in the Rhode Island Hurricane repository: the five scripts in its government tools folder, the government module, the page's route list (where <code>gov</code> is one of 26 allowed views) and the repository's ignore file. Line counts are of those files as published. Every figure in the walk-through (47, 219, 7,168, 523, 97, 48.1 percent, 50,010, 308) was read from the public <code>data/gov.json</code>, and the steps that produce them were read in the payroll and insights scripts; neither script was run and the raw CSV was not re-downloaded. The tier split was traced in the assembly script and in the module's loading code; the members' and signed-in copies are not in the repository and were not inspected, and how the bucket serves them was not verified. The town guide's sections, policies and the 43-project amount breakdown were counted from the Jamestown site's <code>data/gov.json</code>; its module's tabs and link rules were read from its source.</p>
 
 </main>
-<footer>Rhode Island Government, Untangled · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Rhode Island Government, Untangled · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

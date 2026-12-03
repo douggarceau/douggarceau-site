@@ -1,47 +1,96 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archive Search · Technical case study</title>
-<meta name="description" content="Plain-English search for the Internet Archive: two AI models plan the searches, the archive answers, and only real results are ranked.">
-<meta property="og:title" content="Archive Search · Technical case study"><meta property="og:description" content="Plain-English search for the Internet Archive: two AI models plan the searches, the archive answers, and only real results are ranked."><meta property="og:type" content="article">
+<title>Archive Search · Technical breakdown</title>
+<meta name="description" content="Plain-English search for the Internet Archive: a server he built calls two model APIs to draft searches, cleans and runs them live, and ranks only real results.">
+<meta property="og:title" content="Archive Search · Technical breakdown"><meta property="og:description" content="Plain-English search for the Internet Archive: a server he built calls two model APIs to draft searches, cleans and runs them live, and ranks only real results."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Built; live run not observed</div>
+<div class="kind">Technical breakdown · Built; live run not observed</div>
 <h1>Archive Search</h1>
-<p class="sub">A plain-English search for the Internet Archive: two AI models each write precise archive searches, a server runs them live, and the real results are pooled, deduplicated and ranked with a reason for each.</p>
-<div class="by">A builder frustrated with the Internet Archive's own search who specified a tool where two different AI models plan the search and only real, retrieved results are shown.</div>
+<p class="sub">A plain-English search for the Internet Archive: search software whose server calls two model APIs to draft archive searches, cleans and runs those searches live, and pools, deduplicates and ranks the real results with a reason for each.</p>
+<div class="by">A builder frustrated with the Internet Archive's own search who built search software that calls two model APIs inside its planning step and shows only real, retrieved results.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="archive-search.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
-<p class="lede">The Internet Archive holds millions of books, recordings, films and saved web pages, but its search expects exact field syntax. Archive Search lets a person describe what they want in ordinary English. Two AI models, Claude and ChatGPT, each turn the request into precise archive searches; a server runs them against the real archive; and Claude ranks what actually came back. No result is invented by a model: every item shown was returned by the archive.</p>
-<div class="figs"><div><b>2</b><span>AI models planning each search in parallel</span></div><div><b>4 to 7</b><span>precise searches written by each model</span></div><div><b>50</b><span>results requested per search</span></div><div><b>60 → 25</b><span>pooled items ranked down to the best</span></div><div><b>1</b><span>broader retry for a search that finds nothing</span></div><div><b>30</b><span>searches per visitor per hour</span></div></div>
-<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Product owner; problem and design</p></div><div><p class="lbl">Work type</p><p>Applied AI: query planning, live retrieval, ranking</p></div><div><p class="lbl">Maturity</p><p>Built; front end and server in place; a live end-to-end run was not observed for this study</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Failure handling</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<p class="lede">The Internet Archive holds millions of books, recordings, films and saved web pages, but its search expects exact field syntax. Archive Search lets a person describe what they want in ordinary English. His Cloudflare Worker sends the request to two model APIs from different providers for one step: drafting candidate archive searches under his rules. The Worker then sanitizes and filters those drafts, runs them against the live archive, pools what comes back, and calls one model once more only to order that pool, accepting the reply only where it points at real items. No result comes from a model: every item shown was returned by the archive.</p>
+<div class="figs"><div><b>2</b><span>model APIs the Worker calls in parallel to draft searches</span></div><div><b>4 to 7</b><span>draft searches requested from each model call</span></div><div><b>50</b><span>results requested per search</span></div><div><b>60 → 25</b><span>pooled items ranked down to the best</span></div><div><b>1</b><span>broader retry for a search that finds nothing</span></div><div><b>30</b><span>searches per visitor per hour</span></div></div>
+<div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder; problem, architecture and design</p></div><div><p class="lbl">Work type</p><p>Search software: a server that calls model APIs for planning and ranking, around live retrieval</p></div><div><p class="lbl">Maturity</p><p>Built; front end and server in place; a live end-to-end run was not observed for this study</p></div></div><div class="gap"></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Failure handling</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>Archive Search has two front ends over the same archive. The Catalog, the default page at <code>/archive-search/</code>, is a browser-only client with no AI and no server of its own: five ES modules call the Internet Archive's search, full-text and scan services directly. The AI-assisted search at <code>/archive-search/assisted/</code> frames a single-page app on GitHub Pages that posts each request to a Cloudflare Worker (<code>worker/worker.js</code>, 560 lines); the Worker holds both providers' keys, calls both model APIs for draft searches, cleans those drafts and runs them live against the archive, then calls one model to order the pooled results and validates that reply before using it.</p>
+
+<h3>Architecture</h3>
+<p><b>Catalog (no AI).</b> <code>catalog.js</code> drives the page; <code>query.js</code> builds archive query syntax; <code>indexes.js</code> fetches result pages; <code>scans.js</code> searches inside a scanned book; <code>issues.js</code> builds a newspaper-issue calendar. Modules load with a version query for cache-busting, with no build step. Endpoints: the archive's metadata search service for best-match ranking and media-type counts; <code>advancedsearch.php</code> for sorted results and as fallback; the full-text search service for words inside digitized texts; and, per scan, the metadata API, <code>inside.php</code> and the BookReader page map.</p>
+<p><b>AI-assisted.</b> A wrapper page on the main site iframes the GitHub Pages app. The app reports its current filters back with <code>postMessage</code>; the wrapper accepts only messages from the iframe's own window and origin with the expected type, and copies four fields (query, type, years, sort) into its own address, so a search can be bookmarked on the main domain.</p>
+<p><b>Worker contract.</b> One route, <code>POST /search</code>, with a JSON body of query, type, years and sort. The response carries what each model understood, tips, notes, every search run (the query, the full filtered query, sort, which model proposed it, live count, any error, any broadened original, and a link to rerun it on archive.org), full-text links, verified Wayback captures, a count of dropped addresses, the pool size, up to 25 ranked results with reasons and up to 300 unranked extras.</p>
+
+<h3>Stack</h3>
+<p>Plain HTML, CSS and JavaScript with no framework on both front ends. Cloudflare Workers runtime for the server, with an optional Workers KV namespace for rate limits. Two providers' model APIs, one of them in JSON mode, each model named in one constant so it can be swapped. Archive.org advanced search, Wayback availability and image services. Keys are Worker secrets, never in the repository or page.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<p>Each entry is a choice the founder made, the alternative, and what it costs.</p>
+<dl class="decisions">
+<dt>Model calls draft, the archive answers</dt><dd>The Worker uses model output in two steps it controls, drafting searches and ordering a pool, and never takes an item from it. Every result shown has an archive identifier from a live response. The cost is latency: two planning calls, up to 14 archive searches plus reruns, and a ranking call per request.</dd>
+<dt>Two planner calls</dt><dd>The Worker calls both models in parallel with the same rules and settles each call independently, so either can fail without sinking the request. Different models phrase searches differently, widening recall, at the cost of two model calls.</dd>
+<dt>Deterministic cleanup after the model</dt><dd>The Worker never trusts model output as syntax. It strips apostrophes, backticks and percent signs, turns curly quotes straight, removes colons that do not follow one of 23 known field names, drops all quotes when their count is odd, caps searches per kind (14 metadata, 6 Wayback, 6 full text) and allows only five sort values.</dd>
+<dt>Filters in code, not in prompts</dt><dd>The visitor's media type and year range are appended by the Worker, and only when the model's query has no media type or date of its own, so a model cannot drop them.</dd>
+<dt>A no-AI path as the default</dt><dd>The Catalog needs no keys and makes no model calls, and covers what a structured search does well: exact titles, dates, full text and page-level hits. The assisted path is one click away for vague requests. The Catalog was added the same day the AI results turned out to be a sample presented like a complete list.</dd>
+<dt>A clock-hour rate limit</dt><dd>Thirty searches per IP per clock hour, keyed by IP and hour in KV with a 65-minute expiry, or in memory when no KV is bound. KV has no atomic increment, so concurrent bursts can slip slightly past the limit; the in-memory fallback holds only per instance.</dd>
+</dl>
+
+<h3>How the hard part works: from model output to a live query</h3>
+<p>The cleaning and merging stage was run locally for this revision by loading the Worker's own <code>cleanPlan</code>, <code>mergeSearches</code> and <code>applyFilters</code> functions and feeding them a plausible pair of model replies for "Grateful Dead 1977" with Type set to live concerts and Years set to 1950 to 1979. No model or archive call was made.</p>
+<ol class="steps">
+<li><b>Plans arrive.</b> Each model returns JSON with <code>understood</code>, <code>searches</code> and <code>tips</code>. The parser takes the text from the first opening brace to the last closing brace, so stray prose around the JSON does not break it.</li>
+<li><b>Clean.</b> A query <code>title:(rock 'n' roll) AND creator:"Grateful Dead: Live"</code> came out as <code>title:(rock n roll) AND creator:"Grateful Dead Live"</code>: the apostrophes and the colon inside the phrase are gone, the field prefixes kept. A Wayback address <code>https://www.dead.net/</code> became <code>www.dead.net</code>. A full-text search lost its <code>title:</code> prefix, since full text takes plain words. An unknown sort value became best match.</li>
+<li><b>Merge.</b> Both models proposed <code>collection:GratefulDead AND date:[1977-01-01 TO 1977-12-31]</code>. The dedupe key (kind plus normalized query) collapsed them into one search credited to both, so the visitor sees where the models agreed.</li>
+<li><b>Filter.</b> That merged search gained <code>AND mediatype:etree</code> but no year range, because it already had a date; a title-only search gained both media type and <code>year:[1950 TO 1979]</code>.</li>
+<li><b>Run live.</b> Each metadata search requests 50 rows with eight fields, 20-second timeout; failures are recorded with their error. Zero-result searches go to one batched broadening prompt, sent to the first model and to the second if the first fails, and each rewrite runs in place of its original, which is kept for display. Wayback addresses are checked against the availability service and dropped when there is no capture.</li>
+<li><b>Pool and rank.</b> Items are pooled by identifier, scored by how many searches found them, then best position, then downloads. The top 60 go to the ranking model as one line each; the reply is accepted only for indexes that exist, without repeats, up to 25, reasons cut to 200 characters. If ranking fails, the top 25 by the pooling score are shown with a note. The visitor's sort is applied last.</li>
+</ol>
+
+<h3>The Catalog in detail</h3>
+<p><code>buildQuery</code> escapes quotes and backslashes in every field, validates dates as real calendar days with From not after Through, ORs alternate spellings, and prefixes fields with <code>meta_</code> for the full-text index, where it also joins plain multi-word terms with AND because that service otherwise treats them as a phrase, a fix made minutes after launch. Best match tries the ranking service with a 15-second timeout and falls back to sorted advanced search. Each search has its own abort controller and a 30-second limit, and a stale response is discarded. The last 10 pages and 40 counts are cached for five minutes, and a one-row query fills in the other index's count. State lives in the address bar for sharing and back-button use. Page search inside a scan finds the scan's server through the metadata API, accepts it only if its host ends in <code>archive.org</code>, searches the text layer, and maps each hit to the reader's page index so the link opens on the page. The issue calendar pages through one month of a publication 100 records at a time and refuses titles with over 1,000 records.</p>
+
+<h3>Security</h3>
+<ul class="fails">
+<li>The Worker answers only requests whose Origin is on its allowlist and returns 403 otherwise; preflight is cached for a day.</li>
+<li>Requests are trimmed to 500 characters; type, years and sort must be known values.</li>
+<li>Error details go to the Worker's logs with anything shaped like an API key masked; visitors get plain messages. This replaced a first version that showed visitors the raw provider error.</li>
+<li>Both front ends escape archive and model text before inserting it, and fetch archive services without cookies.</li>
+</ul>
+<h3>Failure handling</h3>
+<p>Every model and archive call has a timeout (60 seconds per model call, 20 per archive search, 15 per Wayback check), and each failure is contained to its own step: one planner down, the other carries the request; both down, a plain error; a search that errors is shown with its error; ranking down, results fall back to the pooling order with a note. In the Catalog, the ranking service falls back to sorted search, a search past 30 seconds stops with a link to run the same query on archive.org, and a count for the other index that times out is simply left blank. Appendix A lists each case.</p>
+<h3>Measured numbers</h3>
+<ul class="fails">
+<li><b>Page weight, uncompressed:</b> the Catalog is 62,221 bytes (HTML 12,914, CSS 12,716, five modules 36,591). The AI-assisted app is 16,880 bytes; the Worker is 23,661 bytes.</li>
+<li><b>Tests:</b> neither the repository nor the site folder contains an automated test suite.</li>
+<li><b>Latency:</b> not measured. The code's ceilings are 60 seconds per model call and 20 per archive search on the assisted path, 30 seconds per Catalog search.</li>
+<li><b>Result quality and ranking accuracy:</b> not measured.</li>
+</ul>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>The founder came up with the concept without knowing whether drafts from two model APIs, cleaned by his own code, would make archive searches good enough to be worth running, then set out to build it. Every change below is from November 29, 2026, Eastern time.</p>
+<ul class="fails">
+<li><b>A Worker file unsafe for the dashboard editor.</b> Fix, 14 minutes after the first commit: the default export kept only the request handler, the clock stopped being read at start-up (the current year for "2010 to now" is computed per request), and the file went ASCII-only.</li>
+<li><b>Raw errors in public.</b> To diagnose failing model calls, the page first showed the provider's full error text. Ten minutes later visitors got plain messages instead, and the details moved to the Worker's logs with anything shaped like an API key masked.</li>
+<li><b>Results thrown away.</b> Everything the searches found beyond the ranked 25 was discarded. Fix at 12:44: up to 300 unranked extras behind "Show more".</li>
+<li><b>A sample that read as complete.</b> The heading read "Top 25 of N items found", though each search fetches only 50 rows. Fix that afternoon: the no-AI Catalog with exact dates and complete, paginated results, and the AI heading relabeled as picks from sampled items, linked to the Catalog's results for the same search.</li>
+<li><b>Words read as a phrase.</b> The full-text index treats consecutive plain words as one phrase. Fix a minute after the Catalog's full-text launch: join them with AND. Two minutes later, version stamps on the modules so returning visitors load matching code.</li>
+</ul>
+<p><b>Iteration by time, each pass finer:</b> 10:48, one search box and a ranked top 25; 12:44, every item found, ranked or not; 13:35, a Catalog with exact dates and pages; 13:51, two indexes, counts per media type and passages linked to individual scan pages; 14:59, a search guide beside the filters. December 1 added a social preview image.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>Good archive searches need the archive's own field names, media types, date ranges and synonyms, which most people do not know. Asking an AI model directly is worse, because a model can describe items that do not exist. The constraints: every result must come from a live archive query; API keys must never reach the browser; the service must survive one model being down; and a single visitor must not be able to run up costs.</p>
-
-<h2 id="design">Design and implementation</h2>
-<p>The front end is a single page; a Cloudflare Worker makes every call to Anthropic, OpenAI and the archive, holding the keys as server secrets and answering only requests from the allowed site address.</p>
-<h3>The path of one search</h3>
-<ol class="steps">
-<li><b>Plan twice.</b> The request goes to Claude and ChatGPT in parallel, each asked to return four to seven archive searches as structured data, plus what it understood the request to mean. If one model fails, the search continues with the other and says so; if both fail, the visitor gets a plain error.</li>
-<li><b>Merge and clean.</b> The two lists are merged and duplicate queries removed. Queries are cleaned of characters that break the archive's syntax, and the visitor's type and year choices are added as media-type and year-range filters.</li>
-<li><b>Run live.</b> Every metadata search runs against the archive's search service, requesting 50 rows. A failed search is recorded with its error rather than dropped silently.</li>
-<li><b>Broaden once.</b> Searches that found nothing are sent back, in one batched request, for a single broader rewrite (fewer required terms, synonyms, wildcards), which then runs in their place. If that also fails, the visitor is told.</li>
-<li><b>Check saved web pages.</b> Suggested web addresses are checked against the Wayback Machine and dropped if it has no captures.</li>
-<li><b>Pool and rank.</b> All returned items are pooled and deduplicated; the top 60 go to Claude, which returns the best 25 with a one-line reason each. Full-text searches inside scanned books are offered as links.</li>
-</ol>
-<h3>Design decisions</h3>
-<p><b>Models plan, the archive answers.</b> The models never supply results, only searches; what the visitor sees was retrieved. <b>Two planners.</b> Different models phrase searches differently, which widens coverage; the cost is two AI calls per search. <b>Limits.</b> Thirty searches per visitor per hour, held across server instances when a shared store is configured and in memory otherwise.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
 <p>The search path above was traced through the server's source. A live end-to-end search was not run for this study, because it needs the service's AI keys; no result counts or ranking quality figures are claimed. A recorded example query, with the searches each model wrote, the live counts and the final ranking, is the evidence still to be produced.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>Built, with the front end on the builder's site and the server configured separately. Ranking quality has not been measured. The model names are set in one place and need updating as models change. Without the shared rate-limit store, limits are weaker across server instances.</p>
-
 
 <h2 id="appendix-a">Appendix A · Failure handling</h2>
 <div class="tablewrap"><table class="data"><thead><tr><th>Event</th><th>Behavior</th></tr></thead><tbody>
@@ -53,10 +102,12 @@
 <tr><td>Over the hourly limit</td><td>Message with the minutes until the next search</td></tr>
 <tr><td>Request from another site</td><td>Refused</td></tr>
 </tbody></table></div>
+
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>Behavior was read from the server source and project documentation as of November 29, 2026. No live searches were run.</p>
+<p><b>This revision (December 3, 2026).</b> The repository was read at commit 67f6af2 of November 29, 2026: <code>worker/worker.js</code> (560 lines), <code>index.html</code> (316 lines) and the README. The site's Catalog files were read in full: <code>catalog.js</code> (681 lines), <code>scans.js</code> (182), <code>query.js</code> (131), <code>issues.js</code> (125), <code>indexes.js</code> (95) and the <code>assisted/</code> wrapper; line counts are from <code>wc</code>. The cleaning example ran the Worker's own constant tables and its <code>cleanPlan</code>, <code>mergeSearches</code> and <code>applyFilters</code> functions, copied unchanged, in Node.js 22 on two hand-written model replies; nothing called a model or the archive.</p>
 
 </main>
-<footer>Archive Search · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>Archive Search · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>

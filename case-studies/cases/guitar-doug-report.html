@@ -1,36 +1,81 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Guitar Doug Report · Technical case study</title>
+<title>The Guitar Doug Report · Technical breakdown</title>
 <meta name="description" content="A Seattle club-music publication run from a written, dated list of real rooms, with a rule that gives small venues equal space.">
-<meta property="og:title" content="The Guitar Doug Report · Technical case study"><meta property="og:description" content="A Seattle club-music publication run from a written, dated list of real rooms, with a rule that gives small venues equal space."><meta property="og:type" content="article">
+<meta property="og:title" content="The Guitar Doug Report · Technical breakdown"><meta property="og:description" content="A Seattle club-music publication run from a written, dated list of real rooms, with a rule that gives small venues equal space."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css"></head><body class="case">
-<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Case Studies</a></span><span><a href="../index.html#cases">Case studies</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
+<nav class="site"><span><a href="/" class="home">douggarceau.com</a><a href="../index.html">Technical Breakdowns</a></span><span><a href="../index.html#cases">Technical breakdowns</a><a href="../projects.html">Project index</a><a href="../samples.html">Work samples</a></span></nav>
 <header class="mast"><div class="in">
-<div class="kind">Technical case study · Running daily</div>
+<div class="kind">Technical breakdown · Running daily</div>
 <h1>The Guitar Doug Report</h1>
 <p class="sub">A Seattle club-music publication whose beat is defined by a ranked list of real rooms, and whose newest rule makes small venues and dive bars share the page with the big halls.</p>
-<div class="by">A former Seattle music columnist who turned his knowledge of the city's rooms into a written source list and coverage rules that scheduled AI runs apply.</div>
+<div class="by">A former Seattle music columnist who turned his knowledge of the city's rooms into a written source list and coverage rules that scheduled story jobs apply.</div>
 <div class="by2">By Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026 · <a class="dl" href="guitar-doug-report.pdf">Download PDF</a> · <button class="share" type="button" data-share>Copy link</button></div>
 </div></header>
 <main>
-<p class="lede">The Guitar Doug Report covers one thing: Seattle's club and music-venue scene, rock, punk and rockabilly first. Its editorial knowledge lives in a written source list that ranks real rooms by neighborhood, notes which ones have closed or stopped booking bands, and is re-checked by date. Scheduled AI runs report from it daily; a filter built into the page keeps off-beat items from ever reaching readers.</p>
+<p class="lede">The Guitar Doug Report covers one thing: Seattle's club and music-venue scene, rock, punk and rockabilly first. Its editorial knowledge lives in a written source list that ranks real rooms by neighborhood, notes which ones have closed or stopped booking bands, and is re-checked by date. Scheduled story jobs report from it daily; a filter built into the page keeps off-beat items from ever reaching readers.</p>
 <div class="figs"><div><b>30</b><span>new stories, Nov 3 to Dec 2, 2026</span></div><div><b>21</b><span>first published by scheduled runs</span></div><div><b>16</b><span>days with a scheduled run (from Nov 16)</span></div><div><b>15</b><span>rooms on the ranked main venue list</span></div><div><b>3</b><span>stories per big-room story under the new rule</span></div><div><b>1</b><span>in-page filter that hides off-beat items</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Founder and editor; former Seattle rock columnist</p></div><div><p class="lbl">Work type</p><p>Beat-specific editorial automation</p></div><div><p class="lbl">Maturity</p><p>Running daily; new venue rule first applied Dec 3, 2026</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · How the source list is organized</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#design">Architecture and engineering</a></li><li><a href="#trial-and-error">Trial and error</a></li><li><a href="#problem">Problem and constraints</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · How the source list is organized</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+
+<h2 id="design">Architecture and engineering</h2>
+<p>The Guitar Doug Report runs on the shared static stack: a 591 KB index.html carrying the live stories as a JSON array, ten JSON data files, the shared template, and one GitHub Actions workflow that builds share pages (see <a href="shared-news-code.html">shared publishing code</a> and <a href="news-network.html">the news network</a>). What is specific is how editorial policy is enforced. The rules live in a 26,323-byte rules file that the morning story job works from, and the page enforces the same rules again in the reader's browser: the first script in the page wraps the browser's fetch function and filters the headline and calendar data before any other code sees it. A second repository mirrors the site every 15 minutes under its own masthead.</p>
+
+<h3>Architecture</h3>
+<ul>
+<li><b>Writers.</b> A 7:44 a.m. Eastern daily update, capped at 10 web searches and 13 page fetches, and the network's 9:37 a.m. shared national run. The rules file has 17 sections (club news sources, one band story a day, This Weekend, band links, photos, voice, venue and owner news, the big room, small room and dive bar rule, current news only, a daily scene sweep and hard rules) and states that it overrides older routine prompts.</li>
+<li><b>Data.</b> On December 3: 6 live stories, all music; data/cal.json with 77 events; 13 headline items; data/weekend.json with 5 venue notes keyed by date and venue; data/network.json with 44 bands (name, genre, circle, priority, site); data/venue_survey.json covering 24 venues, 1,612 shows and 162 acts; and data/kexp_sonic_reducer.json, built from the KEXP plays API for the station's Saturday-night local-music program: 99 of its 100 shows from January 4, 2025 to November 28, 2026, 5,725 plays, 3,135 artists, 407 of them marked local (Seattle or Pacific Northwest), some on unverified knowledge, so the file is a source list: a band joins the network only after a verified current Seattle-area bill.</li>
+<li><b>Records.</b> Besides the shared fields, a Seattle story carries a <code>links</code> map from each band named to its own site (all 6 did on December 3) and, where used, a <code>photo</code> object with source, alt text, credit, license, license address and the page it came from (4 of 6).</li>
+<li><b>Mirror.</b> The guitardougreport repository's mirror.yml runs every 15 minutes: it checks out the main site, runs tools/patch.py to swap in its masthead, and deploys with GitHub's Pages actions.</li>
+</ul>
+
+<h3>Stack</h3>
+<p>HTML, CSS and vanilla JavaScript on the shared template, with Seattle's <code>T27</code> configuration (America/Los_Angeles time zone, its own kicker and sister links). The share workflow uses the runner's Python with Pillow and DejaVu fonts, and adds a Seattle-only word list, tools/banned_extra.json, to the shared banned-words pass. The mirror uses actions/configure-pages@v5, actions/upload-pages-artifact@v3 and actions/deploy-pages@v4. Custom domain theguitardougreport.com.</p>
+
+<h3>Key engineering decisions and trade-offs</h3>
+<dl class="decisions">
+<dt>Policy in two places</dt><dd>The rules file tells the research run what to write; the page enforces the subject rules again at load. A run that follows an older prompt, or a shared run written for all five sites, cannot put a technology or dance-music item in front of a Seattle reader. The cost: a rule change has to land in both places, and a story that breaks the page's rule silently disappears.</dd>
+<dt>Filter at fetch, not at render</dt><dd>Wrapping window.fetch lets one small script filter data/headlines.json and data/cal.json for every component of the shared template without changing the template. Each matching response is parsed, filtered and returned as a new Response; if the body is not valid JSON the original response passes through. The cost is a global patch that any later fetch-dependent code inherits.</dd>
+<dt>Allowlist plus blocklists</dt><dd>Calendar rows pass only if their genre is on a 33-genre music allowlist (live, rock, punk, metal, rockabilly, burlesque and others) and not on a dance-genre list; text and sources are checked against technology and dance-music patterns. Stories pass only with topic music or burlesque. The dance-music lists were added December 2, after DJ listings reached the calendar. An allowlist fails closed: a new genre label is hidden until someone adds it.</dd>
+<dt>Compute This Weekend in the browser</dt><dd>The This Weekend box reads the calendar and data/weekend.json at load, picks the coming Friday and Saturday, ranks venues by a fixed priority list from the rules file and shows up to three per night with any note joined on date and venue. Nothing has to be rebuilt each week; the cost is that the box is only as current as the calendar.</dd>
+<dt>Datasets as editorial inputs</dt><dd>The band network, venue survey and KEXP list are not shown as tables; they steer coverage. The page puts network bands' shows first on each day of the Music and Calendar pages, and the rules file directs story choices from the same lists.</dd>
+<dt>Mirror refuses to guess</dt><dd>patch.py replaces the masthead image with a pattern match and exits with "mirror not published" unless it finds exactly one match. If the main site's markup changes, the mirror stops instead of publishing a page with the wrong masthead. It also removes the custom-domain file when no mirror domain is set, and strips repository metadata before upload.</dd>
+</dl>
+
+<h3>How the hard part works: one story through the filter</h3>
+<ol class="steps">
+<li><b>The rule.</b> On December 3 the rules file gained "big room, small room, dive bar": every story about a big venue runs with two companions the same day, one about a smaller room and one about a local dive bar, each with a current, verified hook.</li>
+<li><b>The stories.</b> That day two records were added beside the Whitechapel story at Showbox SoDo: <code>the-heels-hex-city-dec-4</code>, a show at Slim's Last Chance, and a holiday toy drive at the Mecca Cafe, first filed with topic "nightlife".</li>
+<li><b>Load.</b> The filter script runs before any other script. Once <code>STORIES</code> is defined, the page removes every record that fails the filter's story test: topic must be music or burlesque, the slug must not start with <code>tech-</code>, and no title, dek, slug or source may match the dance-music patterns. The Mecca record failed on topic and never rendered.</li>
+<li><b>Headlines.</b> When the template fetched data/headlines.json, the wrapper dropped any item tied to a story that was not kept, so the headline could not point to a missing story.</li>
+<li><b>Fix.</b> The record was refiled as music the same day and the rules file gained a line saying why: the site drops every other topic, so a dive-bar story filed as nightlife never shows. The record now carries <code>until</code> December 20.</li>
+</ol>
+
+<h3>Failure handling and measured numbers</h3>
+<ul class="fails">
+<li>A filter that cannot parse a response returns the original, so a data error degrades to unfiltered data, not a blank page.</li>
+<li>The mirror publishes nothing unless its patch applies exactly once.</li>
+<li>The Tech tab is hidden by a loop that retries every quarter second for ten seconds, until the template's menu exists.</li>
+</ul>
+<p>Measured from the repository: 30 new stories in the 30 days from November 3 (21 from scheduled runs, which resumed November 16); 47 share pages on December 3. Reader traffic was not measured.</p>
+
+<h2 id="trial-and-error">Trial and error</h2>
+<p>Doug Garceau came up with the idea of a Seattle club and band paper produced by scheduled publishing software without knowing whether it would even work, then set out to build it. The repository's history shows what tripped it up and what changed each time.</p>
+<ul class="fails">
+<li><b>Tabs that felt stuck (October 30, 2026).</b> Symptom: switching tabs lagged. Problem: the side margin boxes multiplied into the hundreds. Fix: a change that stopped the duplication.</li>
+<li><b>Dance music on a rock site (December 2).</b> Symptom: DJ and electronic dance listings in the calendar and headlines. Fix: the listings and one dance-music source were removed, and the in-page filter gained its dance-music patterns, source list and genre list.</li>
+<li><b>Duplicate rows (December 2).</b> Symptom: calendar rows listed twice and headline date groups with nothing under them. Fix: duplicates dropped, empty dates hidden.</li>
+<li><b>A look tried and dropped (December 2).</b> A black-and-orange theme with new masthead lettering went up and came down the same day; the site went back to the previous day's colors, and a second restyle was reverted.</li>
+<li><b>A story that never showed (December 3).</b> Symptom: the Mecca Cafe toy-drive story was live in the data but not on the page. Problem: it was filed as "nightlife", and the filter keeps only music and burlesque. Fix: refiled, and the rule written into the rules file.</li>
+</ul>
+<p><b>Getting more granular, pass by pass.</b> Nov 20: a tighter margin event filter, with comedy, jazz and tribute shows out and local club rock, metal and punk first. Nov 21: a Music page with date, area, genre and search filters. Dec 2, over the day: a club news source list of 5 priority venues and 10 more, then a neighborhood field on every venue, then small rooms by neighborhood, then a band network whose shows are listed first, then a venue survey and a top 20 of priority bands, then the KEXP artist list. Dec 3: the big room, small room and dive bar rule.</p>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>Seattle music coverage gravitates to the largest halls, and generic event feeds are full of DJ nights, tribute acts and venues that closed years ago. The publication needed a beat narrow enough to be useful and a way to keep automated reporting inside it: club and venue news only; no electronic dance music, technology, business, politics or sports; venues confirmed open and booking the right kind of music before anything is listed.</p>
 
-<h2 id="design">Design and implementation</h2>
-<h3>Worked example: big room, small room, dive bar</h3>
-<p>The site already carried a story on Whitechapel's anniversary tour at Showbox SoDo, one of the large halls named in the rule. On December 3 a builder-directed session applied the new rule for the first time. It added a story on The Heels, a Seattle garage-punk band playing Slim's Last Chance, the first room on the priority list, with the show's listing and the bands' own pages as sources; and a story on the Mecca Cafe's holiday toy drive, a dive bar from the list, sourced to the organizer's page. A follow-up change filed the Mecca story under music so the page's own filter would show it.</p>
-<p>That last step shows the filter at work. A script at the very top of the page hides anything outside the beat (technology, DJ and dance-music items) even if it reaches the data files. The toy-drive story was first filed under a topic the filter hides; refiling it under music made it visible.</p>
-<h3>Daily runs</h3>
-<p>Scheduled runs read the rules file first, check the priority venues in order, confirm each show on the venue's own page or a show listing, and write stories as structured records with sources. They publish under the publication's name, and the share pages rebuild so each story previews as itself when posted.</p>
-
 <h2 id="evidence">Evidence and evaluation</h2>
-<p>Scheduled story runs resumed on November 16, 2026 and ran on 16 days of the 30-day window from November 3. Of 30 new stories in the window, 21 were first published by scheduled runs and 9 by builder-directed sessions, which made changes on 8 days. The big-room rule was applied once, by a builder-directed session, on the day it was written.</p>
+<p>Scheduled story runs resumed on November 16, 2026 and ran on 16 days of the 30-day window from November 3. Of 30 new stories in the window, 21 were first published by scheduled runs and 9 by his own editing sessions, which made changes on 8 days. The big-room rule was applied once, by one of his own editing sessions, on the day it was written.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>Whether scheduled runs apply the big-room rule on their own had not been observed when this study was written. Venue details carry check dates and go stale; several rooms are marked "check before listing." Rejected candidates are not logged. There are no readership figures.</p>
@@ -47,8 +92,8 @@
 </ul>
 <h2 id="appendix-b">Appendix B · Methods</h2>
 <p>Counts come from the repository's commit history for November 3 to December 2, 2026, Eastern time. The worked example was traced through the December 3 commits and the published story records.</p>
-
+<p>For the architecture section (revised December 3, 2026), the main repository was read at its 10:18 UTC commit that day, together with the mirror repository's workflow and patch script. The filter was read from the page's first script; the genre allowlist was counted from its pattern. Dataset sizes come from loading each data file; the KEXP figures are the totals the file records. The worked example was traced through the two December 3 commits and the story record before and after the refile. The trial-and-error section was taken from the dates and messages of every commit in the repository's public history (October 17 to December 3, 2026) and from the diffs of the commits it names; no commit is identified by hash. </p>
 </main>
-<footer>The Guitar Doug Report · Technical case study · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
+<footer>The Guitar Doug Report · Technical breakdown · Doug Garceau · Island News Media Productions LLC · Revision of December 3, 2026</footer>
 <script>{const b=document.querySelector('[data-share]');b&&b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied'},()=>{b.textContent=location.href})})}</script>
 </body></html>
