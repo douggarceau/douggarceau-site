@@ -83,7 +83,7 @@
 <p>A buyer looking for a specific item, a Ludwig drum set, say, has to repeat the search in each regional market, and existing aggregators either scrape the site or show stale copies. The constraints: no scraping and no requests to the classifieds site at all, only a licensed search API; respect the API plan's terms, which on the current plan forbid storing results; a hard daily spending cap; and honest labeling of partial results, estimated distances and price comparisons.</p>
 
 <h2 id="evidence">Evidence and evaluation</h2>
-<p>Both automated test files ran for this study and all 10 tests passed: query building, filtering, product-type identification, comparables that exclude the listing itself, risk-phrase handling, distance fallbacks and watchlist changes during failures. A runtime check against Cloudflare's local worker engine with a simulated search index exists but needs the full toolchain and was not run here. Live search results were not exercised, because they require the provider's API key.</p>
+<p>In the previous revision both automated test files ran and passed (5 unit tests plus a 25-assertion check script), covering query building, filtering, product-type identification, comparables that exclude the listing itself, risk-phrase handling, distance fallbacks and watchlist changes during failures. A runtime check against Cloudflare's local worker engine with a simulated search index exists but needs the full toolchain and was not run here. Live search results were not exercised, because they require the provider's API key.</p>
 
 <h2 id="status">Current status and limitations</h2>
 <p>Search-only mode: results are shown and never kept, so the 30-minute cache, asking-price history, watchlists and alerts stay off until the provider grants storage rights in writing. Coverage depends on what the index has crawled. Distances are straight-line. A cold national search can use most of a day's 30 calls.</p>
@@ -97,7 +97,7 @@
 </tbody></table></div>
 
 <h2 id="appendix-b">Appendix B · Methods</h2>
-<p>The two unit-test files were run with Node 22 on December 3, 2026. The worked example follows the query path through the back end's source; the request counts for New England and national searches are those recorded in the project's documentation.</p>
+<p>The two test files were run with Node 22 in the previous revision. The worked example follows the query path through the back end's source; the request counts for New England and national searches are those recorded in the project's documentation.</p>
 <p><b>This revision (December 3, 2026).</b> The back end's repository is private and was not available for this revision. The public front end was read in full: <code>finder/index.html</code> (31,212 bytes), <code>buyer-tools.js</code> (7,985 bytes) and <code>sites.json</code> (412 records, counted with Python: all 50 states and DC, 13 markets in New England). The API contract, link checks, security policy, coverage map and shortlist are described from that code. Back-end behavior (the query length limit, page size, daily cap, cache, cross-post rule and test results) is carried from the previous revision, which read the back end's source and documentation, and was not re-verified here.</p>
 
 </main>
