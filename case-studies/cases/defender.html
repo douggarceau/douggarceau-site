@@ -17,16 +17,10 @@
 <p class="lede">Defender, released in arcades in 1981, is a fast side-scrolling shooter: fly over a planet, protect the people on the ground from abducting aliens, and use a radar scanner to see the whole world at once. This recreation rebuilds it from scratch as a single web page, with the scanner, the enemy waves, smart bombs, hyperspace and a high-score table, and it plays on an arcade control panel as well as a keyboard.</p>
 <div class="figs"><div><b>1</b><span>self-contained web page, no libraries</span></div><div><b>6</b><span>enemy types with their own behaviors</span></div><div><b>3</b><span>input methods: keyboard, touch, gamepad</span></div><div><b>10</b><span>control-panel functions mapped</span></div><div><b>0</b><span>script errors in the observed run</span></div><div><b>1981</b><span>the arcade original it recreates</span></div></div>
 <div class="gap"></div><div class="role"><div><p class="lbl">Role</p><p>Builder and director; game design fidelity and controls</p></div><div><p class="lbl">Work type</p><p>Browser game: rendering, game loop, input, audio</p></div><div><p class="lbl">Maturity</p><p>Runs in the browser; observed playing for this study</p></div></div><div class="gap"></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#contribution">The builder's contribution</a></li><li><a href="#ai">AI assistance</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Controls</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#problem">Problem and constraints</a></li><li><a href="#design">Design and implementation</a></li><li><a href="#evidence">Evidence and evaluation</a></li><li><a href="#status">Current status and limitations</a></li><li><a href="#appendix-a">Appendix A · Controls</a></li><li><a href="#appendix-b">Appendix B · Methods</a></li></ol></nav>
 
 <h2 id="problem">Problem and constraints</h2>
 <p>The goal was a portfolio piece that proves game-building ability on a well-known, unforgiving target: anyone who played the original notices when the feel is wrong. The constraints: no game engine or libraries, everything in one page; smooth motion on ordinary hardware; and controls that work with the arcade hardware the builder owns, a joystick and button panel bought for the purpose.</p>
-
-<h2 id="contribution">The builder's contribution</h2>
-<p>The builder chose the game and judged its fidelity against the original's feel: the enemy roster, the scanner, the abduction mechanic, the controls and the high-score screen. He also directed the mapping to a real control panel.</p>
-
-<h2 id="ai">AI assistance</h2>
-<p>The game code was written with AI coding tools to the builder's direction and review. The record does not separate line-level authorship.</p>
 
 <h2 id="design">Design and implementation</h2>
 <p>The game is one HTML page that draws to a canvas, updates and redraws every frame with the browser's animation timer, makes its sounds with the Web Audio interface, and keeps its high scores in the browser's local storage.</p>
