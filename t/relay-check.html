@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Check</title>
-<pre id="o">running</pre>
-<script>
-(async()=>{const o=document.getElementById('o');const out=[];
-for (const u of ['https://amadeus-helper.douggarceau.workers.dev']){
- try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:'In one short sentence, what is a paradiddle?'}]})});
- out.push(u+' '+r.status+' '+(await r.text()).slice(0,300));}catch(e){out.push(u+' ERR '+e)}}
-o.textContent=out.join('\n');})();
-</script>
