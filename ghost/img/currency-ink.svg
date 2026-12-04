@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="currency-ink" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0" y="0" width="100%" height="100%">
+    <!-- Fit the screen-sampled paper, title and dense green seal. -->
+    <feColorMatrix in="SourceGraphic" result="engraving" type="matrix" values="
+      1.0144191 -0.1727566 0 0 0.1200479
+      -0.6832705 1.5726692 0 0 0.1087822
+      -0.4146506 0.4146506 0.9462902 0 0.0919186
+      0 0 0 1 0"/>
+    <!-- The two serials use a lighter green overprint in the reference. -->
+    <feColorMatrix in="SourceGraphic" result="serial" type="matrix" values="
+      0.8445994 0.0022769 0 0 0.1185115
+      -0.8325032 1.7264836 0 0 0.1074321
+      -0.5533981 0.5533981 0.9514563 0 0.0907291
+      0 0 0 1 0"/>
+    <feFlood x=".129" y=".348" width=".213" height=".08" result="leftSerial"/>
+    <feFlood x=".658" y=".348" width=".215" height=".08" result="rightSerial"/>
+    <feComposite in="leftSerial" in2="rightSerial" operator="over" result="serialWindows"/>
+    <feComposite in="serial" in2="serialWindows" operator="in" result="overprint"/>
+    <feMerge><feMergeNode in="engraving"/><feMergeNode in="overprint"/></feMerge>
+  </filter>
+</svg>

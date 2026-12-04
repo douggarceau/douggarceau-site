@@ -11,16 +11,19 @@
    leaving the shared layout, visibility, and interaction rules in place. */
 @layer ghostCurrency {
   :root {
-    --note-stock: #e8e8cf;
-    --note-paper: #f5f3dc;
-    --note-light: #fbfaec;
-    --note-wash: #e3e8cf;
-    --note-ink: #28291e;
-    --note-muted: #535947;
-    --note-edging: #737963;
-    --note-rule: #b5b99e;
-    --note-green: #17633c;
-    --note-deep: #203d2c;
+    --note-stock: #ececcc;
+    --note-paper: #ececcc;
+    --note-light: #f3f3cf;
+    --note-wash: #e6e7c8;
+    --note-ink: #25261d;
+    --note-muted: #50544b;
+    --note-edging: #717666;
+    --note-rule: #b7bba6;
+    --note-green: #20753e;
+    --note-deep: #20763f;
+    --note-seal: #159e55;
+    --note-serial-print: #46a261;
+    --note-serial-text: #327345;
     --note-loss: #783f32;
     --note-heading: "Old Standard TT", Georgia, "Times New Roman", serif;
     --note-copy: "PT Serif", Georgia, serif;
@@ -53,7 +56,7 @@
      previous skin drew a blue-gray vignette over all text and images. */
   html::after { content: none !important; }
   body::before { background: var(--note-stock) !important; }
-  ::selection { background: #c6d8b5; color: var(--note-ink); }
+  ::selection { background: var(--note-rule); color: var(--note-ink); }
   .skip27 {
     background: var(--note-deep) !important;
     color: var(--note-light) !important;
@@ -64,7 +67,7 @@
     font-family: var(--note-copy) !important;
   }
   .clsbar, .clsbar.top {
-    background: var(--note-deep) !important;
+    background: var(--note-ink) !important;
     border-block: 1px solid var(--note-muted) !important;
     color: var(--note-light) !important;
   }
@@ -73,11 +76,11 @@
     -webkit-text-fill-color: currentColor !important;
   }
   .clsbar :is(#twTime, #twTemp, #twDate, #issueBar) {
-    color: #e2eccd !important;
+    color: var(--note-serial-print) !important;
     font-family: var(--note-serial) !important;
     font-weight: 400 !important;
   }
-  .clsbar .rec i { background: #9dc19d !important; box-shadow: none !important; }
+  .clsbar .rec i { background: var(--note-seal) !important; box-shadow: none !important; }
   .clsbar .rec i::after { content: none !important; }
   .clsbar .upd27 { font-family: var(--note-serial) !important; font-weight: 400 !important; }
   header.mast a { color: var(--note-ink) !important; }
@@ -165,7 +168,7 @@
     background: var(--note-paper) !important;
     border: 3px double var(--note-edging) !important;
     color: var(--note-ink) !important;
-    box-shadow: 0 5px 18px #26372926 !important;
+    box-shadow: 0 5px 18px #25261d26 !important;
   }
   :is(#srPop, #shrPop, #sisPop, #subBox) :is(b, label, a, p, span, .none) {
     color: var(--note-ink) !important;
@@ -179,7 +182,7 @@
   :is(#srPop, #shrPop, #sisPop) a:is(:hover, .on, :focus-visible) {
     background: var(--note-wash) !important;
   }
-  #srPop a span { font-family: var(--note-serial) !important; color: var(--note-green) !important; }
+  #srPop a span { font-family: var(--note-serial) !important; color: var(--note-serial-text) !important; }
   #subBox :is(#sbGo, .sb-tabs button.on) {
     color: var(--note-light) !important;
     background: var(--note-deep) !important;
@@ -187,10 +190,10 @@
   }
   #nbQ::-webkit-search-cancel-button { filter: none !important; }
   #nav #nbSearch input {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2317633C' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2320753E' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") !important;
   }
   #whatsOn .wo-s {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m0 0 5 6 5-6z' fill='%2317633C'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m0 0 5 6 5-6z' fill='%2320753E'/%3E%3C/svg%3E") !important;
   }
   select option:checked { background-color: var(--note-wash) !important; color: var(--note-ink) !important; }
   :is(#nav, #music27, #whatsOn, #subBox) ::placeholder {
@@ -229,9 +232,9 @@
     height: auto !important;
     aspect-ratio: 160 / 62 !important;
     border: 0 !important;
-    background: url("../img/currency-flourish.svg") top left / contain no-repeat !important;
+    background: url("../img/currency-flourish.svg?v=2") top left / contain no-repeat !important;
     pointer-events: none !important;
-    opacity: .88 !important;
+    opacity: 1 !important;
     transform: none !important;
     box-shadow: none !important;
   }
@@ -247,7 +250,7 @@
     padding-inline: clamp(23px, 4vw, 46px) !important;
     align-items: flex-start !important;
     text-align: left !important;
-    background: url("../img/currency-rule.svg") left bottom 5px / 112px 8px repeat-x, var(--note-light) !important;
+    background: url("../img/currency-rule.svg?v=2") left bottom 5px / 112px 8px repeat-x, var(--note-light) !important;
   }
   #hero27 .ht { text-wrap: balance; }
   #coverSlot .cvr {
@@ -321,7 +324,7 @@
     font-family: var(--note-serial) !important;
     font-weight: 400 !important;
     font-variant-numeric: lining-nums tabular-nums !important;
-    color: var(--note-green) !important;
+    color: var(--note-serial-text) !important;
     -webkit-text-fill-color: currentColor !important;
     letter-spacing: .035em !important;
   }
@@ -330,11 +333,16 @@
     letter-spacing: .005em !important;
     white-space: nowrap;
   }
+  /* At this width the quote face reaches 24px, allowing the lighter
+     green sampled from the serial's printed strokes. */
+  @media (min-width: 1455px) {
+    #rails27 .gq .gp { color: #3f965b !important; }
+  }
   #rails27 .gq .gc.dn, .reader .lg.neg b { color: var(--note-loss) !important; }
   #rails27 .c::before { color: var(--note-muted) !important; }
   #rails27 a.t27ev {
-    background: url("../img/currency-rule.svg") left bottom 3px / 94px 6px repeat-x,
-        url("../img/currency-flourish.svg") left 3px top 2px / 42px auto no-repeat,
+    background: url("../img/currency-rule.svg?v=2") left bottom 3px / 94px 6px repeat-x,
+        url("../img/currency-flourish.svg?v=2") left 3px top 2px / 42px auto no-repeat,
         var(--note-paper) !important;
     border: 3px double var(--note-edging) !important;
     border-radius: 1px !important;
@@ -399,21 +407,21 @@
   #whatsOn .wo-d summary::after { border-color: var(--note-green) !important; }
   #whatsOn :is(.wo-d summary span, .wo-hr, .wo-day) {
     font: 400 14px/1.3 var(--note-serial) !important;
-    color: var(--note-green) !important;
+    color: var(--note-serial-text) !important;
     -webkit-text-fill-color: currentColor !important;
     border-color: var(--note-rule) !important;
   }
   #whatsOn .wo-n b { font-family: var(--note-heading) !important; }
   #hlBox .hlt small, #whatsOn .wo-lb { color: var(--note-muted) !important; }
   footer.site-footer {
-    background: url("../img/currency-rule.svg") top repeat-x var(--note-stock) !important;
+    background: url("../img/currency-rule.svg?v=2") top repeat-x var(--note-stock) !important;
     background-size: 112px 8px !important;
     border-top: 0 !important;
     padding-top: 17px !important;
   }
   .w > h1 { font: 700 clamp(32px, 5vw, 48px)/1.1 var(--note-heading) !important; }
   .w > h2[id] {
-    background: url("../img/currency-flourish.svg") right top 3px / 54px auto no-repeat !important;
+    background: url("../img/currency-flourish.svg?v=2") right top 3px / 54px auto no-repeat !important;
     padding-right: 58px;
     font-family: var(--note-caps) !important;
     border-top: 3px double var(--note-edging) !important;
@@ -476,11 +484,11 @@
     object-fit: contain !important;
     margin: 0 !important;
     border-radius: 0 !important;
-    filter: none !important;
+    filter: url("../img/currency-ink.svg#currency-ink") !important;
     box-shadow: none !important;
   }
   header.mast .currency-nameplate a:focus-visible {
-    outline: 2px solid #175a39 !important;
+    outline: 2px solid var(--note-green) !important;
     outline-offset: 3px !important;
   }
   .sec27 header.mast .currency-nameplate { width: min(100%, 414px) !important; }
@@ -494,6 +502,8 @@
          #news27, #music27, article.reader)::after {
     width: clamp(60px, 7.2vw, 104px) !important;
     aspect-ratio: 370 / 218 !important;
-    background-image: url("../img/engraved-corner.webp") !important;
+    background: var(--note-ink) !important;
+    -webkit-mask: url("../img/engraved-corner.webp") top left / contain no-repeat;
+    mask: url("../img/engraved-corner.webp") top left / contain no-repeat;
   }
 }
