@@ -403,7 +403,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 960px) {
-  .cover { grid-template-columns: 1fr; }
+  .cover { grid-template-columns: minmax(0, 1fr); }
   .cover-stage { position: static; max-width: 34rem; margin: 0 auto; width: 100%; }
   .dossier-grid { grid-template-columns: 1fr; }
   .trade-card { position: static; }
@@ -427,3 +427,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
   .box { transform: none; }
   .box-side { display: none; }
 }
+
+/* long edition names must not widen the page on small screens */
+select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.instructions, .cover > * { min-width: 0; }
