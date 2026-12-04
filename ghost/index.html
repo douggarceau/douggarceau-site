@@ -372,7 +372,7 @@ const css=document.createElement('style');css.textContent='#rails27 a.gq .gp{dis
 const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 let btc=null;
 async function pull(){try{const r=await fetch('https://api.exchange.coinbase.com/products/BTC-USD/stats',{cache:'no-store'});const d=await r.json();const l=+d.last,o=+d.open;if(l>0)btc={l,o}}catch(_){}paint()}
-function paint(){const e=document.getElementById('gBtc');if(!e||!btc)return;const ch=(btc.l-btc.o)/btc.o*100;e.querySelector('.gp').textContent=fmt(btc.l);const c=e.querySelector('.gc');c.textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'% in 24 hours';c.className='gc '+(ch>=0?'up':'dn')}
+function paint(){const e=document.getElementById('gBtc');if(!e||!btc)return;const ch=(btc.l-btc.o)/btc.o*100;e.querySelector('.gp').textContent=fmt(btc.l);const c=e.querySelector('.gc');c.textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'% 24h';c.className='gc '+(ch>=0?'up':'dn')}
 function card(id,href,label,inner,foot){const a=document.createElement('a');a.id=id;a.className='t27ev gq';a.href=href;a.target='_blank';a.rel='noopener';a.innerHTML='<span class="w">'+label+'</span>'+inner+'<span class="f"><span class="v">'+foot+'</span><span class="g">Open →</span></span>';return a}
 let nv=null,nvd=null;
 async function pullN(){try{const r=await fetch('https://scanner.tradingview.com/symbol?symbol=NASDAQ%3ANVDA&fields=close,change&no_404=true',{cache:'no-store'});const d=await r.json();if(d.close>0)nvd=d}catch(_){}paintN()}
