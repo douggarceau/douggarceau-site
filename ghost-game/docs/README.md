@@ -3,7 +3,9 @@
 Live address: https://douggarceau.com/ghost-game/
 Status: **Phase One, visual prototype.** Every player, price, company, club and AI result on the page is sample data.
 
-This folder is a separate product from the Ghost Wealth Systems news site at `/ghost/`. Nothing in this folder reads from or writes to `/ghost/`, and nothing outside `/ghost-game/` was changed to build it.
+On 2026-12-04, at Doug's request, a product box for the game was also added to the douggarceau.com homepage (`/index.html`, section `#ghost-game`, plus one link in its Projects menu). That is the only change outside this folder.
+
+This folder is a separate product from the Ghost Wealth Systems news site at `/ghost/`. Nothing in this folder reads from or writes to `/ghost/`, and nothing in `/ghost/` was changed.
 
 ## What is built (Phase One)
 - Vintage board-game box lid, drawn in HTML and CSS with real type (no generated pictures).
@@ -17,6 +19,7 @@ This folder is a separate product from the Ghost Wealth Systems news site at `/g
 - My Real Portfolio entrance with its privacy rules and a disabled lot form.
 - Sample private club: standings with comparable-period column, sharing consent, threaded discussion with sentiment labels and a clearly marked AI comment.
 - Sample AI research record including losing picks, AI portfolio vs players vs S&P 500 benchmark.
+- The Order of the Ledger: the game's story (a fictional secret society), sealed destiny envelope with fortune milestones, ranks from Initiate to Patriarch, favor chips, sealed thesis card, sample Conclave roll, the Laws of the Order, and the Summons: a face-down twist card the player must draw before trading. Cards are fortunes or calamities and change the sample stock board.
 - Share section: 1200 x 630 share picture, Facebook share link, device share, copy link, copy promotional message, full Open Graph and Twitter tags.
 
 ## What is not built yet

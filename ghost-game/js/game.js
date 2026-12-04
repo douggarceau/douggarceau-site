@@ -217,7 +217,8 @@
     }
   }
 
-  function renderAll(kind) { renderBoard(kind); renderHoldings(kind); if (kind === 'stocks') renderTradeCard(); }
+  function renderAll(kind) { renderBoard(kind); renderHoldings(kind); if (kind === 'stocks') { renderTradeCard(); if (destinyReady) updateDestiny(); } }
+  var destinyReady = false;
 
   /* ---------- the trade card on the dossier ---------- */
   var tcQty = $('[data-tc-qty]');
@@ -250,6 +251,7 @@
     'HLTX.SMP': { kind: 'stocks', name: 'Harbor Light Therapeutics', price: 1485, prev: 1423 }
   };
   function openTicket(side, ticker, presetQty) {
+    if (orderBlocks()) return;
     var kind = /^(LHC|MRN|FRY)\./.test(ticker) ? 'crypto' : 'stocks';
     var g = games[kind], p = findPos(g, ticker), base = p || products[ticker];
     if (!base) return;
@@ -310,6 +312,7 @@
     }
     dlgTrade.close();
     renderAll(ticket.kind);
+    afterTrade();
     status('[data-tc-note]', (ticket.side === 'buy' ? 'Sample purchase' : 'Sample sale') + ' recorded on this page: ' + amt(ticket.units, g.scale) + ' ' + ticket.ticker + '. Watch the balance board.');
     var board = $('[data-board="' + ticket.kind + '"]');
     if (board && board.scrollIntoView) board.scrollIntoView({ behavior: motionOn ? 'smooth' : 'auto', block: 'start' });
@@ -544,6 +547,95 @@
     }
   });
   $$('[data-sort]').forEach(function (s) { s.addEventListener('change', function () { sortBy[s.dataset.sort] = s.value; renderHoldings(s.dataset.sort); }); });
+
+  /* ---------- the Order of the Ledger: summons, twist cards, destiny ---------- */
+  // Story layer for the prototype. Every card is fiction and acts only on the
+  // sample Ghost Stock Trader game on this page.
+  var order = { pending: true, frozen: false, tradesSinceDraw: 0, last: -1, drawn: [], streak: 0 };
+  function cashEvent(cents) { var g = games.stocks; g.cash += cents; g.realized += cents; }
+  function priceEvent(factor) { games.stocks.positions.forEach(function (p) { p.price = Math.max(1, Math.round(p.price * factor)); }); }
+  var CARDS = [
+    { kind: 'fortune', title: 'The Bequest', story: 'Patriarch Elias Thorne\'s car leaves a dry road at two in the morning. The police call it an accident. His will leaves his entire fortune to the Order, and the first member to solve the three clues hidden in his ledger claims it.', effect: 'You hold the first of three clues. Bequest pool: $250,000 (sample).' },
+    { kind: 'fortune', title: 'Whispers', story: 'An unsigned note is slipped under your door. It names the Ghost\'s next pick a full day early: Mount Hope Semiconductor.', effect: 'Trade on it and you risk an Inquiry by the Tribunal. One in four whispers is a trap.' },
+    { kind: 'fortune', title: 'The Ghost Returns', story: 'A page in the founder\'s cipher turns up inside a library book. Decoded, it points to an account the Ghost left open in 1929.', effect: '+$5,000.00 added to your sample cash.', apply: function () { cashEvent(500000); } },
+    { kind: 'fortune', title: 'The Empty Chair', story: 'A Trustee resigns without a word and is never seen in the vault again. The Conclave votes to fill the chair from below.', effect: 'In the live game you would rise one rank. Your vote now counts in the next Conclave.' },
+    { kind: 'fortune', title: 'Favor of the Chair', story: 'Pale Hand stops you on the stairs of the Counting House and says your last thesis was the best in the room.', effect: 'Two favor chips are yours (sample).' },
+    { kind: 'calamity', title: 'Run on the Bank', story: 'At dawn the line outside the Order\'s bank stretches around the block. By noon the doors are chained.', effect: 'You lose 10% of your available cash.', apply: function () { var t = totals(games.stocks); cashEvent(-Math.round(t.available * 0.10)); } },
+    { kind: 'calamity', title: 'The Attempt', story: 'Shots are fired at your car outside the Counting House. You walk away unhurt, but the Order freezes your book while it finds out who knew your route.', effect: 'Trading frozen. In the live game the freeze lasts a week; here, draw again to lift it.', freeze: true },
+    { kind: 'calamity', title: 'The Machine Wakes', story: 'The Ghost\'s AI stops serving the members and starts trading against them.', effect: 'Every stock you hold falls 3%.', apply: function () { priceEvent(0.97); } },
+    { kind: 'calamity', title: 'The Spook', story: 'Something spooks the market before the opening bell. Nobody will say what.', effect: 'Every holding drops 6%. You have 24 hours to act before the Conclave reviews your book.', apply: function () { priceEvent(0.94); } },
+    { kind: 'calamity', title: 'The Arrest', story: 'Federal agents arrest Ninth Chair for insider trading and wire fraud. The Conclave must vote on his bail, and on whether he will keep his silence.', effect: 'If he is convicted he becomes a Ghost and starts leaking Whispers. His trial is decided by whether his book beats the market.' },
+    { kind: 'calamity', title: 'The Whistleblower', story: 'Someone inside the Order has been talking to a reporter. The Tribunal opens an Inquiry into every member\'s trades.', effect: 'Your last three trades go under review. Favor chips cannot be spent until it closes.' },
+    { kind: 'calamity', title: 'The Missing Page', story: 'Page 41 has been cut from the Ghost\'s ledger with a razor. Whoever took it is still inside the Order.', effect: 'All progress on the Bequest clues is lost.' },
+    { kind: 'calamity', title: 'The Purge', story: 'The Chair orders a purge. The member with the smallest fortune is exiled to the Outer Circle by morning.', effect: 'You survive this one. The Cartographer does not.' }
+  ];
+  var deckCard = $('[data-card]'), deckFront = $('[data-card-front]'), deckStatus = $('[data-deck-status]'), drawnList = $('[data-drawn]'), drawBtn = $('[data-draw]');
+  function renderSummons() {
+    var need = order.pending || order.frozen;
+    $$('[data-summons]').forEach(function (s) {
+      s.hidden = !need;
+      var p = $('p', s);
+      if (p) p.innerHTML = order.frozen ? '<strong>Your book is frozen.</strong> The Attempt froze your trading. Draw again to lift it.' : '<strong>The Order has summoned you.</strong> Draw a card before your next trade.';
+    });
+    if (deckStatus) deckStatus.textContent = order.frozen ? 'Your trading is frozen. Draw again to lift the freeze.' : order.pending ? 'The Order has summoned you. Draw a card.' : 'You may trade. The Order will summon you again after two trades.';
+    if (drawBtn) drawBtn.textContent = order.drawn.length ? 'Draw again' : 'Draw a card';
+  }
+  function orderBlocks() {
+    if (!order.pending && !order.frozen) return false;
+    var msg = order.frozen ? 'Your trading is frozen by The Attempt. Draw another card to lift it.' : 'The Order has summoned you. Draw a card before you trade.';
+    status('[data-tc-note]', msg);
+    if (deckStatus) deckStatus.textContent = msg;
+    var d = $('#deck'); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: motionOn ? 'smooth' : 'auto', block: 'center' });
+    if (drawBtn) setTimeout(function () { drawBtn.focus({ preventScroll: true }); }, motionOn ? 500 : 0);
+    return true;
+  }
+  function afterTrade() {
+    order.tradesSinceDraw++;
+    if (order.tradesSinceDraw >= 2) { order.pending = true; order.tradesSinceDraw = 0; }
+    renderSummons();
+  }
+  function pickCard() {
+    // a losing streak draws from a darker deck
+    var calamityOdds = Math.min(0.8, 0.5 + order.streak * 0.1);
+    var wantKind = Math.random() < calamityOdds ? 'calamity' : 'fortune';
+    var pool = CARDS.map(function (c, i) { return i; }).filter(function (i) { return CARDS[i].kind === wantKind && i !== order.last; });
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function drawCard() {
+    var i = pickCard(), c = CARDS[i];
+    order.last = i;
+    order.streak = c.kind === 'calamity' ? order.streak + 1 : 0;
+    order.pending = false; order.tradesSinceDraw = 0;
+    order.frozen = !!c.freeze;
+    if (c.apply) { c.apply(); renderAll('stocks'); }
+    deckFront.className = 'tw-face tw-front ' + c.kind;
+    deckFront.innerHTML = '<span class="tw-kind">' + (c.kind === 'fortune' ? 'Fortune' : 'Calamity') + '</span>' +
+      '<h4>' + c.title + '</h4><p class="tw-story">' + c.story + '</p><p class="tw-effect">' + c.effect + '</p><span class="tw-foot">Sample card · fiction</span>';
+    deckCard.classList.remove('flipped');
+    void deckCard.offsetWidth;
+    deckCard.classList.add('flipped');
+    order.drawn.unshift(c.title + (c.kind === 'fortune' ? ' (fortune)' : ' (calamity)'));
+    drawnList.innerHTML = order.drawn.slice(0, 6).map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    renderSummons();
+    status('[data-tc-note]', 'You drew ' + c.title + '. ' + (order.frozen ? 'Trading is frozen.' : 'You may trade.'));
+  }
+  if (drawBtn) drawBtn.addEventListener('click', drawCard);
+  var destBtn = $('[data-destiny-open]');
+  if (destBtn) destBtn.addEventListener('click', function () {
+    $('[data-destiny-letter]').hidden = false;
+    destBtn.classList.add('broken'); destBtn.disabled = true;
+    $('span', destBtn).textContent = 'Seal broken';
+  });
+  function updateDestiny() {
+    var f = totals(games.stocks).fortune, bar = $('[data-destiny-bar]'), note = $('[data-destiny-note]');
+    var next = [25000000, 50000000, 100000000].filter(function (m) { return f < m; })[0] || 100000000;
+    var share = Math.max(0, Math.min(1, (f - START) / (100000000 - START)));
+    if (bar) bar.style.width = (share * 100).toFixed(1) + '%';
+    if (note) note.textContent = 'Sample player\'s fortune: ' + money(f) + '. Next milestone: ' + money(next).replace('.00', '') + '.';
+  }
+  renderSummons();
+  destinyReady = true;
+  updateDestiny();
 
   /* ---------- sharing ---------- */
   var URL_ = 'https://douggarceau.com/ghost-game/';

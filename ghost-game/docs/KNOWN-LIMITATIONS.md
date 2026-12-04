@@ -8,3 +8,5 @@
 - Research buttons copy search text only; links to filings, registries and biographies come with the research pipeline.
 - The douggarceau.com homepage product box (spec section 36) has not been added yet.
 - The share picture is for the Nautical edition only.
+- The Order's ranks, favor chips, Tribunal, Inner Chamber and Bequest clues are shown as story and rules; only the twist cards act on the sample board.
+- Twist cards are drawn at random in the visitor's browser. In the live game they will be drawn and recorded on the server so nobody can redraw.
