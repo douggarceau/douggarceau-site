@@ -1,0 +1,499 @@
+@font-face {
+  font-family: "Ghost Serial";
+  src: url("../fonts/ghost-serial.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* This publication inherits a shared skin with unlayered important rules.
+   A named layer gives the Ghost-specific printing styles precedence while
+   leaving the shared layout, visibility, and interaction rules in place. */
+@layer ghostCurrency {
+  :root {
+    --note-stock: #e8e8cf;
+    --note-paper: #f5f3dc;
+    --note-light: #fbfaec;
+    --note-wash: #e3e8cf;
+    --note-ink: #28291e;
+    --note-muted: #535947;
+    --note-edging: #737963;
+    --note-rule: #b5b99e;
+    --note-green: #17633c;
+    --note-deep: #203d2c;
+    --note-loss: #783f32;
+    --note-heading: "Old Standard TT", Georgia, "Times New Roman", serif;
+    --note-copy: "PT Serif", Georgia, serif;
+    --note-caps: "Cinzel", "Palatino Linotype", Georgia, serif;
+    --note-serial: "Ghost Serial", "Courier New", monospace;
+    --note-ui: "Libre Franklin", Arial, sans-serif;
+    --tx0: var(--note-ink) !important;
+    --tx1: var(--note-ink) !important;
+    --tx2: var(--note-muted) !important;
+    --bg0: var(--note-stock) !important;
+    --bg1: var(--note-paper) !important;
+    --bg2: var(--note-wash) !important;
+    --ln: var(--note-rule) !important;
+    --a: var(--note-green) !important;
+    --a-fill: var(--note-deep) !important;
+    --a-ink: var(--note-light) !important;
+    --gold: var(--note-green) !important;
+    --crim: var(--note-deep) !important;
+    --lk: var(--note-green) !important;
+    --f-hd: var(--note-heading) !important;
+    --f-tx: var(--note-copy) !important;
+  }
+
+  html, body, .wrap {
+    color-scheme: light !important;
+    color: var(--note-ink) !important;
+    background: var(--note-stock) !important;
+  }
+  /* Keep the cotton-paper field consistent to the foot of the page. The
+     previous skin drew a blue-gray vignette over all text and images. */
+  html::after { content: none !important; }
+  body::before { background: var(--note-stock) !important; }
+  ::selection { background: #c6d8b5; color: var(--note-ink); }
+  .skip27 {
+    background: var(--note-deep) !important;
+    color: var(--note-light) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  body {
+    accent-color: var(--note-green);
+    font-family: var(--note-copy) !important;
+  }
+  .clsbar, .clsbar.top {
+    background: var(--note-deep) !important;
+    border-block: 1px solid var(--note-muted) !important;
+    color: var(--note-light) !important;
+  }
+  .clsbar :where(*) {
+    color: var(--note-light) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  .clsbar :is(#twTime, #twTemp, #twDate, #issueBar) {
+    color: #e2eccd !important;
+    font-family: var(--note-serial) !important;
+    font-weight: 400 !important;
+  }
+  .clsbar .rec i { background: #9dc19d !important; box-shadow: none !important; }
+  .clsbar .rec i::after { content: none !important; }
+  .clsbar .upd27 { font-family: var(--note-serial) !important; font-weight: 400 !important; }
+  header.mast a { color: var(--note-ink) !important; }
+  header.mast { background-color: var(--note-stock) !important; }
+
+  /* Navigation and the utilities attached to it retain their original
+     menu triggers, tab order, and responsive visibility. */
+  #nav {
+    color: var(--note-ink) !important;
+    background: var(--note-paper) !important;
+    border: 1px solid var(--note-edging) !important;
+    border-block: 3px double var(--note-edging) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  #nav :is(.nb27, .nb, button, a) {
+    color: var(--note-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-family: var(--note-caps) !important;
+    border-color: var(--note-rule) !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+  #nav :is(.nb27:hover, .nb27[aria-current], .on27, .don27),
+  #music27 .dt27 button[aria-pressed="true"], #whatsOn button.wo-c[aria-pressed="true"] {
+    background: var(--note-deep) !important;
+    color: var(--note-light) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: var(--note-deep) !important;
+    border-radius: 2px !important;
+    animation: none !important;
+  }
+  #nav .nb27 {
+    padding-inline: 8px !important;
+    letter-spacing: .025em !important;
+  }
+  #nav :is(.adv27, .don27) { margin-inline: 0 !important; }
+  /* The shared More control only discloses these three optional desks. */
+  #nav:not(:has([data-k="music"], [data-k="tech"], [data-k="explore"])) .more27 {
+    display: none !important;
+  }
+  @media (min-width: 761px) {
+    #nav #nbSearch { flex: 0 1 110px !important; }
+    #nav #nbSearch input { box-sizing: border-box !important; width: 100% !important; }
+  }
+  @media (max-width: 520px) {
+    #nav:not(:has([data-k="music"], [data-k="tech"], [data-k="explore"])) {
+      width: 100% !important;
+      box-sizing: border-box !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 4px !important;
+      justify-items: stretch !important;
+      align-items: center !important;
+      padding: 5px !important;
+    }
+    #nav .nb27 {
+      box-sizing: border-box !important;
+      justify-content: center !important;
+      text-align: center !important;
+      font-size: clamp(11px, 3vw, 13px) !important;
+      letter-spacing: .015em !important;
+      padding: 9px 1px !important;
+    }
+    #nav #nbSearch { height: 34px !important; justify-self: center !important; }
+    #nav #nbSearch input { box-sizing: border-box !important; height: 34px !important; }
+    .clsbar.top { gap: 4px !important; }
+    .clsbar .rec { letter-spacing: .025em !important; }
+  }
+  #nav .nb27[aria-current]::after { background: var(--note-light) !important; }
+  #nav :is(.adv27, .nb27:not(.don27):not([aria-current]):not(:hover):not(.on27)) {
+    background: transparent !important;
+    border-radius: 2px !important;
+  }
+  :is(#nav, #music27, #whatsOn, #subBox, #view .box) :is(select, input:not([type="submit"]), textarea),
+  select :is(optgroup, option) {
+    color: var(--note-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    background-color: var(--note-light) !important;
+    border-color: var(--note-edging) !important;
+    color-scheme: light !important;
+  }
+  :is(#srPop, #shrPop, #sisPop, #subBox) {
+    background: var(--note-paper) !important;
+    border: 3px double var(--note-edging) !important;
+    color: var(--note-ink) !important;
+    box-shadow: 0 5px 18px #26372926 !important;
+  }
+  :is(#srPop, #shrPop, #sisPop, #subBox) :is(b, label, a, p, span, .none) {
+    color: var(--note-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  :is(#srPop, #shrPop, #sisPop) a, #subBox :is(.sb-tabs button, .sb-x) {
+    background: var(--note-light) !important;
+    color: var(--note-ink) !important;
+    border-color: var(--note-rule) !important;
+  }
+  :is(#srPop, #shrPop, #sisPop) a:is(:hover, .on, :focus-visible) {
+    background: var(--note-wash) !important;
+  }
+  #srPop a span { font-family: var(--note-serial) !important; color: var(--note-green) !important; }
+  #subBox :is(#sbGo, .sb-tabs button.on) {
+    color: var(--note-light) !important;
+    background: var(--note-deep) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  #nbQ::-webkit-search-cancel-button { filter: none !important; }
+  #nav #nbSearch input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2317633C' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") !important;
+  }
+  #whatsOn .wo-s {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m0 0 5 6 5-6z' fill='%2317633C'/%3E%3C/svg%3E") !important;
+  }
+  select option:checked { background-color: var(--note-wash) !important; color: var(--note-ink) !important; }
+  :is(#nav, #music27, #whatsOn, #subBox) ::placeholder {
+    color: var(--note-muted) !important;
+    -webkit-text-fill-color: var(--note-muted) !important;
+    opacity: 1 !important;
+  }
+  :is(a, button, summary, select, input, textarea):focus-visible {
+    outline: 2px solid var(--note-green) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Printed frames. Keep ornaments inside a reserved margin and out of the
+     hit area, including on panels that are themselves links. */
+  :where(#hero27, #coverSlot > .box, #view section.box, #whatsOn,
+    #news27, #music27, article.reader, .w > details.ddsec) {
+    --leaf-width: clamp(38px, 5vw, 76px);
+    position: relative !important;
+    box-sizing: border-box !important;
+    color: var(--note-ink) !important;
+    background: var(--note-paper) !important;
+    border: 3px double var(--note-edging) !important;
+    border-radius: 1px !important;
+    box-shadow: none !important;
+    padding-block: clamp(24px, 3vw, 36px) !important;
+  }
+  :where(#hero27, #coverSlot > .box, #view section.box, #whatsOn,
+    #news27, #music27, article.reader, .w > details.ddsec)::before,
+  :where(#hero27, #coverSlot > .box, #view section.box, #whatsOn,
+    #news27, #music27, article.reader, .w > details.ddsec)::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 2px auto auto 2px !important;
+    width: var(--leaf-width) !important;
+    height: auto !important;
+    aspect-ratio: 160 / 62 !important;
+    border: 0 !important;
+    background: url("../img/currency-flourish.svg") top left / contain no-repeat !important;
+    pointer-events: none !important;
+    opacity: .88 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  :where(#hero27, #coverSlot > .box, #view section.box, #whatsOn,
+    #news27, #music27, article.reader, .w > details.ddsec)::after {
+    inset: auto 2px 2px auto !important;
+    transform: rotate(180deg) !important;
+  }
+  #news27, #music27, article.reader {
+    padding-inline: clamp(14px, 3vw, 38px) !important;
+  }
+  #hero27 {
+    padding-inline: clamp(23px, 4vw, 46px) !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    background: url("../img/currency-rule.svg") left bottom 5px / 112px 8px repeat-x, var(--note-light) !important;
+  }
+  #hero27 .ht { text-wrap: balance; }
+  #coverSlot .cvr {
+    color: var(--note-ink) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  :is(#coverSlot .sea-g [data-story], #music27 .ctl27, #news27 .lead27,
+      #music27 .pk27, .jtwk .jtev, #whatsOn .wo-d, .reader :is(.srcs, .shplug, .aud),
+      #view .intro, #view .empty27, .w .btcbox) {
+    background: var(--note-light) !important;
+    border: 1px solid var(--note-rule) !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+  }
+  :is(#news27 .lead27, #music27 .ctl27) { border-block: 3px double var(--note-edging) !important; }
+  :is(#coverSlot .sea-g [data-story], .jtwk .jtev, #news27 .row27, #hlBox .hlr):hover {
+    background: var(--note-wash) !important;
+  }
+  :is(#coverSlot .sea-h, #view .bh, #whatsOn .wo-h) {
+    background: transparent !important;
+    border-bottom: 1px solid var(--note-rule) !important;
+  }
+  :is(#coverSlot, #news27, #music27, #hero27, #whatsOn, #hlBox, .jtwk, .reader,
+      #view .pvp, #view .intro, #view .room, .w, footer.site-footer) {
+    color: var(--note-ink) !important;
+  }
+  :where(#coverSlot, #news27, #music27, #hero27, #whatsOn, #hlBox, .jtwk, .reader, #view .pvp, .w)
+    :where(h1, h2, h3, h4, b, p, span, small, a, button, label, summary, div, blockquote,
+      td, th, figcaption, i, strong, em, code, time) {
+    color: var(--note-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-shadow: none !important;
+  }
+  :where(#coverSlot, #news27, #music27, #hero27, #whatsOn, #hlBox, .jtwk, .reader, .w)
+    :is(h1, h2, h3, h4, .ht, .sea-g [data-story] b, .hlt b, .ar b, .jtt b) {
+    font-family: var(--note-heading) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.015em !important;
+    color: var(--note-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  :is(#hero27 .hd, #news27 p, #music27 .note27, .reader .dek, .reader .body p, .reader blockquote, #coverSlot .cvside p) {
+    font-family: var(--note-copy) !important;
+  }
+  :is(#coverSlot .sea-h > b, #view .bh > b, #whatsOn .wo-k, #news27 .lh,
+      #music27 .lh, .reader .kick, .site-footer .ft27 a) {
+    font-family: var(--note-caps) !important;
+    font-weight: 700 !important;
+    color: var(--note-green) !important;
+    -webkit-text-fill-color: currentColor !important;
+    letter-spacing: .055em !important;
+    text-shadow: none !important;
+  }
+  :is(#music27 .sel27 label, #whatsOn .wo-lb, .reader .byl, #hlBox .hlt span, .w .small,
+      #rails27 .t27ev .v, #news27 .ln27l span, #music27 .sh27 .ar small, footer .cp) {
+    font-family: var(--note-ui) !important;
+    color: var(--note-muted) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Serial lettering applies only to existing dates, counts, prices and
+     time stamps. Signed changes also carry their text and direction arrows. */
+  :is(#rails27 .t27ev .w, #rails27 .gq .gp, #rails27 .gq .gc,
+      #news27 .m, #news27 .cnt, #news27 .cnt2, #music27 .cnt, #music27 .day27,
+      #music27 .day27 span, #music27 .tm, #music27 .more27w span, .jtwk .jtd,
+      .jtwk .jtd b, .jtwk .jtd small, .jtwk .jtd i, .reader time, .reader .lg b,
+      .reader .byl > span:last-child, #whatsOn .wo-t, #whatsOn .wo-c b,
+      #whatsOn .t27more span, #view .bh > span) {
+    font-family: var(--note-serial) !important;
+    font-weight: 400 !important;
+    font-variant-numeric: lining-nums tabular-nums !important;
+    color: var(--note-green) !important;
+    -webkit-text-fill-color: currentColor !important;
+    letter-spacing: .035em !important;
+  }
+  #rails27 .gq .gp {
+    font-size: clamp(21px, 1.65vw, 29px) !important;
+    letter-spacing: .005em !important;
+    white-space: nowrap;
+  }
+  #rails27 .gq .gc.dn, .reader .lg.neg b { color: var(--note-loss) !important; }
+  #rails27 .c::before { color: var(--note-muted) !important; }
+  #rails27 a.t27ev {
+    background: url("../img/currency-rule.svg") left bottom 3px / 94px 6px repeat-x,
+        url("../img/currency-flourish.svg") left 3px top 2px / 42px auto no-repeat,
+        var(--note-paper) !important;
+    border: 3px double var(--note-edging) !important;
+    border-radius: 1px !important;
+    padding: 19px 11px 13px !important;
+    box-shadow: none !important;
+    color: var(--note-ink) !important;
+  }
+  #rails27 .t27ev .t {
+    font: 700 clamp(15px, 1.2vw, 19px)/1.13 var(--note-heading) !important;
+    color: var(--note-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  #rails27 .t27ev .g { color: var(--note-green) !important; -webkit-text-fill-color: currentColor !important; }
+  #rails27 .t27ev:hover { background-color: var(--note-light) !important; }
+  :is(#hero27 .hg, #news27 .lead27 .go, #news27 .lm27, #music27 .pk27 .go,
+      #music27 .mo27, .w a.pay, .reader .xbtn) {
+    background: var(--note-deep) !important;
+    color: var(--note-light) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border: 1px solid var(--note-deep) !important;
+    border-radius: 2px !important;
+    font-family: var(--note-ui) !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  .reader .body > p:first-child::first-letter {
+    color: var(--note-green) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-family: var(--note-heading) !important;
+    text-shadow: none !important;
+  }
+  .reader .back { box-shadow: none !important; }
+  .reader .xbtn svg { fill: currentColor !important; }
+  :is(#music27 .dt27 button:not([aria-pressed="true"]), #music27 .empty27 button, #whatsOn button.wo-c,
+      .reader .back, .jtwk .jtd, .jtwk .jtev > span:first-child, .reader .lg, .reader .stbl th,
+      .reader .stbl tr.tot td) {
+    background: var(--note-wash) !important;
+    color: var(--note-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: var(--note-rule) !important;
+    border-radius: 2px !important;
+  }
+  #whatsOn button.wo-c[aria-pressed="true"] * { color: var(--note-light) !important; }
+  :is(#whatsOn .wo-d, #whatsOn .wo-r, .reader .stbl td, .reader .stbl th, #music27 .sh27, #hlBox .hlr,
+       .reader .byl, #news27 .row27, #news27 .ln27l a) {
+    border-color: var(--note-rule) !important;
+  }
+  :is(#whatsOn .wo-d summary, #whatsOn .wo-r, .reader .stbl, .reader .stbl-s, .reader .stbl td) {
+    background-color: var(--note-light) !important;
+  }
+  :is(#news27 .row27, #music27 .day27, #music27 .sh27, #music27 .empty27, #hlBox .hlr, #hlBox .hll,
+      #view .pvp > div, #whatsOn .wo-l, .reader .body, .reader .srcs a) {
+    background-image: none !important;
+  }
+  :is(#music27 .sh27 .lk a, #coverSlot .sea-h button, #whatsOn .wo-f a, .reader .srcs a,
+      .reader .shplug a, .reader .pvl a, .w a:not(.pay), .site-footer .ft27 :is(button,a)) {
+    color: var(--note-green) !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-decoration-color: currentColor !important;
+  }
+  .jtwk > div:last-child { border-top-color: var(--note-rule) !important; }
+  #whatsOn .wo-d summary::after { border-color: var(--note-green) !important; }
+  #whatsOn :is(.wo-d summary span, .wo-hr, .wo-day) {
+    font: 400 14px/1.3 var(--note-serial) !important;
+    color: var(--note-green) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: var(--note-rule) !important;
+  }
+  #whatsOn .wo-n b { font-family: var(--note-heading) !important; }
+  #hlBox .hlt small, #whatsOn .wo-lb { color: var(--note-muted) !important; }
+  footer.site-footer {
+    background: url("../img/currency-rule.svg") top repeat-x var(--note-stock) !important;
+    background-size: 112px 8px !important;
+    border-top: 0 !important;
+    padding-top: 17px !important;
+  }
+  .w > h1 { font: 700 clamp(32px, 5vw, 48px)/1.1 var(--note-heading) !important; }
+  .w > h2[id] {
+    background: url("../img/currency-flourish.svg") right top 3px / 54px auto no-repeat !important;
+    padding-right: 58px;
+    font-family: var(--note-caps) !important;
+    border-top: 3px double var(--note-edging) !important;
+    color: var(--note-green) !important;
+  }
+  .w > details.ddsec { padding-inline: clamp(16px, 3vw, 30px) !important; margin-block: 10px; }
+  .w .ddsec > summary, .w .ddwork > summary { font-family: var(--note-heading) !important; }
+  .w :is(.btcbox code, .cardsx span) { color: var(--note-ink) !important; }
+  .w .btcbox code { font-family: "Courier New", monospace !important; }
+  @media (max-width: 760px) {
+    :where(#hero27, #coverSlot > .box, #view section.box, #whatsOn, #news27,
+       #music27, article.reader, .w > details.ddsec) { --leaf-width: 43px; }
+    #hero27 { padding-inline: 17px !important; }
+  }
+}
+
+@layer ghostCurrency {
+  header.mast {
+    display: block !important;
+    padding: clamp(8px, 1.4vw, 18px) 0 !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    min-height: 0 !important;
+  }
+  header.mast > div {
+    display: block !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+  header.mast .currency-nameplate {
+    display: block !important;
+    width: min(100%, 680px) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  header.mast .currency-nameplate a {
+    display: block !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    text-decoration: none !important;
+  }
+  header.mast .currency-nameplate img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 614 / 261;
+    object-fit: contain !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+  header.mast .currency-nameplate a:focus-visible {
+    outline: 2px solid #175a39 !important;
+    outline-offset: 3px !important;
+  }
+  .sec27 header.mast .currency-nameplate { width: min(100%, 414px) !important; }
+}
+
+/* Large editorial frames reuse the engraving printed on the masthead itself. */
+@layer ghostCurrency {
+  :where(#hero27, #coverSlot > .box, #view section.box, #whatsOn,
+         #news27, #music27, article.reader)::before,
+  :where(#hero27, #coverSlot > .box, #view section.box, #whatsOn,
+         #news27, #music27, article.reader)::after {
+    width: clamp(60px, 7.2vw, 104px) !important;
+    aspect-ratio: 370 / 218 !important;
+    background-image: url("../img/engraved-corner.webp") !important;
+  }
+}
