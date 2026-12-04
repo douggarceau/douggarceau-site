@@ -228,20 +228,30 @@ function fitRails(){const box=document.getElementById('rails27'),w=document.quer
  const l=box.querySelector('.l'),r=box.querySelector('.r');l.style.width=r.style.width=cw+'px';l.style.left=Math.max(6,gl-cw)+'px';r.style.right=Math.max(6,gr-cw)+'px'}
 addEventListener('resize',()=>{clearTimeout(fitRails.t);fitRails.t=setTimeout(fitRails,120)});
 function rails27(){const w=document.querySelector('.wrap');if(!w)return;let box=document.getElementById('rails27');
- const P=pool2();if(!P.length)return;
+ const leftCards = C.leftRailCards || [];
+ const P=pool2();if(!P.length && !leftCards.length)return;
  const anchor=document.getElementById('hero27')||document.getElementById('main27')||document.getElementById('view');if(!anchor)return;
  const top=Math.max(0,Math.round(anchor.getBoundingClientRect().top-w.getBoundingClientRect().top));
  /* size from the content column, not the whole page: the rails themselves must not make the page taller */
- const col=document.getElementById('main27')||document.getElementById('view');const H=Math.max(600,Math.round((col?col.getBoundingClientRect().bottom:w.getBoundingClientRect().bottom)-w.getBoundingClientRect().top)-top-40);const per=Math.max(1,Math.floor((H+12)/162));const n=Math.min(P.length,per*2);
- const sig=top+'|'+per+'|'+P.length;if(box&&R27sig===sig){fitRails();return}R27sig=sig;
+ const col=document.getElementById('main27')||document.getElementById('view');const H=Math.max(600,Math.round((col?col.getBoundingClientRect().bottom:w.getBoundingClientRect().bottom)-w.getBoundingClientRect().top)-top-40);const per=Math.max(1,Math.floor((H+12)/162));const leftEventSlots = Math.max(0, per - leftCards.length);
+ const n = Math.min(P.length, leftEventSlots + per);
+ const sig=top+'|'+per+'|'+P.length+'|'+leftCards.length;if(box&&R27sig===sig){fitRails();return}R27sig=sig;
  if(!box){box=document.createElement('div');box.id='rails27';box.setAttribute('aria-label','Events');box.innerHTML='<div class="c l"></div><div class="c r"></div>';w.appendChild(box)}
  box.style.top=top+'px';fitRails();
  const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const card=e=>{const ev=e.ev||{};const d=ev.date?new Date(ev.date+'T12:00:00'):null;const when=[d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'',ev.time||e.when||''].filter(Boolean).join(' · ');
   const g='Event details →';
   return '<a class="t27ev" href="'+E(e.href||'#')+'"><span class="w">'+E(when)+'</span><span class="t">'+E(e.bigText)+'</span><span class="f"><span class="v">'+E([e.name,ev.hood].filter(Boolean).join(' · '))+'</span><span class="g">'+g+'</span></span></a>'};
- const L=[],Rr=[];P.slice(0,n).forEach((e,i)=>(i%2?Rr:L).push(card(e)));
- box.querySelector('.l').innerHTML=L.join('');box.querySelector('.r').innerHTML=Rr.join('')}
+ const leftEvents = [], rightEvents = [];
+ P.slice(0,n).forEach((event, index) => {
+   const column = index % 2 === 0 && leftEvents.length < leftEventSlots ? leftEvents : rightEvents;
+   column.push(card(event));
+ });
+ const left = box.querySelector('.l');
+ left.innerHTML = leftEvents.join('');
+ left.prepend(...leftCards);
+ box.querySelector('.r').innerHTML = rightEvents.join('');
+}
 function rails(){let P=pool2();if(!P.length)return;
  const H=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const K=x=>'title:'+String(x||'').replace(/\s+/g,' ').trim().toLowerCase();
