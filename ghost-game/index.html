@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en" data-edition="nautical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doug Garceau's Ghost Wealth: The Investing Game</title>
+<meta name="description" content="Start with $100,000 in virtual cash. Use AI research to trade stocks and cryptocurrency, and play alone or challenge your friends. The markets are real. The money is imaginary.">
+<link rel="canonical" href="https://douggarceau.com/ghost-game/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doug Garceau's Ghost Wealth">
+<meta property="og:url" content="https://douggarceau.com/ghost-game/">
+<meta property="og:title" content="Doug Garceau's Ghost Wealth: The Investing Game">
+<meta property="og:description" content="Start with $100,000 in virtual cash. Use AI research to trade stocks and crypto. Play alone or challenge your friends.">
+<meta property="og:image" content="https://douggarceau.com/ghost-game/img/og-card.png">
+<meta property="og:image:secure_url" content="https://douggarceau.com/ghost-game/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Doug Garceau's Ghost Wealth, The Investing Game. Play now. Start with $100,000 in virtual cash.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Doug Garceau's Ghost Wealth: The Investing Game">
+<meta name="twitter:description" content="Start with $100,000 in virtual cash. Use AI research to trade stocks and crypto. Play alone or challenge your friends.">
+<meta name="twitter:image" content="https://douggarceau.com/ghost-game/img/og-card.png">
+<meta name="twitter:image:alt" content="Doug Garceau's Ghost Wealth, The Investing Game. Play now. Start with $100,000 in virtual cash.">
+
+<link rel="icon" type="image/svg+xml" href="/ghost-game/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/ghost-game/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/ghost-game/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0e1a2e">
+<meta name="robots" content="index,follow">
+
+<script>
+/* Apply the saved edition before the page paints. In the prototype the
+   choice lives only in this browser; in Phase Two it moves to the player's
+   own account, so one player's edition never changes another player's view. */
+(function(){try{var e=localStorage.getItem('gw-edition');if(e&&/^[a-z]+$/.test(e))document.documentElement.setAttribute('data-edition',e);if(localStorage.getItem('gw-motion')==='off')document.documentElement.classList.add('no-motion')}catch(_){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ghost-game/css/themes.css">
+<link rel="stylesheet" href="/ghost-game/css/game.css">
+</head>
+<body>
+<a class="skip" href="#play">Skip to the game</a>
+
+<div class="proto-ribbon" role="note">
+  <strong>Prototype preview.</strong> Every player, price, company and number below is sample data for design only. Nothing is live, nothing is saved, and no real trades are made.
+</div>
+
+<header class="topbar">
+  <a class="brand" href="/ghost-game/" aria-label="Ghost Wealth home">
+    <svg class="brand-mark" viewBox="0 0 40 46" aria-hidden="true"><use href="#crest"/></svg>
+    <span><small>Doug Garceau's</small> Ghost Wealth</span>
+  </a>
+  <nav class="menu" aria-label="Game sections">
+    <a href="#play">Play</a>
+    <a href="#stocks" data-room-link="stocks">Stock Trader</a>
+    <a href="#crypto" data-room-link="crypto">Crypto-opoly</a>
+    <a href="#real" data-room-link="real">My Real Portfolio</a>
+    <a href="#club">Clubs</a>
+    <a href="#ai-record">AI Record</a>
+    <a href="#share">Share</a>
+  </nav>
+  <div class="prefs">
+    <label class="sr-only" for="edition-top">Collegiate edition</label>
+    <select id="edition-top" class="edition-select" data-edition-select></select>
+    <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true">Flip motion: On</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ THE BOX ============ -->
+<section class="cover" id="top" aria-labelledby="game-title">
+  <div class="cover-stage">
+    <div class="box" aria-hidden="false">
+      <div class="box-lid">
+        <div class="lid-stripes" aria-hidden="true"></div>
+        <div class="lid-inner">
+          <p class="lid-maker">A Doug Garceau AI Labs Game</p>
+          <div class="lid-ornament" aria-hidden="true" data-ornament></div>
+          <h1 id="game-title" class="lid-title">
+            <span class="lid-by">Doug Garceau's</span>
+            <span class="lid-name">Ghost Wealth</span>
+            <span class="lid-sub">The Investing Game</span>
+          </h1>
+          <div class="lid-banknote">
+            <span class="note-figure">$100,000</span>
+            <span class="note-words">in virtual cash for every player</span>
+          </div>
+          <ul class="lid-features">
+            <li>Stocks</li><li>Crypto-opoly</li><li>Investment Clubs</li>
+          </ul>
+          <p class="lid-edition" data-edition-label>Original Nautical Edition</p>
+          <svg class="lid-crest" viewBox="0 0 40 46" aria-hidden="true"><use href="#crest"/></svg>
+          <p class="lid-players">For 1 or more players</p>
+        </div>
+      </div>
+      <div class="box-side" aria-hidden="true"><span>Ghost Wealth</span><span>The Investing Game</span></div>
+    </div>
+  </div>
+
+  <!-- ============ INSTRUCTIONS (side of the box) ============ -->
+  <div class="instructions" id="play">
+    <p class="instr-kicker">Instructions printed on the side of the box</p>
+    <h2>Welcome to Ghost Wealth</h2>
+    <p class="instr-lead">Start with $100,000. Use the intelligence. Build your fortune.</p>
+    <p class="instr-join">Join the game at any time!</p>
+    <p>Every player begins with $100,000 in virtual cash. There is no starting bell, no finish line, and no need to wait for your friends.</p>
+    <p>Enter the marketplace, discover investment opportunities, use AI-powered financial intelligence, and decide whether to buy, sell, hold or pass.</p>
+    <p>Follow actual market prices, watch your fortune rise or fall, and exchange ideas with your fellow investors.</p>
+    <p>Play alone or invite your friends.</p>
+    <p>Start today, tomorrow or next month. Every new player begins with the same virtual fortune.</p>
+    <p class="instr-motto">The markets are real. The money is imaginary. The decisions are yours.</p>
+
+    <div class="instr-actions">
+      <a class="btn btn-blue btn-big" href="#stocks" data-room-link="stocks">Play Now</a>
+      <button type="button" class="btn btn-plain" data-open="dlg-create">Create Player</button>
+      <button type="button" class="btn btn-plain" data-open="dlg-return">Returning Player</button>
+      <button type="button" class="btn btn-plain" data-open="dlg-howto">How to Play</button>
+      <a class="btn btn-blue" href="#club" data-compete>Compete With Your Friends</a>
+    </div>
+    <div class="instr-edition">
+      <label for="edition-main">Choose your collegiate edition</label>
+      <select id="edition-main" class="edition-select" data-edition-select></select>
+    </div>
+    <p class="sim-note">Ghost Wealth uses simulated funds only. It does not execute real trades and is not investment advice.</p>
+  </div>
+</section>
+
+<!-- ============ PLAYERS ============ -->
+<section class="players" aria-labelledby="players-h">
+  <h2 id="players-h" class="section-h">Choose Your Player</h2>
+  <p class="section-note">Sample tokens for the preview. Player numbers are only a presentation touch: a club can hold as many friends as you like.</p>
+  <ol class="player-row">
+    <li><button type="button" class="pawn" data-open="dlg-create" data-player="1"><span class="pawn-avatar" data-avatar="1"></span><span class="pawn-num">Player One</span></button></li>
+    <li><button type="button" class="pawn" data-open="dlg-create" data-player="2"><span class="pawn-avatar" data-avatar="2"></span><span class="pawn-num">Player Two</span></button></li>
+    <li><button type="button" class="pawn" data-open="dlg-create" data-player="3"><span class="pawn-avatar" data-avatar="3"></span><span class="pawn-num">Player Three</span></button></li>
+    <li><button type="button" class="pawn" data-open="dlg-create" data-player="4"><span class="pawn-avatar" data-avatar="4"></span><span class="pawn-num">Player Four</span></button></li>
+    <li><button type="button" class="pawn pawn-more" data-open="dlg-create" data-player="5"><span class="pawn-avatar pawn-plus" aria-hidden="true">+</span><span class="pawn-num">Additional Players</span></button></li>
+  </ol>
+</section>
+
+<!-- ============ THE GAME ROOMS ============ -->
+<section class="rooms" aria-label="The game">
+  <div class="room-switch" role="tablist" aria-label="Choose a game">
+    <button type="button" role="tab" id="tab-stocks" aria-controls="stocks" aria-selected="true" data-room="stocks">Ghost Stock Trader</button>
+    <button type="button" role="tab" id="tab-crypto" aria-controls="crypto" aria-selected="false" data-room="crypto" tabindex="-1">Crypto-opoly</button>
+    <button type="button" role="tab" id="tab-real" aria-controls="real" aria-selected="false" data-room="real" tabindex="-1">My Real Portfolio</button>
+  </div>
+  <p class="room-rule">Each game keeps its own money. Stock Trader cash can't move into Crypto-opoly, and neither game ever mixes with your real holdings.</p>
+
+  <!-- ---------- STOCK TRADER ---------- -->
+  <div class="room" id="stocks" role="tabpanel" aria-labelledby="tab-stocks">
+    <div class="room-head">
+      <h2>Ghost Stock Trader</h2>
+      <div class="room-tools">
+        <span class="sample-tag">Sample player</span>
+        <button type="button" class="btn btn-plain btn-small" data-demo-reset="stocks">Show a brand-new player</button>
+        <button type="button" class="btn btn-plain btn-small" data-demo-sample="stocks">Show the mid-game sample</button>
+      </div>
+    </div>
+
+    <div class="scoreboard" data-board="stocks" aria-labelledby="sb-stocks-h">
+      <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+      <p class="sb-plate" id="sb-stocks-h">Ghost Stock Trader · Balance Board</p>
+      <div class="sb-rows" data-rows></div>
+      <p class="sb-foot">Sample figures, not a live account</p>
+    </div>
+
+    <div class="quote-board" aria-labelledby="qb-h">
+      <div class="qb-head">
+        <h3 id="qb-h">Holdings Quotation Board</h3>
+        <label class="qb-sort">Sort by
+          <select data-sort="stocks">
+            <option value="company">Company</option>
+            <option value="ticker">Ticker</option>
+            <option value="value">Position value</option>
+            <option value="day">Daily change</option>
+            <option value="gain">Total gain</option>
+            <option value="loss">Total loss</option>
+            <option value="date">Purchase date</option>
+          </select>
+        </label>
+      </div>
+      <p class="qb-warn">Invented companies and prices. Tickers end in .SMP so no one mistakes them for real listings.</p>
+      <div class="table-wrap" tabindex="0" aria-label="Stock holdings, scrolls sideways on small screens">
+        <table class="holdings" data-holdings="stocks">
+          <thead><tr>
+            <th scope="col">Company</th><th scope="col">Ticker</th><th scope="col" class="num">Shares</th>
+            <th scope="col" class="num">Avg. price</th><th scope="col" class="num">Price</th>
+            <th scope="col" class="num">Cost</th><th scope="col" class="num">Value</th>
+            <th scope="col" class="num">Today</th><th scope="col" class="num">Gain / loss</th><th scope="col" class="num">Return</th>
+            <th scope="col">Bought</th><th scope="col"><span class="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="pending" data-pending></div>
+      <div class="passed" data-passed hidden></div>
+    </div>
+
+    <!-- Catalyst dossier -->
+    <article class="dossier" id="dossier" aria-labelledby="dossier-h">
+      <div class="dossier-stamp" role="note">Sample dossier. The company, people, trial and figures are invented to show the layout. This is not news.</div>
+      <p class="dossier-kicker">Catalyst Dossier · Biotechnology · Phase 2 trial result</p>
+      <h3 id="dossier-h">Harbor Light Therapeutics reports Phase 2 results for its lead compound HL-207</h3>
+      <p class="dossier-dek">Sample of the research format: a specific, dated development, the people behind it, the money involved, the risks, and where to dig next.</p>
+
+      <div class="dossier-grid">
+        <div class="dossier-body">
+          <section aria-labelledby="d-id"><h4 id="d-id">Identification</h4>
+            <dl class="facts">
+              <dt>Company</dt><dd>Harbor Light Therapeutics, Inc. (sample)</dd>
+              <dt>Ticker</dt><dd>HLTX.SMP · sample exchange</dd>
+              <dt>Market value</dt><dd>$412 million (sample)</dd>
+              <dt>Industry</dt><dd>Biotechnology, oncology</dd>
+              <dt>Headquarters</dt><dd>Sample City, USA</dd>
+              <dt>Partner</dt><dd>Sample Pharma Partner plc (licensing)</dd>
+            </dl>
+          </section>
+          <section aria-labelledby="d-who"><h4 id="d-who">Who</h4>
+            <ul>
+              <li><strong>Jane Q. Sample</strong>, Chief Executive Officer. The live version links her official biography.</li>
+              <li><strong>Dr. John Q. Example</strong>, principal investigator, Sample University Cancer Center.</li>
+              <li><strong>R. Placeholder</strong>, Chief Financial Officer, who signed the latest quarterly filing.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="d-what"><h4 id="d-what">What</h4>
+            <p>HL-207, a sample oral kinase inhibitor, met its primary endpoint in trial NCT-SAMPLE-0000: 38% of 64 patients responded, against 12% in the comparison arm. Filing reference 8-K-SAMPLE.</p>
+          </section>
+          <section aria-labelledby="d-where"><h4 id="d-where">Where</h4>
+            <p>Twelve sample trial sites in the US. Manufacturing at a sample contract plant. Regulator: US Food and Drug Administration.</p>
+          </section>
+          <section aria-labelledby="d-when"><h4 id="d-when">When</h4>
+            <p><strong>Confirmed:</strong> results released at 7:02 AM ET on the sample date. <strong>Estimated:</strong> end-of-Phase 2 meeting with the regulator next quarter. The live dossier always marks which dates are confirmed and which are estimates.</p>
+          </section>
+          <section aria-labelledby="d-why"><h4 id="d-why">Why it may matter</h4>
+            <p>A small company whose value rests on one compound. A clean Phase 2 result can change how investors price the odds of approval, and the licensing partner owes a milestone payment if the trial advances.</p>
+          </section>
+          <section aria-labelledby="d-how"><h4 id="d-how">How it works</h4>
+            <p>The compound blocks a growth signal some tumours depend on. The licensing deal pays the company a sample $25 million milestone on Phase 3 start, plus royalties.</p>
+          </section>
+          <section aria-labelledby="d-fin"><h4 id="d-fin">Financial condition</h4>
+            <dl class="facts">
+              <dt>Cash</dt><dd>$96 million (sample)</dd><dt>Debt</dt><dd>None reported (sample)</dd>
+              <dt>Quarterly burn</dt><dd>$18 million (sample)</dd><dt>Cash runway</dt><dd>About 5 quarters</dd>
+              <dt>Dilution risk</dt><dd>High: an offering is likely within a year</dd>
+            </dl>
+          </section>
+          <section aria-labelledby="d-risk" class="risk"><h4 id="d-risk">Risk assessment</h4>
+            <ul>
+              <li>Small trial; results are preliminary and not yet peer reviewed.</li>
+              <li>The share price may already reflect the news by the opening bell.</li>
+              <li>Short runway means a stock sale that dilutes holders is likely.</li>
+              <li>No independent confirmation yet beyond the company's own release.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="d-next" class="next"><h4 id="d-next">Where to Investigate Next</h4>
+            <ol class="inquiries" data-inquiries></ol>
+            <p class="section-note">In the sample these buttons copy the search text only. The live version links the real filings, registries and biographies.</p>
+          </section>
+        </div>
+
+        <aside class="trade-card" aria-labelledby="tc-h" data-trade-card="HLTX.SMP">
+          <h4 id="tc-h">Trade this idea</h4>
+          <dl class="facts tight" data-tc-facts></dl>
+          <label class="qty">Shares <input type="number" min="1" step="1" value="100" inputmode="numeric" data-tc-qty></label>
+          <p class="tc-amount" data-tc-amount></p>
+          <div class="tc-buttons">
+            <button type="button" class="btn btn-buy" data-trade="buy" data-ticker="HLTX.SMP">Buy</button>
+            <button type="button" class="btn btn-sell" data-trade="sell" data-ticker="HLTX.SMP">Sell</button>
+            <button type="button" class="btn btn-plain" data-hold="HLTX.SMP">Hold</button>
+            <button type="button" class="btn btn-plain" data-pass="HLTX.SMP">Pass</button>
+            <a class="btn btn-plain" href="#d-next">Research Further</a>
+          </div>
+          <p class="tc-note" data-tc-note role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </article>
+  </div>
+
+  <!-- ---------- CRYPTO-OPOLY ---------- -->
+  <div class="room" id="crypto" role="tabpanel" aria-labelledby="tab-crypto" hidden>
+    <div class="room-head">
+      <h2>Crypto-opoly</h2>
+      <div class="room-tools">
+        <span class="sample-tag">Sample player</span>
+        <span class="open-badge">Markets open 24 hours, 7 days a week</span>
+        <button type="button" class="btn btn-plain btn-small" data-demo-reset="crypto">Show a brand-new player</button>
+        <button type="button" class="btn btn-plain btn-small" data-demo-sample="crypto">Show the mid-game sample</button>
+      </div>
+    </div>
+    <div class="scoreboard" data-board="crypto" aria-labelledby="sb-crypto-h">
+      <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+      <p class="sb-plate" id="sb-crypto-h">Crypto-opoly · Balance Board</p>
+      <div class="sb-rows" data-rows></div>
+      <p class="sb-foot">Sample figures, not a live account</p>
+    </div>
+    <div class="quote-board">
+      <div class="qb-head">
+        <h3>Token Board</h3>
+        <label class="qb-sort">Sort by
+          <select data-sort="crypto">
+            <option value="company">Name</option><option value="ticker">Symbol</option>
+            <option value="value">Holding value</option><option value="day">24-hour change</option>
+            <option value="gain">Total gain</option><option value="loss">Total loss</option><option value="date">Purchase date</option>
+          </select>
+        </label>
+      </div>
+      <p class="qb-warn">Invented tokens and prices. The live board lists the five largest cryptocurrencies by market value (no stablecoins), refreshed from a market-data source, never fixed by hand. Each coin is tracked by a unique asset ID, not just its symbol.</p>
+      <div class="table-wrap" tabindex="0" aria-label="Token holdings, scrolls sideways on small screens">
+        <table class="holdings" data-holdings="crypto">
+          <thead><tr>
+            <th scope="col">Token</th><th scope="col">Symbol</th><th scope="col" class="num">Amount</th>
+            <th scope="col" class="num">Avg. price</th><th scope="col" class="num">Price</th>
+            <th scope="col" class="num">Cost</th><th scope="col" class="num">Value</th>
+            <th scope="col" class="num">24h</th><th scope="col" class="num">Gain / loss</th><th scope="col" class="num">Return</th>
+            <th scope="col">Bought</th><th scope="col"><span class="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="coin-search">
+        <label for="coin-find">Find a smaller cryptocurrency</label>
+        <input id="coin-find" list="coin-list" placeholder="Type a name or symbol" autocomplete="off">
+        <datalist id="coin-list"></datalist>
+        <p class="section-note">Smaller coins appear only when they meet the listing standards: steady trading volume, real liquidity, reliable pricing, a verifiable identity, support on established exchanges and dependable data.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- MY REAL PORTFOLIO ---------- -->
+  <div class="room" id="real" role="tabpanel" aria-labelledby="tab-real" hidden>
+    <div class="room-head">
+      <h2>My Real Portfolio</h2>
+      <div class="room-tools"><span class="lock-badge">Private · only you see this</span></div>
+    </div>
+    <div class="ledger">
+      <p class="ledger-lead">A private tracker for your actual stocks and crypto, entered by hand. It is not a game account and has no starting balance.</p>
+      <ul class="privacy-list">
+        <li>Never shown to clubs, leaderboards, player profiles, discussions or share images.</li>
+        <li>No brokerage connection, no brokerage passwords, and no trades.</li>
+        <li>Your figures stay out of site statistics, logs and web addresses.</li>
+      </ul>
+      <form class="lot-form" aria-labelledby="lot-h" onsubmit="return false">
+        <h3 id="lot-h">Add a purchase lot</h3>
+        <fieldset disabled>
+          <legend class="sr-only">Purchase lot details</legend>
+          <label>Ticker or asset ID <input type="text" placeholder="e.g. a stock ticker or coin ID"></label>
+          <label>Quantity <input type="number" placeholder="0"></label>
+          <label>Price paid <input type="number" placeholder="0.00"></label>
+          <label>Purchase date <input type="date"></label>
+          <label>Fees <input type="number" placeholder="0.00"></label>
+          <label class="wide">Notes <input type="text" placeholder="Optional"></label>
+          <button type="submit" class="btn btn-plain">Save lot</button>
+        </fieldset>
+        <p class="section-note">This form is a preview. Saving opens once private, signed-in accounts are built (Phase Six). Nothing typed here is kept.</p>
+      </form>
+      <div class="ledger-calc">
+        <h3>What it will work out for you</h3>
+        <p>Total invested · Current value · Today's change · Realized and unrealized gain or loss · Overall return · How your money is spread across holdings · How each holding is doing</p>
+        <h3>Research on what you own</h3>
+        <p>Upcoming earnings, new SEC filings, company developments, regulatory issues, major announcements and network changes for the coins you hold.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLUBS ============ -->
+<section class="club" id="club" aria-labelledby="club-h">
+  <div class="club-call">
+    <h2 id="club-h" class="section-h">Private Investment Clubs</h2>
+    <p>Play alone as long as you like. When you're ready, open a private club for your friends.</p>
+    <button type="button" class="btn btn-blue btn-big" data-compete aria-expanded="false" aria-controls="club-room">Compete With Your Friends</button>
+  </div>
+
+  <div class="club-room" id="club-room" hidden>
+    <div class="club-banner">
+      <span class="sample-tag">Sample club</span>
+      <h3>The Conanicut Investment Society</h3>
+      <p>5 members · competition is on (it starts once 2 or more play)</p>
+      <div class="invite">
+        <label for="invite-link">Invitation link</label>
+        <input id="invite-link" value="Invitation links arrive with player accounts" readonly>
+        <button type="button" class="btn btn-plain btn-small" disabled>Copy invitation</button>
+      </div>
+    </div>
+
+    <h4 class="sub-h">Standings</h4>
+    <p class="section-note">Sample members, not registered players. Players who joined on different dates faced different markets, so the comparable-period column measures everyone over the same stretch.</p>
+    <div class="table-wrap" tabindex="0" aria-label="Club standings">
+      <table class="standings" data-standings>
+        <thead><tr><th scope="col">Member</th><th scope="col">Joined</th><th scope="col" class="num">Days</th><th scope="col" class="num">Started with</th><th scope="col" class="num">Fortune now</th><th scope="col" class="num">Total return</th><th scope="col" class="num">7 days</th><th scope="col" class="num">30 days</th><th scope="col" class="num">Same period*</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="section-note">* Every member's return since the newest member joined.</p>
+
+    <div class="consent">
+      <label><input type="checkbox" checked disabled> Share my simulated holdings with this club</label>
+      <p class="section-note">Members choose this themselves and can leave a club at any time. Only game portfolios are ever shared; My Real Portfolio never is.</p>
+    </div>
+
+    <h4 class="sub-h">Discussion: Harbor Light Therapeutics (HLTX.SMP)</h4>
+    <ol class="thread" data-thread></ol>
+    <form class="reply-form" onsubmit="return false">
+      <fieldset disabled>
+        <legend class="sr-only">Add a comment</legend>
+        <label for="reply-box">Add to the discussion</label>
+        <textarea id="reply-box" rows="3" placeholder="Comments open with club accounts"></textarea>
+        <div class="reply-row">
+          <select aria-label="Sentiment"><option>No label</option><option>Bullish</option><option>Bearish</option><option>Neutral</option></select>
+          <button type="submit" class="btn btn-plain">Post</button>
+          <button type="button" class="btn btn-plain">Ask the AI to fact-check</button>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</section>
+
+<!-- ============ AI RECORD ============ -->
+<section class="ai-record" id="ai-record" aria-labelledby="ai-h">
+  <h2 id="ai-h" class="section-h">Can AI Pick Winners? The Public Record</h2>
+  <p class="section-note">Sample record for layout. In the live game every AI pick is logged with its time, price, reasoning and risks, and the losers stay on the board next to the winners. Nothing is edited after the fact.</p>
+  <div class="ai-compare" data-ai-compare></div>
+  <div class="table-wrap" tabindex="0" aria-label="AI picks record">
+    <table class="ai-picks" data-ai-picks>
+      <thead><tr><th scope="col">Published</th><th scope="col">Pick</th><th scope="col">Catalyst</th><th scope="col" class="num">Price then</th><th scope="col" class="num">1 day</th><th scope="col" class="num">5 days</th><th scope="col" class="num">30 days</th><th scope="col">Method</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <dl class="ai-stats" data-ai-stats></dl>
+</section>
+
+<!-- ============ SHARE ============ -->
+<section class="share" id="share" aria-labelledby="share-h">
+  <h2 id="share-h" class="section-h">Share the Game</h2>
+  <div class="share-grid">
+    <figure class="share-preview">
+      <img src="/ghost-game/img/og-card.png" width="1200" height="630" alt="Share picture: Doug Garceau's Ghost Wealth, The Investing Game. Play now. Start with $100,000 in virtual cash." loading="lazy">
+      <figcaption>This picture shows when the link is posted on Facebook and other sites.</figcaption>
+    </figure>
+    <div class="share-actions">
+      <a class="btn btn-blue" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdouggarceau.com%2Fghost-game%2F" target="_blank" rel="noopener">Share on Facebook</a>
+      <button type="button" class="btn btn-plain" data-share-native hidden>Share from this device</button>
+      <button type="button" class="btn btn-plain" data-copy-link>Copy link</button>
+      <button type="button" class="btn btn-plain" data-copy-promo>Copy promotional message</button>
+      <p class="share-status" role="status" aria-live="polite" data-share-status></p>
+      <p class="section-note">Personal invitations to a private club arrive with player accounts. Share pictures never show anyone's portfolio.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><strong>Simulated funds only.</strong> Ghost Wealth does not execute real trades, connect to brokerages or give investment advice. No game result promises a real-world return.</p>
+  <p>Collegiate editions are original designs inspired by school colours. No college or university sponsors, endorses or licenses this game.</p>
+  <p>Doug Garceau's Ghost Wealth is a product of Doug Garceau AI Labs. Looking for market news? Visit <a href="/ghost/">Ghost Wealth Systems</a>.</p>
+  <p class="foot-status">Prototype status: design preview with sample data. Player accounts, live prices, AI research, clubs and the private tracker are built in later phases.</p>
+</footer>
+
+<!-- ============ DIALOGS ============ -->
+<dialog id="dlg-create" aria-labelledby="dlg-create-h">
+  <form method="dialog" class="dlg">
+    <h2 id="dlg-create-h">Create Player</h2>
+    <p class="dlg-note">Preview only. Player accounts open in Phase Two; this form saves nothing.</p>
+    <fieldset disabled>
+      <legend class="sr-only">New player</legend>
+      <label>Username <input type="text" autocomplete="off"></label>
+      <label>Email address <input type="email" autocomplete="off"></label>
+      <label>Password <input type="password" autocomplete="new-password"></label>
+      <label>Avatar <select><option>Shield</option><option>Pennant</option><option>Anchor</option><option>Lantern</option></select></label>
+      <label>Collegiate edition <select data-edition-names></select></label>
+    </fieldset>
+    <p>Each new player gets $100,000 for Ghost Stock Trader and a separate $100,000 for Crypto-opoly, credited once.</p>
+    <button class="btn btn-plain" value="close">Close</button>
+  </form>
+</dialog>
+<dialog id="dlg-return" aria-labelledby="dlg-return-h">
+  <form method="dialog" class="dlg">
+    <h2 id="dlg-return-h">Returning Player</h2>
+    <p class="dlg-note">Preview only. Sign-in opens in Phase Two.</p>
+    <fieldset disabled>
+      <legend class="sr-only">Sign in</legend>
+      <label>Email address <input type="email" autocomplete="off"></label>
+      <label>Password <input type="password" autocomplete="off"></label>
+    </fieldset>
+    <p>Your balances, holdings and edition will follow you to any computer, phone or tablet.</p>
+    <button class="btn btn-plain" value="close">Close</button>
+  </form>
+</dialog>
+<dialog id="dlg-howto" aria-labelledby="dlg-howto-h">
+  <form method="dialog" class="dlg">
+    <h2 id="dlg-howto-h">How to Play</h2>
+    <ol class="howto">
+      <li>Create a player. You get $100,000 in virtual cash for stocks and a separate $100,000 for Crypto-opoly.</li>
+      <li>Read the day's catalyst dossiers. Each one names the company, the people, the dates, the money and the risks.</li>
+      <li>Decide: buy, sell, hold or pass. Every trade asks you to confirm first. Passing is recorded too, so you can see later what you skipped.</li>
+      <li>Watch the balance board. Prices follow the real markets; the money is imaginary.</li>
+      <li>When you're ready, press Compete With Your Friends to open a private club, invite friends and argue about each other's picks.</li>
+      <li>There's no finish line and no reset. Join any day and play as long as you like.</li>
+    </ol>
+    <button class="btn btn-plain" value="close">Close</button>
+  </form>
+</dialog>
+<dialog id="dlg-trade" aria-labelledby="dlg-trade-h">
+  <form method="dialog" class="dlg" data-trade-form>
+    <h2 id="dlg-trade-h">Order ticket</h2>
+    <p class="dlg-note">Sample trade. It moves the sample numbers on this page and is gone when you reload. Nothing is saved.</p>
+    <dl class="facts tight" data-ticket></dl>
+    <label class="qty">Quantity <input type="number" min="0" step="any" data-ticket-qty inputmode="decimal"></label>
+    <dl class="facts tight" data-ticket-totals></dl>
+    <p class="ticket-error" role="alert" data-ticket-error></p>
+    <div class="dlg-buttons">
+      <button type="button" class="btn btn-blue" data-ticket-confirm>Confirm sample trade</button>
+      <button class="btn btn-plain" value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Shared original crest: shield with GW monogram (not any school's mark) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="crest" viewBox="0 0 40 46">
+      <path d="M20 1.5 37.5 6v15.5c0 11.2-7.4 19-17.5 23C9.9 40.5 2.5 32.7 2.5 21.5V6Z" fill="var(--primary)" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M20 6.5 33 10v11.3c0 8.4-5.4 14.4-13 17.6-7.6-3.2-13-9.2-13-17.6V10Z" fill="none" stroke="var(--on-primary)" stroke-width="1" opacity=".55"/>
+      <text x="20" y="27.5" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="14" fill="var(--on-primary)">GW</text>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="/ghost-game/js/themes.js"></script>
+<script src="/ghost-game/js/game.js"></script>
+</body>
+</html>

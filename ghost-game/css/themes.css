@@ -1,0 +1,155 @@
+/* Ghost Wealth — collegiate edition themes.
+   One block per edition. Every themed colour in the game reads from these
+   custom properties, so a new edition is one new block here plus one entry
+   in js/themes.js. Editions are original designs inspired by school colours;
+   no school logos, seals or licensed fonts are used. */
+
+:root,
+:root[data-edition="nautical"] {
+  --edition-name: "Original Nautical Edition";
+  --background: #0e1a2e;          /* page backdrop */
+  --background-2: #0a1322;
+  --surface: #f2ead7;             /* printed card stock */
+  --surface-2: #e8dec6;
+  --primary: #13294b;             /* main band colour */
+  --on-primary: #f6f0e1;
+  --primary-text: #13294b;        /* primary colour safe for text on --surface */
+  --secondary: #a8202e;           /* signal red */
+  --on-secondary: #ffffff;
+  --accent: #a8823a;              /* restrained gold, rules and hardware */
+  --text: #1b1a17;
+  --text-muted: #4a463d;
+  --border: #2a2a24;
+  --heading-font: "Playfair Display", "Libre Baskerville", Georgia, serif;
+  --body-font: "Libre Baskerville", "PT Serif", Georgia, serif;
+  --scoreboard-frame: #4a2516;    /* mahogany */
+  --scoreboard-frame-2: #2e160c;
+  --stripe-a: #13294b;
+  --stripe-b: #f2ead7;
+}
+
+:root[data-edition="princeton"] {
+  --edition-name: "Princeton-inspired Edition";
+  --background: #14110e;
+  --background-2: #0b0907;
+  --surface: #f3ead6;
+  --surface-2: #e9dcc0;
+  --primary: #e77500;             /* Princeton orange (PMS 158) */
+  --on-primary: #121212;
+  --primary-text: #9c4a00;
+  --secondary: #121212;           /* black */
+  --on-secondary: #f3ead6;
+  --accent: #e77500;
+  --text: #121212;
+  --text-muted: #45403a;
+  --border: #121212;
+  --scoreboard-frame: #3b1e10;
+  --scoreboard-frame-2: #221007;
+  --stripe-a: #121212;
+  --stripe-b: #e77500;
+}
+
+:root[data-edition="brown"] {
+  --edition-name: "Brown University-inspired Edition";
+  --background: #22170f;
+  --background-2: #150e09;
+  --surface: #f4ede0;
+  --surface-2: #e9dfcc;
+  --primary: #4e3629;             /* Brown brown */
+  --on-primary: #ffffff;
+  --primary-text: #4e3629;
+  --secondary: #c00404;           /* Brown red */
+  --on-secondary: #ffffff;
+  --accent: #c00404;
+  --text: #1c1410;
+  --text-muted: #4d4038;
+  --border: #2b1d15;
+  --scoreboard-frame: #4e3629;
+  --scoreboard-frame-2: #2f2018;
+  --stripe-a: #4e3629;
+  --stripe-b: #c00404;
+}
+
+:root[data-edition="ric"] {
+  --edition-name: "Rhode Island College-inspired Edition";
+  --background: #24070d;
+  --background-2: #160408;
+  --surface: #f4ece0;
+  --surface-2: #eadfcc;
+  --primary: #8e0a26;             /* maroon */
+  --on-primary: #ffffff;
+  --primary-text: #8e0a26;
+  --secondary: #bf9206;           /* dark gold */
+  --on-secondary: #1a1206;
+  --accent: #bf9206;
+  --text: #1a1012;
+  --text-muted: #4c3a3d;
+  --border: #2a1015;
+  --scoreboard-frame: #4a1420;
+  --scoreboard-frame-2: #2c0b12;
+  --stripe-a: #8e0a26;
+  --stripe-b: #bf9206;
+}
+
+:root[data-edition="ccri"] {
+  --edition-name: "Community College of Rhode Island-inspired Edition";
+  --background: #0a2016;
+  --background-2: #06140e;
+  --surface: #f3f0e4;
+  --surface-2: #e6e2d1;
+  --primary: #006b3f;             /* CCRI green (PMS 349) */
+  --on-primary: #ffffff;
+  --primary-text: #006b3f;
+  --secondary: #1b1b1b;
+  --on-secondary: #ffffff;
+  --accent: #006b3f;
+  --text: #121612;
+  --text-muted: #3d4640;
+  --border: #16201a;
+  --scoreboard-frame: #3a2a18;
+  --scoreboard-frame-2: #22180d;
+  --stripe-a: #006b3f;
+  --stripe-b: #ffffff;
+}
+
+:root[data-edition="uri"] {
+  --edition-name: "University of Rhode Island-inspired Edition";
+  --background: #041a38;
+  --background-2: #021026;
+  --surface: #f2efe6;
+  --surface-2: #e3e0d4;
+  --primary: #041e42;             /* URI navy (PMS 282) */
+  --on-primary: #ffffff;
+  --primary-text: #041e42;
+  --secondary: #68abe8;           /* Keaney blue (PMS 292) */
+  --on-secondary: #041e42;
+  --accent: #68abe8;
+  --text: #0c1422;
+  --text-muted: #384356;
+  --border: #0c1a30;
+  --scoreboard-frame: #3d2617;
+  --scoreboard-frame-2: #24150b;
+  --stripe-a: #041e42;
+  --stripe-b: #68abe8;
+}
+
+:root[data-edition="mit"] {
+  --edition-name: "MIT-inspired Edition";
+  --background: #1b1718;
+  --background-2: #0f0c0d;
+  --surface: #f1efea;
+  --surface-2: #e2dfd8;
+  --primary: #a31f34;             /* cardinal red */
+  --on-primary: #ffffff;
+  --primary-text: #a31f34;
+  --secondary: #8a8b8c;           /* silver gray */
+  --on-secondary: #111111;
+  --accent: #8a8b8c;
+  --text: #151314;
+  --text-muted: #45403f;
+  --border: #222020;
+  --scoreboard-frame: #3e2a22;
+  --scoreboard-frame-2: #241813;
+  --stripe-a: #a31f34;
+  --stripe-b: #8a8b8c;
+}
