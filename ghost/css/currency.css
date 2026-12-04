@@ -11,20 +11,20 @@
    leaving the shared layout, visibility, and interaction rules in place. */
 @layer ghostCurrency {
   :root {
-    --note-stock: #ececcc;
-    --note-paper: #ececcc;
-    --note-light: #f3f3cf;
-    --note-wash: #e6e7c8;
-    --note-ink: #25261d;
-    --note-muted: #50544b;
-    --note-edging: #717666;
-    --note-rule: #b7bba6;
-    --note-green: #20753e;
-    --note-deep: #20763f;
-    --note-seal: #159e55;
-    --note-serial-print: #46a261;
-    --note-serial-text: #327345;
-    --note-loss: #783f32;
+    --note-stock: #e4e4b6;
+    --note-paper: #e4e4b6;
+    --note-light: #ededb6;
+    --note-wash: #dcdeb3;
+    --note-ink: #161711;
+    --note-muted: #484c44;
+    --note-edging: #666a5c;
+    --note-rule: #acb098;
+    --note-green: #1d6938;
+    --note-deep: #1d6a39;
+    --note-seal: #138e4d;
+    --note-serial-print: #3f9257;
+    --note-serial-text: #2d683e;
+    --note-loss: #6c392d;
     --note-heading: "Old Standard TT", Georgia, "Times New Roman", serif;
     --note-copy: "PT Serif", Georgia, serif;
     --note-caps: "Cinzel", "Palatino Linotype", Georgia, serif;
@@ -232,7 +232,7 @@
     height: auto !important;
     aspect-ratio: 160 / 62 !important;
     border: 0 !important;
-    background: url("../img/currency-flourish.svg?v=2") top left / contain no-repeat !important;
+    background: url("../img/currency-flourish.svg?v=3") top left / contain no-repeat !important;
     pointer-events: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -250,7 +250,7 @@
     padding-inline: clamp(23px, 4vw, 46px) !important;
     align-items: flex-start !important;
     text-align: left !important;
-    background: url("../img/currency-rule.svg?v=2") left bottom 5px / 112px 8px repeat-x, var(--note-light) !important;
+    background: url("../img/currency-rule.svg?v=3") left bottom 5px / 112px 8px repeat-x, var(--note-light) !important;
   }
   #hero27 .ht { text-wrap: balance; }
   #coverSlot .cvr {
@@ -336,13 +336,13 @@
   /* At this width the quote face reaches 24px, allowing the lighter
      green sampled from the serial's printed strokes. */
   @media (min-width: 1455px) {
-    #rails27 .gq .gp { color: #3f965b !important; }
+    #rails27 .gq .gp { color: #398752 !important; }
   }
   #rails27 .gq .gc.dn, .reader .lg.neg b { color: var(--note-loss) !important; }
   #rails27 .c::before { color: var(--note-muted) !important; }
   #rails27 a.t27ev {
-    background: url("../img/currency-rule.svg?v=2") left bottom 3px / 94px 6px repeat-x,
-        url("../img/currency-flourish.svg?v=2") left 3px top 2px / 42px auto no-repeat,
+    background: url("../img/currency-rule.svg?v=3") left bottom 3px / 94px 6px repeat-x,
+        url("../img/currency-flourish.svg?v=3") left 3px top 2px / 42px auto no-repeat,
         var(--note-paper) !important;
     border: 3px double var(--note-edging) !important;
     border-radius: 1px !important;
@@ -414,14 +414,14 @@
   #whatsOn .wo-n b { font-family: var(--note-heading) !important; }
   #hlBox .hlt small, #whatsOn .wo-lb { color: var(--note-muted) !important; }
   footer.site-footer {
-    background: url("../img/currency-rule.svg?v=2") top repeat-x var(--note-stock) !important;
+    background: url("../img/currency-rule.svg?v=3") top repeat-x var(--note-stock) !important;
     background-size: 112px 8px !important;
     border-top: 0 !important;
     padding-top: 17px !important;
   }
   .w > h1 { font: 700 clamp(32px, 5vw, 48px)/1.1 var(--note-heading) !important; }
   .w > h2[id] {
-    background: url("../img/currency-flourish.svg?v=2") right top 3px / 54px auto no-repeat !important;
+    background: url("../img/currency-flourish.svg?v=3") right top 3px / 54px auto no-repeat !important;
     padding-right: 58px;
     font-family: var(--note-caps) !important;
     border-top: 3px double var(--note-edging) !important;
@@ -503,7 +503,7 @@
     width: clamp(60px, 7.2vw, 104px) !important;
     aspect-ratio: 370 / 218 !important;
     background: var(--note-ink) !important;
-    -webkit-mask: url("../img/engraved-corner.webp") top left / contain no-repeat;
-    mask: url("../img/engraved-corner.webp") top left / contain no-repeat;
+    -webkit-mask: url("../img/engraved-corner.webp?v=d") top left / contain no-repeat;
+    mask: url("../img/engraved-corner.webp?v=d") top left / contain no-repeat;
   }
 }
