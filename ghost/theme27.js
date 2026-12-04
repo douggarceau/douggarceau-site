@@ -57,7 +57,7 @@ addEventListener('resize',()=>{clearTimeout(ban27.t);ban27.t=setTimeout(ban27,12
 /* Section accents (opt-in: window.T27.sec = {now,news,music,tech,calendar,explore}). The accent follows the
    page actually shown, so it stays right after Back, Forward and refresh. The masthead keeps the site's own color. */
 addEventListener('popstate',ev=>{const t=ev.state&&ev.state.t27tab;if(!t||t===cur||!TABV[t])return;cur=t;SF=t==='Tech'?TECHF:null;MODE=t==='Music'?'music':null;mark()});
-let lastSec='';R.style.setProperty('--brand',C.a||'#E10600');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
+let lastSec='';R.style.setProperty('--brand',C.a||'#E10600');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0C110E');
 function sec27(){let v='';try{v=STATE.view}catch(_){return}
  const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':null;
  if(want&&want!==cur){cur=want;mark()}
@@ -65,7 +65,7 @@ function sec27(){let v='';try{v=STATE.view}catch(_){return}
  if(!C.sec)return;const k=v==='read'?lastSec:(want?want.toLowerCase():'');if(v!=='read')lastSec=k;
  if(R.getAttribute('data-sec27')!==k){R.setAttribute('data-sec27',k);const c=(k&&C.sec[k])||C.a||'#E10600';R.style.setProperty('--a',c);
   /* filled buttons: a deeper shade with white text where the site gives one (red, blue, purple, green); otherwise the bright color with dark text */
-  R.style.setProperty('--a-fill',(k&&C.secFill&&C.secFill[k])||c);R.style.setProperty('--a-ink',(k&&C.secFill&&C.secFill[k])?'#FFFFFF':(C.secInk||'#0B0D12'))}}
+  R.style.setProperty('--a-fill',(k&&C.secFill&&C.secFill[k])||c);R.style.setProperty('--a-ink',(k&&C.secFill&&C.secFill[k])?'#FFFFFF':(C.secInk||'#0C110E'))}}
 /* any old serif or display face left over from earlier styling switches to the new faces */
 const OLD=/Georgia|Playfair|PT Serif|Libre Caslon|Bodoni|Abril|DM Serif|Old Standard|Cinzel|Marcellus|Satisfy|Special Elite|Cormorant|Alfa Slab|Oswald|Anton|Bebas|Times|serif$/i;
 function fonts(){if(C.skin)return;/* a skin sets its own type and colors; keep art and fonts as they are */document.addEventListener('keydown',e=>{if(e.key==='Escape')R.classList.remove('dir27')});
@@ -264,7 +264,7 @@ const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;ret
 function dedupe(){const hb=document.getElementById('hlBox');if(hb){const vis=[...hb.querySelectorAll('a.hlr')].some(a=>!/^\?story=/.test(a.getAttribute('href')||''));hb.style.setProperty('display',vis?'':'none',vis?'':'important')}
 const h=document.getElementById('hero27');const lead=h&&h.dataset.story;
  document.querySelectorAll('.cvside .sea-g [data-story]').forEach(b=>{if(lead&&b.dataset.story===lead)b.style.setProperty('display','none','important');
-  if(false){b.dataset.b27='1';b.style.setProperty('background-image','linear-gradient(90deg,rgba(12,14,18,.96) 35%,rgba(12,14,18,.6)),url(/img/bg27/'+BG[hash(b.dataset.story)%BG.length]+'.jpg)','important');b.style.setProperty('background-size','cover','important');b.style.setProperty('background-position','center','important')}})}
+  if(false){b.dataset.b27='1';b.style.setProperty('background-image','linear-gradient(90deg,rgba(12,18,14,.96) 35%,rgba(12,18,14,.6)),url(/img/bg27/'+BG[hash(b.dataset.story)%BG.length]+'.jpg)','important');b.style.setProperty('background-size','cover','important');b.style.setProperty('background-position','center','important')}})}
 /* backgrounds for the flipping boxes */
 const BG=['bg41-data-mesh','bg42-wireframe-terrain','bg43-graphite-gradient','bg44-particle-field','bg45-glass-panels','bg46-lidar-scan','bg47-liquid-chrome','bg48-aurora-edge','bg49-led-dot-matrix','bg50-orbit-lines'];
 let bi=Math.floor(Math.random()*BG.length),bi_=bi+3;
