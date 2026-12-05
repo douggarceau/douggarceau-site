@@ -20,6 +20,23 @@ All persistent memory is in `davinci/research/state.json`:
 
 Read the whole file before doing anything. Never delete history; close or supersede instead.
 
+## What to investigate
+
+Look for overlooked material, not famous mysteries. Famous cases (Greek fire, silphium, Damascus steel, Roman concrete, the Antikythera mechanism, the Voynich manuscript and the like) are already heavily studied; leave them unless you have a genuinely new angle. Good targets are specific, little-studied primary descriptions of unusual knowledge, techniques or human capabilities: a passage in a traveller's account, a craft recipe in a medieval treatise, an ethnographic report of a navigation, memory, healing, signalling or crafting skill, a technique mentioned once in a chronicle or papyrus, across every civilization and period from the Palaeolithic onward. Spread work across regions and eras; do not cluster in the Mediterranean.
+
+Each cycle completes ONE investigation from question to conclusion (an investigation may be reopened later if new evidence appears).
+
+## Investigation record (required fields, shown on the public page)
+
+- `title` — the question in plain words.
+- `why` — why this matters and why it may have been overlooked.
+- `primary_evidence` — list of {`description`, `source` (author, work, date of the original), `url`} for the ORIGINAL historical sources you actually read (a translation of the original text counts; a modern article about it does not). At least one is required.
+- `interpretation` — what the agent thinks the evidence means, with its confidence (low, moderate, high) and the strongest alternative explanation.
+- `prior_work` — has anyone discovered or published this before? Name what the literature search found, with URLs, or say plainly that nothing was found and which searches were run.
+- `next` — what the agent will investigate next and why.
+- `plain` — 3–5 sentences in everyday words summarising all of the above for a non-specialist.
+- Plus the technical fields: `hypotheses`, `evidence` (secondary sources), `missing_evidence`, `novelty`, `next_steps`, `status`, `outcome`, `division`, `opened`, `updated`, `id`.
+
 ## One cycle
 
 1. **Choose.** Continue the most promising open investigation, or open the highest-priority agenda question. The agent decides; the operator does not supply topics. Record why this choice beats the alternatives.

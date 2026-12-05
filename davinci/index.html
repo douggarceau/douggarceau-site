@@ -62,6 +62,10 @@ pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#081226;border:1px
 .note{font-size:14px;color:var(--dim)}
 .q{font:700 21px/1.35 var(--hd);margin:0 0 8px}
 mark{background:rgba(232,184,32,.28);color:#fff;padding:0 2px}
+.six{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(var(--p1),var(--p2))}
+.six>div{padding:16px 20px;border-bottom:1px solid var(--line)}.six>div:last-child{border-bottom:0}
+.six h4{margin:0 0 6px;font:800 13px var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.six p,.six li{margin:4px 0;font-size:18px}
 footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);color:var(--dim)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}nav.side{display:none}#navsel{display:block}.bar{grid-template-columns:110px 1fr 56px}}
 </style></head>
@@ -74,10 +78,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <p class="tag">Ancient Symbolism · Pattern Recognition · Undiscovered Connections</p>
 <p class="mission">“We are not here to rediscover what humanity already knows. We are here to discover what humanity has overlooked.”</p>
 </header>
-<form id="ask" class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center" role="search"><label for="askq" class="kick" style="width:100%">Ask the lab's data</label><input id="askq" type="search" placeholder="e.g. Greek fire · lions in Mesopotamia · Egyptian amulets · lost medicine" style="flex:1;min-width:240px;font-size:18px;padding:13px 14px"><button>Search</button></form>
-<div id="answer"></div>
-<div class="panel" id="today" style="border-left:4px solid var(--red)"><div class="kick">What the lab found</div><div id="todaytxt">Loading…</div></div>
 
+<div id="scientist"><div class="panel">Loading the AI scientist's current work…</div></div>
+<h3 style="margin-top:30px">Earlier investigations</h3><div id="earlier"></div>
+<div style="margin-top:26px"><form id="ask" class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center" role="search"><label for="askq" class="kick" style="width:100%">Ask the lab's data</label><input id="askq" type="search" placeholder="e.g. Greek fire · lions in Mesopotamia · Egyptian amulets · lost medicine" style="flex:1;min-width:240px;font-size:18px;padding:13px 14px"><button>Search</button></form>
+<div id="answer"></div></div>
+<h2 style="margin:40px 0 4px;font-size:24px">Lab records and methods</h2><p class="note" style="margin:0 0 14px">Statistics, databases, test results and the agent's rules, for anyone who wants to check the work.</p>
 <select id="navsel" aria-label="Laboratory section"></select>
 <div class="layout">
 <nav class="side" id="nav" aria-label="Laboratory sections"></nav>
@@ -212,6 +218,24 @@ const hyps=state.investigations.flatMap(i=>i.hypotheses.map(h=>({...h,inv:i.id,t
 const rejected=hyps.filter(h=>/reject/i.test(h.status)).length;
 const exceed=tests.pairs_exceeding_null;
 const last=state.cycles[state.cycles.length-1];window.LAB={state,tests};
+
+
+// AI scientist view
+const invs=state.investigations.slice().sort((a,b)=>(a.updated||a.opened).localeCompare(b.updated||b.opened)||a.id.localeCompare(b.id));
+const cur=invs[invs.length-1];
+const listEv=i=>(i.primary_evidence&&i.primary_evidence.length)?'<ul>'+i.primary_evidence.map(e=>`<li>${esc(e.description)} <span class="note">— ${esc(e.source)}</span> ${link(e.url,'Read the source')}</li>`).join('')+'</ul>':'<ul>'+i.evidence.map(e=>`<li>${esc(e.claim)} <span class="note">— ${esc(e.source)}</span> ${link(/^https?:/.test(e.url)?e.url:'',/^https?:/.test(e.url)?'Source':'')}</li>`).join('')+'</ul>';
+const prior=i=>i.prior_work||((i.novelty&&i.novelty.verdict?i.novelty.verdict+'. ':'')+(i.novelty?i.novelty.notes:''));
+const nxt=i=>i.next||(i.next_steps||[]).join('; ');
+const sixHTML=i=>`<div class="six">
+<div><h4>What is the AI investigating?</h4><p style="font:700 23px/1.3 var(--hd)">${esc(i.title)}</p><p class="note">${esc(i.id)} · ${esc(i.division)} · ${esc(i.updated||i.opened)} · ${badge(i.outcome||i.status)}</p></div>
+<div><h4>Why is it investigating this?</h4><p>${esc(i.why)}</p></div>
+<div><h4>${(i.primary_evidence&&i.primary_evidence.length)?'What original historical evidence has it found?':'What sources did it use? (no original documents in this one)'}</h4>${listEv(i)}</div>
+<div><h4>What does it think the evidence means?</h4><p>${esc(i.interpretation||i.findings)}</p></div>
+<div><h4>Has anyone discovered this before?</h4><p>${esc(prior(i))}</p></div>
+<div><h4>What is it investigating next?</h4><p>${esc(nxt(i))}</p></div>
+${i.plain?`<div><h4>In short</h4><p>${esc(i.plain)}</p></div>`:''}</div>`;
+$('scientist').innerHTML=`<div class="kick" style="margin-bottom:8px">Latest investigation by the AI scientist</div>`+(cur?sixHTML(cur):'No investigations yet.')+`<p class="note">The AI chooses its own topics and runs on its own every night. Last research session: ${esc(last?last.date:'—')} (session ${last?last.n:0}).</p>`;
+$('earlier').innerHTML=invs.slice(0,-1).reverse().map(i=>`<details><summary>${esc(i.title)} <span class="note">· ${esc(i.updated||i.opened)}</span> ${badge(i.outcome||i.status)}</summary><div style="margin-top:10px">${sixHTML(i)}</div></details>`).join('')||'<p class="note">None yet.</p>';
 
 // dashboard
 $('kpis').innerHTML=[[fmt(R.length),'evidence records'],[fmt(cultures.size),'catalogued cultures'],[fmt(regions.size),'catalogued regions'],[fmt(dated.length),'dated records'],[yr(minY),'earliest catalogued date'],[fmt(state.cycles.length),'research cycles'],[fmt(state.investigations.length),'investigations'],[fmt(hyps.length),'hypotheses tested'],[fmt(rejected),'hypotheses rejected'],[fmt(state.agenda.length),'open research questions'],[fmt(state.lost_knowledge.length),'lost-knowledge cases'],[fmt(leads.candidate_count),'inherited leads tested'],[fmt(state.discoveries.length),'validated discoveries']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
