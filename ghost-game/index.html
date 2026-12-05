@@ -40,8 +40,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ghost-game/css/themes.css?v=3">
-<link rel="stylesheet" href="/ghost-game/css/game.css?v=3">
-</head>
+<link rel="stylesheet" href="/ghost-game/css/game.css?v=4">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--background);color:#f4f6f9}.modern-intro{padding:24px 0 12px}.modern-intro h1{font:800 clamp(32px,5vw,54px)/1.1 system-ui;margin:0}.modern-intro p{color:#d2d6db;margin:8px 0 16px}.research-hub{background:#13294a;color:#fff;border:1px solid #536987;border-radius:10px;padding:20px;margin:12px 0 24px}.research-hub h2{margin:0;font:700 24px system-ui}.research-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.research-links a{display:block;padding:14px;background:#0a1428;border:1px solid #536987;border-radius:6px;text-decoration:none}.research-links a:hover{text-decoration:underline}.research-links span{display:block;font-size:15px;color:#d2d6db;margin-top:5px}.scoreboard{background:#13294a!important;color:#fff!important;border:1px solid #536987!important;box-shadow:none!important;border-radius:10px!important;padding:18px!important}.scoreboard .screw{display:none}.sb-plate,.sb-foot{background:none!important;color:#fff!important;box-shadow:none!important;border:0!important;font-family:system-ui!important}.sb-rows{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px!important}.metric{background:#0a1428;border:1px solid #536987;border-radius:6px;padding:14px;min-width:0}.metric-label{display:block;font-size:14px;color:#d2d6db}.metric-value{display:block;font-size:clamp(20px,2.5vw,28px);font-variant-numeric:tabular-nums;color:#fff;overflow-wrap:anywhere}.metric-value.up{color:#83e6a4}.metric-value.down{color:#ff9c9c}.room,.quote-board,.dossier,.club,.ai-record,.share,.ledger{font-family:system-ui!important;box-shadow:none!important;border-radius:8px!important}.room h2,.room h3,.section-h{font-family:system-ui!important}.btn{box-shadow:none!important;text-transform:none;letter-spacing:0}.room-rule{color:#d2d6db}.topbar{position:static}.instr-actions{display:flex;flex-wrap:wrap;gap:8px}.foot{color:#d2d6db}
+</style></head>
 <body>
 <a class="skip" href="#play">Skip to the game</a>
 
@@ -66,79 +68,14 @@
   <div class="prefs">
     <label class="sr-only" for="edition-top">Collegiate edition</label>
     <select id="edition-top" class="edition-select" data-edition-select></select>
-    <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true">Flip motion: On</button>
+    
   </div>
 </header>
 
 <main>
 
-<!-- ============ THE BOX ============ -->
-<section class="cover" id="top" aria-labelledby="game-title">
-  <div class="cover-stage">
-    <div class="box" aria-hidden="false">
-      <div class="box-lid">
-        <div class="lid-stripes" aria-hidden="true"></div>
-        <div class="lid-inner">
-          <p class="lid-maker">A Doug Garceau AI Labs Game</p>
-          <div class="lid-ornament" aria-hidden="true" data-ornament></div>
-          <h1 id="game-title" class="lid-title">
-            <span class="lid-by">Doug Garceau's</span>
-            <span class="lid-name">Ghost Wealth</span>
-            <span class="lid-sub">The Investing Game</span>
-          </h1>
-          <div class="lid-banknote">
-            <span class="note-figure">$100,000</span>
-            <span class="note-words">in virtual cash for every player</span>
-          </div>
-          <ul class="lid-features">
-            <li>Stocks</li><li>Crypto-opoly</li><li>Investment Clubs</li>
-          </ul>
-          <p class="lid-edition" data-edition-label>Original Nautical Edition</p>
-          <svg class="lid-crest" viewBox="0 0 40 46" aria-hidden="true"><use href="#crest"/></svg>
-          <p class="lid-players">For 1 or more players</p>
-        </div>
-      </div>
-      <div class="box-side" aria-hidden="true"><span>Ghost Wealth</span><span>The Investing Game</span></div>
-    </div>
-  </div>
-
-  <!-- ============ INSTRUCTIONS (side of the box) ============ -->
-  <div class="instructions" id="play">
-    <p class="instr-kicker">How to play</p>
-    <h2>Welcome to Ghost Wealth</h2>
-    <p class="instr-lead">Start with $100,000. Use the intelligence. Build your fortune.</p>
-    <p>Start anytime. Read the research, buy or sell investments, and watch your balance change. Play alone or invite friends.</p>
-    <p class="instr-motto">The markets are real. The money is imaginary. The decisions are yours.</p>
-
-    <div class="instr-actions">
-      <a class="btn btn-blue btn-big" href="#stocks" data-room-link="stocks">Play Stocks</a>
-      <a class="btn btn-blue btn-big" href="#crypto" data-room-link="crypto">Play Crypto-opoly</a>
-      <button type="button" class="btn btn-plain" data-open="dlg-create">Create Player</button>
-      <button type="button" class="btn btn-plain" data-open="dlg-return">Returning Player</button>
-      <button type="button" class="btn btn-plain" data-open="dlg-howto">How to Play</button>
-      <a class="btn btn-blue" href="#club" data-compete>Compete With Your Friends</a>
-    </div>
-    <div class="instr-edition">
-      <label for="edition-main">Choose your collegiate edition</label>
-      <select id="edition-main" class="edition-select" data-edition-select></select>
-    </div>
-    <p class="sim-note">Ghost Wealth uses simulated funds only. It does not execute real trades and is not investment advice.</p>
-  </div>
-</section>
-
-<!-- ============ PLAYERS ============ -->
-<section class="players" aria-labelledby="players-h">
-  <h2 id="players-h" class="section-h">Choose Your Player</h2>
-  <p class="section-note">Sample tokens for the preview. Player numbers are only a presentation touch: a club can hold as many friends as you like.</p>
-  <ol class="player-row">
-    <li><button type="button" class="pawn" data-open="dlg-create" data-player="1"><span class="pawn-avatar" data-avatar="1"></span><span class="pawn-num">Player One</span></button></li>
-    <li><button type="button" class="pawn" data-open="dlg-create" data-player="2"><span class="pawn-avatar" data-avatar="2"></span><span class="pawn-num">Player Two</span></button></li>
-    <li><button type="button" class="pawn" data-open="dlg-create" data-player="3"><span class="pawn-avatar" data-avatar="3"></span><span class="pawn-num">Player Three</span></button></li>
-    <li><button type="button" class="pawn" data-open="dlg-create" data-player="4"><span class="pawn-avatar" data-avatar="4"></span><span class="pawn-num">Player Four</span></button></li>
-    <li><button type="button" class="pawn pawn-more" data-open="dlg-create" data-player="5"><span class="pawn-avatar pawn-plus" aria-hidden="true">+</span><span class="pawn-num">Additional Players</span></button></li>
-  </ol>
-</section>
-
+<section id="play" class="modern-intro"><h1>Ghost Wealth</h1><p>Investment intelligence &amp; paper trading</p><div class="instr-actions"><a class="btn btn-blue" href="#stocks" data-room-link="stocks">Stocks</a><a class="btn btn-blue" href="#crypto" data-room-link="crypto">Crypto-opoly</a><a class="btn btn-plain" href="#real" data-room-link="real">My Real Portfolio</a><a class="btn btn-plain" href="#club" data-compete>Investment Club</a></div></section>
+<section class="research-hub" aria-labelledby="research-title"><h2 id="research-title">Find real investment catalysts</h2><p>Research primary sources before making a decision. These links open real public research resources; the trading demo below uses fictional prices and companies.</p><div class="research-links"><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener"><strong>SEC filings</strong><span>8-K events, insider transactions and financing risks</span></a><a href="https://www.fda.gov/drugs/news-events-human-drugs" target="_blank" rel="noopener"><strong>FDA announcements</strong><span>Drug approvals and regulatory developments</span></a><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener"><strong>Clinical trials</strong><span>Trial results, sponsors and upcoming milestones</span></a><a href="https://www.usaspending.gov/search" target="_blank" rel="noopener"><strong>Government contracts</strong><span>Federal awards and recipients</span></a><a href="/ghost/"><strong>Ghost Wealth Systems</strong><span>Read the existing financial news publication</span></a></div><p>Live AI catalyst screening is not connected yet. Verify dates, ticker identity, financial impact and downside risks independently.</p></section>
 <!-- ============ THE GAME ROOMS ============ -->
 <section class="rooms" aria-label="The game">
   <div class="room-switch" role="tablist" aria-label="Choose a game">
@@ -532,6 +469,6 @@
 </svg>
 
 <script src="/ghost-game/js/themes.js?v=3"></script>
-<script src="/ghost-game/js/game.js?v=4"></script>
+<script src="/ghost-game/js/game.js?v=5"></script>
 </body>
 </html>
