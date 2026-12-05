@@ -73,6 +73,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <p class="tag">Ancient Symbolism · Pattern Recognition · Undiscovered Connections</p>
 <p class="mission">“We are not here to rediscover what humanity already knows. We are here to discover what humanity has overlooked.”</p>
 </header>
+<div class="panel" id="today" style="border-left:4px solid var(--red)"><div class="kick">What the lab found</div><div id="todaytxt">Loading…</div></div>
 <select id="navsel" aria-label="Laboratory section"></select>
 <div class="layout">
 <nav class="side" id="nav" aria-label="Laboratory sections"></nav>
@@ -210,6 +211,7 @@ const last=state.cycles[state.cycles.length-1];
 
 // dashboard
 $('kpis').innerHTML=[[fmt(R.length),'evidence records'],[fmt(cultures.size),'catalogued cultures'],[fmt(regions.size),'catalogued regions'],[fmt(dated.length),'dated records'],[yr(minY),'earliest catalogued date'],[fmt(state.cycles.length),'research cycles'],[fmt(state.investigations.length),'investigations'],[fmt(hyps.length),'hypotheses tested'],[fmt(rejected),'hypotheses rejected'],[fmt(state.agenda.length),'open research questions'],[fmt(state.lost_knowledge.length),'lost-knowledge cases'],[fmt(leads.candidate_count),'inherited leads tested'],[fmt(state.discoveries.length),'validated discoveries']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('todaytxt').innerHTML=last?`<p style="margin:6px 0 4px;font-size:19px">${esc(last.plain||last.summary)}</p><p class="note" style="margin:0">Updated ${esc(last.date)} · cycle ${last.n}. The lab runs by itself every night.</p>`:'Nothing yet.';
 $('lastcycle').innerHTML=last?`<p class="mono">Cycle ${last.n} · ${esc(last.date)}</p><p>${esc(last.summary)}</p><ul>${last.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'No cycles recorded.';
 $('dashinv').innerHTML='<table>'+state.investigations.slice().reverse().map(i=>`<tr><td class="mono">${esc(i.id)}</td><td>${esc(i.title)}<br><span class="note">${esc(i.division)}</span></td><td>${badge(i.outcome||i.status)}</td></tr>`).join('')+'</table>';
 

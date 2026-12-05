@@ -28,7 +28,7 @@ Read the whole file before doing anything. Never delete history; close or supers
 4. **Hypothesise.** State hypotheses that make a prediction which could fail.
 5. **Test.** Run real computation where possible (scripts in `davinci/scripts/`, outputs in `davinci/data/`). Use null models, held-out data and multiple-comparison correction. Record negative results exactly as carefully as positive ones.
 6. **Check novelty.** Search the literature for the specific claim before calling anything new. Record queries and what was found.
-7. **Record.** Update `state.json`, add a `cycles` entry, and add new agenda questions the work suggests (with `why` and `first_test`).
+7. **Record.** Update `state.json`, add a `cycles` entry (with a `plain` field: 3–5 short sentences in everyday words, no jargon, saying what the lab did and found and what it will do next, ending with the number of discoveries so far), and add new agenda questions the work suggests (with `why` and `first_test`).
 8. **Commit** to `main` with a message starting `Research cycle N:`.
 
 ## Gates for a discovery

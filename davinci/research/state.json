@@ -9,119 +9,317 @@
   "protocol": "davinci/agent/PROTOCOL.md"
  },
  "agenda": [
-  {"id": "Q-001", "category": "Lost manufacturing techniques", "priority": 1, "status": "queued",
+  {
+   "id": "Q-001",
+   "category": "Lost manufacturing techniques",
+   "priority": 1,
+   "status": "queued",
    "question": "What composition and delivery system for Byzantine 'sea fire' (Greek fire) is consistent with every surviving primary description?",
    "why": "One of the few major documented technologies that remains unrecovered. Primary descriptions exist (Theophanes, Constantine VII, Anna Komnene, Arab and Crusader accounts) but have not, as far as the first check shows, been reduced to a single list of testable physical constraints.",
-   "first_test": "Extract every described behaviour (burns on water, projection through a siphon, extinguishing agents, smell, smoke, noise) from primary-source translations; score each proposed composition against the full constraint list; record which constraints no proposal satisfies."},
-  {"id": "Q-002", "category": "Lost medical knowledge", "priority": 2, "status": "queued",
+   "first_test": "Extract every described behaviour (burns on water, projection through a siphon, extinguishing agents, smell, smoke, noise) from primary-source translations; score each proposed composition against the full constraint list; record which constraints no proposal satisfies."
+  },
+  {
+   "id": "Q-002",
+   "category": "Lost medical knowledge",
+   "priority": 2,
+   "status": "queued",
    "question": "Does Ferula drudeana match the ancient descriptions of silphium better than other living Ferula species?",
    "why": "Silphium is the best-documented lost medicinal plant. A 2021 identification is disputed on geographic grounds, and no feature-by-feature scoring against all ancient texts and coin images appears in the first check.",
-   "first_test": "Build a trait table from Theophrastus (Enquiry into Plants 6.3), Pliny (Natural History 19.15) and Cyrenaic coin morphology; score candidate species; test whether the geographic objection is decisive."},
-  {"id": "Q-003", "category": "Research infrastructure", "priority": 3, "status": "queued",
+   "first_test": "Build a trait table from Theophrastus (Enquiry into Plants 6.3), Pliny (Natural History 19.15) and Cyrenaic coin morphology; score candidate species; test whether the geographic objection is decisive."
+  },
+  {
+   "id": "Q-003",
+   "category": "Research infrastructure",
+   "priority": 3,
+   "status": "queued",
    "question": "Can the evidence database support questions about when materials and techniques disappear from the record?",
    "why": "INV-002 showed the keyword-filtered corpus cannot: its latest Egyptian blue object ends in 664 BCE although the literature reports use until the 4th century CE.",
-   "first_test": "Rebuild a dated material-use index from the full Met Open Access catalog (all public-domain records, medium field only) and re-measure Egyptian blue as a calibration case."},
-  {"id": "Q-004", "category": "Historical accounts of communication with animals and plants", "priority": 4, "status": "queued",
+   "first_test": "Rebuild a dated material-use index from the full Met Open Access catalog (all public-domain records, medium field only) and re-measure Egyptian blue as a calibration case."
+  },
+  {
+   "id": "Q-004",
+   "category": "Historical accounts of communication with animals and plants",
+   "priority": 4,
+   "status": "queued",
    "question": "Which historical accounts of humans communicating with wild animals to cooperate are corroborated by modern field studies, and which traditions have been lost?",
    "why": "The honeyguide case shows at least one historical account was literally true and culturally learned. A systematic register would separate corroborated traditions from legend and identify lost ones worth recording before they disappear.",
-   "first_test": "Compile accounts from ethnographic and travel literature; check each against peer-reviewed field studies; classify as corroborated, plausible-untested, contradicted or lost."},
-  {"id": "Q-005", "category": "Lost medical knowledge", "priority": 5, "status": "queued",
+   "first_test": "Compile accounts from ethnographic and travel literature; check each against peer-reviewed field studies; classify as corroborated, plausible-untested, contradicted or lost."
+  },
+  {
+   "id": "Q-005",
+   "category": "Lost medical knowledge",
+   "priority": 5,
+   "status": "queued",
    "question": "Which remedies in digitised medieval medical texts are the strongest untested candidates for laboratory antimicrobial testing?",
    "why": "Bald's eyesalve was tested in 2015 and killed MRSA in vitro. A ranked shortlist of untested remedies would be a concrete, falsifiable contribution; the novelty check must first establish what existing projects have already screened.",
-   "first_test": "Literature check for prior systematic screening; then extract remedies with ingredient lists and preparation steps, score them by ingredient evidence, and publish the ranked list."},
-  {"id": "Q-006", "category": "Missing manuscripts and intellectual traditions", "priority": 6, "status": "queued",
+   "first_test": "Literature check for prior systematic screening; then extract remedies with ingredient lists and preparation steps, score them by ingredient evidence, and publish the ranked list."
+  },
+  {
+   "id": "Q-006",
+   "category": "Missing manuscripts and intellectual traditions",
+   "priority": 6,
+   "status": "queued",
    "question": "Which lost ancient works are cited most often by surviving authors, and where could copies still plausibly exist?",
    "why": "Prioritising recovery targets (palimpsests, carbonised papyri, Arabic and Syriac translations) by citation weight is computable and could direct real search effort.",
-   "first_test": "Build a citation count from a structured source such as Photius' Bibliotheca, then cross-check each work against known palimpsest and papyrus projects."},
-  {"id": "Q-007", "category": "Lost mathematics and astronomy", "priority": 7, "status": "queued",
+   "first_test": "Build a citation count from a structured source such as Photius' Bibliotheca, then cross-check each work against known palimpsest and papyrus projects."
+  },
+  {
+   "id": "Q-007",
+   "category": "Lost mathematics and astronomy",
+   "priority": 7,
+   "status": "queued",
    "question": "Is there documentary evidence connecting Hellenistic geared astronomical devices to later medieval geared calendars?",
    "why": "A transmission gap of roughly a thousand years separates the Antikythera mechanism from later geared devices; a documented link or its absence would be informative either way.",
-   "first_test": "Collect all textual references to geared astronomical devices between 100 BCE and 1300 CE with dates and languages; test for a continuous chain."},
-  {"id": "Q-008", "category": "Pattern discovery integrity", "priority": 8, "status": "queued",
+   "first_test": "Collect all textual references to geared astronomical devices between 100 BCE and 1300 CE with dates and languages; test for a continuous chain."
+  },
+  {
+   "id": "Q-008",
+   "category": "Pattern discovery integrity",
+   "priority": 8,
+   "status": "queued",
    "question": "Are the cross-script glyph silhouette matches in the Symbol Library more frequent than chance?",
    "why": "Visual similarity between simple signs is expected by chance; the existing matcher has no null model.",
-   "first_test": "Compare match rates between real script pairs and randomly shuffled script labels; report only pairs that exceed the null after correction."}
+   "first_test": "Compare match rates between real script pairs and randomly shuffled script labels; report only pairs that exceed the null after correction."
+  }
  ],
  "investigations": [
   {
-   "id": "INV-001", "status": "closed", "outcome": "no discovery",
-   "division": "Pattern Discovery", "opened": "2026-12-05", "updated": "2026-12-05",
+   "id": "INV-001",
+   "status": "closed",
+   "outcome": "no discovery",
+   "division": "Pattern Discovery",
+   "opened": "2026-12-05",
+   "updated": "2026-12-05",
    "title": "Are the 166 catalog motif-pair candidates real cross-cultural patterns?",
    "why": "The previous system produced 166 candidates by counting two museum tags that occur together in more than one culture. Before any further work builds on them, they must be tested against chance and against what is already known.",
    "hypotheses": [
-    {"id": "H-001", "statement": "Each candidate pair occurs in more cultures than expected from tag frequency alone.",
+    {
+     "id": "H-001",
+     "statement": "Each candidate pair occurs in more cultures than expected from tag frequency alone.",
      "test": "Tag-token permutation null model: 500 permutations, each record keeps its number of tags and each tag keeps its frequency; Benjamini-Hochberg correction over 166 pairs (davinci/scripts/test_leads.py).",
      "result": "84 of 166 pairs exceed the null at q < 0.05; 82 are fully explained by how common their tags are (for example animals + men, birds + men).",
-     "status": "partly supported"},
-    {"id": "H-002", "statement": "Some surviving pairs reveal a cross-cultural connection not already documented.",
+     "status": "partly supported"
+    },
+    {
+     "id": "H-002",
+     "statement": "Some surviving pairs reveal a cross-cultural connection not already documented.",
      "test": "Inspect each surviving pair for a documented explanation.",
      "result": "Every surviving pair is explained by a documented shared iconographic programme (Christian narrative scenes recorded under different European national cultures; Buddhist imagery) or by generic scene composition (hunting with bow and arrow, soldiers with swords, banquets with drinking). The lion and bull pairing across five cultures is the well-known ancient Near Eastern combat motif.",
-     "status": "rejected"}
+     "status": "rejected"
+    }
    ],
    "findings": "No new connection. Catalog tags describe what a cataloguer saw, so pairs that survive chance reflect shared subject matter that is already known. This method cannot produce discoveries and should not receive further effort.",
    "evidence": [
-    {"claim": "Test output for all 166 pairs", "source": "davinci/data/lead_tests.json", "url": "data/lead_tests.json", "kind": "computation"},
-    {"claim": "Corpus provenance: Metropolitan Museum Open Access catalog", "source": "Met Open Access CSV", "url": "https://github.com/metmuseum/openaccess", "kind": "primary data"}
+    {
+     "claim": "Test output for all 166 pairs",
+     "source": "davinci/data/lead_tests.json",
+     "url": "data/lead_tests.json",
+     "kind": "computation"
+    },
+    {
+     "claim": "Corpus provenance: Metropolitan Museum Open Access catalog",
+     "source": "Met Open Access CSV",
+     "url": "https://github.com/metmuseum/openaccess",
+     "kind": "primary data"
+    }
    ],
-   "missing_evidence": ["Image-based features independent of cataloguer vocabulary", "Records from collections other than the Met"],
-   "novelty": {"verdict": "not new", "notes": "All surviving associations correspond to documented iconographic traditions."},
-   "next_steps": ["Retire catalog co-tag ranking as a discovery method", "Q-008: apply the same null-model discipline to the glyph matcher"]
+   "missing_evidence": [
+    "Image-based features independent of cataloguer vocabulary",
+    "Records from collections other than the Met"
+   ],
+   "novelty": {
+    "verdict": "not new",
+    "notes": "All surviving associations correspond to documented iconographic traditions."
+   },
+   "next_steps": [
+    "Retire catalog co-tag ranking as a discovery method",
+    "Q-008: apply the same null-model discipline to the glyph matcher"
+   ]
   },
   {
-   "id": "INV-002", "status": "closed", "outcome": "baseline established",
-   "division": "Lost Human Knowledge", "opened": "2026-12-05", "updated": "2026-12-05",
+   "id": "INV-002",
+   "status": "closed",
+   "outcome": "baseline established",
+   "division": "Lost Human Knowledge",
+   "opened": "2026-12-05",
+   "updated": "2026-12-05",
    "title": "Baseline register: which documented lost techniques have already been recovered?",
    "why": "The laboratory cannot claim to recover lost knowledge without first knowing what researchers have already recovered. The register prevents rediscovering what humanity already knows and points effort at the genuine gaps.",
    "hypotheses": [
-    {"id": "H-003", "statement": "Most widely cited 'lost' techniques have already been substantially explained by modern research.",
+    {
+     "id": "H-003",
+     "statement": "Most widely cited 'lost' techniques have already been substantially explained by modern research.",
      "test": "Check nine well-documented cases against peer-reviewed or institutional sources.",
      "result": "Six of nine are recovered or substantially explained (Roman concrete, Lycurgus glass, Bald's eyesalve, Egyptian blue, Polynesian wayfinding, honeyguide signalling); one is partly explained (wootz steel); one is disputed (silphium); one is unrecovered (Greek fire).",
-     "status": "supported"},
-    {"id": "H-004", "statement": "The current evidence database can date when a lost material disappears from the record.",
+     "status": "supported"
+    },
+    {
+     "id": "H-004",
+     "statement": "The current evidence database can date when a lost material disappears from the record.",
      "test": "Calibration case: Egyptian blue, whose use is reported to end in the 4th century CE.",
      "result": "The corpus holds 18 Egyptian blue objects; the latest ends in 664 BCE. The keyword filter (inscriptions, seals, amulets, manuscripts) removed the later Roman material, so the database cannot answer this kind of question.",
-     "status": "rejected"}
+     "status": "rejected"
+    }
    ],
    "findings": "Greek fire and silphium are the strongest open targets in the first nine. The current corpus is biased by its keyword filter and must be rebuilt before it can support material-history questions.",
    "evidence": [
-    {"claim": "Roman hot-mixed concrete with lime clasts shows self-healing potential", "source": "Seymour, Maragh, Masic et al., Science Advances 2023", "url": "https://dspace.mit.edu/handle/1721.1/147056", "kind": "peer-reviewed"},
-    {"claim": "Greek fire recipe was a state secret and its composition remains unknown", "source": "Britannica: Greek fire", "url": "https://www.britannica.com/technology/Greek-fire", "kind": "reference"},
-    {"claim": "Damascus sabre steel contains carbon nanotubes and cementite nanowires", "source": "Reibold et al., Nature 444, 286 (2006)", "url": "https://pubmed.ncbi.nlm.nih.gov/17108950/", "kind": "peer-reviewed"},
-    {"claim": "Ferula drudeana proposed as silphium (2021); objection on geographic range", "source": "Miski, Plants 2021", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7825337", "kind": "peer-reviewed"},
-    {"claim": "1976 Hōkūleʻa voyage to Tahiti navigated without instruments by Mau Piailug", "source": "Te Ara Encyclopedia of New Zealand", "url": "https://www.teara.govt.nz/en/canoe-navigation/4", "kind": "reference"},
-    {"claim": "Lycurgus cup dichroism comes from silver and gold nanoparticles; effect reproduced in 2020", "source": "Kool et al., Beilstein J. Nanotechnol. 2020", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964654", "kind": "peer-reviewed"},
-    {"claim": "Bald's eyesalve killed S. aureus biofilms and MRSA in vitro", "source": "Harrison et al., mBio 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4542191", "kind": "peer-reviewed"},
-    {"claim": "Honeyguides respond to specialised human calls; calls vary by culture", "source": "Spottiswoode, Begg & Begg, Science 2016; Spottiswoode & Wood 2023", "url": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax", "kind": "peer-reviewed"},
-    {"claim": "Egyptian blue recreated in 12 recipes (2025); direct production evidence missing for much of its history", "source": "Washington State University; Kovalev et al. 2023 review", "url": "https://sciencedaily.com/releases/2025/06/250602154907.htm", "kind": "institutional"}
+    {
+     "claim": "Roman hot-mixed concrete with lime clasts shows self-healing potential",
+     "source": "Seymour, Maragh, Masic et al., Science Advances 2023",
+     "url": "https://dspace.mit.edu/handle/1721.1/147056",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Greek fire recipe was a state secret and its composition remains unknown",
+     "source": "Britannica: Greek fire",
+     "url": "https://www.britannica.com/technology/Greek-fire",
+     "kind": "reference"
+    },
+    {
+     "claim": "Damascus sabre steel contains carbon nanotubes and cementite nanowires",
+     "source": "Reibold et al., Nature 444, 286 (2006)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17108950/",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Ferula drudeana proposed as silphium (2021); objection on geographic range",
+     "source": "Miski, Plants 2021",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7825337",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "1976 Hōkūleʻa voyage to Tahiti navigated without instruments by Mau Piailug",
+     "source": "Te Ara Encyclopedia of New Zealand",
+     "url": "https://www.teara.govt.nz/en/canoe-navigation/4",
+     "kind": "reference"
+    },
+    {
+     "claim": "Lycurgus cup dichroism comes from silver and gold nanoparticles; effect reproduced in 2020",
+     "source": "Kool et al., Beilstein J. Nanotechnol. 2020",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964654",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Bald's eyesalve killed S. aureus biofilms and MRSA in vitro",
+     "source": "Harrison et al., mBio 2015",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4542191",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Honeyguides respond to specialised human calls; calls vary by culture",
+     "source": "Spottiswoode, Begg & Begg, Science 2016; Spottiswoode & Wood 2023",
+     "url": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Egyptian blue recreated in 12 recipes (2025); direct production evidence missing for much of its history",
+     "source": "Washington State University; Kovalev et al. 2023 review",
+     "url": "https://sciencedaily.com/releases/2025/06/250602154907.htm",
+     "kind": "institutional"
+    }
    ],
-   "missing_evidence": ["Primary-source translations for Greek fire and silphium collected in one place", "Unfiltered dated material index"],
-   "novelty": {"verdict": "not new", "notes": "A baseline survey, not a discovery."},
-   "next_steps": ["Q-001 Greek fire constraints", "Q-002 silphium trait scoring", "Q-003 rebuild dated material index"]
+   "missing_evidence": [
+    "Primary-source translations for Greek fire and silphium collected in one place",
+    "Unfiltered dated material index"
+   ],
+   "novelty": {
+    "verdict": "not new",
+    "notes": "A baseline survey, not a discovery."
+   },
+   "next_steps": [
+    "Q-001 Greek fire constraints",
+    "Q-002 silphium trait scoring",
+    "Q-003 rebuild dated material index"
+   ]
   }
  ],
  "lost_knowledge": [
-  {"name": "Roman marine and hot-mixed concrete", "category": "Lost engineering capabilities", "period": "Roman Republic and Empire", "status": "substantially explained",
-   "summary": "Lime clasts once dismissed as poor mixing appear to come from hot mixing with quicklime and supply calcium that can fill cracks.", "url": "https://dspace.mit.edu/handle/1721.1/147056"},
-  {"name": "Greek fire (sea fire)", "category": "Lost manufacturing techniques", "period": "Byzantine Empire, 7th–14th century", "status": "unrecovered",
-   "summary": "Composition and siphon system were state secrets; most scholars favour a petroleum-based mixture, but no reconstruction matches all accounts.", "url": "https://www.britannica.com/technology/Greek-fire"},
-  {"name": "Wootz / Damascus crucible steel", "category": "Lost manufacturing techniques", "period": "South India and Near East, lost by the 18th century", "status": "partly explained",
-   "summary": "Nanostructures identified; loss linked to depletion of ores with specific trace impurities. Full historical process not confirmed.", "url": "https://pubmed.ncbi.nlm.nih.gov/17108950/"},
-  {"name": "Silphium", "category": "Lost medical knowledge", "period": "Cyrenaica, lost by the 1st century CE", "status": "disputed",
-   "summary": "Ferula drudeana in Turkey proposed as the plant; critics note silphium grew in North Africa.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7825337"},
-  {"name": "Polynesian non-instrument wayfinding", "category": "Lost navigation techniques", "period": "Lost in Hawaiʻi; kept alive in Micronesia", "status": "revived",
-   "summary": "Revived through the 1976 Hōkūleʻa voyage, navigated by Micronesian master Mau Piailug.", "url": "https://www.teara.govt.nz/en/canoe-navigation/4"},
-  {"name": "Dichroic glass (Lycurgus cup)", "category": "Lost manufacturing techniques", "period": "Roman, 4th century CE", "status": "mechanism explained",
-   "summary": "Gold and silver nanoparticles cause the colour change; how Roman makers controlled it is still unclear.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964654"},
-  {"name": "Bald's eyesalve", "category": "Lost medical knowledge", "period": "Anglo-Saxon England, 10th century", "status": "recovered and tested",
-   "summary": "Reconstructed recipe killed MRSA and S. aureus biofilms in laboratory models; the nine-day standing period mattered.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4542191"},
-  {"name": "Human–honeyguide signalling", "category": "Historical accounts of communication with animals and plants", "period": "Living tradition in Africa", "status": "corroborated",
-   "summary": "Experiments confirm wild honeyguides respond to specialised human calls, and prefer local calls.", "url": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax"},
-  {"name": "Egyptian blue pigment", "category": "Lost manufacturing techniques", "period": "Egypt to Rome; forgotten after the Roman era", "status": "recovered",
-   "summary": "Recreated in 12 recipes in 2025; direct archaeological evidence of production is missing for much of its history.", "url": "https://sciencedaily.com/releases/2025/06/250602154907.htm"}
+  {
+   "name": "Roman marine and hot-mixed concrete",
+   "category": "Lost engineering capabilities",
+   "period": "Roman Republic and Empire",
+   "status": "substantially explained",
+   "summary": "Lime clasts once dismissed as poor mixing appear to come from hot mixing with quicklime and supply calcium that can fill cracks.",
+   "url": "https://dspace.mit.edu/handle/1721.1/147056"
+  },
+  {
+   "name": "Greek fire (sea fire)",
+   "category": "Lost manufacturing techniques",
+   "period": "Byzantine Empire, 7th–14th century",
+   "status": "unrecovered",
+   "summary": "Composition and siphon system were state secrets; most scholars favour a petroleum-based mixture, but no reconstruction matches all accounts.",
+   "url": "https://www.britannica.com/technology/Greek-fire"
+  },
+  {
+   "name": "Wootz / Damascus crucible steel",
+   "category": "Lost manufacturing techniques",
+   "period": "South India and Near East, lost by the 18th century",
+   "status": "partly explained",
+   "summary": "Nanostructures identified; loss linked to depletion of ores with specific trace impurities. Full historical process not confirmed.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17108950/"
+  },
+  {
+   "name": "Silphium",
+   "category": "Lost medical knowledge",
+   "period": "Cyrenaica, lost by the 1st century CE",
+   "status": "disputed",
+   "summary": "Ferula drudeana in Turkey proposed as the plant; critics note silphium grew in North Africa.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7825337"
+  },
+  {
+   "name": "Polynesian non-instrument wayfinding",
+   "category": "Lost navigation techniques",
+   "period": "Lost in Hawaiʻi; kept alive in Micronesia",
+   "status": "revived",
+   "summary": "Revived through the 1976 Hōkūleʻa voyage, navigated by Micronesian master Mau Piailug.",
+   "url": "https://www.teara.govt.nz/en/canoe-navigation/4"
+  },
+  {
+   "name": "Dichroic glass (Lycurgus cup)",
+   "category": "Lost manufacturing techniques",
+   "period": "Roman, 4th century CE",
+   "status": "mechanism explained",
+   "summary": "Gold and silver nanoparticles cause the colour change; how Roman makers controlled it is still unclear.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964654"
+  },
+  {
+   "name": "Bald's eyesalve",
+   "category": "Lost medical knowledge",
+   "period": "Anglo-Saxon England, 10th century",
+   "status": "recovered and tested",
+   "summary": "Reconstructed recipe killed MRSA and S. aureus biofilms in laboratory models; the nine-day standing period mattered.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4542191"
+  },
+  {
+   "name": "Human–honeyguide signalling",
+   "category": "Historical accounts of communication with animals and plants",
+   "period": "Living tradition in Africa",
+   "status": "corroborated",
+   "summary": "Experiments confirm wild honeyguides respond to specialised human calls, and prefer local calls.",
+   "url": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax"
+  },
+  {
+   "name": "Egyptian blue pigment",
+   "category": "Lost manufacturing techniques",
+   "period": "Egypt to Rome; forgotten after the Roman era",
+   "status": "recovered",
+   "summary": "Recreated in 12 recipes in 2025; direct archaeological evidence of production is missing for much of its history.",
+   "url": "https://sciencedaily.com/releases/2025/06/250602154907.htm"
+  }
  ],
  "discoveries": [],
  "cycles": [
-  {"n": 1, "date": "2026-12-05", "actions": ["Tested all 166 inherited candidates against a permutation null model", "Built the lost-knowledge baseline register (9 cases, 9 sources)", "Calibrated the corpus with Egyptian blue and found a filter bias", "Generated 8 research questions with first tests"],
-   "summary": "No discoveries. Inherited catalog-tag method retired. Greek fire and silphium selected as the first lost-knowledge targets; corpus rebuild queued."}
+  {
+   "n": 1,
+   "date": "2026-12-05",
+   "actions": [
+    "Tested all 166 inherited candidates against a permutation null model",
+    "Built the lost-knowledge baseline register (9 cases, 9 sources)",
+    "Calibrated the corpus with Egyptian blue and found a filter bias",
+    "Generated 8 research questions with first tests"
+   ],
+   "summary": "No discoveries. Inherited catalog-tag method retired. Greek fire and silphium selected as the first lost-knowledge targets; corpus rebuild queued.",
+   "plain": "The lab checked the 166 \"patterns\" the old system had found. None were new. They were things everyone already knows, like Christian and Buddhist pictures showing up in many countries, so that method was thrown out. The lab also listed 9 famous lost inventions and skills. Scientists have already figured out most of them. Two are still real mysteries: Greek fire, a Byzantine fire weapon whose recipe was lost, and silphium, an ancient medicine plant that may still grow in Turkey. Those two are what the lab works on next. Discoveries so far: none."
+  }
  ]
 }
