@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/archaeology-ingest.yml'
-      - 'davinci/scripts/bulk_ingest.py'
+      - 'davinci/scripts/**'
   workflow_dispatch:
   schedule:
     - cron: '15 10 * * *'
@@ -17,13 +17,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python davinci/scripts/bulk_ingest.py
       - run: python davinci/scripts/discover.py
+      - run: python davinci/scripts/test_leads.py
+      - run: python davinci/scripts/build_health.py
       - run: |
           git config user.name "archaeology-bot"
           git config user.email "archaeology-bot@users.noreply.github.com"
-          git add davinci/data/bulk.json davinci/data/leads.json
-          git diff --cached --quiet || (git commit -m "Update historical corpus" && git push)
+          git add davinci/data/bulk.json davinci/data/leads.json davinci/data/lead_tests.json davinci/data/health.json
+          git diff --cached --quiet || (git commit -m "Update historical corpus" && git pull --rebase && git push)

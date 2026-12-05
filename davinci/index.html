@@ -1,6 +1,285 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Archaeology | Ancient Intelligence Laboratory</title><style>body{background:#f5f1e7;color:#29251e;font:17px system-ui;max-width:1050px;margin:auto;padding:28px}h1{font: bold clamp(40px,7vw,80px) Georgia;margin:10px 0}h2{font-family:Georgia}section{border-top:2px solid #8b713e;padding:20px 0}textarea{width:100%;box-sizing:border-box;min-height:120px}button{background:#29251e;color:white;padding:12px;border:0}pre{white-space:pre-wrap}a{color:#65481c}</style><header>INDEPENDENT RESEARCH / EXPERIMENT 003<h1>AI Archaeology</h1><p>Can AI discover previously unknown patterns in humanity's symbolic record?</p></header><section><h2>Recovery of lost human knowledge and capabilities</h2><p>Flagship investigation: recover documented lost techniques and skills through independent evidence and experimental reconstruction.</p><p><a href="symbols.html">Open the searchable historical corpus and pattern laboratory</a></p><p><a href="data/bulk.json">Download the museum corpus</a></p><p><a href="data/leads.json">Automated research leads (available after successful analysis)</a></p></section><section><h2>Research chronology</h2><p>Early Homo sapiens (~300,000 years ago) → prehistoric markings and cave art → early settlements → writing systems → biblical manuscripts → medieval manuscripts → Renaissance.</p><p>Dates are approximate; the earliest evidence of symbolic behavior is fragmentary.</p></section><section><h2>Primary-source acquisition</h2><ul><li><a href="https://collections.library.yale.edu/">Yale digital collections — Voynich manuscript (Beinecke MS 408)</a></li><li><a href="https://www.deadseascrolls.org.il/">Dead Sea Scrolls digital library</a></li><li><a href="https://www.britishmuseum.org/collection">British Museum collection</a></li><li><a href="https://www.metmuseum.org/art/collection">Metropolitan Museum collection</a></li></ul><p>The Met bulk catalog has been imported; other collections remain external sources.</p></section><section><h2>Symbol sequence laboratory v0.1</h2><p>Enter whitespace-separated transcription tokens, one independent passage per line. This prototype measures recurring adjacent pairs against 999 within-passage random permutations, preserving token frequencies. It does not translate texts.</p><textarea id="input" placeholder="Enter a documented transcription"></textarea><button id="run">Analyze sequence</button><button id="demo">Load synthetic example</button><pre id="out" role="status">No observations yet.</pre></section><section><h2>Scientific controls</h2><p>Preserve provenance, dating uncertainty, transcription versions and independent holdout passages. Correct for multiple comparisons; distinguish statistical structure from historical meaning. No hidden code or decipherment is presumed.</p></section><script>
-const input=document.getElementById('input'),out=document.getElementById('out');
-document.getElementById('demo').onclick=()=>{input.value=Array(12).fill('a b c a b d').join('\n');out.textContent='Synthetic demonstration loaded; not historical evidence.'};
-function counts(lines){let m=new Map();for(const a of lines)for(let i=1;i<a.length;i++){let k=JSON.stringify([a[i-1],a[i]]);m.set(k,(m.get(k)||0)+1)}return m}
-document.getElementById('run').onclick=()=>{let lines=input.value.trim().split(/\n/).map(s=>s.trim().split(/\s+/).filter(Boolean));let n=lines.reduce((s,a)=>s+a.length,0);if(n<10||n>10000){out.textContent='Enter 10–10,000 tokens.';return}let observed=counts(lines),top=Math.max(0,...observed.values()),exceed=0;let seed=123456789;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}for(let j=0;j<999;j++){let shuffled=lines.map(a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let k=Math.floor(rnd()*(i+1));[b[i],b[k]]=[b[k],b[i]]}return b});let m=counts(shuffled);if(Math.max(0,...m.values())>=top)exceed++}out.textContent=JSON.stringify({tokens:n,passages:lines.length,distinct_pairs:observed.size,most_frequent_pairs:[...observed].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([pair,count])=>({pair:JSON.parse(pair),count})),global_max_pair_permutation_p:(exceed+1)/1000,seed:123456789,interpretation:'Exploratory statistic only; not evidence of a hidden code. Source and authenticity are not verified.'},null,2)};
-</script></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Archaeology — Laboratory for Ancient Patterns and Symbolism</title>
+<meta name="description" content="An independent AI research laboratory investigating whether artificial intelligence can discover what humanity has overlooked and recover knowledge that was lost.">
+<link rel="canonical" href="https://douggarceau.com/davinci/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A1428;--p1:#122746;--p2:#0E1E36;--ink:#F4F6F9;--lt:#BFC7D2;--dim:#8A96A8;--red:#B5123A;--gold:#E8B820;--grn:#3FD17A;--line:rgba(212,236,245,.14);--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,#0A1428;color:var(--ink);font:17px/1.6 var(--tx)}
+a{color:#9CC3F0}a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{border-bottom:1px solid var(--line);padding:14px 0}
+.wrap{width:min(1280px,calc(100% - 36px));margin:auto}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px var(--lb);letter-spacing:.08em;text-transform:uppercase}
+.top a{color:var(--lt);text-decoration:none}
+header.hero{padding:34px 0 24px}
+.kick{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:900 clamp(34px,5vw,60px)/1.05 var(--hd);margin:10px 0 6px}
+.tag{font:600 15px var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--lt);margin:0 0 14px}
+.mission{font-style:italic;font-size:20px;max-width:900px;margin:0;color:#E6EAF0}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:28px;padding-bottom:60px}
+nav.side{position:sticky;top:12px;align-self:start;border:1px solid var(--line);border-radius:10px;background:var(--p2);overflow:hidden}
+nav.side a{display:block;padding:9px 14px;font:600 14px var(--lb);color:var(--lt);text-decoration:none;border-left:3px solid transparent;border-bottom:1px solid var(--line)}
+nav.side a:last-child{border-bottom:0}
+nav.side a:hover{background:rgba(255,255,255,.04);color:#fff}
+nav.side a[aria-current="page"]{border-left-color:var(--red);color:#fff;background:rgba(181,18,58,.12)}
+nav.side a.flag{color:#fff}
+#navsel{display:none;width:100%;padding:12px;font:600 15px var(--lb);background:var(--p2);color:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+main section{display:none}main section.on{display:block}
+h2{font:900 30px/1.15 var(--hd);margin:0 0 6px}
+h3{font:800 14px var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--lt);margin:28px 0 10px}
+.lede{color:var(--lt);margin:0 0 18px;max-width:900px}
+.panel{background:linear-gradient(var(--p1),var(--p2));border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.stat{background:var(--p2);padding:14px 16px}
+.stat b{display:block;font:700 28px var(--mono);color:#fff}
+.stat span{font:600 12px var(--lb);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:700 11px var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+tr:hover td{background:rgba(255,255,255,.02)}
+.mono{font-family:var(--mono);font-size:13px}
+.st{display:inline-block;font:700 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+.s-good{color:var(--grn);border-color:rgba(63,209,122,.4)}.s-bad{color:#FF6B86;border-color:rgba(255,107,134,.4)}.s-mid{color:var(--gold);border-color:rgba(232,184,32,.4)}.s-neu{color:var(--lt)}
+input,select,button,textarea{font:15px var(--lb);background:#0B1830;color:#fff;border:1px solid #3A4C66;border-radius:6px;padding:9px 11px}
+button{cursor:pointer;background:var(--red);border-color:var(--red);font-weight:800}
+button.sec{background:transparent;border-color:#3A4C66}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:190px 1fr 70px;gap:10px;align-items:center;font:13px var(--mono);color:var(--lt)}
+.bar i{display:block;height:14px;background:linear-gradient(90deg,#1F5BA8,#3E86D8);border-radius:2px;min-width:1px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font:700 16px var(--lb)}
+.glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.glyphs button{background:var(--p2);border:1px solid var(--line);font-weight:400;padding:8px 4px}
+.glyphs .g{font-size:32px;display:block;line-height:1.2}
+.glyphs small{font:11px var(--mono);color:var(--dim)}
+pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#081226;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:480px;overflow:auto}
+.note{font-size:14px;color:var(--dim)}
+.q{font:700 21px/1.35 var(--hd);margin:0 0 8px}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);color:var(--dim)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav.side{display:none}#navsel{display:block}.bar{grid-template-columns:110px 1fr 56px}}
+</style></head>
+<body>
+<div class="top"><div class="wrap"><a href="/">← douggarceau.com</a><span>Independent experimental laboratory · Experiment 003</span></div></div>
+<div class="wrap">
+<header class="hero">
+<div class="kick">AI Archaeology</div>
+<h1>Laboratory for Ancient Patterns and Symbolism</h1>
+<p class="tag">Ancient Symbolism · Pattern Recognition · Undiscovered Connections</p>
+<p class="mission">“We are not here to rediscover what humanity already knows. We are here to discover what humanity has overlooked.”</p>
+</header>
+<select id="navsel" aria-label="Laboratory section"></select>
+<div class="layout">
+<nav class="side" id="nav" aria-label="Laboratory sections"></nav>
+<main id="main">
+
+<section id="dashboard" data-title="Research Dashboard">
+<h2>Research Dashboard</h2>
+<p class="lede">Every figure below is calculated in your browser from the laboratory's data files when this page loads.</p>
+<div class="stats" id="kpis"></div>
+<div class="panel"><h3 style="margin-top:0">Latest research cycle</h3><div id="lastcycle"></div></div>
+<div class="panel"><h3 style="margin-top:0">Current investigations</h3><div id="dashinv"></div></div>
+<div class="panel"><h3 style="margin-top:0">How the experiment works</h3>
+<p>A scheduled AI research agent runs one research cycle a day. It reads the laboratory's memory, chooses what to investigate and why, searches public sources and the scientific literature, states hypotheses that could fail, tests them with computation where possible, checks whether a finding is already known, and records everything here, including failures. The operator sets the mission and evaluates results; the machine chooses the research. Its operating rules are public: <a href="https://github.com/douggarceau/douggarceau-site/blob/main/davinci/agent/PROTOCOL.md">research agent protocol</a>.</p></div>
+</section>
+
+<section id="lost" data-title="Lost Human Knowledge" >
+<div class="kick">Flagship investigation</div>
+<h2>Lost Human Knowledge</h2>
+<p class="q">What knowledge and capabilities did humanity once possess that have since been lost, and can artificial intelligence recover, independently verify or reconstruct them?</p>
+<p class="lede">The register below records documented cases and their recovery status according to published research. Cases already recovered by others are not counted as discoveries; they show where the genuine gaps are.</p>
+<h3>Research categories</h3><table id="lkcats"></table>
+<h3>Lost knowledge register</h3><table id="lkreg"></table>
+</section>
+
+<section id="symbols" data-title="Symbol Library">
+<h2>Symbol Library</h2>
+<p class="lede">Standardised Unicode signs from 16 historical scripts. These are encoded characters, not dated artifact attestations. Glyphs that do not display depend on the fonts installed on your device. Select two signs to compare them.</p>
+<div class="row"><input id="sq" placeholder="Search script, region or code point" style="flex:1;min-width:220px"><select id="sf"><option value="">All scripts</option></select><button class="sec" id="sprev">Previous</button><button class="sec" id="snext">Next</button><span id="spage" class="mono"></span></div>
+<div class="panel" id="scmp">Select two signs to compare their script, region and reference chart.</div>
+<div class="glyphs" id="sgrid"></div>
+</section>
+
+<section id="timeline" data-title="Historical Timeline">
+<h2>Historical Timeline</h2>
+<p class="lede">Distribution of dated records in the evidence database by catalogued start date. The scope of the experiment begins with Homo sapiens about 300,000 years ago; the current corpus covers only a narrow part of that span, which this chart makes visible.</p>
+<div class="panel"><div class="bars" id="tbars"></div><p class="note" id="tnote"></p></div>
+<h3>Laboratory chronology</h3><table id="tcycles"></table>
+</section>
+
+<section id="geo" data-title="Geographical Explorer">
+<h2>Geographical Explorer</h2>
+<p class="lede">Records by catalogued region and culture. Select a row to open those records in the evidence database.</p>
+<div class="row"><select id="gmode"><option value="region">By region</option><option value="culture">By culture</option></select><input id="gq" placeholder="Filter"></div>
+<div class="panel"><div class="bars" id="gbars"></div></div>
+</section>
+
+<section id="evidence" data-title="Historical Evidence Database">
+<h2>Historical Evidence Database</h2>
+<p class="lede" id="elede"></p>
+<div class="row"><input id="eq" placeholder="Search title, medium or tags" style="flex:1;min-width:220px"><select id="eregion"><option value="">All regions</option></select><select id="eculture"><option value="">All cultures</option></select><input id="efrom" type="number" placeholder="From year" style="width:120px"><input id="eto" type="number" placeholder="To year" style="width:120px"></div>
+<div class="row"><button class="sec" id="eprev">Previous</button><button class="sec" id="enext">Next</button><span id="epage" class="mono"></span></div>
+<table><thead><tr><th>Record</th><th>Culture / region</th><th>Date</th><th>Medium</th><th>Tags</th></tr></thead><tbody id="erows"></tbody></table>
+</section>
+
+<section id="patterns" data-title="Pattern Discovery">
+<h2>Pattern Discovery</h2>
+<p class="lede">Every pattern method must face a null model before its output is treated as a candidate. Methods that cannot pass are retired, and the reasons are kept.</p>
+<div class="panel" id="pmethods"></div>
+<h3>Symbol sequence laboratory</h3>
+<p class="note">Enter whitespace-separated transcription tokens, one independent passage per line. The test measures recurring adjacent pairs against 999 within-passage random permutations that preserve token frequencies. It does not translate texts.</p>
+<textarea id="seqin" rows="6" style="width:100%" placeholder="Enter a documented transcription"></textarea>
+<div class="row" style="margin-top:8px"><button id="seqrun">Analyse sequence</button><button class="sec" id="seqdemo">Load synthetic example</button></div>
+<pre id="seqout">No observations yet.</pre>
+<h3>Cross-script visual similarity</h3>
+<p class="note">Compares rendered glyph silhouettes on 16×16 masks. Results depend on your fonts and have no null model yet (agenda question Q-008), so they are exploratory only.</p>
+<button id="vscan">Find visual similarities across scripts</button><pre id="vout"></pre>
+</section>
+
+<section id="candidates" data-title="Research Candidates">
+<h2>Research Candidates</h2>
+<p class="lede">Hypotheses and machine-generated leads with their current test status. A candidate is not a discovery.</p>
+<h3>Hypotheses under investigation</h3><table id="chyp"></table>
+<h3>Inherited catalog motif pairs — null-model results</h3>
+<div class="row"><select id="cfilter"><option value="">All pairs</option><option value="exceeds">Exceed the null</option><option value="explained">Explained by tag frequency</option></select><span class="note" id="cnote"></span></div>
+<table><thead><tr><th>Motif pair</th><th>Cultures observed</th><th>Expected by chance</th><th>q value</th><th>Verdict</th></tr></thead><tbody id="crows"></tbody></table>
+</section>
+
+<section id="validated" data-title="Validated Discoveries">
+<h2>Validated Discoveries</h2>
+<div id="vlist"></div>
+<div class="panel"><h3 style="margin-top:0">A finding is listed here only if all four gates are passed</h3>
+<ol><li>It survives a stated null model or alternative explanation.</li><li>It rests on at least two independent sources, at least one primary or peer-reviewed.</li><li>A literature search for the specific claim finds no prior publication of it.</li><li>A prediction made before checking held-out evidence was then confirmed.</li></ol></div>
+</section>
+
+<section id="questions" data-title="Research Questions">
+<h2>Research Questions</h2>
+<p class="lede">Questions the research agent has chosen, why each matters, and the first test it will run. The agent reorders and extends this list itself.</p>
+<div id="qlist"></div>
+</section>
+
+<section id="sources" data-title="Sources and Provenance">
+<h2>Sources and Provenance</h2>
+<p class="lede">Every claim the laboratory records is tied to a source or a reproducible computation.</p>
+<h3>Evidence cited by investigations</h3><table id="srcs"></table>
+<h3>Data sets</h3><table id="sdata"></table>
+<h3>Primary-source collections for future cycles</h3>
+<table><tr><td><a href="https://collections.library.yale.edu/">Yale Digital Collections</a> — Voynich manuscript (Beinecke MS 408)</td></tr><tr><td><a href="https://www.deadseascrolls.org.il/">Leon Levy Dead Sea Scrolls Digital Library</a></td></tr><tr><td><a href="https://www.britishmuseum.org/collection">British Museum collection</a></td></tr><tr><td><a href="https://cdli.earth/">Cuneiform Digital Library Initiative</a></td></tr><tr><td><a href="https://www.perseus.tufts.edu/hopper/">Perseus Digital Library</a> — Greek and Latin texts</td></tr><tr><td><a href="https://openalex.org/">OpenAlex</a> — scholarly literature index</td></tr></table>
+</section>
+
+<section id="activity" data-title="Research Activity and System Health">
+<h2>Research Activity and System Health</h2>
+<div class="stats" id="hstats"></div>
+<h3>Research cycles</h3><table id="hcycles"></table>
+<h3>Automated systems</h3><table id="hsys"></table>
+<p class="note">Run history: <a href="https://github.com/douggarceau/douggarceau-site/actions/workflows/archaeology-ingest.yml">data pipeline runs on GitHub Actions</a>.</p>
+</section>
+
+</main></div></div>
+<footer><div class="wrap">AI Archaeology is an independent experimental laboratory and is not affiliated with any university or research institution. Museum records: Metropolitan Museum of Art Open Access (public domain). <a href="https://github.com/douggarceau/douggarceau-site/tree/main/davinci">Source code and data</a>.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const yr=y=>y<0?fmt(-y)+' BCE':fmt(y)+' CE';
+const stCls=s=>/valid|supported|recovered|revived|corroborated|explained|closed|exceeds/i.test(s)&&!/partly|un|not|rejected/i.test(s)?'s-good':/reject|unrecovered|no discovery/i.test(s)?'s-bad':/partly|disputed|queued|open|active/i.test(s)?'s-mid':'s-neu';
+const badge=s=>`<span class="st ${stCls(s)}">${esc(s)}</span>`;
+const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||u)}</a>`:esc(t);
+
+// navigation
+const secs=[...document.querySelectorAll('main section')];
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.title;if(s.id==='lost')a.className='flag';$('nav').append(a);$('navsel').add(new Option(s.dataset.title,s.id))});
+function route(){let id=location.hash.slice(1);if(id==='symbols-lab')id='symbols';if(!secs.some(s=>s.id===id))id='dashboard';secs.forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('navsel').value=id;document.title=secs.find(s=>s.id===id).dataset.title+' — AI Archaeology'}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});$('navsel').onchange=e=>location.hash=e.target.value;route();
+
+const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
+Promise.all([getJ('data/bulk.json'),getJ('data/leads.json'),getJ('data/lead_tests.json'),getJ('research/state.json'),getJ('data/health.json').catch(()=>null)]).then(([bulk,leads,tests,state,health])=>{
+const R=bulk.records.map(r=>({...r,s:/^-?\d+$/.test(r.start)?+r.start:null,e:/^-?\d+$/.test(r.end)?+r.end:null}));
+const dated=R.filter(r=>r.s!==null);
+const cultures=new Set(R.map(r=>r.culture).filter(Boolean)),regions=new Set(R.map(r=>r.region).filter(Boolean));
+const minY=Math.min(...dated.map(r=>r.s)),maxY=Math.max(...dated.map(r=>r.e??r.s));
+const hyps=state.investigations.flatMap(i=>i.hypotheses.map(h=>({...h,inv:i.id,title:i.title})));
+const rejected=hyps.filter(h=>/reject/i.test(h.status)).length;
+const exceed=tests.pairs_exceeding_null;
+const last=state.cycles[state.cycles.length-1];
+
+// dashboard
+$('kpis').innerHTML=[[fmt(R.length),'evidence records'],[fmt(cultures.size),'catalogued cultures'],[fmt(regions.size),'catalogued regions'],[fmt(dated.length),'dated records'],[yr(minY),'earliest catalogued date'],[fmt(state.cycles.length),'research cycles'],[fmt(state.investigations.length),'investigations'],[fmt(hyps.length),'hypotheses tested'],[fmt(rejected),'hypotheses rejected'],[fmt(state.agenda.length),'open research questions'],[fmt(state.lost_knowledge.length),'lost-knowledge cases'],[fmt(leads.candidate_count),'inherited leads tested'],[fmt(state.discoveries.length),'validated discoveries']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('lastcycle').innerHTML=last?`<p class="mono">Cycle ${last.n} · ${esc(last.date)}</p><p>${esc(last.summary)}</p><ul>${last.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'No cycles recorded.';
+$('dashinv').innerHTML='<table>'+state.investigations.slice().reverse().map(i=>`<tr><td class="mono">${esc(i.id)}</td><td>${esc(i.title)}<br><span class="note">${esc(i.division)}</span></td><td>${badge(i.outcome||i.status)}</td></tr>`).join('')+'</table>';
+
+// lost knowledge
+const cats=['Lost manufacturing techniques','Lost engineering capabilities','Lost scientific knowledge','Lost mathematics and astronomy','Lost medical knowledge','Lost navigation techniques','Lost memory and cognitive skills','Lost communication techniques','Historical accounts of communication with animals and plants','Historical descriptions of unusual human capabilities','Missing manuscripts and intellectual traditions','Unexplained historical phenomena','Undocumented or overlooked cultural knowledge'];
+$('lkcats').innerHTML='<tr><th>Category</th><th>Register cases</th><th>Open questions</th></tr>'+cats.map(c=>{const n=state.lost_knowledge.filter(x=>x.category===c).length,q=state.agenda.filter(x=>x.category===c).length;return`<tr><td>${esc(c)}</td><td class="mono">${n}</td><td class="mono">${q}</td></tr>`}).join('');
+$('lkreg').innerHTML='<tr><th>Case</th><th>Category · period</th><th>Status</th><th>What is known</th></tr>'+state.lost_knowledge.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.category)}<br><span class="note">${esc(x.period)}</span></td><td>${badge(x.status)}</td><td>${esc(x.summary)} ${link(x.url,'Source')}</td></tr>`).join('');
+
+// timeline
+const bins=[[-300000,-10000,'300,000–10,000 BCE'],[-10000,-3000,'10,000–3000 BCE'],[-3000,-2000,'3000–2000 BCE'],[-2000,-1000,'2000–1000 BCE'],[-1000,-500,'1000–500 BCE'],[-500,0,'500–1 BCE'],[0,500,'1–500 CE'],[500,1000,'500–1000 CE'],[1000,1500,'1000–1500 CE'],[1500,1800,'1500–1800 CE'],[1800,2100,'1800 CE–present']];
+const bc=bins.map(([a,b,l])=>[l,dated.filter(r=>r.s>=a&&r.s<b).length]),bmax=Math.max(...bc.map(x=>x[1]));
+$('tbars').innerHTML=bc.map(([l,n])=>`<div class="bar"><span>${l}</span><i style="width:${n/bmax*100}%"></i><span>${fmt(n)}</span></div>`).join('');
+$('tnote').textContent=`${fmt(dated.length)} of ${fmt(R.length)} records carry a numeric start date. Earliest: ${yr(minY)}; latest: ${yr(maxY)}. ${minY>-10000?'Nothing in the current corpus predates 10,000 BCE.':''}`;
+$('tcycles').innerHTML='<tr><th>Date</th><th>Event</th></tr>'+[['2026-12-05','Museum corpus imported (9,327 records) and 166 catalog leads generated'],...state.cycles.map(c=>[c.date,`Research cycle ${c.n}: ${c.summary}`])].map(([d,t])=>`<tr><td class="mono">${esc(d)}</td><td>${esc(t)}</td></tr>`).join('');
+
+// geography
+function geo(){const k=$('gmode').value,q=$('gq').value.toLowerCase(),m=new Map();R.forEach(r=>{const v=r[k]||'(not catalogued)';m.set(v,(m.get(v)||0)+1)});const rows=[...m].filter(([v])=>v.toLowerCase().includes(q)).sort((a,b)=>b[1]-a[1]).slice(0,60),mx=Math.max(1,...rows.map(x=>x[1]));$('gbars').innerHTML=rows.map(([v,n])=>`<div class="bar"><a href="#evidence" data-k="${k}" data-v="${esc(v)}">${esc(v)}</a><i style="width:${n/mx*100}%"></i><span>${fmt(n)}</span></div>`).join('')}
+$('gmode').onchange=$('gq').oninput=geo;geo();
+$('gbars').onclick=e=>{const a=e.target.closest('a');if(!a)return;$('eregion').value=a.dataset.k==='region'?(a.dataset.v==='(not catalogued)'?'':a.dataset.v):'';$('eculture').value=a.dataset.k==='culture'?(a.dataset.v==='(not catalogued)'?'':a.dataset.v):'';ep=0;ev()};
+
+// evidence database
+$('elede').textContent=`${fmt(R.length)} public-domain catalog records from the Metropolitan Museum of Art Open Access data set, selected by keyword (inscriptions, seals, tablets, amulets, manuscripts, symbols). Catalog descriptions are the museum's, not classifications by this laboratory.`;
+[...regions].sort().forEach(v=>$('eregion').add(new Option(v,v)));[...cultures].sort().forEach(v=>$('eculture').add(new Option(v,v)));
+let ep=0;function ev(){const q=$('eq').value.toLowerCase(),rg=$('eregion').value,cu=$('eculture').value,f=$('efrom').value===''?null:+$('efrom').value,t=$('eto').value===''?null:+$('eto').value;
+const r=R.filter(x=>(!rg||x.region===rg)&&(!cu||x.culture===cu)&&(f===null||(x.e??x.s??-1e9)>=f)&&(t===null||(x.s??1e9)<=t)&&(!q||(x.title+' '+x.medium+' '+x.tags).toLowerCase().includes(q)));
+const pages=Math.max(1,Math.ceil(r.length/50));ep=Math.max(0,Math.min(ep,pages-1));$('epage').textContent=`${fmt(r.length)} records · page ${ep+1} of ${pages}`;
+$('erows').innerHTML=r.slice(ep*50,ep*50+50).map(x=>`<tr><td>${link(x.url,x.title||'Untitled')}<br><span class="mono note">Met ${esc(x.id)}</span></td><td>${esc(x.culture)}${x.culture&&x.region?'<br>':''}<span class="note">${esc(x.region)}</span></td><td class="mono">${x.s===null?'—':esc(x.s===x.e?yr(x.s):yr(x.s)+' – '+yr(x.e))}</td><td>${esc(x.medium)}</td><td class="note">${esc((x.tags||'').split('|').join(', '))}</td></tr>`).join('')}
+['eq','eregion','eculture','efrom','eto'].forEach(i=>$(i).oninput=()=>{ep=0;ev()});$('eprev').onclick=()=>{ep--;ev()};$('enext').onclick=()=>{ep++;ev()};ev();
+
+// patterns
+$('pmethods').innerHTML=`<table><tr><th>Method</th><th>Null model</th><th>Status</th></tr>
+<tr><td>Catalog motif co-tag ranking (inherited)</td><td>Tag-token permutation, Benjamini–Hochberg</td><td>${badge('retired')}<br><span class="note">${fmt(tests.pairs_tested)} pairs tested; ${fmt(exceed)} exceed chance, all documented subjects (INV-001)</span></td></tr>
+<tr><td>Symbol sequence statistics</td><td>Within-passage permutation</td><td>${badge('available')}</td></tr>
+<tr><td>Cross-script glyph silhouettes</td><td>None yet (Q-008)</td><td>${badge('exploratory')}</td></tr></table>`;
+
+// candidates
+$('chyp').innerHTML='<tr><th>Hypothesis</th><th>Test and result</th><th>Status</th></tr>'+hyps.map(h=>`<tr><td><span class="mono">${esc(h.id)} · ${esc(h.inv)}</span><br>${esc(h.statement)}</td><td><span class="note">${esc(h.test)}</span><br>${esc(h.result)}</td><td>${badge(h.status)}</td></tr>`).join('');
+function cand(){const f=$('cfilter').value,r=tests.results.filter(x=>!f||(f==='exceeds'?x.q<0.05:x.q>=0.05));$('cnote').textContent=`${r.length} of ${tests.pairs_tested} · ${tests.method}`;$('crows').innerHTML=r.map(x=>`<tr><td>${esc(x.motifs.join(' + '))}</td><td class="mono">${x.observed_cultures}</td><td class="mono">${x.expected_cultures}</td><td class="mono">${x.q}</td><td>${badge(x.verdict)}</td></tr>`).join('')}
+$('cfilter').onchange=cand;cand();
+
+// validated
+$('vlist').innerHTML=state.discoveries.length?state.discoveries.map(d=>`<div class="panel"><p class="q">${esc(d.title)}</p><p>${esc(d.summary)}</p></div>`).join(''):`<div class="panel"><p class="q">None yet.</p><p>${fmt(hyps.length)} hypotheses have been tested and ${fmt(rejected)} rejected so far. No finding has passed all four gates.</p></div>`;
+
+// questions
+$('qlist').innerHTML=state.agenda.slice().sort((a,b)=>a.priority-b.priority).map(q=>`<details><summary><span class="mono">${esc(q.id)}</span> ${esc(q.question)} ${badge(q.status)}</summary><p><b>Category:</b> ${esc(q.category)}</p><p><b>Why it matters:</b> ${esc(q.why)}</p><p><b>First test:</b> ${esc(q.first_test)}</p></details>`).join('');
+
+// sources
+const ev2=state.investigations.flatMap(i=>i.evidence.map(e=>({...e,inv:i.id})));
+$('srcs').innerHTML='<tr><th>Claim</th><th>Source</th><th>Kind</th><th>Used in</th></tr>'+ev2.map(e=>`<tr><td>${esc(e.claim)}</td><td>${link(e.url,e.source)}</td><td>${badge(e.kind)}</td><td class="mono">${esc(e.inv)}</td></tr>`).join('');
+$('sdata').innerHTML='<tr><th>File</th><th>Contents</th><th>Origin</th></tr>'+[['data/bulk.json',`${fmt(R.length)} catalog records`,bulk.source],['data/leads.json',`${fmt(leads.candidate_count)} inherited co-tag leads`,'Generated by scripts/discover.py'],['data/lead_tests.json',`Null-model tests of ${fmt(tests.pairs_tested)} pairs`,'Generated by scripts/test_leads.py'],['research/state.json','Research memory: agenda, investigations, register, cycles','Written by the research agent']].map(([f,c,o])=>`<tr><td>${link(f,f)}</td><td>${esc(c)}</td><td class="note">${/^https?:/.test(o)?link(o,'Met Open Access CSV'):esc(o)}</td></tr>`).join('');
+
+// activity
+$('hstats').innerHTML=[[last?last.date:'—','last research cycle'],[health?health.generated_at.slice(0,10):'—','last data pipeline run'],[fmt(R.length),'records loaded'],[fmt(state.cycles.length),'cycles completed']].map(([b,s])=>`<div class="stat"><b style="font-size:20px">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('hcycles').innerHTML='<tr><th>Cycle</th><th>Date</th><th>Actions</th></tr>'+state.cycles.slice().reverse().map(c=>`<tr><td class="mono">${c.n}</td><td class="mono">${esc(c.date)}</td><td><ul style="margin:0;padding-left:18px">${c.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></td></tr>`).join('');
+$('hsys').innerHTML='<tr><th>System</th><th>Schedule</th><th>Last recorded</th></tr>'+[['Research agent (scheduled Claude session following the protocol)','Daily',last?last.date:'—'],['Data pipeline: corpus import, lead generation, null-model tests, health file (GitHub Actions)','Daily 10:15 UTC',health?health.generated_at:'—'],['Website hosting (GitHub Pages from main)','On every commit','—']].map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="mono">${esc(c)}</td></tr>`).join('');
+}).catch(err=>{$('kpis').innerHTML=`<div class="stat"><b>—</b><span>Data could not be loaded: ${esc(err.message)}</span></div>`});
+
+// symbol library
+const ranges=[['Cuneiform',0x12000,0x123ff,'Mesopotamia'],['Egyptian hieroglyphs',0x13000,0x1342f,'Egypt'],['Linear A',0x10600,0x1077f,'Aegean'],['Linear B syllabary',0x10000,0x1007f,'Aegean'],['Linear B ideograms',0x10080,0x100ff,'Aegean'],['Ugaritic',0x10380,0x1039f,'Levant'],['Old Persian',0x103a0,0x103df,'Iran'],['Phoenician',0x10900,0x1091f,'Levant'],['Anatolian hieroglyphs',0x14400,0x1467f,'Anatolia'],['Old Italic',0x10300,0x1032f,'Italy'],['Runic',0x16a0,0x16ff,'Northern Europe'],['Brahmi',0x11000,0x1107f,'South Asia'],['Ogham',0x1680,0x169f,'Ireland'],['Meroitic hieroglyphs',0x10980,0x1099f,'Nubia'],['Meroitic cursive',0x109a0,0x109ff,'Nubia'],['Old South Arabian',0x10a60,0x10a7f,'Arabia']];
+const G=[];for(const [script,a,b,region] of ranges){$('sf').add(new Option(script,script));for(let n=a;n<=b;n++){const g=String.fromCodePoint(n);if(/\p{Assigned}/u.test(g))G.push({script,region,g,code:n.toString(16).toUpperCase(),chart:a.toString(16).toUpperCase()})}}
+let sp=0,chosen=[];
+function sym(){const q=$('sq').value.toLowerCase(),f=$('sf').value,r=G.filter(x=>(!f||x.script===f)&&[x.script,x.region,x.code,x.g].join(' ').toLowerCase().includes(q)),pages=Math.max(1,Math.ceil(r.length/120));sp=Math.max(0,Math.min(sp,pages-1));$('spage').textContent=`${fmt(r.length)} of ${fmt(G.length)} signs · page ${sp+1}/${pages}`;$('sgrid').replaceChildren(...r.slice(sp*120,sp*120+120).map(x=>{const b=document.createElement('button');b.innerHTML=`<span class="g">${x.g}</span><small>${esc(x.script.split(' ')[0])} ${x.code}</small>`;b.title=x.script+' U+'+x.code;b.onclick=()=>{chosen=[...chosen,x].slice(-2);$('scmp').innerHTML=chosen.map(c=>`<p><span style="font-size:34px">${c.g}</span> ${esc(c.script)} · ${esc(c.region)} · <span class="mono">U+${c.code}</span> · <a href="https://www.unicode.org/charts/PDF/U${c.chart}.pdf" target="_blank" rel="noopener">Unicode chart</a></p>`).join('')+(chosen.length===2?'<p class="note">Visual resemblance between signs is not evidence of historical contact.</p>':'')};return b}))}
+$('sq').oninput=$('sf').onchange=()=>{sp=0;sym()};$('sprev').onclick=()=>{sp--;sym()};$('snext').onclick=()=>{sp++;sym()};sym();
+
+// sequence laboratory
+$('seqdemo').onclick=()=>{$('seqin').value=Array(12).fill('a b c a b d').join('\n');$('seqout').textContent='Synthetic demonstration loaded; not historical evidence.'};
+function pc(lines){const m=new Map();for(const a of lines)for(let i=1;i<a.length;i++){const k=a[i-1]+'\u0000'+a[i];m.set(k,(m.get(k)||0)+1)}return m}
+$('seqrun').onclick=()=>{const lines=$('seqin').value.trim().split(/\n/).map(s=>s.trim().split(/\s+/).filter(Boolean)),n=lines.reduce((s,a)=>s+a.length,0);if(n<10||n>10000){$('seqout').textContent='Enter 10–10,000 tokens.';return}const obs=pc(lines),top=Math.max(0,...obs.values());let ex=0,seed=123456789;const rnd=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;for(let j=0;j<999;j++){const sh=lines.map(a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[b[i],b[k]]=[b[k],b[i]]}return b});if(Math.max(0,...pc(sh).values())>=top)ex++}$('seqout').textContent=JSON.stringify({tokens:n,passages:lines.length,distinct_pairs:obs.size,most_frequent_pairs:[...obs].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([p,c])=>({pair:p.split('\u0000'),count:c})),global_max_pair_permutation_p:(ex+1)/1000,seed:123456789,interpretation:'Exploratory statistic only; not evidence of a hidden code.'},null,2)};
+
+// glyph similarity
+$('vscan').onclick=async()=>{const out=$('vout');out.textContent='Computing…';await new Promise(r=>setTimeout(r,20));const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d',{willReadFrequently:true});const mask=g=>{x.clearRect(0,0,48,48);x.font='36px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(g,24,24);const d=x.getImageData(0,0,48,48).data,a=[];for(let y=0;y<48;y+=3)for(let X=0;X<48;X+=3){let n=0;for(let j=0;j<3;j++)for(let i=0;i<3;i++)n+=d[((y+j)*48+X+i)*4+3];a.push(n>300?1:0)}return a};const miss=mask(String.fromCodePoint(0x10ffff)).join(''),v=G.map(s=>({...s,m:mask(s.g)})).filter(s=>s.m.join('')!==miss&&s.m.some(Boolean));let best=[];for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){if(v[i].script===v[j].script)continue;let I=0,U=0;for(let k=0;k<256;k++){I+=v[i].m[k]&v[j].m[k];U+=v[i].m[k]|v[j].m[k]}const s=I/U;if(s>=.75){best.push([s,v[i],v[j]]);if(best.length>200){best.sort((a,b)=>b[0]-a[0]);best.length=50}}}best.sort((a,b)=>b[0]-a[0]);out.textContent=`Rendered signs: ${v.length} / ${G.length}; candidate pairs (top 50, no null model):\n`+best.slice(0,50).map(([s,a,b])=>`${a.g} U+${a.code} ${a.script} ↔ ${b.g} U+${b.code} ${b.script} | ${(s*100).toFixed(1)}%`).join('\n')};
+</script>
+</body></html>
