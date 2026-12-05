@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/archaeology-ingest.yml'
+      - 'davinci/scripts/bulk_ingest.py'
   workflow_dispatch:
   schedule:
     - cron: '15 10 * * *'
@@ -10,7 +11,6 @@ permissions:
   contents: write
 concurrency:
   group: archaeology-ingestion
-  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -20,9 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python davinci/scripts/met_ingest.py
+      - run: python davinci/scripts/bulk_ingest.py
       - run: |
           git config user.name "archaeology-bot"
           git config user.email "archaeology-bot@users.noreply.github.com"
-          git add davinci/data/met.json
-          git diff --cached --quiet || (git commit -m "Update museum corpus" && git push)
+          git add davinci/data/bulk.json
+          git diff --cached --quiet || (git commit -m "Update historical corpus" && git push)
