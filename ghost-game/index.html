@@ -59,7 +59,6 @@
     <a href="#stocks" data-room-link="stocks">Stock Trader</a>
     <a href="#crypto" data-room-link="crypto">Crypto-opoly</a>
     <a href="#real" data-room-link="real">My Real Portfolio</a>
-    <a href="#order">The Order</a>
     <a href="#club">Clubs</a>
     <a href="#ai-record">AI Record</a>
     <a href="#share">Share</a>
@@ -105,19 +104,15 @@
 
   <!-- ============ INSTRUCTIONS (side of the box) ============ -->
   <div class="instructions" id="play">
-    <p class="instr-kicker">Instructions printed on the side of the box</p>
+    <p class="instr-kicker">How to play</p>
     <h2>Welcome to Ghost Wealth</h2>
     <p class="instr-lead">Start with $100,000. Use the intelligence. Build your fortune.</p>
-    <p class="instr-join">Join the game at any time!</p>
-    <p>Every player begins with $100,000 in virtual cash. There is no starting bell, no finish line, and no need to wait for your friends.</p>
-    <p>Enter the marketplace, discover investment opportunities, use AI-powered financial intelligence, and decide whether to buy, sell, hold or pass.</p>
-    <p>Follow actual market prices, watch your fortune rise or fall, and exchange ideas with your fellow investors.</p>
-    <p>Play alone or invite your friends.</p>
-    <p>Start today, tomorrow or next month. Every new player begins with the same virtual fortune.</p>
+    <p>Start anytime. Read the research, buy or sell investments, and watch your balance change. Play alone or invite friends.</p>
     <p class="instr-motto">The markets are real. The money is imaginary. The decisions are yours.</p>
 
     <div class="instr-actions">
-      <a class="btn btn-blue btn-big" href="#stocks" data-room-link="stocks">Play Now</a>
+      <a class="btn btn-blue btn-big" href="#stocks" data-room-link="stocks">Play Stocks</a>
+      <a class="btn btn-blue btn-big" href="#crypto" data-room-link="crypto">Play Crypto-opoly</a>
       <button type="button" class="btn btn-plain" data-open="dlg-create">Create Player</button>
       <button type="button" class="btn btn-plain" data-open="dlg-return">Returning Player</button>
       <button type="button" class="btn btn-plain" data-open="dlg-howto">How to Play</button>
@@ -144,150 +139,6 @@
   </ol>
 </section>
 
-<!-- ============ THE ORDER (story) ============ -->
-<section class="order" id="order" aria-labelledby="order-h">
-  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
-    <symbol id="seal" viewBox="0 0 100 100">
-      <path d="M98.0 50.0 L94.3 53.9 L97.3 58.3 L93.0 61.5 L95.1 66.4 L90.3 68.8 L91.6 74.0 L86.5 75.5 L86.8 80.9 L81.5 81.5 L80.9 86.8 L75.5 86.5 L74.0 91.6 L68.8 90.3 L66.4 95.1 L61.5 93.0 L58.3 97.3 L53.9 94.3 L50.0 98.0 L46.1 94.3 L41.7 97.3 L38.5 93.0 L33.6 95.1 L31.2 90.3 L26.0 91.6 L24.5 86.5 L19.1 86.8 L18.5 81.5 L13.2 80.9 L13.5 75.5 L8.4 74.0 L9.7 68.8 L4.9 66.4 L7.0 61.5 L2.7 58.3 L5.7 53.9 L2.0 50.0 L5.7 46.1 L2.7 41.7 L7.0 38.5 L4.9 33.6 L9.7 31.2 L8.4 26.0 L13.5 24.5 L13.2 19.1 L18.5 18.5 L19.1 13.2 L24.5 13.5 L26.0 8.4 L31.2 9.7 L33.6 4.9 L38.5 7.0 L41.7 2.7 L46.1 5.7 L50.0 2.0 L53.9 5.7 L58.3 2.7 L61.5 7.0 L66.4 4.9 L68.8 9.7 L74.0 8.4 L75.5 13.5 L80.9 13.2 L81.5 18.5 L86.8 19.1 L86.5 24.5 L91.6 26.0 L90.3 31.2 L95.1 33.6 L93.0 38.5 L97.3 41.7 L94.3 46.1Z" fill="#6e0f17"/>
-      <circle cx="50" cy="50" r="38" fill="#7d1520" stroke="#4a0a10" stroke-width="2"/>
-      <circle cx="50" cy="50" r="33" fill="none" stroke="#c49a52" stroke-width="1.2" stroke-dasharray="1.5 2.5"/>
-      <path d="M30 60 L50 54 L70 60 L70 40 L50 34 L30 40 Z" fill="none" stroke="#e6c98a" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M50 34 V54" stroke="#e6c98a" stroke-width="2"/>
-      <path d="M35 44 L45 41 M35 49 L45 46 M55 41 L65 44 M55 46 L65 49" stroke="#e6c98a" stroke-width="1.3"/>
-      <circle cx="50" cy="27" r="2.4" fill="#e6c98a"/>
-      <text x="50" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" letter-spacing="1.2" fill="#e6c98a">MDCCCLV</text>
-    </symbol>
-  </svg>
-
-  <div class="order-head">
-    <p class="order-kicker">The story of the game <span aria-hidden="true">·</span> a work of fiction</p>
-    <h2 id="order-h" class="order-title">The Order of the Ledger</h2>
-    <p class="order-motto"><i lang="la">Fortuna favet tacentibus.</i> Fortune favors the silent.</p>
-    <svg class="order-seal" viewBox="0 0 100 100" role="img" aria-label="The seal of the Order: an open ledger beneath a single candle flame, dated 1855"><use href="#seal"/></svg>
-  </div>
-
-  <div class="order-lore">
-    <p>Six students founded the Order in 1832, meeting by candlelight in the room above a counting house. The college outlawed it in 1855. It never disbanded. It went underground, into a brick vault its members still call the Counting House.</p>
-    <p>Its founder signed his letters only as <strong>the Ghost</strong>. In the summer of 1929 he sold everything he owned, warned no one but the Order, and vanished the week the market broke. He left behind a ledger written in cipher. Members have been decoding it ever since.</p>
-    <p>There are ten chairs and never more. Two presidents: one the college knows, and one only the members know. New members are chosen by a vote of the full Conclave, which meets by candlelight once a month. Members use codenames inside the vault.</p>
-    <p>Every year the Order taps a few new members. Each is handed <strong>$100,000</strong> and a sealed envelope naming the seat he or she is meant to take after graduation: a corner office, a seat in the Senate, the chair of the Federal Reserve. Some reach it. Some disappear from the rolls, and nobody outside the Order is told why.</p>
-  </div>
-
-  <div class="order-grid">
-
-    <!-- destiny -->
-    <article class="order-panel destiny" aria-labelledby="destiny-h">
-      <h3 id="destiny-h">Your Sealed Destiny</h3>
-      <div class="env" data-destiny>
-        <button type="button" class="env-seal" data-destiny-open aria-describedby="destiny-hint">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
-          <span>Break the seal</span>
-        </button>
-        <p id="destiny-hint" class="env-hint">Every member's envelope names a different seat. This one belongs to the sample player.</p>
-        <div class="env-letter" data-destiny-letter hidden>
-          <p class="env-to">To the Initiate known as <strong>Lamplighter</strong>:</p>
-          <p class="env-body">You will be placed at the head of a major corporation. From there you will run for the United States Senate. The Order expects you to arrive with your fortune intact.</p>
-          <p class="env-sign">The Chair</p>
-        </div>
-      </div>
-      <ol class="milestones" aria-label="Fortune milestones toward this destiny">
-        <li><b>$250,000</b> A seat on a corporate board</li>
-        <li><b>$500,000</b> The corner office</li>
-        <li><b>$1,000,000</b> The Senate run. Take your seat and become a Patriarch.</li>
-      </ol>
-      <div class="dest-track" aria-hidden="true"><i data-destiny-bar></i></div>
-      <p class="order-note" data-destiny-note>Sample player's fortune: $101,988.00. Next milestone: $250,000.</p>
-      <p class="order-note">Other envelopes name a United States Senator, Chair of the Federal Reserve or a Supreme Court clerkship.</p>
-    </article>
-
-    <!-- ranks -->
-    <article class="order-panel ranks" aria-labelledby="ranks-h">
-      <h3 id="ranks-h">The Ranks</h3>
-      <ol class="rank-list">
-        <li><b>Initiate</b> Tapped and handed $100,000.</li>
-        <li class="here" aria-current="step"><b>Analyst</b> First sealed thesis proven right. <span class="you">Sample player</span></li>
-        <li><b>Fellow</b> $150,000 and three theses proven.</li>
-        <li><b>Trustee</b> $250,000. A board seat.</li>
-        <li><b>Chair</b> $500,000. A vote that counts double.</li>
-        <li><b>Patriarch</b> $1,000,000. Takes his or her seat in the world and sponsors the next member.</li>
-      </ol>
-      <h4>Favor chips</h4>
-      <p>Every thesis proven right earns favor. Favor buys votes in the Conclave, bail for a member in trouble and second chances at the Tribunal.</p>
-      <p class="chips" aria-label="Sample player holds 2 favor chips"><span class="chip"></span><span class="chip"></span><span class="chip empty"></span><span class="chip empty"></span><span class="chip empty"></span></p>
-    </article>
-
-    <!-- thesis -->
-    <article class="order-panel thesis" aria-labelledby="thesis-h">
-      <h3 id="thesis-h">The Sealed Thesis</h3>
-      <p>Before any trade, a member writes the thesis and seals it. Once sealed it can never be changed, so the record shows who was right for the right reasons.</p>
-      <div class="thesis-card">
-        <svg class="thesis-wax" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
-        <dl>
-          <dt>Sealed</dt><dd>Nov 18, 7:14 AM (sample)</dd>
-          <dt>Position</dt><dd>Buy HLTX.SMP</dd>
-          <dt>Catalyst</dt><dd>HL-207 Phase 2 result</dd>
-          <dt>Target</dt><dd>$18.00</dd>
-          <dt>Deadline</dt><dd>Dec 31</dd>
-          <dt>Status</dt><dd>Open. Now $14.85.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <!-- conclave -->
-    <article class="order-panel conclave" aria-labelledby="conclave-h">
-      <h3 id="conclave-h">The Conclave</h3>
-      <p class="order-note">Sample members, invented for the preview.</p>
-      <ul class="roll">
-        <li><b>Pale Hand</b><span>Chair</span><span class="up">+18.4%</span></li>
-        <li><b>The Auditor</b><span>Trustee</span><span class="up">+9.7%</span></li>
-        <li><b>Ninth Chair</b><span>Fellow · under arrest</span><span class="down">-4.2%</span></li>
-        <li><b>Lamplighter</b><span>Analyst · sample player</span><span class="up">+1.99%</span></li>
-        <li><b>The Cartographer</b><span>Analyst · on probation</span><span class="down">-15.3%</span></li>
-        <li class="exiled"><b>Grey Ferryman</b><span>Exiled to the Outer Circle</span><span class="down">-22.0%</span></li>
-      </ul>
-    </article>
-  </div>
-
-  <!-- the deck -->
-  <div class="deck-wrap" id="deck" aria-labelledby="deck-h">
-    <div class="deck-text">
-      <h3 id="deck-h">The Summons</h3>
-      <p>As you play, the Order summons you to draw a card. You cannot trade until you do. Underneath is either a fortune or a calamity: a bequest, a whispered tip, a run on the bank, an attempt on your life, an arrest. Members on a losing streak draw from a darker deck.</p>
-      <p class="order-note">In this preview the cards change the sample Ghost Stock Trader board above, so you can watch the flaps turn. Every event is fiction. No card is a real tip.</p>
-      <p class="deck-status" data-deck-status role="status" aria-live="polite">The Order has summoned you. Draw a card.</p>
-      <div class="deck-actions">
-        <button type="button" class="btn btn-order" data-draw>Draw a card</button>
-        <a class="btn btn-plain" href="#stocks" data-room-link="stocks">See the board</a>
-      </div>
-    </div>
-    <div class="deck-stage">
-      <div class="tw-card" data-card>
-        <div class="tw-face tw-back">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
-          <span class="tw-back-word">The Order</span>
-          <span class="tw-back-sub">Draw when summoned</span>
-        </div>
-        <div class="tw-face tw-front" data-card-front aria-live="polite"></div>
-      </div>
-      <ol class="drawn" data-drawn aria-label="Cards drawn this visit"></ol>
-    </div>
-  </div>
-
-  <div class="laws">
-    <h3>The Laws of the Order</h3>
-    <ol>
-      <li><b>Draw when summoned.</b> No trade is allowed until the card is turned.</li>
-      <li><b>Seal your thesis.</b> Catalyst, target and deadline, before every trade.</li>
-      <li><b>Answer to the Tribunal.</b> Fall 15% from your peak and you face it: probation, or exile to the Outer Circle.</li>
-      <li><b>Beat the Ghost.</b> Outperform the Ghost's portfolio, run by the game's AI, over 30 days and the Inner Chamber opens to you.</li>
-      <li><b>Keep the silence.</b> Whispers can make you rich. Trading on them can bring an Inquiry.</li>
-      <li><b>Take your seat.</b> Reach your destiny's fortune, become a Patriarch and sponsor the next member.</li>
-    </ol>
-    <p class="order-note">The Order of the Ledger, its members and its history are invented for this game. Any resemblance to a real society, person or event is coincidental.</p>
-  </div>
-</section>
-
-
 <!-- ============ THE GAME ROOMS ============ -->
 <section class="rooms" aria-label="The game">
   <div class="room-switch" role="tablist" aria-label="Choose a game">
@@ -303,8 +154,8 @@
       <h2>Ghost Stock Trader</h2>
       <div class="room-tools">
         <span class="sample-tag">Sample player</span>
-        <button type="button" class="btn btn-plain btn-small" data-demo-reset="stocks">Show a brand-new player</button>
-        <button type="button" class="btn btn-plain btn-small" data-demo-sample="stocks">Show the mid-game sample</button>
+        <button type="button" class="btn btn-plain btn-small" data-demo-reset="stocks">Reset demo</button>
+        <button type="button" class="btn btn-plain btn-small" data-demo-sample="stocks">Load example holdings</button>
       </div>
     </div>
 
@@ -315,6 +166,7 @@
       <p class="sb-foot">Sample figures, not a live account</p>
     </div>
 
+    <div class="quote-board"><h3>Buy a sample stock</h3><p>Choose a fictional company to try a trade.</p><div class="tc-buttons"><button type="button" class="btn btn-buy" data-trade="buy" data-ticker="HLTX.SMP">Buy HLTX.SMP</button><button type="button" class="btn btn-buy" data-trade="buy" data-ticker="CHRB.SMP">Buy CHRB.SMP</button><button type="button" class="btn btn-buy" data-trade="buy" data-ticker="BVQS.SMP">Buy BVQS.SMP</button><button type="button" class="btn btn-buy" data-trade="buy" data-ticker="FWDE.SMP">Buy FWDE.SMP</button></div></div>
     <div class="quote-board" aria-labelledby="qb-h">
       <div class="qb-head">
         <h3 id="qb-h">Holdings Quotation Board</h3>
@@ -421,7 +273,6 @@
             <button type="button" class="btn btn-plain" data-pass="HLTX.SMP">Pass</button>
             <a class="btn btn-plain" href="#d-next">Research Further</a>
           </div>
-          <div class="summons" data-summons><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg><p><strong>The Order has summoned you.</strong> Draw a card before your next trade.</p><a class="btn btn-small btn-order" href="#deck">Draw a card</a></div>
           <p class="tc-note" data-tc-note role="status" aria-live="polite"></p>
         </aside>
       </div>
@@ -435,8 +286,8 @@
       <div class="room-tools">
         <span class="sample-tag">Sample player</span>
         <span class="open-badge">Markets open 24 hours, 7 days a week</span>
-        <button type="button" class="btn btn-plain btn-small" data-demo-reset="crypto">Show a brand-new player</button>
-        <button type="button" class="btn btn-plain btn-small" data-demo-sample="crypto">Show the mid-game sample</button>
+        <button type="button" class="btn btn-plain btn-small" data-demo-reset="crypto">Reset demo</button>
+        <button type="button" class="btn btn-plain btn-small" data-demo-sample="crypto">Load example holdings</button>
       </div>
     </div>
     <div class="scoreboard" data-board="crypto" aria-labelledby="sb-crypto-h">
@@ -445,6 +296,7 @@
       <div class="sb-rows" data-rows></div>
       <p class="sb-foot">Sample figures, not a live account</p>
     </div>
+    <div class="quote-board"><h3>Buy a sample cryptocurrency</h3><div class="tc-buttons"><button type="button" class="btn btn-buy" data-trade="buy" data-ticker="LHC.SMP">Buy LHC.SMP</button><button type="button" class="btn btn-buy" data-trade="buy" data-ticker="MRN.SMP">Buy MRN.SMP</button><button type="button" class="btn btn-buy" data-trade="buy" data-ticker="FRY.SMP">Buy FRY.SMP</button></div></div>
     <div class="quote-board">
       <div class="qb-head">
         <h3>Token Board</h3>
@@ -680,6 +532,6 @@
 </svg>
 
 <script src="/ghost-game/js/themes.js?v=3"></script>
-<script src="/ghost-game/js/game.js?v=3"></script>
+<script src="/ghost-game/js/game.js?v=4"></script>
 </body>
 </html>
