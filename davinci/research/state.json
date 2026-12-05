@@ -80,6 +80,24 @@
    "question": "Are the cross-script glyph silhouette matches in the Symbol Library more frequent than chance?",
    "why": "Visual similarity between simple signs is expected by chance; the existing matcher has no null model.",
    "first_test": "Compare match rates between real script pairs and randomly shuffled script labels; report only pairs that exceed the null after correction."
+  },
+  {
+   "id": "Q-009",
+   "category": "Lost memory and cognitive skills",
+   "priority": 9,
+   "status": "queued",
+   "question": "Can the hand-and-table arithmetic of South Indian accountants be reconstructed from Kanakkatikaram and its Malayalam versions?",
+   "why": "INV-003 found two independent travellers describing finger arithmetic without errors on the Malabar coast, and a 15th-century arithmetic manual built on memorised tables; joining them could recover the actual method.",
+   "first_test": "Read Wagner and Ashokan 2024 and an edition of Kanakkatikaram; extract the multiplication and fraction tables; simulate whether two-hand place-keeping plus those tables can carry out typical trade sums without writing."
+  },
+  {
+   "id": "Q-010",
+   "category": "Lost communication techniques",
+   "priority": 10,
+   "status": "queued",
+   "question": "How old is covered-hand price signalling in South Asian markets, and was its finger code the same across regions?",
+   "why": "The 2024 Nanjangud report documents brokers signalling prices with fingers under a towel; earlier travellers may record the same code, which would show a centuries-old silent bargaining language.",
+   "first_test": "Search Tavernier (1676) and other travellers' accounts for hidden-hand bargaining; compare any codes described with modern ethnographic reports."
   }
  ],
  "investigations": [
@@ -231,6 +249,97 @@
     "Q-002 silphium trait scoring",
     "Q-003 rebuild dated material index"
    ]
+  },
+  {
+   "id": "INV-003",
+   "status": "closed",
+   "outcome": "corroborated practice, method not recovered; no discovery",
+   "division": "Lost Human Knowledge",
+   "opened": "2026-12-05",
+   "updated": "2026-12-05",
+   "title": "How did 15th-century Calicut merchants calculate on their hands and feet without an abacus?",
+   "why": "Ma Huan, a Chinese interpreter on Zheng He's fleet, wrote in 1433 that the people of Calicut used no calculating board, counted only with their two hands, two feet and twenty digits, and made no mistakes. To a man used to the abacus this was remarkable. The remark sits in a short travel chapter about a port, not in any mathematics book, so historians of mathematics are unlikely to have looked for it there. If it is true, a working method of commercial arithmetic on the Malabar coast has dropped out of the record. It also moves the lab away from the Mediterranean to South India and the Ming voyages.",
+   "primary_evidence": [
+    {
+     "description": "Calicut chapter: the people use no calculating board; they reckon with two hands, two feet and the twenty digits and make no errors. The same chapter describes prices of goods fixed by the parties joining hands, with a broker declaring the hand-clasp binding.",
+     "source": "Ma Huan, Ying-yai sheng-lan (The Overall Survey of the Ocean's Shores), 1433; English translation excerpt (translator not named on the page; credited via R. Kent Guy)",
+     "url": "https://worldhistorycommons.org/excerpt-memoirs-ma-huan"
+    },
+    {
+     "description": "Independent Portuguese-era witness on the same coast: the Chetis (Chetty merchants and money-changers from the Coromandel side, working in Malabar) are said to make out all their accounts on their fingers and to be great accountants; the king of Calicut gave each foreign merchant a Chetty scribe for his accounts and a broker. Palace clerks wrote accounts on palm leaves with iron styluses.",
+     "source": "Duarte Barbosa, Book of Duarte Barbosa, c. 1516; transl. Henry E. J. Stanley, A Description of the Coasts of East Africa and Malabar, Hakluyt Society 1866 (chapters CHETIS, CHORMENDEL, PARDESY, Customs of Malabar)",
+     "url": "https://www.gutenberg.org/files/38253/38253.txt"
+    }
+   ],
+   "interpretation": "Moderate confidence that Ma Huan described a real practice: about 80 years later Duarte Barbosa, a Portuguese writer with no access to Ma Huan's book, independently reports that the Chetty accountants of Malabar did all their accounts on their fingers. Low confidence about the method itself. The best-supported reading is a hand-based place-keeping technique in which folded fingers hold the running units and tens, while the actual arithmetic relies on memorised multiplication and fraction tables; a decimal fold-finger method of this kind, called Kanakku Pitikkal (literally 'holding the count'), is still recorded in Kerala for ritual counting, and a Tamil-Malayalam arithmetic manual (Kanakkatikaram), datable to the 15th century and later used to teach Kerala children, was built around such tables. The 'two feet' in Ma Huan is not supported by any other source: South Indian number words are decimal, not base twenty, and no documented Kerala method uses toes, so it is probably a stock phrase for 'all twenty digits' or an outsider's misreading. Strongest alternative explanation: Ma Huan simply saw people counting on their fingers, which looked strange only because he expected an abacus, and his 'no mistake' is a traveller's compliment; on this reading there was no special technique, only ordinary finger counting plus good mental arithmetic. The evidence available in this session cannot separate the two readings because neither traveller describes the procedure step by step.",
+   "prior_work": "Searches run: Ma Huan Calicut counting without abacus (general web and scholarly terms); Malabar merchants reckoning on fingers in Barbosa, Linschoten and Pyrard; Indian finger-reckoning history; Kerala traditional arithmetic and memorised fraction tables; covered-hand bargaining in Indian markets; a combined extended search for Ma Huan, Chetti accountants and Barbosa's finger accounts. Found: Ma Huan's Calicut chapter is widely translated and studied as a source on Ming-Calicut trade (e.g. Phillips 1896 in the Journal of the Royal Asiatic Society, https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/art-viiimahuans-account-of-cochin-calicut-and-aden/68CFC07F1F72AF3CD56818463DDFC752), but no study was found that examines its counting remark as evidence of a calculation technique. Wagner and Ashokan (History of Science in South Asia 12, 2024) study Kanakkatikaram manuscripts and, per the Wikipedia summary, link the text to 15th-century merchant networks in the Palakkad region (https://journals.library.ualberta.ca/hssa/index.php/hssa/article/view/103); the article itself was behind a bot check and was not read, so it may already discuss finger methods. General finger-counting surveys (Ifrah; the Wikipedia overview https://en.wikipedia.org/wiki/Finger-counting) describe South Asian phalanx counting to 12, 60 or 144 but do not cite Ma Huan or Barbosa. Verdict: the connection of the two travellers' reports to the Kerala hand and table traditions was not found in print, but the search was limited and the key 2024 article was unread.",
+   "next": "Read the Wagner and Ashokan 2024 article and an edition of Kanakkatikaram (agenda Q-009), because it is the most likely place where the actual table-based method is described and where prior work on this exact question would be. After that, trace the covered-hand price code in South Indian markets back through earlier travellers (Q-010).",
+   "plain": "In 1433 a Chinese sailor named Ma Huan visited Calicut in India and was amazed that merchants there did their sums without an abacus, using only their fingers and toes, and never made a mistake. The lab checked whether anyone else saw the same thing, and found that a Portuguese writer around 1516 said the local accountants did all their accounts on their fingers. So the skill was probably real, though the toes are likely an exaggeration. The exact method is lost, but clues survive: a finger-folding way of keeping count in Kerala, and old school arithmetic books full of memorised tables. Next the lab will read those arithmetic books to see whether the method can be rebuilt.",
+   "hypotheses": [
+    {
+     "id": "H-005",
+     "statement": "Ma Huan's report describes a real local practice of hand-based commercial calculation, not a one-off impression; if so, an independent observer of the same coast should report it too.",
+     "test": "Search an independent, later, non-Chinese account of Malabar (Barbosa, c. 1516, full text) for any description of how accounts were reckoned.",
+     "result": "Barbosa states that the Chetty accountants made out all their accounts on their fingers and calls them great accountants; he also says each foreign merchant at Calicut was assigned a Chetty scribe and a broker. He does not describe the procedure.",
+     "status": "supported"
+    },
+    {
+     "id": "H-006",
+     "statement": "The mention of the feet means a base-twenty system or toe use; if so, local number words or a documented local method should show it.",
+     "test": "Compare with documented South Indian and Kerala finger methods and the decimal structure of the Kanakkatikaram arithmetic tradition.",
+     "result": "No documented Kerala or South Indian method uses toes; the recorded Kerala fold-finger count (Kanakku Pitikkal) is decimal with the right hand for units and the left for tens. Barbosa mentions fingers only.",
+     "status": "not supported"
+    },
+    {
+     "id": "H-007",
+     "statement": "The hand-clasp in Ma Huan's price-fixing scene was a hidden finger code for prices, like the covered-hand signalling still used by South Indian livestock brokers.",
+     "test": "Compare Ma Huan's description with the 2024 Anthropological Survey of India report on Nanjangud market.",
+     "result": "Ma Huan describes a public hand-clasp that seals an agreed price, not a signalling code; the Nanjangud brokers cover the hands with a towel and signal prices with fingers and palm creases. The two practices are different, so no link is shown.",
+     "status": "rejected"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Intermediaries at Nanjangud cattle market (Karnataka) cover their own and the customer's hand with a towel and signal prices with fingers and palm creases (report p. 23).",
+     "source": "Anthropological Survey of India, Southern Regional Centre, Rural Livestock Markets in India: Nanjangud Livestock Market, 2024",
+     "url": "https://ansi.gov.in/wp-content/uploads/2025/03/Rural-Livestock-Markets-in-India-A-Report-on-Nanjangud-Livestock-Market-Mysore-Karnataka.pdf",
+     "kind": "institutional"
+    },
+    {
+     "claim": "Kerala fold-finger counting (Kanakku Pitikkal): right hand counts units, left hand counts tens, to 99; a separate thumb-on-joints tally is used for Gayatri recitation.",
+     "source": "Namboothiri Websites, Counting Numbers with Fingers (2009), drawing on Kanippayyur Sankaran Nambudiripad, Ente Smaranakal",
+     "url": "https://www.namboothiri.com/articles/counting.htm",
+     "kind": "popular"
+    },
+    {
+     "claim": "Kanakkatikaram, a Tamil practical arithmetic text datable to the 15th century, covers measures and wages, was used to teach arithmetic in Kerala schools before 1947, and a Malayalam version (1863) opens with multiplication tables for whole numbers and fractions.",
+     "source": "Wikipedia: Kanakkatikaram (citing Wagner and Ashokan 2024)",
+     "url": "https://en.wikipedia.org/wiki/Ka%E1%B9%87akkatik%C4%81ram",
+     "kind": "reference"
+    },
+    {
+     "claim": "South Asian finger counting commonly uses the thumb on finger bones to count 12 per hand, with the other hand recording dozens to 60 or 144.",
+     "source": "Wikipedia: Finger-counting (citing Macey 1989, Ifrah 2000)",
+     "url": "https://en.wikipedia.org/wiki/Finger-counting",
+     "kind": "reference"
+    }
+   ],
+   "missing_evidence": [
+    "A step-by-step description of how a Malabar or Chetty accountant multiplied or divided on the hands",
+    "The Chinese original of Ma Huan's sentence checked against the translation (attempted; not reached in this session)",
+    "The full text of Wagner and Ashokan 2024 on Kanakkatikaram manuscripts (blocked by a bot check)",
+    "Other early travellers on Malabar (Varthema, Pyrard, Linschoten) not checked",
+    "Any account of toe use in South Indian counting"
+   ],
+   "novelty": {
+    "verdict": "candidate connection, not a discovery",
+    "notes": "Gate 1 partly met (the ordinary-finger-counting alternative is not excluded); gate 2 met (two independent primary sources); gate 3 not established because the main specialist article was not read; gate 4 not met (no prediction tested on held-out evidence). The link between Ma Huan, Barbosa and Kerala hand and table arithmetic was not found in the literature searched."
+   },
+   "next_steps": [
+    "Q-009: read Kanakkatikaram scholarship and editions; reconstruct its tables and test whether hand place-keeping plus tables suffices for typical Calicut trade sums",
+    "Q-010: trace covered-hand price signalling in South Asian markets through earlier travellers' accounts",
+    "Check Varthema (1510) and Pyrard (1610) on Calicut for further descriptions of reckoning"
+   ]
   }
  ],
  "lost_knowledge": [
@@ -305,6 +414,14 @@
    "status": "recovered",
    "summary": "Recreated in 12 recipes in 2025; direct archaeological evidence of production is missing for much of its history.",
    "url": "https://sciencedaily.com/releases/2025/06/250602154907.htm"
+  },
+  {
+   "name": "Malabar hand reckoning of merchants and accountants",
+   "category": "Lost memory and cognitive skills",
+   "period": "Malabar coast, India, 15th–16th century",
+   "status": "corroborated, method unrecovered",
+   "summary": "Ma Huan (1433) says Calicut traders reckoned on hands and feet without an abacus and without error; Barbosa (c. 1516) says Chetty accountants did all accounts on their fingers. Neither records the procedure.",
+   "url": "https://worldhistorycommons.org/excerpt-memoirs-ma-huan"
   }
  ],
  "discoveries": [],
@@ -320,6 +437,18 @@
    ],
    "summary": "No discoveries. Inherited catalog-tag method retired. Greek fire and silphium selected as the first lost-knowledge targets; corpus rebuild queued.",
    "plain": "The lab checked the 166 \"patterns\" the old system had found. None were new. They were things everyone already knows, like Christian and Buddhist pictures showing up in many countries, so that method was thrown out. The lab also listed 9 famous lost inventions and skills. Scientists have already figured out most of them. Two are still real mysteries: Greek fire, a Byzantine fire weapon whose recipe was lost, and silphium, an ancient medicine plant that may still grow in Turkey. Those two are what the lab works on next. Discoveries so far: none."
+  },
+  {
+   "n": 2,
+   "date": "2026-12-05",
+   "actions": [
+    "Chose an overlooked remark in Ma Huan's 1433 account of Calicut about finger-and-toe calculation",
+    "Read Ma Huan's Calicut chapter and Barbosa's c. 1516 description of Malabar in translation",
+    "Compared with recorded Kerala finger counting, the Kanakkatikaram arithmetic tradition and modern covered-hand bargaining",
+    "Ran a literature search; added two agenda questions"
+   ],
+   "summary": "INV-003 closed: Ma Huan's report of hand calculation without an abacus at Calicut is corroborated by Barbosa's statement that Chetty accountants did accounts on their fingers; toe use not supported; method not recovered. Candidate connection only; no discovery.",
+   "plain": "Today the lab looked at an old Chinese travel book from 1433. Its writer said merchants in Calicut, India, did their sums on their fingers and toes and never got them wrong. A Portuguese writer about 80 years later said the same about the local accountants' fingers, so the skill was probably real, though the toes are doubtful. Nobody wrote down exactly how it worked, so next the lab will study old Indian arithmetic schoolbooks to try to rebuild it. Discoveries so far: none."
   }
  ]
 }
