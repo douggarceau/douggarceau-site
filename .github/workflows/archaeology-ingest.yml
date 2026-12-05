@@ -21,8 +21,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python davinci/scripts/bulk_ingest.py
+      - run: python davinci/scripts/discover.py
       - run: |
           git config user.name "archaeology-bot"
           git config user.email "archaeology-bot@users.noreply.github.com"
-          git add davinci/data/bulk.json
+          git add davinci/data/bulk.json davinci/data/leads.json
           git diff --cached --quiet || (git commit -m "Update historical corpus" && git push)
