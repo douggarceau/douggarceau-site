@@ -116,6 +116,24 @@
    "question": "How much of Tiangong Kaiwu's description of southern crafts repeats Song-dynasty sources such as Lingwai daida and Guihai yuheng zhi?",
    "why": "The pearl-diving passage repeats Zhou Qufei's 1178 sequence and adds only the implausible details; if this is a pattern, other 'inventions' credited to Song Yingxing may be inherited or embellished.",
    "first_test": "Compute character n-gram overlap between each Tiangong Kaiwu section on southern products and the two Song texts, against a null of unrelated classical texts of similar length; read the highest-overlap pairs."
+  },
+  {
+   "id": "Q-013",
+   "category": "Historical accounts of communication with animals and plants",
+   "priority": 13,
+   "status": "queued",
+   "question": "Has anyone already argued that the vanished Moreton Bay dolphin partnership depended on a few individually known dolphins?",
+   "why": "INV-005 found that both eyewitnesses single out one old, recognisable leader dolphin, and that modern Brazilian partnerships are carried by only part of the dolphin population; the main modern synthesis (Neil 2002) and the first published report (Fairholme 1857) were not read.",
+   "first_test": "Read Neil 2002 (Anthrozoos) and Fairholme 1857 (Annals and Magazine of Natural History ser. 2 vol. 19); record every mention of individual dolphins and any account of how the practice ended."
+  },
+  {
+   "id": "Q-014",
+   "category": "Historical accounts of communication with animals and plants",
+   "priority": 14,
+   "status": "queued",
+   "question": "How did Irrawaddy fishermen call dolphins to their cast nets in the 1870s, and has the signal or the partnership changed since?",
+   "why": "Myanmar holds one of the last active human-dolphin partnerships; a 19th-century description would show whether the signals and the attachment of particular dolphins to particular villages are old or recent.",
+   "first_test": "Find the OCR text of John Anderson, Anatomical and Zoological Researches (1878), Orcaella section; compare its description with the modern accounts summarised in the 2022 review."
   }
  ],
  "investigations": [
@@ -461,6 +479,104 @@
     "Q-012: measure how much of Tiangong Kaiwu's southern-craft text repeats Song-dynasty sources",
     "Search Qing gazetteers of Lianzhou for later descriptions of diving equipment"
    ]
+  },
+  {
+   "id": "INV-005",
+   "status": "closed",
+   "outcome": "practice corroborated by two first-hand witnesses; dependence on a few known dolphins supported as a pattern but not measurable; already documented in the literature; no discovery",
+   "division": "Lost Human Knowledge",
+   "opened": "2026-12-05",
+   "updated": "2026-12-05",
+   "title": "Did Aboriginal fishers of Moreton Bay call particular, known dolphins to drive fish ashore, and did the partnership rest on a few individual animals?",
+   "why": "Nineteenth-century settlers in south-east Queensland, Australia, wrote that the Aboriginal people of Moreton and Stradbroke Islands called wild dolphins (then called porpoises) by beating the water with spears, that the dolphins drove schools of fish to the beach, and that the people handed them fish in return. The practice has disappeared. It survives today only in a handful of places (southern Brazil, the Ayeyarwady River in Myanmar). The old accounts sit in a book of colonial reminiscences, not in zoology, and one detail in them looks overlooked: the witnesses single out one old, individually recognisable dolphin. Modern field work in Brazil finds that only part of a dolphin population cooperates with fishers. If the Australian partnership also depended on a few known animals, that would help explain how such knowledge can vanish within a lifetime. The case also moves the lab to Australia and the 19th century, away from the Asian cases of earlier cycles (agenda Q-004).",
+   "primary_evidence": [
+    {
+     "description": "Chapter IX (Food), section on porpoises. Tom Petrie, as a boy at the Moreton Island pilot station, watched Ngugi men walk along the beach, pushing spears into the sand under the water and beating the water; the porpoises (local name given as Talobilla) came in with schools of tailor ahead of them and drove them to the shore, where the men took them with spears. He says he saw more than once a man hold out a fish on a spear and a porpoise take it. One old porpoise, recognisable by a distinctive mark on its back, was spoken of with affection and called the leader of the porpoises; white workers on the island also saw it take fish. He says the people never harmed porpoises because the porpoises helped them fish.",
+     "source": "Constance Campbell Petrie, Tom Petrie's Reminiscences of Early Queensland, 1904 (first-hand recollections of Tom Petrie, b. 1831), Project Gutenberg Australia",
+     "url": "https://gutenberg.net.au/ebooks20/2000451h.html"
+    },
+    {
+     "description": "Quoted in the same chapter: Henry Stuart Russell, The Genesis of Queensland (1888), p. 290, describes what he says he saw himself at Amity Point and nowhere else: men beat the water with spears, porpoises came in from the sea and drove the shoal on to the sloping beach, net men rushed in, and fish held out on spears were taken by the nearest porpoise. He describes one very old, tame porpoise marked by a patch on its head, which the people believed answered to a name. Also quoted: John Campbell, who first doubted the story, says inquiry convinced him; he says the people claimed to own particular porpoises and would be greatly offended by any attempt to harm one.",
+     "source": "Henry Stuart Russell, The Genesis of Queensland, 1888, p. 290, and John Campbell (date not given), both as quoted in Petrie 1904, chapter IX",
+     "url": "https://gutenberg.net.au/ebooks20/2000451h.html"
+    },
+    {
+     "description": "Book 9, sections 29-33. At the Latera lagoon near Nemausus (Nimes, Gaul) a mullet run leaves the lagoon at a regular season; the people on shore shout for the dolphins, which come, bar the way to the open sea and drive the mullet into the shallows for the nets; the next day they are given fish and bread soaked in wine. A second account, credited to Mucianus, says that in the Iasian Gulf (Caria) dolphins come without being called, take their share from the fishermen's hands, and each boat has one dolphin as its partner, even fishing at night by torchlight.",
+     "source": "Pliny the Elder, Natural History, book 9 (1st century CE), translated by H. Rackham (1952), attalus.org edition",
+     "url": "https://www.attalus.org/pliny/hn9a.html"
+    }
+   ],
+   "interpretation": "High confidence that cooperative fishing between Aboriginal people and wild dolphins really took place on Moreton and Stradbroke Islands. Two witnesses describe it from their own observation, at two different places (Moreton Island and Amity Point) and with two different fish (tailor and mullet), and they agree on the working details: men beat the water with spears, the dolphins push the school to the beach, and fish are handed to the dolphins on spears. These details match how the surviving partnerships work today: in Myanmar and Brazil fishers also use percussive sounds (tapping a boat, slapping the water) and the dolphins herd schooling fish towards shallow water. Moderate confidence that the Moreton Bay partnership leaned on a few individually known dolphins: both eyewitnesses single out one old, recognisable animal treated as the leader, and Campbell reports that people claimed particular porpoises as their own. This fits the modern Laguna (Brazil) finding that only part of the dolphin population cooperates (in the 2023 survival analysis, 23 regular and 21 occasional cooperators against 21 that did not cooperate), and the 2022 review's remark that some dolphins are known to fishers as especially good partners. Low confidence that this explains why the practice was lost; the sources read do not say how it ended, and it can only be said that a system carried by a few long-lived individuals would be fragile. The Pliny comparison shows the same ecological structure (mullet runs, herding into shallows, a reward) arising independently 1,800 years earlier and 15,000 km away, while none of Pliny's distinctive details (shouting, bread in wine, the wind carrying the call) appear in the Australian accounts, so the Australian reports are not a classical story retold. Strongest alternative explanation: the dolphins were simply exploiting fish trapped against the shore, and the people took advantage, with no true signalling; the 'leader' dolphin would then be a storytelling device or merely the most habituated animal, attracted by handouts. The handouts and the dolphins' reported approach on a specific human signal make pure opportunism less likely, but the sources cannot rule out that the dolphins responded to the disturbance and the hand-fed fish rather than to a learned call.",
+   "prior_work": "Searches run: Moreton Bay Aborigines porpoises mullet Amity Point 19th-century accounts; Anderson 1878 Irrawaddy fishermen and Orcaella (two searches, one extended); Pliny Natural History 9 dolphins at Nemausus; Neil 2002 cooperative fishing Aboriginal Australians dolphins (two searches). Found: the practice is well documented in the literature. J. K. E. Fairholme published 'The blacks of Moreton Bay and the Porpoises' in Annals and Magazine of Natural History ser. 2 vol. 19 (1857) pp. 497-498 (catalogue record read, text not reached: https://biodiversitylibrary.org/part/58314). D. T. Neil (Anthrozoos, 2002) compiled cooperative fishing between Aboriginal Australians and dolphins in eastern Australia; it was cited by the sources read but not itself read. The 2022 review 'Safeguarding human-wildlife cooperation' (van der Wal, Spottiswoode, Cantor, Daura-Jorge et al., 43 authors) lists seven human-dolphin cooperative populations, including one inactive site on the east Australian coast, cites Fairholme and Neil, describes percussive human signals, and notes that only a small subset of dolphins cooperates and that some individuals are recognised as especially effective partners (https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276). Cantor, Farine and Daura-Jorge (PNAS 2023) quantify the Laguna system: dolphins herd mullet and give a cue (commonly a sudden deep dive), fishers catch about 3.75 times more mullet with dolphins present, and cooperative dolphins survive better (https://pmc.ncbi.nlm.nih.gov/articles/PMC9963516; press release https://www.mpg.de/19793111/0125-ornr-cooperation-between-dolphins-and-humans-987453-x). In the parts of the review read, Petrie, Russell and Pliny were not cited and the historical 'leader' dolphins were not discussed, but Neil 2002 was not read and very probably uses Russell and Petrie. Verdict: the practice and its loss are already published; the link between the 19th-century singled-out dolphins and the modern subset finding was not found in what was read, but cannot be called new until Neil 2002 is checked.",
+   "next": "Read Neil 2002 and Fairholme 1857 to see whether the historical recognisable dolphins and the question of a few key animals have already been discussed (agenda Q-013). Then find John Anderson's 1878 account of Irrawaddy dolphin fishing, a 19th-century description of a partnership that still exists, and compare it with modern Myanmar reports to see what has changed (Q-014).",
+   "plain": "Settlers in Queensland, Australia, wrote in the 1800s that Aboriginal fishermen called wild dolphins by beating the water with their spears, the dolphins pushed schools of fish onto the beach, and the men handed the dolphins fish as thanks. The lab read two eyewitness accounts and found they agree on the details, and that they match how the few surviving human-dolphin partnerships in Brazil and Myanmar work today. Both witnesses also mention one old dolphin that everyone knew by sight and treated as the leader, which fits modern findings that only some dolphins in a group take part. Scientists have already written about this partnership, so it is not a new discovery, but it shows how a skill shared between people and particular animals can vanish within a lifetime. Next the lab will read the main modern study of the Australian case and an 1870s account from Myanmar.",
+   "hypotheses": [
+    {
+     "id": "H-011",
+     "statement": "The Moreton Bay partnership was a real, observed practice, not a single anecdote repeated by later writers; if so, at least two observers should describe it from their own experience, with matching working details but independent particulars.",
+     "test": "Compare the first-hand accounts of Tom Petrie (Moreton Island) and Henry Stuart Russell (Amity Point) as given in Petrie 1904, chapter IX.",
+     "result": "Both describe beating the water with spears, dolphins driving the school to the beach and fish handed to dolphins on spears. Particulars differ: place (Moreton Island versus Amity Point), fish (tailor versus mullet), how the old dolphin was recognised (a mark on the back versus a patch on the head). Petrie's book quotes Russell, so independence is not complete, but the differing particulars argue against copying.",
+     "status": "supported"
+    },
+    {
+     "id": "H-012",
+     "statement": "The partnership rested on a few individually known dolphins rather than on the dolphin population at large; if so, the accounts should single out individual animals, and modern systems should show that only part of a population cooperates.",
+     "test": "Look for individually recognised dolphins in the historical accounts; compare with the cooperative fraction in the modern Laguna study and the 2022 review.",
+     "result": "Petrie and Russell each single out one old, recognisable dolphin treated as the leader; Russell says people believed it answered to a name; Campbell says people claimed particular porpoises as their own. Laguna: 23 regular and 21 occasional cooperators against 21 non-cooperators in the 2023 survival analysis; the review says only a small subset of dolphins cooperates and some are recognised as especially effective. Consistent, but the historical sources give no counts, so the size of the cooperating group at Moreton Bay cannot be measured.",
+     "status": "partly supported"
+    },
+    {
+     "id": "H-013",
+     "statement": "The Australian reports are an independent local practice, not a retelling of Pliny's classical dolphin-fishing story; if they were borrowed, they should share Pliny's distinctive details rather than only the ecology.",
+     "test": "Read Pliny, Natural History 9.29-33, after the Australian accounts and list shared and distinctive elements.",
+     "result": "Shared: mullet runs, dolphins driving fish into shallow water, a reward. Pliny-only: the crowd shouting a name, the wind carrying the call, bread soaked in wine. Australia-only: spears beaten on the water and pushed into the sand, fish handed on a spear, a single leader dolphin. Pliny's second account (Mucianus, Iasian Gulf) has one dolphin partnered with each boat, a further parallel to individual partnerships. No sign of borrowing; the shared elements are the ones the ecology of herding dolphins would produce anywhere.",
+     "status": "supported"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Seven human-dolphin cooperative populations exist or recently existed (five in southern Brazil, one in Myanmar, one inactive in eastern Australia); fishers sometimes tap boats or slap the water; only a small subset of dolphins cooperates; some are recognised as especially effective partners; Fairholme and Neil are cited for the Australian case.",
+     "source": "van der Wal, Spottiswoode, Uomini, Cantor, Daura-Jorge et al., Safeguarding human-wildlife cooperation, 2022",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "At Laguna, Brazil, dolphins herd mullet and give a cue (commonly a sudden deep dive); fishers catch about 3.75 times more mullet with dolphins; 23 cooperative, 21 occasional and 21 non-cooperative dolphins in the survival analysis; cooperative dolphins survive better.",
+     "source": "Cantor, Farine and Daura-Jorge, Foraging synchrony drives resilience in human-dolphin mutualism, PNAS 120(6) e2207739120, 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9963516",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "The Laguna partnership is a cultural tradition passed down among fishers and dolphins; it shows signs of decline linked to falling mullet stocks and less interest in learning it; similar practices elsewhere are declining or gone.",
+     "source": "Max Planck Society press release on Cantor et al. 2023, 26 January 2023",
+     "url": "https://www.mpg.de/19793111/0125-ornr-cooperation-between-dolphins-and-humans-987453-x",
+     "kind": "institutional"
+    },
+    {
+     "claim": "Fairholme 1857, The blacks of Moreton Bay and the Porpoises, Annals and Magazine of Natural History ser. 2 vol. 19 pp. 497-498 (catalogue record only; text not read).",
+     "source": "Biodiversity Heritage Library catalogue",
+     "url": "https://biodiversitylibrary.org/part/58314",
+     "kind": "reference"
+    }
+   ],
+   "missing_evidence": [
+    "Fairholme 1857 article text (catalogue record found; BioStor copy refused)",
+    "Neil 2002, Anthrozoos, the main modern synthesis of the Australian case (not found in an accessible copy)",
+    "Russell, Genesis of Queensland (1888), read only as quoted by Petrie; the original page not checked",
+    "Dates of the Petrie and Russell observations (probably the 1840s to 1860s, not established)",
+    "John Anderson's 1878 account of Irrawaddy dolphin fishing (BHL record found; text not reached)",
+    "Any count of how many dolphins took part at Moreton Bay",
+    "Aboriginal (Quandamooka) community accounts of the practice; none were consulted, and any shared knowledge should be approached with the community's consent"
+   ],
+   "novelty": {
+    "verdict": "not new",
+    "notes": "Gate 1 partly met: the copying-from-Pliny alternative fails, but the opportunistic-feeding alternative is not excluded. Gate 2 met: two first-hand primary accounts plus peer-reviewed modern studies. Gate 3 fails for the practice itself, which is published (Fairholme 1857, Neil 2002, van der Wal et al. 2022); the key-individual reading was not found in what was read but Neil 2002 was not checked. Gate 4 not met: no prediction was formally recorded before the Pliny text was read."
+   },
+   "next_steps": [
+    "Q-013: read Neil 2002 and Fairholme 1857 for prior discussion of individually known dolphins",
+    "Q-014: find and read Anderson 1878 on Irrawaddy dolphin fishing and compare with modern Myanmar reports",
+    "Q-004: continue the register of historical human-animal cooperation accounts, with this case classified as corroborated and lost"
+   ]
   }
  ],
  "lost_knowledge": [
@@ -551,6 +667,14 @@
    "status": "description physically impossible as stated; real use unknown",
    "summary": "Tiangong Kaiwu says divers breathed through a curved tin tube at 400-500 chi. Physics rules out breathing through a surface pipe below about 1.5 m, and the 1178 Lingwai daida describes the same pearl beds as under about 32 m deep with no tube.",
    "url": "https://www.epochtimes.com/b5/18/3/14/n10216310.htm"
+  },
+  {
+   "name": "Moreton Bay Aboriginal-dolphin cooperative fishing",
+   "category": "Historical accounts of communication with animals and plants",
+   "period": "South-east Queensland, Australia, described c. 1840s-1900; no longer practised",
+   "status": "corroborated; practice lost",
+   "summary": "Eyewitnesses describe men beating the water with spears to call wild dolphins, which drove tailor and mullet to the beach and were handed fish in return; both single out one old, recognisable leader dolphin. The same structure survives in southern Brazil and Myanmar.",
+   "url": "https://gutenberg.net.au/ebooks20/2000451h.html"
   }
  ],
  "discoveries": [],
@@ -590,6 +714,18 @@
    ],
    "summary": "INV-004 closed: the tin tube cannot have been a surface air supply at any stated depth; the 400-500 chi depth is contradicted by the 1178 description (under about 32 m); Song Yingxing's account is partly derived from the Song tradition. Candidate correction only; no discovery.",
    "plain": "Today the lab checked an old Chinese claim that pearl divers breathed through a tin tube deep under the sea. Simple physics shows nobody can suck air down a tube from more than about a metre and a half under water, and the book said hundreds of feet. An older book about the same pearl beds says nothing about a tube and gives a much shallower depth. So the tube probably had some other use, and the depth was exaggerated. Discoveries so far: none."
+  },
+  {
+   "n": 4,
+   "date": "2026-12-05",
+   "actions": [
+    "Chose the vanished partnership between Aboriginal fishers of Moreton Bay (Queensland) and wild dolphins, from agenda Q-004, to move the lab to Australia and the 19th century",
+    "Read Tom Petrie's 1904 reminiscences with the quoted accounts of Henry Stuart Russell (1888) and John Campbell, and Pliny the Elder's Natural History 9.29-33 as an independent comparison",
+    "Compared with the 2022 review of human-wildlife cooperation and the 2023 Laguna (Brazil) dolphin study",
+    "Searched the literature; found Fairholme 1857 and Neil 2002 already cover the practice; added two agenda questions"
+   ],
+   "summary": "INV-005 closed: cooperative fishing with dolphins at Moreton Bay is corroborated by two first-hand witnesses whose details match living partnerships in Brazil and Myanmar and do not derive from Pliny; both single out one recognisable leader dolphin, consistent with modern findings that only some dolphins cooperate. Already published; no discovery.",
+   "plain": "Today the lab looked at old Australian reports that Aboriginal fishermen called wild dolphins by slapping the water with spears, and the dolphins chased fish onto the beach for them. Two people who saw it describe the same method, and it matches how people and dolphins still fish together in Brazil and Myanmar. Both also mention one old dolphin everyone knew, which fits modern studies showing only some dolphins take part. Scientists have written about this before, so it is not new, and next the lab will read their work and an 1870s report from Myanmar. Discoveries so far: none."
   }
  ]
 }
