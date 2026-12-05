@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Doug Garceau's Ghost Wealth: The Investing Game</title>
+<title>Ghost Wealth — AI Investment Intelligence</title>
 <meta name="description" content="Start with $100,000 in virtual cash. Use AI research to trade stocks and cryptocurrency, and play alone or challenge your friends. The markets are real. The money is imaginary.">
 <link rel="canonical" href="https://douggarceau.com/ghost-game/">
 
@@ -43,12 +43,12 @@
 <link rel="stylesheet" href="/ghost-game/css/game.css?v=4">
 <style>
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--background);color:#f4f6f9}.modern-intro{padding:24px 0 12px}.modern-intro h1{font:800 clamp(32px,5vw,54px)/1.1 system-ui;margin:0}.modern-intro p{color:#d2d6db;margin:8px 0 16px}.research-hub{background:#13294a;color:#fff;border:1px solid #536987;border-radius:10px;padding:20px;margin:12px 0 24px}.research-hub h2{margin:0;font:700 24px system-ui}.research-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.research-links a{display:block;padding:14px;background:#0a1428;border:1px solid #536987;border-radius:6px;text-decoration:none}.research-links a:hover{text-decoration:underline}.research-links span{display:block;font-size:15px;color:#d2d6db;margin-top:5px}.scoreboard{background:#13294a!important;color:#fff!important;border:1px solid #536987!important;box-shadow:none!important;border-radius:10px!important;padding:18px!important}.scoreboard .screw{display:none}.sb-plate,.sb-foot{background:none!important;color:#fff!important;box-shadow:none!important;border:0!important;font-family:system-ui!important}.sb-rows{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px!important}.metric{background:#0a1428;border:1px solid #536987;border-radius:6px;padding:14px;min-width:0}.metric-label{display:block;font-size:14px;color:#d2d6db}.metric-value{display:block;font-size:clamp(20px,2.5vw,28px);font-variant-numeric:tabular-nums;color:#fff;overflow-wrap:anywhere}.metric-value.up{color:#83e6a4}.metric-value.down{color:#ff9c9c}.room,.quote-board,.dossier,.club,.ai-record,.share,.ledger{font-family:system-ui!important;box-shadow:none!important;border-radius:8px!important}.room h2,.room h3,.section-h{font-family:system-ui!important}.btn{box-shadow:none!important;text-transform:none;letter-spacing:0}.room-rule{color:#d2d6db}.topbar{position:static}.instr-actions{display:flex;flex-wrap:wrap;gap:8px}.foot{color:#d2d6db}
-</style></head>
+</style><style>.search-line{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}.search-line input{flex:1;min-width:180px;padding:12px;font:inherit;background:#fff;color:#111;border:1px solid #536987;border-radius:6px}.watch-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #536987}.watch-row a{color:#b8d8ff}.watch-row button{margin-left:auto}.research-hub h3{font:700 20px system-ui}</style></head>
 <body>
 <a class="skip" href="#play">Skip to the game</a>
 
 <div class="proto-ribbon" role="note">
-  <strong>Prototype preview.</strong> Every player, price, company and number below is sample data for design only. Nothing is live, nothing is saved, and no real trades are made.
+  <strong>Prototype preview.</strong> Paper trading and AI records use fictional sample data. Research links open real public sources. Watchlists are saved locally; no real trades are made.
 </div>
 
 <header class="topbar">
@@ -57,12 +57,12 @@ body{font-family:system-ui,-apple-system,sans-serif;background:var(--background)
     <span><small>Doug Garceau's</small> Ghost Wealth</span>
   </a>
   <nav class="menu" aria-label="Game sections">
-    <a href="#play">Play</a>
-    <a href="#stocks" data-room-link="stocks">Stock Trader</a>
-    <a href="#crypto" data-room-link="crypto">Crypto-opoly</a>
+    <a href="#discovery">Stock Discovery</a><a href="#watchlist">Watchlist</a><a href="#practice">Paper Trading</a>
+    <a href="#stocks" data-room-link="stocks">Practice Stocks</a>
+    <a href="#crypto" data-room-link="crypto">Practice Crypto</a>
     <a href="#real" data-room-link="real">My Real Portfolio</a>
     <a href="#club">Clubs</a>
-    <a href="#ai-record">AI Record</a>
+    <a href="#ai-record">AI Record Preview</a>
     <a href="#share">Share</a>
   </nav>
   <div class="prefs">
@@ -74,8 +74,12 @@ body{font-family:system-ui,-apple-system,sans-serif;background:var(--background)
 
 <main>
 
-<section id="play" class="modern-intro"><h1>Ghost Wealth</h1><p>Investment intelligence &amp; paper trading</p><div class="instr-actions"><a class="btn btn-blue" href="#stocks" data-room-link="stocks">Stocks</a><a class="btn btn-blue" href="#crypto" data-room-link="crypto">Crypto-opoly</a><a class="btn btn-plain" href="#real" data-room-link="real">My Real Portfolio</a><a class="btn btn-plain" href="#club" data-compete>Investment Club</a></div></section>
-<section class="research-hub" aria-labelledby="research-title"><h2 id="research-title">Find real investment catalysts</h2><p>Research primary sources before making a decision. These links open real public research resources; the trading demo below uses fictional prices and companies.</p><div class="research-links"><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener"><strong>SEC filings</strong><span>8-K events, insider transactions and financing risks</span></a><a href="https://www.fda.gov/drugs/news-events-human-drugs" target="_blank" rel="noopener"><strong>FDA announcements</strong><span>Drug approvals and regulatory developments</span></a><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener"><strong>Clinical trials</strong><span>Trial results, sponsors and upcoming milestones</span></a><a href="https://www.usaspending.gov/search" target="_blank" rel="noopener"><strong>Government contracts</strong><span>Federal awards and recipients</span></a><a href="/ghost/"><strong>Ghost Wealth Systems</strong><span>Read the existing financial news publication</span></a></div><p>Live AI catalyst screening is not connected yet. Verify dates, ticker identity, financial impact and downside risks independently.</p></section>
+<section id="play" class="modern-intro"><h1>Ghost Wealth</h1><p>AI Investment Intelligence · Discover companies. Investigate catalysts. Test your thesis.</p></section>
+<section class="research-hub" id="discovery" aria-labelledby="research-title"><h2 id="research-title">Stock Discovery</h2><p>Find material developments in real companies using original public sources. Automated AI screening is not yet connected.</p>
+<form id="research-form"><label for="research-query">Company, ticker or investment theme</label><div class="search-line"><input id="research-query" required maxlength="120" placeholder="e.g. semiconductor contracts, biotech trials, NVDA"><button class="btn btn-blue" type="submit">Research</button></div></form><div id="research-results" aria-live="polite"></div>
+<h3>Explore catalysts</h3><div class="research-links"><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener"><strong>SEC filings</strong><span>Material events, insider transactions and financing risks</span></a><a href="https://www.fda.gov/drugs/news-events-human-drugs" target="_blank" rel="noopener"><strong>FDA announcements</strong><span>Drug approvals and regulatory developments</span></a><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener"><strong>Clinical trials</strong><span>Trial results and upcoming milestones</span></a><a href="https://www.usaspending.gov/search" target="_blank" rel="noopener"><strong>Government contracts</strong><span>Federal awards and recipients</span></a><a href="/ghost/"><strong>Ghost Wealth Systems</strong><span>Financial news and market intelligence</span></a></div></section>
+<section class="research-hub" id="watchlist"><h2>My Watchlist</h2><p>Save real tickers for further investigation. Stored only in this browser; no live quotes.</p><form id="watch-form"><label for="watch-ticker">Ticker</label><div class="search-line"><input id="watch-ticker" required maxlength="15" placeholder="e.g. NVDA"><button class="btn btn-blue" type="submit">Add ticker</button></div></form><div id="watch-items" aria-live="polite"></div></section>
+<section class="modern-intro" id="practice"><h2>Paper trading</h2><p>Optional practice accounts: $100,000 each for stocks and crypto. Fictional sample prices only.</p><div class="instr-actions"><a class="btn btn-blue" href="#stocks" data-room-link="stocks">Practice stocks</a><a class="btn btn-blue" href="#crypto" data-room-link="crypto">Practice crypto</a><a class="btn btn-plain" href="#real" data-room-link="real">Real portfolio preview</a></div></section>
 <!-- ============ THE GAME ROOMS ============ -->
 <section class="rooms" aria-label="The game">
   <div class="room-switch" role="tablist" aria-label="Choose a game">
@@ -470,5 +474,15 @@ body{font-family:system-ui,-apple-system,sans-serif;background:var(--background)
 
 <script src="/ghost-game/js/themes.js?v=3"></script>
 <script src="/ghost-game/js/game.js?v=5"></script>
-</body>
+<script>
+(function(){
+var q=document.getElementById('research-query'),out=document.getElementById('research-results');
+function link(label,url){var a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+document.getElementById('research-form').addEventListener('submit',function(e){e.preventDefault();var s=q.value.trim();if(!s)return;out.replaceChildren();var p=document.createElement('p');p.textContent='Research sources for '+s+':';out.append(p);var list=document.createElement('div');list.className='research-links';[['SEC filings','https://www.sec.gov/edgar/search/#/q='+encodeURIComponent(s)],['Clinical trials','https://clinicaltrials.gov/search?term='+encodeURIComponent(s)],['Company news','https://www.google.com/search?tbm=nws&q='+encodeURIComponent(s)],['Financial research','https://www.google.com/search?q='+encodeURIComponent(s+' investor relations earnings risk factors')]].forEach(function(x){list.append(link(x[0],x[1]))});out.append(list)});
+var watch=[];try{var saved=JSON.parse(localStorage.getItem('gw-watchlist')||'[]');if(Array.isArray(saved))watch=saved.filter(function(t){return typeof t==='string'&&/^[A-Z0-9.\-]{1,15}$/.test(t)}).slice(0,100)}catch(e){}
+var items=document.getElementById('watch-items');function render(){items.replaceChildren();if(!watch.length){items.textContent='No tickers saved yet.';return}watch.forEach(function(t){var row=document.createElement('div');row.className='watch-row';var name=document.createElement('strong');name.textContent=t;row.append(name,link('Quote and company profile','https://finance.yahoo.com/quote/'+encodeURIComponent(t)),link('SEC research','https://www.sec.gov/edgar/search/#/q='+encodeURIComponent(t)));var b=document.createElement('button');b.className='btn btn-plain btn-small';b.textContent='Remove';b.onclick=function(){watch=watch.filter(function(x){return x!==t});save()};row.append(b);items.append(row)})}
+function save(){try{localStorage.setItem('gw-watchlist',JSON.stringify(watch))}catch(e){alert('Browser storage unavailable; watchlist will not persist.')}render()}
+document.getElementById('watch-form').addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('watch-ticker'),t=i.value.trim().toUpperCase();if(!/^[A-Z0-9.\-]{1,15}$/.test(t)){i.setCustomValidity('Enter a valid ticker format');i.reportValidity();return}if(watch.indexOf(t)<0&&watch.length<100)watch.push(t);i.value='';save()});document.getElementById('watch-ticker').addEventListener('input',function(){this.setCustomValidity('')});render();
+})();
+</script></body>
 </html>
