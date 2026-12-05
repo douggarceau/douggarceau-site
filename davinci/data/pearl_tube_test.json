@@ -1,0 +1,69 @@
+{
+ "investigation": "INV-004",
+ "assumptions": {
+  "sea_water_density": 1025.0,
+  "g": 9.81,
+  "generous_MIP_cmH2O": 150.0,
+  "tidal_volume_l": 0.5,
+  "vital_capacity_l": 5.0,
+  "ming_chi_m": "0.30-0.34",
+  "song_chi_m": "0.30-0.32"
+ },
+ "max_depth_any_snorkel_m": 1.46,
+ "note_max_depth": "Even a single maximal gasp is impossible below this depth; sustained breathing fails far shallower.",
+ "cases": [
+  {
+   "case": "Song Yingxing 1637, 400 chi (short chi)",
+   "depth_m": 120.0,
+   "water_pressure_cmH2O": 12304,
+   "times_generous_MIP": 82.0,
+   "pipe_air_litres_1cm_bore": 9.42,
+   "pipe_air_litres_2cm_bore": 37.7,
+   "snorkel_breathing_possible": false
+  },
+  {
+   "case": "Song Yingxing 1637, 500 chi (long chi)",
+   "depth_m": 170.0,
+   "water_pressure_cmH2O": 17431,
+   "times_generous_MIP": 116.2,
+   "pipe_air_litres_1cm_bore": 13.35,
+   "pipe_air_litres_2cm_bore": 53.41,
+   "snorkel_breathing_possible": false
+  },
+  {
+   "case": "Zhou Qufei 1178, pool under 10 zhang (upper bound)",
+   "depth_m": 32.0,
+   "water_pressure_cmH2O": 3281,
+   "times_generous_MIP": 21.9,
+   "pipe_air_litres_1cm_bore": 2.51,
+   "pipe_air_litres_2cm_bore": 10.05,
+   "snorkel_breathing_possible": false
+  },
+  {
+   "case": "typical breath-hold pearl diving, 10 m",
+   "depth_m": 10.0,
+   "water_pressure_cmH2O": 1025,
+   "times_generous_MIP": 6.8,
+   "pipe_air_litres_1cm_bore": 0.79,
+   "pipe_air_litres_2cm_bore": 3.14,
+   "snorkel_breathing_possible": false
+  },
+  {
+   "case": "shallow shoal, 2 m",
+   "depth_m": 2.0,
+   "water_pressure_cmH2O": 205,
+   "times_generous_MIP": 1.4,
+   "pipe_air_litres_1cm_bore": 0.16,
+   "pipe_air_litres_2cm_bore": 0.63,
+   "snorkel_breathing_possible": false
+  }
+ ],
+ "sealed_tube": {
+  "length_m": 1.0,
+  "bore_m": 0.03,
+  "air_l": 0.71,
+  "oxygen_l": 0.148,
+  "share_of_breathhold_oxygen": 0.099
+ },
+ "conclusion": "A pipe to the surface cannot supply air at any depth the texts give: at 120-170 m the water pressure is about 80-115 times the strongest human inhalation and the pipe would hold tens of litres of stale air; even at Zhou Qufei's upper bound of about 32 m it is about 21 times too much. The limit for any snorkel is about 1.5 m. A short sealed tin tube (1 m, 3 cm bore) holds about a tenth of a breath-hold's oxygen at best, and at depth its surface-pressure air sits below lung pressure, so it would fill with exhaled gas rather than give fresh air."
+}

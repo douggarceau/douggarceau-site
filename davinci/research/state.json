@@ -98,6 +98,24 @@
    "question": "How old is covered-hand price signalling in South Asian markets, and was its finger code the same across regions?",
    "why": "The 2024 Nanjangud report documents brokers signalling prices with fingers under a towel; earlier travellers may record the same code, which would show a centuries-old silent bargaining language.",
    "first_test": "Search Tavernier (1676) and other travellers' accounts for hidden-hand bargaining; compare any codes described with modern ethnographic reports."
+  },
+  {
+   "id": "Q-011",
+   "category": "Historical descriptions of unusual human capabilities",
+   "priority": 11,
+   "status": "queued",
+   "question": "What does the 1637 woodcut of pearl diving in Tiangong Kaiwu show, and how did Needham and Sun and Sun interpret the tin tube?",
+   "why": "INV-004 rejected the snorkel reading on physical grounds but could not read the standard modern interpretations or see the original illustration, which may show whether the tube reached the surface.",
+   "first_test": "Find a scanned early edition (1637 or the Japanese 1771 reprint) in a digital library; describe the figure; read Needham SCC 4.3 pp. 668-669 and Sun and Sun 1966 and record whether either questions the depth or the tube."
+  },
+  {
+   "id": "Q-012",
+   "category": "Missing manuscripts and intellectual traditions",
+   "priority": 12,
+   "status": "queued",
+   "question": "How much of Tiangong Kaiwu's description of southern crafts repeats Song-dynasty sources such as Lingwai daida and Guihai yuheng zhi?",
+   "why": "The pearl-diving passage repeats Zhou Qufei's 1178 sequence and adds only the implausible details; if this is a pattern, other 'inventions' credited to Song Yingxing may be inherited or embellished.",
+   "first_test": "Compute character n-gram overlap between each Tiangong Kaiwu section on southern products and the two Song texts, against a null of unrelated classical texts of similar length; read the highest-overlap pairs."
   }
  ],
  "investigations": [
@@ -340,6 +358,109 @@
     "Q-010: trace covered-hand price signalling in South Asian markets through earlier travellers' accounts",
     "Check Varthema (1510) and Pyrard (1610) on Calicut for further descriptions of reckoning"
    ]
+  },
+  {
+   "id": "INV-004",
+   "status": "closed",
+   "outcome": "tube rejected as an air supply at working depth; depth figure judged exaggerated; true purpose of the tube unknown; no discovery",
+   "division": "Lost Human Knowledge",
+   "opened": "2026-12-05",
+   "updated": "2026-12-05",
+   "title": "Did Ming pearl divers in southern China really breathe through a tin tube hundreds of feet under the sea?",
+   "why": "Song Yingxing's technical encyclopedia Tiangong Kaiwu (1637) says the boat-dwelling pearl divers of Hepu (Lianzhou, Guangdong) wore a curved hollow tin tube over mouth and nose, sealed with leather, so they could breathe, and that the deepest dives reached 400 to 500 chi. Modern reference works repeat this as an early Chinese snorkel or breathing apparatus, following Needham. If true it would be a lost diving capability; if not, it shows how a single compiler's report became an accepted 'invention'. The passage is a few lines in a chapter on pearls and jade, and the physical claim appears never to have been checked against breathing physics or against the older Song-dynasty description of the same pearl beds. It also moves the lab to South China and the 12th to 17th centuries.",
+   "primary_evidence": [
+    {
+     "description": "Tiangong Kaiwu, chapter on pearls and jade, section on pearls: divers' boats over the Lianzhou (Hepu) and Leizhou pearl grounds; a long rope tied round the diver's waist; a curved hollow tin tube whose open end covers the diver's mouth and nose so he can breathe through it, with soft leather bound round ears and neck; the deepest dives reach 400 to 500 chi; when out of breath the diver shakes the rope and is hauled up fast; some never return and end in the bellies of fish; on surfacing the diver is covered at once with heated felt or he may die of cold. Read in the classical Chinese original (a modern transcription, credited to the Xin Sancai site) with a modern Chinese rendering.",
+     "source": "Song Yingxing, Tiangong Kaiwu (The Exploitation of the Works of Nature), 1637, chapter 18 (Zhu yu), section Zhu",
+     "url": "https://www.epochtimes.com/b5/18/3/14/n10216310.htm"
+    },
+    {
+     "description": "Older, independent description of the same Hepu pearl beds: the pearl pool lies under a lone island tens of li offshore and is less than ten zhang deep; divers go down holding a bamboo basket on a long rope, fill it with oysters, shake the rope so the boatmen haul it up, and swim quickly back to the boat; a thread of blood on the surface tells the crew a diver has been killed by a dangerous fish (named cisha, 'fish tiger'), which the divers greatly fear. No breathing tube or other device is mentioned. The separate entry on the Dan boat people describes a class of oyster divers and children tied to floats by rope.",
+     "source": "Zhou Qufei, Lingwai daida (Answers about Lands beyond the Mountains), 1178, juan 7 'Zhu chi' (pearl pools) and juan 3 'Dan man'",
+     "url": "https://simplelits.com/books/classical/classical-04433-%E5%B2%AD%E5%A4%96%E4%BB%A3%E7%AD%94/9"
+    },
+    {
+     "description": "Dan boat people of Guangdong described as swimming long distances underwater; in another entry (citing Yueshan congtan) net-fishing divers go down to drive fish into a dip net and tug a rope as a signal to be lifted with the net, and some are taken by large fish. Confirms rope-tug signalling as a regional diving practice; no breathing device appears.",
+     "source": "Guangdong tongzhi (Siku quanshu edition, 18th century), juan 57",
+     "url": "https://zh.wikisource.org/wiki/%E5%BB%A3%E6%9D%B1%E9%80%9A%E5%BF%97_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B757"
+    }
+   ],
+   "interpretation": "High confidence that the tin tube was not a pipe that let divers breathe air from the surface at the depths the text gives. Breathing through a pipe open to the air requires the chest to expand against the water pressure at the diver's depth: at 400 to 500 chi (about 120 to 170 m) that pressure is about 80 to 115 times the strongest suction human breathing muscles can make, and even at the older text's upper bound of about 32 m it is about 21 times too much; any snorkel stops working below about 1.5 m, and a pipe 10 m or longer holds more stale air than a breath moves (davinci/data/pearl_tube_test.json). Moderate confidence that the 400 to 500 chi depth is an exaggeration: Zhou Qufei, writing 460 years earlier about the same pearl beds, puts the pool at under ten zhang (under about 32 m), and that is within known breath-hold working depths, while 120 to 170 m is not. Moderate confidence that Song Yingxing's account is partly derived from the Song-dynasty tradition rather than eyewitness: it repeats Zhou Qufei's sequence of rope, basket, shaking the rope to be hauled up, and death in a fish's belly, and adds only the tube and the large depth. Low confidence about what the tube really was. The most likely readings are a short face-cover that kept water out of mouth and nose (comparable to the nose clips of other pearl-diving traditions), or a device for breathing face-down at the surface while resting or scanning shallow shoals, misunderstood by a compiler who did not see it used. Strongest alternative explanation: the tube was real and worked as a snorkel, but only in water less than about a metre deep, and Song Yingxing joined that shallow practice and the deep breath-hold dives into one description; the sources read cannot exclude this.",
+   "prior_work": "Searches run: the Chinese text phrases for the tin tube and the Lingwai daida rope passage; Tiangong Kaiwu pearl divers tin breathing tube translation; Needham pearl diving breathing tube Tiangong Kaiwu snorkel depth; an extended search for Tiangong Kaiwu or T'ien-kung k'ai-wu pearl divers tin tube with Needham Science and Civilisation; snorkel depth limits; a Chinese search for critical studies of the tin tube and the 400 to 500 chi depth. Found: Needham, Wang Ling and Lu Gwei-djen, Science and Civilisation in China vol. 4 part 3 (1971), pp. 668-669, cited by a Wikipedia mirror as describing a long curved breathing pipe reaching above the water and fixed to a leather face mask (https://en-academic.com/dic.nsf/enwiki/724141); Needham's working file 'Pearl diving and diving techniques, 1950-1976' survives in the Needham Research Institute archive (https://archivesearch.lib.cam.ac.uk/repositories/21/archival_objects/334540). Golas, Picturing Technology in China (2015), preview, has no discussion of the pearl illustration (https://hkupress.hku.hk/image/catalog/pdf-preview/9789888208159.pdf). A 2019 Okayama University paper by Wang Huan on the Dan people quotes the Song pearl-diving texts in footnotes but does not discuss the tube (https://ousar.lib.okayama-u.ac.jp/files/public/5/57769/20210603145837719570/hss_48_191.pdf). A student physics note sets general limits on snorkel length (Toohie, McGuire and Pohl, Physics Special Topics, Leicester; https://journals.le.ac.uk/ojs1/index.php/pst/article/view/2142) but does not mention China. No publication was found that tests the Tiangong Kaiwu tube against breathing physics or sets it against Zhou Qufei's description. Limits: Needham's own pages and the Sun and Sun (1966) English translation were not read, so they may already contain caveats.",
+   "next": "Read Needham SCC 4.3 pp. 668-669 and the Sun and Sun translation, and look at the 1637 woodcut of pearl diving, to see whether the picture shows the tube reaching the surface (agenda Q-011). Then test, across Tiangong Kaiwu's chapters on southern crafts, how much of Song Yingxing's text repeats older Song-dynasty sources (Q-012), because the pearl case suggests he sometimes added striking details to inherited descriptions.",
+   "plain": "A famous Chinese book from 1637 says pearl divers in South China breathed through a curved tin tube while diving hundreds of feet down, and many modern books call this an early snorkel. The lab checked it with simple physics: at those depths the water pushes on the chest about a hundred times harder than any person can breathe in, so the tube could not have brought down air. The lab also read an older Chinese book from 1178 about the same pearl beds; it describes the same rope and basket but no tube, and says the water was less than about 30 metres deep. So the tube probably existed but did something else, such as keeping water off the face, and the great depth was an exaggeration. Next the lab will look at the book's original picture and at what earlier historians wrote.",
+   "hypotheses": [
+    {
+     "id": "H-008",
+     "statement": "The tin tube was a pipe to the surface that let divers breathe at their working depth; if so, the water pressure at the stated depth must be within what human breathing muscles can overcome, and the pipe's air volume must be less than one breath.",
+     "test": "Hydrostatic pressure and pipe dead-space computation at the depths in both texts, with generous physiological limits (davinci/scripts/pearl_tube_test.py).",
+     "result": "Fails at every stated depth: 82 to 116 times a generous maximal inhalation at 120 to 170 m, about 22 times at 32 m, about 7 times at 10 m; absolute snorkel limit about 1.5 m; the pipe would hold 9 to 53 litres of stale air at the 1637 depth.",
+     "status": "rejected"
+    },
+    {
+     "id": "H-009",
+     "statement": "The 400 to 500 chi depth records real working dives; if so, the older account of the same pearl beds should report comparable depths.",
+     "test": "Compare with Zhou Qufei, Lingwai daida (1178), on the Hepu pearl pool.",
+     "result": "Zhou Qufei puts the pool at under ten zhang (under about 32 m), about four to five times shallower; the 1637 figure also exceeds every working breath-hold depth reported in the sources read.",
+     "status": "not supported"
+    },
+    {
+     "id": "H-010",
+     "statement": "Song Yingxing's diving description is an independent eyewitness record; if so, it should not reproduce the structure of the older Song account.",
+     "test": "Compare the elements and their order in the 1637 and 1178 texts.",
+     "result": "Shared: rope tied to diver or basket, shaking the rope as the signal, rapid hauling, death signalled by ending in a fish's belly. Unique to 1637: the tin tube, the leather binding, the 400 to 500 chi depth and hot felt on surfacing. Partly derivative; the added details are exactly the implausible ones.",
+     "status": "partly rejected"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Needham et al. (SCC 4.3, 1971, pp. 668-669) read the device as a long curved pipe reaching above the water with a leather mask; Asian pearl divers usually worked at 40 ft and occasionally to 125 ft; other traditions used nose clips and greased cotton in the ears.",
+     "source": "Wikipedia mirror: Pearl hunting (citing Needham 1971 and Rahn and Yokoyama 1965)",
+     "url": "https://en-academic.com/dic.nsf/enwiki/724141",
+     "kind": "reference"
+    },
+    {
+     "claim": "Needham's research file on pearl diving and diving techniques (1950-1976) exists in the Needham Research Institute archive.",
+     "source": "Cambridge University Library ArchiveSearch, GBR/1928/NRI/SCC2/125/5",
+     "url": "https://archivesearch.lib.cam.ac.uk/repositories/21/archival_objects/334540",
+     "kind": "institutional"
+    },
+    {
+     "claim": "Song and Yuan sources on Dan pearl divers and the ending of pearl levies are collected in footnotes; the paper does not discuss the tin tube.",
+     "source": "Wang Huan, Okayama University Bulletin of the Graduate School of Humanities and Social Sciences 48 (2019) 191-204",
+     "url": "https://ousar.lib.okayama-u.ac.jp/files/public/5/57769/20210603145837719570/hss_48_191.pdf",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "General physical limits on snorkel length from lung volume, buoyancy and tube strength.",
+     "source": "Toohie, McGuire and Pohl, Physics Special Topics (University of Leicester), P6_2",
+     "url": "https://journals.le.ac.uk/ojs1/index.php/pst/article/view/2142",
+     "kind": "institutional"
+    },
+    {
+     "claim": "Pressure and dead-space test of the tin tube at the depths of both texts.",
+     "source": "davinci/scripts/pearl_tube_test.py",
+     "url": "data/pearl_tube_test.json",
+     "kind": "computation"
+    }
+   ],
+   "missing_evidence": [
+    "Needham SCC 4.3 pp. 668-669 and Sun and Sun (1966) read directly",
+    "The 1637 woodcut of pearl diving examined to see whether the tube reaches the surface",
+    "A scanned early edition of Tiangong Kaiwu to confirm the transcription (the Gutenberg copy could not be opened this session)",
+    "A sourced value for human maximal inspiratory pressure (a textbook range was assumed; the conclusion holds even if it were ten times larger)",
+    "Exact length of the Ming chi used by Song Yingxing (a 0.30-0.34 m range was assumed)",
+    "Any Ming or Qing eyewitness to Hepu diving other than Song Yingxing"
+   ],
+   "novelty": {
+    "verdict": "candidate correction, not a discovery",
+    "notes": "Gate 1 met for the snorkel reading (rejected by computation with generous limits), but not for the alternative that the tube worked only in very shallow water. Gate 2 met: two independent primary texts (1178 and 1637) plus an 18th-century regional source, and a reproducible computation. Gate 3 not established: no published physical critique was found, but Needham's own pages were not read. Gate 4 not met: the comparison with the 1178 text was not set up as a prediction before that evidence was seen."
+   },
+   "next_steps": [
+    "Q-011: read Needham SCC 4.3 pp. 668-669, Sun and Sun 1966, and the 1637 pearl-diving woodcut",
+    "Q-012: measure how much of Tiangong Kaiwu's southern-craft text repeats Song-dynasty sources",
+    "Search Qing gazetteers of Lianzhou for later descriptions of diving equipment"
+   ]
   }
  ],
  "lost_knowledge": [
@@ -422,6 +543,14 @@
    "status": "corroborated, method unrecovered",
    "summary": "Ma Huan (1433) says Calicut traders reckoned on hands and feet without an abacus and without error; Barbosa (c. 1516) says Chetty accountants did all accounts on their fingers. Neither records the procedure.",
    "url": "https://worldhistorycommons.org/excerpt-memoirs-ma-huan"
+  },
+  {
+   "name": "Hepu pearl divers' tin breathing tube",
+   "category": "Historical descriptions of unusual human capabilities",
+   "period": "South China (Guangdong), described 1637",
+   "status": "description physically impossible as stated; real use unknown",
+   "summary": "Tiangong Kaiwu says divers breathed through a curved tin tube at 400-500 chi. Physics rules out breathing through a surface pipe below about 1.5 m, and the 1178 Lingwai daida describes the same pearl beds as under about 32 m deep with no tube.",
+   "url": "https://www.epochtimes.com/b5/18/3/14/n10216310.htm"
   }
  ],
  "discoveries": [],
@@ -449,6 +578,18 @@
    ],
    "summary": "INV-003 closed: Ma Huan's report of hand calculation without an abacus at Calicut is corroborated by Barbosa's statement that Chetty accountants did accounts on their fingers; toe use not supported; method not recovered. Candidate connection only; no discovery.",
    "plain": "Today the lab looked at an old Chinese travel book from 1433. Its writer said merchants in Calicut, India, did their sums on their fingers and toes and never got them wrong. A Portuguese writer about 80 years later said the same about the local accountants' fingers, so the skill was probably real, though the toes are doubtful. Nobody wrote down exactly how it worked, so next the lab will study old Indian arithmetic schoolbooks to try to rebuild it. Discoveries so far: none."
+  },
+  {
+   "n": 3,
+   "date": "2026-12-05",
+   "actions": [
+    "Chose the tin breathing tube of Hepu pearl divers in Tiangong Kaiwu (1637), a short passage widely repeated as an early snorkel",
+    "Read the 1637 text, Zhou Qufei's 1178 account of the same pearl beds, and the Guangdong gazetteer on Dan divers",
+    "Ran a pressure and dead-space computation of the tube at the depths both texts give",
+    "Searched the literature; found Needham's reading but no physical test; added two agenda questions"
+   ],
+   "summary": "INV-004 closed: the tin tube cannot have been a surface air supply at any stated depth; the 400-500 chi depth is contradicted by the 1178 description (under about 32 m); Song Yingxing's account is partly derived from the Song tradition. Candidate correction only; no discovery.",
+   "plain": "Today the lab checked an old Chinese claim that pearl divers breathed through a tin tube deep under the sea. Simple physics shows nobody can suck air down a tube from more than about a metre and a half under water, and the book said hundreds of feet. An older book about the same pearl beds says nothing about a tube and gives a much shallower depth. So the tube probably had some other use, and the depth was exaggerated. Discoveries so far: none."
   }
  ]
 }
