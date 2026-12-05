@@ -130,27 +130,9 @@
     var board = $('[data-board="' + kind + '"] [data-rows]');
     if (!board) return;
     var rows = boardRows(kind, totals(games[kind]));
-    if (!board.children.length) {
-      rows.forEach(function (r, i) {
-        var row = document.createElement('div');
-        row.className = 'sb-row' + (r.big ? ' sb-big' : '');
-        row.innerHTML = '<span class="sb-label" id="sb-' + kind + '-' + i + '">' + r.label + '</span>' +
-          '<span class="sb-tiles" aria-hidden="true"></span><span class="sb-sign" aria-hidden="true"></span>' +
-          '<span class="sr-only" data-sr></span>';
-        var tiles = row.querySelector('.sb-tiles');
-        for (var k = 0; k < WIDTH; k++) tiles.appendChild(makeCell());
-        board.appendChild(row);
-      });
-    }
-    rows.forEach(function (r, i) {
-      var row = board.children[i];
-      var text = r.v.padStart(WIDTH, ' ').slice(-WIDTH);
-      $$('.flap', row).forEach(function (cell, k) { setCell(cell, text[k], k * 35 + i * 25); });
-      $('[data-sr]', row).textContent = r.label + ': ' + r.v;
-      var sg = $('.sb-sign', row);
-      sg.className = 'sb-sign ' + (r.sign === undefined ? 'none' : signClass(r.sign));
-      sg.textContent = r.sign === undefined ? '' : r.sign > 0 ? '▲' : r.sign < 0 ? '▼' : '■';
-    });
+    board.innerHTML = rows.map(function(r) {
+      return '<div class="metric"><span class="metric-label">'+r.label+'</span><strong class="metric-value '+(r.sign===undefined?'':signClass(r.sign))+'">'+r.v+'</strong></div>';
+    }).join('');
   }
 
   /* ---------- holdings quotation boards ---------- */
