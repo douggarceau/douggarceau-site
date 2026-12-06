@@ -1,0 +1,28 @@
+name: Archaeology museum photo cache
+on:
+  push:
+    paths:
+      - 'davinci/scripts/cache_objects.py'
+      - '.github/workflows/archaeology-images.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '41 9 * * 0'
+permissions:
+  contents: write
+concurrency:
+  group: archaeology-images
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python davinci/scripts/cache_objects.py
+      - run: |
+          git config user.name "archaeology-bot"
+          git config user.email "archaeology-bot@users.noreply.github.com"
+          git add davinci/data/objects.json
+          git diff --cached --quiet || (git commit -m "Cache museum photos and catalog details" && git pull --rebase && git push)
