@@ -10,7 +10,7 @@ from common import *
 
 FILES = ROOT / "files"
 PRESERVE = [
-    # key in catalog, source URL, local name, page finder (regex all must match on a page) or None for whole file
+    # key in catalog, source URL, local name, page finder (regexes that must all match on a page, or a list of 1-based page numbers) or None for whole file
     ("manual:https://www.ncei.noaa.gov/nerms/api/document/DB34EA5F923A4867B029A1AAE92F445B/download", "https://www.ncei.noaa.gov/nerms/api/document/DB34EA5F923A4867B029A1AAE92F445B/download", "noaa-lcd-providence-1978-02.pdf", None),
     ("manual:https://www.ncei.noaa.gov/nerms/api/document/D2E03E4B64B544738F61718F46DCC1F1/download", "https://www.ncei.noaa.gov/nerms/api/document/D2E03E4B64B544738F61718F46DCC1F1/download", "noaa-storm-data-1978-02.pdf", None),
     ("manual:https://www.ncei.noaa.gov/nerms/api/document/2A36171DBF484D62A144AD265BE75C95/download", "https://www.ncei.noaa.gov/nerms/api/document/2A36171DBF484D62A144AD265BE75C95/download", "noaa-climatological-data-new-england-1978-02.pdf", None),
@@ -18,6 +18,7 @@ PRESERVE = [
     ("manual:https://www.loc.gov/item/fr043049/", "https://tile.loc.gov/storage-services/service/ll/fedreg/fr043/fr043049/fr043049.pdf", "federal-register-1978-03-13-ri-major-disaster.pdf", [r"Rhode Island", r"[Mm]ajor [Dd]isaster"]),
     ("manual:https://www.loc.gov/item/fr043045/", "https://tile.loc.gov/storage-services/service/ll/fedreg/fr043/fr043045/fr043045.pdf", "federal-register-1978-03-07-sba-loan-area-1445.pdf", [r"1445", r"Rhode Island"]),
     ("manual:https://catalog.archives.gov/id/117700241", "https://catalog.archives.gov/medialz/boston/rg-077/7268541/117700241/117700241_001.jpg", "nara-117700241-woonsocket-snow-dump.jpg", None),
+    ("manual:https://www.weather.gov/media/publications/assessments/Northeast%20Blizzard%20of%201978.pdf", "https://www.weather.gov/media/publications/assessments/Northeast%20Blizzard%20of%201978.pdf", "noaa-ndsr-78-1-wso-providence-pp27-29.pdf", [1, 32, 33, 34]),
     ("manual:https://catalog.archives.gov/id/24468976", "https://catalog.archives.gov/medialz/boston/rg-077/7268541/24468976/Army_Corps_Pamphlet.pdf", "usace-coming-through-1978.pdf", None),
 ]
 
@@ -37,7 +38,10 @@ def main():
         data = raw
         if finder:
             r = PdfReader(io.BytesIO(raw))
-            pages = [i for i, p in enumerate(r.pages) if all(re.search(rx, p.extract_text() or "") for rx in finder)]
+            if isinstance(finder[0], int):  # explicit 1-based page numbers (scanned PDFs without a text layer)
+                pages = [n - 1 for n in finder]
+            else:
+                pages = [i for i, p in enumerate(r.pages) if all(re.search(rx, p.extract_text() or "") for rx in finder)]
             if not pages:
                 print("no matching page", url)
                 continue

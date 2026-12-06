@@ -2,6 +2,11 @@
  "updated": "2026-12-06",
  "agenda": [
   {
+   "title": "Verify the founder's seed timeline and people lists (data/records.json)",
+   "status": "open",
+   "why": "The seed lists dated events (e.g. NWS and NCEI times) and the WJAR and Providence Journal staff who covered the storm. Each needs its source opened before it enters the timeline or the archive."
+  },
+  {
    "title": "Wikimedia Commons harvest",
    "status": "pending",
    "why": "Blocked from the research container by rate limits; scheduled in the GitHub workflow."
@@ -28,8 +33,8 @@
   },
   {
    "title": "Original NWS forecasts and warnings",
-   "status": "open",
-   "why": "Needed for observed-vs-forecast comparison; NOAA Central Library, NCEI, National Archives RG 27."
+   "status": "done",
+   "why": "Found: NOAA Natural Disaster Survey Report 78-1 (BLZ-000632) gives the Providence watch and warning times and the 8-16 inch forecast. Teletype originals would still add detail."
   },
   {
    "title": "Newport Historical Society prints",

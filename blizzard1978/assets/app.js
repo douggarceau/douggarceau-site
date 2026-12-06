@@ -486,8 +486,9 @@
       <h2>Snowfall across Rhode Island and its borders <small>cooperative observers, GHCN-Daily</small></h2>
       <div class="two"><div id="snowmap" class="map"></div><div class="chart" id="sbar" style="padding-bottom:4px"></div></div>
       <h2>Daily station records</h2><div class="wxsel"><button id="mt" aria-pressed="false">Show original metric values</button></div><div class="scroll" id="dtab"></div>
-      <h2>Forecasts and warnings</h2>
-      <p>The National Weather Service’s own retrospective says a watch went out about 30 hours before the snow began and warnings followed early on Monday, February 6 (<a href="${BASE}item/?id=BLZ-000575">NWS presentation, BLZ-000575</a>). The original forecast bulletins and teletype text for Rhode Island have not yet been located; they are on the research agenda, so the observed-versus-forecast comparison will be added when the original wording is found.</p>
+      <h2>Forecast and what fell</h2>
+      <p>NOAA’s own survey of the storm, published in September 1978, records every watch and warning the Weather Service Office at Providence issued (<a href="${BASE}item/?id=BLZ-000632">Natural Disaster Survey Report 78-1, BLZ-000632</a>). A Winter Storm Watch went out at 5 a.m. on Sunday, February 5, and a Heavy Snow Watch for six inches or more at 5 p.m. When snow began around noon on Monday, the Heavy Snow Warning forecast <b>8 to 16 inches</b>. The survey puts the storm’s totals at 25 to 27 inches, up to 33 inches around Burrillville; the cooperative observers’ daily records below add up to as much as 38 inches.</p>
+      <div class="chart" id="fvo"></div>
       <h2>Original weather documents</h2><div class="docs">${docs.map(({ f, it }) => `<a href="${itemHref(it.id)}"><img loading="lazy" src="${BASE + f.preview}" alt=""><span>${esc(it.title)}</span></a>`).join('')}</div>
       <h2>Data</h2><p>Download the observations exactly as retrieved, with source units preserved: <a href="${BASE}data/weather/hourly.json">hourly airport reports</a> (${esc(H.units_note)}), <a href="${BASE}data/weather/daily.json">daily station records</a>, <a href="${BASE}data/weather/tides.json">tide gauges</a>.</p>`;
     wxTiles($('#wxt'));
@@ -509,6 +510,11 @@
     const st = Object.values(D.stations).filter(s => s.storm_snow_in != null && s.storm_snow_in > 0).sort((a, b) => b.storm_snow_in - a.storm_snow_in);
     const max = st[0].storm_snow_in;
     $('#sbar').innerHTML = `<h3>Snow, February 5–8 daily totals</h3><div class="sub">Inches; Rhode Island stations in blue, neighboring Massachusetts and Connecticut stations in gray</div>${st.map(s => `<div style="display:grid;grid-template-columns:150px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:3px 0"><span>${esc(s.name)}, ${s.state}</span><span style="height:12px;background:${s.state === 'RI' ? '#2a64a8' : '#a7a196'};width:${(s.storm_snow_in / max * 100).toFixed(1)}%;border-radius:0 4px 4px 0"></span><b style="text-align:right">${s.storm_snow_in}</b></div>`).join('')}<p class="note">Cooperative observers usually read their gauges in the morning, so a day’s total can include the previous afternoon.</p>`;
+    const riSt = st.filter(s => s.state === 'RI'), fmax = 40, pct = v => (v / fmax * 100).toFixed(1) + '%';
+    $('#fvo').innerHTML = `<h3>Forecast and observed snowfall, Rhode Island</h3><div class="sub">Inches. Rust: the 8–16 inch range in the Heavy Snow Warning issued around noon, February 6. Blue: storm totals measured at Rhode Island stations, February 5–8.</div>
+      <div style="display:grid;grid-template-columns:190px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:6px 0"><span><b>Forecast, noon Feb 6</b></span><span style="position:relative;height:14px"><span style="position:absolute;left:${pct(8)};width:${pct(8)};height:14px;background:#b0582a;border-radius:4px"></span></span><b style="text-align:right">8–16</b></div>
+      ${riSt.map(s => `<div style="display:grid;grid-template-columns:190px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:3px 0"><span>${esc(s.name)}${s.town ? ' (' + esc(s.town) + ')' : ''}</span><span style="height:12px;background:#2a64a8;width:${pct(s.storm_snow_in)};border-radius:0 4px 4px 0"></span><b style="text-align:right">${s.storm_snow_in}</b></div>`).join('')}
+      <p class="note">Forecast: NOAA Natural Disaster Survey Report 78-1. Observed: GHCN-Daily cooperative and airport records.</p>`;
     loadLeaflet().then(L => {
       if (!L) return;
       const map = L.map('snowmap', { scrollWheelZoom: false }).setView([41.7, -71.5], 9);
