@@ -161,6 +161,33 @@
    "question": "Did the Kamchatkan way of preparing sweet grass spread to Alaska with Russian traders, as the Alaskan name for the plant suggests?",
    "why": "Solovioff says the Aleutian islanders lacked the skill in the 1760s; later spread would show how a food technique travels with a colonial trade.",
    "first_test": "Look for 19th-century Russian-American and Alaskan accounts of cow parsnip preparation and compare with Lesseps's description."
+  },
+  {
+   "id": "Q-018",
+   "category": "Lost engineering capabilities",
+   "priority": 18,
+   "status": "queued",
+   "question": "How do specialists (Cline 1937, Killick 2015) classify Park's 1797 Kamalia furnace, and is there a second eyewitness of a Manding smelt?",
+   "why": "The natural-draft reading of Park's account rests on one observer who did not watch every hour.",
+   "first_test": "Read Cline's chapter on West African furnaces and Killick's survey for any mention of Park or Kamalia; search French colonial reports on Malinke smelting."
+  },
+  {
+   "id": "Q-019",
+   "category": "Lost engineering capabilities",
+   "priority": 19,
+   "status": "queued",
+   "question": "Once the resistance of the charcoal bed is included, how tall must a clay furnace be to smelt iron on its own draft, and does that match the heights of recorded West African furnaces?",
+   "why": "This run's calculation is only an upper bound; a real estimate would test whether furnace height was chosen to meet a physical threshold.",
+   "first_test": "Add a packed-bed pressure-loss model to davinci/scripts/park_furnace_draft.py, using published charcoal lump sizes, and compare predicted minimum heights with reported furnace heights."
+  },
+  {
+   "id": "Q-020",
+   "category": "Lost manufacturing techniques",
+   "priority": 20,
+   "status": "queued",
+   "question": "What were the plant-ash fluxes used by West African smelters and smiths (corn-stalk lye, bark ash) for, and do they change how iron or gold behaves in the fire?",
+   "why": "Park records two different plant-ash additives in 1797 and 1805; their role in the process is unexplained in his account.",
+   "first_test": "Collect every early description of plant-ash use in West African metalworking and compare with modern analyses of plant-ash composition."
   }
  ],
  "investigations": [
@@ -700,6 +727,98 @@
     "Search food-chemistry and ethnobotany literature for sugar content of Heracleum stalks and any test of the dried-bundle method",
     "Find the original Cook-voyage passage on Kamchatka cookery"
    ]
+  },
+  {
+   "id": "INV-007",
+   "status": "closed",
+   "outcome": "Park's 1797 Kamalia furnace read in the original: bellows were used only to light it, after which the fire ran for days on air drawn through 21 clay tubes that were opened, shut and finally pulled out; this matches the tall natural-draft furnaces archaeologists know from West Africa, and a draft calculation shows a hot 10-ft tower can pull in more than enough air; moderate confidence it was a self-drawing furnace; the description has been in print since 1799; no discovery",
+   "division": "Lost Human Knowledge",
+   "opened": "2026-12-06",
+   "updated": "2026-12-06",
+   "title": "Did the iron smelters of Kamalia (Mali) in 1797 run a furnace that drew its own air, with bellows only to light it, and how was the fire controlled?",
+   "why": "Most early iron furnaces, in Europe and elsewhere, needed people pumping bellows for the whole smelt. West Africa developed tall furnaces that pull in their own air like a chimney (natural draft), a real piece of engineering knowledge that died out in the 20th century when local smelting stopped. Eyewitness descriptions of such furnaces in use are rare. The Scottish traveller Mungo Park watched a whole smelt at Kamalia, in the Manding country of today's Mali, in 1797 and described it step by step, but his book is read mainly as an adventure story, so the technical detail of how the fire was run may have been overlooked. The case also moves the lab to West Africa and the 18th century, a region and era not covered by earlier investigations (India, south China, Australia, Kamchatka).",
+   "primary_evidence": [
+    {
+     "description": "Chapter XXI (arts and manufactures), pp. 283-285. At Kamalia a circular clay tower about 10 ft high and 3 ft across, bound with withes in two places against cracking, had seven openings at ground level, each holding three clay tubes; the openings were plastered so that air could enter only through the tubes, and opening or shutting the tubes regulated the fire. The ore, a heavy dull-red stone with grey specks, was broken to the size of a hen's egg; dry wood went in first, then charcoal, then alternate layers of ore and charcoal to the top. The fire was lit through one tube and blown for a while with goatskin bellows. Flame showed at the top only after some hours; the first night burned fiercely; on the second night some tubes were withdrawn to let in more air and a bluish flame rose some feet above the top; on the third day all tubes were taken out, many with their ends glazed by the heat. Days later, when cool, the furnace gave a large irregular mass with charcoal stuck to it, ringing when struck and granular when broken, which Park calls iron or rather steel; the owner said parts were useless but enough was good. It was then reheated and worked at a forge blown by double goatskin bellows. The smelters made no secret of the work and let Park help break the ore.",
+     "source": "Mungo Park, Travels in the Interior Districts of Africa, performed in the years 1795, 1796 and 1797 (London, 1799), first-hand account",
+     "url": "https://gutenberg.org/files/74976/74976-h/74976-h.htm"
+    },
+    {
+     "description": "Chapter XXI, p. 285, and gold chapter, pp. 299-300. Most blacksmiths also smelted gold, using an alkaline salt made from a lye of burnt corn-stalks. Gold washing in Manding was done by women after the harvest, about the beginning of December, on a day appointed by the town chief, with a paddle or spade, two or three calabashes and a few quills to hold the dust. Read for context; the washing steps themselves were not read in full.",
+     "source": "Mungo Park, Travels in the Interior Districts of Africa (1799)",
+     "url": "https://gutenberg.org/files/74976/74976-h/74976-h.htm"
+    },
+    {
+     "description": "Journal entries of 22 May and 5 June 1805 (Chapter II). At Jeningalla Park went to see some iron furnaces and noted that they were narrower at the top than those of Manding, with a sketch; no size or air supply is given. In Dentila, a district famous for its iron, the flux used in smelting was the white ash of the bark of a tree he calls the kino. This shows furnace form varied from district to district and that Park, on his second journey, still compared furnaces against the Manding type he had seen in 1797.",
+     "source": "Mungo Park, Journal of a Mission to the Interior of Africa in the Year 1805 (ed. J. Whishaw, London, 1815), first-hand journal",
+     "url": "https://www.gutenberg.org/cache/epub/8814/pg8814.txt"
+    }
+   ],
+   "interpretation": "Moderate confidence that the Kamalia furnace was, in effect, a natural-draft (self-drawing) furnace and that bellows were used only to light it. Park says the fire was blown with bellows only 'for some time' at the start, that air could enter only by the tubes, and that the fire was then controlled for about three days purely by opening, shutting and finally withdrawing tubes, with no mention of anyone pumping through the nights; a hand-blown furnace would need bellows throughout. This matches what archaeologists report for the later tall natural-draft furnaces of West Africa, where air was controlled by closing tubes from outside with lumps of clay (de Barros et al. 2020, Bassar, Togo). A chimney calculation (davinci/scripts/park_furnace_draft.py) finds that a 10-ft tower full of gas at 1,000-2,000 degrees F pulls about a tenth of an inch of water draft and could draw, through 21 open tubes, enough air to burn roughly 2.4 to 15 times the charcoal per hour that a bellows-blown experimental furnace burned (about 25 lb per hour); since this ignores the resistance of the charcoal bed it is only an upper bound, but it shows the draft is not too weak, and the slow three-day burn fits a furnace running on its own draft. The same calculation predicts zero draft when the tower is cold, which explains why bellows were needed at lighting and why flame took hours to appear at the top. The lost knowledge is not a secret recipe but operating skill: judging when to open which tubes, as the fire moved through the stack over days. Strongest alternative explanation: Park did not watch every hour (he lived in a house in the town, not at the furnace), so bellows may have been worked at intervals he did not record; or the 'tubes' were bellows nozzles left in place between blowing. The withdrawal of tubes to give more air on the second night, rather than more blowing, argues against this but does not exclude it.",
+   "prior_work": "Searches run: Mungo Park Kamalia smelting furnace Gutenberg; natural draft iron smelting West Africa Mungo Park Kamalia; Park Kamalia furnace with seven openings and clay pipes; Park furnace natural draft or induced draught West Africa 1797; natural draft furnace physics stack height; natural draught furnaces West Africa tall shaft multiple tuyeres; Park 1799 Kamalia furnace bellows Manding Malinke ethnohistory (extended); Kamalia furnace Park natural draft with Killick, Cline, Mining and Metallurgy in Negro Africa. Read: de Barros, Iles, Frame and Killick 2020 on Bassar, Togo (first part verbatim), which reports tall natural-draft furnaces in West Africa from about the 8th century AD, air controlled by plugging tubes with clay, and smelting ended by colonial ban in the early 1950s, but in the part read does not discuss Park (https://eprints.whiterose.ac.uk/158986/1/EIA_Bassar_AAM.pdf); Marks et al. 2020, an English bellows-blown furnace experiment that does not cite Park (https://eprints.whiterose.ac.uk/167178/1/Marks%20et%20al.%202020%20Experimental%20insights%20into%20the%20development%20of%20iron%20bloomery%20furnaces.pdf). Found but not read: D. Killick, Invention and Innovation in African Iron-smelting Technologies (Cambridge Archaeological Journal 2015; https://www.researchgate.net/publication/276597030_Invention_and_Innovation_in_African_Iron-smelting_Technologies), W. Cline, Mining and Metallurgy in Negro Africa (1937; https://archive.org/download/in.ernet.dli.2015.57373/2015.57373.Mining-And-Metallurgy-In-Negro-Africa_text.pdf, redirect not followed), a Wealden Iron Research Group bulletin (http://www.wealdeniron.org.uk/BullSer2/Vol2-28.pdf, redirect loop) and an MSU repository item whose text was restricted (https://d.lib.msu.edu/juz/250/FULL_TEXT/view). Verdict: Park's description has been in print since 1799, and natural-draft furnaces in West Africa are well established in archaeology; whether a specialist has already classed the Kamalia furnace as natural-draft was not established in this run, though it is likely, since Cline and Killick survey early descriptions. Not new.",
+   "next": "Read Cline (1937) and Killick (2015) to see how specialists class Park's furnace, and look for later 19th-century French descriptions of Malinke furnaces in the same district to test whether bellows were ever worked during the burn. A second computation could add the resistance of a charcoal bed to turn the upper bound into a real estimate.",
+   "plain": "In 1797 the Scottish explorer Mungo Park watched iron being made at Kamalia, a town in what is now Mali, and wrote down every step. The lab read his original book: the smelters built a clay tower about ten feet tall with 21 clay pipes at its base, used goatskin bellows only to get the fire going, and then for three days controlled it simply by opening, closing and pulling out the pipes. That is how West Africa's self-drawing furnaces worked, which pull in air like a chimney, and a simple calculation shows a hot ten-foot tower can draw in plenty of air without pumping. The skill of running such a furnace disappeared when local iron making stopped in the 20th century. Park's account has been in print for over two hundred years, so this is not a discovery, but it is a clear early eyewitness record of a lost engineering skill.",
+   "hypotheses": [
+    {
+     "id": "H-017",
+     "statement": "Park's Kamalia furnace ran on its own draft after lighting; if so, his account should describe bellows only at the start and air control by the tubes alone during the burn.",
+     "test": "Read Park's 1799 description of the smelt (pp. 283-285) for every mention of bellows and of how air entered.",
+     "result": "Bellows are mentioned for the furnace only at lighting ('for some time'); afterwards air enters only through the 21 tubes, which are opened, shut, withdrawn in part on the second night and all removed on the third day. Prediction met; Park's watch was not continuous.",
+     "status": "supported"
+    },
+    {
+     "id": "H-018",
+     "statement": "A 10-ft clay tower is tall enough to draw the air a smelt needs; if so, the chimney draft through 21 tubes should exceed the air use of a bellows-blown furnace even before allowing for the charcoal bed.",
+     "test": "Stack-effect calculation over 27 combinations of gas temperature (1,000-2,000 degrees F), tube bore (1-2 in) and discharge coefficient, compared with a bellows-blown experimental burn rate of about 25 lb charcoal per hour (Marks et al. 2020). Script davinci/scripts/park_furnace_draft.py, output davinci/data/park_furnace_draft.json.",
+     "result": "All 27 cases exceed the reference, by 2.4 to 15 times (central case 8 times; about 0.1 in of water draft). Upper bound only, because bed resistance is ignored; it cannot fail low, so it shows only that height is not the limit.",
+     "status": "supported (upper bound only)"
+    },
+    {
+     "id": "H-019",
+     "statement": "Furnace design was local rather than uniform across the region; if so, Park's later journey should record furnaces of a different form outside Manding.",
+     "test": "Read Park's 1805 journal entries for iron furnaces on the way to Manding.",
+     "result": "At Jeningalla (22 May 1805) he notes furnaces narrower at the top than those of Manding, and in Dentila a bark-ash flux; supported by one observer, two journeys.",
+     "status": "supported (single observer)"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Later Iron Age (AD 1200-1950) iron at Bassar, Togo, was smelted in tall natural-draft furnaces; air was controlled by closing tubes from outside with clay; the earliest natural-draft furnaces yet found in West Africa date to the 8th century AD; local iron production was outlawed by the French colonial government in the early 1950s.",
+     "source": "P. L. de Barros, L. Iles, L. D. Frame and D. Killick, The early iron metallurgy of Bassar, Togo, Azania 55(1), 2020 (accepted manuscript; first part read verbatim)",
+     "url": "https://eprints.whiterose.ac.uk/158986/1/EIA_Bassar_AAM.pdf",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "A small bellows-blown experimental shaft furnace about 2.6 ft high produced iron blooms in about 2 hours, burning about 50 lb of charcoal with 3.5 lb of ore; inside temperatures were about 1,470-1,830 degrees F, reaching about 2,190 degrees F at the bottom. Used here as the reference rate for a bellows-driven smelt.",
+     "source": "Y. Marks et al., Smelting Conditions and Smelting Products: Experimental Insights into the Development of Iron Bloomery Furnaces, EXARC Journal 2020/2",
+     "url": "https://eprints.whiterose.ac.uk/167178/1/Marks%20et%20al.%202020%20Experimental%20insights%20into%20the%20development%20of%20iron%20bloomery%20furnaces.pdf",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Chimney draft of a hot 10-ft tower is about 0.1 in of water; open-tube air supply could burn 2.4-15 times the reference charcoal rate (upper bound, bed resistance ignored); a cold tower gives no draft.",
+     "source": "Computation, davinci/scripts/park_furnace_draft.py (output davinci/data/park_furnace_draft.json)",
+     "url": "https://github.com/douggarceau/douggarceau-site/blob/main/davinci/scripts/park_furnace_draft.py",
+     "kind": "computation"
+    }
+   ],
+   "missing_evidence": [
+    "A second, independent eyewitness of a Manding (Malinke) smelt, to check whether bellows were worked during the burn",
+    "Cline 1937 and Killick 2015, which may already classify Park's furnace (found, not read)",
+    "Park's own measurements of tube bore and the weight of ore and charcoal; none are given, so the calculation uses assumed values",
+    "Any measurement of air flow through a working natural-draft furnace, which would replace the upper bound with a real figure",
+    "The rest of the Bassar paper, read only in part",
+    "Knowledge held today by descendants of Manding smelters; none was consulted"
+   ],
+   "novelty": {
+    "verdict": "not new",
+    "notes": "Gate 1 partly met: the alternative that bellows were worked unseen during the burn is weakened (tubes withdrawn for more air) but not excluded. Gate 2 met for the existence of natural-draft furnaces in West Africa (Park; de Barros et al. 2020), not for the Kamalia furnace's mode of operation, which rests on Park alone. Gate 3 fails: Park's account has been in print since 1799 and natural-draft furnaces are well studied; the specific classification of the Kamalia furnace is probably in Cline or Killick but was not checked. Gate 4: the prediction made before reading (H-017) was confirmed, but the claim is not new."
+   },
+   "next_steps": [
+    "Read Cline 1937 on Park's furnace",
+    "Read Killick 2015 on the invention of natural-draft furnaces",
+    "Add charcoal-bed resistance to the draft model",
+    "Look for French colonial-era descriptions of Malinke smelting near Kangaba and Kamalia"
+   ]
   }
  ],
  "lost_knowledge": [
@@ -806,6 +925,14 @@
    "status": "food use corroborated; sugar claim unconfirmed",
    "summary": "Kamchadale women split sweet grass stalks, scraped out the pith with a shell and dried them for winter, wearing gloves because the rind's juice blisters the skin. A later handbook says a sugar-like coating forms on bundled dried stalks, but the eyewitness read does not mention it. The plant became mainly a source of government-sold spirit.",
    "url": "https://www.gutenberg.org/cache/epub/48479/pg48479-images.html"
+  },
+  {
+   "name": "Self-drawing (natural-draft) iron smelting at Kamalia, Manding",
+   "category": "Lost engineering capabilities",
+   "period": "Manding (Mali), West Africa, described 1797; natural-draft furnaces in West Africa from about the 8th century AD until local smelting ended in the 20th century",
+   "status": "described by an eyewitness; natural-draft operation probable; operating skill lost",
+   "summary": "Park watched a three-day smelt in a 10-ft clay tower with 21 clay tubes at its base: goatskin bellows only lit it, and the fire was then run by opening, shutting and withdrawing tubes. This matches West Africa's tall natural-draft furnaces, and a draft calculation shows the tower could draw enough air on its own. Local smelting, and the skill of running these furnaces, ended in the 20th century.",
+   "url": "https://gutenberg.org/files/74976/74976-h/74976-h.htm"
   }
  ],
  "discoveries": [],
@@ -869,6 +996,19 @@
    ],
    "summary": "INV-006 closed: sweet grass as a dried winter food, handled with gloves against blistering sap, and its conversion into government-sold spirit are corroborated; the claimed sugar coating is not mentioned by the eyewitness read and remains untraced. Not new; no discovery.",
    "plain": "Today the lab studied a wild plant called 'sweet grass' that people in Kamchatka, in Russia's far east, dried and ate in the 1700s. A traveller who was there in 1787 describes how women split the stalks, scraped them clean and dried them, wearing gloves because the juice blisters skin, and a Russian report says neighbouring islanders did not know how. A later book claims a sugar forms on the dried stalks, but the eyewitness never mentions it, so that part is still unproven. Next the lab will read the first Russian scientist to describe the plant and look for any test of its sugar. Discoveries so far: none."
+  },
+  {
+   "n": 6,
+   "date": "2026-12-06",
+   "actions": [
+    "Chose West Africa in the 18th century, a region and era not yet covered, and an overlooked engineering detail in a well-known travel book",
+    "Read Park's 1799 account of a three-day iron smelt at Kamalia and of gold washing, and his 1805 journal entries on furnaces at Jeningalla and a bark-ash flux in Dentila",
+    "Compared them with de Barros et al. 2020 on natural-draft furnaces at Bassar, Togo, and Marks et al. 2020 on a bellows-blown experimental furnace",
+    "Ran a chimney-draft calculation (park_furnace_draft.py) over 27 sets of assumptions",
+    "Searched the literature; Park's account is in print since 1799 and natural-draft furnaces are well studied; added three agenda questions"
+   ],
+   "summary": "INV-007 closed: Park's Kamalia furnace was lit with bellows and then run for days by opening and withdrawing 21 clay tubes, consistent with a natural-draft furnace; the draft calculation shows a hot 10-ft tower can draw 2.4-15 times the air a bellows-blown smelt uses (upper bound). Moderate confidence; not new; no discovery.",
+   "plain": "Today the lab read how iron was made in a West African town in 1797, as written down by an explorer who watched it. The smelters used bellows only to start the fire and then let a ten-foot clay tower pull in its own air for three days, steering the fire by opening and closing clay pipes. A simple calculation shows a hot tower that tall can draw plenty of air without pumping, and archaeologists know such furnaces from across West Africa until smelting stopped last century. The account is old and well known, so this is not a discovery, and next the lab will check what specialists have written about this furnace. Discoveries so far: none."
   }
  ]
 }
