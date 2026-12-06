@@ -55,7 +55,7 @@ details.sum>summary{cursor:pointer;padding:10px 14px;font:800 13px var(--lb);let
 .brow{display:grid;grid-template-columns:minmax(0,1fr) 70px 44px;gap:8px;align-items:center;width:100%;background:none;border:0;border-radius:4px;padding:3px 4px;font:400 14px var(--lb);color:var(--ink);text-align:left}
 .brow:hover{background:rgba(255,255,255,.06)}
 .brow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brow i{display:block;height:8px;background:#3E86D8;border-radius:2px;min-width:2px}
+.brow i{display:block;height:8px;background:#3E86D8;border-radius:2px;min-width:2px;max-width:70px}
 .brow b{font:700 12px var(--mono);color:var(--lt);text-align:right}
 ol.res{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
 ol.res li{border-bottom:1px solid var(--line)}
@@ -233,7 +233,7 @@ function goSym(t){$('dlg').open&&$('dlg').close();$('q').value='';['fcul','fplac
 // summary of a result set
 function summarize(list,exclude){const cul=countBy(list,r=>r.cul||'Culture not recorded');const eras=new Map(countBy(list,r=>r.eras||[]));const dated=list.filter(r=>r.s!=null).sort((a,b)=>mid(a)-mid(b));const first=dated[0],last=dated[dated.length-1];const ex=new Set(exclude||[]);const co=countBy(list,r=>r.tags.filter(t=>!ex.has(t)));const places=countBy(list,r=>r.place||'Place not recorded');return{n:list.length,photos:list.filter(r=>r.photo).length,cul,culN:cul.filter(c=>c[0]!=='Culture not recorded').length,eras:ERAS.map(x=>[x,eras.get(x[0])||0]).filter(x=>x[1]),first,last,co,places}}
 function queryTags(P){return TAGS.filter(t=>{const ws=words(t);return P.toks.some(k=>synOf(k).some(a=>hit(ws,a)))})}
-function bars(pairs,max,attr){const top=pairs[0]?pairs[0][1]:1;return pairs.slice(0,max).map(([k,n,v])=>`<button type="button" class="brow" ${attr(k,v)} title="${esc(k)}"><span>${esc(k)}</span><i style="width:${Math.max(3,Math.round(70*n/top))}px"></i><b>${fmt(n)}</b></button>`).join('')}
+function bars(pairs,max,attr){const top=Math.max(1,...pairs.slice(0,max).map(p=>p[1]));return pairs.slice(0,max).map(([k,n,v])=>`<button type="button" class="brow" ${attr(k,v)} title="${esc(k)}"><span>${esc(k)}</span><i style="width:${Math.max(3,Math.round(70*n/top))}px"></i><b>${fmt(n)}</b></button>`).join('')}
 function drawSummary(list,f){if(!list.length){$('sum').hidden=true;return}$('sum').hidden=false;const S=summarize(list,[f.sym,...queryTags(lastP)].filter(Boolean));
  $('sumbody').innerHTML=`<p class="facts">${pl(S.n,'record','records')} from ${pl(S.culN,'named culture','named cultures')}, ${fmt(S.photos)} with museum photos.${S.first?` Earliest: <a href="#" data-id="${S.first.id}">${esc(S.first.title)}</a> (${esc(dateOf(S.first))}). Latest: <a href="#" data-id="${S.last.id}">${esc(S.last.title)}</a> (${esc(dateOf(S.last))}).`:''}</p>
  <div class="sumgrid"><div><h4>Cultures</h4>${bars(S.cul.filter(c=>c[0]!=='Culture not recorded'),8,k=>`data-f="fcul" data-v="${esc(k)}"`)||'<p class="note">Not recorded.</p>'}</div>
