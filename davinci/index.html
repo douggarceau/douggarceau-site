@@ -342,7 +342,7 @@ function openRec(id){const r=R.find(x=>x.id===id);if(!r)return;const im=photo(r)
  $('det').innerHTML=`<div class="det"><div>${im?`<a href="${esc(im)}" target="_blank" rel="noopener"><img src="${esc(im)}" alt="${esc(r.title)}"></a>`:'<p class="note">The museum has no photo of this object on file here. The museum record may have one.</p>'}</div><div><h2>${esc(r.title)}</h2><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
  ${r.tags.length?`<dt>Catalog tags</dt><dd>${r.tags.map(t=>`<button type="button" class="chip" data-sym="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}
  ${r.seal?`<dt>Scene (museum description)</dt><dd>${esc(r.seal)}</dd>`:''}${r.codes.length?`<dt>Motifs coded by the lab</dt><dd class="mono">${esc(r.codes.join(' · '))}</dd>`:''}
- ${r.refs.length?`<dt>Lab research</dt><dd>${r.refs.map(x=>INV[x]?`<a href="research-log.html#investigations">${esc(x)}: ${esc(INV[x].title)}</a>`:esc(x)).join('<br>')}</dd>`:''}</dl>
+ ${r.refs.length?`<dt>Lab research</dt><dd>${r.refs.map(x=>INV[x]?`<a href="research-log.html#inv-${encodeURIComponent(x)}">${esc(x)}: ${esc(INV[x].title)}</a>`:esc(x)).join('<br>')}</dd>`:''}</dl>
  <p style="margin:14px 0 0"><a href="${esc(metURL(r))}" target="_blank" rel="noopener">Open the museum record ↗</a></p>${discussLinks(prompt)}</div></div>`;
  $('dpin').dataset.rid=r.id;$('dpin').textContent=PINS.includes(r.id)?'Remove from comparison':'Add to comparison';
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
