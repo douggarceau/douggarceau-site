@@ -635,6 +635,20 @@
       "publication_status": "external link only",
       "source_group": "https://www.govinfo.gov/content/pkg/GPO-CRECB-1978-pt3/pdf/GPO-CRECB-1978-pt3-2-2.pdf",
       "parent_id": null
+    },
+    {
+      "id": "WX-NCEI-2026",
+      "title": "NOAA review of original T.F. Green Airport blizzard observations",
+      "source": "NOAA NCEI",
+      "url": "https://www.ncei.noaa.gov/monitoring-content/extremes/scec/reports/20260331-Rhode-Island-24-Hour-Snowfall.pdf#page=23",
+      "date": "2026-03-31",
+      "type": "weather report",
+      "category": "weather",
+      "era": "retrospective",
+      "municipality": "Warwick",
+      "rights": "External link",
+      "media_status": "not acquired",
+      "review_status": "Relevant source text inspected"
     }
   ],
   "research_sources": [
@@ -680,8 +694,8 @@
     }
   ],
   "inventory": {
-    "records": 34,
-    "unique_source_urls": 30,
+    "records": 35,
+    "unique_source_urls": 31,
     "media_acquired": 0,
     "archive_leads": 8,
     "by_category": {
@@ -691,13 +705,13 @@
       "newspapers": 4,
       "personal_and_local_history": 2,
       "photographs": 7,
-      "weather": 1,
+      "weather": 2,
       "oral_history": 1,
       "memorabilia": 1,
       "biography": 2
     },
     "by_era": {
-      "retrospective": 15,
+      "retrospective": 16,
       "contemporary": 11,
       "mixed": 1,
       "undated": 7
@@ -739,6 +753,96 @@
       "outlet": "WJAR",
       "status": "Historical staff; storm assignment unverified",
       "evidence": null
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1978-02-05",
+      "time": "05:00",
+      "precision": "minute",
+      "event": "Providence weather office issues winter storm watch",
+      "url": "https://www.weather.gov/media/publications/assessments/Northeast%20Blizzard%20of%201978.pdf#page=33",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-05",
+      "time": "17:00",
+      "precision": "minute",
+      "event": "Heavy snow watch and gale warnings issued",
+      "url": "https://www.weather.gov/media/publications/assessments/Northeast%20Blizzard%20of%201978.pdf#page=33",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-06",
+      "time": "10:10",
+      "precision": "minute",
+      "event": "Light snow begins at T.F. Green Airport",
+      "url": "https://www.ncei.noaa.gov/monitoring-content/extremes/scec/reports/20260331-Rhode-Island-24-Hour-Snowfall.pdf#page=23",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-06",
+      "time": "12:00",
+      "precision": "approximate",
+      "event": "Heavy snow warning; forecast 8–16 inches",
+      "url": "https://www.weather.gov/media/publications/assessments/Northeast%20Blizzard%20of%201978.pdf#page=33",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-06",
+      "time": "14:11",
+      "precision": "minute",
+      "event": "Heavy snow at airport; visibility falls to 1/16 mile",
+      "url": "https://www.ncei.noaa.gov/monitoring-content/extremes/scec/reports/20260331-Rhode-Island-24-Hour-Snowfall.pdf#page=23",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-06",
+      "time": "17:58",
+      "precision": "minute",
+      "event": "Start of reported 2–3 inches per hour snowfall interval",
+      "url": "https://www.ncei.noaa.gov/monitoring-content/extremes/scec/reports/20260331-Rhode-Island-24-Hour-Snowfall.pdf#page=23",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-06",
+      "time": "19:17",
+      "precision": "minute",
+      "event": "Airport records northeast gust of 58 mph",
+      "url": "https://www.ncei.noaa.gov/monitoring-content/extremes/scec/reports/20260331-Rhode-Island-24-Hour-Snowfall.pdf#page=23",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-06",
+      "time": "21:58",
+      "precision": "minute",
+      "event": "End of reported intense snowfall interval",
+      "url": "https://www.ncei.noaa.gov/monitoring-content/extremes/scec/reports/20260331-Rhode-Island-24-Hour-Snowfall.pdf#page=23",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-07",
+      "time": "05:00",
+      "precision": "minute",
+      "event": "Providence heavy snow warning discontinued",
+      "url": "https://www.weather.gov/media/publications/assessments/Northeast%20Blizzard%20of%201978.pdf#page=33",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-07",
+      "time": "09:00",
+      "precision": "minute",
+      "event": "Coastal flood warnings discontinued",
+      "url": "https://www.weather.gov/media/publications/assessments/Northeast%20Blizzard%20of%201978.pdf#page=33",
+      "timezone": "EST"
+    },
+    {
+      "date": "1978-02-07",
+      "time": "22:44",
+      "precision": "minute",
+      "event": "Airport snow ends according to NOAA 2026 review; older regional report differs",
+      "url": "https://www.ncei.noaa.gov/monitoring-content/extremes/scec/reports/20260331-Rhode-Island-24-Hour-Snowfall.pdf#page=23",
+      "timezone": "EST"
     }
   ]
 }
