@@ -56,7 +56,7 @@
     const n = {}; items.forEach(it => (it.towns || []).forEach(t => n[t] = (n[t] || 0) + 1));
     towns.forEach(t => {
       const c = n[t.name] || 0;
-      L.circleMarker([t.lat, t.lon], { radius: 5 + Math.sqrt(c) * 3, color: '#161616', weight: 1, fillColor: c ? '#2a64a8' : '#ffffff', fillOpacity: .85 })
+      L.circleMarker([t.lat, t.lon], { radius: 5 + Math.sqrt(c) * 3, color: '#0A1428', weight: 1, fillColor: c ? '#B5123A' : '#ffffff', fillOpacity: .85 })
         .addTo(map).bindPopup(`<b><a href="${BASE}cities-and-towns/${t.slug}/">${esc(t.name)}</a></b><br>${c} archive item${c === 1 ? '' : 's'}<br><small>${esc(t.county)}</small>`);
     });
     if (opts && opts.extra) opts.extra(L, map);
@@ -77,47 +77,78 @@
     const docs = Object.values(files.files);
     const byKey = {}; items.forEach(i => byKey[i.key] = i);
     const hero = items.find(i => i.key === 'manual:https://catalog.archives.gov/id/117700241');
+    const docRows = docs.map(f => { const it = byKey[Object.keys(files.files).find(k => files.files[k] === f)]; return it ? docRow(it, f) : ''; }).join('');
     view.innerHTML = `
     <section class="front">
       <div>
         ${hero ? `<figure><a href="${itemHref(hero.id)}"><img src="${BASE}files/nara-117700241-woonsocket-snow-dump.jpg" alt="A front loader fills a dump truck with snow beside a towering snowbank in Woonsocket, February 1978"></a><figcaption><b>Woonsocket, February 1978.</b> Snow loaded for the dump site, from the U.S. Army Corps of Engineers’ blizzard photographs at the National Archives (${hero.id}). <a href="${itemHref(hero.id)}">Full record</a></figcaption></figure>` : ''}
       </div>
       <div class="col">
-        <h3>Thirty hours of snow</h3>
+        <div class="kick">February 6–7, 1978</div>
+        <h1 class="hero-h">Thirty hours of snow</h1>
         <p>The National Weather Service measured <b>28.6 inches</b> at T.F. Green Airport. A cooperative observer in Woonsocket measured <b>30 inches in 24 hours</b>, a state record that stood until 2026. The state was closed to all but emergency travel for days.</p>
         <p>This archive gathers the original evidence: the photographs, broadcasts, newspapers, government records and weather observations of 1978, and the recollections recorded since. Every statement links to the record it comes from.</p>
-        <p><a class="btn" href="${BASE}timeline/">Hour by hour</a> <a class="btn alt" href="${BASE}archive/">Search the archive</a></p>
+        <p class="btns"><a class="btn" href="${BASE}timeline/">Hour by hour</a> <a class="btn alt" href="${BASE}documents/">Documents</a> <a class="btn alt" href="${BASE}sources-and-credits/">Sources</a></p>
       </div>
     </section>
     <div class="stats" aria-label="Archive statistics">
       <div class="stat"><b>${stats.total_items.toLocaleString()}</b><span>items cataloged</span></div>
       <div class="stat"><b>${stats.rhode_island_items.toLocaleString()}</b><span>documenting Rhode Island</span></div>
-      ${stats.regional_context_items ? `<div class="stat"><b>${stats.regional_context_items.toLocaleString()}</b><span>regional context</span></div>` : ''}
       <div class="stat"><b>${Object.keys(stats.by_institution).length}</b><span>holding institutions</span></div>
       <div class="stat"><b>${stats.towns_with_items} / 39</b><span>towns with items</span></div>
-      <div class="stat"><b>${(stats.leads_open || 0)}</b><span>known records still to obtain</span></div>
+      <div class="stat"><b>${(stats.leads_open || 0)}</b><span>records still to obtain</span></div>
     </div>
-    <p class="note">Counts are computed from the catalog itself (updated ${esc(stats.generated)}). The initial goal is ${stats.target.toLocaleString()} unique, relevant items; the archive holds ${stats.total_items.toLocaleString()} today. <a href="${BASE}sources-and-credits/#counts">Counts by category, institution and rights status</a>.</p>
+    <div class="two">
+      <section class="panel"><h2>The storm, hour by hour</h2>${storm.slice(0, 8).map(evRow).join('')}<p class="go"><a href="${BASE}timeline/">Complete timeline →</a></p></section>
+      <section class="panel"><h2>Primary documents <small>${docs.length} preserved copies</small></h2><div class="doclist">${docRows}</div><p class="go"><a href="${BASE}documents/">All documents →</a> · <a href="${BASE}sources-and-credits/">Sources and credits →</a></p></section>
+    </div>
     <h2>Original photographs <small>${photos.length} with images</small></h2>
-    <div class="cards">${photos.slice(0, 8).map(card).join('')}</div>
-    <p><a href="${BASE}photographs/">All photographs →</a></p>
+    <div class="gal">${photos.slice(0, 8).map(galItem).join('')}</div>
+    <p class="go"><a href="${BASE}photographs/">All photographs →</a></p>
     <div class="two">
-      <section><h2>The storm, hour by hour</h2>${storm.slice(0, 9).map(evRow).join('')}<p><a href="${BASE}timeline/">Complete timeline →</a></p></section>
-      <section><h2>Recordings</h2><div class="media-list">${media.slice(0, 4).map(mediaRow).join('')}</div><p><a href="${BASE}television/">Television</a> · <a href="${BASE}radio/">Radio and audio</a></p></section>
+      <section class="panel"><h2>Recordings</h2><div class="media-list">${media.slice(0, 3).map(mediaRow).join('')}</div><p class="go"><a href="${BASE}television/">Television →</a> · <a href="${BASE}radio/">Radio and audio →</a></p></section>
+      <section class="panel"><h2>Personal stories</h2><ul class="list">${stories.slice(0, 6).map(i => `<li><a class="t" href="${itemHref(i.id)}">${esc(i.title)}</a><div class="note">${fmtDate(i.date)} · ${esc(i.institution)} · ${i.contemporary === 'contemporary' ? '1978 record' : 'later recollection'}</div></li>`).join('')}</ul><p class="go"><a href="${BASE}personal-stories/">More accounts →</a> · <a href="${BASE}submit/">Share yours</a></p></section>
     </div>
-    <h2>Primary documents preserved in this archive <small>public domain copies</small></h2>
-    <div class="docs">${docs.map(f => { const it = byKey[Object.keys(files.files).find(k => files.files[k] === f)]; return it ? `<a href="${itemHref(it.id)}"><img loading="lazy" src="${BASE + f.preview}" alt=""><span>${esc(it.title)}</span></a>` : ''; }).join('')}</div>
     <div class="two">
-      <section><h2>Rhode Island, town by town</h2><div id="homemap" class="map small"></div><p><a href="${BASE}cities-and-towns/">All 39 cities and towns →</a></p></section>
-      <section><h2>Personal stories</h2><ul class="list">${stories.slice(0, 6).map(i => `<li><a class="t" href="${itemHref(i.id)}">${esc(i.title)}</a><div class="note">${fmtDate(i.date)} · ${esc(i.institution)} · ${i.contemporary === 'contemporary' ? '1978 record' : 'later recollection'}</div></li>`).join('')}</ul><p><a href="${BASE}personal-stories/">More accounts →</a> · <a href="${BASE}submit/">Share yours</a></p></section>
+      <section class="panel"><h2>Rhode Island, town by town</h2><div id="homemap" class="map small"></div><p class="go"><a href="${BASE}cities-and-towns/">All 39 cities and towns →</a></p></section>
+      <section class="panel"><h2>Newly added</h2><ul class="list">${recent.map(i => `<li><a class="t" href="${itemHref(i.id)}">${esc(i.title)}</a><div class="note">${fmtDate(i.date)} · ${esc(i.institution)} · ${i.id}</div></li>`).join('')}</ul><p class="go"><a href="${BASE}archive/">Search everything →</a></p></section>
     </div>
-    <h2>Newly added to the archive</h2>
-    <div class="cards">${recent.map(card).join('')}</div>
-    <h2>Explore the archive</h2>
-    <div class="grid-sec">${(await get('data/sections')).sections.map(s => `<a href="${BASE}${s.slug}/"><b>${esc(s.title)}</b><span>${esc(s.kicker)}${stats.by_section[s.key] ? ' · ' + stats.by_section[s.key] + ' items' : ''}</span></a>`).join('')}</div>
-    ${journal.sessions && journal.sessions.length ? `<p class="note">Latest research session: ${esc(journal.sessions[journal.sessions.length - 1].date)}. <a href="${BASE}research-journal/">Research journal →</a></p>` : ''}`;
+    <p class="note">Counts are computed from the catalog itself (updated ${esc(stats.generated)}). <a href="${BASE}sources-and-credits/#counts">Counts by category, institution and rights status</a>.${journal.sessions && journal.sessions.length ? ` Latest research session: ${esc(journal.sessions[journal.sessions.length - 1].date)}. <a href="${BASE}research-journal/">Research journal →</a>` : ''}</p>`;
     riMap($('#homemap'), towns.towns, items, { zoom: 8 });
     bindPlayers();
+  };
+
+  function galItem(it) { return `<a href="${itemHref(it.id)}"><img loading="lazy" src="${esc(thumbOf(it))}" alt="" onerror="this.remove()"><span>${esc(it.title)}</span><small>${fmtDate(it.date)} · ${esc(it.institution)}</small></a>`; }
+  function docRow(it, f) {
+    const kb = f && f.bytes ? ` · ${f.bytes > 1e6 ? (f.bytes / 1e6).toFixed(1) + ' MB' : Math.round(f.bytes / 1e3) + ' KB'}` : '';
+    const open = f ? `<a class="btn sm" href="${BASE + f.path}">Open ${/\.pdf$/i.test(f.path) ? 'PDF' : 'file'}</a>` : '';
+    const orig = it.url ? `<a class="btn sm alt" href="${esc(it.url)}" rel="noopener" title="${esc(it.institution)}">Source</a>` : '';
+    return `<div class="drow"><div class="dmain"><a class="t" href="${itemHref(it.id)}">${esc(it.title)}</a><div class="note">${fmtDate(it.date)} · ${esc(it.institution)} · ${it.id}${kb}</div></div><div class="dact">${open}${orig}</div></div>`;
+  }
+  function tabset(el, panels) {
+    el.innerHTML = `<div class="subtabs" role="tablist">${panels.map((p, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(p[0])}</button>`).join('')}</div>${panels.map((p, i) => `<div class="tpanel" role="tabpanel" ${i ? 'hidden' : ''}>${p[1]}</div>`).join('')}`;
+    const bs = $$('.subtabs button', el), ps = $$('.tpanel', el);
+    const pick = i => { bs.forEach((b, j) => b.setAttribute('aria-selected', i === j)); ps.forEach((p, j) => p.hidden = i !== j); };
+    bs.forEach(b => b.onclick = () => { pick(+b.dataset.i); history.replaceState(null, '', '#' + panels[+b.dataset.i][2]); });
+    const h = location.hash.slice(1), k = panels.findIndex(p => p[2] === h);
+    if (k > 0) pick(k);
+  }
+  R.documents = async () => {
+    const [cat, files] = await Promise.all([get('data/catalog'), get('data/files')]);
+    const byKey = {}; cat.items.forEach(i => byKey[i.key] = i);
+    const kept = Object.entries(files.files).map(([k, f]) => [byKey[k], f]).filter(x => x[0] && !/\.(jpe?g|png)$/i.test(x[1].path));
+    const keptIds = new Set(kept.map(x => x[0].id));
+    const DT = ['document', 'book', 'dataset', 'map', 'ephemera'];
+    const others = cat.items.filter(i => DT.includes(i.media_type) && !keptIds.has(i.id)).sort(sortRiFirst);
+    const gov = others.filter(i => /federal|government|governor|congress|senate|white house|president|state archives|noaa|weather service|corps|fema|register|resolution|proclamation/i.test(textOf(i)));
+    const rest = others.filter(i => !gov.includes(i));
+    const rows = l => l.length ? `<div class="doclist">${l.map(i => docRow(i)).join('')}</div>` : '<p class="note">None yet.</p>';
+    tabset(view, [
+      [`Preserved copies (${kept.length})`, `<p class="note">Full public-domain copies kept on this site, with checksums. Open them directly.</p><div class="doclist">${kept.map(([i, f]) => docRow(i, f)).join('')}</div>`, 'preserved'],
+      [`Government records (${gov.length})`, rows(gov), 'government'],
+      [`Other documents (${rest.length})`, rows(rest), 'other'],
+      ['Newspapers', `<p>Newspaper issues and articles have their own tab. <a class="btn sm" href="${BASE}newspapers/">Open the Newspaper Archive</a></p>`, 'newspapers']
+    ]);
   };
 
   function mediaRow(it) {
@@ -365,15 +396,25 @@
     const tab = (o, lab) => `<div class="scroll"><table class="data"><tr><th>${lab}</th><th>Items</th></tr>${Object.entries(o).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.toLocaleString()}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${Object.values(o).reduce((a, b) => a + b, 0).toLocaleString()}</b></td></tr></table></div>`;
     const accl = {}; Object.entries(st.by_access).forEach(([k, v]) => accl[ACCESS[k][0]] = v);
     const scopeInst = {}; cat.items.forEach(i => { const k = i.institution; scopeInst[k] = scopeInst[k] || { ri: 0, reg: 0 }; scopeInst[k][i.scope === 'ri' ? 'ri' : 'reg']++; });
-    view.innerHTML = `<p class="lede">The archive’s materials belong to the institutions and people who hold them. Every item records its holder, its original link, its catalog identifier and its rights status. Public-domain government documents are preserved here with checksums; everything else is linked or shown as a thumbnail served by its holder.</p>
-      <h2 id="counts">Actual counts <small>computed ${esc(st.generated)}</small></h2>
+    const parts = `<p class="lede">The archive’s materials belong to the institutions and people who hold them. Every item records its holder, its original link, its catalog identifier and its rights status. Public-domain government documents are preserved here with checksums; everything else is linked or shown as a thumbnail served by its holder.</p>
+      @@COUNTS<h2 id="counts">Actual counts <small>computed ${esc(st.generated)}</small></h2>
       <p>${st.total_items.toLocaleString()} items: all documenting Rhode Island. ${st.candidates_reviewed.toLocaleString()} harvested candidates were reviewed; ${st.excluded.toLocaleString()} were excluded as not about Rhode Island or not about the storm, and ${st.duplicates} as duplicates. The initial target of ${st.target.toLocaleString()} items has <b>${st.total_items >= st.target ? 'been reached' : 'not been reached'}</b>.</p>
       <div class="three"><div><h3>By rights and access status</h3>${tab(accl, 'Status')}</div><div><h3>By category</h3>${tab(st.by_section, 'Section')}</div><div><h3>By type</h3>${tab(Object.fromEntries(Object.entries(st.by_media_type).map(([k, v]) => [MT[k] || k, v])), 'Type')}</div></div>
       <h3>By holding institution</h3><div class="scroll"><table class="data"><tr><th>Institution</th><th>Rhode Island</th><th>Regional</th><th>Total</th></tr>${Object.entries(scopeInst).sort((a, b) => (b[1].ri + b[1].reg) - (a[1].ri + a[1].reg)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.ri}</td><td>${v.reg}</td><td>${v.ri + v.reg}</td></tr>`).join('')}</table></div>
-      <h2>Institutions investigated <small>${src.institutions.length}</small></h2><div class="scroll"><table class="data"><tr><th>Institution</th><th style="text-align:left">Status</th><th style="text-align:left">Findings</th></tr>${src.institutions.map(s => `<tr><td>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</td><td style="text-align:left">${esc(s.status)}</td><td style="text-align:left">${esc(s.findings)}</td></tr>`).join('')}</table></div>
-      <h2>Standards</h2><ul>${src.standards.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-      <h2>Open data</h2><ul><li><a href="${BASE}data/catalog.json">Catalog (all items, JSON)</a></li><li><a href="${BASE}data/timeline.json">Timeline</a></li><li><a href="${BASE}data/leads.json">Known records not yet obtained</a></li><li><a href="${BASE}data/excluded.json">Excluded candidates and duplicates, with reasons</a></li><li><a href="${BASE}data/weather/hourly.json">Hourly NOAA observations</a> · <a href="${BASE}data/weather/daily.json">Daily station records</a> · <a href="${BASE}data/weather/tides.json">Tide gauges</a></li><li><a href="${BASE}data/files.json">Preserved files with checksums</a></li></ul>
-      <h2>Credits</h2><p>${esc(src.credits)}</p>`;
+      @@INST<h2>Institutions investigated <small>${src.institutions.length}</small></h2><div class="scroll"><table class="data"><tr><th>Institution</th><th style="text-align:left">Status</th><th style="text-align:left">Findings</th></tr>${src.institutions.map(s => `<tr><td>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</td><td style="text-align:left">${esc(s.status)}</td><td style="text-align:left">${esc(s.findings)}</td></tr>`).join('')}</table></div>
+      @@STD<h2>Standards</h2><ul>${src.standards.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+      @@DATA<h2>Open data</h2><ul><li><a href="${BASE}data/catalog.json">Catalog (all items, JSON)</a></li><li><a href="${BASE}data/timeline.json">Timeline</a></li><li><a href="${BASE}data/leads.json">Known records not yet obtained</a></li><li><a href="${BASE}data/excluded.json">Excluded candidates and duplicates, with reasons</a></li><li><a href="${BASE}data/weather/hourly.json">Hourly NOAA observations</a> · <a href="${BASE}data/weather/daily.json">Daily station records</a> · <a href="${BASE}data/weather/tides.json">Tide gauges</a></li><li><a href="${BASE}data/files.json">Preserved files with checksums</a></li></ul>
+      @@CRED<h2>Credits</h2><p>${esc(src.credits)}</p>`;
+    const seg = parts.split(/@@[A-Z]+/);
+    const inst = cat.items.reduce((o, i) => (o[i.institution] = 1, o), {});
+    tabset(view, [
+      [`Institutions (${src.institutions.length})`, seg[2], 'institutions'],
+      ['Counts', seg[0] + seg[1], 'counts'],
+      ['Open data', seg[4], 'data'],
+      ['Standards', seg[3], 'standards'],
+      ['Credits', seg[5], 'credits']
+    ]);
+    if (location.hash === '#counts') $$('.subtabs button')[1].click();
   };
 
   R.submit = async () => {
@@ -451,9 +492,9 @@
     const path = s => s.points.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('');
     el.innerHTML = `<h3>${esc(cfg.title)}</h3><div class="sub">${esc(cfg.sub || '')}</div><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(cfg.title)}">
       <g class="grid">${ticks.map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}"/>`).join('')}</g>
-      <g class="axis">${ticks.map(t => `<text x="${m.l - 5}" y="${Y(t) + 4}" text-anchor="end">${t.toLocaleString('en-US', { maximumFractionDigits: 2 })}</text>`).join('')}${days.map(d => `<line x1="${X(d)}" x2="${X(d)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#c9c1b0" stroke-dasharray="2 3"/><text x="${X(d) + 3}" y="${Hh - 8}">${new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</text>`).join('')}</g>
-      ${cfg.series.map(s => s.dots ? s.points.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${s.color}" stroke="#fbf9f4" stroke-width="1.5"/>`).join('') : `<path d="${path(s)}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`).join('')}
-      <line class="xh" y1="${m.t}" y2="${Hh - m.b}" stroke="#161616" stroke-width="1" visibility="hidden"/><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${Hh - m.t - m.b}" fill="transparent"/></svg>
+      <g class="axis">${ticks.map(t => `<text x="${m.l - 5}" y="${Y(t) + 4}" text-anchor="end">${t.toLocaleString('en-US', { maximumFractionDigits: 2 })}</text>`).join('')}${days.map(d => `<line x1="${X(d)}" x2="${X(d)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#2b4266" stroke-dasharray="2 3"/><text x="${X(d) + 3}" y="${Hh - 8}">${new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</text>`).join('')}</g>
+      ${cfg.series.map(s => s.dots ? s.points.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${s.color}" stroke="#13294A" stroke-width="1.5"/>`).join('') : `<path d="${path(s)}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`).join('')}
+      <line class="xh" y1="${m.t}" y2="${Hh - m.b}" stroke="#F4F6F9" stroke-width="1" visibility="hidden"/><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${Hh - m.t - m.b}" fill="transparent"/></svg>
       ${cfg.series.length > 1 ? `<div class="legend">${cfg.series.map(s => `<span><i style="background:${s.color};${s.dash ? 'background:repeating-linear-gradient(90deg,' + s.color + ' 0 5px,transparent 5px 8px)' : ''}${s.dots ? ';width:7px;height:7px;border-radius:50%' : ''}"></i>${esc(s.name)}</span>`).join('')}</div>` : ''}<div class="tip"></div>`;
     const svg = $('svg', el), tip = $('.tip', el), xh = $('.xh', el);
     svg.addEventListener('mousemove', e => {
@@ -495,25 +536,25 @@
     const drawSt = k => {
       const r = H.stations[k].reports.filter(x => x.est >= '1978-02-05T12' && x.est <= '1978-02-09T00');
       const P = (f) => r.filter(x => x[f] != null).map(x => [tEST(x.est), x[f]]);
-      lineChart($('#c1'), { title: 'Temperature', sub: 'Degrees Fahrenheit', unit: '°F', series: [{ name: 'Temperature', color: '#2a64a8', points: P('temp_f') }], dec: 0 });
-      lineChart($('#c2'), { title: 'Wind', sub: 'Miles per hour', unit: ' mph', yMin: 0, series: [{ name: 'Sustained wind', color: '#2a64a8', points: P('wind_mph') }, { name: 'Gust', color: '#b0582a', dots: true, points: P('gust_mph') }] });
-      lineChart($('#c3'), { title: 'Sea-level pressure', sub: 'Inches of mercury', unit: ' inHg', dec: 2, series: [{ name: 'Pressure', color: '#2a64a8', points: P('slp_inhg') }] });
-      lineChart($('#c4'), { title: 'Visibility', sub: 'Miles (snow and blowing snow drive it toward zero)', unit: ' mi', yMin: 0, dec: 1, series: [{ name: 'Visibility', color: '#2a64a8', points: P('vis_mi') }] });
+      lineChart($('#c1'), { title: 'Temperature', sub: 'Degrees Fahrenheit', unit: '°F', series: [{ name: 'Temperature', color: '#5B9BE0', points: P('temp_f') }], dec: 0 });
+      lineChart($('#c2'), { title: 'Wind', sub: 'Miles per hour', unit: ' mph', yMin: 0, series: [{ name: 'Sustained wind', color: '#5B9BE0', points: P('wind_mph') }, { name: 'Gust', color: '#D81E4A', dots: true, points: P('gust_mph') }] });
+      lineChart($('#c3'), { title: 'Sea-level pressure', sub: 'Inches of mercury', unit: ' inHg', dec: 2, series: [{ name: 'Pressure', color: '#5B9BE0', points: P('slp_inhg') }] });
+      lineChart($('#c4'), { title: 'Visibility', sub: 'Miles (snow and blowing snow drive it toward zero)', unit: ' mi', yMin: 0, dec: 1, series: [{ name: 'Visibility', color: '#5B9BE0', points: P('vis_mi') }] });
       $$('.wxsel [data-st]').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === k));
     };
     $$('.wxsel [data-st]').forEach(b => b.onclick = () => drawSt(b.dataset.st));
     drawSt(stations[0][0]);
     Object.values(T.stations).forEach((s, i) => {
       const pts = f => s.series.filter(x => x[f] != null).map(x => [tEST(x.t.replace(' ', 'T')), +x[f].toFixed(2)]);
-      lineChart($('#t' + (i + 1)), { title: s.name + ' tide gauge', sub: 'Feet above mean lower low water', unit: ' ft', dec: 1, series: [{ name: 'Observed', color: '#2a64a8', points: pts('observed_ft') }, { name: 'Predicted tide', color: '#b0582a', dash: true, points: pts('predicted_ft') }] });
+      lineChart($('#t' + (i + 1)), { title: s.name + ' tide gauge', sub: 'Feet above mean lower low water', unit: ' ft', dec: 1, series: [{ name: 'Observed', color: '#5B9BE0', points: pts('observed_ft') }, { name: 'Predicted tide', color: '#D81E4A', dash: true, points: pts('predicted_ft') }] });
     });
     const st = Object.values(D.stations).filter(s => s.storm_snow_in != null && s.storm_snow_in > 0).sort((a, b) => b.storm_snow_in - a.storm_snow_in);
     const max = st[0].storm_snow_in;
-    $('#sbar').innerHTML = `<h3>Snow, February 5–8 daily totals</h3><div class="sub">Inches; Rhode Island stations in blue, neighboring Massachusetts and Connecticut stations in gray</div>${st.map(s => `<div style="display:grid;grid-template-columns:150px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:3px 0"><span>${esc(s.name)}, ${s.state}</span><span style="height:12px;background:${s.state === 'RI' ? '#2a64a8' : '#a7a196'};width:${(s.storm_snow_in / max * 100).toFixed(1)}%;border-radius:0 4px 4px 0"></span><b style="text-align:right">${s.storm_snow_in}</b></div>`).join('')}<p class="note">Cooperative observers usually read their gauges in the morning, so a day’s total can include the previous afternoon.</p>`;
+    $('#sbar').innerHTML = `<h3>Snow, February 5–8 daily totals</h3><div class="sub">Inches; Rhode Island stations in blue, neighboring Massachusetts and Connecticut stations in gray</div>${st.map(s => `<div style="display:grid;grid-template-columns:150px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:3px 0"><span>${esc(s.name)}, ${s.state}</span><span style="height:12px;background:${s.state === 'RI' ? '#5B9BE0' : '#6b7a90'};width:${(s.storm_snow_in / max * 100).toFixed(1)}%;border-radius:0 4px 4px 0"></span><b style="text-align:right">${s.storm_snow_in}</b></div>`).join('')}<p class="note">Cooperative observers usually read their gauges in the morning, so a day’s total can include the previous afternoon.</p>`;
     const riSt = st.filter(s => s.state === 'RI'), fmax = 40, pct = v => (v / fmax * 100).toFixed(1) + '%';
     $('#fvo').innerHTML = `<h3>Forecast and observed snowfall, Rhode Island</h3><div class="sub">Inches. Rust: the 8–16 inch range in the Heavy Snow Warning issued around noon, February 6. Blue: storm totals measured at Rhode Island stations, February 5–8.</div>
-      <div style="display:grid;grid-template-columns:190px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:6px 0"><span><b>Forecast, noon Feb 6</b></span><span style="position:relative;height:14px"><span style="position:absolute;left:${pct(8)};width:${pct(8)};height:14px;background:#b0582a;border-radius:4px"></span></span><b style="text-align:right">8–16</b></div>
-      ${riSt.map(s => `<div style="display:grid;grid-template-columns:190px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:3px 0"><span>${esc(s.name)}${s.town ? ' (' + esc(s.town) + ')' : ''}</span><span style="height:12px;background:#2a64a8;width:${pct(s.storm_snow_in)};border-radius:0 4px 4px 0"></span><b style="text-align:right">${s.storm_snow_in}</b></div>`).join('')}
+      <div style="display:grid;grid-template-columns:190px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:6px 0"><span><b>Forecast, noon Feb 6</b></span><span style="position:relative;height:14px"><span style="position:absolute;left:${pct(8)};width:${pct(8)};height:14px;background:#B5123A;border-radius:4px"></span></span><b style="text-align:right">8–16</b></div>
+      ${riSt.map(s => `<div style="display:grid;grid-template-columns:190px 1fr 44px;gap:6px;align-items:center;font:12px var(--sans);margin:3px 0"><span>${esc(s.name)}${s.town ? ' (' + esc(s.town) + ')' : ''}</span><span style="height:12px;background:#5B9BE0;width:${pct(s.storm_snow_in)};border-radius:0 4px 4px 0"></span><b style="text-align:right">${s.storm_snow_in}</b></div>`).join('')}
       <p class="note">Forecast: NOAA Natural Disaster Survey Report 78-1. Observed: GHCN-Daily cooperative and airport records.</p>`;
     loadLeaflet().then(L => {
       if (!L) return;
@@ -521,7 +562,7 @@
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 15, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
       Object.values(D.stations).forEach(s => {
         const v = s.storm_snow_in;
-        L.circleMarker([s.lat, s.lon], { radius: v ? 4 + v / 3 : 4, color: '#161616', weight: 1, fillColor: v ? (s.state === 'RI' ? '#2a64a8' : '#a7a196') : '#fff', fillOpacity: .85 }).addTo(map)
+        L.circleMarker([s.lat, s.lon], { radius: v ? 4 + v / 3 : 4, color: '#0A1428', weight: 1, fillColor: v ? (s.state === 'RI' ? '#5B9BE0' : '#6b7a90') : '#fff', fillOpacity: .85 }).addTo(map)
           .bindTooltip(`${esc(s.name)}, ${s.state}: ${v != null ? v + ' in (Feb 5–8)' : 'no snowfall reported'}${s.max_depth_in != null ? '; greatest depth ' + s.max_depth_in + ' in' : ''}`);
       });
     });

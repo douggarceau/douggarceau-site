@@ -41,6 +41,14 @@
    "rx": "radio|audio|WPRO|WEAN|ham|amateur"
   },
   {
+   "slug": "documents",
+   "key": "documents",
+   "title": "Primary Documents",
+   "kicker": "Original records",
+   "type": "documents",
+   "rx": ""
+  },
+  {
    "slug": "newspapers",
    "key": "newspapers",
    "title": "Newspaper Archive",
@@ -187,24 +195,37 @@
  ],
  "groups": [
   [
-   "The storm",
+   "Start here",
    [
+    "",
     "the-blizzard",
-    "timeline",
-    "weather",
-    "coastal-flooding",
-    "interstate-95"
+    "timeline"
    ]
   ],
   [
-   "The evidence",
+   "Documents and sources",
+   [
+    "documents",
+    "sources-and-credits",
+    "government-records",
+    "newspapers",
+    "archive"
+   ]
+  ],
+  [
+   "Pictures and recordings",
    [
     "photographs",
     "television",
-    "radio",
-    "newspapers",
-    "government-records",
-    "archive"
+    "radio"
+   ]
+  ],
+  [
+   "The storm",
+   [
+    "weather",
+    "coastal-flooding",
+    "interstate-95"
    ]
   ],
   [
@@ -230,8 +251,7 @@
   [
    "The project",
    [
-    "research-journal",
-    "sources-and-credits"
+    "research-journal"
    ]
   ]
  ]
