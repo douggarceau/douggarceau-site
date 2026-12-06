@@ -11,7 +11,7 @@
  "agenda": [
   {
    "id": "Q-001",
-   "category": "Lost manufacturing techniques",
+   "category": "Lost manufacturing methods",
    "priority": 20,
    "status": "on hold",
    "question": "What composition and delivery system for Byzantine 'sea fire' (Greek fire) is consistent with every surviving primary description?",
@@ -20,7 +20,7 @@
   },
   {
    "id": "Q-002",
-   "category": "Lost medical knowledge",
+   "category": "Forgotten botanical knowledge",
    "priority": 20,
    "status": "on hold",
    "question": "Does Ferula drudeana match the ancient descriptions of silphium better than other living Ferula species?",
@@ -29,7 +29,7 @@
   },
   {
    "id": "Q-003",
-   "category": "Research infrastructure",
+   "category": "New categories identified by the AI",
    "priority": 3,
    "status": "queued",
    "question": "Can the evidence database support questions about when materials and techniques disappear from the record?",
@@ -38,7 +38,7 @@
   },
   {
    "id": "Q-004",
-   "category": "Historical accounts of communication with animals and plants",
+   "category": "Human communication with wild animals",
    "priority": 4,
    "status": "queued",
    "question": "Which historical accounts of humans communicating with wild animals to cooperate are corroborated by modern field studies, and which traditions have been lost?",
@@ -47,7 +47,7 @@
   },
   {
    "id": "Q-005",
-   "category": "Lost medical knowledge",
+   "category": "Undocumented historical medical knowledge",
    "priority": 5,
    "status": "queued",
    "question": "Which remedies in digitised medieval medical texts are the strongest untested candidates for laboratory antimicrobial testing?",
@@ -56,7 +56,7 @@
   },
   {
    "id": "Q-006",
-   "category": "Missing manuscripts and intellectual traditions",
+   "category": "Lost intellectual traditions and manuscripts",
    "priority": 6,
    "status": "queued",
    "question": "Which lost ancient works are cited most often by surviving authors, and where could copies still plausibly exist?",
@@ -65,7 +65,7 @@
   },
   {
    "id": "Q-007",
-   "category": "Lost mathematics and astronomy",
+   "category": "Forgotten astronomical methods",
    "priority": 7,
    "status": "queued",
    "question": "Is there documentary evidence connecting Hellenistic geared astronomical devices to later medieval geared calendars?",
@@ -74,8 +74,8 @@
   },
   {
    "id": "Q-008",
-   "category": "Pattern discovery integrity",
-   "priority": 8,
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 3,
    "status": "queued",
    "question": "Are the cross-script glyph silhouette matches in the Symbol Library more frequent than chance?",
    "why": "Visual similarity between simple signs is expected by chance; the existing matcher has no null model.",
@@ -83,7 +83,7 @@
   },
   {
    "id": "Q-009",
-   "category": "Lost memory and cognitive skills",
+   "category": "Forgotten mathematical methods",
    "priority": 9,
    "status": "queued",
    "question": "Can the hand-and-table arithmetic of South Indian accountants be reconstructed from Kanakkatikaram and its Malayalam versions?",
@@ -92,7 +92,7 @@
   },
   {
    "id": "Q-010",
-   "category": "Lost communication techniques",
+   "category": "Historical descriptions of unfamiliar communication methods",
    "priority": 10,
    "status": "queued",
    "question": "How old is covered-hand price signalling in South Asian markets, and was its finger code the same across regions?",
@@ -101,7 +101,7 @@
   },
   {
    "id": "Q-011",
-   "category": "Historical descriptions of unusual human capabilities",
+   "category": "Lost engineering techniques",
    "priority": 11,
    "status": "queued",
    "question": "What does the 1637 woodcut of pearl diving in Tiangong Kaiwu show, and how did Needham and Sun and Sun interpret the tin tube?",
@@ -110,7 +110,7 @@
   },
   {
    "id": "Q-012",
-   "category": "Missing manuscripts and intellectual traditions",
+   "category": "Lost intellectual traditions and manuscripts",
    "priority": 12,
    "status": "queued",
    "question": "How much of Tiangong Kaiwu's description of southern crafts repeats Song-dynasty sources such as Lingwai daida and Guihai yuheng zhi?",
@@ -119,7 +119,7 @@
   },
   {
    "id": "Q-013",
-   "category": "Historical accounts of communication with animals and plants",
+   "category": "Human communication with wild animals",
    "priority": 13,
    "status": "queued",
    "question": "Has anyone already argued that the vanished Moreton Bay dolphin partnership depended on a few individually known dolphins?",
@@ -128,7 +128,7 @@
   },
   {
    "id": "Q-014",
-   "category": "Historical accounts of communication with animals and plants",
+   "category": "Human communication with wild animals",
    "priority": 14,
    "status": "queued",
    "question": "How did Irrawaddy fishermen call dolphins to their cast nets in the 1870s, and has the signal or the partnership changed since?",
@@ -137,7 +137,7 @@
   },
   {
    "id": "Q-015",
-   "category": "Lost manufacturing techniques",
+   "category": "Forgotten botanical knowledge",
    "priority": 15,
    "status": "queued",
    "question": "Does Krasheninnikov (1755) describe a sugar forming on dried sweet grass from his own observation, or is the claim borrowed from Steller or from European practice?",
@@ -146,16 +146,16 @@
   },
   {
    "id": "Q-016",
-   "category": "Lost manufacturing techniques",
+   "category": "Forgotten botanical knowledge",
    "priority": 16,
    "status": "queued",
    "question": "Can cow parsnip leaf-stalks dried and bundled as described actually grow a sweet coating, and how much sugar do they contain?",
    "why": "If the stalks contain too little soluble sugar, the reported coating must be something else, and the sugar story can be rejected on physical grounds.",
-   "first_test": "Search food-chemistry literature for soluble sugar content of Heracleum sphondylium or H. maximum petioles, fresh and dried; if figures exist, compute whether drying could concentrate sugar to the surface."
+   "first_test": "Search food-chemistry literature for soluble sugar content of Heracleum sphondylium or H. maximum petioles, fresh and dried; if figures exist, compute whether drying could concentrate sugar to the surface. Desk study only: no preparation, tasting or consumption of the plant (cow parsnip sap can burn skin in sunlight)."
   },
   {
    "id": "Q-017",
-   "category": "Lost manufacturing techniques",
+   "category": "Forgotten botanical knowledge",
    "priority": 17,
    "status": "queued",
    "question": "Did the Kamchatkan way of preparing sweet grass spread to Alaska with Russian traders, as the Alaskan name for the plant suggests?",
@@ -164,7 +164,7 @@
   },
   {
    "id": "Q-018",
-   "category": "Lost engineering capabilities",
+   "category": "Lost engineering techniques",
    "priority": 18,
    "status": "queued",
    "question": "How do specialists (Cline 1937, Killick 2015) classify Park's 1797 Kamalia furnace, and is there a second eyewitness of a Manding smelt?",
@@ -173,7 +173,7 @@
   },
   {
    "id": "Q-019",
-   "category": "Lost engineering capabilities",
+   "category": "Lost engineering techniques",
    "priority": 19,
    "status": "queued",
    "question": "Once the resistance of the charcoal bed is included, how tall must a clay furnace be to smelt iron on its own draft, and does that match the heights of recorded West African furnaces?",
@@ -182,7 +182,7 @@
   },
   {
    "id": "Q-020",
-   "category": "Lost manufacturing techniques",
+   "category": "Lost manufacturing methods",
    "priority": 20,
    "status": "queued",
    "question": "What were the plant-ash fluxes used by West African smelters and smiths (corn-stalk lye, bark ash) for, and do they change how iron or gold behaves in the fire?",
@@ -193,7 +193,7 @@
  "investigations": [
   {
    "id": "INV-001",
-   "status": "closed",
+   "status": "Closed — investigation exhausted",
    "outcome": "no discovery",
    "division": "Pattern Discovery",
    "opened": "2026-12-05",
@@ -242,11 +242,18 @@
    "next_steps": [
     "Retire catalog co-tag ranking as a discovery method",
     "Q-008: apply the same null-model discipline to the glyph matcher"
+   ],
+   "sessions": [
+    {
+     "date": "2026-12-05",
+     "cycle": 1,
+     "work": "Investigated and concluded."
+    }
    ]
   },
   {
    "id": "INV-002",
-   "status": "closed",
+   "status": "Existing knowledge confirmed",
    "outcome": "baseline established",
    "division": "Lost Human Knowledge",
    "opened": "2026-12-05",
@@ -338,11 +345,18 @@
     "Q-001 Greek fire constraints",
     "Q-002 silphium trait scoring",
     "Q-003 rebuild dated material index"
+   ],
+   "sessions": [
+    {
+     "date": "2026-12-05",
+     "cycle": 1,
+     "work": "Investigated and concluded."
+    }
    ]
   },
   {
    "id": "INV-003",
-   "status": "closed",
+   "status": "Under investigation",
    "outcome": "corroborated practice, method not recovered; no discovery",
    "division": "Lost Human Knowledge",
    "opened": "2026-12-05",
@@ -429,11 +443,22 @@
     "Q-009: read Kanakkatikaram scholarship and editions; reconstruct its tables and test whether hand place-keeping plus tables suffices for typical Calicut trade sums",
     "Q-010: trace covered-hand price signalling in South Asian markets through earlier travellers' accounts",
     "Check Varthema (1510) and Pyrard (1610) on Calicut for further descriptions of reckoning"
+   ],
+   "operator_review": {
+    "date": "2026-12-06",
+    "notes": "Do not close on the strength of a second account confirming finger use. Retrieve the original Ma Huan and Duarte Barbosa passages with direct links, edition details and page numbers; check the original Chinese terminology and translation accuracy; read further Portuguese accounts; study South Indian commercial arithmetic, traditional mathematical instruction (Kanakkatikaram) and merchant accounting; establish whether finger representation supported multiplication, division and fractions; attempt a historically plausible reconstruction of the method and test whether it matches the descriptions. Goal: recover the forgotten computational technique, not merely confirm finger use."
+   },
+   "sessions": [
+    {
+     "date": "2026-12-05",
+     "cycle": 2,
+     "work": "Opened and first investigated."
+    }
    ]
   },
   {
    "id": "INV-004",
-   "status": "closed",
+   "status": "Under investigation",
    "outcome": "tube rejected as an air supply at working depth; depth figure judged exaggerated; true purpose of the tube unknown; no discovery",
    "division": "Lost Human Knowledge",
    "opened": "2026-12-05",
@@ -532,11 +557,22 @@
     "Q-011: read Needham SCC 4.3 pp. 668-669, Sun and Sun 1966, and the 1637 pearl-diving woodcut",
     "Q-012: measure how much of Tiangong Kaiwu's southern-craft text repeats Song-dynasty sources",
     "Search Qing gazetteers of Lianzhou for later descriptions of diving equipment"
+   ],
+   "operator_review": {
+    "date": "2026-12-06",
+    "notes": "Preserve the physics calculations. Continue on the purpose of the tin tube: original Chinese wording, the 1637 illustration, alternative translations, earlier descriptions of pearl diving, comparable equipment elsewhere, and functions other than supplying surface air. Keep the physically impossible reading separate from the unresolved purpose; disproving one reading does not explain the object. Propose no human diving experiments."
+   },
+   "sessions": [
+    {
+     "date": "2026-12-05",
+     "cycle": 3,
+     "work": "Opened and first investigated."
+    }
    ]
   },
   {
    "id": "INV-005",
-   "status": "closed",
+   "status": "Under investigation",
    "outcome": "practice corroborated by two first-hand witnesses; dependence on a few known dolphins supported as a pattern but not measurable; already documented in the literature; no discovery",
    "division": "Lost Human Knowledge",
    "opened": "2026-12-05",
@@ -630,11 +666,22 @@
     "Q-013: read Neil 2002 and Fairholme 1857 for prior discussion of individually known dolphins",
     "Q-014: find and read Anderson 1878 on Irrawaddy dolphin fishing and compare with modern Myanmar reports",
     "Q-004: continue the register of historical human-animal cooperation accounts, with this case classified as corroborated and lost"
+   ],
+   "operator_review": {
+    "date": "2026-12-06",
+    "notes": "Elevated to a major research programme on historical human–animal communication. Cover Aboriginal Australian dolphin partnerships, historical Irrawaddy (Myanmar) dolphin fishing, Brazilian cooperative fishing, Greek and Roman descriptions, cooperation with wild birds and other documented partnerships; learned signals, individually recognised animals, transmission across generations, traditions that have disappeared and whether they are recoverable. Distinguish conditioning, learned signalling, cooperation and extraordinary claims. Prioritise overlooked accounts not yet in modern reviews; do not merely summarise animal-behaviour research."
+   },
+   "sessions": [
+    {
+     "date": "2026-12-05",
+     "cycle": 4,
+     "work": "Opened and first investigated."
+    }
    ]
   },
   {
    "id": "INV-006",
-   "status": "closed",
+   "status": "Awaiting primary evidence",
    "outcome": "sweet grass as a carefully handled, dried winter food of the Kamchadales corroborated by an eyewitness; turning it into spirit under Crown sale corroborated; the claim that a sugar forms on the dried stalks not confirmed by the eyewitness read and its origin still untraced; no discovery",
    "division": "Lost Human Knowledge",
    "opened": "2026-12-05",
@@ -726,11 +773,22 @@
     "Read Krasheninnikov Part 2 ch. 5 (sweet grass) and Part 4 ch. 6 (invention of grass spirit)",
     "Search food-chemistry and ethnobotany literature for sugar content of Heracleum stalks and any test of the dried-bundle method",
     "Find the original Cook-voyage passage on Kamchatka cookery"
+   ],
+   "operator_review": {
+    "date": "2026-12-06",
+    "notes": "Trace the original source of the reported sugar. Retrieve the original Russian botanical and ethnographic passages (Steller, Krasheninnikov and others); determine which plant species the authors actually described, whether later writers copied earlier ones, whether translation introduced errors, whether the substance was ever chemically analysed, whether related accounts exist elsewhere, and whether the knowledge vanished or is still practised. Recommend no consumption or preparation of potentially toxic plants."
+   },
+   "sessions": [
+    {
+     "date": "2026-12-05",
+     "cycle": 5,
+     "work": "Opened and first investigated."
+    }
    ]
   },
   {
    "id": "INV-007",
-   "status": "closed",
+   "status": "Corroborated historical practice",
    "outcome": "Park's 1797 Kamalia furnace read in the original: bellows were used only to light it, after which the fire ran for days on air drawn through 21 clay tubes that were opened, shut and finally pulled out; this matches the tall natural-draft furnaces archaeologists know from West Africa, and a draft calculation shows a hot 10-ft tower can pull in more than enough air; moderate confidence it was a self-drawing furnace; the description has been in print since 1799; no discovery",
    "division": "Lost Human Knowledge",
    "opened": "2026-12-06",
@@ -818,13 +876,20 @@
     "Read Killick 2015 on the invention of natural-draft furnaces",
     "Add charcoal-bed resistance to the draft model",
     "Look for French colonial-era descriptions of Malinke smelting near Kangaba and Kamalia"
+   ],
+   "sessions": [
+    {
+     "date": "2026-12-06",
+     "cycle": 6,
+     "work": "Opened and first investigated."
+    }
    ]
   }
  ],
  "lost_knowledge": [
   {
    "name": "Roman marine and hot-mixed concrete",
-   "category": "Lost engineering capabilities",
+   "category": "Lost engineering techniques",
    "period": "Roman Republic and Empire",
    "status": "substantially explained",
    "summary": "Lime clasts once dismissed as poor mixing appear to come from hot mixing with quicklime and supply calcium that can fill cracks.",
@@ -832,7 +897,7 @@
   },
   {
    "name": "Greek fire (sea fire)",
-   "category": "Lost manufacturing techniques",
+   "category": "Lost manufacturing methods",
    "period": "Byzantine Empire, 7th–14th century",
    "status": "unrecovered",
    "summary": "Composition and siphon system were state secrets; most scholars favour a petroleum-based mixture, but no reconstruction matches all accounts.",
@@ -840,7 +905,7 @@
   },
   {
    "name": "Wootz / Damascus crucible steel",
-   "category": "Lost manufacturing techniques",
+   "category": "Lost manufacturing methods",
    "period": "South India and Near East, lost by the 18th century",
    "status": "partly explained",
    "summary": "Nanostructures identified; loss linked to depletion of ores with specific trace impurities. Full historical process not confirmed.",
@@ -848,7 +913,7 @@
   },
   {
    "name": "Silphium",
-   "category": "Lost medical knowledge",
+   "category": "Forgotten botanical knowledge",
    "period": "Cyrenaica, lost by the 1st century CE",
    "status": "disputed",
    "summary": "Ferula drudeana in Turkey proposed as the plant; critics note silphium grew in North Africa.",
@@ -856,7 +921,7 @@
   },
   {
    "name": "Polynesian non-instrument wayfinding",
-   "category": "Lost navigation techniques",
+   "category": "Historical navigation without instruments",
    "period": "Lost in Hawaiʻi; kept alive in Micronesia",
    "status": "revived",
    "summary": "Revived through the 1976 Hōkūleʻa voyage, navigated by Micronesian master Mau Piailug.",
@@ -864,7 +929,7 @@
   },
   {
    "name": "Dichroic glass (Lycurgus cup)",
-   "category": "Lost manufacturing techniques",
+   "category": "Lost manufacturing methods",
    "period": "Roman, 4th century CE",
    "status": "mechanism explained",
    "summary": "Gold and silver nanoparticles cause the colour change; how Roman makers controlled it is still unclear.",
@@ -872,7 +937,7 @@
   },
   {
    "name": "Bald's eyesalve",
-   "category": "Lost medical knowledge",
+   "category": "Undocumented historical medical knowledge",
    "period": "Anglo-Saxon England, 10th century",
    "status": "recovered and tested",
    "summary": "Reconstructed recipe killed MRSA and S. aureus biofilms in laboratory models; the nine-day standing period mattered.",
@@ -880,7 +945,7 @@
   },
   {
    "name": "Human–honeyguide signalling",
-   "category": "Historical accounts of communication with animals and plants",
+   "category": "Human communication with wild animals",
    "period": "Living tradition in Africa",
    "status": "corroborated",
    "summary": "Experiments confirm wild honeyguides respond to specialised human calls, and prefer local calls.",
@@ -888,7 +953,7 @@
   },
   {
    "name": "Egyptian blue pigment",
-   "category": "Lost manufacturing techniques",
+   "category": "Lost manufacturing methods",
    "period": "Egypt to Rome; forgotten after the Roman era",
    "status": "recovered",
    "summary": "Recreated in 12 recipes in 2025; direct archaeological evidence of production is missing for much of its history.",
@@ -896,7 +961,7 @@
   },
   {
    "name": "Malabar hand reckoning of merchants and accountants",
-   "category": "Lost memory and cognitive skills",
+   "category": "Forgotten mathematical methods",
    "period": "Malabar coast, India, 15th–16th century",
    "status": "corroborated, method unrecovered",
    "summary": "Ma Huan (1433) says Calicut traders reckoned on hands and feet without an abacus and without error; Barbosa (c. 1516) says Chetty accountants did all accounts on their fingers. Neither records the procedure.",
@@ -904,7 +969,7 @@
   },
   {
    "name": "Hepu pearl divers' tin breathing tube",
-   "category": "Historical descriptions of unusual human capabilities",
+   "category": "Lost engineering techniques",
    "period": "South China (Guangdong), described 1637",
    "status": "description physically impossible as stated; real use unknown",
    "summary": "Tiangong Kaiwu says divers breathed through a curved tin tube at 400-500 chi. Physics rules out breathing through a surface pipe below about 1.5 m, and the 1178 Lingwai daida describes the same pearl beds as under about 32 m deep with no tube.",
@@ -912,7 +977,7 @@
   },
   {
    "name": "Moreton Bay Aboriginal-dolphin cooperative fishing",
-   "category": "Historical accounts of communication with animals and plants",
+   "category": "Human communication with wild animals",
    "period": "South-east Queensland, Australia, described c. 1840s-1900; no longer practised",
    "status": "corroborated; practice lost",
    "summary": "Eyewitnesses describe men beating the water with spears to call wild dolphins, which drove tailor and mullet to the beach and were handed fish in return; both single out one old, recognisable leader dolphin. The same structure survives in southern Brazil and Myanmar.",
@@ -920,7 +985,7 @@
   },
   {
    "name": "Kamchatka 'sweet grass' (cow parsnip) as dried winter food and reported sugar",
-   "category": "Lost manufacturing techniques",
+   "category": "Forgotten botanical knowledge",
    "period": "Kamchatka, far eastern Russia, described 1750s-1780s; displaced by distilling under Russian rule",
    "status": "food use corroborated; sugar claim unconfirmed",
    "summary": "Kamchadale women split sweet grass stalks, scraped out the pith with a shell and dried them for winter, wearing gloves because the rind's juice blisters the skin. A later handbook says a sugar-like coating forms on bundled dried stalks, but the eyewitness read does not mention it. The plant became mainly a source of government-sold spirit.",
@@ -928,7 +993,7 @@
   },
   {
    "name": "Self-drawing (natural-draft) iron smelting at Kamalia, Manding",
-   "category": "Lost engineering capabilities",
+   "category": "Lost engineering techniques",
    "period": "Manding (Mali), West Africa, described 1797; natural-draft furnaces in West Africa from about the 8th century AD until local smelting ended in the 20th century",
    "status": "described by an eyewitness; natural-draft operation probable; operating skill lost",
    "summary": "Park watched a three-day smelt in a 10-ft clay tower with 21 clay tubes at its base: goatskin bellows only lit it, and the fire was then run by opening, shutting and withdrawing tubes. This matches West Africa's tall natural-draft furnaces, and a draft calculation shows the tower could draw enough air on its own. Local smelting, and the skill of running these furnaces, ended in the 20th century.",
@@ -1009,6 +1074,56 @@
    ],
    "summary": "INV-007 closed: Park's Kamalia furnace was lit with bellows and then run for days by opening and withdrawing 21 clay tubes, consistent with a natural-draft furnace; the draft calculation shows a hot 10-ft tower can draw 2.4-15 times the air a bellows-blown smelt uses (upper bound). Moderate confidence; not new; no discovery.",
    "plain": "Today the lab read how iron was made in a West African town in 1797, as written down by an explorer who watched it. The smelters used bellows only to start the fire and then let a ten-foot clay tower pull in its own air for three days, steering the fire by opening and closing clay pipes. A simple calculation shows a hot tower that tall can draw plenty of air without pumping, and archaeologists know such furnaces from across West Africa until smelting stopped last century. The account is old and well known, so this is not a discovery, and next the lab will check what specialists have written about this furnace. Discoveries so far: none."
+  }
+ ],
+ "categories": [
+  "Exceptional historical memory techniques",
+  "Forgotten mathematical methods",
+  "Unusual sensory abilities",
+  "Historical navigation without instruments",
+  "Human communication with wild animals",
+  "Historical descriptions of unfamiliar communication methods",
+  "Forgotten botanical knowledge",
+  "Lost engineering techniques",
+  "Lost manufacturing methods",
+  "Undocumented historical medical knowledge",
+  "Forgotten astronomical methods",
+  "Historical accounts of unusual cognitive capabilities",
+  "Knowledge preserved in oral traditions",
+  "Knowledge encoded in symbols and artwork",
+  "Lost methods of transmitting information",
+  "Historical accounts of unexplained phenomena",
+  "Forgotten methods of understanding environmental changes",
+  "Historical techniques for learning and teaching",
+  "Lost intellectual traditions and manuscripts",
+  "New categories identified by the AI"
+ ],
+ "statuses": [
+  "New observation",
+  "Under investigation",
+  "Awaiting primary evidence",
+  "Awaiting translation",
+  "Awaiting computational analysis",
+  "Awaiting experimental validation",
+  "Corroborated historical practice",
+  "Existing knowledge confirmed",
+  "Novel candidate",
+  "Rejected hypothesis",
+  "Independently validated discovery",
+  "Closed — investigation exhausted"
+ ],
+ "programmes": [
+  {
+   "name": "Human communication with wild animals",
+   "lead": "INV-005",
+   "status": "major research programme",
+   "since": "2026-12-06"
+  },
+  {
+   "name": "Cross-checking symbols across scripts and artwork",
+   "lead": "Q-008",
+   "status": "standing programme",
+   "since": "2026-12-06"
   }
  ]
 }

@@ -186,6 +186,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <section id="activity" data-title="Research Activity and System Health">
 <h2>Research Activity and System Health</h2>
 <div class="stats" id="hstats"></div>
+<h3>Every research session and how it started</h3><table id="hruns"></table>
 <h3>Research cycles</h3><table id="hcycles"></table>
 <h3>Automated systems</h3><table id="hsys"></table>
 <p class="note">Run history: <a href="https://github.com/douggarceau/douggarceau-site/actions/workflows/archaeology-ingest.yml">data pipeline runs on GitHub Actions</a>.</p>
@@ -198,7 +199,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US');
 const yr=y=>y<0?fmt(-y)+' BCE':fmt(y)+' CE';
-const stCls=s=>/valid|supported|recovered|revived|corroborated|explained|closed|exceeds/i.test(s)&&!/partly|un|not|rejected/i.test(s)?'s-good':/reject|unrecovered|no discovery/i.test(s)?'s-bad':/partly|disputed|queued|open|active/i.test(s)?'s-mid':'s-neu';
+const stCls=s=>/^(Independently validated discovery|Corroborated historical practice|Novel candidate)$/.test(s)?'s-good':/^(Rejected hypothesis)$/.test(s)?'s-bad':/^(Under investigation|New observation|Awaiting)/.test(s)?'s-mid':/^(Existing knowledge confirmed|Closed)/.test(s)?'s-neu':(s=>/valid|supported|recovered|revived|corroborated|explained|closed|exceeds/i.test(s)&&!/partly|un|not|rejected/i.test(s)?'s-good':/reject|unrecovered|no discovery/i.test(s)?'s-bad':/partly|disputed|queued|open|active/i.test(s)?'s-mid':'s-neu')(s);
 const badge=s=>`<span class="st ${stCls(s)}">${esc(s)}</span>`;
 const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||u)}</a>`:esc(t);
 
@@ -209,7 +210,7 @@ function route(){let id=location.hash.slice(1);if(id==='symbols-lab')id='symbols
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});$('navsel').onchange=e=>location.hash=e.target.value;route();
 
 const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
-Promise.all([getJ('data/bulk.json'),getJ('data/leads.json'),getJ('data/lead_tests.json'),getJ('research/state.json'),getJ('data/health.json').catch(()=>null)]).then(([bulk,leads,tests,state,health])=>{
+Promise.all([getJ('data/bulk.json'),getJ('data/leads.json'),getJ('data/lead_tests.json'),getJ('research/state.json'),getJ('data/health.json').catch(()=>null),getJ('research/runs.json').catch(()=>({runs:[]}))]).then(([bulk,leads,tests,state,health,runs])=>{
 const R=window.R=bulk.records.map(r=>({...r,s:/^-?\d+$/.test(r.start)?+r.start:null,e:/^-?\d+$/.test(r.end)?+r.end:null}));
 const dated=R.filter(r=>r.s!==null);
 const cultures=new Set(R.map(r=>r.culture).filter(Boolean)),regions=new Set(R.map(r=>r.region).filter(Boolean));
@@ -227,24 +228,23 @@ const listEv=i=>(i.primary_evidence&&i.primary_evidence.length)?'<ul>'+i.primary
 const prior=i=>i.prior_work||((i.novelty&&i.novelty.verdict?i.novelty.verdict+'. ':'')+(i.novelty?i.novelty.notes:''));
 const nxt=i=>i.next||(i.next_steps||[]).join('; ');
 const sixHTML=i=>`<div class="six">
-<div><h4>What is the AI investigating?</h4><p style="font:700 23px/1.3 var(--hd)">${esc(i.title)}</p><p class="note">${esc(i.id)} · ${esc(i.division)} · ${esc(i.updated||i.opened)} · ${badge(i.outcome||i.status)}</p></div>
+<div><h4>What is the AI investigating?</h4><p style="font:700 23px/1.3 var(--hd)">${esc(i.title)}</p><p class="note">${esc(i.id)} · ${esc(i.division)} · ${esc(i.updated||i.opened)} · ${badge(i.status)}</p>${i.outcome?`<p class="note">${esc(i.outcome)}</p>`:''}</div>
 <div><h4>Why is it investigating this?</h4><p>${esc(i.why)}</p></div>
 <div><h4>${(i.primary_evidence&&i.primary_evidence.length)?'What original historical evidence has it found?':'What sources did it use? (no original documents in this one)'}</h4>${listEv(i)}</div>
 <div><h4>What does it think the evidence means?</h4><p>${esc(i.interpretation||i.findings)}</p></div>
 <div><h4>Has anyone discovered this before?</h4><p>${esc(prior(i))}</p></div>
 <div><h4>What is it investigating next?</h4><p>${esc(nxt(i))}</p></div>
-${i.plain?`<div><h4>In short</h4><p>${esc(i.plain)}</p></div>`:''}</div>`;
-$('scientist').innerHTML=`<div class="kick" style="margin-bottom:8px">Latest investigation by the AI scientist</div>`+(cur?sixHTML(cur):'No investigations yet.')+`<p class="note">The AI chooses its own topics and runs on its own every night. Last research session: ${esc(last?last.date:'—')} (session ${last?last.n:0}).</p>`;
-$('earlier').innerHTML=invs.slice(0,-1).reverse().map(i=>`<details><summary>${esc(i.title)} <span class="note">· ${esc(i.updated||i.opened)}</span> ${badge(i.outcome||i.status)}</summary><div style="margin-top:10px">${sixHTML(i)}</div></details>`).join('')||'<p class="note">None yet.</p>';
+${i.plain?`<div><h4>In short</h4><p>${esc(i.plain)}</p></div>`:''}${i.operator_review?`<div><h4>Operator review (${esc(i.operator_review.date)})</h4><p class="note" style="font-size:16px">${esc(i.operator_review.notes)}</p></div>`:''}${(i.sessions||[]).length?`<div><h4>Research sessions on this question</h4><ul>${i.sessions.map(x=>`<li class="note" style="font-size:16px">${esc(x.date)}${x.cycle?' · session '+x.cycle:''}: ${esc(x.work)}</li>`).join('')}</ul></div>`:''}</div>`;
+$('scientist').innerHTML=`<div class="kick" style="margin-bottom:8px">Latest investigation by the AI scientist</div>`+(cur?sixHTML(cur):'No investigations yet.')+`<p class="note">The AI chooses its own topics and runs on its own every night. Last research session: ${esc(last?last.date:'—')} (session ${last?last.n:0}${runs.runs.length?', '+(runs.runs[runs.runs.length-1].trigger==='scheduled'?'started automatically by the nightly timer':'started manually by the operator'):''}). Automatic sessions so far: ${runs.runs.filter(r=>r.trigger==='scheduled').length}. <a href="#activity">See every session</a>.</p>`;
+$('earlier').innerHTML=invs.slice(0,-1).reverse().map(i=>`<details><summary>${esc(i.title)} <span class="note">· ${esc(i.updated||i.opened)}</span> ${badge(i.status)}</summary><div style="margin-top:10px">${sixHTML(i)}</div></details>`).join('')||'<p class="note">None yet.</p>';
 
 // dashboard
 $('kpis').innerHTML=[[fmt(R.length),'evidence records'],[fmt(cultures.size),'catalogued cultures'],[fmt(regions.size),'catalogued regions'],[fmt(dated.length),'dated records'],[yr(minY),'earliest catalogued date'],[fmt(state.cycles.length),'research cycles'],[fmt(state.investigations.length),'investigations'],[fmt(hyps.length),'hypotheses tested'],[fmt(rejected),'hypotheses rejected'],[fmt(state.agenda.length),'open research questions'],[fmt(state.lost_knowledge.length),'lost-knowledge cases'],[fmt(leads.candidate_count),'inherited leads tested'],[fmt(state.discoveries.length),'validated discoveries']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-$('todaytxt').innerHTML=last?`<p style="margin:6px 0 4px;font-size:19px">${esc(last.plain||last.summary)}</p><p class="note" style="margin:0">Updated ${esc(last.date)} · cycle ${last.n}. The lab runs by itself every night.</p>`:'Nothing yet.';
 $('lastcycle').innerHTML=last?`<p class="mono">Cycle ${last.n} · ${esc(last.date)}</p><p>${esc(last.summary)}</p><ul>${last.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'No cycles recorded.';
-$('dashinv').innerHTML='<table>'+state.investigations.slice().reverse().map(i=>`<tr><td class="mono">${esc(i.id)}</td><td>${esc(i.title)}<br><span class="note">${esc(i.division)}</span></td><td>${badge(i.outcome||i.status)}</td></tr>`).join('')+'</table>';
+$('dashinv').innerHTML='<table>'+state.investigations.slice().reverse().map(i=>`<tr><td class="mono">${esc(i.id)}</td><td>${esc(i.title)}<br><span class="note">${esc(i.division)}</span></td><td>${badge(i.status)}</td></tr>`).join('')+'</table>';
 
 // lost knowledge
-const cats=['Lost manufacturing techniques','Lost engineering capabilities','Lost scientific knowledge','Lost mathematics and astronomy','Lost medical knowledge','Lost navigation techniques','Lost memory and cognitive skills','Lost communication techniques','Historical accounts of communication with animals and plants','Historical descriptions of unusual human capabilities','Missing manuscripts and intellectual traditions','Unexplained historical phenomena','Undocumented or overlooked cultural knowledge'];
+const cats=state.categories||['Lost manufacturing techniques','Lost engineering capabilities','Lost scientific knowledge','Lost mathematics and astronomy','Lost medical knowledge','Lost navigation techniques','Lost memory and cognitive skills','Lost communication techniques','Historical accounts of communication with animals and plants','Historical descriptions of unusual human capabilities','Missing manuscripts and intellectual traditions','Unexplained historical phenomena','Undocumented or overlooked cultural knowledge'];
 $('lkcats').innerHTML='<tr><th>Category</th><th>Register cases</th><th>Open questions</th></tr>'+cats.map(c=>{const n=state.lost_knowledge.filter(x=>x.category===c).length,q=state.agenda.filter(x=>x.category===c).length;return`<tr><td>${esc(c)}</td><td class="mono">${n}</td><td class="mono">${q}</td></tr>`}).join('');
 $('lkreg').innerHTML='<tr><th>Case</th><th>Category · period</th><th>Status</th><th>What is known</th></tr>'+state.lost_knowledge.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.category)}<br><span class="note">${esc(x.period)}</span></td><td>${badge(x.status)}</td><td>${esc(x.summary)} ${link(x.url,'Source')}</td></tr>`).join('');
 
@@ -294,6 +294,7 @@ $('sdata').innerHTML='<tr><th>File</th><th>Contents</th><th>Origin</th></tr>'+[[
 // activity
 $('hstats').innerHTML=[[last?last.date:'—','last research cycle'],[health?health.generated_at.slice(0,10):'—','last data pipeline run'],[fmt(R.length),'records loaded'],[fmt(state.cycles.length),'cycles completed']].map(([b,s])=>`<div class="stat"><b style="font-size:20px">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 $('hcycles').innerHTML='<tr><th>Cycle</th><th>Date</th><th>Actions</th></tr>'+state.cycles.slice().reverse().map(c=>`<tr><td class="mono">${c.n}</td><td class="mono">${esc(c.date)}</td><td><ul style="margin:0;padding-left:18px">${c.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></td></tr>`).join('');
+$('hruns').innerHTML='<tr><th>Session</th><th>How it started</th><th>Started (UTC)</th><th>Finished (UTC)</th><th>Model</th><th>Status</th></tr>'+runs.runs.slice().reverse().map(r=>`<tr><td class="mono">${esc(r.cycle)} ${link(r.session,'log')}</td><td>${badge(r.trigger)}<br><span class="note">${esc(r.detail||'')}</span></td><td class="mono">${esc(r.started)}</td><td class="mono">${esc(r.finished)}</td><td class="mono">${esc(r.model)}</td><td>${esc(r.status)}</td></tr>`).join('');
 $('hsys').innerHTML='<tr><th>System</th><th>Schedule</th><th>Last recorded</th></tr>'+[['Research agent (scheduled Claude session following the protocol)','Daily',last?last.date:'—'],['Data pipeline: corpus import, lead generation, null-model tests, health file (GitHub Actions)','Daily 10:15 UTC',health?health.generated_at:'—'],['Website hosting (GitHub Pages from main)','On every commit','—']].map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="mono">${esc(c)}</td></tr>`).join('');
 }).catch(err=>{$('kpis').innerHTML=`<div class="stat"><b>—</b><span>Data could not be loaded: ${esc(err.message)}</span></div>`});
 

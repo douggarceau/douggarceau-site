@@ -1,0 +1,71 @@
+{
+ "note": "Every research session, with how it was started. 'scheduled' = started by the nightly timer with nobody involved; 'manual' = started by the operator. Session links open the Claude session that did the work (owner access only).",
+ "runs": [
+  {
+   "cycle": 1,
+   "trigger": "manual",
+   "detail": "Done interactively while building the lab",
+   "started": "2026-12-05T13:00:00Z",
+   "finished": "2026-12-05T13:39:00Z",
+   "model": "claude-opus-5-5",
+   "session": "https://claude.ai/code/session_01Rvhfw5rw1uUJnVzaGkWmP2",
+   "status": "completed",
+   "commit": "3990b35"
+  },
+  {
+   "cycle": 2,
+   "trigger": "manual",
+   "detail": "Operator started the scheduled task early",
+   "started": "2026-12-05T14:42:13Z",
+   "finished": "2026-12-05T14:55:55Z",
+   "model": "claude-opus-5-5",
+   "session": "https://claude.ai/code/session_01Rvhfw8VjPnJNixc5hhCR2w",
+   "status": "completed",
+   "commit": "7a8ac97"
+  },
+  {
+   "cycle": 3,
+   "trigger": "manual",
+   "detail": "Operator started the scheduled task early",
+   "started": "2026-12-05T15:11:21Z",
+   "finished": "2026-12-05T15:24:36Z",
+   "model": "claude-opus-5-5",
+   "session": "https://claude.ai/code/session_01Rvhfw6ZwbHJCMSUFzt1Fqy",
+   "status": "completed",
+   "commit": "c07c342"
+  },
+  {
+   "cycle": 4,
+   "trigger": "manual",
+   "detail": "Operator started the scheduled task early",
+   "started": "2026-12-05T22:38:48Z",
+   "finished": "2026-12-05T22:49:59Z",
+   "model": "claude-opus-5-5",
+   "session": "https://claude.ai/code/session_01Rvhfw67SA5bSRjciLbKoWx",
+   "status": "completed",
+   "commit": "1f74fed"
+  },
+  {
+   "cycle": 5,
+   "trigger": "scheduled",
+   "detail": "Nightly timer, 9:19 PM Eastern; nobody started it",
+   "started": "2026-12-06T02:19:00Z",
+   "finished": "2026-12-06T02:31:52Z",
+   "model": "claude-opus-5-5",
+   "session": "https://claude.ai/code/session_01Rvhfw7j25BNkmRpBZztgBg",
+   "status": "completed",
+   "commit": "64d0c81"
+  },
+  {
+   "cycle": 6,
+   "trigger": "manual",
+   "detail": "Operator started the scheduled task early",
+   "started": "2026-12-06T09:35:33Z",
+   "finished": "2026-12-06T09:50:08Z",
+   "model": "claude-opus-5-5",
+   "session": "https://claude.ai/code/session_01Rvhfw5VFHynpN8MGgRCsqu",
+   "status": "completed",
+   "commit": "aefc9e5"
+  }
+ ]
+}

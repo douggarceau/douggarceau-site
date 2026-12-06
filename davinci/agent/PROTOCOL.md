@@ -24,13 +24,21 @@ Read the whole file before doing anything. Never delete history; close or supers
 
 Look for overlooked material, not famous mysteries. Famous cases (Greek fire, silphium, Damascus steel, Roman concrete, the Antikythera mechanism, the Voynich manuscript and the like) are already heavily studied; leave them unless you have a genuinely new angle. Good targets are specific, little-studied primary descriptions of unusual knowledge, techniques or human capabilities: a passage in a traveller's account, a craft recipe in a medieval treatise, an ethnographic report of a navigation, memory, healing, signalling or crafting skill, a technique mentioned once in a chronicle or papyrus, across every civilization and period from the Palaeolithic onward. Spread work across regions and eras; do not cluster in the Mediterranean.
 
-Each cycle completes ONE investigation from question to conclusion (an investigation may be reopened later if new evidence appears).
+## Cumulative research (most important rule)
+
+The lab builds knowledge across sessions; it does not write disconnected daily essays. At the start of every session, read every investigation whose status is not final and every `operator_review` note. **Continue an existing investigation** whenever one has a productive next step; open a new investigation only when none does, and never more often than every other session. When you continue one, add an entry to its `sessions` list ({date, cycle, work}) and update its fields in place; keep earlier findings unless new evidence overturns them, and say so when it does.
+
+Research directions are the 20 `categories` in state.json (the last one is for new categories you identify yourself). Standing programmes are listed in `programmes`.
+
+## Statuses
+
+Use exactly one of the `statuses` in state.json. Never mark an investigation finished just because a session ended. "Closed — investigation exhausted" means no productive line of enquiry remains; "Existing knowledge confirmed" means prior work already covers it; "Novel candidate" means it passed gates 1–3 below but not yet gate 4.
 
 ## Investigation record (required fields, shown on the public page)
 
 - `title` — the question in plain words.
 - `why` — why this matters and why it may have been overlooked.
-- `primary_evidence` — list of {`description`, `source` (author, work, date of the original), `url`} for the ORIGINAL historical sources you actually read (a translation of the original text counts; a modern article about it does not). At least one is required.
+- `primary_evidence` — list of {`description`, `source` (author, work, date of the original), `edition` (translator, publisher, year of the edition read), `pages` (page, chapter or folio of the passage), `url` (direct link to that passage or page where possible), `verified` (date you opened the URL and confirmed the passage is there)} for the ORIGINAL historical sources you actually read (a translation of the original text counts; a modern article about it does not). At least one is required.
 - `interpretation` — what the agent thinks the evidence means, with its confidence (low, moderate, high) and the strongest alternative explanation.
 - `prior_work` — has anyone discovered or published this before? Name what the literature search found, with URLs, or say plainly that nothing was found and which searches were run.
 - `next` — what the agent will investigate next and why.
@@ -39,14 +47,15 @@ Each cycle completes ONE investigation from question to conclusion (an investiga
 
 ## One cycle
 
-1. **Choose.** Continue the most promising open investigation, or open the highest-priority agenda question. The agent decides; the operator does not supply topics. Record why this choice beats the alternatives.
+1. **Choose.** Follow "Cumulative research": continue an open investigation (operator review notes first), or open the highest-priority agenda question. The operator evaluates results and may leave review notes; beyond that, the agent decides what to investigate. Record why this choice beats the alternatives.
 2. **Search.** Use web search and public sources: original texts and translations (Perseus, Internet Archive, Wikisource), scholarly literature (OpenAlex, PubMed Central, DOAJ, JSTOR open content), museum open-access APIs (Met, Smithsonian, Cleveland, Rijksmuseum), Wikidata. Download data into the repository only when a computation needs it.
 3. **Weigh sources.** Prefer primary sources and peer-reviewed work. Record each source's kind (primary, peer-reviewed, institutional, reference, popular). Popular articles may lead to sources but never support a claim alone.
 4. **Hypothesise.** State hypotheses that make a prediction which could fail.
-5. **Test.** Run real computation where possible (scripts in `davinci/scripts/`, outputs in `davinci/data/`). Use null models, held-out data and multiple-comparison correction. Record negative results exactly as carefully as positive ones.
+5. **Verify and test.** Re-open every primary-source URL you rely on and confirm the passage; fix or replace broken links and record `verified`. Re-run any earlier computation you build on and check its numbers independently. Run real computation where possible (scripts in `davinci/scripts/`, outputs in `davinci/data/`). Use null models, held-out data and multiple-comparison correction. Record negative results exactly as carefully as positive ones.
 6. **Check novelty.** Search the literature for the specific claim before calling anything new. Record queries and what was found.
 7. **Record.** Update `state.json`, add a `cycles` entry (with a `plain` field: 3–5 short sentences in everyday words, no jargon, saying what the lab did and found and what it will do next, ending with the number of discoveries so far), and add new agenda questions the work suggests (with `why` and `first_test`).
-8. **Commit** to `main` with a message starting `Research cycle N:`.
+8. **Log the run.** Append to `davinci/research/runs.json` {cycle, trigger ("manual" if the operator's message says MANUAL RUN, otherwise "scheduled"), detail, started, finished (UTC from `date -u`), model (your model id), session (the Claude-Session URL from your commit attribution), status, commit: "see git log"}.
+9. **Commit** to `main` with a message starting `Research cycle N:`.
 
 ## Gates for a discovery
 
