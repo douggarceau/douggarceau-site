@@ -185,6 +185,13 @@ def main():
         first.setdefault(it["key"], it.get("acquired") or today())
         it["acquired"] = first[it["key"]]
 
+    # Rhode Island only (owner's instruction, 2026-12-06): material about the storm elsewhere is not published.
+    # Harvested candidates are kept, and permanent IDs stay reserved, so this can be reversed.
+    for it in [i for i in items if i["scope"] != "ri"]:
+        excluded.append({"key": it["key"], "title": it["title"], "url": it["url"], "id_reserved": it["id"],
+                         "reason": "Not Rhode Island material (the archive holds Rhode Island items only)"})
+    items = [i for i in items if i["scope"] == "ri"]
+
     items.sort(key=lambda x: x["id"])
     for it in items:
         assert it["access"] in ACCESS, (it["id"], it["access"])

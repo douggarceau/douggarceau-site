@@ -92,7 +92,7 @@
     <div class="stats" aria-label="Archive statistics">
       <div class="stat"><b>${stats.total_items.toLocaleString()}</b><span>items cataloged</span></div>
       <div class="stat"><b>${stats.rhode_island_items.toLocaleString()}</b><span>documenting Rhode Island</span></div>
-      <div class="stat"><b>${stats.regional_context_items.toLocaleString()}</b><span>regional context</span></div>
+      ${stats.regional_context_items ? `<div class="stat"><b>${stats.regional_context_items.toLocaleString()}</b><span>regional context</span></div>` : ''}
       <div class="stat"><b>${Object.keys(stats.by_institution).length}</b><span>holding institutions</span></div>
       <div class="stat"><b>${stats.towns_with_items} / 39</b><span>towns with items</span></div>
       <div class="stat"><b>${(stats.leads_open || 0)}</b><span>known records still to obtain</span></div>
@@ -197,7 +197,7 @@
     const P = new URLSearchParams(location.search);
     view.innerHTML = `<div class="filters">
       <label>Search captions<input id="pq" type="search" value="${esc(P.get('q') || '')}" placeholder="street, building, subject…"></label>
-      <label>Where<select id="ps"><option value="">Everywhere</option><option value="ri">Rhode Island</option><option value="regional">Elsewhere in New England</option></select></label>
+      <label>Where<select id="ps"><option value="">Everywhere</option><option value="ri">Rhode Island</option></select></label>
       <label>Town<select id="pt"><option value="">Any town</option>${towns.towns.map(t => `<option>${esc(t.name)}</option>`).join('')}</select></label>
       <label>Institution<select id="pi"><option value="">Any institution</option>${insts.map(i => `<option>${esc(i)}</option>`).join('')}</select></label>
       <label>With image<select id="pm"><option value="1">Only photographs with images</option><option value="">Include records without an image</option></select></label></div>
@@ -238,7 +238,7 @@
       <label>Section<select id="as"><option value="">All sections</option>${opt(secs.sections.map(s => s.key).filter(k => items.some(i => i.section === k)), P.get('section'), k => secs.sections.find(s => s.key === k).title)}</select></label>
       <label>Type<select id="at"><option value="">All types</option>${opt(uniq(i => i.media_type), P.get('type'), v => MT[v] || v)}</select></label>
       <label>Town<select id="aw"><option value="">Any town</option>${opt(towns.towns.map(t => t.name), P.get('town'))}</select></label>
-      <label>Scope<select id="ac"><option value="">All</option>${opt(['ri', 'regional'], P.get('scope'), v => v === 'ri' ? 'Rhode Island' : 'Regional context')}</select></label>
+      <label>Scope<select id="ac"><option value="">All</option>${opt(['ri'], P.get('scope'), v => v === 'ri' ? 'Rhode Island' : 'Regional context')}</select></label>
       <label>Period<select id="ap"><option value="">All</option>${opt(['contemporary', 'retrospective'], P.get('period'), v => v === 'contemporary' ? '1978 records' : 'Later accounts')}</select></label>
       <label>Access<select id="ax"><option value="">All</option>${opt(Object.keys(ACCESS), P.get('access'), v => ACCESS[v][0])}</select></label>
       <label>Institution<select id="ai"><option value="">All</option>${opt(uniq(i => i.institution), P.get('inst'))}</select></label>
@@ -367,7 +367,7 @@
     const scopeInst = {}; cat.items.forEach(i => { const k = i.institution; scopeInst[k] = scopeInst[k] || { ri: 0, reg: 0 }; scopeInst[k][i.scope === 'ri' ? 'ri' : 'reg']++; });
     view.innerHTML = `<p class="lede">The archive’s materials belong to the institutions and people who hold them. Every item records its holder, its original link, its catalog identifier and its rights status. Public-domain government documents are preserved here with checksums; everything else is linked or shown as a thumbnail served by its holder.</p>
       <h2 id="counts">Actual counts <small>computed ${esc(st.generated)}</small></h2>
-      <p>${st.total_items.toLocaleString()} items: ${st.rhode_island_items.toLocaleString()} documenting Rhode Island and ${st.regional_context_items.toLocaleString()} regional-context items from elsewhere in New England. ${st.candidates_reviewed.toLocaleString()} harvested candidates were reviewed; ${st.excluded.toLocaleString()} were excluded as irrelevant and ${st.duplicates} as duplicates. The initial target of ${st.target.toLocaleString()} items has <b>${st.total_items >= st.target ? 'been reached' : 'not been reached'}</b>.</p>
+      <p>${st.total_items.toLocaleString()} items: all documenting Rhode Island. ${st.candidates_reviewed.toLocaleString()} harvested candidates were reviewed; ${st.excluded.toLocaleString()} were excluded as not about Rhode Island or not about the storm, and ${st.duplicates} as duplicates. The initial target of ${st.target.toLocaleString()} items has <b>${st.total_items >= st.target ? 'been reached' : 'not been reached'}</b>.</p>
       <div class="three"><div><h3>By rights and access status</h3>${tab(accl, 'Status')}</div><div><h3>By category</h3>${tab(st.by_section, 'Section')}</div><div><h3>By type</h3>${tab(Object.fromEntries(Object.entries(st.by_media_type).map(([k, v]) => [MT[k] || k, v])), 'Type')}</div></div>
       <h3>By holding institution</h3><div class="scroll"><table class="data"><tr><th>Institution</th><th>Rhode Island</th><th>Regional</th><th>Total</th></tr>${Object.entries(scopeInst).sort((a, b) => (b[1].ri + b[1].reg) - (a[1].ri + a[1].reg)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.ri}</td><td>${v.reg}</td><td>${v.ri + v.reg}</td></tr>`).join('')}</table></div>
       <h2>Institutions investigated <small>${src.institutions.length}</small></h2><div class="scroll"><table class="data"><tr><th>Institution</th><th style="text-align:left">Status</th><th style="text-align:left">Findings</th></tr>${src.institutions.map(s => `<tr><td>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</td><td style="text-align:left">${esc(s.status)}</td><td style="text-align:left">${esc(s.findings)}</td></tr>`).join('')}</table></div>
