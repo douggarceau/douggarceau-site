@@ -50,7 +50,7 @@ for i, o in probe:
 todo = todo[5:]
 BUDGET = 40 * 60
 t0 = time.time()
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(8) as ex:
     for n, (i, o) in enumerate(ex.map(lambda i: (time.sleep(0.25), get(i))[1] if time.time() - t0 < BUDGET else (i, None), todo), 1):
         if o is not None:
             cache[i] = o
