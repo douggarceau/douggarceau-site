@@ -26,13 +26,15 @@ Look for overlooked material, not famous mysteries. Famous cases (Greek fire, si
 
 ## Cumulative research (most important rule)
 
-The lab builds knowledge across sessions; it does not write disconnected daily essays. At the start of every session, read every investigation whose status is not final and every `operator_review` note. **Continue an existing investigation** whenever one has a productive next step; open a new investigation only when none does, and never more often than every other session. When you continue one, add an entry to its `sessions` list ({date, cycle, work}) and update its fields in place; keep earlier findings unless new evidence overturns them, and say so when it does.
+The lab builds knowledge across sessions; it does not write disconnected daily essays. At the start of every session, read the top-level `operator_review` in state.json, every investigation whose status is not final, and every `operator_review` note. **Continue an existing investigation** whenever one has a productive next step; open a new investigation only when none does, and never more often than every other session. When you continue one, add an entry to its `sessions` list ({date, cycle, work}) and update its fields in place; keep earlier findings unless new evidence overturns them, and say so when it does.
 
 Research directions are the 20 `categories` in state.json (the last one is for new categories you identify yourself). Standing programmes are listed in `programmes`.
 
 ## Research allocation
 
 Read `davinci/research/allocation.json`. Count past sessions per division (each investigation's `division` and its `sessions` entries). Work in the division furthest below its target share; within it, the cumulative-research rule applies. Set each investigation's `division` to one of the three names.
+
+A division whose target is 0 gets no sessions. **Operator directive, 2026-12-06:** "find patterns unknown in the symbols only". Symbol Research's target is 1.0 and the other two are 0, so every session now looks for previously unknown patterns in the symbols on real artifacts. Paused investigations keep their records and statuses; do not continue them unless the operator changes the allocation again. The lab-wide note is the top-level `operator_review` in state.json.
 
 ## Symbol Research division
 

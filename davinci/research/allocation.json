@@ -1,8 +1,30 @@
 {
  "note": "Share of research sessions per division. The agent picks the division furthest below its target (counted over all sessions in runs.json/cycles), then chooses the investigation itself. The operator may change these numbers.",
  "divisions": [
-  {"name": "Lost Human Knowledge", "target": 0.40, "scope": "Knowledge and capabilities humanity once had and lost; the 20 research directions in state.json categories."},
-  {"name": "Symbol Research", "target": 0.40, "scope": "Original symbols on real artifacts (photographs in the Historical Evidence Library), cross-civilization comparison and testing whether similarities exceed coincidence."},
-  {"name": "Open Investigations", "target": 0.20, "scope": "Any other historical domain, including anomalies the agent notices in the records."}
- ]
+  {
+   "name": "Lost Human Knowledge",
+   "target": 0.0,
+   "scope": "Knowledge and capabilities humanity once had and lost; the 20 research directions in state.json categories."
+  },
+  {
+   "name": "Symbol Research",
+   "target": 1.0,
+   "scope": "Original symbols on real artifacts (photographs in the Historical Evidence Library), cross-civilization comparison and testing whether similarities exceed coincidence."
+  },
+  {
+   "name": "Open Investigations",
+   "target": 0.0,
+   "scope": "Any other historical domain, including anomalies the agent notices in the records."
+  }
+ ],
+ "operator_change": {
+  "date": "2026-12-06",
+  "by": "operator",
+  "note": "Operator: \"find patterns unknown in the symbols only\". From 2026-12-06 every session goes to Symbol Research: look only for previously unknown patterns in the symbols on real artifacts. Lost Human Knowledge and Open Investigations are paused (target 0); their records stay as they are.",
+  "previous_targets": {
+   "Lost Human Knowledge": 0.4,
+   "Symbol Research": 0.4,
+   "Open Investigations": 0.2
+  }
+ }
 }

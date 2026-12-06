@@ -1,0 +1,3822 @@
+{
+ "script": "davinci/scripts/seal_motif_patterns.py",
+ "seed": 20261206,
+ "permutations": 2000,
+ "sample": {
+  "seals": 132,
+  "discovery": 79,
+  "held_out": 53,
+  "cultures": [
+   [
+    "unattributed",
+    39
+   ],
+   [
+    "Cypriot",
+    16
+   ],
+   [
+    "Old Assyrian Trading Colony",
+    16
+   ],
+   [
+    "Akkadian",
+    8
+   ],
+   [
+    "Elamite",
+    7
+   ],
+   [
+    "Bactria-Margiana Archaeological Complex",
+    6
+   ],
+   [
+    "Mitanni",
+    4
+   ],
+   [
+    "Achaemenid",
+    4
+   ],
+   [
+    "Assyrian",
+    4
+   ],
+   [
+    "Babylonian or Kassite",
+    4
+   ],
+   [
+    "Sumerian",
+    4
+   ],
+   [
+    "Babylonian",
+    4
+   ],
+   [
+    "Iran",
+    3
+   ],
+   [
+    "Indus",
+    3
+   ],
+   [
+    "Sasanian",
+    2
+   ],
+   [
+    "Neo-Sumerian",
+    2
+   ],
+   [
+    "Kassite",
+    1
+   ],
+   [
+    "Halaf",
+    1
+   ],
+   [
+    "Dilmun",
+    1
+   ],
+   [
+    "Egyptian",
+    1
+   ],
+   [
+    "Proto-Elamite",
+    1
+   ],
+   [
+    "Graeco-Bactrian",
+    1
+   ]
+  ],
+  "motif_frequency": [
+   [
+    "deity",
+    39
+   ],
+   [
+    "horned animal",
+    32
+   ],
+   [
+    "arr: combat",
+    25
+   ],
+   [
+    "worshiper",
+    20
+   ],
+   [
+    "lion",
+    19
+   ],
+   [
+    "griffin",
+    19
+   ],
+   [
+    "seated figure",
+    17
+   ],
+   [
+    "bull",
+    16
+   ],
+   [
+    "king / royal",
+    15
+   ],
+   [
+    "bird",
+    13
+   ],
+   [
+    "arr: flanking",
+    13
+   ],
+   [
+    "arr: above/below",
+    12
+   ],
+   [
+    "sphinx",
+    11
+   ],
+   [
+    "winged",
+    11
+   ],
+   [
+    "geometric",
+    11
+   ],
+   [
+    "hero / master of animals",
+    11
+   ],
+   [
+    "nude figure",
+    10
+   ],
+   [
+    "demon / monster",
+    10
+   ],
+   [
+    "vessel / container",
+    9
+   ],
+   [
+    "hunter / archer",
+    8
+   ],
+   [
+    "snake",
+    8
+   ],
+   [
+    "sun / star / crescent",
+    8
+   ],
+   [
+    "tree",
+    8
+   ],
+   [
+    "banquet / drinking",
+    6
+   ],
+   [
+    "bull-man / human-headed bull",
+    6
+   ],
+   [
+    "inscription",
+    6
+   ],
+   [
+    "arr: confronted",
+    4
+   ],
+   [
+    "monkey",
+    3
+   ],
+   [
+    "ankh / shen",
+    3
+   ]
+  ]
+ },
+ "prediction": "Every pair surviving discovery at q < 0.10 co-occurs above chance on the held-out seals (one-sided p < 0.05 after BH).",
+ "discovery_pairs_tested": 31,
+ "discovery": [
+  {
+   "pair": [
+    "arr: above/below",
+    "king / royal"
+   ],
+   "observed": 5,
+   "null_mean": 0.92,
+   "p": 0.0004997501249375312,
+   "q": 0.0052
+  },
+  {
+   "pair": [
+    "arr: flanking",
+    "tree"
+   ],
+   "observed": 4,
+   "null_mean": 0.42,
+   "p": 0.0004997501249375312,
+   "q": 0.0052
+  },
+  {
+   "pair": [
+    "deity",
+    "worshiper"
+   ],
+   "observed": 11,
+   "null_mean": 2.58,
+   "p": 0.0004997501249375312,
+   "q": 0.0052
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "demon / monster"
+   ],
+   "observed": 4,
+   "null_mean": 0.84,
+   "p": 0.0009995002498750624,
+   "q": 0.0062
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "hero / master of animals"
+   ],
+   "observed": 4,
+   "null_mean": 0.68,
+   "p": 0.0009995002498750624,
+   "q": 0.0062
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "lion"
+   ],
+   "observed": 6,
+   "null_mean": 1.61,
+   "p": 0.0014992503748125937,
+   "q": 0.0077
+  },
+  {
+   "pair": [
+    "deity",
+    "king / royal"
+   ],
+   "observed": 7,
+   "null_mean": 2.38,
+   "p": 0.0034982508745627187,
+   "q": 0.0155
+  },
+  {
+   "pair": [
+    "bull",
+    "bull-man / human-headed bull"
+   ],
+   "observed": 3,
+   "null_mean": 0.43,
+   "p": 0.005997001499250375,
+   "q": 0.0232
+  },
+  {
+   "pair": [
+    "seated figure",
+    "vessel / container"
+   ],
+   "observed": 3,
+   "null_mean": 0.57,
+   "p": 0.0079960019990005,
+   "q": 0.0275
+  },
+  {
+   "pair": [
+    "bull",
+    "winged"
+   ],
+   "observed": 3,
+   "null_mean": 0.62,
+   "p": 0.010994502748625687,
+   "q": 0.0324
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "griffin"
+   ],
+   "observed": 5,
+   "null_mean": 1.72,
+   "p": 0.011494252873563218,
+   "q": 0.0324
+  },
+  {
+   "pair": [
+    "deity",
+    "nude figure"
+   ],
+   "observed": 5,
+   "null_mean": 1.91,
+   "p": 0.014492753623188406,
+   "q": 0.0365
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "hunter / archer"
+   ],
+   "observed": 3,
+   "null_mean": 0.7,
+   "p": 0.01699150424787606,
+   "q": 0.0365
+  },
+  {
+   "pair": [
+    "hero / master of animals",
+    "lion"
+   ],
+   "observed": 3,
+   "null_mean": 0.69,
+   "p": 0.01699150424787606,
+   "q": 0.0365
+  },
+  {
+   "pair": [
+    "arr: above/below",
+    "deity"
+   ],
+   "observed": 5,
+   "null_mean": 1.9,
+   "p": 0.01899050474762619,
+   "q": 0.0365
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "bull"
+   ],
+   "observed": 4,
+   "null_mean": 1.22,
+   "p": 0.019490254872563718,
+   "q": 0.0365
+  },
+  {
+   "pair": [
+    "bird",
+    "horned animal"
+   ],
+   "observed": 4,
+   "null_mean": 1.33,
+   "p": 0.01999000499750125,
+   "q": 0.0365
+  },
+  {
+   "pair": [
+    "arr: above/below",
+    "bull"
+   ],
+   "observed": 3,
+   "null_mean": 0.83,
+   "p": 0.031984007996002,
+   "q": 0.0551
+  },
+  {
+   "pair": [
+    "horned animal",
+    "lion"
+   ],
+   "observed": 5,
+   "null_mean": 2.17,
+   "p": 0.0399800099950025,
+   "q": 0.0651
+  },
+  {
+   "pair": [
+    "demon / monster",
+    "griffin"
+   ],
+   "observed": 3,
+   "null_mean": 0.86,
+   "p": 0.041979010494752625,
+   "q": 0.0651
+  },
+  {
+   "pair": [
+    "deity",
+    "seated figure"
+   ],
+   "observed": 5,
+   "null_mean": 2.4,
+   "p": 0.05547226386806597,
+   "q": 0.0819
+  },
+  {
+   "pair": [
+    "bull",
+    "king / royal"
+   ],
+   "observed": 3,
+   "null_mean": 1.03,
+   "p": 0.05897051474262868,
+   "q": 0.0831
+  },
+  {
+   "pair": [
+    "geometric",
+    "griffin"
+   ],
+   "observed": 3,
+   "null_mean": 1.04,
+   "p": 0.06346826586706647,
+   "q": 0.0855
+  },
+  {
+   "pair": [
+    "seated figure",
+    "worshiper"
+   ],
+   "observed": 3,
+   "null_mean": 1.2,
+   "p": 0.09195402298850575,
+   "q": 0.1188
+  },
+  {
+   "pair": [
+    "bull",
+    "lion"
+   ],
+   "observed": 3,
+   "null_mean": 1.19,
+   "p": 0.10144927536231885,
+   "q": 0.1258
+  },
+  {
+   "pair": [
+    "king / royal",
+    "worshiper"
+   ],
+   "observed": 3,
+   "null_mean": 1.25,
+   "p": 0.10644677661169415,
+   "q": 0.1269
+  },
+  {
+   "pair": [
+    "arr: flanking",
+    "horned animal"
+   ],
+   "observed": 3,
+   "null_mean": 1.33,
+   "p": 0.12743628185907047,
+   "q": 0.1463
+  },
+  {
+   "pair": [
+    "bull",
+    "deity"
+   ],
+   "observed": 4,
+   "null_mean": 2.16,
+   "p": 0.13793103448275862,
+   "q": 0.1527
+  },
+  {
+   "pair": [
+    "griffin",
+    "horned animal"
+   ],
+   "observed": 4,
+   "null_mean": 2.32,
+   "p": 0.17541229385307347,
+   "q": 0.1875
+  },
+  {
+   "pair": [
+    "griffin",
+    "lion"
+   ],
+   "observed": 3,
+   "null_mean": 1.74,
+   "p": 0.25087456271864067,
+   "q": 0.2592
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "deity"
+   ],
+   "observed": 3,
+   "null_mean": 2.79,
+   "p": 0.5622188905547226,
+   "q": 0.5622
+  }
+ ],
+ "survivors": [
+  {
+   "pair": [
+    "arr: above/below",
+    "bull"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 0.83,
+    "p": 0.031984007996002,
+    "q": 0.0551
+   },
+   "held_out": {
+    "observed": 1,
+    "null_mean": 0.49,
+    "p": 0.4257871064467766,
+    "q": 0.6995
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Cypriot",
+     2
+    ],
+    [
+     "unattributed",
+     2
+    ]
+   ],
+   "earliest": -1820,
+   "latest": -1100,
+   "examples": [
+    {
+     "id": "321409",
+     "url": "http://www.metmuseum.org/art/collection/search/321409",
+     "culture": "Cypriot",
+     "description": "king before nude winged goddess above snake; weather god on bull"
+    },
+    {
+     "id": "321413",
+     "url": "http://www.metmuseum.org/art/collection/search/321413",
+     "culture": "Cypriot",
+     "description": "man grasping an antelope, bull's head over ingot"
+    },
+    {
+     "id": "327077",
+     "url": "http://www.metmuseum.org/art/collection/search/327077",
+     "culture": "unattributed",
+     "description": "man spearing bull; griffin demon; deities above"
+    },
+    {
+     "id": "327459",
+     "url": "http://www.metmuseum.org/art/collection/search/327459",
+     "culture": "unattributed",
+     "description": "royal worshiper before a god on a throne; human-headed bulls below"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: above/below",
+    "deity"
+   ],
+   "discovery": {
+    "observed": 5,
+    "null_mean": 1.9,
+    "p": 0.01899050474762619,
+    "q": 0.0365
+   },
+   "held_out": {
+    "observed": 1,
+    "null_mean": 1.05,
+    "p": 0.7206396801599201,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     5
+    ],
+    [
+     "Cypriot",
+     1
+    ]
+   ],
+   "earliest": -1820,
+   "latest": -1300,
+   "examples": [
+    {
+     "id": "321409",
+     "url": "http://www.metmuseum.org/art/collection/search/321409",
+     "culture": "Cypriot",
+     "description": "king before nude winged goddess above snake; weather god on bull"
+    },
+    {
+     "id": "327077",
+     "url": "http://www.metmuseum.org/art/collection/search/327077",
+     "culture": "unattributed",
+     "description": "man spearing bull; griffin demon; deities above"
+    },
+    {
+     "id": "327080",
+     "url": "http://www.metmuseum.org/art/collection/search/327080",
+     "culture": "unattributed",
+     "description": "above, royal figures approaching a suppliant goddess; below, a banquet scene"
+    },
+    {
+     "id": "327249",
+     "url": "http://www.metmuseum.org/art/collection/search/327249",
+     "culture": "unattributed",
+     "description": "partially nude and robed goddesses raising ankh symbols over a king; weather god"
+    },
+    {
+     "id": "327435",
+     "url": "http://www.metmuseum.org/art/collection/search/327435",
+     "culture": "unattributed",
+     "description": "weather gods framing heraldic griffins at tree below winged sun disc and ibexes"
+    },
+    {
+     "id": "327459",
+     "url": "http://www.metmuseum.org/art/collection/search/327459",
+     "culture": "unattributed",
+     "description": "royal worshiper before a god on a throne; human-headed bulls below"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: above/below",
+    "king / royal"
+   ],
+   "discovery": {
+    "observed": 5,
+    "null_mean": 0.92,
+    "p": 0.0004997501249375312,
+    "q": 0.0052
+   },
+   "held_out": {
+    "observed": 0,
+    "null_mean": 0.37,
+    "p": 1.0,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     4
+    ],
+    [
+     "Cypriot",
+     1
+    ]
+   ],
+   "earliest": -1820,
+   "latest": -1300,
+   "examples": [
+    {
+     "id": "321409",
+     "url": "http://www.metmuseum.org/art/collection/search/321409",
+     "culture": "Cypriot",
+     "description": "king before nude winged goddess above snake; weather god on bull"
+    },
+    {
+     "id": "327080",
+     "url": "http://www.metmuseum.org/art/collection/search/327080",
+     "culture": "unattributed",
+     "description": "above, royal figures approaching a suppliant goddess; below, a banquet scene"
+    },
+    {
+     "id": "327198",
+     "url": "http://www.metmuseum.org/art/collection/search/327198",
+     "culture": "unattributed",
+     "description": "pharaoh wearing Double Crown, kneeling figures below vultures holding shn symbols; ankh"
+    },
+    {
+     "id": "327249",
+     "url": "http://www.metmuseum.org/art/collection/search/327249",
+     "culture": "unattributed",
+     "description": "partially nude and robed goddesses raising ankh symbols over a king; weather god"
+    },
+    {
+     "id": "327459",
+     "url": "http://www.metmuseum.org/art/collection/search/327459",
+     "culture": "unattributed",
+     "description": "royal worshiper before a god on a throne; human-headed bulls below"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "bull"
+   ],
+   "discovery": {
+    "observed": 4,
+    "null_mean": 1.22,
+    "p": 0.019490254872563718,
+    "q": 0.0365
+   },
+   "held_out": {
+    "observed": 3,
+    "null_mean": 1.5,
+    "p": 0.1489255372313843,
+    "q": 0.4282
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Akkadian",
+     2
+    ],
+    [
+     "unattributed",
+     2
+    ],
+    [
+     "Cypriot",
+     1
+    ],
+    [
+     "Elamite",
+     1
+    ],
+    [
+     "Sumerian",
+     1
+    ]
+   ],
+   "earliest": -2600,
+   "latest": -550,
+   "examples": [
+    {
+     "id": "321413",
+     "url": "http://www.metmuseum.org/art/collection/search/321413",
+     "culture": "Cypriot",
+     "description": "man grasping an antelope, bull's head over ingot"
+    },
+    {
+     "id": "323869",
+     "url": "http://www.metmuseum.org/art/collection/search/323869",
+     "culture": "Akkadian",
+     "description": "bull-man wrestling with lion; nude bearded hero wrestling with a water buffalo"
+    },
+    {
+     "id": "324000",
+     "url": "http://www.metmuseum.org/art/collection/search/324000",
+     "culture": "Elamite",
+     "description": "winged griffin attacking seated winged bull"
+    },
+    {
+     "id": "324421",
+     "url": "http://www.metmuseum.org/art/collection/search/324421",
+     "culture": "Sumerian",
+     "description": "bull-man, bearded hero, and lion contest frieze"
+    },
+    {
+     "id": "327077",
+     "url": "http://www.metmuseum.org/art/collection/search/327077",
+     "culture": "unattributed",
+     "description": "man spearing bull; griffin demon; deities above"
+    },
+    {
+     "id": "327218",
+     "url": "http://www.metmuseum.org/art/collection/search/327218",
+     "culture": "unattributed",
+     "description": "lions (?) attacking cow suckling calf"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "demon / monster"
+   ],
+   "discovery": {
+    "observed": 4,
+    "null_mean": 0.84,
+    "p": 0.0009995002498750624,
+    "q": 0.0062
+   },
+   "held_out": {
+    "observed": 2,
+    "null_mean": 0.9,
+    "p": 0.2013993003498251,
+    "q": 0.5147
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     3
+    ],
+    [
+     "Bactria-Margiana Archaeological Complex",
+     1
+    ],
+    [
+     "Babylonian",
+     1
+    ],
+    [
+     "Mitanni",
+     1
+    ]
+   ],
+   "earliest": -2250,
+   "latest": -1000,
+   "examples": [
+    {
+     "id": "327077",
+     "url": "http://www.metmuseum.org/art/collection/search/327077",
+     "culture": "unattributed",
+     "description": "man spearing bull; griffin demon; deities above"
+    },
+    {
+     "id": "327237",
+     "url": "http://www.metmuseum.org/art/collection/search/327237",
+     "culture": "Bactria-Margiana Archaeological Complex",
+     "description": "nude winged hero dominating snakes; winged dragon"
+    },
+    {
+     "id": "327458",
+     "url": "http://www.metmuseum.org/art/collection/search/327458",
+     "culture": "unattributed",
+     "description": "bearded deity flanked by kneeling heroes; Horus and monkeys; ibex-demon; sphinx trampling serpents"
+    },
+    {
+     "id": "327620",
+     "url": "http://www.metmuseum.org/art/collection/search/327620",
+     "culture": "Babylonian",
+     "description": "heroes and animals in combat, head of the monster Humbaba"
+    },
+    {
+     "id": "327761",
+     "url": "http://www.metmuseum.org/art/collection/search/327761",
+     "culture": "Mitanni",
+     "description": "male and griffin demon slaying animal; terminal: animal attack scenes, guilloche"
+    },
+    {
+     "id": "327819",
+     "url": "http://www.metmuseum.org/art/collection/search/327819",
+     "culture": "unattributed",
+     "description": "Master of Animals between lions, griffins, Minoan genius"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "griffin"
+   ],
+   "discovery": {
+    "observed": 5,
+    "null_mean": 1.72,
+    "p": 0.011494252873563218,
+    "q": 0.0324
+   },
+   "held_out": {
+    "observed": 2,
+    "null_mean": 1.31,
+    "p": 0.3988005997001499,
+    "q": 0.6995
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     3
+    ],
+    [
+     "Achaemenid",
+     2
+    ],
+    [
+     "Elamite",
+     1
+    ],
+    [
+     "Mitanni",
+     1
+    ]
+   ],
+   "earliest": -2000,
+   "latest": -300,
+   "examples": [
+    {
+     "id": "323560",
+     "url": "http://www.metmuseum.org/art/collection/search/323560",
+     "culture": "Achaemenid",
+     "description": "king holding two lion griffins at bay"
+    },
+    {
+     "id": "324000",
+     "url": "http://www.metmuseum.org/art/collection/search/324000",
+     "culture": "Elamite",
+     "description": "winged griffin attacking seated winged bull"
+    },
+    {
+     "id": "325685",
+     "url": "http://www.metmuseum.org/art/collection/search/325685",
+     "culture": "Achaemenid",
+     "description": "king mastering two rearing lion-griffins, star and reversed crescent with sun-disc"
+    },
+    {
+     "id": "327077",
+     "url": "http://www.metmuseum.org/art/collection/search/327077",
+     "culture": "unattributed",
+     "description": "man spearing bull; griffin demon; deities above"
+    },
+    {
+     "id": "327482",
+     "url": "http://www.metmuseum.org/art/collection/search/327482",
+     "culture": "unattributed",
+     "description": "hunter holding a lion; griffin attacking a stag; Master of Animals; double-headed eagle"
+    },
+    {
+     "id": "327761",
+     "url": "http://www.metmuseum.org/art/collection/search/327761",
+     "culture": "Mitanni",
+     "description": "male and griffin demon slaying animal; terminal: animal attack scenes, guilloche"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "hero / master of animals"
+   ],
+   "discovery": {
+    "observed": 4,
+    "null_mean": 0.68,
+    "p": 0.0009995002498750624,
+    "q": 0.0062
+   },
+   "held_out": {
+    "observed": 6,
+    "null_mean": 1.28,
+    "p": 0.0004997501249375312,
+    "q": 0.0057
+   },
+   "confirmed": true,
+   "cultures": [
+    [
+     "Akkadian",
+     3
+    ],
+    [
+     "unattributed",
+     3
+    ],
+    [
+     "Assyrian",
+     1
+    ],
+    [
+     "Sumerian",
+     1
+    ],
+    [
+     "Bactria-Margiana Archaeological Complex",
+     1
+    ],
+    [
+     "Babylonian",
+     1
+    ]
+   ],
+   "earliest": -2600,
+   "latest": -1200,
+   "examples": [
+    {
+     "id": "323869",
+     "url": "http://www.metmuseum.org/art/collection/search/323869",
+     "culture": "Akkadian",
+     "description": "bull-man wrestling with lion; nude bearded hero wrestling with a water buffalo"
+    },
+    {
+     "id": "323997",
+     "url": "http://www.metmuseum.org/art/collection/search/323997",
+     "culture": "Assyrian",
+     "description": "hero grasping two antelopes by their hind legs"
+    },
+    {
+     "id": "324421",
+     "url": "http://www.metmuseum.org/art/collection/search/324421",
+     "culture": "Sumerian",
+     "description": "bull-man, bearded hero, and lion contest frieze"
+    },
+    {
+     "id": "327237",
+     "url": "http://www.metmuseum.org/art/collection/search/327237",
+     "culture": "Bactria-Margiana Archaeological Complex",
+     "description": "nude winged hero dominating snakes; winged dragon"
+    },
+    {
+     "id": "327240",
+     "url": "http://www.metmuseum.org/art/collection/search/327240",
+     "culture": "Akkadian",
+     "description": "heroes wrestling rampant animals"
+    },
+    {
+     "id": "327458",
+     "url": "http://www.metmuseum.org/art/collection/search/327458",
+     "culture": "unattributed",
+     "description": "bearded deity flanked by kneeling heroes; Horus and monkeys; ibex-demon; sphinx trampling serpents"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "hunter / archer"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 0.7,
+    "p": 0.01699150424787606,
+    "q": 0.0365
+   },
+   "held_out": {
+    "observed": 1,
+    "null_mean": 0.66,
+    "p": 0.5332333833083458,
+    "q": 0.8176
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     3
+    ],
+    [
+     "Graeco-Bactrian",
+     1
+    ]
+   ],
+   "earliest": -1820,
+   "latest": -1,
+   "examples": [
+    {
+     "id": "321408",
+     "url": "http://www.metmuseum.org/art/collection/search/321408",
+     "culture": "unattributed",
+     "description": "hunter spearing a lion before deity with staff"
+    },
+    {
+     "id": "327077",
+     "url": "http://www.metmuseum.org/art/collection/search/327077",
+     "culture": "unattributed",
+     "description": "man spearing bull; griffin demon; deities above"
+    },
+    {
+     "id": "327482",
+     "url": "http://www.metmuseum.org/art/collection/search/327482",
+     "culture": "unattributed",
+     "description": "hunter holding a lion; griffin attacking a stag; Master of Animals; double-headed eagle"
+    },
+    {
+     "id": "327720",
+     "url": "http://www.metmuseum.org/art/collection/search/327720",
+     "culture": "Graeco-Bactrian",
+     "description": "hunter on horse attacking rams"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: combat",
+    "lion"
+   ],
+   "discovery": {
+    "observed": 6,
+    "null_mean": 1.61,
+    "p": 0.0014992503748125937,
+    "q": 0.0077
+   },
+   "held_out": {
+    "observed": 4,
+    "null_mean": 1.49,
+    "p": 0.029985007496251874,
+    "q": 0.1724
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     4
+    ],
+    [
+     "Achaemenid",
+     2
+    ],
+    [
+     "Akkadian",
+     2
+    ],
+    [
+     "Cypriot",
+     1
+    ],
+    [
+     "Sumerian",
+     1
+    ]
+   ],
+   "earliest": -2600,
+   "latest": -300,
+   "examples": [
+    {
+     "id": "321408",
+     "url": "http://www.metmuseum.org/art/collection/search/321408",
+     "culture": "unattributed",
+     "description": "hunter spearing a lion before deity with staff"
+    },
+    {
+     "id": "321411",
+     "url": "http://www.metmuseum.org/art/collection/search/321411",
+     "culture": "Cypriot",
+     "description": "combat between men and a lion"
+    },
+    {
+     "id": "323560",
+     "url": "http://www.metmuseum.org/art/collection/search/323560",
+     "culture": "Achaemenid",
+     "description": "king holding two lion griffins at bay"
+    },
+    {
+     "id": "323869",
+     "url": "http://www.metmuseum.org/art/collection/search/323869",
+     "culture": "Akkadian",
+     "description": "bull-man wrestling with lion; nude bearded hero wrestling with a water buffalo"
+    },
+    {
+     "id": "324421",
+     "url": "http://www.metmuseum.org/art/collection/search/324421",
+     "culture": "Sumerian",
+     "description": "bull-man, bearded hero, and lion contest frieze"
+    },
+    {
+     "id": "325685",
+     "url": "http://www.metmuseum.org/art/collection/search/325685",
+     "culture": "Achaemenid",
+     "description": "king mastering two rearing lion-griffins, star and reversed crescent with sun-disc"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "arr: flanking",
+    "tree"
+   ],
+   "discovery": {
+    "observed": 4,
+    "null_mean": 0.42,
+    "p": 0.0004997501249375312,
+    "q": 0.0052
+   },
+   "held_out": {
+    "observed": 1,
+    "null_mean": 0.34,
+    "p": 0.30834582708645675,
+    "q": 0.6995
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Iran",
+     2
+    ],
+    [
+     "Elamite",
+     2
+    ],
+    [
+     "Cypriot",
+     1
+    ]
+   ],
+   "earliest": -1400,
+   "latest": -600,
+   "examples": [
+    {
+     "id": "323973",
+     "url": "http://www.metmuseum.org/art/collection/search/323973",
+     "culture": "Iran",
+     "description": "horned animals flanking a tree"
+    },
+    {
+     "id": "323993",
+     "url": "http://www.metmuseum.org/art/collection/search/323993",
+     "culture": "Elamite",
+     "description": "kneeling archer and goats flanking tree"
+    },
+    {
+     "id": "323998",
+     "url": "http://www.metmuseum.org/art/collection/search/323998",
+     "culture": "Elamite",
+     "description": "creature flanking stylized tree"
+    },
+    {
+     "id": "327521",
+     "url": "http://www.metmuseum.org/art/collection/search/327521",
+     "culture": "Iran",
+     "description": "two sphinxes flanking a tree"
+    },
+    {
+     "id": "327818",
+     "url": "http://www.metmuseum.org/art/collection/search/327818",
+     "culture": "Cypriot",
+     "description": "palmette tree flanked by winged griffin and caprid; figure between them with raised hands; ingot"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "bird",
+    "horned animal"
+   ],
+   "discovery": {
+    "observed": 4,
+    "null_mean": 1.33,
+    "p": 0.01999000499750125,
+    "q": 0.0365
+   },
+   "held_out": {
+    "observed": 3,
+    "null_mean": 1.45,
+    "p": 0.1424287856071964,
+    "q": 0.4282
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     3
+    ],
+    [
+     "Old Assyrian Trading Colony",
+     2
+    ],
+    [
+     "Iran",
+     1
+    ],
+    [
+     "Cypriot",
+     1
+    ]
+   ],
+   "earliest": -6000,
+   "latest": -700,
+   "examples": [
+    {
+     "id": "322272",
+     "url": "http://www.metmuseum.org/art/collection/search/322272",
+     "culture": "Old Assyrian Trading Colony",
+     "description": "bird of prey with two horned animals caught in its talons"
+    },
+    {
+     "id": "322282",
+     "url": "http://www.metmuseum.org/art/collection/search/322282",
+     "culture": "Old Assyrian Trading Colony",
+     "description": "birds of prey, one subduing caprids"
+    },
+    {
+     "id": "323974",
+     "url": "http://www.metmuseum.org/art/collection/search/323974",
+     "culture": "Iran",
+     "description": "bird above a horned animal"
+    },
+    {
+     "id": "326912",
+     "url": "http://www.metmuseum.org/art/collection/search/326912",
+     "culture": "unattributed",
+     "description": "horned animal and bird"
+    },
+    {
+     "id": "327482",
+     "url": "http://www.metmuseum.org/art/collection/search/327482",
+     "culture": "unattributed",
+     "description": "hunter holding a lion; griffin attacking a stag; Master of Animals; double-headed eagle"
+    },
+    {
+     "id": "327747",
+     "url": "http://www.metmuseum.org/art/collection/search/327747",
+     "culture": "unattributed",
+     "description": "rows of animals; falcons flanking goat, Taweret goddesses"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "bull",
+    "bull-man / human-headed bull"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 0.43,
+    "p": 0.005997001499250375,
+    "q": 0.0232
+   },
+   "held_out": {
+    "observed": 2,
+    "null_mean": 0.27,
+    "p": 0.017491254372813594,
+    "q": 0.1341
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Akkadian",
+     2
+    ],
+    [
+     "Sumerian",
+     1
+    ],
+    [
+     "Babylonian",
+     1
+    ],
+    [
+     "unattributed",
+     1
+    ]
+   ],
+   "earliest": -2600,
+   "latest": -1700,
+   "examples": [
+    {
+     "id": "323869",
+     "url": "http://www.metmuseum.org/art/collection/search/323869",
+     "culture": "Akkadian",
+     "description": "bull-man wrestling with lion; nude bearded hero wrestling with a water buffalo"
+    },
+    {
+     "id": "324421",
+     "url": "http://www.metmuseum.org/art/collection/search/324421",
+     "culture": "Sumerian",
+     "description": "bull-man, bearded hero, and lion contest frieze"
+    },
+    {
+     "id": "327455",
+     "url": "http://www.metmuseum.org/art/collection/search/327455",
+     "culture": "Babylonian",
+     "description": "worshiper and the sun god; king; bull-man and a lion-man"
+    },
+    {
+     "id": "327459",
+     "url": "http://www.metmuseum.org/art/collection/search/327459",
+     "culture": "unattributed",
+     "description": "royal worshiper before a god on a throne; human-headed bulls below"
+    },
+    {
+     "id": "327600",
+     "url": "http://www.metmuseum.org/art/collection/search/327600",
+     "culture": "Akkadian",
+     "description": "bull-man combatting lion; nude hero combatting water buffalo; inscription"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "bull",
+    "king / royal"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 1.03,
+    "p": 0.05897051474262868,
+    "q": 0.0831
+   },
+   "held_out": {
+    "observed": 0,
+    "null_mean": 0.6,
+    "p": 1.0,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Cypriot",
+     1
+    ],
+    [
+     "Babylonian",
+     1
+    ],
+    [
+     "unattributed",
+     1
+    ]
+   ],
+   "earliest": -1820,
+   "latest": -1300,
+   "examples": [
+    {
+     "id": "321409",
+     "url": "http://www.metmuseum.org/art/collection/search/321409",
+     "culture": "Cypriot",
+     "description": "king before nude winged goddess above snake; weather god on bull"
+    },
+    {
+     "id": "327455",
+     "url": "http://www.metmuseum.org/art/collection/search/327455",
+     "culture": "Babylonian",
+     "description": "worshiper and the sun god; king; bull-man and a lion-man"
+    },
+    {
+     "id": "327459",
+     "url": "http://www.metmuseum.org/art/collection/search/327459",
+     "culture": "unattributed",
+     "description": "royal worshiper before a god on a throne; human-headed bulls below"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "bull",
+    "winged"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 0.62,
+    "p": 0.010994502748625687,
+    "q": 0.0324
+   },
+   "held_out": {
+    "observed": 0,
+    "null_mean": 0.64,
+    "p": 1.0,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Cypriot",
+     1
+    ],
+    [
+     "Elamite",
+     1
+    ],
+    [
+     "Achaemenid",
+     1
+    ]
+   ],
+   "earliest": -1600,
+   "latest": -400,
+   "examples": [
+    {
+     "id": "321409",
+     "url": "http://www.metmuseum.org/art/collection/search/321409",
+     "culture": "Cypriot",
+     "description": "king before nude winged goddess above snake; weather god on bull"
+    },
+    {
+     "id": "324000",
+     "url": "http://www.metmuseum.org/art/collection/search/324000",
+     "culture": "Elamite",
+     "description": "winged griffin attacking seated winged bull"
+    },
+    {
+     "id": "327715",
+     "url": "http://www.metmuseum.org/art/collection/search/327715",
+     "culture": "Achaemenid",
+     "description": "winged bull"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "deity",
+    "king / royal"
+   ],
+   "discovery": {
+    "observed": 7,
+    "null_mean": 2.38,
+    "p": 0.0034982508745627187,
+    "q": 0.0155
+   },
+   "held_out": {
+    "observed": 2,
+    "null_mean": 1.33,
+    "p": 0.39480259870064965,
+    "q": 0.6995
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     6
+    ],
+    [
+     "Cypriot",
+     1
+    ],
+    [
+     "Elamite",
+     1
+    ],
+    [
+     "Babylonian",
+     1
+    ]
+   ],
+   "earliest": -2000,
+   "latest": -1300,
+   "examples": [
+    {
+     "id": "321409",
+     "url": "http://www.metmuseum.org/art/collection/search/321409",
+     "culture": "Cypriot",
+     "description": "king before nude winged goddess above snake; weather god on bull"
+    },
+    {
+     "id": "327080",
+     "url": "http://www.metmuseum.org/art/collection/search/327080",
+     "culture": "unattributed",
+     "description": "above, royal figures approaching a suppliant goddess; below, a banquet scene"
+    },
+    {
+     "id": "327249",
+     "url": "http://www.metmuseum.org/art/collection/search/327249",
+     "culture": "unattributed",
+     "description": "partially nude and robed goddesses raising ankh symbols over a king; weather god"
+    },
+    {
+     "id": "327321",
+     "url": "http://www.metmuseum.org/art/collection/search/327321",
+     "culture": "Elamite",
+     "description": "worshiper before a seated ruler or deity; seated female under a grape arbor"
+    },
+    {
+     "id": "327381",
+     "url": "http://www.metmuseum.org/art/collection/search/327381",
+     "culture": "unattributed",
+     "description": "smiting weather god before king and goddess"
+    },
+    {
+     "id": "327455",
+     "url": "http://www.metmuseum.org/art/collection/search/327455",
+     "culture": "Babylonian",
+     "description": "worshiper and the sun god; king; bull-man and a lion-man"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "deity",
+    "nude figure"
+   ],
+   "discovery": {
+    "observed": 5,
+    "null_mean": 1.91,
+    "p": 0.014492753623188406,
+    "q": 0.0365
+   },
+   "held_out": {
+    "observed": 0,
+    "null_mean": 0.54,
+    "p": 1.0,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     4
+    ],
+    [
+     "Cypriot",
+     1
+    ]
+   ],
+   "earliest": -1820,
+   "latest": -1300,
+   "examples": [
+    {
+     "id": "321409",
+     "url": "http://www.metmuseum.org/art/collection/search/321409",
+     "culture": "Cypriot",
+     "description": "king before nude winged goddess above snake; weather god on bull"
+    },
+    {
+     "id": "323758",
+     "url": "http://www.metmuseum.org/art/collection/search/323758",
+     "culture": "unattributed",
+     "description": "nude goddess faces a male figure; worshiper"
+    },
+    {
+     "id": "327249",
+     "url": "http://www.metmuseum.org/art/collection/search/327249",
+     "culture": "unattributed",
+     "description": "partially nude and robed goddesses raising ankh symbols over a king; weather god"
+    },
+    {
+     "id": "327285",
+     "url": "http://www.metmuseum.org/art/collection/search/327285",
+     "culture": "unattributed",
+     "description": "nude goddess before seated deity"
+    },
+    {
+     "id": "327382",
+     "url": "http://www.metmuseum.org/art/collection/search/327382",
+     "culture": "unattributed",
+     "description": "smiting weather god before a Syrian goddess, nude goddess; ankh symbols"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "deity",
+    "seated figure"
+   ],
+   "discovery": {
+    "observed": 5,
+    "null_mean": 2.4,
+    "p": 0.05547226386806597,
+    "q": 0.0819
+   },
+   "held_out": {
+    "observed": 4,
+    "null_mean": 1.77,
+    "p": 0.06846576711644178,
+    "q": 0.3149
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Elamite",
+     2
+    ],
+    [
+     "Neo-Sumerian",
+     2
+    ],
+    [
+     "Old Assyrian Trading Colony",
+     2
+    ],
+    [
+     "unattributed",
+     2
+    ],
+    [
+     "Sumerian",
+     1
+    ]
+   ],
+   "earliest": -2600,
+   "latest": -1450,
+   "examples": [
+    {
+     "id": "323999",
+     "url": "http://www.metmuseum.org/art/collection/search/323999",
+     "culture": "Elamite",
+     "description": "worshiper with an animal offering before a seated deity"
+    },
+    {
+     "id": "324867",
+     "url": "http://www.metmuseum.org/art/collection/search/324867",
+     "culture": "Neo-Sumerian",
+     "description": "worshiper pouring a libation before a seated god"
+    },
+    {
+     "id": "326966",
+     "url": "http://www.metmuseum.org/art/collection/search/326966",
+     "culture": "Sumerian",
+     "description": "seated goddess before figures carrying boxes, one placed on \"altar\""
+    },
+    {
+     "id": "327244",
+     "url": "http://www.metmuseum.org/art/collection/search/327244",
+     "culture": "Old Assyrian Trading Colony",
+     "description": "seated figure approached by a goddess leading a worshiper"
+    },
+    {
+     "id": "327285",
+     "url": "http://www.metmuseum.org/art/collection/search/327285",
+     "culture": "unattributed",
+     "description": "nude goddess before seated deity"
+    },
+    {
+     "id": "327321",
+     "url": "http://www.metmuseum.org/art/collection/search/327321",
+     "culture": "Elamite",
+     "description": "worshiper before a seated ruler or deity; seated female under a grape arbor"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "deity",
+    "worshiper"
+   ],
+   "discovery": {
+    "observed": 11,
+    "null_mean": 2.58,
+    "p": 0.0004997501249375312,
+    "q": 0.0052
+   },
+   "held_out": {
+    "observed": 8,
+    "null_mean": 2.23,
+    "p": 0.0004997501249375312,
+    "q": 0.0057
+   },
+   "confirmed": true,
+   "cultures": [
+    [
+     "unattributed",
+     5
+    ],
+    [
+     "Babylonian or Kassite",
+     4
+    ],
+    [
+     "Babylonian",
+     3
+    ],
+    [
+     "Elamite",
+     2
+    ],
+    [
+     "Neo-Sumerian",
+     2
+    ],
+    [
+     "Old Assyrian Trading Colony",
+     2
+    ],
+    [
+     "Mitanni",
+     1
+    ]
+   ],
+   "earliest": -2112,
+   "latest": -1000,
+   "examples": [
+    {
+     "id": "321400",
+     "url": "http://www.metmuseum.org/art/collection/search/321400",
+     "culture": "Mitanni",
+     "description": "god with mace and suppliant goddess"
+    },
+    {
+     "id": "323758",
+     "url": "http://www.metmuseum.org/art/collection/search/323758",
+     "culture": "unattributed",
+     "description": "nude goddess faces a male figure; worshiper"
+    },
+    {
+     "id": "323999",
+     "url": "http://www.metmuseum.org/art/collection/search/323999",
+     "culture": "Elamite",
+     "description": "worshiper with an animal offering before a seated deity"
+    },
+    {
+     "id": "324031",
+     "url": "http://www.metmuseum.org/art/collection/search/324031",
+     "culture": "Babylonian or Kassite",
+     "description": "suppliant goddesses"
+    },
+    {
+     "id": "324032",
+     "url": "http://www.metmuseum.org/art/collection/search/324032",
+     "culture": "Babylonian or Kassite",
+     "description": "suppliant goddess"
+    },
+    {
+     "id": "324033",
+     "url": "http://www.metmuseum.org/art/collection/search/324033",
+     "culture": "Babylonian or Kassite",
+     "description": "suppliant goddess"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "demon / monster",
+    "griffin"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 0.86,
+    "p": 0.041979010494752625,
+    "q": 0.0651
+   },
+   "held_out": {
+    "observed": 1,
+    "null_mean": 0.45,
+    "p": 0.39030484757621187,
+    "q": 0.6995
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     2
+    ],
+    [
+     "Assyrian",
+     1
+    ],
+    [
+     "Mitanni",
+     1
+    ]
+   ],
+   "earliest": -2000,
+   "latest": -1000,
+   "examples": [
+    {
+     "id": "323781",
+     "url": "http://www.metmuseum.org/art/collection/search/323781",
+     "culture": "Assyrian",
+     "description": "god with flowing vase; griffin demon"
+    },
+    {
+     "id": "327077",
+     "url": "http://www.metmuseum.org/art/collection/search/327077",
+     "culture": "unattributed",
+     "description": "man spearing bull; griffin demon; deities above"
+    },
+    {
+     "id": "327761",
+     "url": "http://www.metmuseum.org/art/collection/search/327761",
+     "culture": "Mitanni",
+     "description": "male and griffin demon slaying animal; terminal: animal attack scenes, guilloche"
+    },
+    {
+     "id": "327819",
+     "url": "http://www.metmuseum.org/art/collection/search/327819",
+     "culture": "unattributed",
+     "description": "Master of Animals between lions, griffins, Minoan genius"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "geometric",
+    "griffin"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 1.04,
+    "p": 0.06346826586706647,
+    "q": 0.0855
+   },
+   "held_out": {
+    "observed": 0,
+    "null_mean": 0.43,
+    "p": 1.0,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     1
+    ],
+    [
+     "Old Assyrian Trading Colony",
+     1
+    ],
+    [
+     "Mitanni",
+     1
+    ]
+   ],
+   "earliest": -2000,
+   "latest": -1000,
+   "examples": [
+    {
+     "id": "321417",
+     "url": "http://www.metmuseum.org/art/collection/search/321417",
+     "culture": "unattributed",
+     "description": "man, goat, griffin, nude figure, and \"impaled triangle\""
+    },
+    {
+     "id": "323552",
+     "url": "http://www.metmuseum.org/art/collection/search/323552",
+     "culture": "Old Assyrian Trading Colony",
+     "description": "geometric pattern, griffin-headed wheel; bearded male sphinx"
+    },
+    {
+     "id": "327761",
+     "url": "http://www.metmuseum.org/art/collection/search/327761",
+     "culture": "Mitanni",
+     "description": "male and griffin demon slaying animal; terminal: animal attack scenes, guilloche"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "hero / master of animals",
+    "lion"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 0.69,
+    "p": 0.01699150424787606,
+    "q": 0.0365
+   },
+   "held_out": {
+    "observed": 2,
+    "null_mean": 0.71,
+    "p": 0.14442778610694654,
+    "q": 0.4282
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Akkadian",
+     2
+    ],
+    [
+     "unattributed",
+     2
+    ],
+    [
+     "Sumerian",
+     1
+    ]
+   ],
+   "earliest": -2600,
+   "latest": -1300,
+   "examples": [
+    {
+     "id": "323869",
+     "url": "http://www.metmuseum.org/art/collection/search/323869",
+     "culture": "Akkadian",
+     "description": "bull-man wrestling with lion; nude bearded hero wrestling with a water buffalo"
+    },
+    {
+     "id": "324421",
+     "url": "http://www.metmuseum.org/art/collection/search/324421",
+     "culture": "Sumerian",
+     "description": "bull-man, bearded hero, and lion contest frieze"
+    },
+    {
+     "id": "327482",
+     "url": "http://www.metmuseum.org/art/collection/search/327482",
+     "culture": "unattributed",
+     "description": "hunter holding a lion; griffin attacking a stag; Master of Animals; double-headed eagle"
+    },
+    {
+     "id": "327600",
+     "url": "http://www.metmuseum.org/art/collection/search/327600",
+     "culture": "Akkadian",
+     "description": "bull-man combatting lion; nude hero combatting water buffalo; inscription"
+    },
+    {
+     "id": "327819",
+     "url": "http://www.metmuseum.org/art/collection/search/327819",
+     "culture": "unattributed",
+     "description": "Master of Animals between lions, griffins, Minoan genius"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "horned animal",
+    "lion"
+   ],
+   "discovery": {
+    "observed": 5,
+    "null_mean": 2.17,
+    "p": 0.0399800099950025,
+    "q": 0.0651
+   },
+   "held_out": {
+    "observed": 1,
+    "null_mean": 1.67,
+    "p": 0.8640679660169915,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "Cypriot",
+     3
+    ],
+    [
+     "Assyrian",
+     1
+    ],
+    [
+     "Mitanni",
+     1
+    ],
+    [
+     "unattributed",
+     1
+    ]
+   ],
+   "earliest": -1500,
+   "latest": -1000,
+   "examples": [
+    {
+     "id": "321388",
+     "url": "http://www.metmuseum.org/art/collection/search/321388",
+     "culture": "Cypriot",
+     "description": "lion and sphinx over an antelope"
+    },
+    {
+     "id": "321391",
+     "url": "http://www.metmuseum.org/art/collection/search/321391",
+     "culture": "Cypriot",
+     "description": "female figure, ibex, lion"
+    },
+    {
+     "id": "327227",
+     "url": "http://www.metmuseum.org/art/collection/search/327227",
+     "culture": "Assyrian",
+     "description": "rampant lions over grazing ram"
+    },
+    {
+     "id": "327229",
+     "url": "http://www.metmuseum.org/art/collection/search/327229",
+     "culture": "Mitanni",
+     "description": "nude male, griffins, monkey, lion, goat"
+    },
+    {
+     "id": "327482",
+     "url": "http://www.metmuseum.org/art/collection/search/327482",
+     "culture": "unattributed",
+     "description": "hunter holding a lion; griffin attacking a stag; Master of Animals; double-headed eagle"
+    },
+    {
+     "id": "327812",
+     "url": "http://www.metmuseum.org/art/collection/search/327812",
+     "culture": "Cypriot",
+     "description": "lion and horned animal"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "seated figure",
+    "vessel / container"
+   ],
+   "discovery": {
+    "observed": 3,
+    "null_mean": 0.57,
+    "p": 0.0079960019990005,
+    "q": 0.0275
+   },
+   "held_out": {
+    "observed": 0,
+    "null_mean": 0.49,
+    "p": 1.0,
+    "q": 1.0
+   },
+   "confirmed": false,
+   "cultures": [
+    [
+     "unattributed",
+     2
+    ],
+    [
+     "Sumerian",
+     1
+    ]
+   ],
+   "earliest": -3300,
+   "latest": -2500,
+   "examples": [
+    {
+     "id": "323818",
+     "url": "http://www.metmuseum.org/art/collection/search/323818",
+     "culture": "unattributed",
+     "description": "female figure seated on a platform with \"pigtailed ladies\" and pots"
+    },
+    {
+     "id": "325479",
+     "url": "http://www.metmuseum.org/art/collection/search/325479",
+     "culture": "unattributed",
+     "description": "seated \"pigtailed ladies\" and pots"
+    },
+    {
+     "id": "326966",
+     "url": "http://www.metmuseum.org/art/collection/search/326966",
+     "culture": "Sumerian",
+     "description": "seated goddess before figures carrying boxes, one placed on \"altar\""
+    }
+   ]
+  }
+ ],
+ "seals": [
+  {
+   "id": "321388",
+   "url": "http://www.metmuseum.org/art/collection/search/321388",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1300,
+   "description": "lion and sphinx over an antelope",
+   "codes": [
+    "arr: above/below",
+    "horned animal",
+    "lion",
+    "sphinx"
+   ]
+  },
+  {
+   "id": "321391",
+   "url": "http://www.metmuseum.org/art/collection/search/321391",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1200,
+   "description": "female figure, ibex, lion",
+   "codes": [
+    "horned animal",
+    "lion"
+   ]
+  },
+  {
+   "id": "321400",
+   "url": "http://www.metmuseum.org/art/collection/search/321400",
+   "culture": "Mitanni",
+   "start": -1600,
+   "end": -1400,
+   "description": "god with mace and suppliant goddess",
+   "codes": [
+    "deity",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "321408",
+   "url": "http://www.metmuseum.org/art/collection/search/321408",
+   "culture": "unattributed",
+   "start": -1700,
+   "end": -1600,
+   "description": "hunter spearing a lion before deity with staff",
+   "codes": [
+    "arr: combat",
+    "deity",
+    "hunter / archer",
+    "lion"
+   ]
+  },
+  {
+   "id": "321409",
+   "url": "http://www.metmuseum.org/art/collection/search/321409",
+   "culture": "Cypriot",
+   "start": -1600,
+   "end": -1300,
+   "description": "king before nude winged goddess above snake; weather god on bull",
+   "codes": [
+    "arr: above/below",
+    "bull",
+    "deity",
+    "king / royal",
+    "nude figure",
+    "snake",
+    "winged"
+   ]
+  },
+  {
+   "id": "321411",
+   "url": "http://www.metmuseum.org/art/collection/search/321411",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1300,
+   "description": "combat between men and a lion",
+   "codes": [
+    "arr: combat",
+    "lion"
+   ]
+  },
+  {
+   "id": "321412",
+   "url": "http://www.metmuseum.org/art/collection/search/321412",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1300,
+   "description": "seated figure holding the tail of a griffin",
+   "codes": [
+    "griffin",
+    "seated figure"
+   ]
+  },
+  {
+   "id": "321413",
+   "url": "http://www.metmuseum.org/art/collection/search/321413",
+   "culture": "Cypriot",
+   "start": -1600,
+   "end": -1100,
+   "description": "man grasping an antelope, bull's head over ingot",
+   "codes": [
+    "arr: above/below",
+    "arr: combat",
+    "bull",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "321417",
+   "url": "http://www.metmuseum.org/art/collection/search/321417",
+   "culture": "unattributed",
+   "start": -1400,
+   "end": -1200,
+   "description": "man, goat, griffin, nude figure, and \"impaled triangle\"",
+   "codes": [
+    "geometric",
+    "griffin",
+    "horned animal",
+    "nude figure"
+   ]
+  },
+  {
+   "id": "322272",
+   "url": "http://www.metmuseum.org/art/collection/search/322272",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "bird of prey with two horned animals caught in its talons",
+   "codes": [
+    "bird",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "322282",
+   "url": "http://www.metmuseum.org/art/collection/search/322282",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1820,
+   "end": -1740,
+   "description": "birds of prey, one subduing caprids",
+   "codes": [
+    "arr: combat",
+    "bird",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "322513",
+   "url": "http://www.metmuseum.org/art/collection/search/322513",
+   "culture": "Sasanian",
+   "start": 200,
+   "end": 325,
+   "description": "standing noble holding a flower",
+   "codes": [
+    "king / royal"
+   ]
+  },
+  {
+   "id": "322888",
+   "url": "http://www.metmuseum.org/art/collection/search/322888",
+   "culture": "unattributed",
+   "start": -800,
+   "end": -600,
+   "description": "horned animal",
+   "codes": [
+    "horned animal"
+   ]
+  },
+  {
+   "id": "323130",
+   "url": "http://www.metmuseum.org/art/collection/search/323130",
+   "culture": "unattributed",
+   "start": -1700,
+   "end": -1560,
+   "description": "lion and snake",
+   "codes": [
+    "lion",
+    "snake"
+   ]
+  },
+  {
+   "id": "323135",
+   "url": "http://www.metmuseum.org/art/collection/search/323135",
+   "culture": "unattributed",
+   "start": -1700,
+   "end": -1560,
+   "description": "galloping horned animal",
+   "codes": [
+    "horned animal"
+   ]
+  },
+  {
+   "id": "323219",
+   "url": "http://www.metmuseum.org/art/collection/search/323219",
+   "culture": "Sasanian",
+   "start": 200,
+   "end": 699,
+   "description": "winged figure",
+   "codes": [
+    "winged"
+   ]
+  },
+  {
+   "id": "323535",
+   "url": "http://www.metmuseum.org/art/collection/search/323535",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "radiating griffins; banquet scene",
+   "codes": [
+    "banquet / drinking",
+    "griffin"
+   ]
+  },
+  {
+   "id": "323537",
+   "url": "http://www.metmuseum.org/art/collection/search/323537",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "seated figure",
+   "codes": [
+    "seated figure"
+   ]
+  },
+  {
+   "id": "323538",
+   "url": "http://www.metmuseum.org/art/collection/search/323538",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "radiating griffins; banquet scene",
+   "codes": [
+    "banquet / drinking",
+    "griffin"
+   ]
+  },
+  {
+   "id": "323539",
+   "url": "http://www.metmuseum.org/art/collection/search/323539",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "rosette",
+   "codes": [
+    "sun / star / crescent"
+   ]
+  },
+  {
+   "id": "323542",
+   "url": "http://www.metmuseum.org/art/collection/search/323542",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "geometric designs",
+   "codes": [
+    "geometric"
+   ]
+  },
+  {
+   "id": "323545",
+   "url": "http://www.metmuseum.org/art/collection/search/323545",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "radiating griffins; banquet scene",
+   "codes": [
+    "banquet / drinking",
+    "griffin"
+   ]
+  },
+  {
+   "id": "323548",
+   "url": "http://www.metmuseum.org/art/collection/search/323548",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "geometric designs",
+   "codes": [
+    "geometric"
+   ]
+  },
+  {
+   "id": "323550",
+   "url": "http://www.metmuseum.org/art/collection/search/323550",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "double-headed eagle and geometric borders",
+   "codes": [
+    "bird",
+    "geometric"
+   ]
+  },
+  {
+   "id": "323551",
+   "url": "http://www.metmuseum.org/art/collection/search/323551",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "rosette",
+   "codes": [
+    "sun / star / crescent"
+   ]
+  },
+  {
+   "id": "323552",
+   "url": "http://www.metmuseum.org/art/collection/search/323552",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "geometric pattern, griffin-headed wheel; bearded male sphinx",
+   "codes": [
+    "geometric",
+    "griffin",
+    "sphinx"
+   ]
+  },
+  {
+   "id": "323560",
+   "url": "http://www.metmuseum.org/art/collection/search/323560",
+   "culture": "Achaemenid",
+   "start": -600,
+   "end": -400,
+   "description": "king holding two lion griffins at bay",
+   "codes": [
+    "arr: combat",
+    "griffin",
+    "king / royal",
+    "lion"
+   ]
+  },
+  {
+   "id": "323614",
+   "url": "http://www.metmuseum.org/art/collection/search/323614",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "confronted sphinxes",
+   "codes": [
+    "arr: confronted",
+    "sphinx"
+   ]
+  },
+  {
+   "id": "323615",
+   "url": "http://www.metmuseum.org/art/collection/search/323615",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1800,
+   "end": -1700,
+   "description": "sphinx",
+   "codes": [
+    "sphinx"
+   ]
+  },
+  {
+   "id": "323744",
+   "url": "http://www.metmuseum.org/art/collection/search/323744",
+   "culture": "unattributed",
+   "start": -600,
+   "end": -400,
+   "description": "Osiris flanked by protective deities",
+   "codes": [
+    "arr: flanking",
+    "deity"
+   ]
+  },
+  {
+   "id": "323758",
+   "url": "http://www.metmuseum.org/art/collection/search/323758",
+   "culture": "unattributed",
+   "start": -1820,
+   "end": -1730,
+   "description": "nude goddess faces a male figure; worshiper",
+   "codes": [
+    "arr: confronted",
+    "deity",
+    "nude figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "323781",
+   "url": "http://www.metmuseum.org/art/collection/search/323781",
+   "culture": "Assyrian",
+   "start": -1200,
+   "end": -1100,
+   "description": "god with flowing vase; griffin demon",
+   "codes": [
+    "deity",
+    "demon / monster",
+    "griffin",
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "323818",
+   "url": "http://www.metmuseum.org/art/collection/search/323818",
+   "culture": "unattributed",
+   "start": -3300,
+   "end": -2900,
+   "description": "female figure seated on a platform with \"pigtailed ladies\" and pots",
+   "codes": [
+    "seated figure",
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "323869",
+   "url": "http://www.metmuseum.org/art/collection/search/323869",
+   "culture": "Akkadian",
+   "start": -2250,
+   "end": -2150,
+   "description": "bull-man wrestling with lion; nude bearded hero wrestling with a water buffalo",
+   "codes": [
+    "arr: combat",
+    "bull",
+    "bull-man / human-headed bull",
+    "hero / master of animals",
+    "lion",
+    "nude figure"
+   ]
+  },
+  {
+   "id": "323973",
+   "url": "http://www.metmuseum.org/art/collection/search/323973",
+   "culture": "Iran",
+   "start": -1000,
+   "end": -700,
+   "description": "horned animals flanking a tree",
+   "codes": [
+    "arr: flanking",
+    "horned animal",
+    "tree"
+   ]
+  },
+  {
+   "id": "323974",
+   "url": "http://www.metmuseum.org/art/collection/search/323974",
+   "culture": "Iran",
+   "start": -1000,
+   "end": -700,
+   "description": "bird above a horned animal",
+   "codes": [
+    "arr: above/below",
+    "bird",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "323993",
+   "url": "http://www.metmuseum.org/art/collection/search/323993",
+   "culture": "Elamite",
+   "start": -1000,
+   "end": -900,
+   "description": "kneeling archer and goats flanking tree",
+   "codes": [
+    "arr: flanking",
+    "horned animal",
+    "hunter / archer",
+    "tree"
+   ]
+  },
+  {
+   "id": "323994",
+   "url": "http://www.metmuseum.org/art/collection/search/323994",
+   "culture": "Akkadian",
+   "start": -2350,
+   "end": -2150,
+   "description": "battle of the gods",
+   "codes": [
+    "deity"
+   ]
+  },
+  {
+   "id": "323996",
+   "url": "http://www.metmuseum.org/art/collection/search/323996",
+   "culture": "Elamite",
+   "start": -1000,
+   "end": -800,
+   "description": "cultic banquet scene",
+   "codes": [
+    "banquet / drinking"
+   ]
+  },
+  {
+   "id": "323997",
+   "url": "http://www.metmuseum.org/art/collection/search/323997",
+   "culture": "Assyrian",
+   "start": -1300,
+   "end": -1200,
+   "description": "hero grasping two antelopes by their hind legs",
+   "codes": [
+    "arr: combat",
+    "hero / master of animals",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "323998",
+   "url": "http://www.metmuseum.org/art/collection/search/323998",
+   "culture": "Elamite",
+   "start": -1100,
+   "end": -800,
+   "description": "creature flanking stylized tree",
+   "codes": [
+    "arr: flanking",
+    "tree"
+   ]
+  },
+  {
+   "id": "323999",
+   "url": "http://www.metmuseum.org/art/collection/search/323999",
+   "culture": "Elamite",
+   "start": -1480,
+   "end": -1450,
+   "description": "worshiper with an animal offering before a seated deity",
+   "codes": [
+    "deity",
+    "seated figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "324000",
+   "url": "http://www.metmuseum.org/art/collection/search/324000",
+   "culture": "Elamite",
+   "start": -850,
+   "end": -550,
+   "description": "winged griffin attacking seated winged bull",
+   "codes": [
+    "arr: combat",
+    "bull",
+    "griffin",
+    "seated figure",
+    "winged"
+   ]
+  },
+  {
+   "id": "324031",
+   "url": "http://www.metmuseum.org/art/collection/search/324031",
+   "culture": "Babylonian or Kassite",
+   "start": -1700,
+   "end": -1500,
+   "description": "suppliant goddesses",
+   "codes": [
+    "deity",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "324032",
+   "url": "http://www.metmuseum.org/art/collection/search/324032",
+   "culture": "Babylonian or Kassite",
+   "start": -1700,
+   "end": -1500,
+   "description": "suppliant goddess",
+   "codes": [
+    "deity",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "324033",
+   "url": "http://www.metmuseum.org/art/collection/search/324033",
+   "culture": "Babylonian or Kassite",
+   "start": -1700,
+   "end": -1500,
+   "description": "suppliant goddess",
+   "codes": [
+    "deity",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "324034",
+   "url": "http://www.metmuseum.org/art/collection/search/324034",
+   "culture": "Babylonian or Kassite",
+   "start": -1700,
+   "end": -1500,
+   "description": "suppliant goddess",
+   "codes": [
+    "deity",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "324062",
+   "url": "http://www.metmuseum.org/art/collection/search/324062",
+   "culture": "Indus",
+   "start": -2600,
+   "end": -1900,
+   "description": "unicorn and incense burner (?)",
+   "codes": [
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "324063",
+   "url": "http://www.metmuseum.org/art/collection/search/324063",
+   "culture": "Indus",
+   "start": -2600,
+   "end": -1900,
+   "description": "buffalo with incense burner (?)",
+   "codes": [
+    "bull",
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "324064",
+   "url": "http://www.metmuseum.org/art/collection/search/324064",
+   "culture": "Indus",
+   "start": -2600,
+   "end": -1900,
+   "description": "unicorn and incense-burner (?), inscription",
+   "codes": [
+    "inscription",
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "324130",
+   "url": "http://www.metmuseum.org/art/collection/search/324130",
+   "culture": "unattributed",
+   "start": -2900,
+   "end": -2700,
+   "description": "two striding goats",
+   "codes": [
+    "horned animal"
+   ]
+  },
+  {
+   "id": "324421",
+   "url": "http://www.metmuseum.org/art/collection/search/324421",
+   "culture": "Sumerian",
+   "start": -2600,
+   "end": -2350,
+   "description": "bull-man, bearded hero, and lion contest frieze",
+   "codes": [
+    "arr: combat",
+    "bull",
+    "bull-man / human-headed bull",
+    "hero / master of animals",
+    "lion"
+   ]
+  },
+  {
+   "id": "324422",
+   "url": "http://www.metmuseum.org/art/collection/search/324422",
+   "culture": "Akkadian",
+   "start": -2350,
+   "end": -2150,
+   "description": "snake god and deities with hands and feet in the form of snakes, scorpions, and goats",
+   "codes": [
+    "deity",
+    "horned animal",
+    "snake"
+   ]
+  },
+  {
+   "id": "324572",
+   "url": "http://www.metmuseum.org/art/collection/search/324572",
+   "culture": "Sumerian",
+   "start": -2600,
+   "end": -2350,
+   "description": "banquet scene with seated figures drinking a liquid through straws",
+   "codes": [
+    "banquet / drinking",
+    "seated figure"
+   ]
+  },
+  {
+   "id": "324867",
+   "url": "http://www.metmuseum.org/art/collection/search/324867",
+   "culture": "Neo-Sumerian",
+   "start": -2112,
+   "end": -2004,
+   "description": "worshiper pouring a libation before a seated god",
+   "codes": [
+    "deity",
+    "seated figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "325479",
+   "url": "http://www.metmuseum.org/art/collection/search/325479",
+   "culture": "unattributed",
+   "start": -3300,
+   "end": -2900,
+   "description": "seated \"pigtailed ladies\" and pots",
+   "codes": [
+    "seated figure",
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "325480",
+   "url": "http://www.metmuseum.org/art/collection/search/325480",
+   "culture": "unattributed",
+   "start": -2600,
+   "end": -2500,
+   "description": "oblique lines",
+   "codes": [
+    "geometric"
+   ]
+  },
+  {
+   "id": "325481",
+   "url": "http://www.metmuseum.org/art/collection/search/325481",
+   "culture": "unattributed",
+   "start": -2900,
+   "end": -2700,
+   "description": "geometric design",
+   "codes": [
+    "geometric"
+   ]
+  },
+  {
+   "id": "325685",
+   "url": "http://www.metmuseum.org/art/collection/search/325685",
+   "culture": "Achaemenid",
+   "start": -600,
+   "end": -300,
+   "description": "king mastering two rearing lion-griffins, star and reversed crescent with sun-disc",
+   "codes": [
+    "arr: combat",
+    "griffin",
+    "king / royal",
+    "lion",
+    "sun / star / crescent"
+   ]
+  },
+  {
+   "id": "325831",
+   "url": "http://www.metmuseum.org/art/collection/search/325831",
+   "culture": "unattributed",
+   "start": -2000,
+   "end": -1750,
+   "description": "animal combat and sphinx",
+   "codes": [
+    "arr: combat",
+    "sphinx"
+   ]
+  },
+  {
+   "id": "326846",
+   "url": "http://www.metmuseum.org/art/collection/search/326846",
+   "culture": "Bactria-Margiana Archaeological Complex",
+   "start": -2250,
+   "end": -1750,
+   "description": "figure holding snakes",
+   "codes": [
+    "snake"
+   ]
+  },
+  {
+   "id": "326847",
+   "url": "http://www.metmuseum.org/art/collection/search/326847",
+   "culture": "Bactria-Margiana Archaeological Complex",
+   "start": -2250,
+   "end": -1750,
+   "description": "seated monkey",
+   "codes": [
+    "monkey",
+    "seated figure"
+   ]
+  },
+  {
+   "id": "326893",
+   "url": "http://www.metmuseum.org/art/collection/search/326893",
+   "culture": "Bactria-Margiana Archaeological Complex",
+   "start": -2250,
+   "end": -1750,
+   "description": "figure holding snakes",
+   "codes": [
+    "snake"
+   ]
+  },
+  {
+   "id": "326912",
+   "url": "http://www.metmuseum.org/art/collection/search/326912",
+   "culture": "unattributed",
+   "start": -6000,
+   "end": -4000,
+   "description": "horned animal and bird",
+   "codes": [
+    "bird",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "326922",
+   "url": "http://www.metmuseum.org/art/collection/search/326922",
+   "culture": "Elamite",
+   "start": -1300,
+   "end": -1200,
+   "description": "horned animal and tree",
+   "codes": [
+    "horned animal",
+    "tree"
+   ]
+  },
+  {
+   "id": "326963",
+   "url": "http://www.metmuseum.org/art/collection/search/326963",
+   "culture": "unattributed",
+   "start": -3300,
+   "end": -2900,
+   "description": "\"pigtailed\" ladies in front of loom (?); containers with loop handle",
+   "codes": [
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "326966",
+   "url": "http://www.metmuseum.org/art/collection/search/326966",
+   "culture": "Sumerian",
+   "start": -2600,
+   "end": -2500,
+   "description": "seated goddess before figures carrying boxes, one placed on \"altar\"",
+   "codes": [
+    "deity",
+    "seated figure",
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "326980",
+   "url": "http://www.metmuseum.org/art/collection/search/326980",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "war goddess flanked by goddesses with Egyptian-style sun-disk headdress and vertical wings",
+   "codes": [
+    "arr: flanking",
+    "deity",
+    "sun / star / crescent",
+    "winged"
+   ]
+  },
+  {
+   "id": "326990",
+   "url": "http://www.metmuseum.org/art/collection/search/326990",
+   "culture": "Bactria-Margiana Archaeological Complex",
+   "start": -2250,
+   "end": -1750,
+   "description": "snake behind tree; winged dragon",
+   "codes": [
+    "demon / monster",
+    "snake",
+    "tree",
+    "winged"
+   ]
+  },
+  {
+   "id": "327067",
+   "url": "http://www.metmuseum.org/art/collection/search/327067",
+   "culture": "unattributed",
+   "start": -3300,
+   "end": -2900,
+   "description": "three \"pigtailed ladies\" with double-handled vessels",
+   "codes": [
+    "vessel / container"
+   ]
+  },
+  {
+   "id": "327077",
+   "url": "http://www.metmuseum.org/art/collection/search/327077",
+   "culture": "unattributed",
+   "start": -1820,
+   "end": -1730,
+   "description": "man spearing bull; griffin demon; deities above",
+   "codes": [
+    "arr: above/below",
+    "arr: combat",
+    "bull",
+    "deity",
+    "demon / monster",
+    "griffin",
+    "hunter / archer"
+   ]
+  },
+  {
+   "id": "327080",
+   "url": "http://www.metmuseum.org/art/collection/search/327080",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "above, royal figures approaching a suppliant goddess; below, a banquet scene",
+   "codes": [
+    "arr: above/below",
+    "banquet / drinking",
+    "deity",
+    "king / royal",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327097",
+   "url": "http://www.metmuseum.org/art/collection/search/327097",
+   "culture": "Bactria-Margiana Archaeological Complex",
+   "start": -2300,
+   "end": -1700,
+   "description": "striding boar; vulture",
+   "codes": [
+    "bird"
+   ]
+  },
+  {
+   "id": "327198",
+   "url": "http://www.metmuseum.org/art/collection/search/327198",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "pharaoh wearing Double Crown, kneeling figures below vultures holding shn symbols; ankh",
+   "codes": [
+    "ankh / shen",
+    "arr: above/below",
+    "bird",
+    "king / royal"
+   ]
+  },
+  {
+   "id": "327218",
+   "url": "http://www.metmuseum.org/art/collection/search/327218",
+   "culture": "unattributed",
+   "start": -1300,
+   "end": -1100,
+   "description": "lions (?) attacking cow suckling calf",
+   "codes": [
+    "arr: combat",
+    "bull",
+    "lion"
+   ]
+  },
+  {
+   "id": "327226",
+   "url": "http://www.metmuseum.org/art/collection/search/327226",
+   "culture": "Kassite",
+   "start": -1595,
+   "end": -1300,
+   "description": "male worshiper, dog surmounted by a standard",
+   "codes": [
+    "arr: above/below",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327227",
+   "url": "http://www.metmuseum.org/art/collection/search/327227",
+   "culture": "Assyrian",
+   "start": -1300,
+   "end": -1200,
+   "description": "rampant lions over grazing ram",
+   "codes": [
+    "arr: above/below",
+    "horned animal",
+    "lion"
+   ]
+  },
+  {
+   "id": "327229",
+   "url": "http://www.metmuseum.org/art/collection/search/327229",
+   "culture": "Mitanni",
+   "start": -1500,
+   "end": -1300,
+   "description": "nude male, griffins, monkey, lion, goat",
+   "codes": [
+    "griffin",
+    "horned animal",
+    "lion",
+    "monkey",
+    "nude figure"
+   ]
+  },
+  {
+   "id": "327230",
+   "url": "http://www.metmuseum.org/art/collection/search/327230",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1300,
+   "description": "mistress of animals flanked by rampant horned animals",
+   "codes": [
+    "arr: flanking",
+    "hero / master of animals",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "327232",
+   "url": "http://www.metmuseum.org/art/collection/search/327232",
+   "culture": "unattributed",
+   "start": -1820,
+   "end": -1730,
+   "description": "human figures and demons",
+   "codes": [
+    "demon / monster"
+   ]
+  },
+  {
+   "id": "327236",
+   "url": "http://www.metmuseum.org/art/collection/search/327236",
+   "culture": "Halaf",
+   "start": -5600,
+   "end": -5000,
+   "description": "geometric pattern",
+   "codes": [
+    "geometric"
+   ]
+  },
+  {
+   "id": "327237",
+   "url": "http://www.metmuseum.org/art/collection/search/327237",
+   "culture": "Bactria-Margiana Archaeological Complex",
+   "start": -2250,
+   "end": -1750,
+   "description": "nude winged hero dominating snakes; winged dragon",
+   "codes": [
+    "arr: combat",
+    "demon / monster",
+    "hero / master of animals",
+    "nude figure",
+    "snake",
+    "winged"
+   ]
+  },
+  {
+   "id": "327240",
+   "url": "http://www.metmuseum.org/art/collection/search/327240",
+   "culture": "Akkadian",
+   "start": -2250,
+   "end": -2150,
+   "description": "heroes wrestling rampant animals",
+   "codes": [
+    "arr: combat",
+    "hero / master of animals"
+   ]
+  },
+  {
+   "id": "327244",
+   "url": "http://www.metmuseum.org/art/collection/search/327244",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -1920,
+   "end": -1840,
+   "description": "seated figure approached by a goddess leading a worshiper",
+   "codes": [
+    "deity",
+    "seated figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327249",
+   "url": "http://www.metmuseum.org/art/collection/search/327249",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "partially nude and robed goddesses raising ankh symbols over a king; weather god",
+   "codes": [
+    "ankh / shen",
+    "arr: above/below",
+    "deity",
+    "king / royal",
+    "nude figure"
+   ]
+  },
+  {
+   "id": "327285",
+   "url": "http://www.metmuseum.org/art/collection/search/327285",
+   "culture": "unattributed",
+   "start": -1820,
+   "end": -1730,
+   "description": "nude goddess before seated deity",
+   "codes": [
+    "deity",
+    "nude figure",
+    "seated figure"
+   ]
+  },
+  {
+   "id": "327300",
+   "url": "http://www.metmuseum.org/art/collection/search/327300",
+   "culture": "Dilmun",
+   "start": -2000,
+   "end": -1750,
+   "description": "hunters and goats, rectangular pen (?)",
+   "codes": [
+    "horned animal",
+    "hunter / archer"
+   ]
+  },
+  {
+   "id": "327311",
+   "url": "http://www.metmuseum.org/art/collection/search/327311",
+   "culture": "Egyptian",
+   "start": -1479,
+   "end": -1425,
+   "description": "Bes; cartouche of Men-kheper-re (Thutmose III)",
+   "codes": [
+    "deity",
+    "inscription"
+   ]
+  },
+  {
+   "id": "327321",
+   "url": "http://www.metmuseum.org/art/collection/search/327321",
+   "culture": "Elamite",
+   "start": -2000,
+   "end": -1500,
+   "description": "worshiper before a seated ruler or deity; seated female under a grape arbor",
+   "codes": [
+    "deity",
+    "king / royal",
+    "seated figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327381",
+   "url": "http://www.metmuseum.org/art/collection/search/327381",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "smiting weather god before king and goddess",
+   "codes": [
+    "arr: combat",
+    "deity",
+    "king / royal"
+   ]
+  },
+  {
+   "id": "327382",
+   "url": "http://www.metmuseum.org/art/collection/search/327382",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "smiting weather god before a Syrian goddess, nude goddess; ankh symbols",
+   "codes": [
+    "ankh / shen",
+    "arr: combat",
+    "deity",
+    "nude figure"
+   ]
+  },
+  {
+   "id": "327435",
+   "url": "http://www.metmuseum.org/art/collection/search/327435",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "weather gods framing heraldic griffins at tree below winged sun disc and ibexes",
+   "codes": [
+    "arr: above/below",
+    "deity",
+    "griffin",
+    "horned animal",
+    "sun / star / crescent",
+    "tree",
+    "winged"
+   ]
+  },
+  {
+   "id": "327455",
+   "url": "http://www.metmuseum.org/art/collection/search/327455",
+   "culture": "Babylonian",
+   "start": -1800,
+   "end": -1700,
+   "description": "worshiper and the sun god; king; bull-man and a lion-man",
+   "codes": [
+    "bull",
+    "bull-man / human-headed bull",
+    "deity",
+    "king / royal",
+    "lion",
+    "sun / star / crescent",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327457",
+   "url": "http://www.metmuseum.org/art/collection/search/327457",
+   "culture": "Old Assyrian Trading Colony",
+   "start": -2000,
+   "end": -1800,
+   "description": "goddess leading a worshiper to a seated deity; bull god",
+   "codes": [
+    "bull",
+    "deity",
+    "seated figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327458",
+   "url": "http://www.metmuseum.org/art/collection/search/327458",
+   "culture": "unattributed",
+   "start": -1900,
+   "end": -1800,
+   "description": "bearded deity flanked by kneeling heroes; Horus and monkeys; ibex-demon; sphinx trampling serpents",
+   "codes": [
+    "arr: combat",
+    "arr: flanking",
+    "deity",
+    "demon / monster",
+    "hero / master of animals",
+    "horned animal",
+    "monkey",
+    "snake",
+    "sphinx"
+   ]
+  },
+  {
+   "id": "327459",
+   "url": "http://www.metmuseum.org/art/collection/search/327459",
+   "culture": "unattributed",
+   "start": -1820,
+   "end": -1730,
+   "description": "royal worshiper before a god on a throne; human-headed bulls below",
+   "codes": [
+    "arr: above/below",
+    "bull",
+    "bull-man / human-headed bull",
+    "deity",
+    "king / royal",
+    "seated figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327460",
+   "url": "http://www.metmuseum.org/art/collection/search/327460",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "royal figures flanking a standard; sphinxes",
+   "codes": [
+    "arr: flanking",
+    "king / royal",
+    "sphinx"
+   ]
+  },
+  {
+   "id": "327482",
+   "url": "http://www.metmuseum.org/art/collection/search/327482",
+   "culture": "unattributed",
+   "start": -1400,
+   "end": -1300,
+   "description": "hunter holding a lion; griffin attacking a stag; Master of Animals; double-headed eagle",
+   "codes": [
+    "arr: combat",
+    "bird",
+    "griffin",
+    "hero / master of animals",
+    "horned animal",
+    "hunter / archer",
+    "lion"
+   ]
+  },
+  {
+   "id": "327521",
+   "url": "http://www.metmuseum.org/art/collection/search/327521",
+   "culture": "Iran",
+   "start": -700,
+   "end": -600,
+   "description": "two sphinxes flanking a tree",
+   "codes": [
+    "arr: flanking",
+    "sphinx",
+    "tree"
+   ]
+  },
+  {
+   "id": "327600",
+   "url": "http://www.metmuseum.org/art/collection/search/327600",
+   "culture": "Akkadian",
+   "start": -2250,
+   "end": -2150,
+   "description": "bull-man combatting lion; nude hero combatting water buffalo; inscription",
+   "codes": [
+    "arr: combat",
+    "bull",
+    "bull-man / human-headed bull",
+    "hero / master of animals",
+    "inscription",
+    "lion",
+    "nude figure"
+   ]
+  },
+  {
+   "id": "327602",
+   "url": "http://www.metmuseum.org/art/collection/search/327602",
+   "culture": "Akkadian",
+   "start": -2350,
+   "end": -2150,
+   "description": "contest scene",
+   "codes": [
+    "arr: combat"
+   ]
+  },
+  {
+   "id": "327605",
+   "url": "http://www.metmuseum.org/art/collection/search/327605",
+   "culture": "Akkadian",
+   "start": -2350,
+   "end": -2150,
+   "description": "bird, inscription",
+   "codes": [
+    "bird",
+    "inscription"
+   ]
+  },
+  {
+   "id": "327617",
+   "url": "http://www.metmuseum.org/art/collection/search/327617",
+   "culture": "Babylonian",
+   "start": -2000,
+   "end": -1000,
+   "description": "suppliant goddess and offering bearer approaching Ishtar, three columns of inscription",
+   "codes": [
+    "deity",
+    "inscription",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327620",
+   "url": "http://www.metmuseum.org/art/collection/search/327620",
+   "culture": "Babylonian",
+   "start": -2000,
+   "end": -1600,
+   "description": "heroes and animals in combat, head of the monster Humbaba",
+   "codes": [
+    "arr: combat",
+    "demon / monster",
+    "hero / master of animals"
+   ]
+  },
+  {
+   "id": "327685",
+   "url": "http://www.metmuseum.org/art/collection/search/327685",
+   "culture": "Assyrian",
+   "start": -1400,
+   "end": -1200,
+   "description": "winged horse with claws and horns",
+   "codes": [
+    "winged"
+   ]
+  },
+  {
+   "id": "327700",
+   "url": "http://www.metmuseum.org/art/collection/search/327700",
+   "culture": "Proto-Elamite",
+   "start": -3100,
+   "end": -2900,
+   "description": "two horned animals, rosettes",
+   "codes": [
+    "horned animal",
+    "sun / star / crescent"
+   ]
+  },
+  {
+   "id": "327710",
+   "url": "http://www.metmuseum.org/art/collection/search/327710",
+   "culture": "Achaemenid",
+   "start": -600,
+   "end": -400,
+   "description": "battle scene with king, soldiers, enemy",
+   "codes": [
+    "king / royal"
+   ]
+  },
+  {
+   "id": "327715",
+   "url": "http://www.metmuseum.org/art/collection/search/327715",
+   "culture": "Achaemenid",
+   "start": -600,
+   "end": -400,
+   "description": "winged bull",
+   "codes": [
+    "bull",
+    "winged"
+   ]
+  },
+  {
+   "id": "327720",
+   "url": "http://www.metmuseum.org/art/collection/search/327720",
+   "culture": "Graeco-Bactrian",
+   "start": -300,
+   "end": -1,
+   "description": "hunter on horse attacking rams",
+   "codes": [
+    "arr: combat",
+    "horned animal",
+    "hunter / archer"
+   ]
+  },
+  {
+   "id": "327729",
+   "url": "http://www.metmuseum.org/art/collection/search/327729",
+   "culture": "unattributed",
+   "start": -1820,
+   "end": -1730,
+   "description": "deity, goat, and worshiper; terminal; sphinxes, guilloche, bull and leaper (?)",
+   "codes": [
+    "bull",
+    "deity",
+    "geometric",
+    "horned animal",
+    "sphinx",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327732",
+   "url": "http://www.metmuseum.org/art/collection/search/327732",
+   "culture": "unattributed",
+   "start": -1820,
+   "end": -1730,
+   "description": "offering bearer before winged deity; terminal: sphinxes, guilloche, lions",
+   "codes": [
+    "deity",
+    "geometric",
+    "lion",
+    "sphinx",
+    "winged",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327743",
+   "url": "http://www.metmuseum.org/art/collection/search/327743",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "royal figures approaching weather god; divinities",
+   "codes": [
+    "deity",
+    "king / royal"
+   ]
+  },
+  {
+   "id": "327747",
+   "url": "http://www.metmuseum.org/art/collection/search/327747",
+   "culture": "unattributed",
+   "start": -1800,
+   "end": -1600,
+   "description": "rows of animals; falcons flanking goat, Taweret goddesses",
+   "codes": [
+    "arr: flanking",
+    "bird",
+    "deity",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "327760",
+   "url": "http://www.metmuseum.org/art/collection/search/327760",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "four registers: hands, human and goat heads",
+   "codes": [
+    "horned animal"
+   ]
+  },
+  {
+   "id": "327761",
+   "url": "http://www.metmuseum.org/art/collection/search/327761",
+   "culture": "Mitanni",
+   "start": -2000,
+   "end": -1000,
+   "description": "male and griffin demon slaying animal; terminal: animal attack scenes, guilloche",
+   "codes": [
+    "arr: combat",
+    "demon / monster",
+    "geometric",
+    "griffin"
+   ]
+  },
+  {
+   "id": "327766",
+   "url": "http://www.metmuseum.org/art/collection/search/327766",
+   "culture": "unattributed",
+   "start": -1720,
+   "end": -1650,
+   "description": "confronted king and goddess (?), five rows of inscription",
+   "codes": [
+    "arr: confronted",
+    "deity",
+    "inscription",
+    "king / royal"
+   ]
+  },
+  {
+   "id": "327775",
+   "url": "http://www.metmuseum.org/art/collection/search/327775",
+   "culture": "Babylonian",
+   "start": -2000,
+   "end": -1750,
+   "description": "suppliant goddesses and worshipers",
+   "codes": [
+    "deity",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "327777",
+   "url": "http://www.metmuseum.org/art/collection/search/327777",
+   "culture": "Mitanni",
+   "start": -1500,
+   "end": -1200,
+   "description": "two bullmen flanking sun-disc; horse, griffin",
+   "codes": [
+    "arr: flanking",
+    "bull-man / human-headed bull",
+    "griffin",
+    "sun / star / crescent"
+   ]
+  },
+  {
+   "id": "327802",
+   "url": "http://www.metmuseum.org/art/collection/search/327802",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1300,
+   "description": "human figure flanked by sphinxes, birds",
+   "codes": [
+    "arr: flanking",
+    "bird",
+    "sphinx"
+   ]
+  },
+  {
+   "id": "327803",
+   "url": "http://www.metmuseum.org/art/collection/search/327803",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1200,
+   "description": "horned animals",
+   "codes": [
+    "horned animal"
+   ]
+  },
+  {
+   "id": "327806",
+   "url": "http://www.metmuseum.org/art/collection/search/327806",
+   "culture": "Cypriot",
+   "start": -1250,
+   "end": -1000,
+   "description": "bull, bucranium, and birds",
+   "codes": [
+    "bird",
+    "bull"
+   ]
+  },
+  {
+   "id": "327809",
+   "url": "http://www.metmuseum.org/art/collection/search/327809",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1300,
+   "description": "animal-headed divinities with prey",
+   "codes": [
+    "deity"
+   ]
+  },
+  {
+   "id": "327810",
+   "url": "http://www.metmuseum.org/art/collection/search/327810",
+   "culture": "Cypriot",
+   "start": -1300,
+   "end": -1200,
+   "description": "confronted upright lion and griffin before a seated figure",
+   "codes": [
+    "arr: confronted",
+    "griffin",
+    "lion",
+    "seated figure"
+   ]
+  },
+  {
+   "id": "327812",
+   "url": "http://www.metmuseum.org/art/collection/search/327812",
+   "culture": "Cypriot",
+   "start": -1300,
+   "end": -1000,
+   "description": "lion and horned animal",
+   "codes": [
+    "horned animal",
+    "lion"
+   ]
+  },
+  {
+   "id": "327813",
+   "url": "http://www.metmuseum.org/art/collection/search/327813",
+   "culture": "Cypriot",
+   "start": -1300,
+   "end": -1000,
+   "description": "bull with head reversed",
+   "codes": [
+    "bull"
+   ]
+  },
+  {
+   "id": "327816",
+   "url": "http://www.metmuseum.org/art/collection/search/327816",
+   "culture": "Cypriot",
+   "start": -1500,
+   "end": -1400,
+   "description": "bird, man, horned animal",
+   "codes": [
+    "bird",
+    "horned animal"
+   ]
+  },
+  {
+   "id": "327818",
+   "url": "http://www.metmuseum.org/art/collection/search/327818",
+   "culture": "Cypriot",
+   "start": -1400,
+   "end": -1200,
+   "description": "palmette tree flanked by winged griffin and caprid; figure between them with raised hands; ingot",
+   "codes": [
+    "arr: flanking",
+    "griffin",
+    "horned animal",
+    "tree",
+    "winged"
+   ]
+  },
+  {
+   "id": "327819",
+   "url": "http://www.metmuseum.org/art/collection/search/327819",
+   "culture": "unattributed",
+   "start": -1400,
+   "end": -1300,
+   "description": "Master of Animals between lions, griffins, Minoan genius",
+   "codes": [
+    "arr: combat",
+    "demon / monster",
+    "griffin",
+    "hero / master of animals",
+    "lion"
+   ]
+  },
+  {
+   "id": "329060",
+   "url": "http://www.metmuseum.org/art/collection/search/329060",
+   "culture": "Neo-Sumerian",
+   "start": -2028,
+   "end": -2004,
+   "description": "seated figure approached by a goddess leading a worshiper",
+   "codes": [
+    "deity",
+    "seated figure",
+    "worshiper"
+   ]
+  },
+  {
+   "id": "329081",
+   "url": "http://www.metmuseum.org/art/collection/search/329081",
+   "culture": "Sumerian",
+   "start": -3100,
+   "end": -2900,
+   "description": "administrative account of barley distribution with cylinder seal impression of a male figure, hunting dogs, and boars",
+   "codes": [
+    "hunter / archer"
+   ]
+  },
+  {
+   "id": "329090",
+   "url": "http://www.metmuseum.org/art/collection/search/329090",
+   "culture": "Akkadian",
+   "start": -2250,
+   "end": -2150,
+   "description": "hunting scene",
+   "codes": [
+    "hunter / archer"
+   ]
+  },
+  {
+   "id": "331665",
+   "url": "http://www.metmuseum.org/art/collection/search/331665",
+   "culture": "unattributed",
+   "start": -1400,
+   "end": -1300,
+   "description": "demons and animals",
+   "codes": [
+    "demon / monster"
+   ]
+  }
+ ]
+}

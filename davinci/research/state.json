@@ -260,6 +260,24 @@
    "question": "How did Olmec and later Mesoamerican artists distinguish incense pouches from baskets and other containers, and is the pouch shape consistent across monuments?",
    "why": "La Venta Monument 19 shows both a pouch and a basket; a within-culture shape catalogue would show whether the 'bag' is a fixed sign with a fixed meaning, the precondition for any cross-cultural comparison.",
    "first_test": "Collect museum open-access photographs of Olmec and Maya figures holding pouches; record shape, handle and context in symbols.json."
+  },
+  {
+   "id": "Q-029",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 8,
+   "status": "queued",
+   "question": "Do the motif pairings found in INV-009 still hold when motifs are coded from the seal photographs instead of the museum titles?",
+   "why": "Curators describe scenes with set phrases, which could create or hide regularities; only the images can show the real arrangement.",
+   "first_test": "Open the Met photographs of the 132 seals (image servers were unreachable in cycle 11), code motifs and their positions, and compare with the title coding."
+  },
+  {
+   "id": "Q-030",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 8,
+   "status": "queued",
+   "question": "With the known presentation and contest scenes removed, do any motif arrangements recur across unrelated cultures on a wider set of symbol-bearing objects (scarabs, amulets, stamp seals, pottery marks)?",
+   "why": "INV-009 showed the search method recovers known conventions; pointed at a broader, less-studied corpus it could surface ones nobody has catalogued.",
+   "first_test": "Extend seal_motif_patterns.py to all symbol-bearing objects in the library, fix the vocabulary and the prediction first, and score a held-out 40%."
   }
  ],
  "investigations": [
@@ -1293,6 +1311,114 @@
      "work": "Continued (Symbol Research still furthest below target; opening a new investigation was not allowed two sessions running). Pursued Q-026: the 1959 excavation report could not be opened (Smithsonian PDF refused; archive.org not permitted), but Garcia's thesis pp. 43, 55-57 (read verbatim) traces the incense-bag reading to Drucker et al. 1959 and Soustelle 1984, records a separate basket on the same carving, no described handle, and no find context. Re-ran handbag_compare.py: output unchanged. Updated SYM-006."
     }
    ]
+  },
+  {
+   "id": "INV-009",
+   "division": "Symbol Research",
+   "opened": "2026-12-06",
+   "updated": "2026-12-06",
+   "status": "Existing knowledge confirmed",
+   "title": "Do any combinations of motifs on ancient seals recur more often than chance in ways scholars have not already described?",
+   "why": "This is the lab's first open-ended search for unknown patterns rather than a test of a popular claim. Seals carry small, standardised images made in huge numbers across 3,000 years of West Asian and Mediterranean history, so a regular combination of motifs that cuts across cultures could reveal a shared convention nobody has catalogued. Museum descriptions of individual seals are rarely compared in bulk, so such patterns could be overlooked.",
+   "primary_evidence": [
+    {
+     "description": "Cylinder seal and modern impression: seated figure approached by a goddess leading a worshiper (the 'presentation' pattern found by the search). Photograph present in the record.",
+     "source": "Old Assyrian Trading Colony cylinder seal, early 2nd millennium BCE (object)",
+     "edition": "Metropolitan Museum of Art open-access collection record and public-domain photograph",
+     "pages": "object record 327244",
+     "url": "https://www.metmuseum.org/art/collection/search/327244",
+     "verified": "2026-12-06 (API record opened this session; title, culture, date and photograph confirmed)"
+    },
+    {
+     "description": "Cylinder seal and modern impression: bull-man combatting lion; nude hero combatting water buffalo; inscription (the 'hero in combat' pattern). Photograph present in the record.",
+     "source": "Akkadian cylinder seal, ca. 2250-2150 BCE (object)",
+     "edition": "Metropolitan Museum of Art open-access collection record (stored copy of 2026-12-02 served by the fetch tool)",
+     "pages": "object record 327600",
+     "url": "https://www.metmuseum.org/art/collection/search/327600",
+     "verified": "2026-12-06 (API record opened this session; title, culture, date and photograph confirmed)"
+    },
+    {
+     "description": "Cylinder seal and modern impression: suppliant goddesses (deity and worshiper pattern, Kassite-period group). Photograph present in the record.",
+     "source": "Babylonian or Kassite cylinder seal, ca. 17th-16th century BCE (object)",
+     "edition": "Metropolitan Museum of Art open-access collection record",
+     "pages": "object record 324031",
+     "url": "https://www.metmuseum.org/art/collection/search/324031",
+     "verified": "2026-12-06 (API record opened this session; title, culture, date and photograph confirmed)"
+    },
+    {
+     "description": "All 132 coded seal descriptions with object page URLs are listed in data/seal_motif_patterns.json (seals).",
+     "source": "Metropolitan Museum of Art seal, stamp-seal, scarab and sealing records, ca. 4500 BCE to 1000 CE (objects)",
+     "edition": "Historical Evidence Library snapshot data/bulk.json (Met open-access API, fetched 2026-12-06)",
+     "pages": "132 object records",
+     "url": "https://www.metmuseum.org/art/collection/search/327244",
+     "verified": "2026-12-06 (three records re-opened; the rest used from the library snapshot)"
+    }
+   ],
+   "interpretation": "Confidence moderate. Of 23 motif pairings that looked unusual in the discovery seals, only two came back on the held-out seals: a worshiper or suppliant with a deity, and a hero in combat with animals. Both are the best-known seal themes of ancient Mesopotamia (the presentation scene and the contest scene), so the search found real structure but nothing new. The other 21 were noise from a small sample. Strongest alternative: the Met's short titles use set phrases for these scenes, so part of the regularity may come from how curators write titles rather than from the seals; reading the images themselves would settle this.",
+   "prior_work": "Both confirmed patterns are standard categories in seal studies. The Johns Hopkins Archaeological Museum describes 'presentation before a god' and 'contest scene' seals (https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/presentation-before-a-god ; https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/assyro-babylonian-contest-scene). Statistical analysis of motif composition on seals is also published: A. Di Ludovico and S. Camiz, 'A quantitative approach to Ur III Mesopotamian figurative languages', Archeologia e Calcolatori 25 (2014) 7-32, correspondence analysis of 354 Ur III presentation scenes (https://www.archcalc.cnr.it/indice/PDF25/01_Camiz_Di_Ludovico.pdf), and M. Kelly-Buccellati's 1977 quantitative analysis of seal iconography (https://urkesh.org/attach/mKB_1977_Quantitative_Analysis.pdf). Searches run: 'cylinder seal presentation scene worshiper led to seated deity contest scene hero animals'; 'quantitative statistical analysis motif co-occurrence Mesopotamian cylinder seals iconography database'.",
+   "next": "Turn the search toward motif arrangements that seal studies do not already name. Two steps: (1) measure from the seal photographs, not the titles, once images can be opened, so curators' wording cannot create the pattern; (2) rerun the same method on a larger and more varied set of symbol-bearing objects (scarabs, amulets, pottery marks, textiles), with the two known scene types removed, and fix the prediction before scoring the held-out part.",
+   "plain": "The lab ran its first open search for hidden patterns in the pictures carved on 132 ancient seals in the Met's collection. It split the seals in two, looked for pictures that kept turning up together in the first half, and then checked whether those pairings held in the second half. Out of 23 pairings that looked promising, only two held up, and both are famous: a worshipper being led to a god, and a hero wrestling animals. That means the method works, but these seals hold nothing new. Next the lab will look at the seal photos themselves and at other kinds of objects.",
+   "hypotheses": [
+    {
+     "id": "H-032",
+     "statement": "Some pairs of motifs or arrangements appear together on the same seal more often than their individual frequencies predict.",
+     "test": "Fixed motif vocabulary (25 motifs, 4 arrangements) coded from 132 Met seal descriptions; random 60/40 split (seed 20261206); discovery set: shuffle-tokens permutation null, 2,000 permutations, Benjamini-Hochberg across 31 tested pairs (davinci/scripts/seal_motif_patterns.py, output davinci/data/seal_motif_patterns.json).",
+     "result": "23 of 31 pairs exceeded chance in the discovery set at q < 0.10.",
+     "status": "supported in discovery only"
+    },
+    {
+     "id": "H-033",
+     "statement": "Prediction fixed before scoring held-out seals: every pair surviving discovery also co-occurs above chance on the 53 held-out seals (one-sided p < 0.05 after BH).",
+     "test": "Same null model on the held-out seals only.",
+     "result": "Failed for 21 of 23. Confirmed: arr: combat + hero / master of animals (held-out 6 seals vs 1.28 expected, q 0.0057); deity + worshiper (held-out 8 seals vs 2.23 expected, q 0.0057). Full table: arr: above/below + bull: discovery 3 vs 0.83 expected (q 0.0551), held-out 1 vs 0.49 (q 0.6995); arr: above/below + deity: discovery 5 vs 1.9 expected (q 0.0365), held-out 1 vs 1.05 (q 1.0); arr: above/below + king / royal: discovery 5 vs 0.92 expected (q 0.0052), held-out 0 vs 0.37 (q 1.0); arr: combat + bull: discovery 4 vs 1.22 expected (q 0.0365), held-out 3 vs 1.5 (q 0.4282); arr: combat + demon / monster: discovery 4 vs 0.84 expected (q 0.0062), held-out 2 vs 0.9 (q 0.5147); arr: combat + griffin: discovery 5 vs 1.72 expected (q 0.0324), held-out 2 vs 1.31 (q 0.6995); arr: combat + hero / master of animals: discovery 4 vs 0.68 expected (q 0.0062), held-out 6 vs 1.28 (q 0.0057); arr: combat + hunter / archer: discovery 3 vs 0.7 expected (q 0.0365), held-out 1 vs 0.66 (q 0.8176); arr: combat + lion: discovery 6 vs 1.61 expected (q 0.0077), held-out 4 vs 1.49 (q 0.1724); arr: flanking + tree: discovery 4 vs 0.42 expected (q 0.0052), held-out 1 vs 0.34 (q 0.6995); bird + horned animal: discovery 4 vs 1.33 expected (q 0.0365), held-out 3 vs 1.45 (q 0.4282); bull + bull-man / human-headed bull: discovery 3 vs 0.43 expected (q 0.0232), held-out 2 vs 0.27 (q 0.1341); bull + king / royal: discovery 3 vs 1.03 expected (q 0.0831), held-out 0 vs 0.6 (q 1.0); bull + winged: discovery 3 vs 0.62 expected (q 0.0324), held-out 0 vs 0.64 (q 1.0); deity + king / royal: discovery 7 vs 2.38 expected (q 0.0155), held-out 2 vs 1.33 (q 0.6995); deity + nude figure: discovery 5 vs 1.91 expected (q 0.0365), held-out 0 vs 0.54 (q 1.0); deity + seated figure: discovery 5 vs 2.4 expected (q 0.0819), held-out 4 vs 1.77 (q 0.3149); deity + worshiper: discovery 11 vs 2.58 expected (q 0.0052), held-out 8 vs 2.23 (q 0.0057); demon / monster + griffin: discovery 3 vs 0.86 expected (q 0.0651), held-out 1 vs 0.45 (q 0.6995); geometric + griffin: discovery 3 vs 1.04 expected (q 0.0855), held-out 0 vs 0.43 (q 1.0); hero / master of animals + lion: discovery 3 vs 0.69 expected (q 0.0365), held-out 2 vs 0.71 (q 0.4282); horned animal + lion: discovery 5 vs 2.17 expected (q 0.0651), held-out 1 vs 1.67 (q 1.0); seated figure + vessel / container: discovery 3 vs 0.57 expected (q 0.0275), held-out 0 vs 0.49 (q 1.0).",
+     "status": "rejected as stated; two pairs confirmed"
+    },
+    {
+     "id": "H-034",
+     "statement": "The confirmed pairs are a convention not yet described in the literature.",
+     "test": "Literature search for the specific combinations.",
+     "result": "Both are standard, published scene types (presentation scene; contest scene), already analysed quantitatively (Di Ludovico and Camiz 2014).",
+     "status": "rejected"
+    }
+   ],
+   "evidence": [
+    {
+     "source": "Johns Hopkins Archaeological Museum, Ancient Cylinder Seals: presentation before a god",
+     "kind": "institutional",
+     "url": "https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/presentation-before-a-god"
+    },
+    {
+     "source": "Johns Hopkins Archaeological Museum, Ancient Cylinder Seals: Assyro-Babylonian contest scene",
+     "kind": "institutional",
+     "url": "https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/assyro-babylonian-contest-scene"
+    },
+    {
+     "source": "Di Ludovico and Camiz, Archeologia e Calcolatori 25 (2014) 7-32",
+     "kind": "peer-reviewed",
+     "url": "https://www.archcalc.cnr.it/indice/PDF25/01_Camiz_Di_Ludovico.pdf"
+    }
+   ],
+   "missing_evidence": [
+    "Seal photographs themselves (Met image servers could not be reached from this session; motifs were coded from Met titles)",
+    "A larger sample: 132 described seals, mostly West Asian and Cypriot; 39 have no culture attribution",
+    "Seals from regions outside the Near East and Mediterranean"
+   ],
+   "novelty": {
+    "verdict": "not new",
+    "notes": "The two patterns that survived held-out testing are the presentation scene and the contest scene, both standard in seal studies and already analysed statistically."
+   },
+   "next_steps": [
+    "Q-029: code motifs from seal photographs rather than titles",
+    "Q-030: repeat the held-out pattern search on a larger, wider set of symbol-bearing objects with known scene types removed"
+   ],
+   "outcome": "First open-ended symbol pattern search: 23 candidate motif pairings on 132 seals, only 2 held up on unseen seals, and both are well-known scene types (worshiper led to a god; hero fighting animals). Method works; no unknown pattern; no discovery.",
+   "sessions": [
+    {
+     "date": "2026-12-06",
+     "cycle": 11,
+     "work": "Opened under the operator's symbols-only directive (Symbol Research now the only division; INV-008's sources still unreachable, so per its own next step the division moved to a new comparison). Coded 132 Met seal descriptions, ran a discovery/held-out permutation search with BH correction, re-opened three Met records, searched the literature."
+    }
+   ]
   }
  ],
  "lost_knowledge": [
@@ -1539,6 +1665,18 @@
    ],
    "summary": "INV-008 continued: the La Venta 'handbag' was read as an incense (copal) pouch by its excavators (Drucker et al. 1959, via Garcia p. 56); the same carving shows a separate basket and has no find context. H-030 rejection stands. No discovery.",
    "plain": "Today the lab went back to the 'handbag' said to appear in Turkey, Iraq and Mexico. It could not open the original 1955 dig report, but a university thesis that quotes it shows that the diggers themselves saw the Mexican object as a pouch for incense, and that the same carving shows a separate basket, so the ancient artist drew the two differently. That makes the idea of one shared 'handbag' symbol even weaker. Next the lab wants to measure the shapes from photographs. Discoveries so far: zero."
+  },
+  {
+   "n": 11,
+   "date": "2026-12-06",
+   "actions": [
+    "Operator directive: 'find patterns unknown in the symbols only'. Allocation set to Symbol Research 1.0, others 0; top-level operator_review added; PROTOCOL.md and page updated",
+    "INV-008's photo and report sources still unreachable (Met image servers refused), so per its own next step the division moved to a new comparison: opened INV-009",
+    "Coded 132 Met seal descriptions with a fixed motif vocabulary; discovery/held-out permutation search with BH correction (seal_motif_patterns.py)",
+    "Re-opened three Met seal records; literature search found both surviving patterns already published; added Q-029, Q-030"
+   ],
+   "summary": "Symbols-only from now on. INV-009: of 23 motif pairs above chance on 79 discovery seals, 2 held on 53 held-out seals (deity + worshiper; hero + combat), both standard published scene types. Existing knowledge confirmed. No discovery.",
+   "plain": "The operator told the lab to study only symbols from now on, looking for patterns nobody has noticed. The lab then searched 132 ancient seals for pictures that keep appearing together, and checked its finds on seals it had held back. Only two pairings held up, a worshipper led to a god and a hero fighting animals, and both are already well known to scholars. Next the lab will code the seal photos themselves and widen the search to other objects. Discoveries so far: zero."
   }
  ],
  "categories": [
@@ -1581,7 +1719,7 @@
   {
    "name": "Human communication with wild animals",
    "lead": "INV-005",
-   "status": "major research programme",
+   "status": "major research programme (paused 2026-12-06: symbols-only directive)",
    "since": "2026-12-06"
   },
   {
@@ -1590,5 +1728,10 @@
    "status": "standing programme",
    "since": "2026-12-06"
   }
- ]
+ ],
+ "operator_review": {
+  "date": "2026-12-06",
+  "notes": "Operator: \"find patterns unknown in the symbols only\". The lab now looks only for previously unknown patterns in the symbols on real artifacts. Symbol Research is the only division (allocation.json: Symbol Research 1.0, the others 0). Lost Human Knowledge and Open Investigations are paused; their records stay as they are.",
+  "addressed": "Cycle 11 (2026-12-06): allocation changed, PROTOCOL.md and the page updated, and the first symbols-only session opened INV-009, an open-ended pattern search across described seals."
+ }
 }
