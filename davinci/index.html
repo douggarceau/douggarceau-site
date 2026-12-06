@@ -66,6 +66,14 @@ mark{background:rgba(232,184,32,.28);color:#fff;padding:0 2px}
 .six>div{padding:16px 20px;border-bottom:1px solid var(--line)}.six>div:last-child{border-bottom:0}
 .six h4{margin:0 0 6px;font:800 13px var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .six p,.six li{margin:4px 0;font-size:18px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
+.lcard{background:var(--p2);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
+.lcard:hover{border-color:#5b7aa6}.lcard .im{height:170px;background:#081226;display:flex;align-items:center;justify-content:center;color:var(--dim);font:12px var(--lb)}
+.lcard img{width:100%;height:170px;object-fit:contain;background:#081226}.lcard .tx{padding:8px 10px;font:14px/1.35 var(--lb)}.lcard .tx b{display:block;font-weight:700}.lcard .tx span{color:var(--dim);font-size:12px}
+dialog{max-width:min(980px,94vw);width:100%;background:#0E1E36;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0}dialog::backdrop{background:rgba(0,0,0,.7)}
+.det{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;padding:20px}.det img{width:100%;max-height:520px;object-fit:contain;background:#081226;border-radius:6px}.det dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0;font-size:15px}.det dt{color:var(--dim);font:700 12px var(--lb);text-transform:uppercase;letter-spacing:.06em;padding-top:3px}.det dd{margin:0}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:64px;height:64px;object-fit:cover;cursor:pointer;border-radius:4px}
+@media(max-width:800px){.det{grid-template-columns:1fr}.det dl{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);color:var(--dim)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}nav.side{display:none}#navsel{display:block}.bar{grid-template-columns:110px 1fr 56px}}
 </style></head>
@@ -99,6 +107,20 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <p>A scheduled AI research agent runs one research cycle a day. It reads the laboratory's memory, chooses what to investigate and why, searches public sources and the scientific literature, states hypotheses that could fail, tests them with computation where possible, checks whether a finding is already known, and records everything here, including failures. The operator sets the mission and evaluates results; the machine chooses the research. Its operating rules are public: <a href="https://github.com/douggarceau/douggarceau-site/blob/main/davinci/agent/PROTOCOL.md">research agent protocol</a>.</p></div>
 </section>
 
+<section id="evidence" data-title="Historical Evidence Library">
+<h2>Historical Evidence Library</h2>
+<p class="lede" id="lede2">Loading the collection…</p>
+<div class="panel" style="padding:14px 16px">
+<div class="row"><input id="lq" type="search" placeholder="Search names, materials, symbols" style="flex:1;min-width:220px"><select id="lsort" aria-label="Sort"><option value="old">Oldest first</option><option value="new">Newest first</option><option value="name">Name A–Z</option></select><button class="sec" type="button" id="lview">Table view</button></div>
+<div class="row" id="lfilters"></div>
+<div class="row"><label class="note"><input type="checkbox" id="lphoto"> Only objects with a museum photograph</label><input id="lfrom" type="number" placeholder="From year (–3000 = 3000 BCE)" style="width:230px"><input id="lto" type="number" placeholder="To year" style="width:130px"><button class="sec" type="button" id="lreset">Clear filters</button></div>
+<p id="lcount" class="mono" style="margin:4px 0 0"></p></div>
+<div id="lgrid" class="lgrid"></div>
+<div id="ltablewrap" style="display:none"><table><thead><tr><th></th><th>Object</th><th>Civilization / place</th><th>Date</th><th>Material</th><th>Accession</th></tr></thead><tbody id="ltable"></tbody></table></div>
+<p style="text-align:center"><button class="sec" type="button" id="lmore">Show more</button></p>
+<dialog id="ldlg" aria-label="Object details"><div id="ldet"></div></dialog>
+</section>
+
 <section id="lost" data-title="Lost Human Knowledge" >
 <div class="kick">Flagship investigation</div>
 <h2>Lost Human Knowledge</h2>
@@ -130,13 +152,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <div class="panel"><div class="bars" id="gbars"></div></div>
 </section>
 
-<section id="evidence" data-title="Historical Evidence Database">
-<h2>Historical Evidence Database</h2>
-<p class="lede" id="elede"></p>
-<div class="row"><input id="eq" placeholder="Search title, medium or tags" style="flex:1;min-width:220px"><select id="eregion"><option value="">All regions</option></select><select id="eculture"><option value="">All cultures</option></select><input id="efrom" type="number" placeholder="From year" style="width:120px"><input id="eto" type="number" placeholder="To year" style="width:120px"></div>
-<div class="row"><button class="sec" id="eprev">Previous</button><button class="sec" id="enext">Next</button><span id="epage" class="mono"></span></div>
-<table><thead><tr><th>Record</th><th>Culture / region</th><th>Date</th><th>Medium</th><th>Tags</th></tr></thead><tbody id="erows"></tbody></table>
-</section>
+
 
 <section id="patterns" data-title="Pattern Discovery">
 <h2>Pattern Discovery</h2>
@@ -258,17 +274,10 @@ $('tcycles').innerHTML='<tr><th>Date</th><th>Event</th></tr>'+[['2026-12-05','Mu
 // geography
 function geo(){const k=$('gmode').value,q=$('gq').value.toLowerCase(),m=new Map();R.forEach(r=>{const v=r[k]||'(not catalogued)';m.set(v,(m.get(v)||0)+1)});const rows=[...m].filter(([v])=>v.toLowerCase().includes(q)).sort((a,b)=>b[1]-a[1]).slice(0,60),mx=Math.max(1,...rows.map(x=>x[1]));$('gbars').innerHTML=rows.map(([v,n])=>`<div class="bar"><a href="#evidence" data-k="${k}" data-v="${esc(v)}">${esc(v)}</a><i style="width:${n/mx*100}%"></i><span>${fmt(n)}</span></div>`).join('')}
 $('gmode').onchange=$('gq').oninput=geo;geo();
-$('gbars').onclick=e=>{const a=e.target.closest('a');if(!a)return;$('eregion').value=a.dataset.k==='region'?(a.dataset.v==='(not catalogued)'?'':a.dataset.v):'';$('eculture').value=a.dataset.k==='culture'?(a.dataset.v==='(not catalogued)'?'':a.dataset.v):'';ep=0;ev()};
+$('gbars').onclick=e=>{const a=e.target.closest('a');if(!a||a.dataset.v==='(not catalogued)')return;window.libFilter&&window.libFilter(a.dataset.k==='region'?'geo':'civ',a.dataset.v)};
 
-// evidence database
-$('elede').textContent=`${fmt(R.length)} public-domain catalog records from the Metropolitan Museum of Art Open Access data set, selected by keyword (inscriptions, seals, tablets, amulets, manuscripts, symbols). Catalog descriptions are the museum's, not classifications by this laboratory.`;
-[...regions].sort().forEach(v=>$('eregion').add(new Option(v,v)));[...cultures].sort().forEach(v=>$('eculture').add(new Option(v,v)));
-let ep=0;function ev(){const q=$('eq').value.toLowerCase(),rg=$('eregion').value,cu=$('eculture').value,f=$('efrom').value===''?null:+$('efrom').value,t=$('eto').value===''?null:+$('eto').value;
-const r=R.filter(x=>(!rg||x.region===rg)&&(!cu||x.culture===cu)&&(f===null||(x.e??x.s??-1e9)>=f)&&(t===null||(x.s??1e9)<=t)&&(!q||q.split(/\s+/).every(w=>(x.title+' '+x.medium+' '+x.tags+' '+x.culture+' '+x.region).toLowerCase().includes(w))));
-const pages=Math.max(1,Math.ceil(r.length/50));ep=Math.max(0,Math.min(ep,pages-1));$('epage').textContent=`${fmt(r.length)} records · page ${ep+1} of ${pages}`;
-$('erows').innerHTML=r.slice(ep*50,ep*50+50).map(x=>`<tr><td>${link(x.url,x.title||'Untitled')}<br><span class="mono note">Met ${esc(x.id)}</span></td><td>${esc(x.culture)}${x.culture&&x.region?'<br>':''}<span class="note">${esc(x.region)}</span></td><td class="mono">${x.s===null?'—':esc(x.s===x.e?yr(x.s):yr(x.s)+' – '+yr(x.e))}</td><td>${esc(x.medium)}</td><td class="note">${esc((x.tags||'').split('|').join(', '))}</td></tr>`).join('')}
-['eq','eregion','eculture','efrom','eto'].forEach(i=>$(i).oninput=()=>{ep=0;ev()});window.openEvidence=q=>{$('eq').value=q;$('eregion').value='';$('eculture').value='';$('efrom').value='';$('eto').value='';ep=0;ev();location.hash='evidence'};$('eprev').onclick=()=>{ep--;ev()};$('enext').onclick=()=>{ep++;ev()};ev();
-
+window.openEvidence=q=>{location.hash='evidence';window.libSearch&&window.libSearch(q)};
+window.initLibrary&&window.initLibrary(R,state);
 // patterns
 $('pmethods').innerHTML=`<table><tr><th>Method</th><th>Null model</th><th>Status</th></tr>
 <tr><td>Catalog motif co-tag ranking (inherited)</td><td>Tag-token permutation, Benjamini–Hochberg</td><td>${badge('retired')}<br><span class="note">${fmt(tests.pairs_tested)} pairs tested; ${fmt(exceed)} exceed chance, all documented subjects (INV-001)</span></td></tr>
@@ -342,4 +351,5 @@ $('seqrun').onclick=()=>{const lines=$('seqin').value.trim().split(/\n/).map(s=>
 // glyph similarity
 $('vscan').onclick=async()=>{const out=$('vout');out.textContent='Computing…';await new Promise(r=>setTimeout(r,20));const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d',{willReadFrequently:true});const mask=g=>{x.clearRect(0,0,48,48);x.font='36px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(g,24,24);const d=x.getImageData(0,0,48,48).data,a=[];for(let y=0;y<48;y+=3)for(let X=0;X<48;X+=3){let n=0;for(let j=0;j<3;j++)for(let i=0;i<3;i++)n+=d[((y+j)*48+X+i)*4+3];a.push(n>300?1:0)}return a};const miss=mask(String.fromCodePoint(0x10ffff)).join(''),v=G.map(s=>({...s,m:mask(s.g)})).filter(s=>s.m.join('')!==miss&&s.m.some(Boolean));let best=[];for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){if(v[i].script===v[j].script)continue;let I=0,U=0;for(let k=0;k<256;k++){I+=v[i].m[k]&v[j].m[k];U+=v[i].m[k]|v[j].m[k]}const s=I/U;if(s>=.75){best.push([s,v[i],v[j]]);if(best.length>200){best.sort((a,b)=>b[0]-a[0]);best.length=50}}}best.sort((a,b)=>b[0]-a[0]);out.textContent=`Rendered signs: ${v.length} / ${G.length}; candidate pairs (top 50, no null model):\n`+best.slice(0,50).map(([s,a,b])=>`${a.g} U+${a.code} ${a.script} ↔ ${b.g} U+${b.code} ${b.script} | ${(s*100).toFixed(1)}%`).join('\n')};
 </script>
+<script src="library.js"></script>
 </body></html>
