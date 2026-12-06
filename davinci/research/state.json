@@ -134,6 +134,33 @@
    "question": "How did Irrawaddy fishermen call dolphins to their cast nets in the 1870s, and has the signal or the partnership changed since?",
    "why": "Myanmar holds one of the last active human-dolphin partnerships; a 19th-century description would show whether the signals and the attachment of particular dolphins to particular villages are old or recent.",
    "first_test": "Find the OCR text of John Anderson, Anatomical and Zoological Researches (1878), Orcaella section; compare its description with the modern accounts summarised in the 2022 review."
+  },
+  {
+   "id": "Q-015",
+   "category": "Lost manufacturing techniques",
+   "priority": 15,
+   "status": "queued",
+   "question": "Does Krasheninnikov (1755) describe a sugar forming on dried sweet grass from his own observation, or is the claim borrowed from Steller or from European practice?",
+   "why": "The one eyewitness read (Lesseps 1787-88) does not mention the sugar; tracing the claim to its first author decides whether a Kamchatkan sweetener ever existed.",
+   "first_test": "Read the sweet grass passage in Opisanie zemli Kamchatki Part 2 ch. 5 and Part 4 ch. 6, and Steller's Beschreibung von dem Lande Kamtschatka (1774), and compare method, place and wording."
+  },
+  {
+   "id": "Q-016",
+   "category": "Lost manufacturing techniques",
+   "priority": 16,
+   "status": "queued",
+   "question": "Can cow parsnip leaf-stalks dried and bundled as described actually grow a sweet coating, and how much sugar do they contain?",
+   "why": "If the stalks contain too little soluble sugar, the reported coating must be something else, and the sugar story can be rejected on physical grounds.",
+   "first_test": "Search food-chemistry literature for soluble sugar content of Heracleum sphondylium or H. maximum petioles, fresh and dried; if figures exist, compute whether drying could concentrate sugar to the surface."
+  },
+  {
+   "id": "Q-017",
+   "category": "Lost manufacturing techniques",
+   "priority": 17,
+   "status": "queued",
+   "question": "Did the Kamchatkan way of preparing sweet grass spread to Alaska with Russian traders, as the Alaskan name for the plant suggests?",
+   "why": "Solovioff says the Aleutian islanders lacked the skill in the 1760s; later spread would show how a food technique travels with a colonial trade.",
+   "first_test": "Look for 19th-century Russian-American and Alaskan accounts of cow parsnip preparation and compare with Lesseps's description."
   }
  ],
  "investigations": [
@@ -577,6 +604,102 @@
     "Q-014: find and read Anderson 1878 on Irrawaddy dolphin fishing and compare with modern Myanmar reports",
     "Q-004: continue the register of historical human-animal cooperation accounts, with this case classified as corroborated and lost"
    ]
+  },
+  {
+   "id": "INV-006",
+   "status": "closed",
+   "outcome": "sweet grass as a carefully handled, dried winter food of the Kamchadales corroborated by an eyewitness; turning it into spirit under Crown sale corroborated; the claim that a sugar forms on the dried stalks not confirmed by the eyewitness read and its origin still untraced; no discovery",
+   "division": "Lost Human Knowledge",
+   "opened": "2026-12-05",
+   "updated": "2026-12-05",
+   "title": "Did the people of Kamchatka make a sugar from dried 'sweet grass' (cow parsnip) stalks, and what happened to that food knowledge after Russian rule?",
+   "why": "Eighteenth-century writers on Kamchatka (far eastern Siberia) describe a tall wild plant the Russians called sladkaya trava, 'sweet grass', a cow parsnip (genus Heracleum). The Itelmen (Kamchadale) people gathered its stalks, prepared them so as not to hurt their skin, and dried them as a winter vegetable; a later plant handbook says a sugar-like sweet substance forms on stalks dried and bundled in this way. After the Russian conquest the plant was turned mainly into a distilled spirit sold by the government. A sweetener made from a wild northern plant, in a region with no sugar crops, would be a real piece of lost food technology, and the case sits in ethnographic travel books rather than in food science, so it may have been overlooked. It also moves the lab to north-east Asia and the 18th century, away from the Indian, south Chinese and Australian cases of earlier cycles.",
+   "primary_evidence": [
+    {
+     "description": "Food section, pp. 92-93, with footnote 40. Lesseps lists the sweet herb (slatkaia-trava) among the Kamchadales' vegetables, with sarana root and wild garlic, gathered by women. Soon after gathering the stalk is split in two and the pith scraped out with a mussel shell; it is then dried for winter and boiled before going into stews. Fresh, it is pleasant to eat. Footnote 40 says the juice of the rind is so acrid that touching it blisters the hand, so gatherers wear gloves; it gives the Linnaean name Spondilium. Lesseps mentions no sweet or sugar-like deposit; the only sugar in the book is imported goods sold at Bolcheretsk (p. 86).",
+     "source": "Jean-Baptiste Barthelemy de Lesseps, Travels in Kamtschatka during the years 1787 and 1788, vol. I (English edition, London, 1790), first-hand journal",
+     "url": "https://www.gutenberg.org/cache/epub/48479/pg48479-images.html"
+    },
+    {
+     "description": "Commerce section, pp. 84-85, and the Nijenei feast, pp. 204-206, with footnote 41. Spirit distilled from the sweet herb, bought from the Kamchadales, is sold only on government account in the government's public houses, alongside grain spirit brought from Okhotsk. At a feast in early 1788 it was served in preference to other drinks; Lesseps calls it slightly aromatic and notes that it makes drinkers restless at night and gloomy the next day.",
+     "source": "Lesseps, Travels in Kamtschatka, vol. I (1790)",
+     "url": "https://www.gutenberg.org/cache/epub/48479/pg48479-images.html"
+    },
+    {
+     "description": "Chapter XI, Solovioff's account of the Fox Islands (eastern Aleutians), p. 153. The islanders have the cow parsnip that grows in Kamchatka but do not know how to prepare it as is done on that peninsula, nor how to distil spirit from it. This shows the preparation was a local Kamchatkan skill that did not travel with the plant.",
+     "source": "William Coxe, Account of the Russian Discoveries between Asia and America (London, 1780), giving the Russian navigator Solovioff's report of the 1760s",
+     "url": "https://www.gutenberg.org/cache/epub/49637/pg49637-images.html"
+    },
+    {
+     "description": "Table of contents and Part 2, chapter 5 (plants used by the local peoples), page 43 of the online text. Krasheninnikov notes that honeysuckle berries are added when fermenting a 'grass mash' (travyanaya braga) from which spirit is made. The contents list a chapter (Part 4, chapter 6) on the invention of grass and berry spirit and on former spirit sales. The passage describing the sweet grass itself was not reached in this run.",
+     "source": "Stepan Krasheninnikov, Opisanie zemli Kamchatki (Description of the Land of Kamchatka), St Petersburg, 1755, Russian text",
+     "url": "https://loveread.ec/read_book.php?id=65511&p=43"
+    }
+   ],
+   "interpretation": "High confidence that sweet grass was a staple dried winter vegetable of the Kamchadales and that preparing it was a skill in its own right: an eyewitness (Lesseps, 1787-88) describes splitting the stalks, scraping out the pith with a shell, drying, and wearing gloves because the rind's juice blisters the skin, and a separate Russian report (Solovioff, via Coxe) says the Aleutian islanders had the same plant but not the Kamchatkan way of preparing it. The blistering matches what is known today about cow parsnips and hogweeds, whose sap can burn the skin when it is exposed to sunlight, though the 18th-century writers blame acridity, not light (the modern explanation was read only at summary level in this run). High confidence that under Russian rule the plant became chiefly a raw material for spirit sold through government outlets (Lesseps; Sturtevant citing Cook). Low confidence in the sugar claim: Sturtevant (1919) says that stalks dried in the sun, tied in tight bundles and left to yellow grow a sweet, sugar-like coating eaten as a delicacy, but he names no source for it and places it in 'Russia and Siberia', not specifically Kamchatka, and the one eyewitness read describes a different method (split, pith removed) and no sweet deposit. A sweet bloom on drying plant tissue is physically plausible, as with dried fruit, but no measurement was found. Strongest alternative explanation: the 'sugar' is a European or Siberian report (or a garbled one) that later compilers attached to the Kamchatka plant, or a coating of another kind (salt, mould or dried sap) described as sweet; the Kamchatkan knowledge that was lost would then be a dried vegetable and its safe handling, not a sweetener.",
+   "prior_work": "Searches run: Krasheninnikov Kamchatka sweet grass Heracleum sugar spirit; History of Kamtschatka 1764 full text (two searches); sweet herb gloves blisters (restricted to archive.org, Gutenberg, Wikisource, HathiTrust, BHL); Russian-language searches for the Krasheninnikov passage (two); Heracleum maximum phytophotodermatitis; Kamchatka sweet grass Itelmen ethnobotany; Heracleum sphondylium stem sugar content. Found and read: Sturtevant's Edible Plants of the World (Hedrick ed., 1919), which already reports the sugar-like substance on dried stalks and the Kamchatkan spirit (raka), citing Cook for the plant's former place in Kamchatka cookery (https://henriettes-herb.com/eclectic/sturtevant/heracleum.html); T. Alm, Ethnobotany of Heracleum persicum in Norway, Journal of Ethnobiology and Ethnomedicine 2013, which is about Norway and does not treat Kamchatka or sugar; its section on skin burns from sap and sunlight was seen only as a summary (https://pmc.ncbi.nlm.nih.gov/articles/PMC3699400). Found but not read: an Etudes Inuit Studies article of 2021 (https://erudit.org/fr/revue/etudinuit/2021/v45/n1-2/1090320ar.html), a Finno-Ugrian Society journal article (https://journal.fi/susa/article/download/81952/41161/118413) and a paper on the word sarana (https://scholar.harvard.edu/sites/scholar.harvard.edu/files/bobaljik/files/sarana_formatted.pdf), whose titles suggest Itelmen and north Pacific plant use. Verdict: the sweet grass, its spirit and the sugar report are already in print since the 18th century and in Sturtevant; whether a modern study has tested the sugar claim or traced its source was not established.",
+   "next": "Read Krasheninnikov's own sweet grass passage (Part 2, chapter 5, after the roots) and his chapter on the invention of grass spirit (Part 4, chapter 6), and the 1764 English translation if a copy can be reached, to see whether the sugar claim starts there and whether he saw it himself or took it from Steller. Then look for any modern measurement of sugars in dried cow parsnip stalks, which would settle whether a sweet coating can form at all.",
+   "plain": "Travellers to Kamchatka, in Russia's far east, wrote in the 1700s that local people ate a tall wild plant called 'sweet grass', a kind of cow parsnip. The lab read a French traveller's eyewitness account from 1787-88: people split the stalks, scraped out the inside with a shell and dried them for winter, wearing gloves because the juice blisters the skin, which fits what we know today about this plant family. A Russian report adds that islanders farther east had the same plant but not the know-how. A later plant book says a sugar-like sweet coating forms on the dried stalks, but the eyewitness never mentions it, so that claim is still unproven. Under Russian rule the plant ended up mostly as government-sold liquor, and the food skill faded; none of this is new, so it is not a discovery.",
+   "hypotheses": [
+    {
+     "id": "H-014",
+     "statement": "The sugar-like coating on dried sweet grass was observed in Kamchatka; if so, an eyewitness who describes how the Kamchadales prepared the plant should mention it.",
+     "test": "Read Lesseps's first-hand account of Kamchadale food (1787-88) and compare it with Sturtevant's 1919 description of the sugar.",
+     "result": "Lesseps describes gathering, splitting, removing the pith, drying and boiling, but no sweet coating; Sturtevant's method (whole leaf-stalks bundled and left to yellow) differs and cites no source. The prediction failed for the one eyewitness read; Krasheninnikov's own passage, the likely origin, was not reached.",
+     "status": "not supported"
+    },
+    {
+     "id": "H-015",
+     "statement": "The 18th-century warning that the plant blisters the hands reflects a real property of cow parsnips, not travellers' exaggeration; if so, modern sources should describe skin injury from the sap.",
+     "test": "Compare Lesseps footnote 40 with modern descriptions of skin injury from Heracleum sap.",
+     "result": "Alm 2013 (read only as a summary in that section) reports burns from Heracleum sap with sunlight, attributed to furocoumarins, and sore mouths in children who used the stems as blowpipes. Consistent with the 18th-century report and with the gloves; the old writers did not link it to sunlight.",
+     "status": "supported (weakly; modern source read at summary level)"
+    },
+    {
+     "id": "H-016",
+     "statement": "The preparation was a local Kamchatkan skill, not general knowledge wherever the plant grew; if so, a contemporary report from a neighbouring region with the plant should say the skill was missing.",
+     "test": "Read Solovioff's 1760s account of the Fox Islands in Coxe (1780).",
+     "result": "Solovioff says the Fox Islanders have the Kamchatka cow parsnip but do not know the Kamchatkan way of preparing it, nor how to distil it. Supported by one source.",
+     "status": "supported"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "In Russia and Siberia leaf-stalks are dried in the sun, tied in tight bundles and left until yellow, when a sweet sugar-like substance forms on them and is eaten as a delicacy; a spirit called raka is made from the plant in Kamchatka; Cook is cited for the plant having been a main ingredient of Kamchatka dishes before being turned almost wholly to distilling.",
+     "source": "U. P. Hedrick (ed.), Sturtevant's Edible Plants of the World, 1919, Heracleum entries",
+     "url": "https://henriettes-herb.com/eclectic/sturtevant/heracleum.html",
+     "kind": "reference"
+    },
+    {
+     "claim": "Heracleum sap with sunlight can burn the skin, attributed to furocoumarins (section read only as a summary); the article concerns H. persicum in Norway and does not treat Kamchatka.",
+     "source": "Torbjorn Alm, Ethnobotany of Heracleum persicum Desf. ex Fisch., an invasive species in Norway, Journal of Ethnobiology and Ethnomedicine 9:42, 2013",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699400",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Krasheninnikov's book has a chapter on plants used by local peoples (Part 2, ch. 5) and one on the invention of grass and berry spirit and former spirit sales (Part 4, ch. 6).",
+     "source": "Krasheninnikov 1755, table of contents of the online Russian text",
+     "url": "https://loveread.ec/contents.php?id=65511",
+     "kind": "primary"
+    }
+   ],
+   "missing_evidence": [
+    "Krasheninnikov's own sweet grass passage and his chapter on the invention of grass spirit (located but not read; one page refused)",
+    "The 1764 English translation of Krasheninnikov (Wellcome copy refused)",
+    "Steller's and Gmelin's descriptions of the plant",
+    "The original of Cook's (or King's) remark on Kamchatka cookery, read here only as cited by Sturtevant",
+    "Any measurement of sugars in cow parsnip stalks dried and bundled as described",
+    "Itelmen community knowledge of the plant today; none was consulted"
+   ],
+   "novelty": {
+    "verdict": "not new",
+    "notes": "Gate 1 not met: the alternative that the sugar report is a misattributed European or Siberian practice is not excluded. Gate 2 met for the food use and the spirit (Lesseps, Solovioff via Coxe, Krasheninnikov's contents, Sturtevant), not for the sugar. Gate 3 fails: the plant, its spirit and the sugar report are in print since the 18th century and in Sturtevant 1919. Gate 4: the prediction made before reading Lesseps (H-014) failed."
+   },
+   "next_steps": [
+    "Read Krasheninnikov Part 2 ch. 5 (sweet grass) and Part 4 ch. 6 (invention of grass spirit)",
+    "Search food-chemistry and ethnobotany literature for sugar content of Heracleum stalks and any test of the dried-bundle method",
+    "Find the original Cook-voyage passage on Kamchatka cookery"
+   ]
   }
  ],
  "lost_knowledge": [
@@ -675,6 +798,14 @@
    "status": "corroborated; practice lost",
    "summary": "Eyewitnesses describe men beating the water with spears to call wild dolphins, which drove tailor and mullet to the beach and were handed fish in return; both single out one old, recognisable leader dolphin. The same structure survives in southern Brazil and Myanmar.",
    "url": "https://gutenberg.net.au/ebooks20/2000451h.html"
+  },
+  {
+   "name": "Kamchatka 'sweet grass' (cow parsnip) as dried winter food and reported sugar",
+   "category": "Lost manufacturing techniques",
+   "period": "Kamchatka, far eastern Russia, described 1750s-1780s; displaced by distilling under Russian rule",
+   "status": "food use corroborated; sugar claim unconfirmed",
+   "summary": "Kamchadale women split sweet grass stalks, scraped out the pith with a shell and dried them for winter, wearing gloves because the rind's juice blisters the skin. A later handbook says a sugar-like coating forms on bundled dried stalks, but the eyewitness read does not mention it. The plant became mainly a source of government-sold spirit.",
+   "url": "https://www.gutenberg.org/cache/epub/48479/pg48479-images.html"
   }
  ],
  "discoveries": [],
@@ -726,6 +857,18 @@
    ],
    "summary": "INV-005 closed: cooperative fishing with dolphins at Moreton Bay is corroborated by two first-hand witnesses whose details match living partnerships in Brazil and Myanmar and do not derive from Pliny; both single out one recognisable leader dolphin, consistent with modern findings that only some dolphins cooperate. Already published; no discovery.",
    "plain": "Today the lab looked at old Australian reports that Aboriginal fishermen called wild dolphins by slapping the water with spears, and the dolphins chased fish onto the beach for them. Two people who saw it describe the same method, and it matches how people and dolphins still fish together in Brazil and Myanmar. Both also mention one old dolphin everyone knew, which fits modern studies showing only some dolphins take part. Scientists have written about this before, so it is not new, and next the lab will read their work and an 1870s report from Myanmar. Discoveries so far: none."
+  },
+  {
+   "n": 5,
+   "date": "2026-12-05",
+   "actions": [
+    "Chose the Kamchatka sweet grass (cow parsnip) as a new region and era (north-east Asia, 18th century) and an overlooked food technique",
+    "Read Lesseps's 1787-88 eyewitness account of Kamchadale food, spirit and government sale; Solovioff's 1760s Fox Islands report in Coxe (1780); and the contents and plant chapter of Krasheninnikov (1755)",
+    "Compared them with Sturtevant (1919) on the sugar-like coating and with Alm (2013) on skin injury from Heracleum sap",
+    "Searched the literature; the practice and the sugar report are already in print; added three agenda questions"
+   ],
+   "summary": "INV-006 closed: sweet grass as a dried winter food, handled with gloves against blistering sap, and its conversion into government-sold spirit are corroborated; the claimed sugar coating is not mentioned by the eyewitness read and remains untraced. Not new; no discovery.",
+   "plain": "Today the lab studied a wild plant called 'sweet grass' that people in Kamchatka, in Russia's far east, dried and ate in the 1700s. A traveller who was there in 1787 describes how women split the stalks, scraped them clean and dried them, wearing gloves because the juice blisters skin, and a Russian report says neighbouring islanders did not know how. A later book claims a sugar forms on the dried stalks, but the eyewitness never mentions it, so that part is still unproven. Next the lab will read the first Russian scientist to describe the plant and look for any test of its sugar. Discoveries so far: none."
   }
  ]
 }
