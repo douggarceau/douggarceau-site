@@ -196,7 +196,8 @@ const eraOf=r=>{if(r.s==null)return null;const e=r.e??r.s;return ERAS.filter(x=>
 
 fetch('data/search_index.json',{cache:'no-cache'}).then(x=>{if(!x.ok)throw Error(x.status);return x.json()}).then(d=>{
 D=d;TAGS=d.tags;d.investigations.forEach(i=>INV[i.id]=i);
-R=d.records.map(a=>{const r={id:a[0],title:a[1]||'Untitled',cul:a[2],place:a[3],s:a[4],e:a[5],date:a[6],type:a[7],mat:a[8],tags:a[9].map(i=>TAGS[i]),photo:a[10],acc:a[11],period:a[12],seal:a[13],codes:a[14],refs:a[15]};
+const untag=x=>x?String(x).replace(/&lt;\/?[a-z]+&gt;|<\/?[a-z]+>/gi,''):x;
+R=d.records.map(a=>{const r={id:a[0],title:untag(a[1])||'Untitled',cul:untag(a[2]),place:untag(a[3]),s:a[4],e:a[5],date:a[6],type:untag(a[7]),mat:untag(a[8]),tags:a[9].map(i=>TAGS[i]),photo:a[10],acc:a[11],period:a[12],seal:a[13],codes:a[14],refs:a[15]};
  r.w=[[new Set(words(r.tags.join(' '))),5],[new Set(words(r.title)),3],[new Set(words([r.cul,r.place,r.type,r.period].join(' '))),2],[new Set(words([r.mat,r.seal,r.codes.join(' '),r.acc,r.id,r.date].join(' '))),1.5]];
  r.full=norm([r.title,r.cul,r.place,r.type,r.period,r.mat,r.seal,r.tags.join(' '),r.codes.join(' ')].join(' | '));
  r.eras=eraOf(r);return r});
