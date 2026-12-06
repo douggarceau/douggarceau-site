@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 @media(max-width:900px){.layout{grid-template-columns:1fr}nav.side{display:none}#navsel{display:block}.bar{grid-template-columns:110px 1fr 56px}}
 </style></head>
 <body>
-<div class="top"><div class="wrap"><a href="/davinci/">← Search Ancient Symbols and Artifacts</a><span>Research Log · Independent experimental laboratory · Experiment 003</span></div></div>
+<div class="top"><div class="wrap"><a href="/davinci/">← Search the Met Museum Records</a><span>Research Log · Independent experimental laboratory · Experiment 003</span></div></div>
 <div class="wrap">
 <nav class="topmenu" aria-label="Main menu"><div class="wrap"><a href="#home">Today's Investigation</a><a href="#investigations">All Investigations</a><a href="#evidence">Photo Library</a><a href="#lost">Lost Knowledge</a><a href="#symbols">Symbols</a><a href="#askdata">Ask the Data</a><select id="moresel" aria-label="More sections"><option value="">More…</option></select></div></nav>
 <header class="hero">
@@ -105,6 +105,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 
 <section id="askdata" data-title="Ask the Data">
 <h2>Ask the Data</h2>
+<p class="lede">Searches the lab's research notes and the museum catalog records by word. It compares catalog descriptions and tags, not the objects' photos.</p>
 <div style="margin-top:26px"><form id="ask" class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center" role="search"><label for="askq" class="kick" style="width:100%">Ask the lab's data</label><input id="askq" type="search" placeholder="e.g. Greek fire · lions in Mesopotamia · Egyptian amulets · lost medicine" style="flex:1;min-width:240px;font-size:18px;padding:13px 14px"><button>Search</button></form>
 <div id="answer"></div></div>
 </section>
@@ -150,7 +151,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <h3 style="margin-top:6px">Original symbols from real artifacts (archaeological evidence)</h3>
 <p class="note">Catalogued by the AI scientist from museum photographs of actual objects. Each comes with its source object, date, place and interpretation.</p>
 <div id="osyms"><p class="note">Loading…</p></div>
-<h3>Modern font reference (not archaeological evidence)</h3>
+<h3>Unicode character reference: compares standard Unicode characters, not artifacts</h3>
 <p class="lede">Standardised Unicode signs from 16 historical scripts. These are encoded characters, not dated artifact attestations. Glyphs that do not display depend on the fonts installed on your device. Select two signs to compare them.</p>
 <div class="row"><input id="sq" placeholder="Search script, region or code point" style="flex:1;min-width:220px"><select id="sf"><option value="">All scripts</option></select><button class="sec" id="sprev">Previous</button><button class="sec" id="snext">Next</button><span id="spage" class="mono"></span></div>
 <div class="panel" id="scmp">Select two signs to compare their script, region and reference chart.</div>
@@ -182,8 +183,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <textarea id="seqin" rows="6" style="width:100%" placeholder="Enter a documented transcription"></textarea>
 <div class="row" style="margin-top:8px"><button id="seqrun">Analyse sequence</button><button class="sec" id="seqdemo">Load synthetic example</button></div>
 <pre id="seqout">No observations yet.</pre>
-<h3>Cross-script visual similarity</h3>
-<p class="note">Compares rendered glyph silhouettes on 16×16 masks. Results depend on your fonts and have no null model yet (agenda question Q-008), so they are exploratory only.</p>
+<h3>Cross-script visual similarity: compares font-drawn character shapes, not artifacts</h3>
+<p class="note">Draws each Unicode sign with your device's fonts on a 16×16 grid and compares the shapes. Signs your fonts cannot draw are left out and counted in the result. Fonts differ between devices, so the scores differ too, and there is no null model yet (agenda question Q-008). The results are exploratory, not evidence.</p>
 <button id="vscan">Find visual similarities across scripts</button><pre id="vout"></pre>
 </section>
 
@@ -192,6 +193,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <p class="lede">Hypotheses and machine-generated leads with their current test status. A candidate is not a discovery.</p>
 <h3>Hypotheses under investigation</h3><table id="chyp"></table>
 <h3>Inherited catalog motif pairs — null-model results</h3>
+<div class="panel" id="climits"></div>
 <div class="row"><select id="cfilter"><option value="">All pairs</option><option value="exceeds">Exceed the null</option><option value="explained">Explained by tag frequency</option></select><span class="note" id="cnote"></span></div>
 <table><thead><tr><th>Motif pair</th><th>Cultures observed</th><th>Expected by chance</th><th>q value</th><th>Verdict</th></tr></thead><tbody id="crows"></tbody></table>
 </section>
@@ -241,21 +243,56 @@ const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t|
 // navigation
 const secs=[...document.querySelectorAll('main section')];
 secs.forEach(s=>{if(!['home','investigations','evidence','lost','symbols','askdata'].includes(s.id))$('moresel').add(new Option(s.dataset.title,s.id));const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.title;if(s.id==='lost')a.className='flag';$('nav').append(a);$('navsel').add(new Option(s.dataset.title,s.id))});
-function route(){let id=location.hash.slice(1);if(id==='symbols-lab')id='symbols';if(!secs.some(s=>s.id===id))id='home';secs.forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('navsel').value=id;document.querySelectorAll('.topmenu a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('moresel').value=[...$('moresel').options].some(o=>o.value===id)?id:'';document.title=secs.find(s=>s.id===id).dataset.title+' — AI Archaeology'}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});$('navsel').onchange=e=>location.hash=e.target.value;$('moresel').onchange=e=>{if(e.target.value)location.hash=e.target.value};route();
+function openInvFromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!/^inv-/.test(h))return;const el=document.getElementById(h);if(!el)return;if($('invstat'))$('invstat').value='';if($('invdiv'))$('invdiv').value='';el.open=true;setTimeout(()=>el.scrollIntoView({block:'start'}),30)}
+function route(){let id=location.hash.slice(1);if(/^inv-/.test(id))id='investigations';if(id==='symbols-lab')id='symbols';if(!secs.some(s=>s.id===id))id='home';secs.forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('navsel').value=id;document.querySelectorAll('.topmenu a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('moresel').value=[...$('moresel').options].some(o=>o.value===id)?id:'';document.title=secs.find(s=>s.id===id).dataset.title+' — AI Archaeology'}
+addEventListener('hashchange',()=>{route();scrollTo(0,0);openInvFromHash()});$('navsel').onchange=e=>location.hash=e.target.value;$('moresel').onchange=e=>{if(e.target.value)location.hash=e.target.value};route();
 
 const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
-Promise.all([getJ('data/bulk.json'),getJ('data/leads.json'),getJ('data/lead_tests.json'),getJ('research/state.json'),getJ('data/health.json').catch(()=>null),getJ('research/runs.json').catch(()=>({runs:[]})),getJ('research/symbols.json').catch(()=>({symbols:[]}))]).then(([bulk,leads,tests,state,health,runs,syms])=>{
-const R=window.R=bulk.records.map(r=>({...r,s:/^-?\d+$/.test(r.start)?+r.start:null,e:/^-?\d+$/.test(r.end)?+r.end:null}));
-const dated=R.filter(r=>r.s!==null);
-const cultures=new Set(R.map(r=>r.culture).filter(Boolean)),regions=new Set(R.map(r=>r.region).filter(Boolean));
-const minY=Math.min(...dated.map(r=>r.s)),maxY=Math.max(...dated.map(r=>r.e??r.s));
-const hyps=state.investigations.flatMap(i=>i.hypotheses.map(h=>({...h,inv:i.id,title:i.title})));
-const rejected=hyps.filter(h=>/reject/i.test(h.status)).length;
-const exceed=tests.pairs_exceeding_null;
-const last=state.cycles[state.cycles.length-1];window.LAB={state,tests};
+// Each data file loads on its own, so one missing file only affects the sections that need it.
+const LD={state:null,bulk:null,tests:null,leads:null,health:null,runs:{runs:[]},syms:{symbols:[]},err:{}};
+const GHB='https://github.com/douggarceau/douggarceau-site/blob/main/davinci/';
+const failMsg=(what,key)=>`<p class="note">${esc(what)} could not be loaded just now. <button class="sec" type="button" data-retry="${key}">Try again</button></p>`;
+const showFail=(key,what,ids)=>ids.forEach(id=>{const el=$(id);if(el)el.innerHTML=(el.tagName==='TABLE'||el.tagName==='TBODY'?`<tr><td>${failMsg(what,key)}</td></tr>`:failMsg(what,key))});
+const loading=ids=>ids.forEach(id=>{const el=$(id);if(el&&!el.innerHTML.trim())el.innerHTML=el.tagName==='TABLE'||el.tagName==='TBODY'?'<tr><td class="note">Loading…</td></tr>':'<p class="note">Loading…</p>'});
+const STATE_IDS=['earlier','lastcycle','dashinv','lkcats','lkreg','tcycles','chyp','vlist','qlist','srcs','hcycles','hruns','hsys'];
+const BULK_IDS=['tbars','gbars','lgrid'];
+const TEST_IDS=['pmethods','crows','climits'];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-retry]');if(!b)return;const k=b.dataset.retry;b.disabled=true;b.textContent='Loading…';({state:loadState,bulk:loadBulk,tests:loadTests})[k]()});
+let hyps=[],rejected=0;
+function drawKpis(){const S=LD.state,B=LD.bulk,T=LD.tests,L=LD.leads;const k=[];
+ if(B){k.push([fmt(B.R.length),'evidence records'],[fmt(B.cultures.size),'catalogued cultures'],[fmt(B.regions.size),'catalogued regions'],[fmt(B.dated.length),'dated records'],[yr(B.minY),'earliest catalogued date'])}
+ if(S){k.push([fmt(S.cycles.length),'research cycles'],[fmt(S.investigations.length),'investigations'],[fmt(hyps.length),'hypotheses tested'],[fmt(rejected),'hypotheses rejected'],[fmt(S.agenda.length),'open research questions'],[fmt(S.lost_knowledge.length),'lost-knowledge cases'])}
+ if(L)k.push([fmt(L.candidate_count),'inherited leads tested']);
+ if(S)k.push([fmt(S.discoveries.length),'validated discoveries']);
+ const miss=[LD.err.bulk&&['museum records','bulk'],LD.err.state&&['research memory','state'],LD.err.tests&&['lead tests','tests']].filter(Boolean);
+ $('kpis').innerHTML=k.map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')+(!k.length&&!miss.length?'<p class="note">Loading…</p>':'')+miss.map(([w,key])=>`<div class="stat"><b>—</b><span>${failMsg('The '+w,key)}</span></div>`).join('')}
+function drawSdata(){const B=LD.bulk,T=LD.tests,L=LD.leads;
+ $('sdata').innerHTML='<tr><th>File</th><th>Contents</th><th>Origin</th></tr>'+[['data/bulk.json',B?`${fmt(B.R.length)} catalog records`:'Catalog records',B?B.source:''],['data/leads.json',L?`${fmt(L.candidate_count)} inherited co-tag leads`:'Inherited co-tag leads','Generated by scripts/discover.py'],['data/lead_tests.json',T?`Null-model tests of ${fmt(T.pairs_tested)} pairs`:'Null-model tests','Generated by scripts/test_leads.py'],['research/state.json','Research memory: agenda, investigations, register, cycles','Written by the research agent']].map(([f,c,o])=>`<tr><td>${link(f,f)}</td><td>${esc(c)}</td><td class="note">${/^https?:/.test(o)?link(o,'Met Open Access CSV'):esc(o)}</td></tr>`).join('')}
+function drawHstats(){const S=LD.state,B=LD.bulk,h=LD.health,last=S&&S.cycles[S.cycles.length-1];
+ $('hstats').innerHTML=[[last?last.date:'—','last research cycle'],[h?h.generated_at.slice(0,10):'—','last data pipeline run'],[B?fmt(B.R.length):'—','records loaded'],[S?fmt(S.cycles.length):'—','cycles completed']].map(([b,s])=>`<div class="stat"><b style="font-size:20px">${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}
+let libDone=false;function tryLib(){if(libDone||!LD.bulk||(!LD.state&&!LD.err.state))return;libDone=true;window.initLibrary&&window.initLibrary(LD.bulk.R,LD.state)}
+window.LAB=null;
+function setLab(){if(LD.state)window.LAB={state:LD.state,tests:LD.tests||{results:[]}}}
 
 
+// the 84-of-166 figure always shows with its limits
+function drawLimits(){const T=LD.tests,S=LD.state;if(!T)return;const disc=S?S.discoveries.length:(LD.health&&LD.health.research?LD.health.research.discoveries:null);
+ const dtxt=disc==null?'':` · ${fmt(disc)} validated discover${disc===1?'y':'ies'}`;
+ const src=`<a href="#inv-INV-001">INV-001</a> · <a href="${GHB}data/bulk.json">input snapshot (data/bulk.json)</a> · <a href="${GHB}scripts/discover.py">selection rule (scripts/discover.py)</a> · <a href="${GHB}data/leads.json">the 166 pairs (data/leads.json)</a> · <a href="${GHB}scripts/test_leads.py">null model (scripts/test_leads.py)</a> · <a href="${GHB}data/lead_tests.json">per-pair results (data/lead_tests.json)</a>`;
+ if($('plimit'))$('plimit').innerHTML=`${fmt(T.pairs_exceeding_null)} of ${fmt(T.pairs_tested)} pairs exceed the null model${dtxt}. All are documented subjects (INV-001). <a href="#candidates">What this does and does not show</a>.`;
+ $('climits').innerHTML=`<p style="font:700 19px/1.4 var(--hd);margin:0 0 8px">${fmt(T.pairs_exceeding_null)} of ${fmt(T.pairs_tested)} pairs exceed the null model${dtxt}.</p>
+<p><b>What the ${fmt(T.pairs_exceeding_null)} means:</b> these pairs of museum catalog tags appear together on records from more cultures than a random shuffle of the tags produces. All of them are documented subjects (investigation INV-001), so none is a new finding. The tests compare catalog tags and descriptions, not photographs. Checking the objects' photographs is still to be done.</p>
+<p><b>How the ${fmt(T.pairs_tested)} were chosen:</b> every pair of catalog tags found together on records from at least two named cultures in the same museum records. <b>Null model:</b> tag tokens are shuffled across the ${fmt(T.records_tested)} records that have both a culture and tags, keeping each record's number of tags and each tag's total count. ${(m=>m?fmt(+m[1])+' shuffles, ':'')((T.method||'').match(/(\d+) permutations/))}${(m=>m?'seed '+m[1]+', ':'')((T.method||'').match(/seed (\d+)/))}one-sided p-values with the Benjamini–Hochberg correction across all pairs; a pair counts as exceeding when q is below 0.05.</p>
+<p><b>A stronger test is still to be done.</b> Tag coverage differs across cultures and object types, which this shuffle does not hold fixed. And the ${fmt(T.pairs_tested)} pairs were chosen from the same records they were tested on; a fair test would redo the choice inside every shuffle, or test on records held out from the choice.</p>
+<p class="note" style="margin:0">Sources: ${src}, and the table below.</p>`}
+
+const healthP=getJ('data/health.json').catch(()=>null);healthP.then(h=>{LD.health=h;drawLimits();drawHstats()});
+// 1. research memory: investigations, dashboard, questions, sources, activity
+function loadState(){delete LD.err.state;loading(STATE_IDS);
+ return Promise.all([getJ('research/state.json'),healthP,getJ('research/runs.json').catch(()=>({runs:[]})),getJ('research/symbols.json').catch(()=>({symbols:[]}))]).then(([state,health,runs,syms])=>{
+ LD.state=state;LD.health=health;LD.runs=runs;LD.syms=syms;setLab();
+ hyps=state.investigations.flatMap(i=>i.hypotheses.map(h=>({...h,inv:i.id,title:i.title})));rejected=hyps.filter(h=>/reject/i.test(h.status)).length;
+ const last=state.cycles[state.cycles.length-1];
 // AI scientist view
 const invs=state.investigations.slice().sort((a,b)=>(a.updated||a.opened).localeCompare(b.updated||b.opened)||a.id.localeCompare(b.id));
 const cur=invs[invs.length-1];
@@ -272,11 +309,9 @@ const sixHTML=i=>`<div class="six">
 ${i.plain?`<div><h4>In short</h4><p>${esc(i.plain)}</p></div>`:''}${i.operator_review?`<div><h4>Operator review (${esc(i.operator_review.date)})</h4><p class="note" style="font-size:16px">${esc(i.operator_review.notes)}</p></div>`:''}${(i.sessions||[]).length?`<div><h4>Research sessions on this question</h4><ul>${i.sessions.map(x=>`<li class="note" style="font-size:16px">${esc(x.date)}${x.cycle?' · session '+x.cycle:''}: ${esc(x.work)}</li>`).join('')}</ul></div>`:''}</div>`;
 $('scientist').innerHTML=`<div class="kick" style="margin-bottom:8px">Latest investigation by the AI scientist</div>`+(cur?sixHTML(cur):'No investigations yet.')+`<p class="note">The AI chooses its own topics and runs on its own every night. Last research session: ${esc(last?last.date:'—')} (session ${last?last.n:0}${runs.runs.length?', '+(runs.runs[runs.runs.length-1].trigger==='scheduled'?'started automatically by the nightly timer':'started manually by the operator'):''}). Automatic sessions so far: ${runs.runs.filter(r=>r.trigger==='scheduled').length}. <a href="#activity">See every session</a>.</p>`;
 const fillSel=(id,vals)=>[...new Set(vals)].forEach(v=>$(id).add(new Option(v,v)));fillSel('invstat',invs.map(i=>i.status));fillSel('invdiv',invs.map(i=>i.division));
-const drawInv=()=>{const st=$('invstat').value,dv=$('invdiv').value;$('earlier').innerHTML=invs.slice().reverse().filter(i=>(!st||i.status===st)&&(!dv||i.division===dv)).map(i=>`<details><summary>${esc(i.title)} <span class="note">· ${esc(i.id)} · ${esc(i.division)} · ${esc(i.updated||i.opened)}</span> ${badge(i.status)}</summary><div style="margin-top:10px">${sixHTML(i)}</div></details>`).join('')||'<p class="note">None match.</p>'};$('invstat').onchange=$('invdiv').onchange=drawInv;drawInv();
+const drawInv=()=>{const st=$('invstat').value,dv=$('invdiv').value;$('earlier').innerHTML=invs.slice().reverse().filter(i=>(!st||i.status===st)&&(!dv||i.division===dv)).map(i=>`<details id="inv-${esc(i.id)}"><summary>${esc(i.title)} <span class="note">· ${esc(i.id)} · ${esc(i.division)} · ${esc(i.updated||i.opened)}</span> ${badge(i.status)}</summary><div style="margin-top:10px">${sixHTML(i)}</div></details>`).join('')||'<p class="note">None match.</p>'};$('invstat').onchange=$('invdiv').onchange=drawInv;drawInv();
 
 $('osyms').innerHTML=syms.symbols.length?'<table><tr><th>Photo</th><th>Symbol</th><th>Civilization · date · place</th><th>Where on the object</th><th>Interpretation</th><th>Confidence</th></tr>'+syms.symbols.map(s=>`<tr><td>${s.image?`<a href="${esc(s.image)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(s.image)}" alt="" style="width:110px;height:110px;object-fit:contain;background:#081226"></a>`:''}</td><td class="mono">${esc(s.id)}<br>${link(s.source,'Museum record')}${(s.hypotheses||[]).length?'<br><span class="note">'+esc(s.hypotheses.join(', '))+'</span>':''}</td><td>${esc(s.civilization)}<br><span class="note">${esc(s.date)}<br>${esc(s.origin)}</span></td><td class="note">${esc(s.location)}</td><td>${esc(s.established_interpretation)}${(s.alternative_interpretations||[]).length?'<br><span class="note">Alternatives: '+esc(s.alternative_interpretations.join('; '))+'</span>':''}</td><td>${badge(s.confidence)}</td></tr>`).join('')+'</table>':'<p class="note">None catalogued yet.</p>';
-// dashboard
-$('kpis').innerHTML=[[fmt(R.length),'evidence records'],[fmt(cultures.size),'catalogued cultures'],[fmt(regions.size),'catalogued regions'],[fmt(dated.length),'dated records'],[yr(minY),'earliest catalogued date'],[fmt(state.cycles.length),'research cycles'],[fmt(state.investigations.length),'investigations'],[fmt(hyps.length),'hypotheses tested'],[fmt(rejected),'hypotheses rejected'],[fmt(state.agenda.length),'open research questions'],[fmt(state.lost_knowledge.length),'lost-knowledge cases'],[fmt(leads.candidate_count),'inherited leads tested'],[fmt(state.discoveries.length),'validated discoveries']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 $('lastcycle').innerHTML=last?`<p class="mono">Cycle ${last.n} · ${esc(last.date)}</p><p>${esc(last.summary)}</p><ul>${last.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'No cycles recorded.';
 $('dashinv').innerHTML='<table>'+state.investigations.slice().reverse().map(i=>`<tr><td class="mono">${esc(i.id)}</td><td>${esc(i.title)}<br><span class="note">${esc(i.division)}</span></td><td>${badge(i.status)}</td></tr>`).join('')+'</table>';
 
@@ -285,31 +320,8 @@ const cats=state.categories||['Lost manufacturing techniques','Lost engineering 
 $('lkcats').innerHTML='<tr><th>Category</th><th>Register cases</th><th>Open questions</th></tr>'+cats.map(c=>{const n=state.lost_knowledge.filter(x=>x.category===c).length,q=state.agenda.filter(x=>x.category===c).length;return`<tr><td>${esc(c)}</td><td class="mono">${n}</td><td class="mono">${q}</td></tr>`}).join('');
 $('lkreg').innerHTML='<tr><th>Case</th><th>Category · period</th><th>Status</th><th>What is known</th></tr>'+state.lost_knowledge.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.category)}<br><span class="note">${esc(x.period)}</span></td><td>${badge(x.status)}</td><td>${esc(x.summary)} ${link(x.url,'Source')}</td></tr>`).join('');
 
-// timeline
-const bins=[[-300000,-10000,'300,000–10,000 BCE'],[-10000,-3000,'10,000–3000 BCE'],[-3000,-2000,'3000–2000 BCE'],[-2000,-1000,'2000–1000 BCE'],[-1000,-500,'1000–500 BCE'],[-500,0,'500–1 BCE'],[0,500,'1–500 CE'],[500,1000,'500–1000 CE'],[1000,1500,'1000–1500 CE'],[1500,1800,'1500–1800 CE'],[1800,2100,'1800 CE–present']];
-const bc=bins.map(([a,b,l])=>[l,dated.filter(r=>r.s>=a&&r.s<b).length]),bmax=Math.max(...bc.map(x=>x[1]));
-$('tbars').innerHTML=bc.map(([l,n])=>`<div class="bar"><span>${l}</span><i style="width:${n/bmax*100}%"></i><span>${fmt(n)}</span></div>`).join('');
-$('tnote').textContent=`${fmt(dated.length)} of ${fmt(R.length)} records carry a numeric start date. Earliest: ${yr(minY)}; latest: ${yr(maxY)}. ${minY>-10000?'Nothing in the current corpus predates 10,000 BCE.':''}`;
 $('tcycles').innerHTML='<tr><th>Date</th><th>Event</th></tr>'+[['2026-12-05','Museum corpus imported (9,327 records) and 166 catalog leads generated'],...state.cycles.map(c=>[c.date,`Research cycle ${c.n}: ${c.summary}`])].map(([d,t])=>`<tr><td class="mono">${esc(d)}</td><td>${esc(t)}</td></tr>`).join('');
-
-// geography
-function geo(){const k=$('gmode').value,q=$('gq').value.toLowerCase(),m=new Map();R.forEach(r=>{const v=r[k]||'(not catalogued)';m.set(v,(m.get(v)||0)+1)});const rows=[...m].filter(([v])=>v.toLowerCase().includes(q)).sort((a,b)=>b[1]-a[1]).slice(0,60),mx=Math.max(1,...rows.map(x=>x[1]));$('gbars').innerHTML=rows.map(([v,n])=>`<div class="bar"><a href="#evidence" data-k="${k}" data-v="${esc(v)}">${esc(v)}</a><i style="width:${n/mx*100}%"></i><span>${fmt(n)}</span></div>`).join('')}
-$('gmode').onchange=$('gq').oninput=geo;geo();
-$('gbars').onclick=e=>{const a=e.target.closest('a');if(!a||a.dataset.v==='(not catalogued)')return;window.libFilter&&window.libFilter(a.dataset.k==='region'?'geo':'civ',a.dataset.v)};
-
-window.openEvidence=q=>{location.hash='evidence';window.libSearch&&window.libSearch(q)};
-window.initLibrary&&window.initLibrary(R,state);
-// patterns
-$('pmethods').innerHTML=`<table><tr><th>Method</th><th>Null model</th><th>Status</th></tr>
-<tr><td>Catalog motif co-tag ranking (inherited)</td><td>Tag-token permutation, Benjamini–Hochberg</td><td>${badge('retired')}<br><span class="note">${fmt(tests.pairs_tested)} pairs tested; ${fmt(exceed)} exceed chance, all documented subjects (INV-001)</span></td></tr>
-<tr><td>Symbol sequence statistics</td><td>Within-passage permutation</td><td>${badge('available')}</td></tr>
-<tr><td>Cross-script glyph silhouettes</td><td>None yet (Q-008)</td><td>${badge('exploratory')}</td></tr></table>`;
-
-// candidates
 $('chyp').innerHTML='<tr><th>Hypothesis</th><th>Test and result</th><th>Status</th></tr>'+hyps.map(h=>`<tr><td><span class="mono">${esc(h.id)} · ${esc(h.inv)}</span><br>${esc(h.statement)}</td><td><span class="note">${esc(h.test)}</span><br>${esc(h.result)}</td><td>${badge(h.status)}</td></tr>`).join('');
-function cand(){const f=$('cfilter').value,r=tests.results.filter(x=>!f||(f==='exceeds'?x.q<0.05:x.q>=0.05));$('cnote').textContent=`${r.length} of ${tests.pairs_tested} · ${tests.method}`;$('crows').innerHTML=r.map(x=>`<tr><td>${esc(x.motifs.join(' + '))}</td><td class="mono">${x.observed_cultures}</td><td class="mono">${x.expected_cultures}</td><td class="mono">${x.q}</td><td>${badge(x.verdict)}</td></tr>`).join('')}
-$('cfilter').onchange=cand;cand();
-
 // validated
 $('vlist').innerHTML=state.discoveries.length?state.discoveries.map(d=>`<div class="panel"><p class="q">${esc(d.title)}</p><p>${esc(d.summary)}</p></div>`).join(''):`<div class="panel"><p class="q">None yet.</p><p>${fmt(hyps.length)} hypotheses have been tested and ${fmt(rejected)} rejected so far. No finding has passed all four gates.</p></div>`;
 
@@ -319,14 +331,50 @@ $('qlist').innerHTML=state.agenda.slice().sort((a,b)=>a.priority-b.priority).map
 // sources
 const ev2=state.investigations.flatMap(i=>i.evidence.map(e=>({...e,inv:i.id})));
 $('srcs').innerHTML='<tr><th>Claim</th><th>Source</th><th>Kind</th><th>Used in</th></tr>'+ev2.map(e=>`<tr><td>${esc(e.claim)}</td><td>${link(e.url,e.source)}</td><td>${badge(e.kind)}</td><td class="mono">${esc(e.inv)}</td></tr>`).join('');
-$('sdata').innerHTML='<tr><th>File</th><th>Contents</th><th>Origin</th></tr>'+[['data/bulk.json',`${fmt(R.length)} catalog records`,bulk.source],['data/leads.json',`${fmt(leads.candidate_count)} inherited co-tag leads`,'Generated by scripts/discover.py'],['data/lead_tests.json',`Null-model tests of ${fmt(tests.pairs_tested)} pairs`,'Generated by scripts/test_leads.py'],['research/state.json','Research memory: agenda, investigations, register, cycles','Written by the research agent']].map(([f,c,o])=>`<tr><td>${link(f,f)}</td><td>${esc(c)}</td><td class="note">${/^https?:/.test(o)?link(o,'Met Open Access CSV'):esc(o)}</td></tr>`).join('');
-
-// activity
-$('hstats').innerHTML=[[last?last.date:'—','last research cycle'],[health?health.generated_at.slice(0,10):'—','last data pipeline run'],[fmt(R.length),'records loaded'],[fmt(state.cycles.length),'cycles completed']].map(([b,s])=>`<div class="stat"><b style="font-size:20px">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 $('hcycles').innerHTML='<tr><th>Cycle</th><th>Date</th><th>Actions</th></tr>'+state.cycles.slice().reverse().map(c=>`<tr><td class="mono">${c.n}</td><td class="mono">${esc(c.date)}</td><td><ul style="margin:0;padding-left:18px">${c.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></td></tr>`).join('');
 $('hruns').innerHTML='<tr><th>Session</th><th>How it started</th><th>Started (UTC)</th><th>Finished (UTC)</th><th>Model</th><th>Status</th></tr>'+runs.runs.slice().reverse().map(r=>`<tr><td class="mono">${esc(r.cycle)} ${link(r.session,'log')}</td><td>${badge(r.trigger)}<br><span class="note">${esc(r.detail||'')}</span></td><td class="mono">${esc(r.started)}</td><td class="mono">${esc(r.finished)}</td><td class="mono">${esc(r.model)}</td><td>${esc(r.status)}</td></tr>`).join('');
 $('hsys').innerHTML='<tr><th>System</th><th>Schedule</th><th>Last recorded</th></tr>'+[['Research agent (scheduled Claude session following the protocol)','Daily',last?last.date:'—'],['Data pipeline: corpus import, lead generation, null-model tests, health file (GitHub Actions)','Daily 10:15 UTC',health?health.generated_at:'—'],['Website hosting (GitHub Pages from main)','On every commit','—']].map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="mono">${esc(c)}</td></tr>`).join('');
-}).catch(err=>{$('kpis').innerHTML=`<div class="stat"><b>—</b><span>Data could not be loaded: ${esc(err.message)}</span></div>`});
+drawLimits();
+ drawKpis();drawHstats();tryLib();openInvFromHash();
+}).catch(err=>{console.error(err);LD.err.state=true;showFail('state','The research memory (research/state.json)',[...STATE_IDS,'scientist']);drawKpis();tryLib()})}
+
+// 2. museum records: timeline, geography, evidence library
+function loadBulk(){delete LD.err.bulk;loading(BULK_IDS);
+ return getJ('data/bulk.json').then(bulk=>{
+ const R=window.R=bulk.records.map(r=>({...r,s:/^-?\d+$/.test(r.start)?+r.start:null,e:/^-?\d+$/.test(r.end)?+r.end:null}));
+ const dated=R.filter(r=>r.s!==null);
+ const cultures=new Set(R.map(r=>r.culture).filter(Boolean)),regions=new Set(R.map(r=>r.region).filter(Boolean));
+ const minY=Math.min(...dated.map(r=>r.s)),maxY=Math.max(...dated.map(r=>r.e??r.s));
+ LD.bulk={R,dated,cultures,regions,minY,maxY,source:bulk.source};
+// timeline
+const bins=[[-300000,-10000,'300,000–10,000 BCE'],[-10000,-3000,'10,000–3000 BCE'],[-3000,-2000,'3000–2000 BCE'],[-2000,-1000,'2000–1000 BCE'],[-1000,-500,'1000–500 BCE'],[-500,0,'500–1 BCE'],[0,500,'1–500 CE'],[500,1000,'500–1000 CE'],[1000,1500,'1000–1500 CE'],[1500,1800,'1500–1800 CE'],[1800,2100,'1800 CE–present']];
+const bc=bins.map(([a,b,l])=>[l,dated.filter(r=>r.s>=a&&r.s<b).length]),bmax=Math.max(...bc.map(x=>x[1]));
+$('tbars').innerHTML=bc.map(([l,n])=>`<div class="bar"><span>${l}</span><i style="width:${n/bmax*100}%"></i><span>${fmt(n)}</span></div>`).join('');
+$('tnote').textContent=`${fmt(dated.length)} of ${fmt(R.length)} records carry a numeric start date. Earliest: ${yr(minY)}; latest: ${yr(maxY)}. ${minY>-10000?'Nothing in the current corpus predates 10,000 BCE.':''}`;
+// geography
+function geo(){const k=$('gmode').value,q=$('gq').value.toLowerCase(),m=new Map();R.forEach(r=>{const v=r[k]||'(not catalogued)';m.set(v,(m.get(v)||0)+1)});const rows=[...m].filter(([v])=>v.toLowerCase().includes(q)).sort((a,b)=>b[1]-a[1]).slice(0,60),mx=Math.max(1,...rows.map(x=>x[1]));$('gbars').innerHTML=rows.map(([v,n])=>`<div class="bar"><a href="#evidence" data-k="${k}" data-v="${esc(v)}">${esc(v)}</a><i style="width:${n/mx*100}%"></i><span>${fmt(n)}</span></div>`).join('')}
+$('gmode').onchange=$('gq').oninput=geo;geo();
+$('gbars').onclick=e=>{const a=e.target.closest('a');if(!a||a.dataset.v==='(not catalogued)')return;window.libFilter&&window.libFilter(a.dataset.k==='region'?'geo':'civ',a.dataset.v)};
+
+ drawKpis();drawSdata();drawHstats();tryLib();
+}).catch(err=>{console.error(err);LD.err.bulk=true;showFail('bulk','The museum records (data/bulk.json)',[...BULK_IDS,'tnote']);$('lede2').textContent='';drawKpis()})}
+
+// 3. inherited co-tag leads and their null-model tests
+function loadTests(){delete LD.err.tests;loading(TEST_IDS);
+ return Promise.all([getJ('data/lead_tests.json'),getJ('data/leads.json')]).then(([tests,leads])=>{
+ LD.tests=tests;LD.leads=leads;setLab();const exceed=tests.pairs_exceeding_null;
+$('pmethods').innerHTML=`<table><tr><th>Method</th><th>What it compares</th><th>Null model</th><th>Status</th></tr>
+<tr><td>Catalog motif co-tag ranking (inherited)</td><td>Museum catalog tags on records</td><td>Tag-token permutation, Benjamini–Hochberg</td><td>${badge('retired')}<br><span class="note" id="plimit"></span></td></tr>
+<tr><td>Symbol sequence statistics</td><td>Transcription tokens you enter</td><td>Within-passage permutation</td><td>${badge('available')}</td></tr>
+<tr><td>Cross-script glyph silhouettes</td><td>Font-drawn shapes of Unicode characters</td><td>None yet (Q-008)</td><td>${badge('exploratory')}</td></tr></table>`;
+function cand(){const tests=LD.tests,f=$('cfilter').value,r=tests.results.filter(x=>!f||(f==='exceeds'?x.q<0.05:x.q>=0.05));$('cnote').textContent=`${r.length} of ${tests.pairs_tested} · ${tests.method}`;$('crows').innerHTML=r.map(x=>`<tr><td>${esc(x.motifs.join(' + '))}</td><td class="mono">${x.observed_cultures}</td><td class="mono">${x.expected_cultures}</td><td class="mono">${x.q}</td><td>${badge(x.verdict)}</td></tr>`).join('')}
+$('cfilter').onchange=cand;cand();
+drawLimits();
+ drawKpis();drawSdata();
+}).catch(err=>{console.error(err);LD.err.tests=true;showFail('tests','The lead tests (data/lead_tests.json and data/leads.json)',TEST_IDS);$('cnote').textContent='';drawKpis()})}
+loadState();loadBulk();loadTests();drawSdata();
+
+window.openEvidence=q=>{location.hash='evidence';window.libSearch&&window.libSearch(q)};
 
 // ask the lab's data
 const STOP=new Set('a an the of in on at to for from by with and or is are was were be been do does did what which who whom whose when where why how any all some there their this that these those it its about into than then can could would should i me my we our you your show find tell give list many much more most did have has had not no yes as also known lost'.split(' '));
@@ -347,10 +395,11 @@ $('ask').onsubmit=e=>{e.preventDefault();const q=$('askq').value.trim(),ts=terms
 if(!window.LAB){out.innerHTML='<div class="panel">Still loading the data. Try again in a moment.</div>';return}
 if(!ts.length){out.innerHTML='';return}
 const scored=labDocs().map(d=>{const t=(d.title+' '+d.text).toLowerCase(),n=ts.filter(w=>t.includes(w)).length;return{...d,n,ti:ts.filter(w=>d.title.toLowerCase().includes(w)).length}}).filter(d=>d.kind==='Motif pair test'?d.n===ts.length:d.n>=Math.ceil(ts.length/2)).sort((a,b)=>b.n-a.n||b.ti-a.ti).slice(0,6);
-const rec=window.R.filter(x=>{const t=(x.title+' '+x.medium+' '+x.tags+' '+x.culture+' '+x.region).toLowerCase();return ts.every(w=>t.includes(w))});
+const rec=(window.R||[]).filter(x=>{const t=(x.title+' '+x.medium+' '+x.tags+' '+x.culture+' '+x.region).toLowerCase();return ts.every(w=>t.includes(w))});
 let recHtml='';
 if(rec.length){const cc=new Map();rec.forEach(x=>{const k=x.culture||x.region||'Not catalogued';cc.set(k,(cc.get(k)||0)+1)});const top=[...cc].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>`${esc(k)} (${fmt(n)})`).join(', ');const ds=rec.filter(x=>x.s!==null);const lo=Math.min(...ds.map(x=>x.s)),hi2=Math.max(...ds.map(x=>x.e??x.s));
 recHtml=`<p style="font-size:18px;margin:4px 0 8px"><b>${fmt(rec.length)}</b> museum record${rec.length>1?'s':''} match${rec.length>1?'':'es'} every word. ${ds.length?`They date from ${yr(lo)} to ${yr(hi2)}. `:''}Mostly: ${top}.</p><table>${rec.slice(0,8).map(x=>`<tr><td>${link(x.url,x.title||'Untitled')}</td><td class="note">${esc(x.culture||x.region)}</td><td class="mono">${x.s===null?'':esc(yr(x.s))}</td></tr>`).join('')}</table>${rec.length>8?`<p><button class="sec" type="button" onclick="openEvidence(${esc(JSON.stringify(ts.join(' ')))})">See all ${fmt(rec.length)} records</button></p>`:''}`}
+else if(!window.R)recHtml='<p>The museum records are still loading or could not be loaded. Try again in a moment.</p>';
 else recHtml=`<p>No museum record contains all of these words: ${ts.map(esc).join(', ')}. Try fewer or simpler words.</p>`;
 out.innerHTML=`<div class="panel"><div class="kick">What the lab's research says</div>${scored.length?scored.map(d=>`<p style="margin:10px 0"><span class="note">${esc(d.kind)}</span><br><a href="#${d.sec}"><b>${hi(d.title,ts)}</b></a><br>${hi(snip(d.text,ts),ts)} ${d.url?link(d.url,'Source'):''}</p>`).join(''):'<p>The lab has not researched this yet.</p>'}</div>
 <div class="panel"><div class="kick">What the museum records show</div>${recHtml}</div>

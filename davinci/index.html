@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Archaeology — Search Ancient Symbols and Artifacts</title>
-<meta name="description" content="Search 9,327 museum records of ancient symbols and artifacts by symbol, culture, place, time period and material, see what the results have in common, and ask questions about them.">
+<title>AI Archaeology — Search Symbols and Artifacts in Met Museum Records</title>
+<meta name="description" content="Search 9,327 records selected from The Met's open-access catalog by catalog tag, culture, place, time period and material, browse the whole collection, compare two objects and ask questions about the records.">
 <link rel="canonical" href="https://douggarceau.com/davinci/">
 <script>
 // Older links to the laboratory dashboard (for example /davinci/#lost) now open the Research Log.
@@ -91,11 +91,39 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .chip{background:transparent;border:1px solid #3A4C66;border-radius:4px;padding:2px 7px;margin:0 4px 4px 0;font:600 13px var(--lb);color:#9CC3F0}
 .chip:hover{border-color:#9CC3F0;color:#fff}
 .dlgbar{display:flex;justify-content:flex-end;padding:10px 12px 0}
+ol.res li{display:flex;align-items:center;gap:8px}
+ol.res li>.rrow{flex:1;min-width:0}
+.mlink{font:600 13px var(--lb);white-space:nowrap;padding:0 6px}
+.rrow .acc{color:var(--dim);font:12px var(--mono)}
+#srcnote p{margin:0 0 8px}
+.blist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.blist li{display:grid;grid-template-columns:120px 170px minmax(0,1fr) 74px auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 4px;font:14px/1.35 var(--lb)}
+.blist li:hover{background:rgba(255,255,255,.03)}
+.blist .acc{font:12px var(--mono);color:var(--lt)}
+.blist .dt{color:var(--lt)}
+.blist .ph{font-size:12px;color:var(--dim)}
+.blist .tbtn{background:none;border:0;padding:0;color:var(--ink);font:600 14px/1.35 var(--lb);text-align:left;text-decoration:underline;text-decoration-color:rgba(156,195,240,.35);text-underline-offset:3px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:6px}
+.pgrid button{background:none;border:0;padding:0;text-align:left;color:var(--ink);font:12px/1.3 var(--lb);font-weight:400}
+.pgrid img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#081226;border-radius:4px;margin-bottom:4px}
+.pgrid .acc{color:var(--dim);font:11px var(--mono)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cmp img{width:100%;max-height:420px;object-fit:contain;background:#081226;border-radius:6px}
+.cmp dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:10px 0 0;font-size:15px}
+.cmp dt{color:var(--dim);font:700 11px var(--lb);text-transform:uppercase;letter-spacing:.06em;padding-top:4px}
+.cmp dd{margin:0}
+.cmp h3{color:var(--ink);text-transform:none;letter-spacing:0;font:700 19px/1.3 var(--hd);margin:10px 0 0}
+#pinbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0B1830;border-top:1px solid var(--line);padding:8px 16px;font:14px var(--lb);color:var(--lt);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center}
+#pinbar[hidden]{display:none}
+#pinbar button{padding:5px 10px;font-size:14px}
 footer{border-top:1px solid var(--line);padding:16px 0 36px;font:13px var(--lb);color:var(--dim)}
 @media(max-width:820px){
 #labsyms thead{display:none}#labsyms tr,#labsyms td{display:block}#labsyms td{border:0;padding:3px 0}#labsyms tr{border-bottom:1px solid var(--line);padding:12px 0}
  .sumgrid{grid-template-columns:1fr}
  .det{grid-template-columns:1fr}.det dl{grid-template-columns:1fr}.det dt{padding-top:8px}
+ .blist li{grid-template-columns:auto auto 1fr auto;gap:2px 10px}.blist .tbtn{grid-column:1/-1;order:-1}
+ .cmp{grid-template-columns:1fr 1fr;gap:10px}.cmp dl{grid-template-columns:1fr}.cmp h3{font-size:16px}
+ .mlink{display:none}
  #ftoggle{display:inline-block}
  .filters.closed{display:none}
  .filters select{flex:1 1 100%}
@@ -105,12 +133,12 @@ footer{border-top:1px solid var(--line);padding:16px 0 36px;font:13px var(--lb);
 </style></head>
 <body>
 <div class="top"><div class="wrap"><a href="/">← douggarceau.com</a><span>AI Archaeology · Independent experimental laboratory</span></div></div>
-<nav class="topmenu" aria-label="Main menu"><div class="wrap"><a href="#search">Search</a><a href="#symbols">All Symbols</a><a href="#ask">Ask a Question</a><a href="research-log.html">Research Log</a></div></nav>
+<nav class="topmenu" aria-label="Main menu"><div class="wrap"><a href="#search">Search</a><a href="#browse">Browse the Collection</a><a href="#symbols">All Catalog Tags</a><a href="#ask">Ask a Question</a><a href="research-log.html">Research Log</a></div></nav>
 <div class="wrap">
 <header class="hero">
 <div class="kick">AI Archaeology</div>
-<h1>Search Ancient Symbols and Artifacts</h1>
-<p class="tag" id="tagline">Museum records of symbols on real objects · every record links to its museum page</p>
+<h1>Search Symbols and Artifacts in Met Museum Records</h1>
+<p class="tag" id="tagline">Records selected from The Met's open-access catalog · every record links to its museum page</p>
 </header>
 <main>
 
@@ -119,35 +147,55 @@ footer{border-top:1px solid var(--line);padding:16px 0 36px;font:13px var(--lb);
 <div class="searchline"><label for="q" class="note" style="position:absolute;left:-9999px">Search</label><input id="q" type="search" autocomplete="off" placeholder="Search a symbol, culture, material or object, e.g. griffin, Minoan, lapis lazuli"><button>Search</button></div>
 <button type="button" class="sec" id="ftoggle" style="margin-top:10px" aria-expanded="false" aria-controls="filters">Filters</button>
 <div class="filters closed" id="filters">
-<select id="fsym" aria-label="Symbol"><option value="">Every symbol</option></select>
+<select id="fsym" aria-label="Catalog tag"><option value="">Every catalog tag</option></select>
 <select id="fcul" aria-label="Culture"><option value="">Every culture</option></select>
 <select id="fplace" aria-label="Place"><option value="">Every place</option></select>
 <select id="fera" aria-label="Time period"><option value="">Every time period</option></select>
 <select id="ftype" aria-label="Object type"><option value="">Every object type</option></select>
 <select id="fsort" aria-label="Sort"><option value="best">Best match first</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="az">Title A–Z</option></select>
 <label><input type="checkbox" id="fphoto"> Only records with a museum photo</label>
+<label><input type="checkbox" id="fold"> Only records dated before 500 CE</label>
 <button type="button" class="sec" id="fclear">Clear all</button>
 </div>
 <p class="count" id="count">Loading the records…</p>
+<p class="count" id="idsnote" hidden></p>
 </form>
 <details class="sum" id="sum" open><summary>Summary of these results</summary><div id="sumbody"></div></details>
 <ol class="res" id="results"></ol>
 <div class="more"><button type="button" class="sec" id="more" hidden>Show more</button></div>
 </section>
 
+<section id="browse">
+<h2>Browse the Collection</h2>
+<div class="lede" id="srcnote"><p>Loading…</p></div>
+<div class="filters" style="margin-bottom:6px">
+<select id="bview" aria-label="View" style="flex:0 1 150px"><option value="list">List</option><option value="photos">Photos</option></select>
+<select id="bsort" aria-label="Sort" style="flex:0 1 210px"><option value="acc">Accession number</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="az">Title A–Z</option></select>
+<label><input type="checkbox" id="bold"> Only records dated before 500 CE</label>
+<label><input type="checkbox" id="bphoto"> Only records with a museum photo</label>
+</div>
+<p class="count" id="bcount"></p>
+<div id="blist"></div>
+<div class="more"><button type="button" class="sec" id="bmore" hidden>Show more</button></div>
+</section>
+<section id="compare">
+<h2>Compare Two Records</h2>
+<p class="lede">The two objects side by side, with their museum photos, dates, accession numbers and museum pages. To pick them, open any record and press Add to comparison.</p>
+<div id="cmpbody"></div>
+</section>
 <section id="symbols">
-<h2>All Symbols</h2>
-<p class="lede">Every symbol tagged in the records, with how many records show it, how many cultures and the dates it spans. Select a symbol to search its records.</p>
+<h2>All Catalog Tags</h2>
+<p class="lede">Every subject tag The Met's catalog puts on these records, with how many records carry it, how many cultures and the dates it spans. These are catalog tags, not a list of ancient symbols: some name a motif (Lions), some a person or event (George Washington). Select a tag to search its records.</p>
 <h3>Symbols catalogued by the lab from real objects</h3>
 <div id="labsyms"><p class="note">Loading…</p></div>
-<h3>Symbols tagged in the museum records</h3>
-<div class="filters" style="margin-bottom:8px"><input id="sq" type="search" placeholder="Filter symbols" style="flex:1 1 220px"><select id="ssort" aria-label="Sort symbols" style="flex:0 1 200px"><option value="n">Most records first</option><option value="c">Most cultures first</option><option value="old">Earliest first</option><option value="az">A–Z</option></select></div>
-<table><thead><tr><th>Symbol</th><th>Records</th><th>Cultures</th><th>Dates</th></tr></thead><tbody id="symrows"></tbody></table>
+<h3>Catalog tags on the records</h3>
+<div class="filters" style="margin-bottom:8px"><input id="sq" type="search" placeholder="Filter catalog tags" style="flex:1 1 220px"><select id="ssort" aria-label="Sort catalog tags" style="flex:0 1 200px"><option value="n">Most records first</option><option value="c">Most cultures first</option><option value="old">Earliest first</option><option value="az">A–Z</option></select></div>
+<table><thead><tr><th>Catalog tag</th><th>Records</th><th>Cultures</th><th>Dates</th></tr></thead><tbody id="symrows"></tbody></table>
 </section>
 
 <section id="ask">
 <h2>Ask a Question</h2>
-<p class="lede">Ask about a symbol and get an answer worked out from the museum records on this site, with the records it rests on. Nothing is added from outside the records.</p>
+<p class="lede">Ask about a catalog tag or a word and get an answer counted from the museum records on this site, with the records it rests on. Answers compare the catalog descriptions and tags of the records, not the objects' photos. Nothing is added from outside the records.</p>
 <form id="aform" class="panel" role="search"><div class="searchline"><label for="aq" class="note" style="position:absolute;left:-9999px">Question</label><input id="aq" type="search" autocomplete="off" placeholder="e.g. Which cultures used griffins?"><button>Ask</button></div>
 <div class="examples" id="examples"></div></form>
 <div id="answer"></div>
@@ -155,7 +203,8 @@ footer{border-top:1px solid var(--line);padding:16px 0 36px;font:13px var(--lb);
 </section>
 
 </main>
-<dialog id="dlg" aria-label="Record details"><div class="dlgbar"><button class="sec" type="button" id="dclose">Close</button></div><div id="det"></div></dialog>
+<dialog id="dlg" aria-label="Record details"><div class="dlgbar"><button class="sec" type="button" id="dpin" style="margin-right:8px">Add to comparison</button><button class="sec" type="button" id="dclose">Close</button></div><div id="det"></div></dialog>
+<div id="pinbar" hidden></div>
 </div>
 <footer><div class="wrap">AI Archaeology is an independent experimental laboratory and is not affiliated with any university or research institution. Records and photos: Metropolitan Museum of Art Open Access (public domain). <a href="research-log.html">Research Log</a> · <a href="https://github.com/douggarceau/douggarceau-site/tree/main/davinci">Source code and data</a>.</div></footer>
 <script>
@@ -179,11 +228,11 @@ const alts=t=>[...new Set([...synOf(t),...(EXPAND[t]||[]).map(stem)])];
 const STOP=new Set(['a','an','the','of','and','or','in','on','with','for','to','from','by','at','is','are','was','were','any','all','me','show','find','symbol','motif','ancient','old','art','artwork','artifact','artefact','object','item','piece','picture','image','depicting','depiction','featuring','made','about','that','this','some','what','which','where','who','when','how','there','do','doe','did','i','want','see','look','looking','like','search','record','showing']);
 const ERAS=[['pre3000','Before 3000 BCE',-1e6,-3001],['3000','3000–2001 BCE',-3000,-2001],['2000','2000–1001 BCE',-2000,-1001],['1000','1000–1 BCE',-1000,-1],['1','1–500 CE',1,500],['501','501–1000 CE',501,1000],['1001','1001–1500 CE',1001,1500],['1501','1501–1800 CE',1501,1800],['1801','After 1800 CE',1801,1e6]];
 const PAGE=40;
-let D,R=[],TAGS=[],INV={},VOCAB=new Map(),view='search',shown=PAGE,cur=[];
+let D,R=[],TAGS=[],INV={},VOCAB=new Map(),view='search',shown=PAGE,cur=[],IDS=null,PINS=[],ready=false;
 
 // navigation between the three views
-const secs=['search','symbols','ask'];
-function route(){let id=location.hash.slice(1);if(!secs.includes(id))id='search';view=id;secs.forEach(s=>$(s).classList.toggle('on',s===id));document.querySelectorAll('.topmenu a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=({search:'Search Ancient Symbols and Artifacts',symbols:'All Symbols',ask:'Ask a Question'})[id]+' — AI Archaeology'}
+const secs=['search','browse','compare','symbols','ask'];
+function route(){let id=location.hash.slice(1);if(!secs.includes(id))id='search';view=id;secs.forEach(s=>$(s).classList.toggle('on',s===id));document.querySelectorAll('.topmenu a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=({search:'Search Symbols and Artifacts in Met Museum Records',browse:'Browse the Collection',compare:'Compare Two Records',symbols:'All Catalog Tags',ask:'Ask a Question'})[id]+' — AI Archaeology';if(ready){if(id==='browse')drawBrowse();if(id==='compare')drawCompare();drawPinbar()}}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 $('ftoggle').onclick=()=>{const c=$('filters').classList.toggle('closed');$('ftoggle').setAttribute('aria-expanded',String(!c))};
 if(innerWidth<=820)$('sum').open=false;
@@ -202,8 +251,8 @@ R=d.records.map(a=>{const r={id:a[0],title:untag(a[1])||'Untitled',cul:untag(a[2
  r.full=norm([r.title,r.cul,r.place,r.type,r.period,r.mat,r.seal,r.tags.join(' '),r.codes.join(' ')].join(' | '));
  r.eras=eraOf(r);return r});
 for(const r of R)for(const [ws] of r.w)for(const x of ws)VOCAB.set(x,(VOCAB.get(x)||0)+1);
-$('tagline').textContent=fmt(R.length)+' museum records · '+fmt(TAGS.length)+' symbols · '+fmt(R.filter(r=>r.photo).length)+' with museum photos · every record links to its museum page';
-buildFilters();readURL();run(false);buildSymbols();buildAsk();
+$('tagline').innerHTML=esc(fmt(R.length)+' records selected from The Met\'s open-access catalog · '+fmt(TAGS.length)+' catalog tags · '+fmt(R.filter(r=>r.photo).length)+' with museum photos · ')+'<a href="#browse">How these records were chosen</a>';
+buildFilters();readURL();run(false);buildSymbols();buildAsk();buildBrowse();loadPins();ready=true;route();
 }).catch(err=>{$('count').textContent='The records could not be loaded. Please reload the page.';console.error(err)});
 
 // ---------- search ----------
@@ -215,12 +264,13 @@ function buildFilters(){
  fill('fplace',countBy(R,r=>r.place).filter(x=>x[1]>=2).sort((a,b)=>a[0].localeCompare(b[0])));
  const ec=new Map(countBy(R,r=>r.eras||[]));ERAS.forEach(x=>{if(ec.get(x[0]))$('fera').add(new Option(x[1]+' ('+fmt(ec.get(x[0]))+')',x[0]))});
  fill('ftype',countBy(R,r=>r.type).filter(x=>x[1]>=3).sort((a,b)=>a[0].localeCompare(b[0])));
- ['fsym','fcul','fplace','fera','ftype','fsort','fphoto'].forEach(id=>$(id).onchange=()=>run(true));
+ ['fsym','fcul','fplace','fera','ftype','fsort','fphoto','fold'].forEach(id=>$(id).onchange=()=>run(true));
  $('sform').onsubmit=e=>{e.preventDefault();run(true);$('q').blur()};
- $('fclear').onclick=()=>{$('q').value='';['fsym','fcul','fplace','fera','ftype'].forEach(id=>$(id).value='');$('fsort').value='best';$('fphoto').checked=false;run(true)};
+ $('fclear').onclick=()=>{$('q').value='';['fsym','fcul','fplace','fera','ftype'].forEach(id=>$(id).value='');$('fsort').value='best';$('fphoto').checked=false;$('fold').checked=false;IDS=null;run(true)};
  $('more').onclick=()=>{shown+=PAGE;drawRows()};
  let tmr;$('q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>run(true),250)});
- $('count').addEventListener('click',e=>{if(e.target.id==='clearf'){e.preventDefault();['fsym','fcul','fplace','fera','ftype'].forEach(id=>$(id).value='');$('fphoto').checked=false;run(true)}});
+ $('count').addEventListener('click',e=>{if(e.target.id==='clearf'){e.preventDefault();['fsym','fcul','fplace','fera','ftype'].forEach(id=>$(id).value='');$('fphoto').checked=false;$('fold').checked=false;run(true)}});
+ $('idsnote').addEventListener('click',e=>{if(e.target.id==='clearids'){e.preventDefault();IDS=null;run(true)}});
 }
 function parseQuery(q){const toks=[],phrases=[],neg=[],years=[];q=norm(q).replace(/"([^"]+)"/g,(m,p)=>{phrases.push(p.trim());return ' '});
  q=q.replace(/\b(\d{1,5})\s*(bce|bc|ce|ad)\b/g,(m,n,e)=>{years.push(e[0]==='b'?-(+n):+n);return ' '}).replace(/\bad\s*(\d{1,4})\b/g,(m,n)=>{years.push(+n);return ' '}).replace(/(^|\s)(\d{3,4})(?=\s|$)/g,(m,a,n)=>{years.push(+n);return ' '});
@@ -237,28 +287,38 @@ function expand(t){if(EXC.has(t))return EXC.get(t);let out={alts:[],fix:null};co
  if(out.alts.length&&!out.fix)out.more=(EXPAND[t]||[]).map(stem).filter(x=>VOCAB.has(x)&&!out.alts.includes(x));
  EXC.set(t,out);return out}
 function tokScore(r,x){let sc=0,sm=0;for(const [ws,wt] of r.w){if(x.alts.some(a=>ws.has(a)))sc+=wt;else if(x.more&&x.more.some(a=>ws.has(a)))sm+=wt/4}return sc+sm}
+const early=r=>r.s!=null&&(r.e??r.s)<500;
 const inYears=(r,ys)=>ys.every(y=>r.s!=null&&r.s-50<=y&&y<=(r.e??r.s)+50);
 function search(q,f){const P=parseQuery(q||'');P.ex=P.toks.map(expand);P.fixes=P.ex.map((x,i)=>x.fix?[P.toks[i],x.fix]:null).filter(Boolean);
  const negAl=P.neg.map(t=>alts(t));const pool=[];
- for(const r of R){if(f){if(f.sym&&!r.tags.includes(f.sym))continue;if(f.cul&&r.cul!==f.cul)continue;if(f.place&&r.place!==f.place)continue;if(f.era&&!(r.eras||[]).includes(f.era))continue;if(f.type&&r.type!==f.type)continue;if(f.photo&&!r.photo)continue}
+ for(const r of R){if(f){if(f.sym&&!r.tags.includes(f.sym))continue;if(f.cul&&r.cul!==f.cul)continue;if(f.place&&r.place!==f.place)continue;if(f.era&&!(r.eras||[]).includes(f.era))continue;if(f.type&&r.type!==f.type)continue;if(f.photo&&!r.photo)continue;if(f.old&&!early(r))continue;if(f.ids&&!f.ids.has(r.id))continue}
   if(P.years.length&&!inYears(r,P.years))continue;if(negAl.some(al=>r.w.some(([ws])=>al.some(a=>ws.has(a)))))continue;if(P.phrases.some(p=>!r.full.includes(p)))continue;pool.push(r)}
  P.partial=false;if(!P.toks.length){pool.forEach(r=>r._sc=1);return{list:pool,P}}
  const all=[],some=[];for(const r of pool){let sc=0,n=0;for(const x of P.ex){const v=tokScore(r,x);if(v){sc+=v;n++}}if(!n)continue;r._sc=sc+n*10;(n===P.toks.length?all:some).push(r)}
  if(all.length||!some.length||P.toks.length<2)return{list:all,P};P.partial=true;return{list:some,P}}
-const state=()=>({q:$('q').value.trim(),sym:$('fsym').value,cul:$('fcul').value,place:$('fplace').value,era:$('fera').value,type:$('ftype').value,photo:$('fphoto').checked,sort:$('fsort').value});
+const state=()=>({q:$('q').value.trim(),sym:$('fsym').value,cul:$('fcul').value,place:$('fplace').value,era:$('fera').value,type:$('ftype').value,photo:$('fphoto').checked,old:$('fold').checked,ids:IDS,sort:$('fsort').value});
 function sortList(list,how){if(how==='old')list.sort((a,b)=>(mid(a)??1e9)-(mid(b)??1e9));else if(how==='new')list.sort((a,b)=>(mid(b)??-1e9)-(mid(a)??-1e9));else if(how==='az')list.sort((a,b)=>a.title.localeCompare(b.title));else list.sort((a,b)=>b._sc-a._sc||(!!b.photo-!!a.photo)||((a.s??1e9)-(b.s??1e9)));return list}
-function readURL(){const p=new URLSearchParams(location.search);$('q').value=p.get('q')||'';[['fsym','symbol'],['fcul','culture'],['fplace','place'],['fera','period'],['ftype','type'],['fsort','sort']].forEach(([id,k])=>{const v=p.get(k);$(id).value=v&&[...$(id).options].some(o=>o.value===v)?v:(id==='fsort'?'best':'')});$('fphoto').checked=p.get('photo')==='1';if(['fsym','fcul','fplace','fera','ftype'].some(id=>$(id).value)||$('fphoto').checked){$('filters').classList.remove('closed');$('ftoggle').setAttribute('aria-expanded','true')}}
-function writeURL(f){const p=new URLSearchParams();if(f.q)p.set('q',f.q);if(f.sym)p.set('symbol',f.sym);if(f.cul)p.set('culture',f.cul);if(f.place)p.set('place',f.place);if(f.era)p.set('period',f.era);if(f.type)p.set('type',f.type);if(f.photo)p.set('photo','1');if(f.sort&&f.sort!=='best')p.set('sort',f.sort);const s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+'#search')}
+function readURL(){const p=new URLSearchParams(location.search);$('q').value=p.get('q')||'';[['fsym','symbol'],['fcul','culture'],['fplace','place'],['fera','period'],['ftype','type'],['fsort','sort']].forEach(([id,k])=>{const v=p.get(k);$(id).value=v&&[...$(id).options].some(o=>o.value===v)?v:(id==='fsort'?'best':'')});$('fphoto').checked=p.get('photo')==='1';$('fold').checked=p.get('before500')==='1';IDS=p.get('ids')?decIds(p.get('ids')):null;if(['fsym','fcul','fplace','fera','ftype'].some(id=>$(id).value)||$('fphoto').checked||$('fold').checked){$('filters').classList.remove('closed');$('ftoggle').setAttribute('aria-expanded','true')}}
+function writeURL(f){const p=new URLSearchParams();if(f.q)p.set('q',f.q);if(f.sym)p.set('symbol',f.sym);if(f.cul)p.set('culture',f.cul);if(f.place)p.set('place',f.place);if(f.era)p.set('period',f.era);if(f.type)p.set('type',f.type);if(f.photo)p.set('photo','1');if(f.old)p.set('before500','1');if(f.ids)p.set('ids',encIds([...f.ids]));if(f.sort&&f.sort!=='best')p.set('sort',f.sort);const s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+'#search')}
+// an exact set of records travels in the address as sorted record numbers, each written as the gap from the one before in base 36
+function encIds(ids){let prev=0;return [...new Set(ids)].sort((a,b)=>a-b).map(x=>{const d=(x-prev).toString(36);prev=x;return d}).join('.')}
+function decIds(str){let prev=0;const out=new Set();for(const d of String(str).split('.')){const n=parseInt(d,36);if(!isFinite(n))return null;prev+=n;out.add(prev)}return out}
+// read a link the way the search page will read it: a value the filter lists do not offer is dropped
+const opt=(id,v)=>v&&[...$(id).options].some(o=>o.value===v)?v:'';
+function fFromLink(link){const p=new URLSearchParams(link.split('#')[0].replace(/^\?/,''));return{q:p.get('q')||'',sym:opt('fsym',p.get('symbol')),cul:opt('fcul',p.get('culture')),place:opt('fplace',p.get('place')),era:opt('fera',p.get('period')),type:opt('ftype',p.get('type')),photo:p.get('photo')==='1',old:p.get('before500')==='1',sort:p.get('sort')||''}}
+// returns the readable search link when it opens exactly these records, otherwise a link that lists them by record number
+function exactLink(list,link){const f=fFromLink(link);const got=search(f.q,f).list;const want=new Set(list.map(r=>r.id));if(got.length===want.size&&got.every(r=>want.has(r.id)))return link;const p=new URLSearchParams();p.set('ids',encIds([...want]));if(f.sort)p.set('sort',f.sort);return `?${p}#search`}
 let lastP={toks:[]};
 function run(push){const f=state();if(push)writeURL(f);const {list,P}=search(f.q,f);lastP=P;cur=sortList(list,f.sort);shown=PAGE;
- const nf=['sym','cul','place','era','type'].filter(k=>f[k]).length+(f.photo?1:0);$('ftoggle').textContent=nf?'Filters ('+nf+')':'Filters';
- const any=f.q||nf;let msg=any?fmt(cur.length)+' of '+fmt(R.length)+(R.length===1?' record matches':(cur.length===1?' records matches':' records match')):'Showing all '+fmt(R.length)+' records. Type a search or pick a filter.';
+ const nf=['sym','cul','place','era','type'].filter(k=>f[k]).length+(f.photo?1:0)+(f.old?1:0);$('ftoggle').textContent=nf?'Filters ('+nf+')':'Filters';
+ const any=f.q||nf||f.ids;let msg=any?fmt(cur.length)+' of '+fmt(R.length)+(R.length===1?' record matches':(cur.length===1?' records matches':' records match')):'Showing all '+fmt(R.length)+' records. Type a search or pick a filter.';
  if(P.partial)msg=cur.length===1?'No record matches every word, so this 1 record matches some of them':'No record matches every word, so these '+fmt(cur.length)+' records match some of them';
  if(P.fixes.length)msg+='. No record uses '+P.fixes.map(x=>'“'+x[0]+'”, so this shows the closest word in the records, “'+x[1]+'”').join('; and none uses ');
  $('count').textContent=msg+(any&&!/\.$/.test(msg)?'.':'');
  if(!cur.length&&nf&&f.q){const wide=search(f.q,null).list.length;if(wide)$('count').innerHTML=esc('No records match with the filters you picked. ')+`<a href="#" id="clearf">Clear the filters to see ${fmt(wide)} record${wide===1?'':'s'}</a>.`}
+ $('idsnote').hidden=!f.ids;if(f.ids)$('idsnote').innerHTML=esc(`Showing the exact ${pl(f.ids.size,'record','records')} behind an answer or count elsewhere on this site, listed by record number. `)+'<a href="#" id="clearids">Search all records instead</a>.';
  drawSummary(cur,f);drawRows();if(push&&view!=='search')location.hash='search'}
-function rowHTML(r){const im=photo(r);return `<li><button type="button" class="rrow" data-id="${r.id}">${im?`<img loading="lazy" src="${esc(im)}" alt="">`:'<span class="noimg">No photo on file</span>'}<span><b>${esc(r.title)}</b><span class="meta">${esc([r.cul,r.place,dateOf(r),r.type].filter(Boolean).join(' · '))}</span>${r.tags.length?`<br><span class="tg">${esc(r.tags.join(' · '))}</span>`:''}</span></button></li>`}
+function rowHTML(r){const im=photo(r);return `<li><button type="button" class="rrow" data-id="${r.id}">${im?`<img loading="lazy" src="${esc(im)}" alt="">`:'<span class="noimg">No photo on file</span>'}<span><b>${esc(r.title)}</b><span class="meta">${esc([r.cul,r.place,dateOf(r),r.type].filter(Boolean).join(' · '))}</span>${r.acc?` <span class="acc">${esc(r.acc)}</span>`:''}${r.tags.length?`<br><span class="tg">${esc(r.tags.join(' · '))}</span>`:''}</span></button><a class="mlink" href="${esc(metURL(r))}" target="_blank" rel="noopener">Met record ↗</a></li>`}
 function drawRows(){$('results').innerHTML=cur.slice(0,shown).map(rowHTML).join('')||'<li class="note" style="padding:12px 4px">No records match. Try fewer words or clear a filter.</li>';$('more').hidden=shown>=cur.length;if(!$('more').hidden)$('more').textContent='Show more ('+fmt(cur.length-shown)+' left)'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){e.preventDefault();openRec(+b.dataset.id);return}const s=e.target.closest('[data-sym]');if(s){e.preventDefault();goSym(s.dataset.sym);return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();history.pushState(null,'',location.pathname+g.dataset.go);readURL();route();run(false);scrollTo(0,0);return}const fb=e.target.closest('[data-f]');if(fb){e.preventDefault();$(fb.dataset.f).value=fb.dataset.v;run(true);scrollTo({top:$('sform').offsetTop-60})}});
 function goSym(t){$('dlg').open&&$('dlg').close();$('q').value='';['fcul','fplace','fera','ftype'].forEach(id=>$(id).value='');$('fsym').value=t;$('filters').classList.remove('closed');location.hash='search';run(true);scrollTo(0,0)}
@@ -271,22 +331,55 @@ function drawSummary(list,f){if(!list.length){$('sum').hidden=true;return}$('sum
  $('sumbody').innerHTML=`<p class="facts">${pl(S.n,'record','records')} from ${pl(S.culN,'named culture','named cultures')}, ${fmt(S.photos)} with museum photos.${S.first?` Earliest: <a href="#" data-id="${S.first.id}">${esc(S.first.title)}</a> (${esc(dateOf(S.first))}). Latest: <a href="#" data-id="${S.last.id}">${esc(S.last.title)}</a> (${esc(dateOf(S.last))}).`:''}</p>
  <div class="sumgrid"><div><h4>Cultures</h4>${bars(S.cul.filter(c=>c[0]!=='Culture not recorded'),8,k=>`data-f="fcul" data-v="${esc(k)}"`)||'<p class="note">Not recorded.</p>'}</div>
  <div><h4>Time periods</h4>${bars(S.eras.map(([x,n])=>[x[1],n,x[0]]),9,(k,v)=>`data-f="fera" data-v="${esc(v)}"`)||'<p class="note">No dates recorded.</p>'}</div>
- <div><h4>Symbols found on the same records</h4>${bars(S.co,8,k=>`data-f="fsym" data-v="${esc(k)}"`)||'<p class="note">No other symbols tagged.</p>'}</div></div>`}
+ <div><h4>Catalog tags on the same records</h4>${bars(S.co,8,k=>`data-f="fsym" data-v="${esc(k)}"`)||'<p class="note">No other catalog tags.</p>'}</div></div>`}
 
 // record details
 function discussLinks(prompt){const u=encodeURIComponent(prompt);return `<div class="disc"><a href="https://claude.ai/new?q=${u}" target="_blank" rel="noopener">Continue in Claude ↗</a><a href="https://chatgpt.com/?q=${u}" target="_blank" rel="noopener">Continue in ChatGPT ↗</a></div>`}
 const recLine=r=>`- ${r.title}. ${culOf(r)}${r.place?', '+r.place:''}, ${dateOf(r)}${r.type?', '+r.type:''}${r.mat?', '+r.mat:''}. ${metURL(r)}`;
 function openRec(id){const r=R.find(x=>x.id===id);if(!r)return;const im=photo(r);
  const rows=[['Museum object number',r.id],['Accession number',r.acc],['Culture',r.cul],['Place',r.place],['Date',dateOf(r)],['Period',r.period],['Object type',r.type],['Material',r.mat]].filter(x=>x[1]);
- const prompt=`I'm looking at this object from the Metropolitan Museum of Art's open-access collection:\n${recLine(r)}\nSymbols tagged by the museum: ${r.tags.join(', ')||'none'}.${r.seal?`\nScene as the museum describes it: ${r.seal}.`:''}\nWhat do these symbols usually mean in this culture and period, and where do scholars disagree? Please keep to published evidence.`;
+ const prompt=`I'm looking at this object from the Metropolitan Museum of Art's open-access collection:\n${recLine(r)}\nCatalog tags from the museum: ${r.tags.join(', ')||'none'}.${r.seal?`\nScene as the museum describes it: ${r.seal}.`:''}\nWhat do these symbols usually mean in this culture and period, and where do scholars disagree? Please keep to published evidence.`;
  $('det').innerHTML=`<div class="det"><div>${im?`<a href="${esc(im)}" target="_blank" rel="noopener"><img src="${esc(im)}" alt="${esc(r.title)}"></a>`:'<p class="note">The museum has no photo of this object on file here. The museum record may have one.</p>'}</div><div><h2>${esc(r.title)}</h2><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
- ${r.tags.length?`<dt>Symbols</dt><dd>${r.tags.map(t=>`<button type="button" class="chip" data-sym="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}
+ ${r.tags.length?`<dt>Catalog tags</dt><dd>${r.tags.map(t=>`<button type="button" class="chip" data-sym="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}
  ${r.seal?`<dt>Scene (museum description)</dt><dd>${esc(r.seal)}</dd>`:''}${r.codes.length?`<dt>Motifs coded by the lab</dt><dd class="mono">${esc(r.codes.join(' · '))}</dd>`:''}
  ${r.refs.length?`<dt>Lab research</dt><dd>${r.refs.map(x=>INV[x]?`<a href="research-log.html#investigations">${esc(x)}: ${esc(INV[x].title)}</a>`:esc(x)).join('<br>')}</dd>`:''}</dl>
  <p style="margin:14px 0 0"><a href="${esc(metURL(r))}" target="_blank" rel="noopener">Open the museum record ↗</a></p>${discussLinks(prompt)}</div></div>`;
+ $('dpin').dataset.rid=r.id;$('dpin').textContent=PINS.includes(r.id)?'Remove from comparison':'Add to comparison';
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 addEventListener('popstate',()=>{readURL();route();run(false)});
 $('dclose').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+// ---------- browse the collection ----------
+const GH='https://github.com/douggarceau/douggarceau-site/blob/main/davinci/';
+let BL=[],bshown=0;
+function buildBrowse(){const n1800=R.filter(r=>r.s!=null&&(r.e??r.s)>1800).length,nOld=R.filter(early).length,noTag=R.filter(r=>!r.tags.length).length;
+ $('srcnote').innerHTML=`<p>These ${fmt(R.length)} records were selected from The Met's Open Access catalog file, <a href="https://github.com/metmuseum/openaccess" target="_blank" rel="noopener">MetObjects.csv</a>. A record is kept when The Met marks it public domain and its title, object name, tags or classification contains one of these words: inscription, hieroglyph, cuneiform, manuscript, pictograph, calligraph, seal, tablet, amulet, symbol, glyph, ideogram, rock art, petroglyph. The words match anywhere, including inside longer words, so “seal” also keeps “sealing”. No record is added or removed by hand. The selection script: <a href="${GH}scripts/bulk_ingest.py" target="_blank" rel="noopener">bulk_ingest.py</a>.</p><p>So this is a selected part of The Met's catalog, not a survey of ancient symbols: ${fmt(nOld)} records are dated before 500 CE and ${fmt(n1800)} after 1800 CE. The ${fmt(TAGS.length)} catalog tags are The Met's own subject tags on these records, and ${fmt(noTag)} records have none. To compare two objects side by side, open each one and press Add to comparison.</p>`;
+ ['bview','bsort','bold','bphoto'].forEach(id=>$(id).onchange=()=>{bshown=0;drawBrowse()});$('bmore').onclick=()=>drawBrowse(true)}
+const accKey=(a,b)=>(!a.acc-!b.acc)||String(a.acc||'').localeCompare(String(b.acc||''),'en',{numeric:true});
+function drawBrowse(more){const ph=$('bview').value==='photos',how=$('bsort').value,step=ph?60:100;
+ if(!more){BL=R.filter(r=>(!$('bold').checked||early(r))&&(!(ph||$('bphoto').checked)||r.photo));
+  if(how==='old')BL.sort((a,b)=>(mid(a)??1e9)-(mid(b)??1e9));else if(how==='new')BL.sort((a,b)=>(mid(b)??-1e9)-(mid(a)??-1e9));else if(how==='az')BL.sort((a,b)=>a.title.localeCompare(b.title));else BL.sort(accKey);bshown=0}
+ bshown=Math.min(BL.length,bshown+step);const part=BL.slice(0,bshown);
+ $('bcount').textContent=`${pl(BL.length,'record','records')}${ph?' with a museum photo':''}, sorted by ${$('bsort').selectedOptions[0].textContent.toLowerCase()}.`;
+ $('blist').innerHTML=ph?`<div class="pgrid">${part.map(r=>`<button type="button" data-id="${r.id}"><img loading="lazy" src="${esc(photo(r))}" alt="">${esc(r.title)}<br><span class="acc">${esc(r.acc||'')} · ${esc(dateOf(r))}</span></button>`).join('')}</div>`
+  :`<ol class="blist">${part.map(r=>`<li><span class="acc">${esc(r.acc||'No accession number')}</span><span class="dt">${esc(dateOf(r))}</span><button type="button" class="tbtn" data-id="${r.id}">${esc(r.title)}</button><span class="ph">${r.photo?'Photo':'No photo'}</span><a href="${esc(metURL(r))}" target="_blank" rel="noopener">Met record ↗</a></li>`).join('')}</ol>`;
+ $('bmore').hidden=bshown>=BL.length;if(!$('bmore').hidden)$('bmore').textContent='Show more ('+fmt(BL.length-bshown)+' left)'}
+
+// ---------- compare two records ----------
+function savePins(){try{sessionStorage.setItem('aa_pins',PINS.join(','))}catch(e){}}
+function loadPins(){let v=new URLSearchParams(location.search).get('cmp');if(!v)try{v=sessionStorage.getItem('aa_pins')}catch(e){}
+ PINS=String(v||'').split(',').map(Number).filter(id=>R.some(r=>r.id===id)).slice(-2);savePins()}
+function togglePin(id){const i=PINS.indexOf(id);if(i>=0)PINS.splice(i,1);else{PINS.push(id);if(PINS.length>2)PINS.shift()}savePins();drawPinbar();if(view==='compare')drawCompare()}
+function drawPinbar(){const b=$('pinbar');if(!PINS.length||view==='compare'){b.hidden=true;document.body.style.paddingBottom='';return}
+ const t=PINS.map(id=>R.find(r=>r.id===id)).filter(Boolean).map(r=>esc(r.title.length>40?r.title.slice(0,38)+'…':r.title));
+ b.innerHTML=`<span>Comparing: ${t.join(' · ')}${PINS.length<2?' · pick one more record':''}</span>${PINS.length===2?'<button type="button" id="pcmp">Compare side by side</button>':''}<button type="button" class="sec" id="pclr">Clear</button>`;b.hidden=false;document.body.style.paddingBottom=b.offsetHeight+'px'}
+function drawCompare(){const rs=PINS.map(id=>R.find(r=>r.id===id)).filter(Boolean);
+ if(rs.length<2){$('cmpbody').innerHTML=`<p class="note">${rs.length?'One record is picked: '+esc(rs[0].title)+'. Open one more record and press Add to comparison.':'No records picked yet. Open any record in Search or Browse the Collection and press Add to comparison.'}</p>`;return}
+ const col=r=>{const im=photo(r);const rows=[['Date',dateOf(r)],['Culture',r.cul],['Place',r.place],['Object type',r.type],['Material',r.mat],['Accession number',r.acc],['Museum object number',r.id],['Catalog tags',r.tags.join(', ')]].filter(x=>x[1]);
+  return `<div>${im?`<a href="${esc(im)}" target="_blank" rel="noopener"><img src="${esc(im)}" alt="${esc(r.title)}"></a>`:'<p class="note">No museum photo on file here. The museum record may have one.</p>'}<h3><a href="#" data-id="${r.id}">${esc(r.title)}</a></h3><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p style="margin:10px 0 0"><a href="${esc(metURL(r))}" target="_blank" rel="noopener">Open the museum record ↗</a></p></div>`};
+ $('cmpbody').innerHTML=`<div class="cmp">${rs.map(col).join('')}</div><p class="note" style="margin-top:16px">The photos are shown for your own look. The site does not score how alike the two objects are. <a href="?cmp=${rs.map(r=>r.id).join(',')}#compare">Link to this comparison</a> · <a href="#" id="cclr">Clear the comparison</a></p>`}
+$('dpin').onclick=()=>{const id=+$('dpin').dataset.rid;togglePin(id);$('dpin').textContent=PINS.includes(id)?'Remove from comparison':'Add to comparison'};
+document.addEventListener('click',e=>{const t=e.target;if(t.id==='pcmp'){location.hash='compare'}else if(t.id==='pclr'||t.id==='cclr'){e.preventDefault();PINS=[];savePins();drawPinbar();if(view==='compare')drawCompare()}});
 
 // ---------- all symbols ----------
 let SYMS=[];
@@ -307,25 +400,29 @@ function resolve(term){term=cleanTerm(term);const ws=words(term).filter(w=>!STOP
  const {list}=search(term,null);return{label:term,list,q:term}}
 function inPlace(list,where){const w=parseQuery(where).toks;if(!w.length)return list;return list.filter(r=>{const ws=words([r.cul,r.place].join(' '));return w.every(t=>synOf(t).some(a=>hit(ws,a)))})}
 function searchLink(x,where,extra){const p=new URLSearchParams();if(x.sym)p.set('symbol',x.sym);if(x.q||where)p.set('q',[x.q,where].filter(Boolean).join(' '));for(const k in extra||{})p.set(k,extra[k]);return `?${p}#search`}
-const goAttr=(x,where,key)=>(k,v)=>`data-go="${esc(searchLink(x,where,{[key]:v??k}))}"`;
+const PRED={culture:(r,k)=>r.cul===k,place:(r,k)=>r.place===k,period:(r,k)=>(r.eras||[]).includes(k)};
+// each bar opens exactly the records it counts
+const goAttr=(x,where,key,list)=>(k,v)=>`data-go="${esc(exactLink(list.filter(r=>PRED[key](r,v??k)),searchLink(x,where,{[key]:v??k})))}"`;
+const coAttr=(list,q)=>k=>`data-go="${esc(exactLink(list.filter(r=>r.tags.includes(k)),searchLink({sym:k,q})))}"`;
 function recRows(list,n){return `<ol class="res">${list.slice(0,n).map(rowHTML).join('')}</ol>`}
 function answer(raw){const q=String(raw||'').trim();if(!q){$('answer').innerHTML='';return}const n=norm(q).replace(/[?!.]+$/,'').trim();let m,html='',prompt='',recs=[];
- const noData=t=>`<div class="panel"><p class="ans">No records on this site match “${esc(t)}”.</p><p class="note">Try another word, or look through <a href="#symbols">All Symbols</a>.</p></div>`;
- const out=(sentence,body,list,link,ctx)=>{recs=list;prompt=`I'm exploring the Metropolitan Museum of Art's open-access records of ancient symbols.\nMy question: ${q}\nWhat the records show: ${ctx||sentence}\nSome of the records:\n${list.slice(0,12).map(recLine).join('\n')}\nPlease discuss what this shows, keep to published evidence, and say where scholars disagree.`;return `<div class="panel"><p class="ans">${sentence}</p>${body||''}<p style="margin:12px 0 4px"><a href="${esc(link)}" data-go="${esc(link)}">Open all ${fmt(list.length)} records in Search →</a></p>${discussLinks(prompt)}</div><h3>Records this answer rests on</h3>${recRows(list,8)}`};
+ const noData=t=>`<div class="panel"><p class="ans">No records on this site match “${esc(t)}”.</p><p class="note">Try another word, or look through <a href="#symbols">All Catalog Tags</a>.</p></div>`;
+ const out=(sentence,body,list,link,ctx)=>{recs=list;const ex=exactLink(list,link);prompt=`I'm exploring records selected from the Metropolitan Museum of Art's open-access catalog.\nMy question: ${q}\nWhat the records show: ${ctx||sentence}\nSome of the records:\n${list.slice(0,12).map(recLine).join('\n')}\nPlease discuss what this shows, keep to published evidence, and say where scholars disagree.`;return `<div class="panel"><p class="ans">${sentence}</p>${body||''}<p style="margin:12px 0 4px"><a href="${esc(ex)}" data-go="${esc(ex)}">Open ${list.length===1?'this record':'these '+fmt(list.length)+' records'} in Search →</a></p>${discussLinks(prompt)}</div><h3>Records this answer rests on</h3>${recRows(list,8)}`};
  if((m=n.match(/^(?:compare|difference between)\s+(.+?)\s+(?:and|with|to|vs\.?|versus)\s+(.+)$/))||(m=n.match(/^(.+?)\s+(?:vs\.?|versus|or)\s+(.+)$/))&&!/^(how|what|which|when|where|show|find)\b/.test(n)){
   const a=resolve(m[1]),b=resolve(m[2]);if(!a||!a.list.length)return void($('answer').innerHTML=noData(m[1]));if(!b||!b.list.length)return void($('answer').innerHTML=noData(m[2]));
   const sa=summarize(a.list),sb=summarize(b.list);const both=a.list.filter(r=>b.list.includes(r));const ca=new Set(sa.cul.map(c=>c[0])),shared=sb.cul.filter(c=>ca.has(c[0])&&c[0]!=='Culture not recorded').map(c=>c[0]);
   const col=(x,s)=>`<td><b>${esc(x.label)}</b></td><td class="mono">${fmt(s.n)}</td><td class="mono">${fmt(s.culN)}</td><td class="note">${s.first?esc(dateOf(s.first)):'—'}</td><td class="note">${esc(s.cul.filter(c=>c[0]!=='Culture not recorded').slice(0,3).map(c=>c[0]+' ('+c[1]+')').join(', '))}</td>`;
-  const sentence=`${esc(a.label)}: ${fmt(sa.n)} records. ${esc(b.label)}: ${fmt(sb.n)} records. ${both.length?`${fmt(both.length)} records show both.`:'No record shows both.'}`;
-  html=out(sentence,`<table><thead><tr><th>Symbol</th><th>Records</th><th>Cultures</th><th>Earliest</th><th>Most records</th></tr></thead><tbody><tr>${col(a,sa)}</tr><tr>${col(b,sb)}</tr></tbody></table>${shared.length?`<p class="note">Cultures with both: ${esc(shared.slice(0,12).join(', '))}${shared.length>12?' and '+(shared.length-12)+' more':''}.</p>`:''}`,both.length?both:a.list.concat(b.list),both.length&&a.sym&&b.sym?`?symbol=${encodeURIComponent(a.sym)}&q=${encodeURIComponent(b.label)}#search`:searchLink(a),`${a.label}: ${sa.n} records from ${sa.culN} cultures; ${b.label}: ${sb.n} records from ${sb.culN} cultures; ${both.length} records show both; cultures with both: ${shared.slice(0,12).join(', ')||'none'}.`);
+  const tagged=a.sym&&b.sym,bothTxt=tagged?(both.length===1?'1 record is tagged with both.':`${fmt(both.length)} records are tagged with both.`):(both.length===1?'1 record matches both.':`${fmt(both.length)} records match both.`);
+  const sentence=`${esc(a.label)}: ${fmt(sa.n)} records. ${esc(b.label)}: ${fmt(sb.n)} records. ${both.length?bothTxt:(tagged?'No record is tagged with both.':'No record matches both.')}`;
+  html=out(sentence,`<table><thead><tr><th>${tagged?'Catalog tag':'Tag or word'}</th><th>Records</th><th>Cultures</th><th>Earliest</th><th>Most records</th></tr></thead><tbody><tr>${col(a,sa)}</tr><tr>${col(b,sb)}</tr></tbody></table>${shared.length?`<p class="note">Cultures with both: ${esc(shared.slice(0,12).join(', '))}${shared.length>12?' and '+(shared.length-12)+' more':''}.</p>`:''}<p class="note">This compares the museum's catalog tags and descriptions on the records, not the objects' photos. To look at two objects side by side, open a record and press Add to comparison.</p>`,both.length?both:[...new Set(a.list.concat(b.list))],both.length&&tagged?`?symbol=${encodeURIComponent(a.sym)}&q=${encodeURIComponent(b.label)}#search`:searchLink(a),`${a.label}: ${sa.n} records from ${sa.culN} cultures; ${b.label}: ${sb.n} records from ${sb.culN} cultures; ${both.length} records ${tagged?'are tagged with':'match'} both; cultures with both: ${shared.slice(0,12).join(', ')||'none'}.`);
  }else if((m=n.match(/^(?:which|what)\s+(?:cultures?|civilizations?|civilisations?|peoples?|societies)\b.*?\b(?:use|used|uses|have|had|show|showed|shows|depict|depicted|depicts|make|made|carve|carved|with|of|for)\s+(.+)$/))||(m=n.match(/^where\s+(?:does|do|did|was|were|is|are)\s+(.+?)\s+(?:appear|appears|found|come from|show up|used|from)$/))||(m=n.match(/^(?:which|what)\s+(?:places?|regions?|countries)\b.*?\b(?:have|had|show|with|of|for)\s+(.+)$/))){
   const x=resolve(m[1]);if(!x||!x.list.length)return void($('answer').innerHTML=noData(m[1]));const s=summarize(x.list);const named=s.cul.filter(c=>c[0]!=='Culture not recorded');
   const sentence=`${esc(x.label)} appear on ${pl(s.n,'record','records')} from ${pl(s.culN,'named culture','named cultures')}${named.length?`, most often ${esc(named.slice(0,3).map(c=>c[0]+' ('+fmt(c[1])+')').join(', '))}`:''}.`;
-  html=out(sentence,`<div class="sumgrid" style="padding:0"><div><h4>Cultures</h4>${bars(named,10,goAttr(x,'','culture'))}</div><div><h4>Places</h4>${bars(s.places.filter(p=>p[0]!=='Place not recorded'),10,goAttr(x,'','place'))}</div><div><h4>Time periods</h4>${bars(s.eras.map(([e,c])=>[e[1],c,e[0]]),9,goAttr(x,'','period'))}</div></div>`,x.list.slice().sort((a,b)=>(mid(a)??1e9)-(mid(b)??1e9)),searchLink(x),`${x.label}: ${s.n} records; cultures: ${named.slice(0,10).map(c=>c[0]+' '+c[1]).join(', ')}.`);
+  html=out(sentence,`<div class="sumgrid" style="padding:0"><div><h4>Cultures</h4>${bars(named,10,goAttr(x,'','culture',x.list))}</div><div><h4>Places</h4>${bars(s.places.filter(p=>p[0]!=='Place not recorded'),10,goAttr(x,'','place',x.list))}</div><div><h4>Time periods</h4>${bars(s.eras.map(([e,c])=>[e[1],c,e[0]]),9,goAttr(x,'','period',x.list))}</div></div>`,x.list.slice().sort((a,b)=>(mid(a)??1e9)-(mid(b)??1e9)),searchLink(x),`${x.label}: ${s.n} records; cultures: ${named.slice(0,10).map(c=>c[0]+' '+c[1]).join(', ')}.`);
  }else if((m=n.match(/^what\s+(?:else\s+)?(?:symbols?\s+)?(?:appears?|shows? up|is found|are found|goes|go|comes?|occurs?)\s+(?:with|alongside|together with|next to|beside)\s+(.+)$/))||(m=n.match(/^(?:what|which)\s+symbols?\s+(?:appear\s+)?(?:with|alongside)\s+(.+)$/))){
   const x=resolve(m[1]);if(!x||!x.list.length)return void($('answer').innerHTML=noData(m[1]));const s=summarize(x.list,[x.sym].filter(Boolean));
-  const sentence=s.co.length?`On the ${fmt(s.n)} records showing ${esc(x.label)}, the symbols tagged most often alongside are ${esc(s.co.slice(0,4).map(c=>c[0]+' ('+fmt(c[1])+')').join(', '))}.`:`The ${fmt(s.n)} records showing ${esc(x.label)} have no other symbols tagged.`;
-  html=out(sentence,`<h4 class="kick" style="margin:6px 0">Found on the same records</h4>${bars(s.co,12,k=>`data-go="${esc(searchLink({sym:k,q:x.sym?x.sym:x.q}))}"`)}<p class="note">Counts show how often two symbols are tagged on the same object. Symbols that are common overall will appear often by chance; the lab's seal study tests pairs against chance in the <a href="research-log.html#investigations">Research Log</a>.</p>`,x.list,searchLink(x),`Symbols tagged with ${x.label} (${s.n} records): ${s.co.slice(0,10).map(c=>c[0]+' '+c[1]).join(', ')}.`);
+  const sentence=s.co.length?`On the ${fmt(s.n)} records for ${esc(x.label)}, the catalog tags found most often alongside are ${esc(s.co.slice(0,4).map(c=>c[0]+' ('+fmt(c[1])+')').join(', '))}.`:`The ${fmt(s.n)} records for ${esc(x.label)} have no other catalog tags.`;
+  html=out(sentence,`<h4 class="kick" style="margin:6px 0">Found on the same records</h4>${bars(s.co,12,coAttr(x.list,x.sym?x.sym:x.q))}<p class="note">Counts show how often two catalog tags are on the same record. Tags that are common overall will appear together often by chance; the lab's seal study tests pairs against chance in the <a href="research-log.html#investigations">Research Log</a>.</p>`,x.list,searchLink(x),`Symbols tagged with ${x.label} (${s.n} records): ${s.co.slice(0,10).map(c=>c[0]+' '+c[1]).join(', ')}.`);
  }else if((m=n.match(/^when\s+(?:does|do|did|was|were)\s+(?:the\s+)?(.+?)\s+(?:first\s+)?(?:appear|appears|show up|start|begin|first used|used|made)(?:\s+first)?$/))||(m=n.match(/^(?:what|which)\s+(?:is|are|was|were)\s+the\s+(?:earliest|oldest|first)\s+(.+)$/))||(m=n.match(/^(?:earliest|oldest|first)\s+(.+)$/))){
   const x=resolve(m[1]);if(!x||!x.list.length)return void($('answer').innerHTML=noData(m[1]));const d=x.list.filter(r=>r.s!=null).sort((a,b)=>mid(a)-mid(b));if(!d.length)return void($('answer').innerHTML=noData(m[1]));
   const f=d[0];const sentence=`The earliest record showing ${esc(x.label)} is <a href="#" data-id="${f.id}">${esc(f.title)}</a>, ${esc(culOf(f))}, ${esc(dateOf(f))}. ${pl(d.length,'dated record','dated records')} in all.`;
@@ -342,7 +439,7 @@ function answer(raw){const q=String(raw||'').trim();if(!q){$('answer').innerHTML
   const term=m?m[1]:n.replace(/^(what|which|who|where|when|why|how|is|are|do|does|did|tell me about|about)\s+/g,''),where=m?m[2]:'';const x=resolve(term);if(!x||!x.list.length)return void($('answer').innerHTML=noData(term));
   const list=where?inPlace(x.list,where):x.list;if(!list.length)return void($('answer').innerHTML=noData(term+' from '+where));const s=summarize(list,[x.sym].filter(Boolean));
   const sentence=`${pl(list.length,'record matches','records match')} ${esc(x.label)}${where?' from '+esc(cap(cleanTerm(where))):''}, from ${pl(s.culN,'named culture','named cultures')}${s.first?`, dated from about ${esc(yr(s.first.s))} to ${esc(yr(s.last.e??s.last.s))}`:''}.`;
-  html=out(sentence,`<div class="sumgrid" style="padding:0"><div><h4>Cultures</h4>${bars(s.cul.filter(c=>c[0]!=='Culture not recorded'),8,goAttr(x,where?cleanTerm(where):'','culture'))}</div><div><h4>Time periods</h4>${bars(s.eras.map(([e,c])=>[e[1],c,e[0]]),9,goAttr(x,where?cleanTerm(where):'','period'))}</div><div><h4>Symbols found on the same records</h4>${bars(s.co,8,k=>`data-go="${esc(searchLink({sym:k,q:[x.sym||x.q,where?cleanTerm(where):''].filter(Boolean).join(' ')}))}"`)}</div></div>`,list,searchLink(x,where?cleanTerm(where):''),sentence.replace(/<[^>]+>/g,''));
+  html=out(sentence,`<div class="sumgrid" style="padding:0"><div><h4>Cultures</h4>${bars(s.cul.filter(c=>c[0]!=='Culture not recorded'),8,goAttr(x,where?cleanTerm(where):'','culture',list))}</div><div><h4>Time periods</h4>${bars(s.eras.map(([e,c])=>[e[1],c,e[0]]),9,goAttr(x,where?cleanTerm(where):'','period',list))}</div><div><h4>Catalog tags on the same records</h4>${bars(s.co,8,coAttr(list,[x.sym||x.q,where?cleanTerm(where):''].filter(Boolean).join(' ')))}</div></div>`,list,searchLink(x,where?cleanTerm(where):''),sentence.replace(/<[^>]+>/g,''));
  }
  $('answer').innerHTML=html;const p=new URLSearchParams(location.search);p.set('ask',q);history.replaceState(null,'',location.pathname+'?'+p+'#ask')}
 })();
