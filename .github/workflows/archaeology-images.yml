@@ -14,13 +14,13 @@ concurrency:
 jobs:
   cache:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python davinci/scripts/cache_objects.py
+      - run: python -u davinci/scripts/cache_objects.py
       - run: |
           git config user.name "archaeology-bot"
           git config user.email "archaeology-bot@users.noreply.github.com"

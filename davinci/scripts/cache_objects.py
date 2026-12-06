@@ -32,22 +32,34 @@ def get(i):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return i, {"error": "not found at the Met (404)"}
+            print("HTTP", e.code, "for", i, flush=True) if attempt == 0 and e.code != 429 else None
             time.sleep(2 ** attempt)
-        except Exception:
+        except Exception as e:
             time.sleep(2 ** attempt)
     return i, {"error": "request failed after retries"}
 
 
-print(len(ids), "records;", len(todo), "to fetch")
+print(len(ids), "records;", len(todo), "to fetch", flush=True)
+# probe: stop early if the Met refuses this machine
+probe = [get(i) for i in todo[:5]]
+print("probe:", [("ok" if not o.get("error") else o["error"]) for _, o in probe], flush=True)
+if todo and all(o.get("error") for _, o in probe):
+    raise SystemExit("The Met API refused every probe request from this runner")
+for i, o in probe:
+    cache[i] = o
+todo = todo[5:]
+BUDGET = 40 * 60
 t0 = time.time()
 with ThreadPoolExecutor(4) as ex:
-    for n, (i, o) in enumerate(ex.map(lambda i: (time.sleep(0.5), get(i))[1], todo), 1):
-        cache[i] = o
-        if n % 500 == 0:
-            print(n, "fetched", round(time.time() - t0), "s")
+    for n, (i, o) in enumerate(ex.map(lambda i: (time.sleep(0.25), get(i))[1] if time.time() - t0 < BUDGET else (i, None), todo), 1):
+        if o is not None:
+            cache[i] = o
+        if n % 250 == 0:
+            print(n, "processed", round(time.time() - t0), "s", flush=True)
             out.write_text(json.dumps({"source": API, "objects": cache}, ensure_ascii=False, separators=(",", ":")))
 with_img = sum(1 for o in cache.values() if o.get("primaryImageSmall"))
 out.write_text(json.dumps({"source": API, "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                            "objects": cache}, ensure_ascii=False, separators=(",", ":")))
+print("remaining", len([i for i in ids if i not in cache or cache[i].get("error")]), flush=True)
 print("cached", len(cache), "objects;", with_img, "with photographs;",
       sum(1 for o in cache.values() if o.get("error")), "errors")
