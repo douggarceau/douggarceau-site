@@ -1,0 +1,238 @@
+{
+ "sections": [
+  {
+   "slug": "the-blizzard",
+   "key": "blizzard",
+   "title": "The Blizzard",
+   "kicker": "Overview",
+   "type": "collection",
+   "rx": "."
+  },
+  {
+   "slug": "timeline",
+   "key": "timeline",
+   "title": "Hour-by-Hour Timeline",
+   "kicker": "Chronology",
+   "type": "timeline",
+   "rx": ""
+  },
+  {
+   "slug": "photographs",
+   "key": "photos",
+   "title": "Photograph Archive",
+   "kicker": "Pictures",
+   "type": "photos",
+   "rx": ""
+  },
+  {
+   "slug": "television",
+   "key": "television",
+   "title": "Television Archive",
+   "kicker": "Film and video",
+   "type": "media",
+   "rx": "television|film|video|broadcast|WJAR|WPRI|WTEV"
+  },
+  {
+   "slug": "radio",
+   "key": "radio",
+   "title": "Radio and Audio Archive",
+   "kicker": "Sound",
+   "type": "media",
+   "rx": "radio|audio|WPRO|WEAN|ham|amateur"
+  },
+  {
+   "slug": "newspapers",
+   "key": "newspapers",
+   "title": "Newspaper Archive",
+   "kicker": "The press",
+   "type": "newspapers",
+   "rx": ""
+  },
+  {
+   "slug": "weather",
+   "key": "weather",
+   "title": "Weather Laboratory",
+   "kicker": "Meteorology",
+   "type": "weather",
+   "rx": ""
+  },
+  {
+   "slug": "government-records",
+   "key": "government",
+   "title": "Government Records",
+   "kicker": "Official record",
+   "type": "collection",
+   "rx": "federal|declaration|government|white house|president|carter|senate|congress|fema|fdaa|SBA|Small Business"
+  },
+  {
+   "slug": "governor-garrahy",
+   "key": "garrahy",
+   "title": "Governor Garrahy",
+   "kicker": "The governor",
+   "type": "collection",
+   "rx": "garrahy|governor"
+  },
+  {
+   "slug": "national-guard",
+   "key": "guard",
+   "title": "National Guard",
+   "kicker": "Military",
+   "type": "collection",
+   "rx": "national guard|army|air force|corps of engineers|military|troops"
+  },
+  {
+   "slug": "police-fire-rescue",
+   "key": "police-fire",
+   "title": "Police, Fire and Rescue",
+   "kicker": "Emergency services",
+   "type": "collection",
+   "rx": "police|fire|rescue|civil defense|ambulance|amateur radio|emergency communications"
+  },
+  {
+   "slug": "interstate-95",
+   "key": "i95",
+   "title": "Interstate 95",
+   "kicker": "Stranded",
+   "type": "collection",
+   "rx": "\\b95\\b|interstate|highway|route 1?46|route 195|motorist|stranded|abandoned"
+  },
+  {
+   "slug": "coastal-flooding",
+   "key": "coastal",
+   "title": "Coastal Flooding",
+   "kicker": "The shore",
+   "type": "collection",
+   "rx": "coast|tide|flood|surge|beach|erosion|shore|seawall|harbor|refuge"
+  },
+  {
+   "slug": "cities-and-towns",
+   "key": "towns",
+   "title": "All 39 Cities and Towns",
+   "kicker": "Geography",
+   "type": "towns",
+   "rx": ""
+  },
+  {
+   "slug": "personal-stories",
+   "key": "stories",
+   "title": "Personal Stories",
+   "kicker": "Recollections",
+   "type": "collection",
+   "rx": "oral history|interview|diary|letter|memories|recollection|remember"
+  },
+  {
+   "slug": "in-memoriam",
+   "key": "memoriam",
+   "title": "In Memoriam",
+   "kicker": "Remembrance",
+   "type": "memoriam",
+   "rx": ""
+  },
+  {
+   "slug": "economic-impact",
+   "key": "economy",
+   "title": "Economic Impact",
+   "kicker": "Cost",
+   "type": "collection",
+   "rx": "econom|cost|damage|business|insurance|loan|stores|profiteer|price|bill"
+  },
+  {
+   "slug": "recovery",
+   "key": "recovery",
+   "title": "Recovery",
+   "kicker": "Digging out",
+   "type": "collection",
+   "rx": "recover|clean|dig|snow removal|plow|reopen|loan|aid"
+  },
+  {
+   "slug": "then-and-now",
+   "key": "then-now",
+   "title": "Then and Now",
+   "kicker": "Places",
+   "type": "thennow",
+   "rx": ""
+  },
+  {
+   "slug": "archive",
+   "key": "archive",
+   "title": "Complete Searchable Archive",
+   "kicker": "Search",
+   "type": "archive",
+   "rx": ""
+  },
+  {
+   "slug": "submit",
+   "key": "submit",
+   "title": "Submit Your Memories",
+   "kicker": "Contribute",
+   "type": "submit",
+   "rx": ""
+  },
+  {
+   "slug": "research-journal",
+   "key": "journal",
+   "title": "Research Journal",
+   "kicker": "Method",
+   "type": "journal",
+   "rx": ""
+  },
+  {
+   "slug": "sources-and-credits",
+   "key": "sources",
+   "title": "Sources and Credits",
+   "kicker": "Credits",
+   "type": "sources",
+   "rx": ""
+  }
+ ],
+ "groups": [
+  [
+   "The storm",
+   [
+    "the-blizzard",
+    "timeline",
+    "weather",
+    "coastal-flooding",
+    "interstate-95"
+   ]
+  ],
+  [
+   "The evidence",
+   [
+    "photographs",
+    "television",
+    "radio",
+    "newspapers",
+    "government-records",
+    "archive"
+   ]
+  ],
+  [
+   "The response",
+   [
+    "governor-garrahy",
+    "national-guard",
+    "police-fire-rescue",
+    "economic-impact",
+    "recovery"
+   ]
+  ],
+  [
+   "The people",
+   [
+    "cities-and-towns",
+    "personal-stories",
+    "in-memoriam",
+    "then-and-now",
+    "submit"
+   ]
+  ],
+  [
+   "The project",
+   [
+    "research-journal",
+    "sources-and-credits"
+   ]
+  ]
+ ]
+}

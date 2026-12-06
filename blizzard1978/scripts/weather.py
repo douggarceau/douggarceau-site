@@ -53,6 +53,9 @@ def isd_hourly():
                                "units_note": "Source units: temperature tenths of deg C, pressure tenths of hPa, wind m/s x10, visibility meters (kept in raw). Display fields converted to deg F, inHg, mph, miles. est = UTC minus 5 hours.",
                                "stations": stations})
 
+STATION_TOWN = {"USC00374266": "South Kingstown", "USC00375215": "Newport", "USC00375270": "Foster", "USC00379423": "Woonsocket", "USW00014765": "Warwick", "USW00094793": "New Shoreham"}  # RI municipality each station stands in
+
+
 def ghcn_daily():
     sts = []
     inv = fetch("https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt", accept="text/plain", timeout=300)
@@ -62,7 +65,7 @@ def ghcn_daily():
             continue
         lat, lon = float(l[12:20]), float(l[21:30])
         if REGION[0] <= lat <= REGION[1] and REGION[2] <= lon <= REGION[3]:
-            meta[l[:11]] = dict(id=l[:11], name=l[41:71].strip().title(), state=l[38:40], lat=lat, lon=lon, elev_ft=round(float(l[31:37]) * 3.28084))
+            meta[l[:11]] = dict(id=l[:11], name=l[41:71].strip().title(), state=l[38:40], lat=lat, lon=lon, elev_ft=round(float(l[31:37]) * 3.28084), **({"town": STATION_TOWN[l[:11]]} if l[:11] in STATION_TOWN else {}))
     active = set()
     for l in inv.splitlines():
         if l[:11] in meta and l[31:35] in ("SNOW", "PRCP", "SNWD") and int(l[36:40]) <= 1978 <= int(l[41:45]):

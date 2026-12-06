@@ -143,6 +143,22 @@ def main():
         it["media_type"] = norm_media(it.get("media_type"))
         items.append(it)
 
+    files = load(DATA / "files.json", {"files": {}})["files"]
+    for it in items:
+        f = files.get(it["key"])
+        if f:
+            it["local_file"] = f["path"]
+            it["checksum"] = "sha256:" + f["sha256"]
+            it["access"] = "digitized_available"
+            it["thumb"] = f.get("preview", it.get("thumb", ""))
+            it["preserved"] = f["retrieved"]
+
+    # Acquisition date = the day an item first entered the catalog (kept in the ID registry; never moves forward).
+    first = ids.setdefault("first_acquired", {})
+    for it in items:
+        first.setdefault(it["key"], it.get("acquired") or today())
+        it["acquired"] = first[it["key"]]
+
     items.sort(key=lambda x: x["id"])
     for it in items:
         assert it["access"] in ACCESS, (it["id"], it["access"])
@@ -158,6 +174,9 @@ def main():
         "by_scope": cnt(lambda i: i["scope"]), "by_verification": cnt(lambda i: i["verification"]),
         "towns_with_items": len({t for i in items for t in i["towns"]}),
         "candidates_reviewed": len(cands), "excluded": len(excluded), "duplicates": len(dups),
+        "leads_open": sum(1 for l in load(DATA / "leads.json", {"leads": []})["leads"] if l["status"] == "open"),
+        "leads_obtained": sum(1 for l in load(DATA / "leads.json", {"leads": []})["leads"] if l["status"] == "obtained"),
+        "towns_with_items_list": sorted({t for i in items for t in i["towns"]}),
         "target": 10000, "target_note": "Initial acquisition target. Counts are computed from data/catalog.json; the target has not been reached until total_items says so.",
     }
     save(DATA / "catalog.json", {"generated": today(), "count": len(items), "items": items})
