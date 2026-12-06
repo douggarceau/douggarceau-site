@@ -188,6 +188,33 @@
    "question": "What were the plant-ash fluxes used by West African smelters and smiths (corn-stalk lye, bark ash) for, and do they change how iron or gold behaves in the fire?",
    "why": "Park records two different plant-ash additives in 1797 and 1805; their role in the process is unexplained in his account.",
    "first_test": "Collect every early description of plant-ash use in West African metalworking and compare with modern analyses of plant-ash composition."
+  },
+  {
+   "id": "Q-021",
+   "category": "Forgotten mathematical methods",
+   "priority": 21,
+   "status": "queued",
+   "question": "Do the Kaṇakkatikāram fraction lists and tables count in mā (twentieths) up to nineteen and carry at twenty, as the twenty-digit reading of Ma Huan predicts?",
+   "why": "This is the held-out test of hypothesis H-023 (INV-003), written down before the text was read.",
+   "first_test": "Read the fraction and multiplication sections of the ETH draft edition or the 1863 Malayalam print and tabulate how fractions are listed and carried."
+  },
+  {
+   "id": "Q-022",
+   "category": "Lost intellectual traditions and manuscripts",
+   "priority": 22,
+   "status": "queued",
+   "question": "What exactly does Ma Huan's Chinese say about calculating at Calicut, and do the main editions agree on 'feet' and 'twenty digits'?",
+   "why": "All English renderings depend on one sentence; a variant reading could remove the feet altogether.",
+   "first_test": "Compare the Calicut sentence in two or more editions (e.g. Jilu huibian, Guochao diangu, Feng Chengjun's collated edition)."
+  },
+  {
+   "id": "Q-023",
+   "category": "Historical techniques for learning and teaching",
+   "priority": 23,
+   "status": "queued",
+   "question": "How were South Indian children taught arithmetic in the 16th-17th centuries, and did teaching include finger or recited fraction tables?",
+   "why": "Della Valle (1623) describes boys learning figures in sand by chanting; this is the training that could produce hand reckoning without errors.",
+   "first_test": "Locate della Valle's Ikkeri school passage in the 1665 or 1892 English edition and compare with Pires and later Kerala accounts."
   }
  ],
  "investigations": [
@@ -357,28 +384,58 @@
   {
    "id": "INV-003",
    "status": "Under investigation",
-   "outcome": "corroborated practice, method not recovered; no discovery",
+   "outcome": "practice corroborated; method not recovered; a reconstruction model and one testable reading of the twenty digits proposed; no discovery",
    "division": "Lost Human Knowledge",
    "opened": "2026-12-05",
-   "updated": "2026-12-05",
+   "updated": "2026-12-06",
    "title": "How did 15th-century Calicut merchants calculate on their hands and feet without an abacus?",
    "why": "Ma Huan, a Chinese interpreter on Zheng He's fleet, wrote in 1433 that the people of Calicut used no calculating board, counted only with their two hands, two feet and twenty digits, and made no mistakes. To a man used to the abacus this was remarkable. The remark sits in a short travel chapter about a port, not in any mathematics book, so historians of mathematics are unlikely to have looked for it there. If it is true, a working method of commercial arithmetic on the Malabar coast has dropped out of the record. It also moves the lab away from the Mediterranean to South India and the Ming voyages.",
    "primary_evidence": [
     {
-     "description": "Calicut chapter: the people use no calculating board; they reckon with two hands, two feet and the twenty digits and make no errors. The same chapter describes prices of goods fixed by the parties joining hands, with a broker declaring the hand-clasp binding.",
-     "source": "Ma Huan, Ying-yai sheng-lan (The Overall Survey of the Ocean's Shores), 1433; English translation excerpt (translator not named on the page; credited via R. Kent Guy)",
-     "url": "https://worldhistorycommons.org/excerpt-memoirs-ma-huan"
+     "description": "Calicut chapter (English). In their method of calculation they use no calculating-plate, only the two hands, two feet and the twenty digits, and make not the slightest mistake, which the writer calls very extraordinary. The same chapter describes prices of goods being settled when the chief, the Che-ti (Chetty merchants) and the Chinese envoy join hands and a broker declares the hand-clasp binding whether the price proves dear or cheap. Note: the wording 'calculating-plate' corresponds to the Chinese suanpan (abacus); the Chinese original itself could not be opened this session (see missing evidence).",
+     "source": "Ma Huan, Ying-yai sheng-lan (The Overall Survey of the Ocean's Shores), 1433, chapter on Ku-li (Calicut)",
+     "edition": "English excerpt hosted by World History Commons, credited via R. Kent Guy (University of Washington); translator and edition not named on the page. The bracketed, literal style matches the J. V. G. Mills translation (Hakluyt Society, Extra Series 42, Cambridge, 1970), but this attribution is not confirmed",
+     "pages": "Calicut chapter; the page gives no printed page number",
+     "url": "https://worldhistorycommons.org/node/2388",
+     "verified": "2026-12-06 (re-opened; both passages present)"
     },
     {
-     "description": "Independent Portuguese-era witness on the same coast: the Chetis (Chetty merchants and money-changers from the Coromandel side, working in Malabar) are said to make out all their accounts on their fingers and to be great accountants; the king of Calicut gave each foreign merchant a Chetty scribe for his accounts and a broker. Palace clerks wrote accounts on palm leaves with iron styluses.",
-     "source": "Duarte Barbosa, Book of Duarte Barbosa, c. 1516; transl. Henry E. J. Stanley, A Description of the Coasts of East Africa and Malabar, Hakluyt Society 1866 (chapters CHETIS, CHORMENDEL, PARDESY, Customs of Malabar)",
-     "url": "https://www.gutenberg.org/files/38253/38253.txt"
+     "description": "CHETIS: the Chetty merchants of the coast are called great clerks and accountants who make out all their accounts on their fingers, keep account of everything and are very subtle in their dealings; their sons go about changing small coin from about age ten.",
+     "source": "Duarte Barbosa, Livro (Book of Duarte Barbosa), c. 1516",
+     "edition": "Henry E. J. Stanley (transl.), A Description of the Coasts of East Africa and Malabar in the Beginning of the Sixteenth Century, Hakluyt Society, London, 1866 (Project Gutenberg ebook 38253, which keeps the printed page numbers in brackets)",
+     "pages": "pp. 144-145 (section Chetis; the finger sentence is on p. 145)",
+     "url": "https://gutenberg.org/files/38253/38253-h/38253-h.htm",
+     "verified": "2026-12-06"
+    },
+    {
+     "description": "PARDESY (foreign merchants at Calicut): the king gave each foreign merchant a Nair to guard him, a Chetty scribe for his accounts and to take care of his property, and a broker for his trade, all paid by the merchant.",
+     "source": "Duarte Barbosa, Livro, c. 1516",
+     "edition": "Stanley transl., Hakluyt Society 1866 (Gutenberg 38253)",
+     "pages": "p. 148",
+     "url": "https://gutenberg.org/files/38253/38253-h/38253-h.htm",
+     "verified": "2026-12-06"
+    },
+    {
+     "description": "Palace record-keeping at Calicut: the king's clerks write everything on broad stiff palm leaves, without ink, with iron pens. So written records existed beside finger reckoning; the finger work was calculation, not record keeping.",
+     "source": "Duarte Barbosa, Livro, c. 1516",
+     "edition": "Stanley transl., Hakluyt Society 1866 (Gutenberg 38253)",
+     "pages": "pp. 110-111",
+     "url": "https://gutenberg.org/files/38253/38253-h/38253-h.htm",
+     "verified": "2026-12-06"
+    },
+    {
+     "description": "Negative check: Fei Xin, who sailed on the same Ming voyages, has a Calicut (Guli guo) entry describing the port and its trade in general terms, but it says nothing about calculation, counting, price fixing by hand-clasp or account keepers. So Ma Huan's remark is not repeated by his fellow traveller.",
+     "source": "Fei Xin, Xingcha shenglan (1436), entry Guli guo",
+     "edition": "Chinese text, Project Gutenberg ebook 23982 (produced by Jun-Bi Lai, 2007; source edition not named); identical entry in ebook 24143",
+     "pages": "entry Guli guo",
+     "url": "https://gutenberg.org/ebooks/23982.txt.utf-8",
+     "verified": "2026-12-06"
     }
    ],
-   "interpretation": "Moderate confidence that Ma Huan described a real practice: about 80 years later Duarte Barbosa, a Portuguese writer with no access to Ma Huan's book, independently reports that the Chetty accountants of Malabar did all their accounts on their fingers. Low confidence about the method itself. The best-supported reading is a hand-based place-keeping technique in which folded fingers hold the running units and tens, while the actual arithmetic relies on memorised multiplication and fraction tables; a decimal fold-finger method of this kind, called Kanakku Pitikkal (literally 'holding the count'), is still recorded in Kerala for ritual counting, and a Tamil-Malayalam arithmetic manual (Kanakkatikaram), datable to the 15th century and later used to teach Kerala children, was built around such tables. The 'two feet' in Ma Huan is not supported by any other source: South Indian number words are decimal, not base twenty, and no documented Kerala method uses toes, so it is probably a stock phrase for 'all twenty digits' or an outsider's misreading. Strongest alternative explanation: Ma Huan simply saw people counting on their fingers, which looked strange only because he expected an abacus, and his 'no mistake' is a traveller's compliment; on this reading there was no special technique, only ordinary finger counting plus good mental arithmetic. The evidence available in this session cannot separate the two readings because neither traveller describes the procedure step by step.",
-   "prior_work": "Searches run: Ma Huan Calicut counting without abacus (general web and scholarly terms); Malabar merchants reckoning on fingers in Barbosa, Linschoten and Pyrard; Indian finger-reckoning history; Kerala traditional arithmetic and memorised fraction tables; covered-hand bargaining in Indian markets; a combined extended search for Ma Huan, Chetti accountants and Barbosa's finger accounts. Found: Ma Huan's Calicut chapter is widely translated and studied as a source on Ming-Calicut trade (e.g. Phillips 1896 in the Journal of the Royal Asiatic Society, https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/art-viiimahuans-account-of-cochin-calicut-and-aden/68CFC07F1F72AF3CD56818463DDFC752), but no study was found that examines its counting remark as evidence of a calculation technique. Wagner and Ashokan (History of Science in South Asia 12, 2024) study Kanakkatikaram manuscripts and, per the Wikipedia summary, link the text to 15th-century merchant networks in the Palakkad region (https://journals.library.ualberta.ca/hssa/index.php/hssa/article/view/103); the article itself was behind a bot check and was not read, so it may already discuss finger methods. General finger-counting surveys (Ifrah; the Wikipedia overview https://en.wikipedia.org/wiki/Finger-counting) describe South Asian phalanx counting to 12, 60 or 144 but do not cite Ma Huan or Barbosa. Verdict: the connection of the two travellers' reports to the Kerala hand and table traditions was not found in print, but the search was limited and the key 2024 article was unread.",
-   "next": "Read the Wagner and Ashokan 2024 article and an edition of Kanakkatikaram (agenda Q-009), because it is the most likely place where the actual table-based method is described and where prior work on this exact question would be. After that, trace the covered-hand price code in South Indian markets back through earlier travellers (Q-010).",
-   "plain": "In 1433 a Chinese sailor named Ma Huan visited Calicut in India and was amazed that merchants there did their sums without an abacus, using only their fingers and toes, and never made a mistake. The lab checked whether anyone else saw the same thing, and found that a Portuguese writer around 1516 said the local accountants did all their accounts on their fingers. So the skill was probably real, though the toes are likely an exaggeration. The exact method is lost, but clues survive: a finger-folding way of keeping count in Kerala, and old school arithmetic books full of memorised tables. Next the lab will read those arithmetic books to see whether the method can be rebuilt.",
+   "interpretation": "Moderate confidence (unchanged) that Ma Huan saw a real practice: Barbosa, about 80 years later and without access to Ma Huan, independently says the Chetty accountants of the coast made out all their accounts on their fingers (Stanley 1866 p. 145) and that each foreign merchant at Calicut was given a Chetty scribe for his accounts (p. 148), while the palace kept written records on palm leaves (p. 110). So fingers were used for calculating, and writing for keeping records. New this session: the South Indian fraction system used in Tamil and Malayalam accounts is an exact mixed-radix system: every common fraction is a whole number of muntiri (1/320), and decomposes into a count of ma (1/20, range 0-19), kani (1/80, 0-3) and muntiri (0-3); the compound names say exactly this (e.g. mummā-mukkāṇi, 3/16, is literally 3 mā + 3 kāṇi), and quarter, half and three-quarters are 5, 10 and 15 mā (computation malabar_fraction_reckoning.py). Products of a one-digit number and any of the 18 common fractions never leave this grid (162 table entries, 36 of which carry into whole units), so a memorised-table method needs no written fractions at all. The only quantity in this arithmetic whose range is exactly twenty is the mā count (0-19). That gives a concrete, testable reading of Ma Huan's 'two hands, two feet and twenty digits': the twenty digits could have held a 0-19 count of mā while the units and tens of whole money were held elsewhere. Low confidence; it is a hypothesis, not a finding. A working-memory model of a reconstructed table method (whole times whole plus whole times fraction, digit by digit, as in Tamil inscription worked examples) shows how much a body register helps: for 20,000 random trade sums (1-999 items at 0-99 whole units plus a fraction) the median number of places to hold in the head is 7 with no body register, 5 with the Kerala two-hand count of units and tens, 6 with a twenty-digit mā tally alone, and 4 with both. This shows that hand place-keeping makes such sums much lighter, but the model cannot by itself tell which body register was used. Earlier conclusions kept: no documented Kerala or Tamil method uses toes, and number words are decimal. Strongest alternative: ordinary finger counting plus strong mental arithmetic and memorised tables, with 'two feet' a traveller's flourish; the twenty-digit mā reading is attractive but rests on a numerical coincidence until a South Indian source describes it.",
+   "prior_work": "Searches run: Ma Huan Calicut counting without abacus (general web and scholarly terms); Malabar merchants reckoning on fingers in Barbosa, Linschoten and Pyrard; Indian finger-reckoning history; Kerala traditional arithmetic and memorised fraction tables; covered-hand bargaining in Indian markets; a combined extended search for Ma Huan, Chetti accountants and Barbosa's finger accounts. Found: Ma Huan's Calicut chapter is widely translated and studied as a source on Ming-Calicut trade (e.g. Phillips 1896 in the Journal of the Royal Asiatic Society, https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/art-viiimahuans-account-of-cochin-calicut-and-aden/68CFC07F1F72AF3CD56818463DDFC752), but no study was found that examines its counting remark as evidence of a calculation technique. Wagner and Ashokan (History of Science in South Asia 12, 2024) study Kanakkatikaram manuscripts and, per the Wikipedia summary, link the text to 15th-century merchant networks in the Palakkad region (https://journals.library.ualberta.ca/hssa/index.php/hssa/article/view/103); the article itself was behind a bot check and was not read, so it may already discuss finger methods. General finger-counting surveys (Ifrah; the Wikipedia overview https://en.wikipedia.org/wiki/Finger-counting) describe South Asian phalanx counting to 12, 60 or 144 but do not cite Ma Huan or Barbosa. Verdict: the connection of the two travellers' reports to the Kerala hand and table traditions was not found in print, but the search was limited and the key 2024 article was unread. Session 7 additions: Selvakumar 2016 (HuSS 3(1): 27-35, https://i-scholar.in/index.php/hijrh/article/download/111730/107007) surveys Tamil numbers and fractions in inscriptions, lists mākāṇi as 1/20 + 1/80 (p. 29) and twenty mā to one vēli of land (p. 33), and shows inscription arithmetic done by multiplying whole and fractional parts separately (pp. 33-35), but says nothing about finger reckoning, merchants, Malabar or foreign travellers. A 2024 public talk notice by Arun Ashokan (ETH Zurich) describes Kaṇakkatikāram as lists of fractions and powers of ten, measures, multiplication of fractions and word problems on land, gold, paddy, rice and wood, used in trade and teaching (https://list.indology.info/pipermail/indology/attachments/20240801/f23f723a/attachment.pdf); ETH also holds a 2024 draft edition of parts of the Malayalam Kaṇakkatikāram by Roy Wagner (https://research-collection.ethz.ch/handle/20.500.11850/675851; text not reached). The Wagner and Ashokan HSSA 2024 article is still unread (both copies behind a bot check). Unicode document L2/13-076 (Sharma 2013, https://www.unicode.org/L2/L2013/13076-malayalam-fractions.pdf) confirms muntiri 1/320, kāṇi 1/80, 3/80 and 1/16 as Malayalam fraction signs. No publication was found that links the mā count to Ma Huan's twenty digits, or that models the memory load of hand reckoning; searches run: Ma Huan Chinese phrase searches, Tamil fraction tables, Kaṇakkatikāram editions, Della Valle school arithmetic.",
+   "next": "Test the twenty-digit mā prediction against held-out evidence: read the Kaṇakkatikāram text (the ETH draft edition or the 1863 Malayalam print) and check whether its fraction lists and tables count in mā up to nineteen and carry at twenty, and whether any South Indian description of counting fractions on the fingers or toes exists. Get the Chinese original of Ma Huan's sentence (Feng Chengjun's edition or Wikisource) to check the words for 'calculating board', 'feet' and 'twenty digits'. Read Tomé Pires (Suma Oriental, 1512-15) and Pietro della Valle (1623, schoolboys at Ikkeri learning figures in sand by chanting) as further European witnesses.",
+   "plain": "In 1433 a Chinese traveller, Ma Huan, wrote that merchants in Calicut, India, did their sums without an abacus, using their hands, feet and twenty fingers and toes, and never made a mistake. A Portuguese writer around 1516 independently said the local accountants did all their accounts on their fingers, while the king's records were written on palm leaves. This session the lab looked at the old South Indian system of fractions and found that it works like a counting machine with one wheel of exactly twenty steps, so twenty fingers and toes could have held that count, though no Indian source yet says so. A computer model showed that keeping running totals on the hands roughly halves what a merchant must hold in his head. Next the lab will check the old Kerala arithmetic books to see whether they really count fractions in twenties.",
    "hypotheses": [
     {
      "id": "H-005",
@@ -400,6 +457,34 @@
      "test": "Compare Ma Huan's description with the 2024 Anthropological Survey of India report on Nanjangud market.",
      "result": "Ma Huan describes a public hand-clasp that seals an agreed price, not a signalling code; the Nanjangud brokers cover the hands with a towel and signal prices with fingers and palm creases. The two practices are different, so no link is shown.",
      "status": "rejected"
+    },
+    {
+     "id": "H-022",
+     "statement": "The South Indian fraction names form an exact mixed-radix system (whole = 20 mā, mā = 4 kāṇi, kāṇi = 4 muntiri); if so, every common fraction and every one-digit multiple of it must fall on the 1/320 grid, and compound names must spell out their own decomposition.",
+     "test": "Exact rational decomposition of 18 common fractions and of all 162 products n x fraction (n = 1-9) in malabar_fraction_reckoning.py; compare 8 compound names with their literal meaning.",
+     "result": "All 18 fractions and all 162 products lie on the grid; all 8 compound names match their decomposition (e.g. mummā-mukkāṇi = 3 mā + 3 kāṇi; quarter, half, three-quarters = 5, 10, 15 mā).",
+     "status": "supported"
+    },
+    {
+     "id": "H-023",
+     "statement": "Ma Huan's 'twenty digits' refers to a 0-19 tally of mā (twentieths) kept on fingers and toes. Prediction, made before reading the Kaṇakkatikāram text: its fraction lists and tables will treat the mā as a counted step up to nineteen with a carry at twenty, and quarter, half and three-quarters will appear as 5, 10 and 15 mā or be used interchangeably with them.",
+     "test": "Read the Kaṇakkatikāram fraction lists and multiplication sections (held-out evidence, not yet read); look for any description of counting mā on digits.",
+     "result": "not yet tested",
+     "status": "proposed"
+    },
+    {
+     "id": "H-024",
+     "statement": "A body register (hands as place-keepers) substantially lightens a table-based method; if not, peak mental load should be about the same with and without it.",
+     "test": "Simulation of 20,000 trade sums with a reconstructed digit-by-digit table method under four register models.",
+     "result": "Median places held in the head: 7 with none, 5 with two-hand units and tens, 6 with a mā tally only, 4 with both; share of sums kept at 4 or fewer places: 2%, 34%, 10%, 73%. The model supports hand place-keeping as useful but cannot identify which register was used.",
+     "status": "supported (model only)"
+    },
+    {
+     "id": "H-025",
+     "statement": "If the hand reckoning was a striking, widely noticed custom, Ma Huan's fellow voyager Fei Xin would also mention it in his Calicut entry.",
+     "test": "Read Fei Xin's Xingcha shenglan entry on Calicut.",
+     "result": "Fei Xin does not mention calculation, price fixing or accountants at Calicut.",
+     "status": "not supported"
     }
    ],
    "evidence": [
@@ -426,33 +511,73 @@
      "source": "Wikipedia: Finger-counting (citing Macey 1989, Ifrah 2000)",
      "url": "https://en.wikipedia.org/wiki/Finger-counting",
      "kind": "reference"
+    },
+    {
+     "claim": "Tamil inscriptions write mākāṇi (1/16) as 1/20 + 1/80, count twenty mā to one vēli of land, and multiply whole and fractional parts separately in worked land and tax sums.",
+     "source": "V. Selvakumar, History of Numbers and Fractions and Arithmetic Calculations in the Tamil Region, HuSS 3(1) (2016) 27-35, pp. 29, 33-35",
+     "url": "https://i-scholar.in/index.php/hijrh/article/download/111730/107007",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Table of common Tamil fractions with values: muntiri 1/320, kāṇi 1/80, mā 1/20, vīsam 1/16, kāl 1/4, arai 1/2, mukkāl 3/4 and others, with an x/320 column.",
+     "source": "Wikipedia: Tamil numerals",
+     "url": "https://en.wikipedia.org/wiki/Tamil_numerals",
+     "kind": "reference"
+    },
+    {
+     "claim": "Malayalam fraction signs include muntiri 1/320, kāṇi 1/80, mūnnukāṇi 3/80 and muṇṭāni 1/16.",
+     "source": "S. Sharma, Questions re the Malayalam fractions proposal, Unicode L2/13-076 (2013)",
+     "url": "https://www.unicode.org/L2/L2013/13076-malayalam-fractions.pdf",
+     "kind": "institutional"
+    },
+    {
+     "claim": "Kaṇakkatikāram is a genre of elementary Tamilized-Malayalam arithmetic, probably 14th-16th century in origin, with fraction lists, measures, multiplication of fractions and word problems on land, gold, paddy, rice and wood.",
+     "source": "KCHR talk notice, A. Ashokan, 6 August 2024",
+     "url": "https://list.indology.info/pipermail/indology/attachments/20240801/f23f723a/attachment.pdf",
+     "kind": "institutional"
+    },
+    {
+     "claim": "Reconstruction model: fraction structure, table size, division exactness and working-memory load of hand reckoning.",
+     "source": "davinci/scripts/malabar_fraction_reckoning.py; output davinci/data/malabar_fraction_reckoning.json",
+     "url": "https://douggarceau.com/davinci/data/malabar_fraction_reckoning.json",
+     "kind": "computation"
     }
    ],
    "missing_evidence": [
-    "A step-by-step description of how a Malabar or Chetty accountant multiplied or divided on the hands",
-    "The Chinese original of Ma Huan's sentence checked against the translation (attempted; not reached in this session)",
-    "The full text of Wagner and Ashokan 2024 on Kanakkatikaram manuscripts (blocked by a bot check)",
-    "Other early travellers on Malabar (Varthema, Pyrard, Linschoten) not checked",
-    "Any account of toe use in South Indian counting"
+    "The Chinese original of Ma Huan's sentence (all copies tried this session were refused or unreachable: Gutenberg 23981 and 24144 text, Wikisource)",
+    "A confirmed edition and page for the English Ma Huan translation (Mills 1970 suspected, not seen)",
+    "The text of Kaṇakkatikāram (needed to test H-023) and the Wagner and Ashokan 2024 article (bot check)",
+    "A step-by-step description by any witness of how a Malabar or Chetty accountant multiplied, divided or handled fractions on the hands",
+    "Tomé Pires, Suma Oriental (1512-15) on Malabar and the Klings: the Hakluyt 1944 text was reached but its Malabar section could not be read this session",
+    "Pietro della Valle's 1623 description of school arithmetic at Ikkeri (1665 English edition reached, passage not located)",
+    "Any South Indian account of counting fractions or using toes in reckoning"
    ],
    "novelty": {
-    "verdict": "candidate connection, not a discovery",
-    "notes": "Gate 1 partly met (the ordinary-finger-counting alternative is not excluded); gate 2 met (two independent primary sources); gate 3 not established because the main specialist article was not read; gate 4 not met (no prediction tested on held-out evidence). The link between Ma Huan, Barbosa and Kerala hand and table arithmetic was not found in the literature searched."
+    "verdict": "candidate connection and testable hypothesis, not a discovery",
+    "notes": "Gate 1 partly met (ordinary finger counting not excluded); gate 2 met for the practice (Ma Huan and Barbosa); gate 3 not established (key 2024 article unread; nothing found linking the twenty-digit remark to the mā count); gate 4 now set up: H-023 is a prediction written down before reading the Kaṇakkatikāram text."
    },
    "next_steps": [
-    "Q-009: read Kanakkatikaram scholarship and editions; reconstruct its tables and test whether hand place-keeping plus tables suffices for typical Calicut trade sums",
-    "Q-010: trace covered-hand price signalling in South Asian markets through earlier travellers' accounts",
-    "Check Varthema (1510) and Pyrard (1610) on Calicut for further descriptions of reckoning"
+    "Q-021: test H-023 against Kaṇakkatikāram fraction lists and tables",
+    "Q-022: get the Chinese original of Ma Huan's Calicut sentence and check the key words",
+    "Q-023: read Pires and della Valle on South Indian reckoning and teaching",
+    "Q-009 (continuing): reconstruct the table method from Kaṇakkatikāram itself and rerun the load model with its actual tables",
+    "Q-010: covered-hand price signalling (lower priority)"
    ],
    "operator_review": {
     "date": "2026-12-06",
-    "notes": "Do not close on the strength of a second account confirming finger use. Retrieve the original Ma Huan and Duarte Barbosa passages with direct links, edition details and page numbers; check the original Chinese terminology and translation accuracy; read further Portuguese accounts; study South Indian commercial arithmetic, traditional mathematical instruction (Kanakkatikaram) and merchant accounting; establish whether finger representation supported multiplication, division and fractions; attempt a historically plausible reconstruction of the method and test whether it matches the descriptions. Goal: recover the forgotten computational technique, not merely confirm finger use."
+    "notes": "Do not close on the strength of a second account confirming finger use. Retrieve the original Ma Huan and Duarte Barbosa passages with direct links, edition details and page numbers; check the original Chinese terminology and translation accuracy; read further Portuguese accounts; study South Indian commercial arithmetic, traditional mathematical instruction (Kanakkatikaram) and merchant accounting; establish whether finger representation supported multiplication, division and fractions; attempt a historically plausible reconstruction of the method and test whether it matches the descriptions. Goal: recover the forgotten computational technique, not merely confirm finger use.",
+    "addressed": "Session 7 (2026-12-06) followed the review in part: original passages re-read with edition and page (Barbosa pp. 110, 144-145, 148; Ma Huan English excerpt), Fei Xin's Calicut entry read in Chinese, South Indian fraction arithmetic analysed, a reconstruction modelled and a testable prediction set. Not yet done: Chinese original of Ma Huan, Kaṇakkatikāram text, further Portuguese accounts beyond Barbosa."
    },
    "sessions": [
     {
      "date": "2026-12-05",
      "cycle": 2,
      "work": "Opened and first investigated."
+    },
+    {
+     "date": "2026-12-06",
+     "cycle": 7,
+     "work": "Followed the operator review: re-read Barbosa with page numbers (pp. 110, 144-145, 148) and the Ma Huan English excerpt; read Fei Xin's Calicut entry in Chinese (no mention of reckoning); tried and failed to reach the Chinese Ma Huan text, the Kaṇakkatikāram article and Pires; analysed the Tamil-Malayalam fraction system and built a reconstruction model (malabar_fraction_reckoning.py) showing an exact 20 x 4 x 4 fraction structure and the memory saving of hand place-keeping; proposed the twenty-digit mā hypothesis (H-023) as a prediction to test on Kaṇakkatikāram."
     }
    ]
   },
@@ -963,9 +1088,9 @@
    "name": "Malabar hand reckoning of merchants and accountants",
    "category": "Forgotten mathematical methods",
    "period": "Malabar coast, India, 15th–16th century",
-   "status": "corroborated, method unrecovered",
-   "summary": "Ma Huan (1433) says Calicut traders reckoned on hands and feet without an abacus and without error; Barbosa (c. 1516) says Chetty accountants did all accounts on their fingers. Neither records the procedure.",
-   "url": "https://worldhistorycommons.org/excerpt-memoirs-ma-huan"
+   "status": "corroborated, method unrecovered; reconstruction model built",
+   "summary": "Ma Huan (1433) says Calicut traders reckoned on hands and feet without an abacus and without error; Barbosa (c. 1516, Stanley 1866 p. 145) says Chetty accountants did all accounts on their fingers, while the palace wrote records on palm leaves. Neither records the procedure. The South Indian fraction system is an exact 20 x 4 x 4 counting system (mā, kāṇi, muntiri), which makes a table-and-hand method workable; whether the 'twenty digits' held a count of mā is an open, testable hypothesis.",
+   "url": "https://gutenberg.org/files/38253/38253-h/38253-h.htm"
   },
   {
    "name": "Hepu pearl divers' tin breathing tube",
@@ -1074,6 +1199,22 @@
    ],
    "summary": "INV-007 closed: Park's Kamalia furnace was lit with bellows and then run for days by opening and withdrawing 21 clay tubes, consistent with a natural-draft furnace; the draft calculation shows a hot 10-ft tower can draw 2.4-15 times the air a bellows-blown smelt uses (upper bound). Moderate confidence; not new; no discovery.",
    "plain": "Today the lab read how iron was made in a West African town in 1797, as written down by an explorer who watched it. The smelters used bellows only to start the fire and then let a ten-foot clay tower pull in its own air for three days, steering the fire by opening and closing clay pipes. A simple calculation shows a hot tower that tall can draw plenty of air without pumping, and archaeologists know such furnaces from across West Africa until smelting stopped last century. The account is old and well known, so this is not a discovery, and next the lab will check what specialists have written about this furnace. Discoveries so far: none."
+  },
+  {
+   "n": 7,
+   "date": "2026-12-06",
+   "actions": [
+    "Chose INV-003 because its operator review was the oldest unaddressed one",
+    "Re-read Barbosa (Stanley 1866) with page numbers: fingers p. 145, Chetty scribes p. 148, palm-leaf records p. 110",
+    "Re-read the Ma Huan English excerpt; read Fei Xin's Calicut entry in Chinese (silent on reckoning)",
+    "Failed to reach the Chinese Ma Huan text, the Kaṇakkatikāram article and Pires's Malabar section; recorded as missing",
+    "Read Selvakumar 2016 on Tamil fractions and inscription arithmetic, the Unicode Malayalam fractions note and a 2024 Kaṇakkatikāram talk notice",
+    "Ran malabar_fraction_reckoning.py: exact fraction structure, table size, division exactness and a working-memory model of hand reckoning",
+    "Set a prediction (H-023) to test on Kaṇakkatikāram; added three agenda questions",
+    "Note: the operator's new research-allocation rule (allocation.json) reached the repository after this session had chosen its work; the next session should apply it, which points to the Symbol Research division"
+   ],
+   "summary": "INV-003 continued (operator review): practice still corroborated by Ma Huan and Barbosa (p. 145); Fei Xin silent. The Tamil-Malayalam fraction system is an exact 20 x 4 x 4 mixed radix (all 18 common fractions and 162 table products on the 1/320 grid). Model: hand place-keeping cuts median mental places from 7 to 5 (4 with a mā tally). New testable hypothesis H-023: Ma Huan's twenty digits held a 0-19 count of mā. Low confidence; no discovery.",
+   "plain": "Today the lab went back to the Indian merchants of 1433 who did sums on their hands and feet. It re-read the old Portuguese account with page numbers and found that the Chinese traveller's shipmate never mentioned the custom. It then studied the old South Indian fractions and found they work like a counter with a wheel of exactly twenty steps, which may be why twenty fingers and toes were used, and a computer model showed that keeping totals on the hands makes long sums much easier. Next the lab will check an old Kerala arithmetic book to see if fractions were really counted in twenties. Discoveries so far: none."
   }
  ],
  "categories": [
