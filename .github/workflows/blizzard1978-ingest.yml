@@ -1,6 +1,7 @@
 name: Blizzard of 1978 archive ingestion
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/blizzard1978-ingest.yml'
       - 'blizzard1978/scripts/**'
