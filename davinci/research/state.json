@@ -238,9 +238,9 @@
    "id": "Q-026",
    "category": "Knowledge encoded in symbols and artwork",
    "priority": 8,
-   "status": "queued",
+   "status": "partly answered",
    "question": "When was La Venta Monument 19 carved and found, and on what evidence is the object it holds read as an incense bag?",
-   "why": "INV-008 relied on a photo caption; the date and reading need an excavation report or specialist source.",
+   "why": "INV-008 relied on a photo caption; the date and reading need an excavation report or specialist source. Session 10: the reading traces to the excavators (via Garcia p. 56); the date remains unfixed because the monument lacks find context.",
    "first_test": "Find the excavation report (Drucker, Heizer and Squier 1959, or the University of California anthropology publications) and specialist work on Olmec and Maya incense bags."
   },
   {
@@ -251,6 +251,15 @@
    "question": "How often do depictions of handled baskets, buckets and bags appear across unrelated cultures in the Met open-access collection?",
    "why": "A baseline frequency is the null model every 'shared object' claim needs.",
    "first_test": "Search the Met collection for objects showing figures carrying handled containers and count cultures and periods."
+  },
+  {
+   "id": "Q-028",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 7,
+   "status": "queued",
+   "question": "How did Olmec and later Mesoamerican artists distinguish incense pouches from baskets and other containers, and is the pouch shape consistent across monuments?",
+   "why": "La Venta Monument 19 shows both a pouch and a basket; a within-culture shape catalogue would show whether the 'bag' is a fixed sign with a fixed meaning, the precondition for any cross-cultural comparison.",
+   "first_test": "Collect museum open-access photographs of Olmec and Maya figures holding pouches; record shape, handle and context in symbols.json."
   }
  ],
  "investigations": [
@@ -1186,12 +1195,20 @@
      "pages": "p. 273, ch. II section 8 (Gems), Fig. 153",
      "url": "https://gutenberg.org/files/71842/71842-h/71842-h.htm",
      "verified": "2026-12-06 (opened this session; passage confirmed)"
+    },
+    {
+     "description": "Thesis description of La Venta Monument 19 (read verbatim pp. 43, 55-57): a person of status inside the coils of a full-bodied feathered serpent (Joralemon's God VII), wearing a loincloth, cape and serpent-head helmet; he holds a 'medicine bag'; Drucker and colleagues (1959) and Soustelle (1984) read the pouch in his right hand as an incense or copal bag for resin burned in ceremonies (citing Rice 1999); his left hand is in an awkward position; a separate 'basket' with ritual objects is carved above his right shoulder and a box-like object with a two-bird naming banner in front. No handle is described. p. 43: Monument 19 is one of the Olmec sculptures missing contextual data (citing Sugiyama 2000). Secondary description; the 1959 excavation report itself could not be opened (Smithsonian PDF refused, archive.org copy not permitted).",
+     "source": "La Venta Monument 19 (object), as described in S. A. Garcia, thesis on Early Formative avian-serpent imagery, California State University, Fullerton, about 2011",
+     "edition": "PDF hosted at whereareyouquetzalcoatl.com (no title page in the extracted text; author inferred from figure credits and file name)",
+     "pages": "pp. 43, 55-57",
+     "url": "https://www.whereareyouquetzalcoatl.com/Garcia2011.pdf",
+     "verified": "2026-12-06 (opened this session; pp. 55-57 read verbatim)"
     }
    ],
-   "interpretation": "High confidence that the claim of one shared 'handbag' symbol fails the coincidence test. The three images share only two things: a container body and (where visible) a single arched handle, which is what any portable bucket or basket has, so independent invention is the expected outcome. Every feature that a shared symbol would also be expected to carry differs: at Nimrud the bucket is held in the left hand of a winged or composite protective being, usually with a cone the Assyrians called a 'purifier', in a fixed scene at the king or sacred tree; at Gobekli Tepe three objects sit in a row at the top of a pillar, are not held, and each has an animal beside it; at La Venta a figure framed by a serpent holds what Mesoamerican specialists read as an incense bag. The documented meanings (purifying water bucket, incense bag, unknown) do not overlap in any pair (davinci/scripts/handbag_compare.py: shared documented meanings 0 for all three pairs; shared context features at most 1, being held in a hand, itself generic). The sites are about 260 miles (Gobekli Tepe-Nimrud) and about 7,500 miles (either to La Venta) apart, and the two Near Eastern cases are about 8,000 years apart, with no intermediate examples recorded here. The Assyrian object is also not a bag: the catalogues and Perrot and Chipiez read it as a bucket, one Met panel even decorating it with a mountain pattern. Strongest alternative: Gobekli Tepe and the Assyrian reliefs are in the same broad region, so a very long-lived local motif cannot be ruled out in principle, but it would need intermediate examples across 8,000 years and an overlap in meaning, and neither was found. Limits: images could not be opened in this session, so the attribute coding comes from catalogue descriptions, not from measurement.",
-   "prior_work": "Searches run: Met relief records for apkallu with cone and bucket; 'Gobekli Tepe handbag Pillar 43 Tepe Telegrams Notroff'; 'handbag motif Gobekli Tepe apkallu Olmec comparison scholarly critique coincidence banduddu bucket'; 'La Venta Monument 19 incense copal pouch'. Found: popular promotion of the claim (e.g. https://www.ancient-origins.net/node/7433, https://grahamhancock.com/?p=96128) with no coincidence test; Banning 2023, Open Archaeology 9 (https://www.degruyterbrill.com/document/doi/10.1515/opar-2022-0317/html), which discusses the Pillar 43 'handbags' only within the astronomical reading of Sweatman and Tsikritsis (2017) and judges it very weak, citing Notroff et al. 2017; the excavators' blog (https://dainst.blog/the-tepe-telegrams/?p=7662) mentions the handbags only in reader comments. No peer-reviewed cross-cultural test of the three-way comparison was found. The finding is therefore a systematic restatement of what specialists in each field take for granted (bucket, incense bag, uncertain Neolithic motif), not a new discovery.",
-   "next": "Open the four Met photographs and the Pillar 43 photograph (the image servers refused this session), crop each container and measure body proportions, handle shape and position so the comparison rests on measured shape, not catalogue words; then add a baseline sample of ordinary handled baskets and buckets from unrelated cultures in the Met open-access collection to measure how often the same outline arises by chance (Q-025, Q-027). Confirm La Venta Monument 19's date and the Olmec incense-bag reading from an excavation report (Q-026).",
-   "plain": "People online often say the same 'handbag' is carved at Gobekli Tepe in Turkey, held by Assyrian guardian spirits in Iraq, and held by a figure on an Olmec stone in Mexico, as if it proved a lost shared culture. The lab looked at four Assyrian carvings in the Metropolitan Museum and the records for the other two. The only thing they share is what every bucket or basket with a handle has; who holds it, what goes with it and what each culture said it meant are all different: a bucket for purifying water, an incense bag, and an unknown object in a row of three. That is what coincidence predicts, so the idea of one shared symbol is rejected, though the lab still wants to measure the shapes from the photographs.",
+   "interpretation": "High confidence that the claim of one shared 'handbag' symbol fails the coincidence test. The three images share only two things: a container body and (where visible) a single arched handle, which is what any portable bucket or basket has, so independent invention is the expected outcome. Every feature that a shared symbol would also be expected to carry differs: at Nimrud the bucket is held in the left hand of a winged or composite protective being, usually with a cone the Assyrians called a 'purifier', in a fixed scene at the king or sacred tree; at Gobekli Tepe three objects sit in a row at the top of a pillar, are not held, and each has an animal beside it; at La Venta a figure framed by a serpent holds what Mesoamerican specialists read as an incense bag. The documented meanings (purifying water bucket, incense bag, unknown) do not overlap in any pair (davinci/scripts/handbag_compare.py: shared documented meanings 0 for all three pairs; shared context features at most 1, being held in a hand, itself generic). The sites are about 260 miles (Gobekli Tepe-Nimrud) and about 7,500 miles (either to La Venta) apart, and the two Near Eastern cases are about 8,000 years apart, with no intermediate examples recorded here. The Assyrian object is also not a bag: the catalogues and Perrot and Chipiez read it as a bucket, one Met panel even decorating it with a mountain pattern. Strongest alternative: Gobekli Tepe and the Assyrian reliefs are in the same broad region, so a very long-lived local motif cannot be ruled out in principle, but it would need intermediate examples across 8,000 years and an overlap in meaning, and neither was found. Limits: images could not be opened in this session, so the attribute coding comes from catalogue descriptions, not from measurement. Session 2 adds: the incense-bag reading of the La Venta object is not a modern guess; it goes back to the 1959 excavation report (Drucker, Heizer and Squier) and Soustelle 1984, as reported by Garcia (thesis, p. 56), and the same carving also shows a separate 'basket' above the figure's shoulder, so the Olmec sculptor distinguished a pouch from a basket; the online claim does not say which of the two it means. The Monument 19 pouch has no handle described in the text read. The monument has no recorded find context (Sugiyama 2000, via Garcia p. 43), so its date rests on style alone. The rejection of H-030 stands and is strengthened.",
+   "prior_work": "Searches run: Met relief records for apkallu with cone and bucket; 'Gobekli Tepe handbag Pillar 43 Tepe Telegrams Notroff'; 'handbag motif Gobekli Tepe apkallu Olmec comparison scholarly critique coincidence banduddu bucket'; 'La Venta Monument 19 incense copal pouch'. Found: popular promotion of the claim (e.g. https://www.ancient-origins.net/node/7433, https://grahamhancock.com/?p=96128) with no coincidence test; Banning 2023, Open Archaeology 9 (https://www.degruyterbrill.com/document/doi/10.1515/opar-2022-0317/html), which discusses the Pillar 43 'handbags' only within the astronomical reading of Sweatman and Tsikritsis (2017) and judges it very weak, citing Notroff et al. 2017; the excavators' blog (https://dainst.blog/the-tepe-telegrams/?p=7662) mentions the handbags only in reader comments. No peer-reviewed cross-cultural test of the three-way comparison was found. The finding is therefore a systematic restatement of what specialists in each field take for granted (bucket, incense bag, uncertain Neolithic motif), not a new discovery. Session 2 search: 'Monument 19 La Venta serpent bag Drucker 1959 relief found 1955 incense pouch date' (extended) found Garcia's thesis (above), more popular 'handbag' pages (e.g. https://sureshemre.medium.com/mysterious-handbags-depicted-in-ancient-carvings-e69059e3e60c) and no scholarly coincidence test.",
+   "next": "Measure the container shapes from photographs (Q-025) once an image source can be opened, starting with whether the Monument 19 pouch has a handle at all; read the 1959 report's Monument 19 entry directly from another copy; then build the handled-container baseline (Q-027). If none of these sources can be reached in the next Symbol Research session, move the division to a new comparison and leave INV-008 with its rejection.",
+   "plain": "People online often say the same 'handbag' is carved at Gobekli Tepe in Turkey, held by Assyrian guardian spirits in Iraq and held by a figure on an Olmec stone in Mexico, as if it proved a lost shared culture. The only thing the three share is what every bucket or basket with a handle has; who holds it, what goes with it and what each culture said it meant are all different. A second look found that the Olmec object was read as an incense pouch by the archaeologists who dug it up in 1955, and that the same carving shows a separate basket too, so the Olmec artist told the two apart. The idea of one shared symbol stays rejected; the lab still wants to measure the shapes from photographs.",
    "hypotheses": [
     {
      "id": "H-030",
@@ -1238,14 +1255,21 @@
      "source": "davinci/research/symbols.json SYM-001 to SYM-006",
      "url": "research/symbols.json",
      "kind": "catalog"
+    },
+    {
+     "claim": "Incense/copal-bag reading of Monument 19 attributed to Drucker et al. 1959 and Soustelle 1984; monument lacks contextual data",
+     "source": "Garcia thesis (CSU Fullerton, about 2011), pp. 43, 56",
+     "url": "https://www.whereareyouquetzalcoatl.com/Garcia2011.pdf",
+     "kind": "thesis (secondary)"
     }
    ],
    "missing_evidence": [
     "Measured shapes from the photographs (Met IIIF images and the Pillar 43 photograph could not be opened this session)",
-    "Date and excavation report for La Venta Monument 19 (Wikipedia page timed out; no excavation report read)",
     "Absolute date of Enclosure D itself rather than Level III as a whole",
     "A baseline sample of ordinary handled baskets and buckets from unrelated cultures",
-    "Layard's own 1849 description of the Nimrud bucket-bearers (Gutenberg 16162 returned only binary data)"
+    "Layard's own 1849 description of the Nimrud bucket-bearers (Gutenberg 16162 returned only binary data)",
+    "Drucker, Heizer and Squier 1959 (BAE Bulletin 170) Monument 19 entry read directly (Smithsonian PDF https://repository.si.edu/items/df6e59d2-fae1-4ca9-a6a3-60f095874a03 refused by the fetch tool this session)",
+    "Whether Monument 19's pouch has a handle at all (needs the photograph or the 1959 plate)"
    ],
    "novelty": {
     "verdict": "not new",
@@ -1262,6 +1286,11 @@
      "date": "2026-12-06",
      "cycle": 9,
      "work": "Opened as the first Symbol Research investigation (division at 0 of 8 counted sessions against a 40% target). Read four Met Nimrud relief records, the Pillar 43 record, the Monument 19 caption, Perrot and Chipiez p. 273 and Banning 2023; created research/symbols.json (SYM-001 to SYM-006); coded and compared attributes (handbag_compare.py); rejected H-030."
+    },
+    {
+     "date": "2026-12-06",
+     "cycle": 10,
+     "work": "Continued (Symbol Research still furthest below target; opening a new investigation was not allowed two sessions running). Pursued Q-026: the 1959 excavation report could not be opened (Smithsonian PDF refused; archive.org not permitted), but Garcia's thesis pp. 43, 55-57 (read verbatim) traces the incense-bag reading to Drucker et al. 1959 and Soustelle 1984, records a separate basket on the same carving, no described handle, and no find context. Re-ran handbag_compare.py: output unchanged. Updated SYM-006."
     }
    ]
   }
@@ -1498,6 +1527,18 @@
    ],
    "summary": "INV-008 opened (Symbol Research): the 'handbag' said to link Gobekli Tepe, Assyrian reliefs and La Venta shares only the generic container-with-handle form; context and documented meaning disagree in every pair (0 shared meanings), so a shared symbol is rejected. symbols.json started with six original symbols. No discovery.",
    "plain": "Today the lab began its symbol research by checking a popular claim that the same 'handbag' is carved at Gobekli Tepe in Turkey, on Assyrian palace walls in Iraq and on an Olmec stone in Mexico. Looking at four Assyrian carvings in the Metropolitan Museum and the records of the other two, the only thing they share is what any bucket or basket with a handle looks like. Everything else differs: who holds it, what comes with it, and what each culture said it meant. So the lab treats the likeness as coincidence and started a catalog of real symbols from real objects; next it wants to measure the shapes from the photographs. Discoveries so far: zero."
+  },
+  {
+   "n": 10,
+   "date": "2026-12-06",
+   "actions": [
+    "Manual run (operator's MANUAL RUN). Symbol Research still furthest below its 40% target (1 of 9 sessions); continued INV-008, the only open line in the division",
+    "Tried to read the 1959 La Venta excavation report: Smithsonian PDF refused, archive.org copy not permitted",
+    "Read Garcia's thesis pp. 43, 55-57 verbatim: incense-bag reading comes from the excavators; the carving also shows a separate basket; no find context",
+    "Re-ran handbag_compare.py (unchanged); updated SYM-006; Q-026 partly answered; added Q-028"
+   ],
+   "summary": "INV-008 continued: the La Venta 'handbag' was read as an incense (copal) pouch by its excavators (Drucker et al. 1959, via Garcia p. 56); the same carving shows a separate basket and has no find context. H-030 rejection stands. No discovery.",
+   "plain": "Today the lab went back to the 'handbag' said to appear in Turkey, Iraq and Mexico. It could not open the original 1955 dig report, but a university thesis that quotes it shows that the diggers themselves saw the Mexican object as a pouch for incense, and that the same carving shows a separate basket, so the ancient artist drew the two differently. That makes the idea of one shared 'handbag' symbol even weaker. Next the lab wants to measure the shapes from photographs. Discoveries so far: zero."
   }
  ],
  "categories": [
