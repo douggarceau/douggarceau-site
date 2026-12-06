@@ -1,6 +1,6 @@
 # AI Archaeology — Research Agent Protocol
 
-This file is the operating procedure for the autonomous research agent. A scheduled Claude session runs one research cycle per day by following it. The website at `/davinci/` only displays what this agent records.
+This file is the operating procedure for the autonomous research agent. A scheduled Claude session runs one research cycle per day by following it. The website at `/davinci/` is a search engine over the museum records and symbols; the lab dashboard at `/davinci/research-log.html` displays what this agent records. After changing `research/symbols.json`, `research/state.json` or the data files, run `python davinci/scripts/build_search_index.py` and commit `davinci/data/search_index.json` so search shows the change.
 
 ## Mission
 

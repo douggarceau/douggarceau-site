@@ -21,8 +21,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -u davinci/scripts/cache_objects.py
+      - run: python davinci/scripts/build_search_index.py
       - run: |
           git config user.name "archaeology-bot"
           git config user.email "archaeology-bot@users.noreply.github.com"
-          git add davinci/data/objects.json
+          git add davinci/data/objects.json davinci/data/search_index.json
           git diff --cached --quiet || (git commit -m "Cache museum photos and catalog details" && git pull --rebase && git push)

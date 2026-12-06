@@ -26,8 +26,9 @@ jobs:
       - run: python davinci/scripts/discover.py
       - run: python davinci/scripts/test_leads.py
       - run: python davinci/scripts/build_health.py
+      - run: python davinci/scripts/build_search_index.py
       - run: |
           git config user.name "archaeology-bot"
           git config user.email "archaeology-bot@users.noreply.github.com"
-          git add davinci/data/bulk.json davinci/data/leads.json davinci/data/lead_tests.json davinci/data/health.json
+          git add davinci/data/bulk.json davinci/data/leads.json davinci/data/lead_tests.json davinci/data/health.json davinci/data/search_index.json
           git diff --cached --quiet || (git commit -m "Update historical corpus" && git pull --rebase && git push)
