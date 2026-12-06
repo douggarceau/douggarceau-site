@@ -43,6 +43,30 @@ def access_for(c):
     return "external_source"
 
 
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], 1)}
+
+
+def commons_date(c):
+    """Commons 'date' is often an upload or scan date. Prefer a creation date stated in the description;
+    for files in the 1978 blizzard category with only a 2000s upload date, use February 1978 and say so."""
+    d, desc = (c.get("date") or "").strip(), c.get("description", "")
+    m = re.search(r"Date:\s*(1978)\s+([A-Za-z]+)(?:\s+(\d{1,2}))?", desc)
+    if m and m.group(2).lower() in MONTHS:
+        return "1978-%02d" % MONTHS[m.group(2).lower()] + ("-%02d" % int(m.group(3)) if m.group(3) else ""), "creation date from the source's own catalog data in the description"
+    m = re.match(r"(\d{1,2})\s+([A-Za-z]+)(?:\s+(\d{4}))?$", d) or None
+    if m and m.group(2).lower() in MONTHS and (m.group(3) or "1978") == "1978":
+        return "1978-%02d-%02d" % (MONTHS[m.group(2).lower()], int(m.group(1))), ""
+    m = re.match(r"([A-Za-z]+)\s+(\d{1,2}),?\s+(1978)$", d)
+    if m and m.group(1).lower() in MONTHS:
+        return "1978-%02d-%02d" % (MONTHS[m.group(1).lower()], int(m.group(2))), ""
+    m = re.match(r"([A-Za-z]+)\s+(1978)$", d)
+    if m and m.group(1).lower() in MONTHS:
+        return "1978-%02d" % MONTHS[m.group(1).lower()], ""
+    if re.match(r"(19[89]\d|20\d\d)", d) and "Northeastern United States blizzard of 1978" in c.get("subjects", "") and re.search(r"Flickr|scan|uploaded|1978", desc + c.get("subjects", ""), re.I) and not re.search(r"\b(19[89]\d|20\d\d) in ", c.get("subjects", "")):
+        return "1978-02", f"Commons gives {d}, which is the upload or scan date; dated February 1978 by its blizzard category"
+    return d, ""
+
+
 def auto_decision(c):
     """Automatic relevance rules. Returns (include, reason, overrides)."""
     s = c["source"]
@@ -55,6 +79,8 @@ def auto_decision(c):
         return False, "Digital Commonwealth result not dated 1978 or not about the blizzard", {}
     if s == "commons":
         cats = c["subjects"]
+        nd, why = commons_date(c)
+        c["date"], c["date_note"] = nd, why
         if "Northeastern United States blizzard of 1978" in cats or (STORM_WORD.search(text) and re.search(r"1978|'78", text) and not c["exclude_signal"] and re.search(r"New England|Massachusetts|Rhode Island|Boston|Connecticut|Northeast", text)):
             return True, "Wikimedia Commons file of the February 1978 Northeastern blizzard", {"scope": "ri" if c["ri_signal"] else "regional", "contemporary": "contemporary" if c["date"].startswith("1978") else "retrospective"}
         return False, "Commons search hit not about the February 1978 Northeastern blizzard", {}
@@ -107,7 +133,7 @@ def main():
             "contemporary": dec.get("contemporary") or ("contemporary" if str(c.get("date", "")).startswith("1978") else "retrospective"),
             "access": dec.get("access") or access_for(c), "rights": dec.get("rights") or c.get("rights") or "Not stated by source",
             "verification": dec.get("verification", "verified_catalog_record"), "acquired": c.get("harvested", today()), "source": c["source"],
-            "collection": c.get("collection", ""), "note": dec.get("note", ""),
+            "collection": c.get("collection", ""), "note": dec.get("note", "") or (("Date: " + c["date_note"] + ".") if c.get("date_note") else ""),
         }
         if c.get("sha1"):
             it["checksum"] = "sha1:" + c["sha1"]

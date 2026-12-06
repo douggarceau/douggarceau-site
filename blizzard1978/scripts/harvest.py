@@ -131,7 +131,7 @@ def harvest_commons():
             mt = "photograph" if mime.startswith("image/") else ("document" if "pdf" in mime else "other")
             out.append(cand(key="commons:" + p["title"], source="commons", institution="Wikimedia Commons", title=g("ObjectName") or p["title"][5:],
                             url=ii.get("descriptionurl", ""), media_url=ii.get("url", ""), thumb=ii.get("thumburl", ""), catalog_id=p["title"],
-                            creator=g("Artist"), date=g("DateTimeOriginal")[:10], media_type=mt, description=g("ImageDescription")[:1500],
+                            creator=g("Artist"), date=(lambda d: d[:10] if re.match(r"\d{4}-\d\d", d) else re.sub(r"^Taken (on|in) ", "", d)[:40])(g("DateTimeOriginal").strip()), media_type=mt, description=g("ImageDescription")[:1500],
                             subjects="; ".join(cats), rights=g("LicenseShortName") or g("UsageTerms"), license_url=g("LicenseUrl"),
                             credit=g("Credit")[:300], sha1=ii.get("sha1", ""), width=ii.get("width"), height=ii.get("height")))
         time.sleep(2)
