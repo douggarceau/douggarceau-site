@@ -16,11 +16,11 @@ a{color:#9CC3F0}a:hover{color:#fff}
 .wrap{width:min(1280px,calc(100% - 36px));margin:auto}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px var(--lb);letter-spacing:.08em;text-transform:uppercase}
 .top a{color:var(--lt);text-decoration:none}
-header.hero{padding:34px 0 24px}
+header.hero{padding:16px 0 14px}.topmenu{position:sticky;top:0;z-index:20;background:#0B1830;border-bottom:1px solid var(--line)}.topmenu .wrap{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 0}.topmenu a{font:700 15px var(--lb);color:var(--lt);text-decoration:none;padding:9px 13px;border-radius:6px}.topmenu a:hover{background:rgba(255,255,255,.06);color:#fff}.topmenu a[aria-current=page]{background:var(--red);color:#fff}.topmenu select{margin-left:auto}
 .kick{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-h1{font:900 clamp(34px,5vw,60px)/1.05 var(--hd);margin:10px 0 6px}
+h1{font:900 clamp(26px,3.4vw,40px)/1.1 var(--hd);margin:6px 0 4px}
 .tag{font:600 15px var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--lt);margin:0 0 14px}
-.mission{font-style:italic;font-size:20px;max-width:900px;margin:0;color:#E6EAF0}
+.mission{font-style:italic;font-size:16px;max-width:900px;margin:0;color:#E6EAF0}
 .layout{display:grid;grid-template-columns:250px 1fr;gap:28px;padding-bottom:60px}
 nav.side{position:sticky;top:12px;align-self:start;border:1px solid var(--line);border-radius:10px;background:var(--p2);overflow:hidden}
 nav.side a{display:block;padding:9px 14px;font:600 14px var(--lb);color:var(--lt);text-decoration:none;border-left:3px solid transparent;border-bottom:1px solid var(--line)}
@@ -80,6 +80,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <body>
 <div class="top"><div class="wrap"><a href="/">← douggarceau.com</a><span>Independent experimental laboratory · Experiment 003</span></div></div>
 <div class="wrap">
+<nav class="topmenu" aria-label="Main menu"><div class="wrap"><a href="#home">Today's Investigation</a><a href="#investigations">All Investigations</a><a href="#evidence">Photo Library</a><a href="#lost">Lost Knowledge</a><a href="#symbols">Symbols</a><a href="#askdata">Ask the Data</a><select id="moresel" aria-label="More sections"><option value="">More…</option></select></div></nav>
 <header class="hero">
 <div class="kick">AI Archaeology</div>
 <h1>Laboratory for Ancient Patterns and Symbolism</h1>
@@ -87,15 +88,28 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font:13px var(--lb);
 <p class="mission">“We are not here to rediscover what humanity already knows. We are here to discover what humanity has overlooked.”</p>
 </header>
 
-<div id="scientist"><div class="panel">Loading the AI scientist's current work…</div></div>
-<h3 style="margin-top:30px">Earlier investigations</h3><div id="earlier"></div>
-<div style="margin-top:26px"><form id="ask" class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center" role="search"><label for="askq" class="kick" style="width:100%">Ask the lab's data</label><input id="askq" type="search" placeholder="e.g. Greek fire · lions in Mesopotamia · Egyptian amulets · lost medicine" style="flex:1;min-width:240px;font-size:18px;padding:13px 14px"><button>Search</button></form>
-<div id="answer"></div></div>
-<h2 style="margin:40px 0 4px;font-size:24px">Lab records and methods</h2><p class="note" style="margin:0 0 14px">Statistics, databases, test results and the agent's rules, for anyone who wants to check the work.</p>
 <select id="navsel" aria-label="Laboratory section"></select>
 <div class="layout">
 <nav class="side" id="nav" aria-label="Laboratory sections"></nav>
 <main id="main">
+<section id="home" data-title="Today's Investigation">
+<div id="scientist"><div class="panel">Loading the AI scientist's current work…</div></div>
+</section>
+
+<section id="investigations" data-title="All Investigations">
+<h2>All Investigations</h2>
+<p class="lede">Everything the AI scientist has looked into, newest first. Click one to open it.</p>
+<div class="row"><select id="invstat" aria-label="Status"><option value="">Every status</option></select><select id="invdiv" aria-label="Division"><option value="">Every division</option></select></div>
+<div id="earlier"></div>
+</section>
+
+<section id="askdata" data-title="Ask the Data">
+<h2>Ask the Data</h2>
+<div style="margin-top:26px"><form id="ask" class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center" role="search"><label for="askq" class="kick" style="width:100%">Ask the lab's data</label><input id="askq" type="search" placeholder="e.g. Greek fire · lions in Mesopotamia · Egyptian amulets · lost medicine" style="flex:1;min-width:240px;font-size:18px;padding:13px 14px"><button>Search</button></form>
+<div id="answer"></div></div>
+</section>
+
+
 
 <section id="dashboard" data-title="Research Dashboard">
 <h2>Research Dashboard</h2>
@@ -225,9 +239,9 @@ const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t|
 
 // navigation
 const secs=[...document.querySelectorAll('main section')];
-secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.title;if(s.id==='lost')a.className='flag';$('nav').append(a);$('navsel').add(new Option(s.dataset.title,s.id))});
-function route(){let id=location.hash.slice(1);if(id==='symbols-lab')id='symbols';if(!secs.some(s=>s.id===id))id='dashboard';secs.forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('navsel').value=id;document.title=secs.find(s=>s.id===id).dataset.title+' — AI Archaeology'}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});$('navsel').onchange=e=>location.hash=e.target.value;route();
+secs.forEach(s=>{if(!['home','investigations','evidence','lost','symbols','askdata'].includes(s.id))$('moresel').add(new Option(s.dataset.title,s.id));const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.title;if(s.id==='lost')a.className='flag';$('nav').append(a);$('navsel').add(new Option(s.dataset.title,s.id))});
+function route(){let id=location.hash.slice(1);if(id==='symbols-lab')id='symbols';if(!secs.some(s=>s.id===id))id='home';secs.forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('navsel').value=id;document.querySelectorAll('.topmenu a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('moresel').value=[...$('moresel').options].some(o=>o.value===id)?id:'';document.title=secs.find(s=>s.id===id).dataset.title+' — AI Archaeology'}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});$('navsel').onchange=e=>location.hash=e.target.value;$('moresel').onchange=e=>{if(e.target.value)location.hash=e.target.value};route();
 
 const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
 Promise.all([getJ('data/bulk.json'),getJ('data/leads.json'),getJ('data/lead_tests.json'),getJ('research/state.json'),getJ('data/health.json').catch(()=>null),getJ('research/runs.json').catch(()=>({runs:[]})),getJ('research/symbols.json').catch(()=>({symbols:[]}))]).then(([bulk,leads,tests,state,health,runs,syms])=>{
@@ -256,7 +270,8 @@ const sixHTML=i=>`<div class="six">
 <div><h4>What is it investigating next?</h4><p>${esc(nxt(i))}</p></div>
 ${i.plain?`<div><h4>In short</h4><p>${esc(i.plain)}</p></div>`:''}${i.operator_review?`<div><h4>Operator review (${esc(i.operator_review.date)})</h4><p class="note" style="font-size:16px">${esc(i.operator_review.notes)}</p></div>`:''}${(i.sessions||[]).length?`<div><h4>Research sessions on this question</h4><ul>${i.sessions.map(x=>`<li class="note" style="font-size:16px">${esc(x.date)}${x.cycle?' · session '+x.cycle:''}: ${esc(x.work)}</li>`).join('')}</ul></div>`:''}</div>`;
 $('scientist').innerHTML=`<div class="kick" style="margin-bottom:8px">Latest investigation by the AI scientist</div>`+(cur?sixHTML(cur):'No investigations yet.')+`<p class="note">The AI chooses its own topics and runs on its own every night. Last research session: ${esc(last?last.date:'—')} (session ${last?last.n:0}${runs.runs.length?', '+(runs.runs[runs.runs.length-1].trigger==='scheduled'?'started automatically by the nightly timer':'started manually by the operator'):''}). Automatic sessions so far: ${runs.runs.filter(r=>r.trigger==='scheduled').length}. <a href="#activity">See every session</a>.</p>`;
-$('earlier').innerHTML=invs.slice(0,-1).reverse().map(i=>`<details><summary>${esc(i.title)} <span class="note">· ${esc(i.updated||i.opened)}</span> ${badge(i.status)}</summary><div style="margin-top:10px">${sixHTML(i)}</div></details>`).join('')||'<p class="note">None yet.</p>';
+const fillSel=(id,vals)=>[...new Set(vals)].forEach(v=>$(id).add(new Option(v,v)));fillSel('invstat',invs.map(i=>i.status));fillSel('invdiv',invs.map(i=>i.division));
+const drawInv=()=>{const st=$('invstat').value,dv=$('invdiv').value;$('earlier').innerHTML=invs.slice().reverse().filter(i=>(!st||i.status===st)&&(!dv||i.division===dv)).map(i=>`<details><summary>${esc(i.title)} <span class="note">· ${esc(i.id)} · ${esc(i.division)} · ${esc(i.updated||i.opened)}</span> ${badge(i.status)}</summary><div style="margin-top:10px">${sixHTML(i)}</div></details>`).join('')||'<p class="note">None match.</p>'};$('invstat').onchange=$('invdiv').onchange=drawInv;drawInv();
 
 $('osyms').innerHTML=syms.symbols.length?'<table><tr><th>Photo</th><th>Symbol</th><th>Civilization · date · place</th><th>Where on the object</th><th>Interpretation</th><th>Confidence</th></tr>'+syms.symbols.map(s=>`<tr><td>${s.image?`<a href="${esc(s.image)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(s.image)}" alt="" style="width:110px;height:110px;object-fit:contain;background:#081226"></a>`:''}</td><td class="mono">${esc(s.id)}<br>${link(s.source,'Museum record')}${(s.hypotheses||[]).length?'<br><span class="note">'+esc(s.hypotheses.join(', '))+'</span>':''}</td><td>${esc(s.civilization)}<br><span class="note">${esc(s.date)}<br>${esc(s.origin)}</span></td><td class="note">${esc(s.location)}</td><td>${esc(s.established_interpretation)}${(s.alternative_interpretations||[]).length?'<br><span class="note">Alternatives: '+esc(s.alternative_interpretations.join('; '))+'</span>':''}</td><td>${badge(s.confidence)}</td></tr>`).join('')+'</table>':'<p class="note">None catalogued yet.</p>';
 // dashboard
