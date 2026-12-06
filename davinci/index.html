@@ -171,12 +171,15 @@ const mid=r=>r.s==null?null:(r.s+(r.e??r.s))/2;
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const stem=w=>{if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(/(ss|x|ch|sh)es$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss')&&!w.endsWith('us')&&!w.endsWith('is'))return w.slice(0,-1);return w};
 const words=s=>norm(s).split(/[^a-z0-9]+/).filter(Boolean).map(stem);
-const SYN=[['griffin','gryphon','griffon'],['snake','serpent'],['sphinx','sphinge'],['bird','birds'],['god','deity','deitie'],['oxen','ox']];
-const synOf=t=>{for(const g of SYN)if(g.includes(t))return g;return [t]};
-const STOP=new Set(['a','an','the','of','and','or','in','on','with','for','to','from','by','at','is','are','was','were','any','all','me','show','find','symbol','symbols','motif','motifs']);
+const SYN=[['griffin','gryphon','griffon'],['snake','serpent'],['sphinx','sphinge'],['god','deity'],['ox','oxen'],['warrior','soldier'],['egypt','egyptian'],['greece','greek'],['rome','roman'],['china','chinese'],['japan','japanese'],['korea','korean'],['india','indian'],['iran','iranian','persia','persian'],['mesopotamia','mesopotamian'],['syria','syrian'],['cyprus','cypriot'],['crete','cretan'],['assyria','assyrian'],['babylon','babylonia','babylonian'],['sumer','sumerian'],['akkad','akkadian'],['anatolia','anatolian'],['turkey','turkish'],['italy','italian'],['france','french'],['germany','german'],['spain','spanish'],['england','english','britain','british'],['maya','mayan'],['aztec','mexica'],['nubia','nubian'],['levant','levantine'],['phoenicia','phoenician'],['bactria','bactrian'],['tibet','tibetan'],['nepal','nepalese','nepali'],['thailand','thai'],['afghanistan','afghan'],['pakistan','pakistani'],['iraq','iraqi'],['elam','elamite'],['hittite','hatti'],['urartu','urartian'],['etruria','etruscan'],['byzantium','byzantine'],['parthia','parthian'],['sasanian','sassanian','sassanid','sasanid'],['achaemenid','achaemenian'],['islam','islamic'],['buddha','buddhist','buddhism'],['hindu','hinduism'],['christ','jesus'],['jewelry','jewellery'],['statue','statuette','figurine','sculpture'],['eye','udjat','wedjat'],['amulet','charm','talisman']];
+const EXPAND={jewelry:['necklace','pendant','bracelet','earring','ring','bead'],jewellery:['necklace','pendant','bracelet','earring','ring','bead'],statue:['figure'],statuette:['figure'],figurine:['figure'],pottery:['ceramic','terracotta','vase','jar','bowl'],coin:['coinage','stater','drachm'],mummy:['coffin','sarcophagus'],pharaoh:['king'],writing:['inscription','inscribed','script'],inscription:['inscribed']};
+const SYNMAP=new Map();for(const g of SYN){const sg=[...new Set(g.map(stem))];for(const w of sg)SYNMAP.set(w,sg)}
+const synOf=t=>SYNMAP.get(t)||[t];
+const alts=t=>[...new Set([...synOf(t),...(EXPAND[t]||[]).map(stem)])];
+const STOP=new Set(['a','an','the','of','and','or','in','on','with','for','to','from','by','at','is','are','was','were','any','all','me','show','find','symbol','motif','ancient','old','art','artwork','artifact','artefact','object','item','piece','picture','image','depicting','depiction','featuring','made','about','that','this','some','what','which','where','who','when','how','there','do','doe','did','i','want','see','look','looking','like','search','record','showing']);
 const ERAS=[['pre3000','Before 3000 BCE',-1e6,-3001],['3000','3000–2001 BCE',-3000,-2001],['2000','2000–1001 BCE',-2000,-1001],['1000','1000–1 BCE',-1000,-1],['1','1–500 CE',1,500],['501','501–1000 CE',501,1000],['1001','1001–1500 CE',1001,1500],['1501','1501–1800 CE',1501,1800],['1801','After 1800 CE',1801,1e6]];
 const PAGE=40;
-let D,R=[],TAGS=[],INV={},view='search',shown=PAGE,cur=[];
+let D,R=[],TAGS=[],INV={},VOCAB=new Map(),view='search',shown=PAGE,cur=[];
 
 // navigation between the three views
 const secs=['search','symbols','ask'];
@@ -194,9 +197,10 @@ const eraOf=r=>{if(r.s==null)return null;const e=r.e??r.s;return ERAS.filter(x=>
 fetch('data/search_index.json',{cache:'no-cache'}).then(x=>{if(!x.ok)throw Error(x.status);return x.json()}).then(d=>{
 D=d;TAGS=d.tags;d.investigations.forEach(i=>INV[i.id]=i);
 R=d.records.map(a=>{const r={id:a[0],title:a[1]||'Untitled',cul:a[2],place:a[3],s:a[4],e:a[5],date:a[6],type:a[7],mat:a[8],tags:a[9].map(i=>TAGS[i]),photo:a[10],acc:a[11],period:a[12],seal:a[13],codes:a[14],refs:a[15]};
- r.w=[[words(r.tags.join(' ')),5],[words(r.title),3],[words([r.cul,r.place,r.type,r.period].join(' ')),2],[words([r.mat,r.seal,r.codes.join(' '),r.acc,r.id].join(' ')),1.5]];
+ r.w=[[new Set(words(r.tags.join(' '))),5],[new Set(words(r.title)),3],[new Set(words([r.cul,r.place,r.type,r.period].join(' '))),2],[new Set(words([r.mat,r.seal,r.codes.join(' '),r.acc,r.id,r.date].join(' '))),1.5]];
  r.full=norm([r.title,r.cul,r.place,r.type,r.period,r.mat,r.seal,r.tags.join(' '),r.codes.join(' ')].join(' | '));
  r.eras=eraOf(r);return r});
+for(const r of R)for(const [ws] of r.w)for(const x of ws)VOCAB.set(x,(VOCAB.get(x)||0)+1);
 $('tagline').textContent=fmt(R.length)+' museum records · '+fmt(TAGS.length)+' symbols · '+fmt(R.filter(r=>r.photo).length)+' with museum photos · every record links to its museum page';
 buildFilters();readURL();run(false);buildSymbols();buildAsk();
 }).catch(err=>{$('count').textContent='The records could not be loaded. Please reload the page.';console.error(err)});
@@ -214,11 +218,32 @@ function buildFilters(){
  $('sform').onsubmit=e=>{e.preventDefault();run(true);$('q').blur()};
  $('fclear').onclick=()=>{$('q').value='';['fsym','fcul','fplace','fera','ftype'].forEach(id=>$(id).value='');$('fsort').value='best';$('fphoto').checked=false;run(true)};
  $('more').onclick=()=>{shown+=PAGE;drawRows()};
+ let tmr;$('q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>run(true),250)});
+ $('count').addEventListener('click',e=>{if(e.target.id==='clearf'){e.preventDefault();['fsym','fcul','fplace','fera','ftype'].forEach(id=>$(id).value='');$('fphoto').checked=false;run(true)}});
 }
-function parseQuery(q){const toks=[],phrases=[],neg=[];q=norm(q).replace(/"([^"]+)"/g,(m,p)=>{phrases.push(p.trim());return ' '});for(let t of q.split(/\s+/)){if(!t)continue;let n=false;if(t[0]==='-'&&t.length>1){n=true;t=t.slice(1)}const ws=t.split(/[^a-z0-9]+/).filter(Boolean).map(stem);for(const w of ws){if(STOP.has(w)&&!n)continue;(n?neg:toks).push(w)}}return{toks,phrases,neg}}
+function parseQuery(q){const toks=[],phrases=[],neg=[],years=[];q=norm(q).replace(/"([^"]+)"/g,(m,p)=>{phrases.push(p.trim());return ' '});
+ q=q.replace(/\b(\d{1,5})\s*(bce|bc|ce|ad)\b/g,(m,n,e)=>{years.push(e[0]==='b'?-(+n):+n);return ' '}).replace(/\bad\s*(\d{1,4})\b/g,(m,n)=>{years.push(+n);return ' '}).replace(/(^|\s)(\d{3,4})(?=\s|$)/g,(m,a,n)=>{years.push(+n);return ' '});
+ for(let t of q.split(/\s+/)){if(!t)continue;let n=false;if(t[0]==='-'&&t.length>1){n=true;t=t.slice(1)}const ws=t.split(/[^a-z0-9]+/).filter(Boolean).map(stem);for(const w of ws){if(STOP.has(w)&&!n)continue;(n?neg:toks).push(w)}}return{toks,phrases,neg,years}}
 const hit=(ws,t)=>ws.some(w=>w===t||(t.length>=4&&w.startsWith(t)));
-function scoreRec(r,P){let sc=0;for(const t of P.toks){let best=0;for(const alt of synOf(t))for(const [ws,wt] of r.w)if(wt>best&&hit(ws,alt))best=wt;if(!best)return 0;sc+=best}for(const p of P.phrases){if(!r.full.includes(p))return 0;sc+=4}for(const t of P.neg)if(r.w.some(([ws])=>hit(ws,t)))return 0;return sc||1}
-function search(q,f){const P=parseQuery(q||'');const any=P.toks.length||P.phrases.length;const out=[];for(const r of R){if(f){if(f.sym&&!r.tags.includes(f.sym))continue;if(f.cul&&r.cul!==f.cul)continue;if(f.place&&r.place!==f.place)continue;if(f.era&&!(r.eras||[]).includes(f.era))continue;if(f.type&&r.type!==f.type)continue;if(f.photo&&!r.photo)continue}const sc=any||P.neg.length?scoreRec(r,P):1;if(sc){r._sc=sc;out.push(r)}}return{list:out,P}}
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));lo=Math.min(lo,c[j])}if(lo>max)return max+1;p=c}return p[b.length]}
+// what a typed word matches: itself and its synonyms; a word the records never use matches words that start with it (still typing), or else the closest spelling
+const EXC=new Map();
+function expand(t){if(EXC.has(t))return EXC.get(t);let out={alts:[],fix:null};const a=synOf(t).filter(x=>VOCAB.has(x));
+ if(a.length||(EXPAND[t]||[]).length)out={alts:a,fix:null};
+ else{const pre=t.length>=3?[...VOCAB.keys()].filter(w=>w.startsWith(t)):[];
+  if(pre.length)out={alts:pre,fix:null};
+  else if(t.length>=5){const max=t.length>=8?2:1;let best=null,bd=max+1,bn=0;for(const [w,n] of VOCAB){if(w.length<4||/\d/.test(w))continue;const d=lev(t,w,max);if(d>max)continue;if(d<bd||(d===bd&&n>bn)){best=w;bd=d;bn=n}}if(best)out={alts:alts(best).filter(x=>VOCAB.has(x)),fix:best}}}
+ if(out.alts.length&&!out.fix)out.more=(EXPAND[t]||[]).map(stem).filter(x=>VOCAB.has(x)&&!out.alts.includes(x));
+ EXC.set(t,out);return out}
+function tokScore(r,x){let sc=0,sm=0;for(const [ws,wt] of r.w){if(x.alts.some(a=>ws.has(a)))sc+=wt;else if(x.more&&x.more.some(a=>ws.has(a)))sm+=wt/4}return sc+sm}
+const inYears=(r,ys)=>ys.every(y=>r.s!=null&&r.s-50<=y&&y<=(r.e??r.s)+50);
+function search(q,f){const P=parseQuery(q||'');P.ex=P.toks.map(expand);P.fixes=P.ex.map((x,i)=>x.fix?[P.toks[i],x.fix]:null).filter(Boolean);
+ const negAl=P.neg.map(t=>alts(t));const pool=[];
+ for(const r of R){if(f){if(f.sym&&!r.tags.includes(f.sym))continue;if(f.cul&&r.cul!==f.cul)continue;if(f.place&&r.place!==f.place)continue;if(f.era&&!(r.eras||[]).includes(f.era))continue;if(f.type&&r.type!==f.type)continue;if(f.photo&&!r.photo)continue}
+  if(P.years.length&&!inYears(r,P.years))continue;if(negAl.some(al=>r.w.some(([ws])=>al.some(a=>ws.has(a)))))continue;if(P.phrases.some(p=>!r.full.includes(p)))continue;pool.push(r)}
+ P.partial=false;if(!P.toks.length){pool.forEach(r=>r._sc=1);return{list:pool,P}}
+ const all=[],some=[];for(const r of pool){let sc=0,n=0;for(const x of P.ex){const v=tokScore(r,x);if(v){sc+=v;n++}}if(!n)continue;r._sc=sc+n*10;(n===P.toks.length?all:some).push(r)}
+ if(all.length||!some.length||P.toks.length<2)return{list:all,P};P.partial=true;return{list:some,P}}
 const state=()=>({q:$('q').value.trim(),sym:$('fsym').value,cul:$('fcul').value,place:$('fplace').value,era:$('fera').value,type:$('ftype').value,photo:$('fphoto').checked,sort:$('fsort').value});
 function sortList(list,how){if(how==='old')list.sort((a,b)=>(mid(a)??1e9)-(mid(b)??1e9));else if(how==='new')list.sort((a,b)=>(mid(b)??-1e9)-(mid(a)??-1e9));else if(how==='az')list.sort((a,b)=>a.title.localeCompare(b.title));else list.sort((a,b)=>b._sc-a._sc||(!!b.photo-!!a.photo)||((a.s??1e9)-(b.s??1e9)));return list}
 function readURL(){const p=new URLSearchParams(location.search);$('q').value=p.get('q')||'';[['fsym','symbol'],['fcul','culture'],['fplace','place'],['fera','period'],['ftype','type'],['fsort','sort']].forEach(([id,k])=>{const v=p.get(k);$(id).value=v&&[...$(id).options].some(o=>o.value===v)?v:(id==='fsort'?'best':'')});$('fphoto').checked=p.get('photo')==='1';if(['fsym','fcul','fplace','fera','ftype'].some(id=>$(id).value)||$('fphoto').checked){$('filters').classList.remove('closed');$('ftoggle').setAttribute('aria-expanded','true')}}
@@ -226,7 +251,11 @@ function writeURL(f){const p=new URLSearchParams();if(f.q)p.set('q',f.q);if(f.sy
 let lastP={toks:[]};
 function run(push){const f=state();if(push)writeURL(f);const {list,P}=search(f.q,f);lastP=P;cur=sortList(list,f.sort);shown=PAGE;
  const nf=['sym','cul','place','era','type'].filter(k=>f[k]).length+(f.photo?1:0);$('ftoggle').textContent=nf?'Filters ('+nf+')':'Filters';
- const any=f.q||nf;$('count').textContent=any?fmt(cur.length)+' of '+fmt(R.length)+' records match':'Showing all '+fmt(R.length)+' records. Type a search or pick a filter.';
+ const any=f.q||nf;let msg=any?fmt(cur.length)+' of '+fmt(R.length)+' records match':'Showing all '+fmt(R.length)+' records. Type a search or pick a filter.';
+ if(P.partial)msg='No record matches every word, so these '+fmt(cur.length)+' records match some of them';
+ if(P.fixes.length)msg+='. No record uses '+P.fixes.map(x=>'“'+x[0]+'”, so this shows the closest word in the records, “'+x[1]+'”').join('; and none uses ');
+ $('count').textContent=msg+(any&&!/\.$/.test(msg)?'.':'');
+ if(!cur.length&&nf&&f.q){const wide=search(f.q,null).list.length;if(wide)$('count').innerHTML=esc('No records match with the filters you picked. ')+`<a href="#" id="clearf">Clear the filters to see ${fmt(wide)} records</a>.`}
  drawSummary(cur,f);drawRows();if(push&&view!=='search')location.hash='search'}
 function rowHTML(r){const im=photo(r);return `<li><button type="button" class="rrow" data-id="${r.id}">${im?`<img loading="lazy" src="${esc(im)}" alt="">`:'<span class="noimg">No photo on file</span>'}<span><b>${esc(r.title)}</b><span class="meta">${esc([r.cul,r.place,dateOf(r),r.type].filter(Boolean).join(' · '))}</span>${r.tags.length?`<br><span class="tg">${esc(r.tags.join(' · '))}</span>`:''}</span></button></li>`}
 function drawRows(){$('results').innerHTML=cur.slice(0,shown).map(rowHTML).join('')||'<li class="note" style="padding:12px 4px">No records match. Try fewer words or clear a filter.</li>';$('more').hidden=shown>=cur.length;if(!$('more').hidden)$('more').textContent='Show more ('+fmt(cur.length-shown)+' left)'}
