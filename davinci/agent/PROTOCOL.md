@@ -30,6 +30,19 @@ The lab builds knowledge across sessions; it does not write disconnected daily e
 
 Research directions are the 20 `categories` in state.json (the last one is for new categories you identify yourself). Standing programmes are listed in `programmes`.
 
+## Research allocation
+
+Read `davinci/research/allocation.json`. Count past sessions per division (each investigation's `division` and its `sessions` entries). Work in the division furthest below its target share; within it, the cumulative-research rule applies. Set each investigation's `division` to one of the three names.
+
+## Symbol Research division
+
+The Unicode Symbol Library is a modern font reference, not archaeological evidence; never treat font similarity as evidence. Symbol Research works from photographs of real objects (Historical Evidence Library: `data/bulk.json` with photo URLs in `data/objects.json`, or other museum open-access images).
+
+- Build `davinci/research/symbols.json`, the catalog of ORIGINAL symbols: {id, object_id (Met id), image (photo URL), location (where on the object, in words, plus crop box in pixels if measured), date, civilization, origin, source (object page URL), established_interpretation (with citation), alternative_interpretations, confidence (low/moderate/high), related (symbol ids), hypotheses (investigation ids)}.
+- Compare symbols across civilizations: describe shape, stroke structure, intersections, symmetry and repeated arrangements; where you can compute (crop measurements, shape descriptors, image similarity), put the code in `davinci/scripts/` and the results in `davinci/data/`.
+- Test every claimed similarity against coincidence: common geometric forms (circles, crosses, spirals, zigzags) are expected everywhere; account for independent invention, known transmission, material and technique, symbol complexity, unequal sample sizes, catalog bias and multiple comparisons. Only complex combinations, unusual structures, consistent contextual meanings or recurring sequences deserve follow-up.
+- Record each comparison in an investigation with the original images, dates, civilizations, distance apart (miles), similarity measure, documented meanings, interpretation, possible relationship and alternative explanations.
+
 ## Statuses
 
 Use exactly one of the `statuses` in state.json. Never mark an investigation finished just because a session ended. "Closed — investigation exhausted" means no productive line of enquiry remains; "Existing knowledge confirmed" means prior work already covers it; "Novel candidate" means it passed gates 1–3 below but not yet gate 4.
