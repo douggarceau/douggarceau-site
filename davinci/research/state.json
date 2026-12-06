@@ -224,6 +224,33 @@
    "question": "Do early editions and quotations of Tiangong Kaiwu agree on the pearl divers' depth of 400-500 chi?",
    "why": "The figure is 5-7 times deeper than any other pearl fishery in the sources; a one-numeral slip (40-50 chi) would bring it into line (hypothesis H-029, INV-004).",
    "first_test": "Read the depth phrase in the 1637 print, the 1771 Japanese reprint and the 1726 Gujin tushu jicheng quotation."
+  },
+  {
+   "id": "Q-025",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 5,
+   "status": "queued",
+   "question": "Do the measured outlines of the Nimrud buckets and the Gobekli Tepe Pillar 43 'handbags' (body width to height, handle span and height) match more closely than ordinary handled containers do?",
+   "why": "INV-008 compared catalogue descriptions only; a shape test from the photographs would make the rejection independent of cataloguers' words.",
+   "first_test": "Open the Met public-domain photographs of 32.143.3, 32.143.8, 32.143.12 and 31.72.1 and a Pillar 43 photograph; crop each container and measure proportions in pixels."
+  },
+  {
+   "id": "Q-026",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 8,
+   "status": "queued",
+   "question": "When was La Venta Monument 19 carved and found, and on what evidence is the object it holds read as an incense bag?",
+   "why": "INV-008 relied on a photo caption; the date and reading need an excavation report or specialist source.",
+   "first_test": "Find the excavation report (Drucker, Heizer and Squier 1959, or the University of California anthropology publications) and specialist work on Olmec and Maya incense bags."
+  },
+  {
+   "id": "Q-027",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 6,
+   "status": "queued",
+   "question": "How often do depictions of handled baskets, buckets and bags appear across unrelated cultures in the Met open-access collection?",
+   "why": "A baseline frequency is the null model every 'shared object' claim needs.",
+   "first_test": "Search the Met collection for objects showing figures carrying handled containers and count cultures and periods."
   }
  ],
  "investigations": [
@@ -1093,6 +1120,150 @@
      "work": "Opened and first investigated."
     }
    ]
+  },
+  {
+   "id": "INV-008",
+   "status": "Rejected hypothesis",
+   "outcome": "The 'handbag' said to link Gobekli Tepe (about 10,000-8000 BC), Assyrian palace reliefs (about 870 BC) and an Olmec carving at La Venta shares only the features any handled container has; where it is held, what accompanies it and what each culture says it meant all disagree; no evidence of one shared symbol; no discovery",
+   "division": "Symbol Research",
+   "opened": "2026-12-06",
+   "updated": "2026-12-06",
+   "title": "Is the 'handbag' carved at Gobekli Tepe, on Assyrian palace reliefs and on an Olmec monument one shared symbol, or three different things that look alike?",
+   "why": "This is the first Symbol Research investigation, and it starts by applying the coincidence test the protocol requires to a similarity claim that circulates widely online: that a bag-with-a-handle shape appears at Gobekli Tepe in Turkey, in the hands of Assyrian protective spirits, and on La Venta Monument 19 in Mexico, and therefore points to a lost shared tradition. Popular sites repeat it, but no scholarly test of the claim against coincidence turned up in the searches. The Metropolitan Museum holds four public-domain Assyrian reliefs of the bucket-bearers, so the test can start from real objects and their catalogue records. It also moves the lab to Upper Mesopotamia, the Neolithic, the Iron Age and Mesoamerica, regions and eras no earlier investigation covered.",
+   "primary_evidence": [
+    {
+     "description": "Relief panel 32.143.3: bird-headed figures with bucket and cone, from the Northwest Palace, Nimrud. Catalogue: the gesture is much discussed; one theory is that it mimics pollinating date palms, but the Akkadian term for the cone appears to mean 'purifier', so magical protection is at least as important; the figures may be apkallu sages and probably had several meanings.",
+     "source": "Neo-Assyrian relief, reign of Ashurnasirpal II, ca. 883-859 BCE (object)",
+     "edition": "Metropolitan Museum of Art, collection record and public-domain photograph, Gift of John D. Rockefeller Jr.",
+     "pages": "object record 322610",
+     "url": "https://www.metmuseum.org/art/collection/search/322610",
+     "verified": "2026-12-06 (opened this session; passage confirmed)"
+    },
+    {
+     "description": "Relief panel 32.143.12: eagle-headed figure facing right, bucket in the left hand, cone of unclear nature in the right, two knives in the belt. Same catalogue discussion: cone as 'purifier'; the figures also flank the king, suggesting protection.",
+     "source": "Neo-Assyrian relief, ca. 883-859 BCE (object)",
+     "edition": "Metropolitan Museum of Art collection record",
+     "pages": "object record 322619",
+     "url": "https://www.metmuseum.org/art/collection/search/322619",
+     "verified": "2026-12-06 (opened this session; passage confirmed)"
+    },
+    {
+     "description": "Relief panel 32.143.8: winged human-headed figure holding a small bucket in the left hand with the right hand raised and empty (no cone). The lower part of the bucket carries the scale pattern Assyrian artists used for mountains. Shows the bucket can appear without the cone.",
+     "source": "Neo-Assyrian relief, ca. 883-859 BCE (object)",
+     "edition": "Metropolitan Museum of Art collection record",
+     "pages": "object record 322615",
+     "url": "https://www.metmuseum.org/art/collection/search/322615",
+     "verified": "2026-12-06 (opened this session; passage confirmed)"
+    },
+    {
+     "description": "Relief panel 31.72.1: human-headed figure in a horned cap, bucket in the left hand, cone in the right, beside a sacred tree; rare paint traces on the sandals. Catalogue reads the tree as a symbol of agricultural abundance.",
+     "source": "Neo-Assyrian relief, ca. 883-859 BCE (object)",
+     "edition": "Metropolitan Museum of Art collection record (Timeline of Art History page)",
+     "pages": "object record 322593",
+     "url": "https://metmuseum.org/toah/works-of-art/31.72.1",
+     "verified": "2026-12-06 (opened this session; passage confirmed)"
+    },
+    {
+     "description": "Gobekli Tepe Pillar 43, west side, upper part: three handbag-shaped objects in a row, each with a wild animal; the record queries them as architectural structures. Below: a vulture with a sphere on its wing, a bird with a small snake, two H symbols, a fox, a scorpion and other figures.",
+     "source": "Pillar 43, Gobekli Tepe, Pre-Pottery Neolithic (object, in situ)",
+     "edition": "Google Arts & Culture record with partner UNESCO World Heritage (photograph, 2018)",
+     "pages": "single object record",
+     "url": "https://artsandculture.google.com/asset/pillar-43-from-building-d-göbekli-tepe/6gEhF8PyJ3orgw?hl=en",
+     "verified": "2026-12-06 (opened this session; passage confirmed)"
+    },
+    {
+     "description": "La Venta Monument 19: caption calls the seated figure an Olmec impersonator of the feathered serpent god holding a shaman's incense bag; photograph by Jeff Cretcher. No date or material given on the page.",
+     "source": "La Venta Monument 19, Olmec (object)",
+     "edition": "Mesoweb feature 'Life and Death in Ancient Mexico' (photograph and caption)",
+     "pages": "life08",
+     "url": "https://www.mesoweb.com/features/life_death/life08.html",
+     "verified": "2026-12-06 (opened this session; passage confirmed)"
+    },
+    {
+     "description": "Perrot and Chipiez describe a Sargonid cylinder seal (British Museum, their Fig. 153) with eagle-headed genii behind kings at a sacred tree, right hands raised, holding in the left the bronze buckets already seen at Nimrud. Confirms the bucket belongs to a fixed Assyrian scene type and is read as a bronze bucket, not a bag.",
+     "source": "Sargonid cylinder seal, 8th-7th century BCE, as described by G. Perrot and C. Chipiez (1884)",
+     "edition": "Perrot and Chipiez, A History of Art in Chaldaea and Assyria, vol. II, trans. W. Armstrong, London: Chapman and Hall, 1884 (Project Gutenberg 71842)",
+     "pages": "p. 273, ch. II section 8 (Gems), Fig. 153",
+     "url": "https://gutenberg.org/files/71842/71842-h/71842-h.htm",
+     "verified": "2026-12-06 (opened this session; passage confirmed)"
+    }
+   ],
+   "interpretation": "High confidence that the claim of one shared 'handbag' symbol fails the coincidence test. The three images share only two things: a container body and (where visible) a single arched handle, which is what any portable bucket or basket has, so independent invention is the expected outcome. Every feature that a shared symbol would also be expected to carry differs: at Nimrud the bucket is held in the left hand of a winged or composite protective being, usually with a cone the Assyrians called a 'purifier', in a fixed scene at the king or sacred tree; at Gobekli Tepe three objects sit in a row at the top of a pillar, are not held, and each has an animal beside it; at La Venta a figure framed by a serpent holds what Mesoamerican specialists read as an incense bag. The documented meanings (purifying water bucket, incense bag, unknown) do not overlap in any pair (davinci/scripts/handbag_compare.py: shared documented meanings 0 for all three pairs; shared context features at most 1, being held in a hand, itself generic). The sites are about 260 miles (Gobekli Tepe-Nimrud) and about 7,500 miles (either to La Venta) apart, and the two Near Eastern cases are about 8,000 years apart, with no intermediate examples recorded here. The Assyrian object is also not a bag: the catalogues and Perrot and Chipiez read it as a bucket, one Met panel even decorating it with a mountain pattern. Strongest alternative: Gobekli Tepe and the Assyrian reliefs are in the same broad region, so a very long-lived local motif cannot be ruled out in principle, but it would need intermediate examples across 8,000 years and an overlap in meaning, and neither was found. Limits: images could not be opened in this session, so the attribute coding comes from catalogue descriptions, not from measurement.",
+   "prior_work": "Searches run: Met relief records for apkallu with cone and bucket; 'Gobekli Tepe handbag Pillar 43 Tepe Telegrams Notroff'; 'handbag motif Gobekli Tepe apkallu Olmec comparison scholarly critique coincidence banduddu bucket'; 'La Venta Monument 19 incense copal pouch'. Found: popular promotion of the claim (e.g. https://www.ancient-origins.net/node/7433, https://grahamhancock.com/?p=96128) with no coincidence test; Banning 2023, Open Archaeology 9 (https://www.degruyterbrill.com/document/doi/10.1515/opar-2022-0317/html), which discusses the Pillar 43 'handbags' only within the astronomical reading of Sweatman and Tsikritsis (2017) and judges it very weak, citing Notroff et al. 2017; the excavators' blog (https://dainst.blog/the-tepe-telegrams/?p=7662) mentions the handbags only in reader comments. No peer-reviewed cross-cultural test of the three-way comparison was found. The finding is therefore a systematic restatement of what specialists in each field take for granted (bucket, incense bag, uncertain Neolithic motif), not a new discovery.",
+   "next": "Open the four Met photographs and the Pillar 43 photograph (the image servers refused this session), crop each container and measure body proportions, handle shape and position so the comparison rests on measured shape, not catalogue words; then add a baseline sample of ordinary handled baskets and buckets from unrelated cultures in the Met open-access collection to measure how often the same outline arises by chance (Q-025, Q-027). Confirm La Venta Monument 19's date and the Olmec incense-bag reading from an excavation report (Q-026).",
+   "plain": "People online often say the same 'handbag' is carved at Gobekli Tepe in Turkey, held by Assyrian guardian spirits in Iraq, and held by a figure on an Olmec stone in Mexico, as if it proved a lost shared culture. The lab looked at four Assyrian carvings in the Metropolitan Museum and the records for the other two. The only thing they share is what every bucket or basket with a handle has; who holds it, what goes with it and what each culture said it meant are all different: a bucket for purifying water, an incense bag, and an unknown object in a row of three. That is what coincidence predicts, so the idea of one shared symbol is rejected, though the lab still wants to measure the shapes from the photographs.",
+   "hypotheses": [
+    {
+     "id": "H-030",
+     "statement": "The three 'handbags' are one inherited symbol: beyond the basic container-with-handle form they will also agree in context (how they are shown and with what) and documented meaning.",
+     "test": "Code every attribute recorded in the catalogue and site descriptions; count shared form, context and meaning attributes for each pair (davinci/scripts/handbag_compare.py, output davinci/data/handbag_compare.json). Prediction made before coding: a shared symbol should share at least one documented meaning in every pair.",
+     "result": "Shared documented meanings: 0 in all three pairs. Shared context: 0 (Gobekli-Nimrud), 0 (Gobekli-La Venta), 1 (Nimrud-La Venta: being held in a hand, a generic feature). Only the baseline container form is shared.",
+     "status": "rejected"
+    },
+    {
+     "id": "H-031",
+     "statement": "The resemblance is no greater than expected for independently drawn handled containers.",
+     "test": "Same coding: all shared attributes should fall in the functional 'form' class.",
+     "result": "Supported on catalogue coding; still to be checked by measured shape against a baseline of ordinary baskets and buckets (Q-027).",
+     "status": "supported, provisional"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Pillar 43 'handbags' were read astronomically by Sweatman and Tsikritsis (2017); that reading is very weak",
+     "source": "E. B. Banning, Paradise Found or Common Sense Lost?, Open Archaeology 9 (2023), section 4.3",
+     "url": "https://www.degruyterbrill.com/document/doi/10.1515/opar-2022-0317/html",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Gobekli Tepe Level III dates to about 10,000-8000 cal BC",
+     "source": "Banning 2023",
+     "url": "https://www.degruyterbrill.com/document/doi/10.1515/opar-2022-0317/html",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Excavators' blog mentions 'handbags' only in reader comments",
+     "source": "Tepe Telegrams (DAI Gobekli Tepe project), three-year retrospective, about 2019",
+     "url": "https://dainst.blog/the-tepe-telegrams/?p=7662",
+     "kind": "institutional"
+    },
+    {
+     "claim": "Attribute coding, distances and pair comparison",
+     "source": "davinci/scripts/handbag_compare.py",
+     "url": "data/handbag_compare.json",
+     "kind": "computation"
+    },
+    {
+     "claim": "Original symbols recorded",
+     "source": "davinci/research/symbols.json SYM-001 to SYM-006",
+     "url": "research/symbols.json",
+     "kind": "catalog"
+    }
+   ],
+   "missing_evidence": [
+    "Measured shapes from the photographs (Met IIIF images and the Pillar 43 photograph could not be opened this session)",
+    "Date and excavation report for La Venta Monument 19 (Wikipedia page timed out; no excavation report read)",
+    "Absolute date of Enclosure D itself rather than Level III as a whole",
+    "A baseline sample of ordinary handled baskets and buckets from unrelated cultures",
+    "Layard's own 1849 description of the Nimrud bucket-bearers (Gutenberg 16162 returned only binary data)"
+   ],
+   "novelty": {
+    "verdict": "not new",
+    "notes": "Each field already reads its own object differently (Assyrian bucket, Olmec incense bag, uncertain Neolithic motif); no published cross-cultural coincidence test was found, but the result adds no new historical knowledge."
+   },
+   "next_steps": [
+    "Q-025: measure container outlines from the photographs",
+    "Q-026: date and reading of La Venta Monument 19 from an excavation report",
+    "Q-027: baseline of handled containers in the Met collection",
+    "Apply the same coding method to the next symbol comparison"
+   ],
+   "sessions": [
+    {
+     "date": "2026-12-06",
+     "cycle": 9,
+     "work": "Opened as the first Symbol Research investigation (division at 0 of 8 counted sessions against a 40% target). Read four Met Nimrud relief records, the Pillar 43 record, the Monument 19 caption, Perrot and Chipiez p. 273 and Banning 2023; created research/symbols.json (SYM-001 to SYM-006); coded and compared attributes (handbag_compare.py); rejected H-030."
+    }
+   ]
   }
  ],
  "lost_knowledge": [
@@ -1313,6 +1484,20 @@
    ],
    "summary": "INV-004 continued (operator review): the surface-air reading stays rejected (re-checked: no surface pipe works below about 4.8 ft); the Chinese wording never says the tube reaches the surface, so its purpose is open: face cover, small air pocket (at most a third of a breath) or shallow snorkel. Mannar divers (Polo, Yule) worked at 24-78 ft with no device. New prediction H-029: the 400-500 chi depth may be a one-numeral slip. No discovery.",
    "plain": "Today the lab went back to the Chinese pearl divers of 1637 who were said to breathe through a tin tube. Reading the Chinese closely, the book never says the tube reached the surface, so the famous 'ancient snorkel' is partly a modern guess; the tube may have been a face cover or a small pocket of air. Accounts of pearl diving in India and Sri Lanka by Marco Polo and his editor describe divers simply holding their breath at depths under 80 feet, which makes the Chinese book's depth of several hundred feet look like a mistake, perhaps a copying slip. Next the lab wants to see the book's original picture and check the depth number in other printings. Discoveries so far: none."
+  },
+  {
+   "n": 9,
+   "date": "2026-12-06",
+   "actions": [
+    "Manual run (started 6:16 AM Eastern, outside the nightly window). Counted sessions by division: Lost Human Knowledge 8, Symbol Research 0, Open Investigations 0, so Symbol Research was furthest below its 40% target; no open Symbol Research investigation existed, so INV-008 was opened (the last two sessions continued existing work)",
+    "Read four Met public-domain Nimrud relief records, the Gobekli Tepe Pillar 43 record, the La Venta Monument 19 caption, Perrot and Chipiez (1884) p. 273 and Banning (2023)",
+    "Created research/symbols.json with six original symbols (SYM-001 to SYM-006)",
+    "Coded form, context and meaning attributes and compared the three cases (scripts/handbag_compare.py, data/handbag_compare.json)",
+    "Rejected H-030 (one shared symbol); added Q-025 to Q-027",
+    "Could not open the images, the English Wikipedia La Venta page or Layard's 1849 text this session"
+   ],
+   "summary": "INV-008 opened (Symbol Research): the 'handbag' said to link Gobekli Tepe, Assyrian reliefs and La Venta shares only the generic container-with-handle form; context and documented meaning disagree in every pair (0 shared meanings), so a shared symbol is rejected. symbols.json started with six original symbols. No discovery.",
+   "plain": "Today the lab began its symbol research by checking a popular claim that the same 'handbag' is carved at Gobekli Tepe in Turkey, on Assyrian palace walls in Iraq and on an Olmec stone in Mexico. Looking at four Assyrian carvings in the Metropolitan Museum and the records of the other two, the only thing they share is what any bucket or basket with a handle looks like. Everything else differs: who holds it, what comes with it, and what each culture said it meant. So the lab treats the likeness as coincidence and started a catalog of real symbols from real objects; next it wants to measure the shapes from the photographs. Discoveries so far: zero."
   }
  ],
  "categories": [

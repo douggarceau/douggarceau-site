@@ -1,0 +1,162 @@
+{
+ "method": "INV-008: compare the three 'handbag' depictions attribute by attribute and test whether\ntheir shared features exceed what a plain handled container would show anyway.\n\nAttributes are coded ONLY from the catalogue / site descriptions recorded in\nresearch/symbols.json (images could not be opened in the session that wrote this).\nSite coordinates are approximate standard gazetteer values (not re-verified), so the\ndistances are rounded and only indicative.",
+ "attributes": [
+  {
+   "attribute": "container body",
+   "kind": "form",
+   "assyria": 1,
+   "gobekli": 1,
+   "laventa": 1
+  },
+  {
+   "attribute": "single arched handle on top",
+   "kind": "form",
+   "assyria": 1,
+   "gobekli": 1,
+   "laventa": null
+  },
+  {
+   "attribute": "held in a figure's hand",
+   "kind": "context",
+   "assyria": 1,
+   "gobekli": 0,
+   "laventa": 1
+  },
+  {
+   "attribute": "paired with a second object in the other hand (cone)",
+   "kind": "context",
+   "assyria": 1,
+   "gobekli": 0,
+   "laventa": 0
+  },
+  {
+   "attribute": "shown as a row of three",
+   "kind": "context",
+   "assyria": 0,
+   "gobekli": 1,
+   "laventa": 0
+  },
+  {
+   "attribute": "animal shown with each container",
+   "kind": "context",
+   "assyria": 0,
+   "gobekli": 1,
+   "laventa": 0
+  },
+  {
+   "attribute": "bearer is a winged or composite being",
+   "kind": "context",
+   "assyria": 1,
+   "gobekli": 0,
+   "laventa": null
+  },
+  {
+   "attribute": "bearer framed by / emerging from a serpent",
+   "kind": "context",
+   "assyria": 0,
+   "gobekli": 0,
+   "laventa": 1
+  },
+  {
+   "attribute": "documented meaning: water bucket for purification/protection",
+   "kind": "meaning",
+   "assyria": 1,
+   "gobekli": 0,
+   "laventa": 0
+  },
+  {
+   "attribute": "documented meaning: incense bag",
+   "kind": "meaning",
+   "assyria": 0,
+   "gobekli": 0,
+   "laventa": 1
+  },
+  {
+   "attribute": "documented meaning: unknown (architecture? queried)",
+   "kind": "meaning",
+   "assyria": 0,
+   "gobekli": 1,
+   "laventa": 0
+  }
+ ],
+ "pairs": {
+  "gobekli-assyria": {
+   "distance_miles_approx": 260.0,
+   "years_apart": 8129,
+   "form_only": {
+    "shared_present": 2,
+    "present_in_either": 2,
+    "jaccard": 1.0
+   },
+   "context": {
+    "shared_present": 0,
+    "present_in_either": 5,
+    "jaccard": 0.0
+   },
+   "meaning": {
+    "shared_present": 0,
+    "present_in_either": 2,
+    "jaccard": 0.0
+   },
+   "all": {
+    "shared_present": 2,
+    "present_in_either": 9,
+    "jaccard": 0.22
+   }
+  },
+  "gobekli-laventa": {
+   "distance_miles_approx": 7540.0,
+   "years_apart": "unknown",
+   "form_only": {
+    "shared_present": 1,
+    "present_in_either": 1,
+    "jaccard": 1.0
+   },
+   "context": {
+    "shared_present": 0,
+    "present_in_either": 4,
+    "jaccard": 0.0
+   },
+   "meaning": {
+    "shared_present": 0,
+    "present_in_either": 2,
+    "jaccard": 0.0
+   },
+   "all": {
+    "shared_present": 1,
+    "present_in_either": 7,
+    "jaccard": 0.14
+   }
+  },
+  "assyria-laventa": {
+   "distance_miles_approx": 7770.0,
+   "years_apart": "unknown",
+   "form_only": {
+    "shared_present": 1,
+    "present_in_either": 1,
+    "jaccard": 1.0
+   },
+   "context": {
+    "shared_present": 1,
+    "present_in_either": 3,
+    "jaccard": 0.33
+   },
+   "meaning": {
+    "shared_present": 0,
+    "present_in_either": 2,
+    "jaccard": 0.0
+   },
+   "all": {
+    "shared_present": 2,
+    "present_in_either": 6,
+    "jaccard": 0.33
+   }
+  }
+ },
+ "result": {
+  "every_pair_shares_only_baseline_form": true,
+  "max_shared_context_attributes_any_pair": 1,
+  "max_shared_documented_meaning_any_pair": 0,
+  "verdict": "The only features all three share are those of any portable handled container; context and documented meaning do not agree, so the similarity is no greater than the functional baseline predicts."
+ }
+}
