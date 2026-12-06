@@ -252,11 +252,11 @@ function writeURL(f){const p=new URLSearchParams();if(f.q)p.set('q',f.q);if(f.sy
 let lastP={toks:[]};
 function run(push){const f=state();if(push)writeURL(f);const {list,P}=search(f.q,f);lastP=P;cur=sortList(list,f.sort);shown=PAGE;
  const nf=['sym','cul','place','era','type'].filter(k=>f[k]).length+(f.photo?1:0);$('ftoggle').textContent=nf?'Filters ('+nf+')':'Filters';
- const any=f.q||nf;let msg=any?fmt(cur.length)+' of '+fmt(R.length)+' records match':'Showing all '+fmt(R.length)+' records. Type a search or pick a filter.';
- if(P.partial)msg='No record matches every word, so these '+fmt(cur.length)+' records match some of them';
+ const any=f.q||nf;let msg=any?fmt(cur.length)+' of '+fmt(R.length)+(R.length===1?' record matches':(cur.length===1?' records matches':' records match')):'Showing all '+fmt(R.length)+' records. Type a search or pick a filter.';
+ if(P.partial)msg=cur.length===1?'No record matches every word, so this 1 record matches some of them':'No record matches every word, so these '+fmt(cur.length)+' records match some of them';
  if(P.fixes.length)msg+='. No record uses '+P.fixes.map(x=>'“'+x[0]+'”, so this shows the closest word in the records, “'+x[1]+'”').join('; and none uses ');
  $('count').textContent=msg+(any&&!/\.$/.test(msg)?'.':'');
- if(!cur.length&&nf&&f.q){const wide=search(f.q,null).list.length;if(wide)$('count').innerHTML=esc('No records match with the filters you picked. ')+`<a href="#" id="clearf">Clear the filters to see ${fmt(wide)} records</a>.`}
+ if(!cur.length&&nf&&f.q){const wide=search(f.q,null).list.length;if(wide)$('count').innerHTML=esc('No records match with the filters you picked. ')+`<a href="#" id="clearf">Clear the filters to see ${fmt(wide)} record${wide===1?'':'s'}</a>.`}
  drawSummary(cur,f);drawRows();if(push&&view!=='search')location.hash='search'}
 function rowHTML(r){const im=photo(r);return `<li><button type="button" class="rrow" data-id="${r.id}">${im?`<img loading="lazy" src="${esc(im)}" alt="">`:'<span class="noimg">No photo on file</span>'}<span><b>${esc(r.title)}</b><span class="meta">${esc([r.cul,r.place,dateOf(r),r.type].filter(Boolean).join(' · '))}</span>${r.tags.length?`<br><span class="tg">${esc(r.tags.join(' · '))}</span>`:''}</span></button></li>`}
 function drawRows(){$('results').innerHTML=cur.slice(0,shown).map(rowHTML).join('')||'<li class="note" style="padding:12px 4px">No records match. Try fewer words or clear a filter.</li>';$('more').hidden=shown>=cur.length;if(!$('more').hidden)$('more').textContent='Show more ('+fmt(cur.length-shown)+' left)'}
