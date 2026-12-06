@@ -1,0 +1,289 @@
+{
+ "investigation": "INV-003",
+ "script": "davinci/scripts/malabar_fraction_reckoning.py",
+ "structure": {
+  "all_on_1_320_grid": true,
+  "rows": [
+   {
+    "name": "muntiri",
+    "value": "1/320",
+    "in_muntiri": 1,
+    "ma_kani_muntiri": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "name": "araikkāṇi",
+    "value": "1/160",
+    "in_muntiri": 2,
+    "ma_kani_muntiri": [
+     0,
+     0,
+     2
+    ]
+   },
+   {
+    "name": "kāṇi",
+    "value": "1/80",
+    "in_muntiri": 4,
+    "ma_kani_muntiri": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "araimā",
+    "value": "1/40",
+    "in_muntiri": 8,
+    "ma_kani_muntiri": [
+     0,
+     2,
+     0
+    ]
+   },
+   {
+    "name": "mukkāṇi",
+    "value": "3/80",
+    "in_muntiri": 12,
+    "ma_kani_muntiri": [
+     0,
+     3,
+     0
+    ]
+   },
+   {
+    "name": "mā",
+    "value": "1/20",
+    "in_muntiri": 16,
+    "ma_kani_muntiri": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "irumā",
+    "value": "1/10",
+    "in_muntiri": 32,
+    "ma_kani_muntiri": [
+     2,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "mummā",
+    "value": "3/20",
+    "in_muntiri": 48,
+    "ma_kani_muntiri": [
+     3,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "nāṅkumā",
+    "value": "1/5",
+    "in_muntiri": 64,
+    "ma_kani_muntiri": [
+     4,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "kālvīsam",
+    "value": "1/64",
+    "in_muntiri": 5,
+    "ma_kani_muntiri": [
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "name": "araivīsam",
+    "value": "1/32",
+    "in_muntiri": 10,
+    "ma_kani_muntiri": [
+     0,
+     2,
+     2
+    ]
+   },
+   {
+    "name": "mukkālvīsam",
+    "value": "3/64",
+    "in_muntiri": 15,
+    "ma_kani_muntiri": [
+     0,
+     3,
+     3
+    ]
+   },
+   {
+    "name": "vīsam/mākāṇi",
+    "value": "1/16",
+    "in_muntiri": 20,
+    "ma_kani_muntiri": [
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "araikkāl",
+    "value": "1/8",
+    "in_muntiri": 40,
+    "ma_kani_muntiri": [
+     2,
+     2,
+     0
+    ]
+   },
+   {
+    "name": "mūvīsam/mummā-mukkāṇi",
+    "value": "3/16",
+    "in_muntiri": 60,
+    "ma_kani_muntiri": [
+     3,
+     3,
+     0
+    ]
+   },
+   {
+    "name": "kāl",
+    "value": "1/4",
+    "in_muntiri": 80,
+    "ma_kani_muntiri": [
+     5,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "arai",
+    "value": "1/2",
+    "in_muntiri": 160,
+    "ma_kani_muntiri": [
+     10,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "mukkāl",
+    "value": "3/4",
+    "in_muntiri": 240,
+    "ma_kani_muntiri": [
+     15,
+     0,
+     0
+    ]
+   }
+  ],
+  "compound_names_match": {
+   "mukkāṇi": true,
+   "irumā": true,
+   "mummā": true,
+   "nāṅkumā": true,
+   "araimā": true,
+   "araikkāṇi": true,
+   "vīsam/mākāṇi": true,
+   "mūvīsam/mummā-mukkāṇi": true
+  },
+  "all_compound_names_match": true
+ },
+ "tables": {
+  "product_entries_n1_9": 162,
+  "entries_with_carry_into_wholes": 36,
+  "entries_off_grid": 0,
+  "division_by_d": {
+   "2": {
+    "exact_on_1_320": 159,
+    "exact_on_kil_grid": 319,
+    "of": 319
+   },
+   "3": {
+    "exact_on_1_320": 106,
+    "exact_on_kil_grid": 106,
+    "of": 319
+   },
+   "4": {
+    "exact_on_1_320": 79,
+    "exact_on_kil_grid": 319,
+    "of": 319
+   },
+   "5": {
+    "exact_on_1_320": 63,
+    "exact_on_kil_grid": 319,
+    "of": 319
+   },
+   "6": {
+    "exact_on_1_320": 53,
+    "exact_on_kil_grid": 106,
+    "of": 319
+   },
+   "7": {
+    "exact_on_1_320": 45,
+    "exact_on_kil_grid": 45,
+    "of": 319
+   },
+   "8": {
+    "exact_on_1_320": 39,
+    "exact_on_kil_grid": 319,
+    "of": 319
+   },
+   "9": {
+    "exact_on_1_320": 35,
+    "exact_on_kil_grid": 35,
+    "of": 319
+   },
+   "10": {
+    "exact_on_1_320": 31,
+    "exact_on_kil_grid": 319,
+    "of": 319
+   }
+  }
+ },
+ "simulation": {
+  "problems": 20000,
+  "seed": 1433,
+  "quantity_range": "1-999",
+  "price_whole_range": "0-99",
+  "price_fraction": "uniform 0-319 muntiri",
+  "models": {
+   "none": {
+    "mean_peak": 6.74,
+    "median_peak": 7,
+    "max_peak": 8,
+    "share_peak_le_3": 0.005,
+    "share_peak_le_4": 0.024
+   },
+   "dec99": {
+    "mean_peak": 4.8,
+    "median_peak": 5,
+    "max_peak": 6,
+    "share_peak_le_3": 0.096,
+    "share_peak_le_4": 0.343
+   },
+   "ma20": {
+    "mean_peak": 5.77,
+    "median_peak": 6,
+    "max_peak": 7,
+    "share_peak_le_3": 0.018,
+    "share_peak_le_4": 0.101
+   },
+   "dec99+ma": {
+    "mean_peak": 3.83,
+    "median_peak": 4,
+    "max_peak": 5,
+    "share_peak_le_3": 0.337,
+    "share_peak_le_4": 0.731
+   }
+  }
+ }
+}
