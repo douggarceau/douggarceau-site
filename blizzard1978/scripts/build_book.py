@@ -124,5 +124,5 @@ for i, p in enumerate(pdf.pages):
         entry["after_table"] = [x.replace(old, new) for x in entry.get("after_table", [])]
         entry["corrected"] = True
     pages.append(entry)
-json.dump({"title": "Until the Snow Stopped", "subtitle": "The Blizzard of ’78 in Rhode Island", "pdf": "files/until-the-snow-stopped.pdf", "pages": pages}, open(ROOT / "data/book.json", "w"), ensure_ascii=False, indent=0)
+json.dump({"title": "The Blizzard of ’78", "subtitle": "The Definitive History of Rhode Island’s Greatest Snowstorm", "pdf": "files/until-the-snow-stopped.pdf", "pages": pages}, open(ROOT / "data/book.json", "w"), ensure_ascii=False, indent=0)
 print(len(pages), "pages;", sum(1 for x in pages if x.get("image")), "images;", sum(1 for x in pages if x.get("tables")), "table pages")
