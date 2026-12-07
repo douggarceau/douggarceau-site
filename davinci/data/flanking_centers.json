@@ -1,0 +1,370 @@
+{
+ "script": "davinci/scripts/flanking_centers.py",
+ "seed": 20261207,
+ "permutations": 20000,
+ "prediction": "Centre classes differ by region (p < 0.05) on unique designs; 'tree / plant' only in West Asia, 'royal name / king' only in Egypt. Not held-out (titles seen first).",
+ "all_objects": {
+  "n": 32,
+  "chi2": 27.94,
+  "p": 5e-05,
+  "table": {
+   "animal": {
+    "West Asia": 1
+   },
+   "ankh (life sign)": {
+    "Egypt": 4
+   },
+   "deity": {
+    "West Asia": 4
+   },
+   "human figure": {
+    "West Asia": 1
+   },
+   "royal name / king": {
+    "Egypt": 12
+   },
+   "standard / pillar": {
+    "West Asia": 1,
+    "Egypt": 1
+   },
+   "sun disc": {
+    "West Asia": 1,
+    "Egypt": 1
+   },
+   "tree / plant": {
+    "West Asia": 6
+   }
+  },
+  "classes_in_both_regions": [
+   "standard / pillar",
+   "sun disc"
+  ]
+ },
+ "unique_designs": {
+  "n": 19,
+  "chi2": 14.37,
+  "p": 0.01285,
+  "table": {
+   "animal": {
+    "West Asia": 1
+   },
+   "ankh (life sign)": {
+    "Egypt": 1
+   },
+   "deity": {
+    "West Asia": 4
+   },
+   "human figure": {
+    "West Asia": 1
+   },
+   "royal name / king": {
+    "Egypt": 3
+   },
+   "standard / pillar": {
+    "West Asia": 1,
+    "Egypt": 1
+   },
+   "sun disc": {
+    "West Asia": 1,
+    "Egypt": 1
+   },
+   "tree / plant": {
+    "West Asia": 5
+   }
+  },
+  "classes_in_both_regions": [
+   "standard / pillar",
+   "sun disc"
+  ]
+ },
+ "items": [
+  {
+   "id": "323744",
+   "url": "http://www.metmuseum.org/art/collection/search/323744",
+   "region": "West Asia",
+   "start": -600,
+   "title": "Scarab seal and modern impression: Osiris flanked by protective deities",
+   "centre_class": "deity",
+   "centre": "Osiris"
+  },
+  {
+   "id": "323973",
+   "url": "http://www.metmuseum.org/art/collection/search/323973",
+   "region": "West Asia",
+   "start": -1000,
+   "title": "Seal ring: horned animals flanking a tree",
+   "centre_class": "tree / plant",
+   "centre": "tree"
+  },
+  {
+   "id": "323993",
+   "url": "http://www.metmuseum.org/art/collection/search/323993",
+   "region": "West Asia",
+   "start": -1000,
+   "title": "Cylinder seal and modern impression: kneeling archer and goats flanking tree ",
+   "centre_class": "tree / plant",
+   "centre": "tree"
+  },
+  {
+   "id": "323998",
+   "url": "http://www.metmuseum.org/art/collection/search/323998",
+   "region": "West Asia",
+   "start": -1100,
+   "title": "Cylinder seal and modern impression: creature flanking stylized tree",
+   "centre_class": "tree / plant",
+   "centre": "stylized tree"
+  },
+  {
+   "id": "326980",
+   "url": "http://www.metmuseum.org/art/collection/search/326980",
+   "region": "West Asia",
+   "start": -1720,
+   "title": "Cylinder seal and modern impression: war goddess flanked by goddesses with Egyptian-style sun-disk headdress and vertical wings",
+   "centre_class": "deity",
+   "centre": "war goddess"
+  },
+  {
+   "id": "327230",
+   "url": "http://www.metmuseum.org/art/collection/search/327230",
+   "region": "West Asia",
+   "start": -1400,
+   "title": "Cylinder seal and modern impression: mistress of animals flanked by rampant horned animals",
+   "centre_class": "deity",
+   "centre": "mistress of animals"
+  },
+  {
+   "id": "327435",
+   "url": "http://www.metmuseum.org/art/collection/search/327435",
+   "region": "West Asia",
+   "start": -1720,
+   "title": "Cylinder seal and modern impression: weather gods framing heraldic griffins at tree below winged sun disc and ibexes",
+   "centre_class": "tree / plant",
+   "centre": "tree (heraldic griffins at tree)"
+  },
+  {
+   "id": "327458",
+   "url": "http://www.metmuseum.org/art/collection/search/327458",
+   "region": "West Asia",
+   "start": -1900,
+   "title": "Cylinder seal and modern impression: bearded deity flanked by kneeling heroes; Horus and monkeys; ibex-demon; sphinx trampling serpents",
+   "centre_class": "deity",
+   "centre": "bearded deity"
+  },
+  {
+   "id": "327460",
+   "url": "http://www.metmuseum.org/art/collection/search/327460",
+   "region": "West Asia",
+   "start": -1720,
+   "title": "Cylinder seal and modern impression: royal figures flanking a standard; sphinxes",
+   "centre_class": "standard / pillar",
+   "centre": "standard"
+  },
+  {
+   "id": "327521",
+   "url": "http://www.metmuseum.org/art/collection/search/327521",
+   "region": "West Asia",
+   "start": -700,
+   "title": "Seal ring and modern impression: two sphinxes flanking a tree",
+   "centre_class": "tree / plant",
+   "centre": "tree"
+  },
+  {
+   "id": "327747",
+   "url": "http://www.metmuseum.org/art/collection/search/327747",
+   "region": "West Asia",
+   "start": -1800,
+   "title": "Cylinder seal and modern impression: rows of animals; falcons flanking goat, Taweret goddesses",
+   "centre_class": "animal",
+   "centre": "goat"
+  },
+  {
+   "id": "327777",
+   "url": "http://www.metmuseum.org/art/collection/search/327777",
+   "region": "West Asia",
+   "start": -1500,
+   "title": "Cylinder seal and modern impression: two bullmen flanking sun-disc; horse, griffin",
+   "centre_class": "sun disc",
+   "centre": "sun-disc"
+  },
+  {
+   "id": "327802",
+   "url": "http://www.metmuseum.org/art/collection/search/327802",
+   "region": "West Asia",
+   "start": -1400,
+   "title": "Cylinder seal and modern impression: human figure flanked by sphinxes, birds",
+   "centre_class": "human figure",
+   "centre": "human figure"
+  },
+  {
+   "id": "327818",
+   "url": "http://www.metmuseum.org/art/collection/search/327818",
+   "region": "West Asia",
+   "start": -1400,
+   "title": "Cylinder seal and modern impression: palmette tree flanked by winged griffin and caprid; figure between them with raised hands; ingot",
+   "centre_class": "tree / plant",
+   "centre": "palmette tree"
+  },
+  {
+   "id": "544206",
+   "url": "http://www.metmuseum.org/art/collection/search/544206",
+   "region": "Egypt",
+   "start": -1981,
+   "title": "Lintel depicting King Amenemhat I flanked by Nekhbet, Horus, Anubis, and Wadjet",
+   "centre_class": "royal name / king",
+   "centre": "King Amenemhat I"
+  },
+  {
+   "id": "544401",
+   "url": "http://www.metmuseum.org/art/collection/search/544401",
+   "region": "Egypt",
+   "start": -2150,
+   "title": "Stamp Seal Inscribed With An Ankh Between Two Falcons",
+   "centre_class": "ankh (life sign)",
+   "centre": "ankh"
+  },
+  {
+   "id": "544406",
+   "url": "http://www.metmuseum.org/art/collection/search/544406",
+   "region": "Egypt",
+   "start": -2150,
+   "title": "Design Amulet, Pyramidal Back with Horizontal Piercing, Device showing Two Falcons Flanking what is meant to be an Ankh Sign",
+   "centre_class": "ankh (life sign)",
+   "centre": "ankh"
+  },
+  {
+   "id": "544410",
+   "url": "http://www.metmuseum.org/art/collection/search/544410",
+   "region": "Egypt",
+   "start": -2150,
+   "title": "Design Amulet, Cow Nursing Calf and also a Kneeling Suckling Man Visible on Opposite Side on the Back, Device showing Antithetical Falcons with an Ankh Sign over a Lion",
+   "centre_class": "ankh (life sign)",
+   "centre": "ankh"
+  },
+  {
+   "id": "554696",
+   "url": "http://www.metmuseum.org/art/collection/search/554696",
+   "region": "Egypt",
+   "start": -1390,
+   "title": "Plaque with the Name of Amenhotep III Flanked by Two Uraei",
+   "centre_class": "royal name / king",
+   "centre": "name of Amenhotep III"
+  },
+  {
+   "id": "559158",
+   "url": "http://www.metmuseum.org/art/collection/search/559158",
+   "region": "Egypt",
+   "start": -1390,
+   "title": "Mold for a Sun Disk Flanked by Uraeus Cobras",
+   "centre_class": "sun disc",
+   "centre": "sun disk"
+  },
+  {
+   "id": "559810",
+   "url": "http://www.metmuseum.org/art/collection/search/559810",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed with the Name Maatkare (Hatshepsut) Flanked by Two Red Crowns",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559811",
+   "url": "http://www.metmuseum.org/art/collection/search/559811",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed with the Name Maatkare (Hatshepsut) Flanked by Two Red Crowns",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559812",
+   "url": "http://www.metmuseum.org/art/collection/search/559812",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed with the Name Maatkare (Hatshepsut) Flanked by Two Red Crowns",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559813",
+   "url": "http://www.metmuseum.org/art/collection/search/559813",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed with the Name Maatkare (Hatshepsut) Flanked by Two Red Crowns",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559814",
+   "url": "http://www.metmuseum.org/art/collection/search/559814",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed with the Name Maatkare (Hatshepsut) Flanked by Two Red Crowns",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559815",
+   "url": "http://www.metmuseum.org/art/collection/search/559815",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed with the Name Maatkare (Hatshepsut) Flanked by Two Red Crowns",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559827",
+   "url": "http://www.metmuseum.org/art/collection/search/559827",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed for the Perfect God Maatkare (Hatshepsut), Flanked by Two Red Crowns",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559838",
+   "url": "http://www.metmuseum.org/art/collection/search/559838",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed Lord of the Two Lands Maatkare (Hatshepsut)  Flanked by Two Falcons",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559839",
+   "url": "http://www.metmuseum.org/art/collection/search/559839",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed Lord of the Two Lands Maatkare Flanked by Falcons",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "559841",
+   "url": "http://www.metmuseum.org/art/collection/search/559841",
+   "region": "Egypt",
+   "start": -1473,
+   "title": "Scarab Inscribed Lord of the Two Lands, Maatkare (Hatshepsut) Flanked by Lotus Flowers",
+   "centre_class": "royal name / king",
+   "centre": "name Maatkare"
+  },
+  {
+   "id": "561561",
+   "url": "http://www.metmuseum.org/art/collection/search/561561",
+   "region": "Egypt",
+   "start": -664,
+   "title": "Amulet depicting two baboons flanking a djed pillar with sundisk and atef-crown",
+   "centre_class": "standard / pillar",
+   "centre": "djed pillar"
+  },
+  {
+   "id": "561706",
+   "url": "http://www.metmuseum.org/art/collection/search/561706",
+   "region": "Egypt",
+   "start": -2150,
+   "title": "Design amulet, Cow and Calf on the Back, Device showing Antithetical Falcons Flanking an Ankh Sign over a Crouching Lion",
+   "centre_class": "ankh (life sign)",
+   "centre": "ankh"
+  }
+ ]
+}
