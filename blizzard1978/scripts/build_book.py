@@ -1,8 +1,8 @@
-"""Convert files/until-the-snow-stopped.pdf into data/book.json and page images in files/book/."""
+"""Convert files/blizzard-of-78.pdf into data/book.json and page images in files/book/."""
 import json, re, pdfplumber
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "files/until-the-snow-stopped.pdf"
+SRC = ROOT / "files/blizzard-of-78.pdf"
 # Corrections checked against the cited source (page number -> list of (old, new)).
 FIX = {18: [("The hourly archive then lists 100 meters of visibility, roughly the same distance,", "The hourly archive then lists visibility of about 110 yards, roughly the same distance,")],
        28: [("The archived hourly feed has a 27.2 m/s gust, about 61 mph, in its 8 p.m. report.", "The archived hourly feed has a 61 mph gust in its 8 p.m. report.")],
@@ -89,6 +89,14 @@ pdf = pdfplumber.open(SRC)
 pages = []
 for i, p in enumerate(pdf.pages):
     n = i + 1
+    if n == 1:
+        pages.append({
+            "n": 1, "section": "RHODE ISLAND • FEBRUARY 1978", "kicker": "",
+            "title": "The Blizzard of ’78", "refs": [],
+            "paras": ["FEBRUARY 6–7, 1978", "The Definitive History of Rhode Island’s Greatest Snowstorm",
+                      "10:10 a.m. Monday → 10:44 p.m. Tuesday"],
+        })
+        continue
     ls = lines_of(p)
     section = next((t for s, top, x, t in ls if s == 7.0 and top < 40), "")
     kicker = " ".join(t for s, top, x, t in ls if s == 8.0 and top < 75)
@@ -124,5 +132,5 @@ for i, p in enumerate(pdf.pages):
         entry["after_table"] = [x.replace(old, new) for x in entry.get("after_table", [])]
         entry["corrected"] = True
     pages.append(entry)
-json.dump({"title": "The Blizzard of ’78", "subtitle": "The Definitive History of Rhode Island’s Greatest Snowstorm", "pdf": "files/until-the-snow-stopped.pdf", "pages": pages}, open(ROOT / "data/book.json", "w"), ensure_ascii=False, indent=0)
+json.dump({"title": "The Blizzard of ’78", "subtitle": "The Definitive History of Rhode Island’s Greatest Snowstorm", "pdf": "files/blizzard-of-78.pdf", "pages": pages}, open(ROOT / "data/book.json", "w"), ensure_ascii=False, indent=0)
 print(len(pages), "pages;", sum(1 for x in pages if x.get("image")), "images;", sum(1 for x in pages if x.get("tables")), "table pages")

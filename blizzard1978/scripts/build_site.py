@@ -113,6 +113,9 @@ def main():
             page_title = f"{title}: {subtitle}"
             desc = intro.split(" Each page", 1)[0]
             main_html = main_html.replace("</h1>", f'</h1><p class="lede">{subtitle}</p>', 1)
+            teaser = '<div style="padding:1.1rem 0 1.1rem 1rem;border-left:4px solid #c6a25d;margin:1.2rem 0"><strong style="display:block;font-size:clamp(1.55rem,4.2vw,2.65rem);line-height:1.06">Coming <time datetime="2028-02-06">February 6, 2028</time></strong><p style="margin:.45rem 0 0">50 years to the day the Blizzard of ’78 began in Rhode Island.</p></div>'
+            pdf_link = '<p><a class="btn" href="/blizzard1978/files/blizzard-of-78.pdf">Download the 100-page PDF</a></p>'
+            main_html = main_html.replace('</div><div id="view">', teaser + pdf_link + '</div><div id="view">', 1)
             main_html = main_html.replace('</div><div id="view">', '<figure style="width:min(100%, 330px);margin:0 auto 2rem;text-align:center"><img src="/blizzard1978/book/anniversary-cover.webp" width="820" height="1230" alt="The Blizzard of ’78 anniversary cover, with a gold 1978–2028 seal and a figure walking by flashlight through a snowbound street" style="display:block;width:100%;height:auto"><figcaption style="margin-top:.5rem">50th Anniversary Edition · 1978–2028</figcaption></figure><div id="view">', 1)
         out = ROOT / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
