@@ -133,6 +133,36 @@
     const h = location.hash.slice(1), k = panels.findIndex(p => p[2] === h);
     if (k > 0) pick(k);
   }
+  R.book = async () => {
+    const b = await get('data/book');
+    const pages = b.pages.filter(p => p.n > 2);
+    const chapters = []; pages.forEach(p => { if (!chapters.length || chapters[chapters.length - 1].name !== p.section) chapters.push({ name: p.section, id: 'ch-' + p.n, pages: [] }); chapters[chapters.length - 1].pages.push(p); });
+    const nice = s => { const m = s.match(/^([IVX]+)\s*\/\s*(.*)$/); const t = (m ? m[2] : s).toLowerCase().replace(/(^|\s)([a-z])/g, (x, a, c) => a + c.toUpperCase()).replace(/\b(To|The|And|Of|On)\b/g, w => w.toLowerCase()).replace(/^./, c => c.toUpperCase()); return m ? m[1] + '. ' + t : t; };
+    const SRC = {};
+    b.pages.forEach(p => p.refs.forEach(r => { if (r.url && !SRC[r.l]) SRC[r.l] = r.url.split('#')[0]; }));
+    const refs = p => p.refs.length ? `<p class="brefs">Sources: ${p.refs.map(r => r.url ? `<a href="${esc(r.url)}" rel="noopener">[${r.l}]</a>` : `[${r.l}]`).join(' ')}</p>` : '';
+    const table = t => `<div class="scroll"><table class="data"><thead><tr>${t[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const dirLine = x => { const m = x.match(/^\[([A-Z])\]\s*(.*)$/); return m ? `<p class="bdir"><b>${SRC[m[1]] ? `<a href="${esc(SRC[m[1]])}" rel="noopener">[${m[1]}]</a>` : '[' + m[1] + ']'}</b> ${esc(m[2])}</p>` : `<p class="note">${esc(x)}</p>`; };
+    const page = p => `<article class="bpage" id="p${p.n}">
+      ${p.kicker ? `<div class="kick">${esc(p.kicker)}</div>` : ''}
+      <h3>${esc(p.title)}</h3>
+      ${/SOURCE DIRECTORY/.test(p.section) ? p.paras.map(dirLine).join('') : p.paras.map(x => `<p>${esc(x)}</p>`).join('')}
+      ${p.image ? `<figure><a href="${BASE + p.image}"><img loading="lazy" src="${BASE + p.image}" alt="${esc(p.caption || p.title)}"></a><figcaption>${esc(p.caption || '')}</figcaption></figure>` : ''}
+      ${(p.tables || []).map(table).join('')}
+      ${(p.after_table || []).map(x => `<p class="note">${esc(x)}</p>`).join('')}
+      ${p.corrected ? '<p class="note">This page was corrected against its cited source.</p>' : ''}
+      ${refs(p)}<span class="pno">${p.n}</span>
+    </article>`;
+    view.innerHTML = `
+      <div class="bookbar">
+        <label class="sr" for="chsel">Go to chapter</label>
+        <select id="chsel"><option value="">Go to a chapter…</option>${chapters.map(c => `<option value="${c.id}">${esc(nice(c.name))}</option>`).join('')}</select>
+      </div>
+      <ol class="toc">${chapters.map(c => `<li><a href="#${c.id}">${esc(nice(c.name))}</a> <span>${c.pages.length} pages</span></li>`).join('')}</ol>
+      ${chapters.map(c => `<section class="bch" id="${c.id}"><h2>${esc(nice(c.name))}</h2>${c.pages.map(page).join('')}</section>`).join('')}`;
+    $('#chsel').onchange = e => { if (e.target.value) document.getElementById(e.target.value).scrollIntoView(); };
+    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  };
   R.documents = async () => {
     const [cat, files] = await Promise.all([get('data/catalog'), get('data/files')]);
     const byKey = {}; cat.items.forEach(i => byKey[i.key] = i);
