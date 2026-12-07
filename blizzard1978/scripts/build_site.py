@@ -17,7 +17,7 @@ SECTIONS = [
     ("photographs", "photos", "Photograph Archive", "Pictures", "Original photographs only, never illustrations or AI-generated images. Every photograph documents Rhode Island. Click any photograph for its full catalog record.", "photos", None),
     ("television", "television", "Television Archive", "Film and video", "Contemporary 1978 film and video, later documentaries and anniversary programs. WJAR-TV's own 1978 documentary, {{BLZ-000605|Six Snowbound Days: A Television Chronicle}}, plays here from the station's channel. Recordings posted by their rights holders or hosted by the Internet Archive play in the page; others link to where they are held. Most 1978 Rhode Island station film is held by the Rhode Island Historical Society and has not been put online; those holdings are listed below with how to reach them.", "media", r"television|film|video|broadcast|WJAR|WPRI|WTEV"),
     ("radio", "radio", "Radio and Audio Archive", "Sound", "Off-air radio recordings, emergency communications and recorded recollections. Transcripts are added when the rights holder permits; none of the recordings below has a published transcript yet.", "media", r"radio|audio|WPRO|WEAN|ham|amateur"),
-    ("book", "book", "The Book: The Blizzard of ’78", "The storm, hour by hour", "A narrative account of the blizzard in Rhode Island, from Sunday’s first storm watch to the last snowfall at T.F. Green Airport late Tuesday. Each page links to the records it draws on; the Source directory at the end lists them all.", "book", None),
+    ("book", "book", "The Blizzard of ’78", "The storm, hour by hour", "A narrative account of the blizzard in Rhode Island, from Sunday’s first storm watch to the last snowfall at T.F. Green Airport late Tuesday. Each page links to the records it draws on; the Source directory at the end lists them all.", "book", None),
     ("documents", "documents", "Primary Documents", "Original records", "Every original document preserved in this archive: government reports, weather records, proclamations, resolutions and publications from 1978. Each one opens as a full copy kept here, with a link to the institution that holds the original.", "documents", None),
     ("newspapers", "newspapers", "Newspaper Archive", "The press", "Contemporary newspapers from February and March 1978, issue by issue and article by article. The Brown Daily Herald, printed on College Hill in Providence, is fully digitized by Brown University Library. The Providence Journal and Evening Bulletin, Newport Daily News, Westerly Sun and other dailies are on microfilm and in licensed databases; how to reach them is listed below.", "newspapers", None),
     ("weather", "weather", "Weather Laboratory", "Meteorology", "Original observations from NOAA: hourly airport reports, daily cooperative-observer records and tide gauges. Values are shown in US customary units; the source values and units are preserved in the downloadable data files.", "weather", None),
@@ -65,6 +65,8 @@ def nav(active):
 
 
 def page(title, desc, body_attrs, main_html, active="", canonical=""):
+    social_image = "book/anniversary-cover.webp" if active == "book" else "files/nara-117700241-woonsocket-snow-dump.jpg"
+    image_note = " The anniversary cover is an illustration." if active == "book" else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,7 +77,7 @@ def page(title, desc, body_attrs, main_html, active="", canonical=""):
 <link rel="canonical" href="https://douggarceau.com{canonical}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://douggarceau.com{BASE}files/nara-117700241-woonsocket-snow-dump.jpg">
+<meta property="og:image" content="https://douggarceau.com{BASE}{social_image}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}assets/style.css">
@@ -89,7 +91,7 @@ def page(title, desc, body_attrs, main_html, active="", canonical=""):
 </header>
 {main_html}
 <footer class="foot">
- <p>The Blizzard of 1978 Archive is an independent historical project at DougGarceau.com. Original materials remain the property of their holders; each record states its source and rights. Nothing here is generated imagery.</p>
+ <p>The Blizzard of 1978 Archive is an independent historical project at DougGarceau.com. Original materials remain the property of their holders; each record states its source and rights.{image_note}</p>
  <p><a href="{BASE}sources-and-credits/">Sources and credits</a> · <a href="{BASE}research-journal/">Research journal</a> · <a href="{BASE}archive/">Complete archive</a> · <a href="{BASE}data/catalog.json">Catalog data (JSON)</a></p>
 </footer>
 </div>
@@ -105,9 +107,16 @@ def main():
         secs.append(dict(slug=slug, key=key, title=title, kicker=kicker, type=ptype, rx=rx or ""))
         main_html = f'<main id="app" class="wrap"><div class="sechead"><div class="kick">{html.escape(kicker)}</div><h1>{html.escape(title)}</h1>{f"<p class=lede>{resolve(intro)}</p>" if intro else ""}</div><div id="view"><p class="loading">Loading the archive…</p></div><noscript><p>This archive needs JavaScript to display its catalog. The raw catalog is at <a href="{BASE}data/catalog.json">data/catalog.json</a>.</p></noscript></main>'
         desc = re.sub(r"<[^>]+>|\{\{BLZ-\d+\|([^}]+)\}\}", lambda m: m.group(1) or "", intro)[:155] or f"{title}: Blizzard of 1978 in Rhode Island, from original records."
+        page_title = f"{title} · The Blizzard of ’78 in Rhode Island"
+        if slug == "book":
+            subtitle = "The Definitive History of Rhode Island’s Greatest Snowstorm"
+            page_title = f"{title}: {subtitle}"
+            desc = intro.split(" Each page", 1)[0]
+            main_html = main_html.replace("</h1>", f'</h1><p class="lede">{subtitle}</p>', 1)
+            main_html = main_html.replace('</div><div id="view">', '<figure style="width:min(100%, 330px);margin:0 auto 2rem;text-align:center"><img src="/blizzard1978/book/anniversary-cover.webp" width="820" height="1230" alt="The Blizzard of ’78 anniversary cover, with a gold 1978–2028 seal and a figure walking by flashlight through a snowbound street" style="display:block;width:100%;height:auto"><figcaption style="margin-top:.5rem">50th Anniversary Edition · 1978–2028</figcaption></figure><div id="view">', 1)
         out = ROOT / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(f"{title} · The Blizzard of ’78 in Rhode Island", desc, f'data-page="{key}" data-type="{ptype}"', main_html, slug, f"{BASE}{slug}/"))
+        out.write_text(page(page_title, desc, f'data-page="{key}" data-type="{ptype}"', main_html, slug, f"{BASE}{slug}/"))
     # Municipality pages
     towns = load(DATA / "towns.json")["towns"]
     for t in towns:
