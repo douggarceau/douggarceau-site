@@ -1,0 +1,52 @@
+{
+ "note": "One entry per research session. Written by the research agent at the end of each session.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-06",
+   "trigger": "founding session",
+   "summary": "Built the harvesters (Internet Archive, Brown Digital Repository, Digital Commonwealth, Open Library, OpenFEMA), retrieved NOAA hourly, daily and tide data, downloaded and preserved eight public-domain documents, and verified records at the RI State Archives, RIHS, NARA, the Presidency Project, the Federal Register, the Peabody Awards Collection and the stations' YouTube channels. Reconciled conflicting death tolls (3 in Storm Data, 26 per Red Cross via NWS) without naming anyone, since no individual victim could be verified. Located NOAA's September 1978 Natural Disaster Survey Report 78-1, read its Rhode Island pages, and added the forecast and warning chronology (watch at 5 a.m. Feb 5; 8-16 inch warning at noon Feb 6) and the reopening of I-95 on Feb 13. Merged the founder's seed research (42 records, 8 seed entries) as leads to verify. The first GitHub harvest of Wikimedia Commons added 91 files (two later excluded as modern photographs), including two family photographs of Maple Street in Woonsocket released into the public domain; upload dates on City of Boston Archives scans were corrected to their February 1978 creation dates.",
+   "added": 722,
+   "leads_added": 124,
+   "sources_searched": [
+    "NOAA NCEI",
+    "NOAA CO-OPS",
+    "RI State Archives",
+    "RIHS",
+    "Brown",
+    "NARA",
+    "FEMA",
+    "Library of Congress",
+    "Presidency Project",
+    "Internet Archive",
+    "Digital Commonwealth",
+    "World Radio History",
+    "Peabody/UGA",
+    "YouTube"
+   ],
+   "gaps": "Only 115 items document Rhode Island directly; most photographs are from Massachusetts. Providence Journal coverage, RIHS station film, municipal records, named victims and town-level photographs for most of the 39 towns are missing.",
+   "next": "Harvest Wikimedia Commons through GitHub Actions; work the Newport Historical Society, Providence Public Library and municipal historical society leads; find original NWS forecast text. Verify the founder's seed leads and timeline entries."
+  },
+  {
+   "n": 2,
+   "date": "2026-12-06",
+   "trigger": "on-demand session",
+   "summary": "Opened and verified six retrospective sources that had been sitting as leads or were new: a day-by-day Westerly account footnoted to the Westerly Sun, Providence College and Brown Daily Herald recollections, RI Monthly on Garrahy's shirt, the Quahog.org reminiscence collection, and Frank Prosnitz's Providence Journal recollection. Added three Westerly timeline entries. Newport Historical Society photo records remain behind a bot check and stay as leads.",
+   "added": 6,
+   "leads_added": 1,
+   "sources_searched": [
+    "web search",
+    "SeeWesterly",
+    "Providence College",
+    "Brown Daily Herald",
+    "RI Monthly",
+    "Quahog.org",
+    "What'sUpNewp",
+    "Newport Historical Society (blocked)",
+    "NWS StoryMap"
+   ],
+   "gaps": "Still no 1978 records for Jamestown, Exeter, Middletown, North Kingstown or Portsmouth; Newport Historical Society photographs need a human to pass its bot check; Providence Journal coverage remains licensed or microfilm only.",
+   "next": "Request scans of the Newport Historical Society blizzard prints; check Westerly Sun microfilm; search Jamestown Historical Society and the URI special collections for 1978 material."
+  }
+ ]
+}

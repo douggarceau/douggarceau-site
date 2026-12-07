@@ -1,0 +1,806 @@
+{
+ "agent": "newspapers, books, personal accounts, in memoriam",
+ "searched": [
+  {
+   "query_or_url": "WebFetch tool (all hosts)",
+   "result": "WebFetch failed DNS for every host; used curl via proxy. Reachable: wikipedia, archive.org, openlibrary.org, loc.gov, weather.gov, repository.library.brown.edu, digitalcommons.uri.edu (collection page only). Blocked: providencejournal, wpri, turnto10, patch, quahog.org, seewesterly, yahoo, newspapers.com, findagrave, pmc/pubmed, cdc.gov, hathitrust, worldcat, google books/news."
+  },
+  {
+   "query_or_url": "Blizzard of 1978 Rhode Island deaths named victims (and 8 variant searches: carbon monoxide I-95, findagrave, medical examiner, 'lost his life', 'died during the blizzard', downtown Providence bodies, shoveling, snowplow)",
+   "result": "Death totals only (17-26 RI; 20 per Faich/Rose citing ME; 26 per NOAA/Red Cross). No named Rhode Island victim found in any openable source. Peter Gosselin (10) appears in a Quahog snippet as Woonsocket but Wikipedia places him in Uxbridge MA."
+  },
+  {
+   "query_or_url": "https://www.weather.gov/media/box/science/Blizzard_of_1978.pdf",
+   "result": "Opened; RI snowfall, 26 RI deaths per American Red Cross, ProJo photos."
+  },
+  {
+   "query_or_url": "https://en.wikipedia.org/wiki/Northeastern_United_States_blizzard_of_1978 (+ Garrahy, Avon Cinema, Leonard Holland, John Rocco, RI Army National Guard)",
+   "result": "Opened; RI section, references, further reading."
+  },
+  {
+   "query_or_url": "archive.org advancedsearch blizzard 1978 / blizzard 78 / RI newspapers",
+   "result": "Tougias, Earls, Rocco books (borrow-only), C-SPAN Haraden lecture; no RI newspapers on archive.org."
+  },
+  {
+   "query_or_url": "openlibrary.org search blizzard 1978 / blizzard rhode island",
+   "result": "Haraden, Tougias 2002 and 2021, NOAA report, Senate hearing on RI blizzard emergency; ProJo book not in OL."
+  },
+  {
+   "query_or_url": "repository.library.brown.edu API: Brown Daily Herald Feb 1-Mar 15 1978; blizzard in other collections",
+   "result": "9 BDH issues with blizzard coverage (PDF downloadable), 3 oral histories mentioning the blizzard."
+  },
+  {
+   "query_or_url": "Providence Journal Blizzard of '78 book / 'R.I. strangled by blizzard' front page",
+   "result": "Bookseller listing and Journal 40th anniversary snippets only (not openable) -> leads."
+  },
+  {
+   "query_or_url": "Anniversary coverage searches (ProJo, WPRI, WJAR, Patch, East Greenwich News, Warwick Beacon, Newport, Woonsocket, RI Monthly, Public's Radio, Block Island Times)",
+   "result": "URLs found but hosts blocked -> leads. No Public's Radio or Block Island Times pieces found."
+  },
+  {
+   "query_or_url": "Providence Journal archive access",
+   "result": "NewsBank ProJo Historical Archive (1829-present incl. Evening Bulletin) free with RI library card; PPL microfilm guide."
+  },
+  {
+   "query_or_url": "Google Books API / LOC search",
+   "result": "Google Books quota exhausted; LOC search returned only Federal Register issues (left to government agent)."
+  }
+ ],
+ "items": [
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 5 (Feb. 7, 1978)",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028146/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028146/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028146",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-07",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Brown student daily printed during the storm; photo caption shows masked students and faculty bundled up to fight the blizzard on College Hill the day before.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Repository caption metadata: masked men seen 'yesterday' as Brown bundled up to fight the blizzard."
+  },
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 6 (Feb. 10, 1978): 'Blizzard blitzes Brown' / 'Brutal storm devastates Rhode Island' / 'Snow cripples Univ.'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028151/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028151/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028151",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-10",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence"
+   ],
+   "description": "First post-storm issue. Phil Shenon's front-page story on statewide devastation: stranded cars, looting, deaths, presidential disaster declaration Wednesday morning, Army and Air Force troops and snow machines flown in, Providence emergency. Also Operation Digout student relief effort and photo of President Swearer on skis.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Front page headlines 'Brutal storm devastates Rhode Island' and 'Blizzard blitzes Brown', dated Friday February 10, 1978."
+  },
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 7 (Feb. 12, 1978): 'Snowbound!'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028156/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028156/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028156",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-12",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Coverage of digging out: Rogers Hall shoveled out, Thayer Street a ghost town, Winter Weekend on skis, Garrahy's request for major-disaster status, highway bans still in force, Operation Digout on the state's emergency assistance list.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Captions describe Thayer Street a ghost town after Rhode Island's biggest blizzard in history."
+  },
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 8 (Feb. 13, 1978): 'Blizzardbound workers find beds at Brown'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028161/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028161/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028161",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-13",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence",
+    "Warwick"
+   ],
+   "description": "Reports classes resuming, continued shoveling across Providence, Red Cross shelters for stranded motorists, stranded workers housed at Brown, highway reopening status and T.F. Green Airport reopening in Warwick.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Repository headline metadata and OCR of the PDF show blizzard coverage in this February 1978 issue."
+  },
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 9 (Feb. 14, 1978): 'Stores, businesses open after paralyzing storm'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028166/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028166/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028166",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-14",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Bulldozers clear College Hill; first-person 'Tales of the snowbound' including people sheltered overnight at a Sears store; Herald explains it could not reach its Massachusetts printer during the storm; hockey and basketball schedules disrupted.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Headlines 'Stores, businesses open after paralyzing storm' and 'Sears: Shelter from storm'."
+  },
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 11 (Feb. 16, 1978): 'Blizzard delivers Brown bill totalling more than $13,000'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028176/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028176/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028176",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-16",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Reports Brown's storm costs of over $13,000 and about $2,000 damage blamed on careless public snow removal, including a 140-year-old Aldrich-Dexter field wall crushed by a government bulldozer; 'Brown, R.I. near completion of storm recovery campaign'.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Repository headline metadata and OCR of the PDF show blizzard coverage in this February 1978 issue."
+  },
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 12 (Feb. 17, 1978): 'Brown, state fully recover after blizzard'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028181/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028181/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028181",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-17",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Issue reporting the university and state returning to normal operations after the blizzard.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Repository headline metadata: 'Brown, state fully recover after blizzard'."
+  },
+  {
+   "title": "The Brown Daily Herald, vol. CXII no. 13 (Feb. 20, 1978): 'Post-blizzard profiteering investigated'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028190/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028190/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028190",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-20",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence",
+    "Cranston"
+   ],
+   "description": "Reports investigation of post-blizzard price gouging and President Jimmy Carter's praise for Rhode Islanders' stamina during the blizzard at a news conference at the Cranston Hilton the previous Friday.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Photo caption: Carter commended Rhode Islanders on their stamina during the recent blizzard at Cranston Hilton."
+  },
+  {
+   "title": "The Brown Daily Herald weekly supplement no. 3 (Feb. 20, 1978): 'Blizzard 1978', 'State Wages Inquiry Of Profiteering During Storm', 'Politics Posed Problems For RI Snowplows'",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028191/",
+   "media_url": "https://repository.library.brown.edu/storage/bdr:1028191/PDF/",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:1028191",
+   "creator": "The Brown Daily Herald",
+   "date": "1978-02-20",
+   "media_type": "newspaper",
+   "section": "newspapers",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Feature section on the blizzard with photos by Aliki Barnstone: Thayer Street as pedestrian boardwalk, icy streets, campus rescues; articles on Garrahy's grocery price freeze over profiteering and criticism of Mayor Cianci's snowplow crews.",
+   "contemporary": "contemporary",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Section titled 'Disaster - Blizzard 1978' describing last week's blizzard and the state's federal disaster declaration."
+  },
+  {
+   "title": "Interview with Kevin Cole (Mashapaug Pond oral history)",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:317819/",
+   "media_url": "",
+   "institution": "Brown University Library (Brown Digital Repository), Public Humanities / Mashapaug Pond project",
+   "catalog_id": "bdr:317819",
+   "creator": "Ben Freeman (interviewer); Kevin Cole (interviewee)",
+   "date": "2013-04-22",
+   "media_type": "oral_history",
+   "section": "stories",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Oral history about growing up on Adelaide Avenue in Providence's South Elmwood near Mashapaug Pond; the catalog abstract notes a digression on the Blizzard of '78 and changing Rhode Island winters.",
+   "contemporary": "retrospective",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Catalog abstract states the interview includes a digression on the Blizzard of '78."
+  },
+  {
+   "title": "Interview with Bonnie Buzzell (Rock50 Oral History Collection)",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:697439/",
+   "media_url": "",
+   "institution": "Brown University Library (Brown Digital Repository)",
+   "catalog_id": "bdr:697439",
+   "creator": "Karen Bouchard, Carina Cournoyer (interviewers); Bonnie Buzzell (interviewee)",
+   "date": "2014-02-14",
+   "media_type": "oral_history",
+   "section": "stories",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Library staff member's oral history about Brown's Rockefeller Library; she recalls how frightening it was working alone in the building during the Blizzard of '78.",
+   "contemporary": "retrospective",
+   "access_status": "digitized_available",
+   "rights": "see rights statement on record",
+   "verified": "2026-12-06",
+   "evidence": "Catalog abstract mentions working alone in the building during the Blizzard of '78."
+  },
+  {
+   "title": "Class of 1981 (Pembroke Center Oral History Collection)",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:697558/",
+   "media_url": "",
+   "institution": "Brown University Library, Pembroke Center for Teaching and Research on Women",
+   "catalog_id": "bdr:697558",
+   "creator": "Jane Lancaster (interviewer); Mimi Ellis, Kathryn Streator, Claire Boerschlein-Hare, Suzanne Curley, Virginia McQueen, Alice Wheelwright",
+   "date": "2006-05-26",
+   "media_type": "oral_history",
+   "section": "stories",
+   "towns": [
+    "Providence"
+   ],
+   "description": "25th-reunion group interview of Brown women of the class of 1981, who recall their first experiences on campus including the blizzard of 1978.",
+   "contemporary": "retrospective",
+   "access_status": "digitized_available",
+   "rights": "not stated",
+   "verified": "2026-12-06",
+   "evidence": "Catalog abstract says interviewees mention the blizzard of 1978 among first campus experiences."
+  },
+  {
+   "title": "The Blizzard of '78... Revisited (NWS Taunton presentation)",
+   "url": "https://www.weather.gov/media/box/science/Blizzard_of_1978.pdf",
+   "media_url": "https://www.weather.gov/media/box/science/Blizzard_of_1978.pdf",
+   "institution": "NOAA National Weather Service, Taunton MA",
+   "catalog_id": "",
+   "creator": "NWS Taunton",
+   "date": "",
+   "media_type": "document",
+   "section": "memoriam",
+   "towns": [
+    "Providence",
+    "Woonsocket",
+    "Lincoln",
+    "Cranston"
+   ],
+   "description": "Undated slide deck (covers storms through 2005) reproducing Providence Journal photos (Washington Bridge on Route 195, Route 95 at exits 21-22, Broad Street phone booth by Bob Emerson) and storm statistics: 26 Rhode Island deaths per American Red Cross, 1,950 cars abandoned in greater Providence.",
+   "contemporary": "retrospective",
+   "access_status": "digitized_available",
+   "rights": "photos credited Providence Journal; copyright 1998 Providence Journal Company on one",
+   "verified": "2026-12-06",
+   "evidence": "Slides titled Blizzard of '78 list RI snowfall and 'Total lives claimed... 26 in RI from American Red Cross'."
+  },
+  {
+   "title": "Northeastern United States blizzard of 1978 (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Northeastern_United_States_blizzard_of_1978",
+   "media_url": "",
+   "institution": "Wikipedia",
+   "catalog_id": "",
+   "creator": "Wikipedia contributors",
+   "date": "2026",
+   "media_type": "web_article",
+   "section": "blizzard",
+   "towns": [
+    "Providence",
+    "Lincoln",
+    "Smithfield",
+    "Woonsocket",
+    "North Smithfield"
+   ],
+   "description": "Encyclopedia overview with a Rhode Island section (Garrahy evacuation order, 40-inch totals in northern Providence County, Brown students' relief work), note of people found dead near Providence's central police station, and bibliography citing Providence Journal and other press.",
+   "contemporary": "retrospective",
+   "access_status": "external_source",
+   "rights": "CC BY-SA 4.0",
+   "verified": "2026-12-06",
+   "evidence": "Article section 'Rhode Island' describes the February 1978 storm's impact on the state."
+  },
+  {
+   "title": "J. Joseph Garrahy (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/J._Joseph_Garrahy",
+   "media_url": "",
+   "institution": "Wikipedia",
+   "catalog_id": "",
+   "creator": "Wikipedia contributors",
+   "date": "2026",
+   "media_type": "web_article",
+   "section": "garrahy",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Biography with a 'Blizzard of 1978' section: Garrahy lived in his State House office three days, wore a red-and-black plaid flannel shirt later given to the RI Historical Society (2000); cites Independent and Newport Mercury obituary/feature pieces.",
+   "contemporary": "retrospective",
+   "access_status": "external_source",
+   "rights": "CC BY-SA 4.0",
+   "verified": "2026-12-06",
+   "evidence": "Section heading 'Blizzard of 1978' calls it the defining event of his governorship."
+  },
+  {
+   "title": "Avon Cinema (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Avon_Cinema",
+   "media_url": "",
+   "institution": "Wikipedia",
+   "catalog_id": "",
+   "creator": "Wikipedia contributors",
+   "date": "2026",
+   "media_type": "web_article",
+   "section": "stories",
+   "towns": [
+    "Providence"
+   ],
+   "description": "Article on the Thayer Street theater notes it kept power during the Blizzard of 1978 outage, kept the heat on and let patrons stay the night.",
+   "contemporary": "retrospective",
+   "access_status": "external_source",
+   "rights": "CC BY-SA 4.0",
+   "verified": "2026-12-06",
+   "evidence": "Text: during the Blizzard of 1978 the Avon retained power despite a widespread outage."
+  },
+  {
+   "title": "Leonard Holland (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Leonard_Holland",
+   "media_url": "",
+   "institution": "Wikipedia",
+   "catalog_id": "",
+   "creator": "Wikipedia contributors",
+   "date": "2026",
+   "media_type": "web_article",
+   "section": "guard",
+   "towns": [],
+   "description": "Biography of Rhode Island's Adjutant General, who oversaw more than 3,000 Guardsmen mobilized after the February 1978 blizzard.",
+   "contemporary": "retrospective",
+   "access_status": "external_source",
+   "rights": "CC BY-SA 4.0",
+   "verified": "2026-12-06",
+   "evidence": "Text: In February 1978 Rhode Island was buried in over three feet of snow in the Blizzard of 1978."
+  },
+  {
+   "title": "The blizzard of '78 / Michael J. Tougias (On Cape Publications)",
+   "url": "https://archive.org/details/blizzardof780000toug",
+   "media_url": "",
+   "institution": "Internet Archive (lending library)",
+   "catalog_id": "ISBN 0971954755; LCCN 2010283874; OL8566220M",
+   "creator": "Michael J. Tougias",
+   "date": "2002",
+   "media_type": "book",
+   "section": "newspapers",
+   "towns": [],
+   "description": "127-page illustrated history of the 1978 blizzard across New England (Yarmouth Port, Mass.: On Cape Publications). Controlled digital lending copy; Open Library edition dated Oct. 2002, Archive metadata 2003.",
+   "contemporary": "retrospective",
+   "access_status": "restricted_copyright",
+   "rights": "in copyright; borrow-only",
+   "verified": "2026-12-06",
+   "evidence": "Archive.org metadata: subjects 'Blizzards -- Northeastern States', title The blizzard of '78."
+  },
+  {
+   "title": "Blizzard of '78 / Michael Tougias (Lemur Press reissue)",
+   "url": "https://openlibrary.org/books/OL34170159M",
+   "media_url": "",
+   "institution": "Open Library",
+   "catalog_id": "ISBN 9781636175003; OL34170159M",
+   "creator": "Michael J. Tougias",
+   "date": "2021",
+   "media_type": "book",
+   "section": "newspapers",
+   "towns": [],
+   "description": "2021 Lemur Press edition of Tougias's book on the 1978 blizzard.",
+   "contemporary": "retrospective",
+   "access_status": "cataloged_not_digitized",
+   "rights": "in copyright",
+   "verified": "2026-12-06",
+   "evidence": "Open Library work 'Blizzard Of '78' by Michael J. Tougias, Lemur Press 2021."
+  },
+  {
+   "title": "Storm of the Century: New England's Great Blizzard of 1978",
+   "url": "https://openlibrary.org/books/OL8579305M",
+   "media_url": "",
+   "institution": "Open Library",
+   "catalog_id": "ISBN 0972784500 / 9780972784504; OCLC 52872381",
+   "creator": "Christopher J. Haraden",
+   "date": "2003-02-06",
+   "media_type": "book",
+   "section": "newspapers",
+   "towns": [],
+   "description": "144-page photo history of the 1978 blizzard published by Times Square Books.",
+   "contemporary": "retrospective",
+   "access_status": "cataloged_not_digitized",
+   "rights": "in copyright",
+   "verified": "2026-12-06",
+   "evidence": "Subtitle: New England's Great Blizzard of 1978."
+  },
+  {
+   "title": "Greater Boston's Blizzard of 1978 (Images of America)",
+   "url": "https://archive.org/details/greaterbostonsbl00earl",
+   "media_url": "",
+   "institution": "Internet Archive (lending library)",
+   "catalog_id": "ISBN 0738555193; LCCN 2007929955; OCLC 176900976",
+   "creator": "Alan R. Earls",
+   "date": "2008",
+   "media_type": "book",
+   "section": "newspapers",
+   "towns": [],
+   "description": "Arcadia photo book on the 1978 blizzard in greater Boston; Massachusetts-focused, useful for regional context.",
+   "contemporary": "retrospective",
+   "access_status": "restricted_copyright",
+   "rights": "in copyright; borrow-only",
+   "verified": "2026-12-06",
+   "evidence": "Title names the Blizzard of 1978."
+  },
+  {
+   "title": "Blizzard / John Rocco (Disney-Hyperion picture book)",
+   "url": "https://archive.org/details/blizzard0000rocc",
+   "media_url": "",
+   "institution": "Internet Archive (lending library); Open Library OL26884593M",
+   "catalog_id": "ISBN 9781423178651; LCCN 2014003220",
+   "creator": "John Rocco",
+   "date": "2014",
+   "media_type": "book",
+   "section": "stories",
+   "towns": [],
+   "description": "Children's picture book about a boy who walks to the store for snowed-in neighbors after a massive blizzard, based on the author's childhood; Wikipedia says it draws on his Rhode Island experience of the 1978 blizzard.",
+   "contemporary": "retrospective",
+   "access_status": "restricted_copyright",
+   "rights": "in copyright; borrow-only",
+   "verified": "2026-12-06",
+   "evidence": "Wikipedia's John Rocco article says Blizzard is based on his Rhode Island childhood experience in the 1978 blizzard."
+  },
+  {
+   "title": "Federal response to the Rhode Island blizzard emergency: hearing ... March 7, 1978 (Serial no. 95-H49)",
+   "url": "https://openlibrary.org/books/OL4375167M",
+   "media_url": "",
+   "institution": "Open Library (U.S. Govt. Print. Off. publication)",
+   "catalog_id": "LCCN 78602917; OL4375167M; Serial no. 95-H49",
+   "creator": "U.S. Senate, Committee on Environment and Public Works, Subcommittee on Regional and Community Development",
+   "date": "1978",
+   "media_type": "document",
+   "section": "government",
+   "towns": [],
+   "description": "135-page printed transcript of a Senate subcommittee hearing on the federal response to Rhode Island's blizzard emergency, held March 7, 1978.",
+   "contemporary": "contemporary",
+   "access_status": "cataloged_not_digitized",
+   "rights": "U.S. government work",
+   "verified": "2026-12-06",
+   "evidence": "Title: Federal response to the Rhode Island blizzard emergency, hearing March 7, 1978."
+  },
+  {
+   "title": "Northeast blizzard of '78, February 5-7, 1978: a report to the Administrator",
+   "url": "https://openlibrary.org/books/OL17818617M",
+   "media_url": "",
+   "institution": "Open Library (NOAA publication)",
+   "catalog_id": "LCCN 79601515; OCLC 4482716",
+   "creator": "U.S. National Oceanic and Atmospheric Administration",
+   "date": "1978-09",
+   "media_type": "document",
+   "section": "weather",
+   "towns": [],
+   "description": "61-page NOAA natural disaster survey report on the February 5-7, 1978 blizzard, issued September 1978; a primary source for official death tolls.",
+   "contemporary": "contemporary",
+   "access_status": "cataloged_not_digitized",
+   "rights": "U.S. government work",
+   "verified": "2026-12-06",
+   "evidence": "Title names the Northeast blizzard of '78, February 5-7, 1978."
+  },
+  {
+   "title": "1978 New England Blizzard : CSPAN3 : May 29, 2021 (Christopher Haraden lecture)",
+   "url": "https://archive.org/details/CSPAN3_20210529_175900_1978_New_England_Blizzard",
+   "media_url": "",
+   "institution": "Internet Archive TV News Archive",
+   "catalog_id": "CSPAN3_20210529_175900_1978_New_England_Blizzard",
+   "creator": "C-SPAN3; Hull Community Television; Hull Lifesaving Museum",
+   "date": "2021-05-29",
+   "media_type": "video",
+   "section": "newspapers",
+   "towns": [],
+   "description": "Author Christopher Haraden (Storm of the Century) lectures on the 1978 blizzard's snowfall and deadly flooding; Archive subject tags include Rhode Island.",
+   "contemporary": "retrospective",
+   "access_status": "restricted_copyright",
+   "rights": "not stated (TV News Archive clip access only)",
+   "verified": "2026-12-06",
+   "evidence": "Description: Haraden recounted the blizzard that hit New England in February 1978."
+  }
+ ],
+ "timeline": [
+  {
+   "when": "1978-02-05",
+   "precision": "day",
+   "event": "Brown University students returned to Providence after intersession; second-semester classes began Monday Feb. 6 as the snow started.",
+   "towns": [
+    "Providence"
+   ],
+   "source_title": "Northeastern United States blizzard of 1978 (Wikipedia)",
+   "source_url": "https://en.wikipedia.org/wiki/Northeastern_United_States_blizzard_of_1978",
+   "source_kind": "retrospective"
+  },
+  {
+   "when": "1978-02-06",
+   "precision": "day",
+   "event": "Snow fell mostly from Monday morning Feb. 6 to the evening of Tuesday Feb. 7.",
+   "towns": [],
+   "source_title": "Northeastern United States blizzard of 1978 (Wikipedia)",
+   "source_url": "https://en.wikipedia.org/wiki/Northeastern_United_States_blizzard_of_1978",
+   "source_kind": "retrospective"
+  },
+  {
+   "when": "1978-02-06T11:30",
+   "precision": "approximate",
+   "event": "Gov. J. Joseph Garrahy ordered an emergency evacuation of public buildings shortly before noon; many people lingered and were caught by the storm.",
+   "towns": [
+    "Providence"
+   ],
+   "source_title": "Northeastern United States blizzard of 1978 (Wikipedia)",
+   "source_url": "https://en.wikipedia.org/wiki/Northeastern_United_States_blizzard_of_1978",
+   "source_kind": "retrospective"
+  },
+  {
+   "when": "1978-02-06T10:00",
+   "precision": "approximate",
+   "event": "Start of Providence's record 24-hour snowfall of 27.3 inches (10 a.m. Monday to 10 a.m. Tuesday); storm total 27.6 inches.",
+   "towns": [
+    "Providence"
+   ],
+   "source_title": "The Blizzard of '78... Revisited (NWS Taunton)",
+   "source_url": "https://www.weather.gov/media/box/science/Blizzard_of_1978.pdf",
+   "source_kind": "official"
+  },
+  {
+   "when": "1978-02-07",
+   "precision": "day",
+   "event": "Storm totals: Woonsocket 38.0 inches (official); Lincoln 55 inches (unofficial, deepest listed); about 1,950 cars abandoned on Routes 95, 195 and 146 in greater Providence.",
+   "towns": [
+    "Woonsocket",
+    "Lincoln",
+    "Providence"
+   ],
+   "source_title": "The Blizzard of '78... Revisited (NWS Taunton)",
+   "source_url": "https://www.weather.gov/media/box/science/Blizzard_of_1978.pdf",
+   "source_kind": "official"
+  },
+  {
+   "when": "1978-02-08",
+   "precision": "approximate",
+   "event": "President Carter officially declared Rhode Island a disaster area on Wednesday morning; about 200 Army and 50 Air Force personnel with snow machines were sent to the state.",
+   "towns": [],
+   "source_title": "The Brown Daily Herald, Feb. 10, 1978",
+   "source_url": "https://repository.library.brown.edu/studio/item/bdr:1028151/",
+   "source_kind": "contemporary"
+  },
+  {
+   "when": "1978-02-13",
+   "precision": "day",
+   "event": "Brown Daily Herald reports classes may resume today and T.F. Green Airport in Warwick has reopened, while some highways remain restricted.",
+   "towns": [
+    "Providence",
+    "Warwick"
+   ],
+   "source_title": "The Brown Daily Herald, Feb. 13, 1978",
+   "source_url": "https://repository.library.brown.edu/studio/item/bdr:1028161/",
+   "source_kind": "contemporary"
+  },
+  {
+   "when": "1978-02-17",
+   "precision": "day",
+   "event": "President Carter, at a news conference at the Cranston Hilton, commended Rhode Islanders on their stamina during the blizzard.",
+   "towns": [
+    "Cranston"
+   ],
+   "source_title": "The Brown Daily Herald, Feb. 20, 1978",
+   "source_url": "https://repository.library.brown.edu/studio/item/bdr:1028190/",
+   "source_kind": "contemporary"
+  },
+  {
+   "when": "1978-02",
+   "precision": "day",
+   "event": "Death toll source: NWS Taunton lists 99 storm deaths in New England, 73 in Massachusetts and 26 in Rhode Island, citing the American Red Cross.",
+   "towns": [],
+   "source_title": "The Blizzard of '78... Revisited (NWS Taunton)",
+   "source_url": "https://www.weather.gov/media/box/science/Blizzard_of_1978.pdf",
+   "source_kind": "official"
+  },
+  {
+   "when": "1978-02",
+   "precision": "day",
+   "event": "Death toll source: Wikipedia says the storm killed about 100 overall and that several people were found dead in downtown Providence near the central police station.",
+   "towns": [
+    "Providence"
+   ],
+   "source_title": "Northeastern United States blizzard of 1978 (Wikipedia)",
+   "source_url": "https://en.wikipedia.org/wiki/Northeastern_United_States_blizzard_of_1978",
+   "source_kind": "retrospective"
+  }
+ ],
+ "memoriam": [],
+ "leads": [
+  {
+   "title": "Providence Journal and Evening Bulletin, Feb. 6-28, 1978 (full pages incl. 'Storm Edition')",
+   "holder": "Providence Journal / NewsBank 'Providence Journal Historical Archive' (1829-present, includes Evening Bulletin 1863-1981)",
+   "url": "https://provlib.org/subject-guides/microfilm-projo-research/",
+   "what": "Core contemporary record: daily coverage, death notices and names of storm victims, photos. A 40th-anniversary Journal piece (seen in search snippets only) says the Feb. 7, 1978 Storm Edition was headlined 'R.I. strangled by blizzard' with '10 dead, maybe more; emergency declared'.",
+   "how_to_obtain": "Free remote access with any Rhode Island public library card via AskRI.org / OLIS NewsBank archive; microfilm and article requests via Providence Public Library (401-455-8000, info@provlib.org). PPL's Rhode Island Index card file indexes pre-1984 articles.",
+   "priority": "high"
+  },
+  {
+   "title": "Providence Journal 'Blizzard: The Great Storm of '78' commemorative book",
+   "holder": "Providence Journal Company (bookseller listing seen in search only)",
+   "url": "https://biblio.co.uk/book/blizzard-great-storm-78-reported-pages/d/1298108922",
+   "what": "Trade paperback compiling Journal and Evening Bulletin coverage of the storm; year and ISBN not confirmed (page not openable from this session).",
+   "how_to_obtain": "Check WorldCat / RI library catalogs (OSL, PPL, RIHS library); buy used copy if permitted.",
+   "priority": "high"
+  },
+  {
+   "title": "Faich G, Rose R. 'Blizzard morbidity and mortality: Rhode Island, 1978', Am J Public Health 1979;69(10):1050-1052",
+   "holder": "American Public Health Association / PubMed Central PMC1619171",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1619171",
+   "what": "Epidemiological study citing the RI Medical Examiner; per search snippets it reports 20 storm-period deaths (vs NOAA's 26) and a rise in ischemic heart disease deaths after the storm. Not opened (host blocked).",
+   "how_to_obtain": "Open PMC full text (free) once host is allowed; also Rhode Island Disease Bulletin article by Faich, 'Health impact of the 1978 blizzard'.",
+   "priority": "high"
+  },
+  {
+   "title": "CDC MMWR summary of 1978 blizzard health studies",
+   "holder": "CDC",
+   "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00001214.htm",
+   "what": "Summarizes RI mortality findings and cites Faich's RI Disease Bulletin piece; not opened (host blocked).",
+   "how_to_obtain": "Open the MMWR archive page.",
+   "priority": "medium"
+  },
+  {
+   "title": "usdeadlyevents.com entry: 1978 Feb 5-7 Nor'easter/Blizzard (RI >20 deaths)",
+   "holder": "usdeadlyevents.com (independent compilation)",
+   "url": "https://www.usdeadlyevents.com/1978-feb-5-7-noreaster-blizzard-northeast-esp-ct-nj-ny-ma-73-ri-20-119-129/",
+   "what": "Compilation reconciling RI death counts (Faich/Rose 20 vs NOAA 26) and reportedly naming some individual victims region-wide; not opened (host blocked). Must be checked against 1978 newspapers before any name is used.",
+   "how_to_obtain": "Open page once allowed; verify each name in Providence Journal Feb 1978.",
+   "priority": "high"
+  },
+  {
+   "title": "Rhode Island Medical Examiner / state death records for Feb. 6-12, 1978",
+   "holder": "RI Department of Health, Office of State Medical Examiners; RI State Archives",
+   "url": "",
+   "what": "Authoritative list of storm-attributed deaths (names, causes).",
+   "how_to_obtain": "Written request to RI DOH Vital Records / State Archives; death records over 100 years are public, more recent ones restricted to eligible requesters.",
+   "priority": "high"
+  },
+  {
+   "title": "Quahog.org 'Flogging the Collective Memory: The Blizzard of 1978' reader reminiscences",
+   "holder": "Quahog.org",
+   "url": "https://quahog.org/FactsFolklore/Reminiscences/Blizzard_of_78",
+   "what": "Large collection of named Rhode Islanders' storm memories (1994-2023) with Journal-Bulletin photos; snippet mentions a Peter Gosselin missing Feb. 7 and found Feb. 27 (Wikipedia places Peter Gosselin, 10, in Uxbridge, Mass., so not an RI death).",
+   "how_to_obtain": "Open site once host is allowed; contact stuffie@quahog.org for permissions.",
+   "priority": "high"
+  },
+  {
+   "title": "'The Week Westerly Stood Still: The Blizzard of 1978' and 'Westerly's Worst Blizzard'",
+   "holder": "seewesterly.com (Westerly local history)",
+   "url": "https://seewesterly.com/the-week-westerly-stood-still-the-blizzard-of-1978/",
+   "what": "Westerly-focused account drawing on Westerly Sun coverage; snippets cite Red Cross RI statistics (26 deaths) and a report of 12 RI storm deaths overnight, none in Westerly.",
+   "how_to_obtain": "Open page once allowed; Westerly Sun 1978 microfilm at Westerly Library.",
+   "priority": "medium"
+  },
+  {
+   "title": "Providence College 'The Blizzard of 1978' (excerpts from The Cowl and Providence Sunday Journal)",
+   "holder": "Providence College",
+   "url": "https://news.providence.edu/the-blizzard-of-1978/",
+   "what": "Retrospective with a priest's account as head resident of St. Joseph's Hall; The Cowl 1978 issues digitized on PC Digital Commons.",
+   "how_to_obtain": "Open page; The Cowl archive at digitalcommons.providence.edu.",
+   "priority": "medium"
+  },
+  {
+   "title": "The Good 5 Cent Cigar (URI student newspaper) Feb. 1978 issues",
+   "holder": "University of Rhode Island Libraries, Digital Commons",
+   "url": "https://digitalcommons.uri.edu/cigar/",
+   "what": "Contemporary Kingston campus coverage; collection page opened but item pages blocked by bot check.",
+   "how_to_obtain": "Browse collection in a normal browser or contact URI University Archives.",
+   "priority": "medium"
+  },
+  {
+   "title": "WPRI retrospectives: 'Then and now: Rhode Islanders recreate scenes from Blizzard of '78'; 'Son of former RI governor looks back'; 'Looking back at the infamous Blizzard of '78'; 'Blizzard of 1978, 35 Years Later' (T.J. Del Santo, 2013-02-05)",
+   "holder": "WPRI 12",
+   "url": "https://www.wpri.com/weather/winter-weather/then-and-now-rhode-islanders-recreate-photos-from-blizzard-of-78/",
+   "what": "Anniversary pieces with reader photos and Garrahy family recollections; not opened (host blocked).",
+   "how_to_obtain": "Open pages once host is allowed.",
+   "priority": "medium"
+  },
+  {
+   "title": "WJAR/NBC 10: 'Blizzard of '78 dumped snow, turned The Classic into a refuge in North Providence' (Feb. 6, 2026)",
+   "holder": "WJAR (turnto10.com)",
+   "url": "https://turnto10.com/weather/local-radar-loop/blizzard-of-78-kept-dumping-snow-turning-classic-into-refuge-north-providence-charles-street-police-officers-february-6-2026",
+   "what": "Named personal account of a North Providence business sheltering people and police officers.",
+   "how_to_obtain": "Open page once allowed.",
+   "priority": "medium"
+  },
+  {
+   "title": "Patch RI anniversary reader-call pages (Smithfield 40th anniversary; Tiverton 'where were you'; East Greenwich photo call; Newport 'snowiest day')",
+   "holder": "Patch.com",
+   "url": "https://patch.com/rhode-island/smithfield/40th-anniversary-blizzard-78",
+   "what": "Reader memories and photos from Smithfield, Tiverton, East Greenwich, Newport.",
+   "how_to_obtain": "Open pages once allowed.",
+   "priority": "low"
+  },
+  {
+   "title": "East Greenwich News 'Blizzard of '78: Memories & Reflections, Part 2'",
+   "holder": "East Greenwich News",
+   "url": "https://eastgreenwichnews.com/blizzard-of-78-memories-reflections-part-2/",
+   "what": "Collection of named local recollections (Part 1 presumably exists).",
+   "how_to_obtain": "Open page once allowed.",
+   "priority": "medium"
+  },
+  {
+   "title": "Rhode Island Monthly 'Governor Garrahy's Blizzard of '78 Shirt Lives On'",
+   "holder": "Rhode Island Monthly",
+   "url": "https://www.rimonthly.com/governor-garrahys-blizzard-of-78-shirt/",
+   "what": "Feature on the Garrahy flannel shirt held by RIHS.",
+   "how_to_obtain": "Open page once allowed.",
+   "priority": "low"
+  },
+  {
+   "title": "Providence Journal 'A defining event in R.I. history' (Feb. 7, 2012) and 'Rhode Island tales: Blizzard of '78 memories swirl 40 years later' (2018); syndicated 'Blizzard of '78 remains a touchstone' (Yahoo)",
+   "holder": "Providence Journal",
+   "url": "https://news.yahoo.com/blizzard-78-remains-touchstone-englanders-134115281.html",
+   "what": "Journal anniversary pieces with named accounts and description of the Feb. 7, 1978 Storm Edition delivered by snowmobile.",
+   "how_to_obtain": "providencejournal.com (metered paywall) or NewsBank archive via RI library card.",
+   "priority": "medium"
+  },
+  {
+   "title": "Warwick Beacon, Kent County Daily Times, Pawtucket Times, Woonsocket Call, Newport Daily News, Narragansett Times, Bristol Phoenix, Block Island Times issues Feb. 1978",
+   "holder": "Publishers / local libraries (microfilm)",
+   "url": "",
+   "what": "Local town-level coverage, including local death notices; NWS credits the Warwick Beacon among its sources. None found online in open form.",
+   "how_to_obtain": "Microfilm at local public libraries (e.g., Warwick, Pawtucket, Woonsocket Harris, Newport, Westerly) or RIHS Library; Call & Times back issues via PressReader only for recent years.",
+   "priority": "medium"
+  },
+  {
+   "title": "The Brown Daily Herald, 1978-03-14 'Blizzard battlers' and 1978-02-27 caption on blizzard remnants",
+   "holder": "Brown University Library",
+   "url": "https://repository.library.brown.edu/studio/item/bdr:1028270/",
+   "what": "Later BDH mentions of the blizzard; OCR too garbled to confirm content.",
+   "how_to_obtain": "View PDF in Brown Digital Repository.",
+   "priority": "low"
+  },
+  {
+   "title": "White Apocalypse: New England's Blizzard of '78 (Alan R. Earls, Via Appia Press, 2018, ISBN 9780999796603)",
+   "holder": "Publisher",
+   "url": "",
+   "what": "Book listed in Wikipedia's further reading; not found in Open Library.",
+   "how_to_obtain": "WorldCat / library interlibrary loan.",
+   "priority": "low"
+  }
+ ]
+}

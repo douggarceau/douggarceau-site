@@ -1,0 +1,419 @@
+{
+ "note": "Curation decisions. 'include' entries override automatic rules. scope: 'ri' = documents Rhode Island; 'regional' = the same storm elsewhere in New England (context). contemporary: 'contemporary' = made in 1978; 'retrospective' = later. Anything harvested but not included here or by the automatic rules in build_catalog.py is excluded and listed in data/excluded.json with its reason.",
+ "include": {
+  "ia:BlizzardOf1978": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "contemporary",
+   "towns_note": "Attleboro, Massachusetts, on the Rhode Island line",
+   "media_type": "home_movie"
+  },
+  "ia:33d9cb95-0779-4313-8fcd-a4f25751bb48": {
+   "scope": "regional",
+   "section": "radio",
+   "contemporary": "contemporary",
+   "date": "1978-02"
+  },
+  "ia:2174.01.11": {
+   "scope": "ri",
+   "section": "stories",
+   "contemporary": "contemporary",
+   "towns": [
+    "Providence"
+   ],
+   "verification": "awaiting_verification",
+   "note": "Handwritten 1978 church folder; scan text not yet transcribed."
+  },
+  "ia:CSPAN3_20210529_175900_1978_New_England_Blizzard": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:blizzard-of-78": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:Dukakis_Blizzard_78": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:Remembering_the_Blizzard_of_78": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:tcamtvmav-Olde_Tyme_Taunton_153_-_The_Blizzard_of_78": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:tcamtvmav-Olde_Tyme_Taunton_153": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective",
+   "duplicate_of": "ia:tcamtvmav-Olde_Tyme_Taunton_153_-_The_Blizzard_of_78"
+  },
+  "ia:catvma-Timeline_-_Cape_Ann_-_The_Blizzard_of_78": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:catvma-Timeline_-_Cape_Ann_-_The_Blizzard_of_78_Revised": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:Scituate_Historical_Society_-_Remembering_the_Blizzard_of_78": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:scictvma-45th_Anniversary_of_the_Blizzard_of_78_A_Scituate_Historical_Society_event": {
+   "scope": "regional",
+   "section": "television",
+   "contemporary": "retrospective"
+  },
+  "ia:nstvmav-Blizzard_of_78_with_Harvey_Leonard_The_James_Library": {
+   "scope": "regional",
+   "section": "weather",
+   "contemporary": "retrospective"
+  },
+  "ia:HistSoc2004TheBlizzardOf1978": {
+   "scope": "regional",
+   "section": "weather",
+   "contemporary": "retrospective"
+  },
+  "ia:npatma-Norwood_Library_Remembers_Blizzard_of_78": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective"
+  },
+  "ia:stvma-Reflections_on_the_Blizzard_of_78": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective"
+  },
+  "ia:Bedford_Historical_Society_-_The_Blizzard_of_1978": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective"
+  },
+  "ia:SCTV_Blizzard_of_78_Presentation_w_Mike_Wankum_3-3-15": {
+   "scope": "regional",
+   "section": "weather",
+   "contemporary": "retrospective"
+  },
+  "ia:BlizzardOf1978InterviewForSullivan": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "verification": "awaiting_verification",
+   "note": "Uploader gives no location; interview subject and place to be confirmed."
+  },
+  "ia:ReidSullivanBlizzardOf1978Interview": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "verification": "awaiting_verification",
+   "duplicate_group": "sullivan-interviews"
+  },
+  "ia:BlizzardOf78Rsullivan": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "verification": "awaiting_verification",
+   "duplicate_group": "sullivan-interviews"
+  },
+  "ia:BlizzardOf78Sullivan": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "verification": "awaiting_verification",
+   "duplicate_group": "sullivan-interviews"
+  },
+  "ia:SullivanBlizzardOf1978Interview": {
+   "scope": "regional",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "verification": "awaiting_verification",
+   "duplicate_group": "sullivan-interviews"
+  },
+  "ia:Blizzard_of_1978_and_WARS_Scott_Nacey_KK6IK": {
+   "scope": "regional",
+   "section": "police-fire",
+   "contemporary": "retrospective",
+   "note": "Wellesley Amateur Radio Society newsletter material on emergency communications."
+  },
+  "ia:going-the-distance-to-reopen-boston": {
+   "scope": "regional",
+   "section": "recovery",
+   "contemporary": "retrospective"
+  },
+  "ia:DTIC_ADA473784": {
+   "scope": "regional",
+   "section": "coastal",
+   "contemporary": "retrospective"
+  },
+  "ia:blizzardof780000toug": {
+   "scope": "regional",
+   "section": "blizzard",
+   "contemporary": "retrospective",
+   "media_type": "book",
+   "access": "external_source",
+   "rights": "In copyright; controlled digital lending at Internet Archive"
+  },
+  "ia:greaterbostonsbl00earl": {
+   "scope": "regional",
+   "section": "photos",
+   "contemporary": "retrospective",
+   "media_type": "book",
+   "access": "external_source",
+   "rights": "In copyright; controlled digital lending at Internet Archive"
+  },
+  "ia:greatnewenglands00edit": {
+   "scope": "regional",
+   "section": "blizzard",
+   "contemporary": "retrospective",
+   "media_type": "book",
+   "access": "external_source",
+   "rights": "In copyright; controlled digital lending at Internet Archive"
+  },
+  "ia:Theater-for-Ideas-Cabin-Fever": {
+   "exclude": "Fort Wayne, Indiana: refers to the January 1978 Midwest blizzard"
+  },
+  "ol:/works/OL10844794W": {
+   "scope": "ri",
+   "section": "government",
+   "contemporary": "contemporary",
+   "access": "cataloged_not_digitized",
+   "rights": "U.S. government publication (public domain)",
+   "media_type": "document"
+  },
+  "ol:/works/OL5222301W": {
+   "duplicate_of": "ol:/works/OL10844794W"
+  },
+  "ol:/works/OL6199592W": {
+   "scope": "ri",
+   "section": "weather",
+   "contemporary": "contemporary",
+   "access": "cataloged_not_digitized",
+   "rights": "U.S. government publication (public domain)",
+   "media_type": "document"
+  },
+  "ol:/works/OL6199571W": {
+   "scope": "ri",
+   "section": "weather",
+   "contemporary": "contemporary",
+   "access": "cataloged_not_digitized",
+   "rights": "U.S. government publication (public domain)",
+   "media_type": "document",
+   "note": "Possibly a second edition/record of the NOAA Natural Disaster Survey Report; kept separate until compared."
+  },
+  "ol:/works/OL37534041W": {
+   "scope": "regional",
+   "section": "coastal",
+   "contemporary": "contemporary",
+   "access": "cataloged_not_digitized",
+   "rights": "U.S. government publication (public domain)",
+   "media_type": "document"
+  },
+  "ol:/works/OL10732146W": {
+   "scope": "regional",
+   "section": "economy",
+   "contemporary": "retrospective",
+   "access": "cataloged_not_digitized",
+   "rights": "U.S. government publication (public domain)",
+   "media_type": "document"
+  },
+  "ol:/works/OL42101473W": {
+   "scope": "regional",
+   "section": "recovery",
+   "contemporary": "retrospective",
+   "access": "cataloged_not_digitized",
+   "media_type": "book"
+  },
+  "ol:/works/OL42150644W": {
+   "scope": "regional",
+   "section": "recovery",
+   "contemporary": "contemporary",
+   "access": "cataloged_not_digitized",
+   "media_type": "document"
+  },
+  "ol:/works/OL8837411W": {
+   "scope": "regional",
+   "section": "blizzard",
+   "contemporary": "retrospective",
+   "media_type": "book",
+   "access": "restricted_copyright"
+  },
+  "ol:/works/OL8816259W": {
+   "duplicate_of": "ia:blizzardof780000toug"
+  },
+  "ol:/works/OL25478282W": {
+   "scope": "regional",
+   "section": "blizzard",
+   "contemporary": "retrospective",
+   "media_type": "book",
+   "access": "restricted_copyright",
+   "note": "Later edition of Tougias, The Blizzard of '78"
+  },
+  "ol:/works/OL5744211W": {
+   "duplicate_of": "ia:greaterbostonsbl00earl"
+  },
+  "ol:/works/OL29694163W": {
+   "scope": "regional",
+   "section": "photos",
+   "contemporary": "retrospective",
+   "media_type": "book",
+   "access": "restricted_copyright"
+  },
+  "ol:/works/OL29696032W": {
+   "scope": "regional",
+   "section": "blizzard",
+   "contemporary": "retrospective",
+   "media_type": "book",
+   "access": "restricted_copyright",
+   "verification": "awaiting_verification",
+   "note": "Subject of book not yet confirmed (could be the January 1978 Midwest storm)."
+  },
+  "bdr:317819": {
+   "scope": "ri",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "towns": [
+    "Providence"
+   ],
+   "media_type": "oral_history"
+  },
+  "bdr:317821": {
+   "scope": "ri",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "towns": [
+    "Providence"
+   ],
+   "media_type": "oral_history",
+   "note": "Second file of the same interview (transcript/audio)."
+  },
+  "bdr:697439": {
+   "scope": "ri",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "towns": [
+    "Providence"
+   ],
+   "media_type": "oral_history"
+  },
+  "bdr:697558": {
+   "scope": "ri",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "towns": [
+    "Providence"
+   ],
+   "media_type": "oral_history"
+  },
+  "bdr:712984": {
+   "scope": "ri",
+   "section": "stories",
+   "contemporary": "retrospective",
+   "towns": [
+    "Providence"
+   ],
+   "media_type": "oral_history"
+  },
+  "commons:File:WEANie Wagon.png": {
+   "scope": "ri",
+   "section": "radio",
+   "contemporary": "retrospective",
+   "towns": [
+    "Providence"
+   ],
+   "note": "A 1983 photograph of the Jeep the Providence Journal-Bulletin bought during the blizzard for WEAN radio news; related to the storm's coverage, not taken during it."
+  },
+  "commons:File:Motif -1 in Rockport MA.jpg": {
+   "exclude": "Modern photograph of the rebuilt Motif No. 1 shack, not a record of the 1978 storm."
+  },
+  "commons:File:Rockport, Massachusetts.jpg": {
+   "exclude": "Modern photograph of the rebuilt Motif No. 1 shack, not a record of the 1978 storm."
+  },
+  "commons:File:MITBlizzard78.jpg": {
+   "scope": "regional",
+   "section": "photos",
+   "contemporary": "contemporary",
+   "date": "1978-02",
+   "note": "Commons metadata gives 1978-08-31; the uploader's description says the photograph shows the Blizzard of '78 at MIT, so it is dated February 1978."
+  }
+ },
+ "brown_daily_herald_articles": {
+  "bdr:1028151": [
+   "Blizzard blitzes Brown",
+   "Brutal storm devastates Rhode Island",
+   "Snow cripples Univ.",
+   "Photo: President Howard Swearer on skis with grounds superintendent Frank Dorsey"
+  ],
+  "bdr:1028156": [
+   "Photo: Digging out Rogers Hall",
+   "Snow, skis highlight U. Winter Weekend",
+   "Snowbound!",
+   "Photo: Thayer Street a ghost town after the blizzard"
+  ],
+  "bdr:1028161": [
+   "Blizzardbound workers find beds at Brown"
+  ],
+  "bdr:1028166": [
+   "Stores, businesses open after paralyzing storm",
+   "Sears: Shelter from storm",
+   "Blizzard gives administration time to relax",
+   "Snow forces unique measures on hockey, basketball, facilities"
+  ],
+  "bdr:1028176": [
+   "Blizzard delivers Brown bill totalling more than $13,000",
+   "Photo: Aldrich-Dexter field wall crushed during public snow removal",
+   "Brown, R.I. near completion of storm recovery campaign"
+  ],
+  "bdr:1028181": [
+   "Brown, state fully recover after blizzard"
+  ],
+  "bdr:1028191": [
+   "Disaster: The Blizzard: What Really Happened?",
+   "Blizzard 1978",
+   "State Wages Inquiry Of Profiteering During Storm",
+   "Politics Posed Problems For RI Snowplows"
+  ],
+  "bdr:1028190": [
+   "Post-blizzard profiteering investigated"
+  ],
+  "bdr:1028207": [
+   "Opinions: Reflections on the blizzard of 1978"
+  ],
+  "bdr:1028270": [
+   "Blizzard battlers"
+  ],
+  "bdr:1028146": [
+   "Photo: Brown bundles up to fight the blizzard (storm-day caption)"
+  ],
+  "bdr:1028458": [
+   "Winter ice and snow damage costs Brown more than $17G"
+  ],
+  "bdr:1028533": [
+   "Photo: The blizzard that shut down Brown and Rhode Island for nearly a week (year-in-review caption)"
+  ]
+ },
+ "brown_article_sections": {
+  "Brutal storm devastates Rhode Island": "blizzard",
+  "Stores, businesses open after paralyzing storm": "economy",
+  "Blizzard delivers Brown bill totalling more than $13,000": "economy",
+  "Brown, R.I. near completion of storm recovery campaign": "recovery",
+  "Brown, state fully recover after blizzard": "recovery",
+  "State Wages Inquiry Of Profiteering During Storm": "government",
+  "Post-blizzard profiteering investigated": "government",
+  "Politics Posed Problems For RI Snowplows": "government",
+  "Blizzardbound workers find beds at Brown": "stories",
+  "Sears: Shelter from storm": "stories",
+  "Opinions: Reflections on the blizzard of 1978": "stories",
+  "Winter ice and snow damage costs Brown more than $17G": "economy"
+ }
+}
