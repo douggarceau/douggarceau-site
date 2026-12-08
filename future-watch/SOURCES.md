@@ -258,3 +258,4 @@ Check these routes against the current scheduler and publisher. A route listed h
 
 ## Implementation handoff
 
+Reuse the homepage and existing research, Anthropic, OpenAI and China pages. Present the requested neutral **Anthropic and OpenAI** entry and preserve useful existing subpages. Inventory the actual publisher configuration before adding jobs. Map each verified endpoint to its existing or missing desk, prefer primary evidence, and deduplicate by canonical URL and event. Populate five original stories per edition, keep separate Deep Research, and preserve article Print, Save as PDF and Share requirements. Use factual Island News Media branding. Measure coverage by functioning source checks and supported stories, with explicit stale and failed states. Keep candidate links out of claims about active coverage.
