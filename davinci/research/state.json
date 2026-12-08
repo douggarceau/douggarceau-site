@@ -283,9 +283,9 @@
    "id": "Q-031",
    "category": "Knowledge encoded in symbols and artwork",
    "priority": 8,
-   "status": "queued",
+   "status": "partly answered",
    "question": "On objects the lab has not yet seen, is the middle of two-sided flanking compositions still a tree or deity in western Asia and a royal name or sign in Egypt?",
-   "why": "INV-009 session 2 found this contrast on 19 unique designs, but the prediction was written after the titles had been read; only unseen objects can confirm it.",
+   "why": "INV-009 session 2 found this contrast on 19 unique designs, but the prediction was written after the titles had been read; only unseen objects can confirm it. Cycle 13: 10 unseen designs; exclusions held but the overall test was underpowered (4 Egyptian designs).",
    "first_test": "Fix the prediction and centre classes in advance; code flanking compositions from Met records outside data/bulk.json or another museum's open-access collection; count unique designs; permutation test."
   },
   {
@@ -296,6 +296,15 @@
    "question": "Do any Symbol Research results change once the roughly 2,500 library records without cached Met details (mostly Egyptian) are filled in?",
    "why": "The missing department data nearly removed Egypt from the session 2 test; the gap biases any comparison by region.",
    "first_test": "Re-run scripts/cache_objects.py in a session whose shell can reach the Met API, then re-run symbol_object_patterns.py and flanking_centers.py."
+  },
+  {
+   "id": "Q-033",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 8,
+   "status": "queued",
+   "question": "Are trees and royal names more likely to sit in the middle of a two-sided composition than their general frequency on each region's seals would predict?",
+   "why": "INV-009 cycle 13: trees stay West Asian and royal names Egyptian as flanked centres, but that may only reflect each region's favourite seal subjects; only a base-rate comparison shows whether flanking itself carries a regional rule.",
+   "first_test": "From the library seal coding, compute each region's share of objects showing a tree or a royal name anywhere, and compare with their share among flanked centres (permutation or exact binomial test)."
   }
  ],
  "investigations": [
@@ -1334,7 +1343,7 @@
    "id": "INV-009",
    "division": "Symbol Research",
    "opened": "2026-12-06",
-   "updated": "2026-12-07",
+   "updated": "2026-12-08",
    "status": "Under investigation",
    "title": "Do any combinations of motifs on ancient seals recur more often than chance in ways scholars have not already described?",
    "why": "This is the lab's first open-ended search for unknown patterns rather than a test of a popular claim. Seals carry small, standardised images made in huge numbers across 3,000 years of West Asian and Mediterranean history, so a regular combination of motifs that cuts across cultures could reveal a shared convention nobody has catalogued. Museum descriptions of individual seals are rarely compared in bulk, so such patterns could be overlooked.",
@@ -1410,12 +1419,92 @@
      "pages": "object record 323993",
      "url": "https://metmuseum.org/art/collection/search/323993",
      "verified": "2026-12-07 (opened this session via stored copy; design confirmed)"
+    },
+    {
+     "description": "Held-out object (not in the library snapshot): scarab with the throne name Maatkare in a cartouche flanked by two falcons, one offering an ankh. Centre = royal name, as predicted for Egypt.",
+     "source": "Egyptian scarab, New Kingdom, Dynasty 18, ca. 1473-1458 BCE (object), glazed steatite, accession 27.3.228",
+     "edition": "Metropolitan Museum of Art collection record",
+     "pages": "object record 559820",
+     "url": "https://www.metmuseum.org/art/collection/search/559820",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: faience scaraboid with the face of Hathor flanked by uraei. Centre = deity.",
+     "source": "Egyptian scaraboid, New Kingdom, Dynasty 18, ca. 1550-1300 BCE (object), accession 10.130.762",
+     "edition": "Metropolitan Museum of Art collection record",
+     "pages": "object record 560720",
+     "url": "https://www.metmuseum.org/art/collection/search/560720",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: two addorsed cobras wearing the crowns of Upper and Lower Egypt with the hieroglyph for praise between them. Centre = a sign (not ankh, not royal name).",
+     "source": "Egyptian scarab, Third Intermediate or Late Period, ca. 1080-525 BCE (object), accession 04.2.257",
+     "edition": "Metropolitan Museum of Art collection record",
+     "pages": "object record 553373",
+     "url": "https://www.metmuseum.org/art/collection/search/553373",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: horned animal (gazelle or ibex) with uraei in front of it and above its back; excavated at Lisht North; period of Canaanite-style scarabs. Centre = animal (coded as flanking, a judgement call that makes the test harder to pass).",
+     "source": "Scarab, Second Intermediate Period, ca. 1640-1500 BCE (object), accession 22.1.329",
+     "edition": "Metropolitan Museum of Art collection record",
+     "pages": "object record 545223",
+     "url": "https://www.metmuseum.org/art/collection/search/545223",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: two men face each other holding a stylized tree; griffins above reclining horned animals. Centre = tree, as predicted for West Asia.",
+     "source": "Cylinder seal, Mitanni (object), accession 42.992",
+     "edition": "Walters Art Museum collection record",
+     "pages": "object 42.992",
+     "url": "https://art.thewalters.org/detail/9720",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: two winged deities flank a stylized tree with a sun disc; the museum notes the authenticity has been questioned. Centre = tree.",
+     "source": "Cylinder seal, Neo-Assyrian or Neo-Babylonian (?), first half of the 1st millennium BCE (object), accession 42.694",
+     "edition": "Walters Art Museum collection record",
+     "pages": "object 42.694",
+     "url": "https://art.thewalters.org/object/42.694/",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: two kingly figures in Persian dress flank a sacred tree with a winged disc above. Centre = tree.",
+     "source": "Cylinder seal, Achaemenid, ca. 521-330 BCE (object), accession 42.777",
+     "edition": "Walters Art Museum collection record",
+     "pages": "object 42.777",
+     "url": "https://art.thewalters.org/object/42.777/",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: crossed lions back to back with an inverted crescent between them, each facing a rearing horned animal (a contest scene). Centre coded as 'other sign or emblem'.",
+     "source": "Cylinder seal, Old Babylonian or Old Assyrian, ca. 2000-1750 BCE (object), accession 42.583",
+     "edition": "Walters Art Museum collection record",
+     "pages": "object 42.583",
+     "url": "https://art.thewalters.org/object/42.583/",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: a lion and a griffin on their hind legs attack a horned animal between them (contest scene). Centre coded as 'animal'.",
+     "source": "Cylinder seal, Old Babylonian/Isin-Larsa, 20th-17th century BCE (object), accession 42.582",
+     "edition": "Walters Art Museum collection record",
+     "pages": "object 42.582",
+     "url": "https://art.thewalters.org/object/42.582/",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
+    },
+    {
+     "description": "Held-out object: figures flanking an offering table (title only; no further description). Centre coded as 'other sign or emblem'.",
+     "source": "Cylinder seal, Neo-Assyrian, late 8th-7th century BCE (object), marble, accession 73.31.6",
+     "edition": "Brooklyn Museum collection record",
+     "pages": "object 99452",
+     "url": "https://www.brooklynmuseum.org/objects/99452",
+     "verified": "2026-12-08 (opened this session; design and centre confirmed on the museum page)"
     }
    ],
-   "interpretation": "Confidence moderate. Of 23 motif pairings that looked unusual in the discovery seals, only two came back on the held-out seals: a worshiper or suppliant with a deity, and a hero in combat with animals. Both are the best-known seal themes of ancient Mesopotamia (the presentation scene and the contest scene), so the search found real structure but nothing new. The other 21 were noise from a small sample. Strongest alternative: the Met's short titles use set phrases for these scenes, so part of the regularity may come from how curators write titles rather than from the seals; reading the images themselves would settle this. Session 2 (2026-12-07): the prediction fixed before scoring, that motif pairings found above chance on West Asian seals and amulets would also be above chance on Egyptian ones, failed. Of 17 West Asian pairings (q < 0.10, 80 objects, known scene types removed) only one occurred on 2 or more Egyptian objects; it passed the threshold (2 objects vs 0.41 expected, q 0.048), but on inspection it is an artifact: on the two Egyptian design amulets 'over' links the ankh and the lion, and the 'cow' is on the back, so the pairing does not describe the same thing as in West Asia. Looking at the one arrangement both regions do use, two figures flanking a centre, a narrower pattern appeared: the frame is shared but the centre is not. West Asian centres are trees (6 objects) or deities (4); Egyptian centres are a king's name (12, many from one Hatshepsut deposit) or the ankh life sign (4); only the sun disc and a pillar or standard occur in both (davinci/scripts/flanking_centers.py: chi-square permutation p = 0.00005 on 32 objects, p = 0.013 on 19 unique designs). Moderate confidence that, in this sample, each region put its own emblem of life or power in the middle of a borrowed or generic two-sided frame. Where the centres coincide, the West Asian objects are themselves Egyptianizing (a Mitanni bull-men-and-sun-disc seal, a Levantine 'Osiris flanked by deities' scarab), which points to borrowing, not an independent shared meaning. Strongest alternatives: (1) bilateral flanking is a generic design solution expected everywhere, so only the centre-filling, not the frame, is informative; (2) the sample is small, mostly from Met titles (curators' wording), and the Egyptian side is dominated by one royal deposit; (3) art historians have long described antithetic groups, so the contrast may be well known even if no quantified statement of it was found. Earlier session-1 findings stand unchanged.",
-   "prior_work": "Both confirmed patterns are standard categories in seal studies. The Johns Hopkins Archaeological Museum describes 'presentation before a god' and 'contest scene' seals (https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/presentation-before-a-god ; https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/assyro-babylonian-contest-scene). Statistical analysis of motif composition on seals is also published: A. Di Ludovico and S. Camiz, 'A quantitative approach to Ur III Mesopotamian figurative languages', Archeologia e Calcolatori 25 (2014) 7-32, correspondence analysis of 354 Ur III presentation scenes (https://www.archcalc.cnr.it/indice/PDF25/01_Camiz_Di_Ludovico.pdf), and M. Kelly-Buccellati's 1977 quantitative analysis of seal iconography (https://urkesh.org/attach/mKB_1977_Quantitative_Analysis.pdf). Searches run: 'cylinder seal presentation scene worshiper led to seated deity contest scene hero animals'; 'quantitative statistical analysis motif co-occurrence Mesopotamian cylinder seals iconography database'. Session 2 searches: 'antithetic heraldic composition flanking central element tree Near Eastern seals Egyptian scarabs royal name flanked uraei comparison'; 'First Intermediate Period button seals design amulets antithetic falcons ankh Near Eastern influence Ward Wiese'; '\"antithetical\" composition sacred tree heraldic animals Mesopotamian seals origin \"antithetic group\" Frankfort'. Found: A. Evans, The Palace of Minos (1930), a section headed 'Growing vogue of antithetic groups' (https://digi.ub.uni-heidelberg.de/diglit/evans1930/0568; page refused by the library's access control, so not read); a BSOAS article 'Trees, snakes and gods in ancient Syria and Anatolia' (https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/trees-snakes-and-gods-in-ancient-syria-and-anatolia1/8402E242F2A0281BB46227D9DEC655D6; not opened); C. Otto's glyptic comparison paper (https://www.vorderas-archaeologie.uni-muenchen.de/personen/professoren/otto/publikationen/ii-80_otto_2019c-glyptic_comp.pdf; not opened); a popular blog by D. Vasiloudis (2025) that traces confronted animals from Mesopotamia to Egypt, the Aegean and beyond and says the centre's meaning varied by culture, without any count (https://www.thearchaeologist.org/blog/the-global-motif-of-confronted-animals-diffusion-or-independent-development; popular, read). No study was found that counts what fills the centre of flanking compositions by region; the qualitative idea is likely familiar to specialists, so novelty is doubtful.",
-   "next": "Test the centre contrast on held-out objects the lab has not looked at: fix the prediction first (Egyptian flanking centres will be royal names, signs such as the ankh or djed, or deity emblems, never a tree; West Asian centres will be trees, deities or standards, and any shared centre will occur on an Egyptianizing object), then code flanking compositions from another open-access collection or from Met records outside the library snapshot, counting unique designs only. Also try to read the Evans 1930 and BSOAS discussions of antithetic groups to settle novelty. Coding from photographs (Q-029) remains blocked because the image host needs a permission this unattended run cannot get.",
-   "plain": "The lab is searching ancient seals and amulets for picture patterns nobody has noticed. Last time it found only two famous scene types. This time it checked whether picture pairings common on seals from Iraq, Iran and Syria also show up on Egyptian seals and charms; they mostly did not, and the one that seemed to was a quirk of how the museum worded its titles. But one shared design, two creatures facing each other on either side of something, turned out to have a different thing in the middle in each region: a sacred tree or a god in western Asia, and a king's name or the Egyptian sign for 'life' in Egypt. That looks like each culture putting its own most important symbol in a common frame, but it still has to be checked on objects the lab has not yet seen.",
+   "interpretation": "Confidence moderate. Of 23 motif pairings that looked unusual in the discovery seals, only two came back on the held-out seals: a worshiper or suppliant with a deity, and a hero in combat with animals. Both are the best-known seal themes of ancient Mesopotamia (the presentation scene and the contest scene), so the search found real structure but nothing new. The other 21 were noise from a small sample. Strongest alternative: the Met's short titles use set phrases for these scenes, so part of the regularity may come from how curators write titles rather than from the seals; reading the images themselves would settle this. Session 2 (2026-12-07): the prediction fixed before scoring, that motif pairings found above chance on West Asian seals and amulets would also be above chance on Egyptian ones, failed. Of 17 West Asian pairings (q < 0.10, 80 objects, known scene types removed) only one occurred on 2 or more Egyptian objects; it passed the threshold (2 objects vs 0.41 expected, q 0.048), but on inspection it is an artifact: on the two Egyptian design amulets 'over' links the ankh and the lion, and the 'cow' is on the back, so the pairing does not describe the same thing as in West Asia. Looking at the one arrangement both regions do use, two figures flanking a centre, a narrower pattern appeared: the frame is shared but the centre is not. West Asian centres are trees (6 objects) or deities (4); Egyptian centres are a king's name (12, many from one Hatshepsut deposit) or the ankh life sign (4); only the sun disc and a pillar or standard occur in both (davinci/scripts/flanking_centers.py: chi-square permutation p = 0.00005 on 32 objects, p = 0.013 on 19 unique designs). Moderate confidence that, in this sample, each region put its own emblem of life or power in the middle of a borrowed or generic two-sided frame. Where the centres coincide, the West Asian objects are themselves Egyptianizing (a Mitanni bull-men-and-sun-disc seal, a Levantine 'Osiris flanked by deities' scarab), which points to borrowing, not an independent shared meaning. Strongest alternatives: (1) bilateral flanking is a generic design solution expected everywhere, so only the centre-filling, not the frame, is informative; (2) the sample is small, mostly from Met titles (curators' wording), and the Egyptian side is dominated by one royal deposit; (3) art historians have long described antithetic groups, so the contrast may be well known even if no quantified statement of it was found. Earlier session-1 findings stand unchanged. Session 3 (2026-12-08, cycle 13): the held-out test (Q-031) was run with the prediction filed first (data/flanking_heldout_prereg.json). Ten unseen designs were found on museum pages outside the library (4 Egyptian from the Met, 6 West Asian from the Walters and Brooklyn museums). The two exclusion predictions held: no Egyptian design had a tree in the centre and no West Asian design had a royal name (trees were 3 of 6 West Asian centres; the one royal name was Egyptian). But the overall test failed to reach significance and was underpowered (4 Egyptian designs, fewer than the 6 required; chi-square permutation p = 0.36), the chance of both exclusions holding by luck alone is about 1 in 10 (p = 0.095, exact), and P4 failed: the centres shared by both regions this time (an animal; a sign such as a crescent, offering table or praise sign) were not on Egyptianizing West Asian objects but came from contest scenes and an offering scene. Three further flanking designs in the library that the cycle-12 title filter had missed ('between lions', 'between uraei') add a deity centre to both regions (p = 0.56 with them). Revised reading, confidence low to moderate: the narrow pattern 'trees in the middle only in western Asia, royal names in the middle only in Egypt' has now held on 29 unique designs with no exception, but the broader claim that the whole centre pool differs by region is not confirmed on unseen objects; deities, animals and miscellaneous emblems fill the middle in both regions. Strongest alternative: the tree and the cartouche are simply each region's most frequent seal subjects overall, so they would turn up in any composition, flanked or not; the test has not yet compared flanked centres with each region's general motif frequencies.",
+   "prior_work": "Both confirmed patterns are standard categories in seal studies. The Johns Hopkins Archaeological Museum describes 'presentation before a god' and 'contest scene' seals (https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/presentation-before-a-god ; https://archaeologicalmuseum.jhu.edu/staff-projects/ancient-cylinder-seals/assyro-babylonian-contest-scene). Statistical analysis of motif composition on seals is also published: A. Di Ludovico and S. Camiz, 'A quantitative approach to Ur III Mesopotamian figurative languages', Archeologia e Calcolatori 25 (2014) 7-32, correspondence analysis of 354 Ur III presentation scenes (https://www.archcalc.cnr.it/indice/PDF25/01_Camiz_Di_Ludovico.pdf), and M. Kelly-Buccellati's 1977 quantitative analysis of seal iconography (https://urkesh.org/attach/mKB_1977_Quantitative_Analysis.pdf). Searches run: 'cylinder seal presentation scene worshiper led to seated deity contest scene hero animals'; 'quantitative statistical analysis motif co-occurrence Mesopotamian cylinder seals iconography database'. Session 2 searches: 'antithetic heraldic composition flanking central element tree Near Eastern seals Egyptian scarabs royal name flanked uraei comparison'; 'First Intermediate Period button seals design amulets antithetic falcons ankh Near Eastern influence Ward Wiese'; '\"antithetical\" composition sacred tree heraldic animals Mesopotamian seals origin \"antithetic group\" Frankfort'. Found: A. Evans, The Palace of Minos (1930), a section headed 'Growing vogue of antithetic groups' (https://digi.ub.uni-heidelberg.de/diglit/evans1930/0568; page refused by the library's access control, so not read); a BSOAS article 'Trees, snakes and gods in ancient Syria and Anatolia' (https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/trees-snakes-and-gods-in-ancient-syria-and-anatolia1/8402E242F2A0281BB46227D9DEC655D6; not opened); C. Otto's glyptic comparison paper (https://www.vorderas-archaeologie.uni-muenchen.de/personen/professoren/otto/publikationen/ii-80_otto_2019c-glyptic_comp.pdf; not opened); a popular blog by D. Vasiloudis (2025) that traces confronted animals from Mesopotamia to Egypt, the Aegean and beyond and says the centre's meaning varied by culture, without any count (https://www.thearchaeologist.org/blog/the-global-motif-of-confronted-animals-diffusion-or-independent-development; popular, read). No study was found that counts what fills the centre of flanking compositions by region; the qualitative idea is likely familiar to specialists, so novelty is doubtful. Cycle 13 searches: 'Middle Bronze Age Canaanite scarabs tree flanked by uraei branch Keel scarab design classes'; 'antithetic OR heraldic composition central element sacred tree Mesopotamia versus cartouche Egypt comparison iconography study'. Read: the introduction (pp. 1-9) of M.-A. Atac, Art and Immortality in the Ancient Near East, Cambridge University Press (https://assets.cambridge.org/97811071/54957/excerpt/9781107154957_excerpt.pdf): heraldic animal-and-plant compositions and sacred trees are treated as formulaic Near Eastern elements, with no comparison of flanked centres in Egypt. Found but not read: Austrian Academy scarab studies (https://austriaca.at) and an ISAW newsletter on an emblem of universal kingship (https://isaw.nyu.edu/publications/newsletters/023/expansionist-politics). Still no counted comparison found.",
+   "next": "Test the strongest alternative: compare how often trees and royal names appear as flanked centres with how often they appear anywhere on each region's seals (library base rates from seal_motif_patterns.json and symbol_object_patterns.json), to see whether flanking adds anything beyond each region's favourite subjects. Grow the held-out Egyptian sample to at least 6 unique designs (more Met records outside the snapshot, Walters scarab pages 2-6) before re-running P1. Fix the coding rule for addorsed pairs and contest scenes in advance, since this session's judgement calls decided the shared classes.",
+   "plain": "The lab is hunting for picture patterns on ancient seals and charms that nobody has noticed. Last time it saw that in designs with two creatures facing a middle object, western Asian seals put a sacred tree or a god in the middle, while Egyptian ones put a king's name or the 'life' sign there. Tonight it wrote down its prediction first and then looked at ten seals it had never seen, from three museums. As predicted, no Egyptian piece had a tree in the middle and no western Asian piece had a king's name, but the sample was too small to be convincing, and both regions also put gods, animals and other signs in the middle. So the idea is narrower and less certain than it looked, and the next step is to check whether trees and king's names are simply each region's favourite subjects anywhere on a seal.",
    "hypotheses": [
     {
      "id": "H-032",
@@ -1449,8 +1538,15 @@
      "id": "H-036",
      "statement": "Where both regions use the two-sided flanking frame, the centre is drawn from region-specific emblems rather than a shared pool.",
      "test": "All 32 flanking/antithetic objects in the library coded by centre (table in davinci/scripts/flanking_centers.py); chi-square permutation test of region vs centre class, 20,000 relabellings, on all objects and on unique designs. Prediction written after the titles had been seen, so this is not a held-out test.",
-     "result": "All objects: chi-square 27.94, p = 0.00005. Unique designs (n = 19): chi-square 14.37, p = 0.013. Tree/plant only in West Asia (5 unique designs), royal name/king only in Egypt (3), ankh only in Egypt (1); shared: sun disc and pillar/standard (1 each per region), and the West Asian sun-disc seal is Egyptianizing.",
-     "status": "supported, provisional (not yet held-out)"
+     "result": "All objects: chi-square 27.94, p = 0.00005. Unique designs (n = 19): chi-square 14.37, p = 0.013. Tree/plant only in West Asia (5 unique designs), royal name/king only in Egypt (3), ankh only in Egypt (1); shared: sun disc and pillar/standard (1 each per region), and the West Asian sun-disc seal is Egyptianizing. Held-out (cycle 13): see H-037.",
+     "status": "partly supported on held-out data (exclusions held; overall difference not confirmed)"
+    },
+    {
+     "id": "H-037",
+     "statement": "Pre-registered (data/flanking_heldout_prereg.json): on unseen objects, P1 centre class differs by region (p < 0.05, at least 6 unique designs per region); P2 no Egyptian tree centre; P3 no West Asian royal-name centre; P4 shared classes occur on Egyptianizing West Asian objects.",
+     "test": "10 unseen designs from Met records outside the library, the Walters and Brooklyn museums (davinci/scripts/flanking_heldout.py, data/flanking_heldout.json; 20,000 relabellings, seed 20261208; exact joint chance of P2+P3).",
+     "result": "P1 underpowered (Egypt 4, West Asia 6; p = 0.359) and not passed; P2 held; P3 held; joint chance of P2 and P3 by luck p = 0.095; P4 failed (shared classes 'animal' and 'other sign or emblem' came from contest and offering scenes, not Egyptianizing objects). Secondary library check (3 designs missed by the cycle-12 filter): deity centres in both regions; with them p = 0.56, joint exclusion chance 0.098.",
+     "status": "mixed: P2 and P3 held, P1 not passed, P4 rejected"
     }
    ],
    "evidence": [
@@ -1486,27 +1582,47 @@
      "source": "D. Vasiloudis, The Archaeologist blog, 2025",
      "url": "https://www.thearchaeologist.org/blog/the-global-motif-of-confronted-animals-diffusion-or-independent-development",
      "kind": "popular"
+    },
+    {
+     "claim": "Held-out test of flanking centres (pre-registered)",
+     "source": "davinci/scripts/flanking_heldout.py",
+     "url": "data/flanking_heldout.json",
+     "kind": "computation"
+    },
+    {
+     "claim": "Pre-registration of predictions P1-P4 and amendment 1",
+     "source": "davinci/data/flanking_heldout_prereg.json",
+     "url": "data/flanking_heldout_prereg.json",
+     "kind": "computation"
+    },
+    {
+     "source": "M.-A. Atac, Art and Immortality in the Ancient Near East, Cambridge University Press, introduction pp. 1-9",
+     "kind": "peer-reviewed",
+     "url": "https://assets.cambridge.org/97811071/54957/excerpt/9781107154957_excerpt.pdf"
     }
    ],
    "missing_evidence": [
     "Seal photographs themselves (Met image servers could not be reached from this session; motifs were coded from Met titles)",
     "A larger sample: 132 described seals, mostly West Asian and Cypriot; 39 have no culture attribution",
     "Seals from regions outside the Near East and Mediterranean",
-    "Held-out flanking compositions from objects outside the library snapshot or from another museum",
     "About 2,500 library records (mostly Egyptian) have no cached Met details in data/objects.json; cache_objects.py could not be rerun because this session had no network from the shell",
-    "Evans 1930 and the BSOAS 'Trees, snakes and gods' article, to judge whether the centre contrast is already stated"
+    "Evans 1930 and the BSOAS 'Trees, snakes and gods' article, to judge whether the centre contrast is already stated",
+    "A held-out Egyptian sample of at least 6 unique flanking designs (only 4 found in cycle 13)",
+    "Base rates of trees and royal names on each region's seals in general, to test whether flanking adds anything",
+    "Full texts of Evans 1930, the BSOAS 'Trees, snakes and gods' article and Keel's corpus of Palestinian stamp seals"
    ],
    "novelty": {
     "verdict": "doubtful",
-    "notes": "Session 1 patterns are standard published scene types. The session 2 centre contrast was not found stated with counts in the searches run, but antithetic groups are an old topic in art history and specialists may well take the contrast for granted; held-out confirmation and a fuller literature check are needed."
+    "notes": "Session 1 patterns are standard published scene types. The session 2 centre contrast was not found stated with counts in the searches run, but antithetic groups are an old topic in art history and specialists may well take the contrast for granted; held-out confirmation and a fuller literature check are needed. Cycle 13: two further literature searches (Canaanite scarab tree/uraei designs; antithetic central element comparison) and the introduction of M.-A. Atac, Art and Immortality in the Ancient Near East (Cambridge University Press), pp. 1-9, which lists heraldic animal-and-plant groups and sacred trees among formulaic Near Eastern elements but does not compare centres with Egypt. No quantified statement found."
    },
    "next_steps": [
-    "Q-031: held-out test of the flanking-centre contrast on unseen objects",
+    "Q-033: do flanked centres differ from each region's general motif base rates?",
+    "Q-031 (continued): enlarge the held-out Egyptian sample to at least 6 unique designs and re-run P1",
     "Q-029: code motifs from photographs (blocked: image host permission)",
     "Q-032: refill data/objects.json for the ~2,500 uncached records when the shell has network",
-    "Read Evans 1930 and the BSOAS article on antithetic groups"
+    "Read Evans 1930, the BSOAS article and Keel's corpus on antithetic groups"
    ],
-   "outcome": "Session 1: of 23 motif pairings on 132 seals, only 2 held on unseen seals and both are well-known scene types (worshiper led to a god; hero fighting animals). Session 2: the pre-registered West Asia-to-Egypt transfer test failed (17 West Asian pairings; only 1 could be tested in Egypt and it was a title-coding artifact). A new, narrower pattern emerged: in 'flanking' compositions both regions use the same two-sided frame but fill the centre differently (West Asia: tree or deity; Egypt: royal name or the ankh life sign); permutation p = 0.013 on 19 unique designs. Not yet tested on held-out objects; no discovery.",
+   "outcome": "Session 1: of 23 motif pairings on 132 seals, only 2 held on unseen seals and both are well-known scene types (worshiper led to a god; hero fighting animals). Session 2: the pre-registered West Asia-to-Egypt transfer test failed (17 West Asian pairings; only 1 could be tested in Egypt and it was a title-coding artifact). A new, narrower pattern emerged: in 'flanking' compositions both regions use the same two-sided frame but fill the centre differently (West Asia: tree or deity; Egypt: royal name or the ankh life sign); permutation p = 0.013 on 19 unique designs. Not yet tested on held-out objects; no discovery. Session 3: pre-registered held-out test on 10 unseen designs from three museums. Trees stayed West Asian and royal names Egyptian (P2, P3 held), but the overall difference was not confirmed (underpowered, p = 0.36; joint exclusion chance 0.095) and shared centres were not Egyptianizing (P4 failed). Pattern narrowed; no discovery.",
    "sessions": [
     {
      "date": "2026-12-06",
@@ -1517,6 +1633,11 @@
      "date": "2026-12-07",
      "cycle": 12,
      "work": "Continued (Symbol Research is the only division with a target; the last session opened INV-009, so a new investigation was not allowed; status changed from 'Existing knowledge confirmed' to 'Under investigation' because a new testable pattern appeared). Re-ran seal_motif_patterns.py (output identical). Tried Q-029: Met image host refused the fetch (permission not answerable in an unattended run). Ran Q-030 as a West Asia-to-Egypt transfer test (symbol_object_patterns.py): prediction failed (H-035 rejected), with a disclosed data-coverage correction. Coded the centres of all 32 flanking compositions (flanking_centers.py): centre class differs by region, p = 0.013 on unique designs (H-036, provisional). Opened five Met object records, including one outside the library snapshot; three literature searches. Added SYM-009 to SYM-012."
+    },
+    {
+     "date": "2026-12-08",
+     "cycle": 13,
+     "work": "Continued (Symbol Research is the only division; INV-009 had a productive next step, Q-031). Re-ran flanking_centers.py (output identical). Filed predictions P1-P4 before searching (data/flanking_heldout_prereg.json); Met API search refused (permission prompt timed out), so held-out objects were found by web search and read on Met, Walters and Brooklyn pages; amendment 1 added a secondary check of library titles missed by the old filter. Ran flanking_heldout.py: P2 and P3 held, P1 underpowered and not passed, P4 failed. Two literature searches and one book introduction read. Added SYM-013 to SYM-015, Q-033."
     }
    ]
   }
@@ -1791,6 +1912,20 @@
    ],
    "summary": "INV-009 continued: seal and amulet motif pairings from western Asia do not carry over to Egypt (H-035 rejected). New provisional pattern: the two-sided flanking frame is shared but the centre is regional (tree or deity in western Asia; royal name or ankh in Egypt; p = 0.013 on unique designs), with shared centres only on Egyptianizing objects. Needs a held-out test. No discovery.",
    "plain": "Tonight the lab checked whether picture pairings that keep turning up on seals from Iraq, Iran and Syria also turn up on Egyptian seals and charms. They do not, and the one that seemed to was a side effect of how the museum wrote its labels. It did notice that a design both regions share, two creatures facing a middle object, has a sacred tree or a god in the middle in western Asia but a king's name or the Egyptian 'life' sign in Egypt. Next it will check that idea on objects it has not looked at yet. Discoveries so far: zero."
+  },
+  {
+   "n": 13,
+   "date": "2026-12-08",
+   "actions": [
+    "Scheduled run (nightly timer, 9:19 PM Eastern). Symbol Research is the only division with a target; continued INV-009 with its next step Q-031 (no operator review notes pending)",
+    "Re-ran flanking_centers.py: identical output",
+    "Filed predictions P1-P4 before searching (data/flanking_heldout_prereg.json, with a disclosed amendment)",
+    "Met API refused (permission timeout); found 10 unseen flanking designs by web search on Met, Walters and Brooklyn pages",
+    "flanking_heldout.py: P2, P3 held; P1 underpowered (p = 0.36); P4 failed; joint exclusion chance 0.095",
+    "Two literature searches; read the introduction of Atac, Art and Immortality in the Ancient Near East; added SYM-013 to SYM-015 and Q-033"
+   ],
+   "summary": "INV-009 held-out test of the flanking-centre contrast: on 10 unseen designs, trees appeared in the centre only in West Asia and royal names only in Egypt, as predicted, but the overall difference was not confirmed (underpowered; p = 0.36) and the centres both regions shared were not Egyptianizing. The pattern is narrowed to trees versus royal names; next, test it against each region's general motif frequencies (Q-033). No discovery.",
+   "plain": "Tonight the lab wrote down a prediction first and then looked at ten ancient seals and charms it had never seen, from three museums. As predicted, none of the Egyptian pieces had a tree in the middle of a two-sided design, and none of the western Asian pieces had a king's name there. But there were too few Egyptian pieces to be sure, and both regions also put gods, animals and other signs in the middle, so the pattern is smaller and less certain than it first looked. Next the lab will check whether trees and king's names are simply each region's favourite subjects everywhere on a seal. Discoveries so far: zero."
   }
  ],
  "categories": [

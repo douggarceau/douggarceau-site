@@ -1,0 +1,31 @@
+{
+ "investigation": "INV-009",
+ "question": "Q-031",
+ "written": "2026-12-08, cycle 13, about 02:21 UTC, before any held-out object was searched for or read",
+ "sample_rule": "Ancient (dated no later than AD 1000) Met objects from the Ancient West Asian Art or Egyptian Art departments (or Cypriot/Levantine West Asian objects) whose title or description says the main design is a two-sided flanking / antithetic / heraldic composition ('flank', 'between two', 'antithetic', 'heraldic', 'facing ... on either side', 'confronted ... with'), and whose Met object id is NOT in data/bulk.json. Objects are taken in the order the Met search returns them; every qualifying object is kept, none dropped after its centre is seen. Unique designs only: same region, same centre and same start date counted once.",
+ "centre_classes": [
+  "tree / plant",
+  "deity",
+  "royal name / king",
+  "ankh (life sign)",
+  "sun disc",
+  "standard / pillar",
+  "animal",
+  "human figure",
+  "other sign or emblem",
+  "unclear / none"
+ ],
+ "predictions": {
+  "P1": "Region and centre class are associated on held-out unique designs: chi-square permutation p < 0.05 (20,000 relabellings, seed 20261208), provided there are at least 6 unique designs per region; otherwise the test is reported as underpowered, not passed.",
+  "P2": "No Egyptian held-out design has a tree or plant in the centre.",
+  "P3": "No West Asian held-out design has a royal name or king in the centre.",
+  "P4": "Any centre class found in both regions occurs on at least one West Asian object the Met describes as Egyptianizing or Egyptian-style."
+ },
+ "pass_rule": "H-036 counts as confirmed on held-out data only if P1, P2 and P3 all hold. P4 is reported separately.",
+ "amendment_1": {
+  "written": "2026-12-08, cycle 13, after the first web search and before listing the library titles concerned (two of them, 327819 and 546621, had already been seen in a search result and are disclosed)",
+  "reason": "The Met API could not be reached (permission prompts time out in an unattended run), and a web search showed the cycle-12 title filter missed compositions worded 'X between <plural noun>' (e.g. 'between lions', 'between uraei').",
+  "secondary_sample": "Library (bulk.json) objects, ancient, Egyptian or West Asian, whose titles match 'between' or 'confronted' or 'facing' but were NOT among the 32 coded in cycle 12. Same centre classes and P1-P3. Reported as a secondary check: these titles were in the library but had not been read for INV-009; it is not a fully held-out test because they come from the same catalogue and curators.",
+  "primary_sample": "Unchanged: objects outside bulk.json (Met records outside the snapshot, or another museum's open-access records)."
+ }
+}

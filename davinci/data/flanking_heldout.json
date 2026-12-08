@@ -1,0 +1,218 @@
+{
+ "script": "davinci/scripts/flanking_heldout.py",
+ "prereg": "davinci/data/flanking_heldout_prereg.json",
+ "seed": 20261208,
+ "permutations": 20000,
+ "primary_heldout": {
+  "n": 10,
+  "per_region": {
+   "Egypt": 4,
+   "West Asia": 6
+  },
+  "chi2": 5.14,
+  "p": 0.3589,
+  "powered": false,
+  "table": {
+   "animal": {
+    "Egypt": 1,
+    "West Asia": 1
+   },
+   "deity": {
+    "Egypt": 1
+   },
+   "other sign or emblem": {
+    "Egypt": 1,
+    "West Asia": 2
+   },
+   "royal name / king": {
+    "Egypt": 1
+   },
+   "tree / plant": {
+    "West Asia": 3
+   }
+  },
+  "classes_in_both_regions": [
+   "animal",
+   "other sign or emblem"
+  ]
+ },
+ "primary_plus_secondary": {
+  "n": 13,
+  "per_region": {
+   "Egypt": 5,
+   "West Asia": 8
+  },
+  "chi2": 5.25,
+  "p": 0.5605,
+  "powered": false,
+  "table": {
+   "animal": {
+    "Egypt": 1,
+    "West Asia": 1
+   },
+   "deity": {
+    "Egypt": 2,
+    "West Asia": 1
+   },
+   "other sign or emblem": {
+    "Egypt": 1,
+    "West Asia": 2
+   },
+   "royal name / king": {
+    "Egypt": 1
+   },
+   "tree / plant": {
+    "West Asia": 3
+   },
+   "unclear / none": {
+    "West Asia": 1
+   }
+  },
+  "classes_in_both_regions": [
+   "animal",
+   "deity",
+   "other sign or emblem"
+  ]
+ },
+ "prediction_checks": {
+  "P1": "underpowered (p = 0.3589, test not passed)",
+  "P2_no_egyptian_tree": true,
+  "P3_no_west_asian_royal_name": true,
+  "P4_shared_classes": [
+   "animal",
+   "other sign or emblem"
+  ],
+  "P2_and_P3_joint_chance_primary": 0.0952,
+  "P2_and_P3_joint_chance_primary_plus_secondary": 0.0979
+ },
+ "primary_items": [
+  {
+   "id": "met:559820",
+   "region": "Egypt",
+   "start": -1473,
+   "centre_class": "royal name / king",
+   "centre": "cartouche Maatkare (Hatshepsut)",
+   "url": "https://www.metmuseum.org/art/collection/search/559820",
+   "note": "two falcons, one with ankh"
+  },
+  {
+   "id": "met:545223",
+   "region": "Egypt",
+   "start": -1640,
+   "centre_class": "animal",
+   "centre": "horned animal (gazelle or ibex)",
+   "url": "https://www.metmuseum.org/art/collection/search/545223",
+   "note": "uraei in front of and above it; Lisht; Canaanite-style period"
+  },
+  {
+   "id": "met:553373",
+   "region": "Egypt",
+   "start": -1080,
+   "centre_class": "other sign or emblem",
+   "centre": "hieroglyph for praise",
+   "url": "https://www.metmuseum.org/art/collection/search/553373",
+   "note": "two addorsed crowned cobras"
+  },
+  {
+   "id": "met:560720",
+   "region": "Egypt",
+   "start": -1550,
+   "centre_class": "deity",
+   "centre": "face of Hathor",
+   "url": "https://www.metmuseum.org/art/collection/search/560720",
+   "note": "flanked by uraei"
+  },
+  {
+   "id": "walters:42.992",
+   "region": "West Asia",
+   "start": -1500,
+   "centre_class": "tree / plant",
+   "centre": "stylized tree",
+   "url": "https://art.thewalters.org/detail/9720",
+   "note": "Mitanni; two men hold the tree"
+  },
+  {
+   "id": "walters:42.694",
+   "region": "West Asia",
+   "start": -1000,
+   "centre_class": "tree / plant",
+   "centre": "stylized tree with sun disc",
+   "url": "https://art.thewalters.org/object/42.694/",
+   "note": "authenticity questioned by the museum"
+  },
+  {
+   "id": "walters:42.777",
+   "region": "West Asia",
+   "start": -521,
+   "centre_class": "tree / plant",
+   "centre": "sacred tree, winged disc above",
+   "url": "https://art.thewalters.org/object/42.777/",
+   "note": "Achaemenid; two kingly figures"
+  },
+  {
+   "id": "walters:42.583",
+   "region": "West Asia",
+   "start": -2000,
+   "centre_class": "other sign or emblem",
+   "centre": "inverted crescent",
+   "url": "https://art.thewalters.org/object/42.583/",
+   "note": "crossed lions back to back; contest scene"
+  },
+  {
+   "id": "walters:42.582",
+   "region": "West Asia",
+   "start": -1900,
+   "centre_class": "animal",
+   "centre": "horned quadruped attacked",
+   "url": "https://art.thewalters.org/object/42.582/",
+   "note": "lion and griffin attack it; contest scene"
+  },
+  {
+   "id": "brooklyn:73.31.6",
+   "region": "West Asia",
+   "start": -750,
+   "centre_class": "other sign or emblem",
+   "centre": "offering table",
+   "url": "https://www.brooklynmuseum.org/objects/99452",
+   "note": "Neo-Assyrian; title only"
+  }
+ ],
+ "secondary_items": [
+  {
+   "id": "met:327819",
+   "region": "West Asia",
+   "start": -1400,
+   "centre_class": "deity",
+   "centre": "Master of Animals",
+   "url": "https://www.metmuseum.org/art/collection/search/327819",
+   "note": "between lions, griffins; Cypriot"
+  },
+  {
+   "id": "met:323614",
+   "region": "West Asia",
+   "start": -1800,
+   "centre_class": "unclear / none",
+   "centre": "confronted sphinxes, centre not named",
+   "url": "https://www.metmuseum.org/art/collection/search/323614",
+   "note": "sealing"
+  },
+  {
+   "id": "met:546621",
+   "region": "Egypt",
+   "start": -1645,
+   "centre_class": "deity",
+   "centre": "falcon-headed figure",
+   "url": "https://www.metmuseum.org/art/collection/search/546621",
+   "note": "between uraei"
+  }
+ ],
+ "excluded": {
+  "met:558716": "cobra with beetle behind it; no two-sided composition",
+  "walters:42.686": "king faces two deities; no centre flanked",
+  "walters:42.720": "two separate combats; no centre",
+  "walters:42.655": "single worshipper before tree",
+  "walters:42.800": "crowded scene; no flanking described",
+  "walters:42.33": "crowns and cobras grid; no flanking described",
+  "met:557092": "Sobek holds one uraeus, a second at his feet faces away; not two-sided (Canaanite scarab, Lisht)"
+ }
+}
