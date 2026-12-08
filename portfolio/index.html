@@ -110,13 +110,13 @@ ul.met.v{display:block}ul.met.v li{margin:0 0 3px}
 
 <details><summary>LLM application engineering<small>8 items</small></summary><ul class="cap">
 <li><b>LLM orchestration (multi-model ensemble)</b>: a Cloudflare Worker queries two LLM providers in parallel with <code>Promise.allSettled</code>, merges and de-duplicates their JSON plans, and degrades to one model when the other fails. <i><a href="#archive-search">Archive Search</a></i></li>
-<li><b>LLM tool calling / function calling</b>: 13 tools with JSON Schema inputs execute against in-page data; the system prompt requires a tool lookup before any factual claim; streamed output with AbortController cancel. A second app runs 4 schema-typed tools over a market snapshot. <i><a href="#power-map">Power Map</a>, <a href="#ghost-wealth-systems">Ghost terminal</a></i></li>
+<li><b>LLM tool calling / function calling</b>: 13 tools with JSON Schema inputs execute against in-page data; the system prompt requires a tool lookup before any factual claim; streamed output with AbortController cancel. A second app runs 4 schema-typed tools over a market snapshot. <i><a href="/power-map/">Power Map</a>, <a href="#ghost-wealth-systems">Ghost terminal</a></i></li>
 <li><b>Query planning and rewriting</b>: the model drafts metadata, full-text and archived-URL searches; zero-result queries are broadened once in a single batched call. <i><a href="#archive-search">Archive Search</a></i></li>
 <li><b>LLM re-ranking with output validation</b>: up to 60 pooled candidates are re-ranked to 25; the reply is accepted only for indexes that exist, without repeats, else the heuristic order is shown. <i><a href="#archive-search">Archive Search</a></i></li>
 <li><b>Structured output (JSON mode)</b>: <code>response_format: json_object</code> plus a tolerant parser; Lucene-syntax sanitization of model-drafted queries against a field allowlist. <i><a href="#archive-search">Archive Search</a></i></li>
 <li><b>Model Context Protocol (MCP) server</b>: JSON-RPC 2.0 endpoint (initialize, tools/list, tools/call) exposing 10 owner-only admin tools with JSON Schema inputs and read-only and idempotent hints. <i><a href="#newspace">Newspace</a></i></li>
 <li><b>LLM API gateway</b>: server-held key in a Worker, origin allowlist, 8 requests a minute per IP, 12-turn and 1,200-character caps, page-aware system context. <i><a href="/case-studies/cases/amadeus-school-of-drums.html">Drum school</a></i></li>
-<li><b>Safe rendering of model output</b>: model Markdown is HTML-escaped first, then converted with only http(s) links allowed through a scheme allowlist. <i><a href="#power-map">Power Map</a></i></li>
+<li><b>Safe rendering of model output</b>: model Markdown is HTML-escaped first, then converted with only http(s) links allowed through a scheme allowlist. <i><a href="/power-map/">Power Map</a></i></li>
 </ul></details>
 
 <details><summary>Security engineering<small>12 items</small></summary><ul class="cap">
@@ -178,9 +178,9 @@ ul.met.v{display:block}ul.met.v li{margin:0 0 3px}
 </ul></details>
 
 <details><summary>Algorithms, search and visualization<small>6 items</small></summary><ul class="cap">
-<li><b>Graph algorithms</b>: Brandes betweenness centrality on an adjacency-set graph, node knock-out stress simulation with first- and second-ring propagation. <i><a href="#power-map">Power Map</a></i></li>
+<li><b>Graph algorithms</b>: Brandes betweenness centrality on an adjacency-set graph, node knock-out stress simulation with first- and second-ring propagation. <i><a href="/power-map/">Power Map</a></i></li>
 <li><b>Search and indexing</b>: Lucene query builder with escaped phrases and field filters, endpoint failover with <code>AbortSignal.any</code> timeouts, and a client-side full-text index of 373 entries with weighted scoring. <i><a href="#archive-search">Archive Search</a>, <a href="/case-studies/cases/names-he-carried.html">book site</a></i></li>
-<li><b>Data visualization</b>: D3.js force-directed graph with a time filter, hand-built SVG radar, a squarified treemap written from scratch, candlestick charts and Canvas maps. <i><a href="/case-studies/cases/genealogy-matrix.html">Genealogy Matrix</a>, <a href="#power-map">Power Map</a>, <a href="#ghost-wealth-systems">Ghost</a></i></li>
+<li><b>Data visualization</b>: D3.js force-directed graph with a time filter, hand-built SVG radar, a squarified treemap written from scratch, candlestick charts and Canvas maps. <i><a href="/case-studies/cases/genealogy-matrix.html">Genealogy Matrix</a>, <a href="/power-map/">Power Map</a>, <a href="#ghost-wealth-systems">Ghost</a></i></li>
 <li><b>Pricing analytics</b>: median comparables by Jaccard affinity and a Low, Fair or High deal score at plus or minus 25% with at least 8 samples. <i><a href="#finder">Finder</a></i></li>
 <li><b>Genealogy data (GEDCOM 5.5.1)</b>: lineage-linked export with living persons omitted, driving search and cross-checks. <i><a href="/case-studies/cases/names-he-carried.html">Book research</a></i></li>
 <li><b>Voice interfaces</b>: Web Speech recognition for commands and a bounded speech-synthesis queue with cancellation. <i><a href="#ghost-wealth-systems">Ghost</a></i></li>
