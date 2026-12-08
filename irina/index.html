@@ -117,9 +117,18 @@ button.sm{padding:8px 14px;font-size:11px}
     var q=((p&&p.query)||'').trim(); if(!q) return 'No search query given.';
     if(!SEARCH_URL) return 'Web search is not connected yet.';
     try{
-      var s=await getJSON(SEARCH_URL+'?q='+encodeURIComponent(q));
-      if(!s.results||!s.results.length) return 'No results for '+q+'.';
-      return s.results.map(function(x,i){return (i+1)+'. '+x.title+' ('+x.url+'): '+x.description;}).join(' ');
+      var news=/\b(news|headline|headlines|top stor|breaking|happening|latest)\b/i.test(q);
+      var day=new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',month:'long',day:'numeric',year:'numeric'});
+      var qs=news?['top news today '+day,'breaking news '+day,q]:[q];
+      var all=await Promise.all(qs.map(function(x){ return getJSON(SEARCH_URL+'?q='+encodeURIComponent(x)).catch(function(){ return {results:[]}; }); }));
+      var seen={}, rows=[];
+      all.forEach(function(s){ (s.results||[]).forEach(function(x){
+        var src=(x.title||'').split(/ [|\-\u2013\u2014:] /)[0].trim(), text=(x.description||'').trim();
+        var k=text.slice(0,60).toLowerCase(); if(!text||seen[k]) return; seen[k]=1;
+        rows.push('Source: '+src+'. '+(news?'Headline: ':'')+text);
+      }); });
+      if(!rows.length) return 'No results for '+q+'.';
+      return (news?'Headlines found on the web on '+day+', most prominent first. ':'')+rows.slice(0,8).map(function(r,i){return (i+1)+'. '+r;}).join(' ');
     }catch(e){ return 'Search service did not respond.'; }
   }
   // Live crypto price from Coinbase's public exchange ticker (USD pairs only).
