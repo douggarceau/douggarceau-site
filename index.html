@@ -156,6 +156,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 #future-watch .fw-desk{background:linear-gradient(#12212c,#101721);border-color:var(--fw-edge);border-top-color:#6addf3;box-shadow:0 0 15px #39cce510}
 #future-watch .fw-meta{color:var(--fw-text)}
 #future-watch .fw-row a{color:var(--fw-ice)}
+.fw-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}.fw-panels .fw-desk h3 a{font-size:.8em;margin-left:6px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.fw-signal{animation:none}}
 </style><style id="name-color">html body :is(.feat h2,.feat h3,.feat h2 a,.feat h3 a,.card h3,.card h3 a,.row h3,.row h3 a,.logo .ln b){color:#F3E9D2!important;-webkit-text-fill-color:#F3E9D2!important}.dsolo a{color:inherit;text-decoration:none}.dsolo .dsl li{padding:0}.dsolo .dsl a{display:flex;justify-content:space-between;padding:5px 10px}.dsolo .dsl a span{font-size:10px;opacity:.7}.dsolo .dsl li:hover{border-left-color:var(--ink)}.dsolo .dsl a:hover span{opacity:1}</style><style id="govGlow">
 @keyframes govGlow{0%,100%{box-shadow:0 0 0 1px rgba(243,233,210,.25),0 0 10px rgba(243,233,210,.10)}50%{box-shadow:0 0 0 1px rgba(243,233,210,.85),0 0 34px rgba(243,233,210,.45),0 0 70px rgba(120,160,255,.18)}}
@@ -197,6 +198,17 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 <h2 id="fw-title">Future Watch</h2>
 <nav class="fw-nav" aria-label="Future Watch desks"><a href="#fw-news">Top stories</a><a href="/future-watch/research/">Deep Research</a><a href="#fw-autonomy">Drones &amp; AI hardware</a><a href="/future-watch/research/#extended-life">Extended life</a><a href="#fw-interviews">Interviews &amp; launch watch</a></nav>
 </header>
+<div class="fw-panels" aria-label="Permanent desks: OpenAI, Anthropic and China">
+<div class="box fw-desk" id="fw-openai"><h3>OpenAI <a href="/future-watch/openai/">Full archive →</a></h3>
+<article class="fw-row"><div class="fw-meta">AI agents · <time datetime="2026-12-07">Dec 7</time></div><h4>OpenAI, NVIDIA and Microsoft join push to make AI context portable</h4><p>The companies are backing an effort to let users exchange context across AI agents. How much of that context moves between products will depend on what the participating platforms actually implement.</p><a href="https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/">Reuters →</a></article>
+</div>
+<div class="box fw-desk" id="fw-anthropic"><h3>Anthropic / Claude <a href="/future-watch/anthropic/">Full archive →</a></h3>
+<article class="fw-row"><div class="fw-meta">AI research · <time datetime="2026-12-07">Dec 7</time></div><h4>Claude Code helped researchers start more projects. Finished papers held steady.</h4><p>Anthropic randomly offered Claude Code access to 400 social scientists. After six months the group started more empirical projects, while completed-paper counts and automated quality scores were similar to the control group.</p><a href="https://www.anthropic.com/research/social-science-rct">Anthropic research →</a></article>
+</div>
+<div class="box fw-desk" id="fw-china"><h3>China <a href="/future-watch/china/">Full archive →</a></h3>
+<article class="fw-row"><div class="fw-meta">Monitoring status</div><h4>No verified item yet in this cycle</h4><p>Direct monitoring of Chinese AI companies, universities, laboratories and patent databases is being established. Nothing is listed here until its primary source has been checked.</p></article>
+</div>
+</div>
 <div class="fw-grid">
 <div class="box fw-desk" id="fw-news"><h3>Top stories <time datetime="2026-12-08">December 8, 2026 edition</time></h3>
 <!-- Future Watch daily stories -->
