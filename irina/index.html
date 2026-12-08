@@ -112,6 +112,17 @@ button.sm{padding:8px 14px;font-size:11px}
       return (sum.title||hit.title)+': '+(sum.extract||'').slice(0,900);
     }catch(e){ return 'Reference service did not respond.'; }
   }
+  // Web search through the server-side proxy in search-proxy/ (empty until deployed).
+  var SEARCH_URL='';
+  async function webSearch(p){
+    var q=((p&&p.query)||'').trim(); if(!q) return 'No search query given.';
+    if(!SEARCH_URL) return 'Web search is not connected yet.';
+    try{
+      var s=await getJSON(SEARCH_URL+'?q='+encodeURIComponent(q));
+      if(!s.results||!s.results.length) return 'No results for '+q+'.';
+      return s.results.map(function(x,i){return (i+1)+'. '+x.title+' ('+x.url+'): '+x.description;}).join(' ');
+    }catch(e){ return 'Search service did not respond.'; }
+  }
   // Live crypto price from Coinbase's public exchange ticker (USD pairs only).
   async function getCryptoPrice(p){
     var prod=((p&&p.product)||'BTC-USD').toUpperCase().trim();
@@ -204,7 +215,7 @@ button.sm{padding:8px 14px;font-size:11px}
       conv = await ElevenLabsClient.Conversation.startSession({
         agentId: AGENT,
         connectionType: 'websocket',
-        clientTools: { get_weather: getWeather, look_up: lookUp, get_crypto_price: getCryptoPrice },
+        clientTools: { get_weather: getWeather, look_up: lookUp, get_crypto_price: getCryptoPrice, web_search: webSearch },
         onConnect: function(){ countCall(); startClock(); status('You\'re live. Just talk.'); setRing(true,'Listening'); go.hidden=true; end.hidden=false; camBar.hidden=false; },
         onDisconnect: function(){ finish('Call ended. Press Talk to start again.'); },
         onError: function(m){ status('Something went wrong: '+(m && m.message ? m.message : m)); },
