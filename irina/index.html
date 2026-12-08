@@ -220,10 +220,10 @@ button.sm{padding:8px 14px;font-size:11px}
     c.globalAlpha=1;
     if(F.blink && now<blinkUntil) c.drawImage(F.blink,F.eyes[0]-ox,F.eyes[1]-oy);
   }
-  // Head pose from her videos: a looping track of tilt (deg), side shift (px) and nod (deg).
+  // Head pose from her videos: a looping track of tilt (deg), side shift (px) and nod (deg), played at half speed.
   var hp={r:0,x:0,p:0}, amp=0.35;
   function headPose(now){
-    var M=F.mo, n=M.r.length, f=(now/1000*M.fps)%n, i=Math.floor(f), j=(i+1)%n, u=f-i;
+    var M=F.mo, n=M.r.length, f=(now/1000*M.fps*0.5)%n, i=Math.floor(f), j=(i+1)%n, u=f-i;
     var L=function(a){ return a[i]+(a[j]-a[i])*u; };
     amp += ((speaking?1:0.35)-amp)*0.03;                     // calmer while she listens
     hp.r=L(M.r)*amp; hp.x=L(M.x)*amp; hp.p=L(M.p)*amp;
