@@ -1,0 +1,3 @@
+:root{color-scheme:dark;--fw-paper:#0A1428;--fw-panel:#13294A;--fw-ink:#F4F6F9;--fw-muted:#D2D6DB;--fw-line:rgba(212,236,245,.22);--fw-head:"Playfair Display",Georgia,serif;--fw-body:"PT Serif",Georgia,serif;--fw-label:"Libre Franklin",system-ui,sans-serif}
+body{background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,var(--fw-paper);color:var(--fw-ink);font-family:var(--fw-body)}
+h1,h2,h3{color:var(--fw-ink);font-family:var(--fw-head)}a{color:#F3E9D2}.row,.cat,.note,article,input{background:var(--fw-panel);border-color:var(--fw-line);color:var(--fw-ink)}.meta,.st,.dup,small{color:var(--fw-muted);font-family:var(--fw-label)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F3E9D2;outline-offset:3px}

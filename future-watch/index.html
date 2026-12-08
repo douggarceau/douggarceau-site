@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Future Watch · Island News Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#0A1428;--p1:#13294A;--p2:#0F1F36;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--line:rgba(212,236,245,.16);--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,#0A1428;color:var(--ink);font:18px/1.55 var(--tx)}a{color:inherit;text-underline-offset:.2em}main{width:min(1120px,calc(100% - 32px));margin:24px auto 56px}.back{display:inline-block;margin-bottom:14px;font:700 .88rem var(--lb)}.box{border:1px solid var(--line);border-radius:14px;background:linear-gradient(var(--p1),var(--p2))}h1,h2,h3,h4{font-family:var(--hd)}a:focus-visible{outline:2px solid var(--yel);outline-offset:4px}
+/* Future Watch uses the newsroom's bordered desk headers and compact story rows. */
+.fw-nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:0 0 .9rem}
+.fw-nav a,.fw-row a{color:inherit;text-underline-offset:.2em}
+.fw-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+.fw-side{display:grid;gap:14px}
+.fw-desk{border-top:3px solid var(--yel);overflow:hidden;scroll-margin-top:7rem}
+.fw-desk h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;margin:0;padding:.8rem 1rem;border-bottom:1px solid var(--line);font-size:1rem;text-transform:uppercase;letter-spacing:.08em}
+.fw-desk h3 time,.fw-meta{font:700 .74rem/1.4 var(--lb);letter-spacing:.07em;text-transform:uppercase}
+.fw-row{padding:.85rem 1rem}
+.fw-row+.fw-row{border-top:1px solid var(--line)}
+.fw-meta{color:var(--yel)}
+.fw-row h4{margin:.22rem 0;font-size:1.1rem;line-height:1.3}
+.fw-row p{margin:.28rem 0 .4rem;font-size:.91rem;line-height:1.5}
+.fw-row a{font-size:.84rem;font-weight:700}
+@media(max-width:760px){.fw-grid{grid-template-columns:minmax(0,1fr)}}
+#future-watch{--fw-edge:#315563;--fw-text:#a9edfa;--fw-ice:#e5faff;scroll-margin-top:6rem}
+.fw-console{position:relative;overflow:hidden;margin-bottom:14px;padding:clamp(1.15rem,4vw,2.4rem);border:1px solid var(--fw-edge);border-radius:16px;background:radial-gradient(ellipse at 80% 0%,#103347,transparent 62%),linear-gradient(125deg,#070c17,#102331);box-shadow:0 0 36px #39cce520,inset 0 1px #8beaff33}
+.fw-console::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 30px,#6adfff13 30px 31px),repeating-linear-gradient(90deg,transparent 0 46px,#6adfff0d 46px 47px);mask-image:linear-gradient(to right,transparent,#000)}
+.fw-console h1{position:relative;margin:.22em 0 .4em;font-size:clamp(2.35rem,7.5vw,5.75rem);letter-spacing:.03em;line-height:1;text-transform:uppercase;color:var(--fw-ice);text-shadow:0 0 22px #57d5ee97}
+.fw-edition{position:relative;display:flex;align-items:center;gap:.55rem;color:var(--fw-text);font:700 .75rem/1.25 var(--lb);letter-spacing:.14em;text-transform:uppercase}
+.fw-signal{width:.5rem;height:.5rem;background:#97f1ff;border-radius:50%;box-shadow:0 0 13px #56e2ff;animation:fw-pulse 3s ease-in-out infinite}
+@keyframes fw-pulse{50%{opacity:.38}}
+.fw-console .fw-nav{position:relative;margin:0;gap:.55rem;justify-content:flex-start}
+.fw-console .fw-nav a{color:var(--fw-ice);background:#102535;border:1px solid #4e8596;padding:.42rem .75rem;border-radius:5px;text-decoration:none;font-size:.84rem;font-weight:700}
+.fw-console .fw-nav a:hover,.fw-console .fw-nav a:focus-visible{background:#164459;box-shadow:0 0 15px #5bddff40}
+#future-watch .fw-desk{background:linear-gradient(#12212c,#101721);border-color:var(--fw-edge);border-top-color:#6addf3;box-shadow:0 0 15px #39cce510}
+#future-watch .fw-meta{color:var(--fw-text)}
+#future-watch .fw-row a{color:var(--fw-ice)}
+.fw-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}.fw-panels .fw-desk h3 a{font-size:.8em;margin-left:6px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.fw-signal{animation:none}}
+
+.fw-archives{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin:0 0 14px;font:.9rem var(--lb)}.fw-desk h3{font-family:var(--lb)}</style></head><body><main><a class="back" href="/#future-watch">← Portfolio</a><section id="future-watch" aria-labelledby="fw-title">
+<header class="fw-console">
+<div class="fw-edition"><span class="fw-signal" aria-hidden="true"></span>Technology briefing</div>
+<h1 id="fw-title">Future Watch</h1>
+<nav class="fw-nav" aria-label="Future Watch desks"><a href="#fw-news">Top stories</a><a href="/future-watch/research/">Deep Research</a><a href="#fw-autonomy">Drones &amp; AI hardware</a><a href="/future-watch/research/#extended-life">Extended life</a><a href="#fw-interviews">Interviews &amp; launch watch</a><a href="/future-watch/directory/">Company directory</a></nav>
+</header>
+<nav class="fw-archives" aria-label="Coverage archives"><strong>Anthropic and OpenAI</strong> <a href="/future-watch/anthropic/">Anthropic archive</a> <a href="/future-watch/openai/">OpenAI archive</a> <a href="/future-watch/china/">China desk</a></nav>
+<div class="fw-grid">
+<div class="box fw-desk" id="fw-news"><h3>Top stories <time datetime="2026-12-08">December 8, 2026 edition</time></h3>
+<!-- Future Watch daily stories -->
+<article class="fw-row"><div class="fw-meta">AI agents · OpenAI · NVIDIA · <time datetime="2026-12-07">Dec 7</time></div><h4>OpenAI, NVIDIA and Microsoft join push to make AI context portable</h4><p>The companies are backing an effort to let users exchange context across AI agents. How much of that context moves between products will depend on what the participating platforms actually implement. The development to watch is a working integration that lets users inspect and control what they carry over.</p><a href="https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/">Reuters →</a></article>
+<article class="fw-row"><div class="fw-meta">Anthropic · AI research · <time datetime="2026-12-07">Dec 7</time></div><h4>Claude Code helped researchers start more projects. Finished papers held steady.</h4><p>Anthropic randomly offered Claude Code access to 400 social scientists who hadn’t adopted coding agents for research. After six months, the group started more empirical projects, while completed-paper counts and automated quality scores were similar to the control group. The trial measured two different outcomes that matter to anyone buying research tools: how easily work starts and how much gets finished.</p><a href="https://www.anthropic.com/research/social-science-rct">Anthropic →</a></article>
+<article class="fw-row"><div class="fw-meta">AI release · developer tools · <time datetime="2026-12-07">Dec 7</time></div><h4>Cohere releases two open-weight speech transcription models</h4><p>Transcribe 2 and the smaller Transcribe 2 Nano generate word-level timestamps and support 14 languages. The smaller model gives developers an option for local captioning and interview transcription where memory is limited. Cohere reports accuracy gains against its previous release. A useful real-world test would compare each model on the same noisy recordings and mixed-language speech.</p><a href="https://docs.cohere.com/changelog/transcribe-2">Cohere release notes →</a></article>
+<article class="fw-row"><div class="fw-meta">Drones · deployment plans · <time datetime="2026-12-07">Dec 7</time></div><h4>Wing and DoorDash plan drone delivery across 10 U.S. metros in 2027</h4><p>The companies aim to serve 50 communities through an expanded drone-delivery partnership. The announcement sets a 2027 target. The next practical milestones are named service areas, launch dates and the addresses customers can actually order from.</p><a href="https://about.doordash.com/en-us/news/doordash-and-wing-expand-in-2027">DoorDash announcement →</a></article>
+<article class="fw-row"><div class="fw-meta">Defense technology · procurement · <time datetime="2026-12-07">Dec 7</time></div><h4>Defense-tech investment rose as funding concentrated in larger deals</h4><p>Reuters reports that global venture investment in defense and dual-use technology reached $67.4 billion in the first nine months of 2026, citing PitchBook. Billion-dollar rounds accounted for 43 percent of investment value. Pentagon awards and spending commitments will help show which startups can translate private funding into sustained government business.</p><a href="https://www.reuters.com/business/aerospace-defense/us-defense-tech-boom-heads-shakeout-startups-fight-pentagon-dollars-2026-12-07/">Reuters →</a></article>
+<!-- End Future Watch daily stories -->
+</div>
+<div class="fw-side">
+<div class="box fw-desk" id="fw-research"><h3>Research &amp; white papers <a href="/future-watch/research/">Open Deep Research →</a></h3>
+<article class="fw-row"><div class="fw-meta">Working paper · randomized trial</div><h4>Coding Agents in the Social Sciences</h4><p>Compare the randomized result with the stronger productivity seen among researchers who adopted coding agents earlier on their own. The paper gives readers a way to examine selection effects and the limits of automated paper grading.</p><a href="https://www.anthropic.com/research/working-papers/2026-03">Read the paper →</a></article>
+<article class="fw-row"><div class="fw-meta">Robotics · December 8 research briefing</div><h4>Johns Hopkins humanoid endurance test</h4><p>Johns Hopkins reports 17 tasks in an eight-hour humanoid test using a safety filter and a controller trained to manage motor temperatures. The research desk examines how to test that result across repeat runs and operating conditions.</p><a href="/future-watch/research/#humanoids">Read the humanoid analysis →</a></article>
+<article class="fw-row"><div class="fw-meta">Engineering report · ML infrastructure</div><h4>AWS brings HyperPod EKS workflows into SageMaker Studio</h4><p>AWS describes a Studio workflow for training-job submission, deployment and observability on HyperPod EKS. The technical walkthrough is relevant to teams evaluating how much Kubernetes work an ML developer still has to handle directly.</p><a href="https://aws.amazon.com.cdn.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/">Read the AWS engineering post →</a></article>
+</div>
+<div class="box fw-desk"><h3>Neural implants &amp; transhumanism</h3><article class="fw-row"><div class="fw-meta">Clinical trial watch · <time datetime="2026-11-25">Nov 25</time></div><h4>Neuralink’s pivotal ALS study</h4><p>Neuralink reports authorization to launch a study of its implantable brain–computer interface for people with severe paralysis due to ALS. The research desk tracks human implants, trial endpoints and measured outcomes.</p><a href="/future-watch/research/#neural-interfaces">Read the implant analysis →</a> · <a href="/future-watch/research/#extended-life">Extended life through technology →</a></article></div>
+<div class="box fw-desk" id="fw-autonomy"><h3>Ground drones &amp; AI hardware</h3>
+<article class="fw-row"><div class="fw-meta">Ground autonomy · <time datetime="2026-12-02">Dec 2</time></div><h4>Serve rolls out a learned navigation model for sidewalk robots</h4><p>Serve reports one-third fewer human interventions in early rollout. Compare interventions per delivery across routes and pedestrian densities to see whether the gain holds at fleet scale.</p><a href="https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/index.html">Serve Robotics release →</a></article>
+<article class="fw-row"><div class="fw-meta">AI hardware · Scheduled <time datetime="2026-12-10">Dec 10</time></div><h4>Samsung’s Gemini eyewear is slated for U.S. release</h4><p>Warby Parker models start at $395. Samsung lists a 12-megapixel camera, four microphones and a Snapdragon AR1 Gen 1 processor. The performance to test is response time and battery life during repeated camera-assisted queries.</p><a href="https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world">Samsung specifications and availability →</a></article></div>
+<div class="box fw-desk" id="fw-interviews"><h3>Interviews &amp; launch watch</h3>
+<article class="fw-row"><div class="fw-meta">Interview video · December 6</div><h4>Sam Altman on why the future is getting harder to predict</h4><p>A newly posted a16z video asks what happens when AI compresses the time it takes to invent new things.</p><a href="https://www.youtube.com/watch?v=oXqDllZfe5g">Watch on a16z’s YouTube channel →</a></article>
+<article class="fw-row"><div class="fw-meta">SpaceX · Orbital infrastructure · <time datetime="2026-12-07">Dec 7</time></div><h4>A SpaceX Falcon 9 launches 32 satellites for Starlink rival OneWeb</h4><p>Eutelsat’s first batch in a planned 669-satellite renewal program rode to orbit on a competitor’s rocket. The milestones that matter now are commissioning and on-orbit capacity. Launch clears the transport step.</p><a href="https://www.reuters.com/business/media-telecom/eutelsat-sends-first-batch-upgraded-oneweb-satellites-space-2026-12-07/">Launch confirmation</a> · <a href="https://www.eutelsat.com/satellite-network/oneweb-leo-constellation/leo-equipment/oneweb-leo-constellation">Eutelsat constellation and renewal plan →</a></article>
+<article class="fw-row"><div class="fw-meta">SpaceX · official schedule</div><h4>SpaceX launch watch</h4><p>Mission listings and webcasts for Falcon 9 and Starship. Check the mission page for the latest launch window.</p><a href="https://www.spacex.com/launches">View SpaceX launches →</a></article>
+</div>
+</div>
+</div>
+</section></main></body></html>
