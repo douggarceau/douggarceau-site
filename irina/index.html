@@ -141,7 +141,7 @@ button.sm{padding:8px 14px;font-size:11px}
     // fast open, slower close, like a real jaw
     vs += (v>vs ? 0.6 : 0.25)*(v-vs);
     if(F.ready && now>=nextMouth){
-      var open=Math.max(0,Math.min(1,(vs-0.012)/0.22)), n=F.mouth.length-1;
+      var open=Math.max(0,Math.min(1,(vs-0.03)/0.36)), n=F.mouth.length-1;
       var target=open<0.04?0:Math.max(1,Math.min(n,Math.round(open*n+(Math.random()-0.5)*0.9)));
       if(target!==lvl || Math.random()<0.25){
         lvl=target; var set=F.mouth[lvl]||F.mouth[0];
@@ -177,7 +177,7 @@ button.sm{padding:8px 14px;font-size:11px}
         onModeChange: function(m){ if(m && m.mode==='speaking') startTalking(); else stopTalking(); },
         onMessage: function(m){
           if(!m || !m.message) return;
-          if(m.source==='ai'){ said.innerHTML='<b>Irina:</b> '; said.appendChild(document.createTextNode(m.message)); }
+          if(m.source==='ai'){ said.innerHTML='<b>Irina Vladi:</b> '; said.appendChild(document.createTextNode(m.message)); }
           else { said.innerHTML='<b>You:</b> '; said.appendChild(document.createTextNode(m.message)); }
         }
       });
