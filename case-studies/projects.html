@@ -46,4 +46,5 @@ n.textContent=out.length+' of '+R.length+' projects';
 list.innerHTML=out.length?out.map(r=>'<li><span>'+(r.href?'<a href="'+esc(r.href)+'">'+esc(r.title)+'</a>':'<b>'+esc(r.title)+'</b>')+'<span class="d">'+esc(r.card)+'</span></span><span class="tag">'+esc(r.category)+'</span><span class="tag">'+esc(r.maturity)+'</span></li>').join(''):'<li class="empty">No projects match. Clear the search or choose another filter.</li>';}
 function save(){const p=new URLSearchParams();if(q.value.trim())p.set('q',q.value.trim());if(cat.value)p.set('area',cat.value);if(mat.value)p.set('stage',mat.value);const s=p.toString();try{history.replaceState(null,'',s?'?'+s:location.pathname)}catch(e){}}
 [q,cat,mat].forEach(el=>el.addEventListener('input',()=>{save();draw()}));window.addEventListener('popstate',()=>{read();draw()});read();draw();
-}</script><footer>Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026</footer></body></html>
+}</script><footer>Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026</footer><script src="/nav.js" defer></script>
+</body></html>

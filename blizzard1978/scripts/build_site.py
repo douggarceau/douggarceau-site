@@ -96,6 +96,7 @@ def page(title, desc, body_attrs, main_html, active="", canonical=""):
 </footer>
 </div>
 <script src="{BASE}assets/app.js" defer></script>
+<script src="/nav.js" defer></script>
 </body>
 </html>
 """

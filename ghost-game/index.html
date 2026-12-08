@@ -505,5 +505,6 @@ const archive=document.getElementById('run-archive');d.runs.slice().reverse().fo
 const evals=d.evaluations.filter(e=>e.horizon_days===5&&Number.isFinite(e.return_pct)&&Number.isFinite(e.benchmark_return_pct));if(evals.length){metric[3].textContent=String(evals.length);metric[4].textContent=(100*evals.filter(e=>e.return_pct>0).length/evals.length).toFixed(1)+'%';const x=evals.map(e=>e.return_pct-e.benchmark_return_pct).sort((a,b)=>a-b);metric[5].textContent=(x.reduce((s,v)=>s+v,0)/x.length).toFixed(2)+' pp';metric[6].textContent=((x[Math.floor((x.length-1)/2)]+x[Math.ceil((x.length-1)/2)])/2).toFixed(2)+' pp';metric[9].textContent=(evals.reduce((s,e)=>s+e.benchmark_return_pct,0)/evals.length).toFixed(2)+'%'}
 }catch(e){status.textContent='Research dataset could not be loaded. No results inferred.'}
 })();
-</script></body>
+</script><script src="/nav.js" defer></script>
+</body>
 </html>
