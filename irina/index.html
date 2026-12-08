@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The model Irina Vladi · Live talking AI humanoid | Doug Garceau</title>
-<meta name="description" content="Talk face to face with a live talking AI humanoid of the model Irina Vladi. Press Talk, allow the mic, and she answers out loud. Voice is AI-generated, not Irina's real voice.">
-<meta property="og:title" content="The model Irina Vladi · Live talking AI humanoid">
-<meta property="og:description" content="Talk face to face with a live talking AI humanoid of the model Irina Vladi. Voice is AI-generated, not Irina's real voice.">
+<title>The model Irina · Live talking AI humanoid | Doug Garceau</title>
+<meta name="description" content="Talk face to face with a live talking AI humanoid of the model Irina. Press Talk, allow the mic, and she answers out loud. Voice is AI-generated, not Irina's real voice.">
+<meta property="og:title" content="The model Irina · Live talking AI humanoid">
+<meta property="og:description" content="Talk face to face with a live talking AI humanoid of the model Irina. Voice is AI-generated, not Irina's real voice.">
 <meta property="og:image" content="https://douggarceau.com/irina/media/card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,14 +48,14 @@ button.sm{padding:8px 14px;font-size:11px}
 <div class="top"><a href="/">← Doug Garceau</a><span>Island News Media</span></div>
 <main>
 <div class="kick">Live talking AI humanoid</div>
-<div class="disc">The model Irina Vladi. Voice is AI-generated, not Irina's real voice.</div>
+<div class="disc">The model Irina. Voice is AI-generated, not Irina's real voice.</div>
 <div class="stage" id="stage">
-  <canvas id="face" width="720" height="1280" role="img" aria-label="The model Irina Vladi"></canvas>
+  <canvas id="face" width="720" height="1280" role="img" aria-label="The model Irina"></canvas>
   <video id="me" class="me" muted playsinline aria-label="Your camera"></video>
   <div class="ring" id="ring"><i></i><span id="ringtx">Offline</span><span id="left"></span></div>
 </div>
 <div class="bar">
-  <button class="pri" id="go">Talk to Irina Vladi</button>
+  <button class="pri" id="go">Talk to Irina</button>
   <button id="end" hidden>End</button>
 </div>
 <div class="bar" id="camBar" hidden>
@@ -64,7 +64,7 @@ button.sm{padding:8px 14px;font-size:11px}
 </div>
 <div id="status">Press Talk and allow your microphone.</div>
 <div class="said" id="said" aria-live="polite"></div>
-<p class="note">A live talking AI humanoid of the model Irina Vladi, with her permission. Voice is AI-generated, not Irina's real voice. Your voice goes to the voice service only while you talk; nothing is kept on this site. Conversations last up to 5 minutes, 3 a day. Headphones help her hear you clearly.</p>
+<p class="note">A live talking AI humanoid of the model Irina, with her permission. Voice is AI-generated, not Irina's real voice. Your voice goes to the voice service only while you talk; nothing is kept on this site. Conversations last up to 5 minutes, 3 a day. Headphones help her hear you clearly.</p>
 </main>
 <script src="/irina/js/elevenlabs-client.js"></script>
 <script>
@@ -221,7 +221,7 @@ button.sm{padding:8px 14px;font-size:11px}
         onModeChange: function(m){ if(m && m.mode==='speaking') startTalking(); else stopTalking(); },
         onMessage: function(m){
           if(!m || !m.message) return;
-          if(m.source==='ai'){ said.innerHTML='<b>AI humanoid:</b> '; said.appendChild(document.createTextNode(m.message)); }
+          if(m.source==='ai'){ said.innerHTML='<b>Irina:</b> '; said.appendChild(document.createTextNode(m.message)); }
           else { said.innerHTML='<b>You:</b> '; said.appendChild(document.createTextNode(m.message)); }
         }
       });
