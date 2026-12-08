@@ -26,6 +26,7 @@ h1{font:900 clamp(2rem,8vw,2.8rem)/1 var(--hd);color:var(--yel);margin:.35em 0 .
 .stage canvas{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:50% 30%;transform-origin:50% 38%;will-change:transform}
 .ring{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;background:rgba(5,9,15,.62);font:600 12px var(--lb);letter-spacing:.06em;color:var(--lt);backdrop-filter:blur(4px)}
 .ring i{width:8px;height:8px;border-radius:50%;background:#6b7380}
+.ring #left{opacity:.7;font-weight:500}
 .ring.live i{background:var(--red);box-shadow:0 0 0 0 rgba(181,18,58,.7);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(181,18,58,0)}100%{box-shadow:0 0 0 0 rgba(181,18,58,0)}}
 .me{position:absolute;right:10px;top:10px;width:78px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none;transform:scaleX(-1)}
@@ -52,7 +53,7 @@ button.sm{padding:8px 14px;font-size:11px}
 <div class="stage" id="stage">
   <canvas id="face" width="720" height="1280" role="img" aria-label="The model Irina Vladi"></canvas>
   <video id="me" class="me" muted playsinline aria-label="Your camera"></video>
-  <div class="ring" id="ring"><i></i><span id="ringtx">Offline</span></div>
+  <div class="ring" id="ring"><i></i><span id="ringtx">Offline</span><span id="left"></span></div>
 </div>
 <div class="bar">
   <button class="pri" id="go">Talk to Irina Vladi</button>
@@ -64,7 +65,7 @@ button.sm{padding:8px 14px;font-size:11px}
 </div>
 <div id="status">Press Talk and allow your microphone.</div>
 <div class="said" id="said" aria-live="polite"></div>
-<p class="note">A live AI avatar of the model Irina Vladi, with her permission. Voice is AI-generated, not Irina's real voice. Your voice goes to the voice service only while you talk; nothing is kept on this site. Headphones help her hear you clearly.</p>
+<p class="note">A live AI avatar of the model Irina Vladi, with her permission. Voice is AI-generated, not Irina's real voice. Your voice goes to the voice service only while you talk; nothing is kept on this site. Conversations last up to 5 minutes, 3 a day. Headphones help her hear you clearly.</p>
 </main>
 <script src="/irina/js/elevenlabs-client.js"></script>
 <script>
@@ -135,13 +136,13 @@ button.sm{padding:8px 14px;font-size:11px}
     if(!raf) raf=requestAnimationFrame(tick);
   })();
   var lvl=0, cur=null, prev=null, fadeAt=0, vs=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
-  var FADE=70;
+  var FADE=150, MAXL=3;  // subtle: half-open at most, slow crossfades
   function drawFace(now){
     if(!F.base) return;
     ctx.globalAlpha=1; ctx.drawImage(F.base,0,0);
     var k=Math.min(1,(now-fadeAt)/FADE);
-    if(prev && k<1){ ctx.globalAlpha=1-k; ctx.drawImage(prev,F.box[0],F.box[1]); }
-    if(cur){ ctx.globalAlpha=k; ctx.drawImage(cur,F.box[0],F.box[1]); }
+    if(prev && k<1){ ctx.globalAlpha=(1-k)*0.85; ctx.drawImage(prev,F.box[0],F.box[1]); }
+    if(cur){ ctx.globalAlpha=k*0.85; ctx.drawImage(cur,F.box[0],F.box[1]); }
     ctx.globalAlpha=1;
     if(F.blink && now<blinkUntil) ctx.drawImage(F.blink,F.eyes[0],F.eyes[1]);
   }
@@ -149,16 +150,16 @@ button.sm{padding:8px 14px;font-size:11px}
   function stopTalking(){ if(!speaking) return; speaking=false; stage.classList.remove('talking'); if(conv) setRing(true,'Listening'); }
   function tick(now){
     var v=0; if(conv){ try{ v=conv.getOutputVolume()||0; }catch(e){} }
-    vs += (v>vs ? 0.5 : 0.2)*(v-vs);
+    vs += (v>vs ? 0.25 : 0.12)*(v-vs);
     if(F.ready && now>=nextMouth){
-      var open=Math.max(0,Math.min(1,(vs-0.03)/0.36)), n=F.mouth.length-1;
-      var target=open<0.05?0:Math.max(1,Math.min(n,Math.round(open*n)));
-      if(target>lvl+2) target=lvl+2; if(target<lvl-2) target=lvl-2;
+      var open=Math.max(0,Math.min(1,(vs-0.04)/0.45)), n=Math.min(MAXL,F.mouth.length-1);
+      var target=open<0.08?0:Math.max(1,Math.min(n,Math.round(open*n)));
+      if(target>lvl+1) target=lvl+1; if(target<lvl-1) target=lvl-1;
       if(target!==lvl){
         lvl=target; var set=F.mouth[lvl]||F.mouth[0];
         prev=cur; cur= lvl===0 ? null : set[(Math.random()*set.length)|0]; fadeAt=now;
       }
-      nextMouth=now+80;
+      nextMouth=now+120;
     }
     if(now>=nextBlink){ blinkUntil=now+130; nextBlink=now+3000+Math.random()*4000; }
     drawFace(now);
@@ -168,7 +169,19 @@ button.sm{padding:8px 14px;font-size:11px}
     raf=requestAnimationFrame(tick);
   }
 
+  var LIMIT_S=300, PER_DAY=3, leftEl=$('left'), timer=null, endsAt=0;
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  function used(){ try{ var o=JSON.parse(localStorage.getItem('irinaCalls')||'{}'); return o.d===today()?(o.n|0):0; }catch(e){ return 0; } }
+  function countCall(){ try{ localStorage.setItem('irinaCalls',JSON.stringify({d:today(),n:used()+1})); }catch(e){} }
+  function showLeft(){
+    var s=Math.max(0,Math.ceil((endsAt-Date.now())/1000));
+    leftEl.textContent=' · '+Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+    if(s<=0 && conv && Date.now()>endsAt+8000){ var c=conv; finish('Time is up. Thank you.'); try{ c.endSession(); }catch(e){} }
+  }
+  function startClock(){ endsAt=Date.now()+LIMIT_S*1000; showLeft(); clearInterval(timer); timer=setInterval(showLeft,1000); }
+  function stopClock(){ clearInterval(timer); timer=null; leftEl.textContent=''; }
   async function begin(){
+    if(used()>=PER_DAY){ status('You have reached today\'s limit of '+PER_DAY+' conversations. Please come back tomorrow.'); return; }
     if(!window.ElevenLabsClient){ status('The voice library did not load. Refresh and try again.'); return; }
     go.disabled=true; status('Connecting…'); setRing(false,'Connecting');
     try{
@@ -182,7 +195,7 @@ button.sm{padding:8px 14px;font-size:11px}
         agentId: AGENT,
         connectionType: 'websocket',
         clientTools: { get_weather: getWeather, look_up: lookUp },
-        onConnect: function(){ status('You\'re live. Just talk.'); setRing(true,'Listening'); go.hidden=true; end.hidden=false; camBar.hidden=false; },
+        onConnect: function(){ countCall(); startClock(); status('You\'re live. Just talk.'); setRing(true,'Listening'); go.hidden=true; end.hidden=false; camBar.hidden=false; },
         onDisconnect: function(){ finish('Call ended. Press Talk to start again.'); },
         onError: function(m){ status('Something went wrong: '+(m && m.message ? m.message : m)); },
         onModeChange: function(m){ if(m && m.mode==='speaking') startTalking(); else stopTalking(); },
@@ -200,7 +213,7 @@ button.sm{padding:8px 14px;font-size:11px}
   }
 
   function finish(msg){
-    conv=null; speaking=false; stage.classList.remove('talking');
+    stopClock(); conv=null; speaking=false; stage.classList.remove('talking');
     setRing(false,'Offline'); go.hidden=false; go.disabled=false; end.hidden=true; camBar.hidden=true;
     camOff(); status(msg||'Call ended.');
   }
