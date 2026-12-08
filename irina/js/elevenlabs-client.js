@@ -27669,6 +27669,7 @@ registerProcessor("audioConcatProcessor@e5742d9d56cdbf62", AudioConcatProcessor)
 					context = new AudioContext({});
 				}
 				const analyser = context.createAnalyser();
+				analyser.smoothingTimeConstant = .3;
 				const gain = context.createGain();
 				audioElement = new Audio();
 				audioElement.src = "";
