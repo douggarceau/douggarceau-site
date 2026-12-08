@@ -140,6 +140,20 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 #government .govby{color:#F3E9D2;margin-bottom:.2rem}
 @media (prefers-reduced-motion:reduce){#government .box.gs,#government .box.gs h3{animation:none;box-shadow:0 0 0 1px rgba(243,233,210,.7),0 0 24px rgba(243,233,210,.3)}}
 </style>
+<style id="layout-repair">
+/* Stacked action groups: no sideways offset on the second button */
+.acts:has(>.btn.cs)>.btn+.btn{margin-left:0}
+/* Feature titles read as headings, matching the other cards */
+#blizzard1978 h2 a,#ai-archaeology h2 a{text-decoration:none}
+#blizzard1978 h2 a:hover,#ai-archaeology h2 a:hover{text-decoration:underline}
+/* Project grid: even spacing between cards; More Software spans the full row */
+.project-grid{gap:22px}
+.project-grid>section{padding:0;scroll-margin-top:16px}
+.project-grid>#more{grid-column:1/-1;padding-top:26px}
+@media(max-width:680px){#book.top{padding-top:8px}}
+/* Government rows on phones: thumbnail above the text instead of squeezing it */
+@media(max-width:600px){.row.gs{grid-template-columns:1fr;gap:10px}.gs .acts{grid-column:auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#book">Skip to the work</a>
@@ -181,7 +195,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 <div class="kick">A massive drum course, book and percussion sound library built and curated by Doug Garceau</div>
 <h2 id="hd"><a href="https://amadeusschoolofdrums.com" style="text-decoration:none">Amadeus School of Drums</a></h2>
 <p>Lessons in the browser with 600+ recorded drum sounds, MIDI drum input and notation that follows the sound.</p>
-<div class="acts"><a class="btn pri" href="https://amadeusschoolofdrums.com">Open the drum school →</a><a class="btn cs" href="/case-studies/cases/amadeus-school-of-drums.html">Technical Breakdown →</a> <a class="btn sec" href="/drum-resources/">Drum resources →</a></div>
+<div class="acts"><a class="btn pri" href="https://amadeusschoolofdrums.com">Open the drum school →</a><a class="btn sec" href="/drum-resources/">Drum resources →</a><a class="btn cs" href="/case-studies/cases/amadeus-school-of-drums.html">Technical Breakdown →</a></div>
 </div>
 <a class="shot" href="https://amadeusschoolofdrums.com" aria-label="Open Amadeus School of Drums"><img width="800" height="500" src="/showcase/img/drums-white-kit.webp" alt="White pearl drum set, Amadeus School of Drums" loading="lazy" style="object-position:center"></a>
 </article>
@@ -343,4 +357,5 @@ secs.forEach(s=>s&&io.observe(s));
 const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(pj.open&&(!pj.contains(e.target)||e.target.closest('.pj>div a')))pj.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pj.open){pj.open=false;pj.querySelector('summary').focus()}});
 })();
 </script>
+<script>(function(){var m=document.querySelector('.mobile-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('nav a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
 </body></html>
