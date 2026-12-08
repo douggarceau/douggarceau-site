@@ -221,7 +221,7 @@ button.sm{padding:8px 14px;font-size:11px}
         onModeChange: function(m){ if(m && m.mode==='speaking') startTalking(); else stopTalking(); },
         onMessage: function(m){
           if(!m || !m.message) return;
-          if(m.source==='ai'){ said.innerHTML='<b>Irina Vladi:</b> '; said.appendChild(document.createTextNode(m.message)); }
+          if(m.source==='ai'){ said.innerHTML='<b>Irina:</b> '; said.appendChild(document.createTextNode(m.message)); }
           else { said.innerHTML='<b>You:</b> '; said.appendChild(document.createTextNode(m.message)); }
         }
       });
