@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Irina Live · Talk to Irina | Doug Garceau</title>
+<meta name="description" content="Irina Live: talk face to face with Irina, a live talking avatar on douggarceau.com. Press Talk, allow the mic, and she answers out loud.">
+<meta property="og:title" content="Irina Live">
+<meta property="og:description" content="Talk face to face with Irina. Press Talk and she answers out loud.">
+<meta property="og:image" content="https://douggarceau.com/irina/media/card.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:wght@400;700&family=Libre+Franklin:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A1428;--p1:#13294A;--p2:#0F1F36;--ink:#F4F6F9;--lt:#D2D6DB;--red:#B5123A;--yel:#F3E9D2;--line:rgba(212,236,245,.16);--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,#0A1428;color:var(--ink);font:17px/1.55 var(--tx);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center}
+a{color:var(--yel)}
+.top{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0;font:800 12px var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--lt)}
+.top a{color:var(--lt);text-decoration:none}
+main{width:100%;max-width:560px;padding:8px 16px 24px;display:flex;flex-direction:column;align-items:center}
+h1{font:900 clamp(2rem,8vw,2.8rem)/1 var(--hd);color:var(--yel);margin:.35em 0 .1em;letter-spacing:.01em}
+.kick{font:800 11px var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--lt);opacity:.8}
+.stage{position:relative;width:min(100%,380px);aspect-ratio:9/16;max-height:64vh;margin:14px 0 0;border-radius:18px;overflow:hidden;background:#05090f;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.stage img{animation:breathe 5.5s ease-in-out infinite;transform-origin:50% 40%}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012) translateY(-.3%)}}
+.stage video{opacity:0;transition:opacity .18s linear}
+.stage.talking video{opacity:1}
+.ring{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;background:rgba(5,9,15,.62);font:600 12px var(--lb);letter-spacing:.06em;color:var(--lt);backdrop-filter:blur(4px)}
+.ring i{width:8px;height:8px;border-radius:50%;background:#6b7380}
+.ring.live i{background:var(--red);box-shadow:0 0 0 0 rgba(181,18,58,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(181,18,58,0)}100%{box-shadow:0 0 0 0 rgba(181,18,58,0)}}
+.me{position:absolute;right:10px;top:10px;width:78px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none;transform:scaleX(-1)}
+.me.on{display:block}
+.bar{display:flex;gap:10px;justify-content:center;margin:16px 0 6px;flex-wrap:wrap}
+button{font:800 13px var(--lb);letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:12px 22px;border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+button.sm{padding:8px 14px;font-size:11px}
+[hidden]{display:none!important}
+#status{min-height:1.5em;font:600 13px var(--lb);color:var(--lt);text-align:center;letter-spacing:.03em}
+.said{width:min(100%,380px);margin-top:8px;font-size:15px;color:var(--lt);min-height:2.6em;text-align:center}
+.said b{color:var(--yel);font-weight:700}
+.note{max-width:380px;margin-top:18px;font-size:12.5px;line-height:1.5;color:var(--lt);opacity:.7;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">← Doug Garceau</a><span>Island News Media</span></div>
+<main>
+<div class="kick">Live talking avatar</div>
+<h1>Irina</h1>
+<div class="stage" id="stage">
+  <img id="idle" src="/irina/media/idle.jpg" alt="Irina" width="540" height="960">
+  <video id="talk" src="/irina/media/talk.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <video id="me" class="me" muted playsinline aria-label="Your camera"></video>
+  <div class="ring" id="ring"><i></i><span id="ringtx">Offline</span></div>
+</div>
+<div class="bar">
+  <button class="pri" id="go">Talk to Irina</button>
+  <button id="end" hidden>End</button>
+</div>
+<div class="bar" id="camBar" hidden>
+  <button class="sm" id="cam">Camera on</button>
+  <button class="sm" id="snap" hidden>Show her</button>
+</div>
+<div id="status">Press Talk and allow your microphone.</div>
+<div class="said" id="said" aria-live="polite"></div>
+<p class="note">Irina Live is an AI avatar that uses Irina's look, with her permission. Your voice goes to the voice service only while you talk; nothing is kept on this site. Headphones help her hear you clearly.</p>
+</main>
+<script src="/irina/js/elevenlabs-client.js"></script>
+<script>
+(function(){
+  var AGENT = 'agent_1501m9anysb8ee4ayxebmhdgb9ss';
+  var $ = function(id){ return document.getElementById(id); };
+  var stage=$('stage'), talk=$('talk'), go=$('go'), end=$('end'), st=$('status'), said=$('said'),
+      ring=$('ring'), ringtx=$('ringtx'), camBar=$('camBar'), camBtn=$('cam'), snap=$('snap'), me=$('me');
+  var conv=null, speaking=false, quietFor=0, raf=0, camStream=null, last=performance.now();
+
+  function status(t){ st.textContent=t; }
+  function setRing(live,t){ ring.classList.toggle('live',live); ringtx.textContent=t; }
+
+  function startTalking(){
+    if(speaking) return; speaking=true; quietFor=0;
+    if(talk.duration && isFinite(talk.duration)) talk.currentTime=Math.random()*Math.max(0,talk.duration-4);
+    var p=talk.play(); if(p&&p.catch) p.catch(function(){});
+    stage.classList.add('talking'); setRing(true,'Speaking');
+  }
+  function stopTalking(){
+    if(!speaking) return; speaking=false;
+    stage.classList.remove('talking'); setTimeout(function(){ if(!speaking) talk.pause(); },200);
+    if(conv) setRing(true,'Listening');
+  }
+  // Rough lip sync: hold the face still in the gaps between her words.
+  function tick(now){
+    var dt=now-last; last=now;
+    if(conv && speaking){
+      var v=0; try{ v=conv.getOutputVolume(); }catch(e){}
+      if(v<0.015){ quietFor+=dt; if(quietFor>260 && !talk.paused) talk.pause(); }
+      else { quietFor=0; if(talk.paused){ var p=talk.play(); if(p&&p.catch) p.catch(function(){}); } }
+    }
+    raf=requestAnimationFrame(tick);
+  }
+
+  async function begin(){
+    if(!window.ElevenLabsClient){ status('The voice library did not load. Refresh and try again.'); return; }
+    go.disabled=true; status('Connecting…'); setRing(false,'Connecting');
+    // Unlock the face video on this tap so it can play later.
+    try{ await talk.play(); talk.pause(); }catch(e){}
+    try{
+      await navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){ s.getTracks().forEach(function(t){t.stop();}); });
+    }catch(e){
+      go.disabled=false; setRing(false,'Offline');
+      status('Irina needs your microphone. Allow it in the address bar, then press Talk again.'); return;
+    }
+    try{
+      conv = await ElevenLabsClient.Conversation.startSession({
+        agentId: AGENT,
+        connectionType: 'websocket',
+        onConnect: function(){ status('You\'re live. Just talk.'); setRing(true,'Listening'); go.hidden=true; end.hidden=false; camBar.hidden=false; },
+        onDisconnect: function(){ finish('Call ended. Press Talk to start again.'); },
+        onError: function(m){ status('Something went wrong: '+(m && m.message ? m.message : m)); },
+        onModeChange: function(m){ if(m && m.mode==='speaking') startTalking(); else stopTalking(); },
+        onMessage: function(m){
+          if(!m || !m.message) return;
+          if(m.source==='ai'){ said.innerHTML='<b>Irina:</b> '; said.appendChild(document.createTextNode(m.message)); }
+          else { said.innerHTML='<b>You:</b> '; said.appendChild(document.createTextNode(m.message)); }
+        }
+      });
+    }catch(e){
+      conv=null; go.disabled=false; setRing(false,'Offline');
+      status('Could not reach Irina: '+(e && e.message ? e.message : e)); return;
+    }
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+
+  function finish(msg){
+    conv=null; speaking=false; stage.classList.remove('talking'); talk.pause();
+    setRing(false,'Offline'); go.hidden=false; go.disabled=false; end.hidden=true; camBar.hidden=true;
+    camOff(); status(msg||'Call ended.');
+  }
+
+  function camOff(){
+    if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; }
+    me.classList.remove('on'); me.srcObject=null; camBtn.textContent='Camera on'; snap.hidden=true;
+  }
+  camBtn.onclick=async function(){
+    if(camStream){ camOff(); return; }
+    try{
+      camStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'}});
+      me.srcObject=camStream; await me.play(); me.classList.add('on'); camBtn.textContent='Camera off'; snap.hidden=false;
+    }catch(e){ status('Camera not available.'); }
+  };
+  snap.onclick=async function(){
+    if(!conv || !camStream) return;
+    var c=document.createElement('canvas'); c.width=me.videoWidth||640; c.height=me.videoHeight||480;
+    c.getContext('2d').drawImage(me,0,0,c.width,c.height);
+    snap.disabled=true; status('Showing her…');
+    try{
+      var blob=await new Promise(function(r){ c.toBlob(r,'image/jpeg',0.8); });
+      var up=await conv.uploadFile(blob);
+      conv.sendMultimodalMessage({text:'Take a quick look at what my camera sees right now.', fileIds:[up.fileId]});
+      status('She\'s looking.');
+    }catch(e){
+      try{ conv.sendContextualUpdate('The visitor just tried to show you their camera, but the picture did not come through.'); }catch(_){}
+      status('She couldn\'t see that one.');
+    }
+    snap.disabled=false;
+  };
+
+  go.onclick=begin;
+  end.onclick=async function(){ var c=conv; finish('Call ended. Press Talk to start again.'); try{ if(c) await c.endSession(); }catch(e){} };
+  window.addEventListener('pagehide',function(){ try{ if(conv) conv.endSession(); }catch(e){} });
+})();
+</script>
+</body>
+</html>
