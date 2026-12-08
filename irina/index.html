@@ -246,9 +246,9 @@ button.sm{padding:8px 14px;font-size:11px}
   camBtn.onclick=async function(){
     if(camStream){ camOff(); return; }
     try{
-      camStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'}});
+      try{ camStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'}}); }catch(err){ if(err&&err.name==='NotAllowedError'||err&&err.name==='NotFoundError'){ throw err; } camStream=await navigator.mediaDevices.getUserMedia({video:true}); }
       me.srcObject=camStream; await me.play(); me.classList.add('on'); camBtn.textContent='Camera off'; snap.hidden=false;
-    }catch(e){ status('Camera not available.'); }
+    }catch(e){ camBtn.textContent='Camera on'; status('Camera not available ('+(e&&e.name?e.name:'unknown error')+').'); }
   };
   snap.onclick=async function(){
     if(!conv || !camStream) return;
