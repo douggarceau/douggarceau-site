@@ -66,7 +66,7 @@ button.sm{padding:8px 14px;font-size:11px}
 <div class="said" id="said" aria-live="polite"></div>
 <p class="note">A live talking AI humanoid of the model Irina, with her permission. Voice is AI-generated, not Irina's real voice. Your voice goes to the voice service only while you talk; nothing is kept on this site. Conversations last up to 5 minutes, 3 a day. Headphones help her hear you clearly.</p>
 </main>
-<script src="/irina/js/elevenlabs-client.js?v=3"></script>
+<script src="/irina/js/elevenlabs-client.js?v=4"></script>
 <script>
 (function(){
   var AGENT = 'agent_1501m9anysb8ee4ayxebmhdgb9ss';
@@ -164,7 +164,7 @@ button.sm{padding:8px 14px;font-size:11px}
     }catch(e){}
     if(!raf) raf=requestAnimationFrame(tick);
   })();
-  var lvl=0, cur=null, prev=null, fadeAt=0, vs=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
+  var lvl=0, cur=null, prev=null, fadeAt=0, vs=0, va=0.2, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
   var FADE=70, MAXL=3, fbuf=null;  // subtle: half-open at most, quick crossfades that track the audio
   function drawFace(now){
     if(!F.base) return;
@@ -180,10 +180,12 @@ button.sm{padding:8px 14px;font-size:11px}
   function voiceLevel(){ if(!conv) return 0; try{ return conv.getOutputVolume()||0; }catch(e){ return 0; } }
   function tick(now){
     var v=voiceLevel();
-    vs += (v>vs ? 0.6 : 0.35)*(v-vs);
+    vs += (v>vs ? 0.7 : 0.5)*(v-vs);
+    if(vs>0.06) va += 0.03*(vs-va); else va += 0.01*(0.2-va);
     if(F.ready && now>=nextMouth){
-      var open=Math.max(0,Math.min(1,(vs-0.04)/0.45)), n=Math.min(MAXL,F.mouth.length-1);
-      var target=open<0.1?0:Math.max(1,Math.min(n,Math.round(open*n)));
+      // Follow syllables, not overall loudness: open on peaks above her running level, close in the dips.
+      var open=vs<0.06?0:Math.max(0,Math.min(1,(vs-0.7*va)/(0.75*va))), n=Math.min(MAXL,F.mouth.length-1);
+      var target=open<0.18?0:Math.max(1,Math.min(n,Math.round(open*n)));
       if(target!==lvl){
         lvl=target; var set=F.mouth[lvl]||F.mouth[0];
         prev=cur; cur= lvl===0 ? null : set[(Math.random()*set.length)|0]; fadeAt=now;
