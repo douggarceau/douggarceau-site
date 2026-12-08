@@ -112,6 +112,16 @@ button.sm{padding:8px 14px;font-size:11px}
       return (sum.title||hit.title)+': '+(sum.extract||'').slice(0,900);
     }catch(e){ return 'Reference service did not respond.'; }
   }
+  // Live crypto price from Coinbase's public exchange ticker (USD pairs only).
+  async function getCryptoPrice(p){
+    var prod=((p&&p.product)||'BTC-USD').toUpperCase().trim();
+    if(!/^[A-Z0-9]{2,10}-USD$/.test(prod)) return 'Give a USD pair such as BTC-USD or ETH-USD.';
+    try{
+      var k=await getJSON('https://api.exchange.coinbase.com/products/'+prod+'/ticker');
+      if(!k||!k.price) return 'No price available for '+prod+'.';
+      return prod+' on Coinbase: $'+Number(k.price).toLocaleString('en-US',{maximumFractionDigits:2})+' USD, last trade at '+new Date(k.time).toLocaleString('en-US',{timeZone:'America/New_York'})+' Eastern. Prices move constantly, so this is a snapshot.';
+    }catch(e){ return 'Price service did not respond.'; }
+  }
   // Keep the browser's own echo and noise handling, but skip "voice isolation", which can mute some microphones.
   (function(){
     var md=navigator.mediaDevices; if(!md||!md.getUserMedia) return;
@@ -194,7 +204,7 @@ button.sm{padding:8px 14px;font-size:11px}
       conv = await ElevenLabsClient.Conversation.startSession({
         agentId: AGENT,
         connectionType: 'websocket',
-        clientTools: { get_weather: getWeather, look_up: lookUp },
+        clientTools: { get_weather: getWeather, look_up: lookUp, get_crypto_price: getCryptoPrice },
         onConnect: function(){ countCall(); startClock(); status('You\'re live. Just talk.'); setRing(true,'Listening'); go.hidden=true; end.hidden=false; camBar.hidden=false; },
         onDisconnect: function(){ finish('Call ended. Press Talk to start again.'); },
         onError: function(m){ status('Something went wrong: '+(m && m.message ? m.message : m)); },
