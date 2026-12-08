@@ -160,13 +160,24 @@ button.sm{padding:8px 14px;font-size:11px}
   var ctx=face.getContext('2d'), F={base:null,mouth:[],blink:null,box:null,eyes:null,ready:false};
   (async function loadFace(){
     try{
-      var meta=await (await fetch('/irina/media/face/meta.json?v=2')).json();
+      var meta=await (await fetch('/irina/media/face/meta.json?v=3')).json();
       var img=function(u){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ok(i);}; i.onerror=no; i.src=u; }); };
       F.box=meta.box; F.eyes=meta.eyes; F.base=await img('/irina/media/face/base.jpg'); drawFace(performance.now());
       var ms=await Promise.all(meta.sprites.map(function(x){ return img('/irina/media/face/'+x[1].replace('.png','.webp')+'?v=2').then(function(i){ return [x[0],i]; }); }));
       ms.forEach(function(x){ (F.mouth[x[0]]=F.mouth[x[0]]||[]).push(x[1]); });
-      F.blink=await img('/irina/media/face/blink.webp'); F.ready=true;
-    }catch(e){}
+      F.blink=await img('/irina/media/face/blink.webp');
+      // Rounded and wide shapes taken from her video ads (o, oo, ee).
+      F.shape={}; var sh=meta.shapes||{};
+      await Promise.all(Object.keys(sh).map(function(k){ return Promise.all(sh[k].map(function(u){ return img('/irina/media/face/'+u); })).then(function(a){ F.shape[k]=a; }); }));
+      F.ready=true;
+      // Head on its own layer: body stays still, head moves the way she moved in her video ads.
+      var H=meta.head;
+      if(H){
+        var parts=await Promise.all([img('/irina/media/face/'+H.plate), img('/irina/media/face/'+H.src), fetch('/irina/media/face/'+H.motion).then(function(r){ return r.json(); })]);
+        var hc=document.createElement('canvas'); hc.width=parts[1].width; hc.height=parts[1].height;
+        F.plate=parts[0]; F.head=parts[1]; F.hc=hc; F.hx=hc.getContext('2d'); F.at=H.at; F.pivot=H.pivot; F.mo=parts[2];
+      }
+    }catch(e){ F.head=null; }
     if(!raf) raf=requestAnimationFrame(tick);
   })();
   var lvl='r', cur=null, prev=null, fadeAt=0, loudAt=0, vs=0, va=0.2, nod=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
@@ -174,7 +185,7 @@ button.sm{padding:8px 14px;font-size:11px}
   // Lip sync from the voice service's letter timing (websocket mode), in step with playback.
   // Mouth keys: 'r' rest (the portrait), 'c' closed lips, 1-4 how open.
   var AL=[], alAt=-1e9, LEAD=20, vpick=0, restAt=0;
-  var SHAPE={a:4,o:3,e:3,i:2,y:2,u:2,w:1,f:1,v:1,m:'c',b:'c',p:'c'};
+  var SHAPE={a:4,o:'O',e:'E',i:'E',y:'E',u:'U',w:'U',f:1,v:1,m:'c',b:'c',p:'c'};
   function onAlign(e){
     var a=e&&e.alignment, ch=a&&a.chars, st=a&&a.char_start_times_ms, du=a&&a.char_durations_ms;
     if(!ch||!st||!ch.length) return;
@@ -186,6 +197,7 @@ button.sm{padding:8px 14px;font-size:11px}
       var prevC=i>0?String(ch[i-1]).toLowerCase():'', nextC=i+1<ch.length?String(ch[i+1]):' ', last=AL[AL.length-1];
       if(last && c==='h' && /[tscw]/.test(prevC)){ last.t1=b+d; continue; }            // th, sh, ch, wh
       if(last && c==='h' && prevC==='p'){ last.k=1; last.t1=b+d; continue; }           // ph sounds like f
+      if(last && last.k==='O' && (c==='o'||c==='u') && prevC==='o'){ last.k='U'; last.t1=b+d; continue; } // oo, ou
       if(last && c==='e' && !/[a-z]/i.test(nextC) && /[a-z]/.test(prevC) && !/[aeiou]/.test(prevC)){ last.t1=b+d; continue; } // silent final e
       AL.push({t0:b, t1:b+d, k:/[a-z]/.test(c) ? (SHAPE.hasOwnProperty(c)?SHAPE[c]:2) : 'r'});
     }
@@ -198,16 +210,37 @@ button.sm{padding:8px 14px;font-size:11px}
   function mouthImg(k){
     if(k==='r') return null;
     if(k==='c') return (F.mouth[0]&&F.mouth[0][1])||null;
+    if(typeof k==='string'){ var s=F.shape&&F.shape[k]; if(s&&s.length) return s[vpick%s.length]; k=k==='E'?2:3; }
     var set=F.mouth[Math.min(k,F.mouth.length-1)]||F.mouth[0]; return set[vpick%set.length];
+  }
+  function paintFeatures(c,now,ox,oy){
+    var k=Math.min(1,(now-fadeAt)/FADE);
+    if(prev && k<1){ c.globalAlpha=(1-k)*0.85; c.drawImage(prev,F.box[0]-ox,F.box[1]-oy); }
+    if(cur){ c.globalAlpha=k*0.85; c.drawImage(cur,F.box[0]-ox,F.box[1]-oy); }
+    c.globalAlpha=1;
+    if(F.blink && now<blinkUntil) c.drawImage(F.blink,F.eyes[0]-ox,F.eyes[1]-oy);
+  }
+  // Head pose from her videos: a looping track of tilt (deg), side shift (px) and nod (deg).
+  var hp={r:0,x:0,p:0}, amp=0.35;
+  function headPose(now){
+    var M=F.mo, n=M.r.length, f=(now/1000*M.fps)%n, i=Math.floor(f), j=(i+1)%n, u=f-i;
+    var L=function(a){ return a[i]+(a[j]-a[i])*u; };
+    amp += ((speaking?1:0.35)-amp)*0.03;                     // calmer while she listens
+    hp.r=L(M.r)*amp; hp.x=L(M.x)*amp; hp.p=L(M.p)*amp;
+    return hp;
   }
   function drawFace(now){
     if(!F.base) return;
-    ctx.globalAlpha=1; ctx.drawImage(F.base,0,0);
-    var k=Math.min(1,(now-fadeAt)/FADE);
-    if(prev && k<1){ ctx.globalAlpha=(1-k)*0.85; ctx.drawImage(prev,F.box[0],F.box[1]); }
-    if(cur){ ctx.globalAlpha=k*0.85; ctx.drawImage(cur,F.box[0],F.box[1]); }
     ctx.globalAlpha=1;
-    if(F.blink && now<blinkUntil) ctx.drawImage(F.blink,F.eyes[0],F.eyes[1]);
+    if(!F.head || !F.ready){ ctx.drawImage(F.base,0,0); paintFeatures(ctx,now,0,0); return; }
+    var h=F.hx; h.globalCompositeOperation='copy'; h.globalAlpha=1; h.drawImage(F.head,0,0);
+    h.globalCompositeOperation='source-atop'; paintFeatures(h,now,F.at[0],F.at[1]); h.globalCompositeOperation='source-over';
+    var P=headPose(now), px=F.pivot[0], py=F.pivot[1];
+    // Turn about the neck so the chin stays on the scarf; a nod shortens the face slightly toward the neck.
+    var ang=(P.r*0.6 + P.x*0.6/380*57.3)*Math.PI/180, sy=1-P.p*0.0015;
+    ctx.drawImage(F.plate,0,0);
+    ctx.save(); ctx.translate(px,py); ctx.rotate(ang); ctx.scale(1,sy); ctx.translate(-px,-py);
+    ctx.drawImage(F.hc,F.at[0],F.at[1]); ctx.restore();
   }
   function startTalking(){ if(speaking) return; speaking=true; stage.classList.add('talking'); setRing(true,'Speaking'); }
   function stopTalking(){ AL=[]; if(!speaking) return; speaking=false; stage.classList.remove('talking'); if(conv) setRing(true,'Listening'); }
@@ -230,19 +263,21 @@ button.sm{padding:8px 14px;font-size:11px}
     }
     if(key!==null && key!==lvl){
       var num=typeof key==='number';
-      if(!num && typeof lvl==='number') restAt=now;
-      if(num && typeof lvl!=='number' && now-restAt>180) vpick^=1;   // new look only after a pause, no flicker
+      var vowel=num||/^[OUE]$/.test(key), wasV=typeof lvl==='number'||/^[OUE]$/.test(lvl);
+      if(!vowel && wasV) restAt=now;
+      if(vowel && !wasV && now-restAt>180) vpick^=1;                   // new look only after a pause, no flicker
       lvl=key; prev=cur; cur=mouthImg(key); fadeAt=now;
     }
     if(now>=nextBlink){ blinkUntil=now+140; nextBlink=now+2500+Math.random()*3500; if(Math.random()<0.15) nextBlink=now+400; }
     drawFace(now);
-    // Gentle life: slow head drift and tilt, and slight breathing. Small enough that the face stays steady.
-    var t=now/1000;
-    // Talking adds a small nod that follows her voice.
-    nod += ((speaking?Math.min(1,vs*2.2):0)-nod)*0.08;
-    var x=Math.sin(t*0.31)*1.1+Math.sin(t*0.11+2)*0.6, y=Math.sin(t*0.23+1)*0.7+Math.sin(t*0.41)*0.25+nod*0.9*Math.sin(t*3.1);
-    var r=Math.sin(t*0.19+0.5)*1.1+Math.sin(t*0.37)*0.35+nod*0.5*Math.sin(t*2.3+1), b=1+Math.sin(t*1.45)*0.006;
-    face.style.transform='translate('+x.toFixed(3)+'%,'+y.toFixed(3)+'%) rotate('+r.toFixed(3)+'deg) scale('+b.toFixed(4)+')';
+    // Body stays put; only slight breathing. Head motion is drawn on its own layer in drawFace.
+    var t=now/1000, b=1+Math.sin(t*1.45)*0.004;
+    if(F.head) face.style.transform='scale('+b.toFixed(4)+')';
+    else {
+      var x=Math.sin(t*0.31)*1.1+Math.sin(t*0.11+2)*0.6, y=Math.sin(t*0.23+1)*0.7+Math.sin(t*0.41)*0.25;
+      var r=Math.sin(t*0.19+0.5)*1.1+Math.sin(t*0.37)*0.35;
+      face.style.transform='translate('+x.toFixed(3)+'%,'+y.toFixed(3)+'%) rotate('+r.toFixed(3)+'deg) scale('+b.toFixed(4)+')';
+    }
     raf=requestAnimationFrame(tick);
   }
 
