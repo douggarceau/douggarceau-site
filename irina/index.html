@@ -23,7 +23,7 @@ main{width:100%;max-width:560px;padding:8px 16px 24px;display:flex;flex-directio
 h1{font:900 clamp(2rem,8vw,2.8rem)/1 var(--hd);color:var(--yel);margin:.35em 0 .1em;letter-spacing:.01em}
 .kick{font:800 11px var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--lt);opacity:.8}
 .stage{position:relative;width:min(100%,380px);aspect-ratio:9/16;max-height:64vh;margin:14px 0 0;border-radius:18px;overflow:hidden;background:#05090f;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.stage canvas{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:50% 30%;transform-origin:50% 38%;will-change:transform}
+.stage canvas{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;object-position:50% 30%;transform-origin:50% 38%;will-change:transform}
 .ring{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;background:rgba(5,9,15,.62);font:600 12px var(--lb);letter-spacing:.06em;color:var(--lt);backdrop-filter:blur(4px)}
 .ring i{width:8px;height:8px;border-radius:50%;background:#6b7380}
 .ring #left{opacity:.7;font-weight:500}
@@ -164,7 +164,7 @@ button.sm{padding:8px 14px;font-size:11px}
     }catch(e){}
     if(!raf) raf=requestAnimationFrame(tick);
   })();
-  var lvl=0, cur=null, prev=null, fadeAt=0, vs=0, va=0.2, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
+  var lvl=0, cur=null, prev=null, fadeAt=0, vs=0, va=0.2, nod=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
   var FADE=70, MAXL=3, fbuf=null;  // subtle: half-open at most, quick crossfades that track the audio
   function drawFace(now){
     if(!F.base) return;
@@ -196,8 +196,10 @@ button.sm{padding:8px 14px;font-size:11px}
     drawFace(now);
     // Gentle life: slow head drift and tilt, and slight breathing. Small enough that the face stays steady.
     var t=now/1000;
-    var x=Math.sin(t*0.23)*0.45+Math.sin(t*0.07+2)*0.25, y=Math.sin(t*0.17+1)*0.3+Math.sin(t*0.29)*0.12;
-    var r=Math.sin(t*0.13+0.5)*0.35+Math.sin(t*0.31)*0.12, b=1+Math.sin(t*1.45)*0.0035;
+    // Talking adds a small nod that follows her voice.
+    nod += ((speaking?Math.min(1,vs*2.2):0)-nod)*0.08;
+    var x=Math.sin(t*0.31)*1.1+Math.sin(t*0.11+2)*0.6, y=Math.sin(t*0.23+1)*0.7+Math.sin(t*0.41)*0.25+nod*0.9*Math.sin(t*3.1);
+    var r=Math.sin(t*0.19+0.5)*1.1+Math.sin(t*0.37)*0.35+nod*0.5*Math.sin(t*2.3+1), b=1+Math.sin(t*1.45)*0.006;
     face.style.transform='translate('+x.toFixed(3)+'%,'+y.toFixed(3)+'%) rotate('+r.toFixed(3)+'deg) scale('+b.toFixed(4)+')';
     raf=requestAnimationFrame(tick);
   }
@@ -227,7 +229,7 @@ button.sm{padding:8px 14px;font-size:11px}
       conv = await ElevenLabsClient.Conversation.startSession({
         agentId: AGENT,
         connectionType: 'websocket',
-        clientTools: { get_weather: getWeather, look_up: lookUp, get_crypto_price: getCryptoPrice, web_search: webSearch },
+        clientTools: { get_weather: getWeather, look_up: lookUp, get_crypto_price: getCryptoPrice, web_search: webSearch, look_at_camera: lookAtCamera },
         onConnect: function(){ countCall(); startClock(); status('You\'re live. Just talk.'); setRing(true,'Listening'); go.hidden=true; end.hidden=false; camBar.hidden=false; },
         onDisconnect: function(){ finish('Call ended. Press Talk to start again.'); },
         onError: function(m){ status('Something went wrong: '+(m && m.message ? m.message : m)); },
@@ -260,25 +262,35 @@ button.sm{padding:8px 14px;font-size:11px}
     try{
       try{ camStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'}}); }catch(err){ if(err&&err.name==='NotAllowedError'||err&&err.name==='NotFoundError'){ throw err; } camStream=await navigator.mediaDevices.getUserMedia({video:true}); }
       me.srcObject=camStream; await me.play(); me.classList.add('on'); camBtn.textContent='Camera off'; snap.hidden=false;
+      setTimeout(function(){ showFrame('I just turned my camera on so you can see me.').catch(function(){}); }, 900);
     }catch(e){ camBtn.textContent='Camera on'; status('Camera not available ('+(e&&e.name?e.name:'unknown error')+').'); }
   };
+  // Send her a still from the camera. She sees it as the visitor's next message.
+  async function showFrame(text){
+    if(!conv || !camStream || !me.videoWidth) return false;
+    var c=document.createElement('canvas'); c.width=me.videoWidth; c.height=me.videoHeight;
+    c.getContext('2d').drawImage(me,0,0,c.width,c.height);
+    var blob=await new Promise(function(r){ c.toBlob(r,'image/jpeg',0.8); });
+    var up=await conv.uploadFile(blob);
+    conv.sendMultimodalMessage({text:text, fileIds:[up.fileId]});
+    return true;
+  }
   snap.onclick=async function(){
     if(!conv || !camStream) return;
-    var c=document.createElement('canvas'); c.width=me.videoWidth||640; c.height=me.videoHeight||480;
-    c.getContext('2d').drawImage(me,0,0,c.width,c.height);
     snap.disabled=true; status('Showing her…');
-    try{
-      var blob=await new Promise(function(r){ c.toBlob(r,'image/jpeg',0.8); });
-      var up=await conv.uploadFile(blob);
-      conv.sendMultimodalMessage({text:'Take a quick look at what my camera sees right now.', fileIds:[up.fileId]});
-      status('She\'s looking.');
-    }catch(e){
-      try{ conv.sendContextualUpdate('The visitor just tried to show you their camera, but the picture did not come through.'); }catch(_){}
-      status('She couldn\'t see that one.');
-    }
+    try{ await showFrame('Take a quick look at what my camera sees right now.'); status('She\'s looking.'); }
+    catch(e){ try{ conv.sendContextualUpdate('The visitor just tried to show you their camera, but the picture did not come through.'); }catch(_){} status('She couldn\'t see that one.'); }
     snap.disabled=false;
   };
-
+  // Her tool: called when she needs to see the visitor.
+  async function lookAtCamera(){
+    if(!camStream) return 'The visitor\'s camera is off. Tell them in one short sentence to press Camera on below your picture so you can see them.';
+    try{
+      var ok=await showFrame('This is what my camera sees right now.');
+      if(!ok) return 'The camera is still starting. Ask them to give it a second.';
+      return 'A fresh camera picture was just sent and arrives as the visitor\'s next message. Say nothing now; describe it when it arrives.';
+    }catch(e){ return 'The camera picture did not come through. Ask them to press Show her.'; }
+  }
   go.onclick=begin;
   end.onclick=async function(){ var c=conv; finish('Call ended. Press Talk to start again.'); try{ if(c) await c.endSession(); }catch(e){} };
   window.addEventListener('pagehide',function(){ try{ if(conv) conv.endSession(); }catch(e){} });
