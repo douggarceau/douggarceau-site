@@ -113,7 +113,7 @@ button.sm{padding:8px 14px;font-size:11px}
     }catch(e){ return 'Reference service did not respond.'; }
   }
   // Web search through the server-side proxy in search-proxy/ (empty until deployed).
-  var SEARCH_URL='';
+  var SEARCH_URL='https://irina-search.douggarceau.workers.dev/';
   async function webSearch(p){
     var q=((p&&p.query)||'').trim(); if(!q) return 'No search query given.';
     if(!SEARCH_URL) return 'Web search is not connected yet.';
