@@ -23,7 +23,7 @@ main{width:100%;max-width:560px;padding:8px 16px 24px;display:flex;flex-directio
 h1{font:900 clamp(2rem,8vw,2.8rem)/1 var(--hd);color:var(--yel);margin:.35em 0 .1em;letter-spacing:.01em}
 .kick{font:800 11px var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--lt);opacity:.8}
 .stage{position:relative;width:min(100%,380px);aspect-ratio:9/16;max-height:64vh;margin:14px 0 0;border-radius:18px;overflow:hidden;background:#05090f;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.stage canvas{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;object-position:50% 30%;transform-origin:50% 38%;will-change:transform}
+.stage canvas{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;object-position:50% 30%;transform-origin:50% 38%;will-change:transform}
 .ring{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;background:rgba(5,9,15,.62);font:600 12px var(--lb);letter-spacing:.06em;color:var(--lt);backdrop-filter:blur(4px)}
 .ring i{width:8px;height:8px;border-radius:50%;background:#6b7380}
 .ring #left{opacity:.7;font-weight:500}
@@ -169,16 +169,37 @@ button.sm{padding:8px 14px;font-size:11px}
     }catch(e){}
     if(!raf) raf=requestAnimationFrame(tick);
   })();
-  var lvl=0, cur=null, prev=null, fadeAt=0, vs=0, va=0.2, nod=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
-  // Head beats: a small spring that each stressed syllable nudges, so the head moves with her words.
-  var hy=0, hvy=0, hr=0, hvr=0, hx=0, hvx=0, side=1, lastT=0, lastBeat=0, talkMix=0;
-  var CALM=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.35 : 1;
-  function beat(strength,now){
-    if(now-lastBeat<120) return; lastBeat=now; side=-side;
-    var k=CALM*strength;
-    hvy+=19*k; hvr+=side*10*k*(0.6+Math.random()*0.6); hvx+=side*4*k*Math.random();
+  var lvl='r', cur=null, prev=null, fadeAt=0, loudAt=0, vs=0, va=0.2, nod=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
+  var FADE=45, MAXL=3, fbuf=null;  // loudness fallback opens half-way at most; quick crossfades
+  // Lip sync from the voice service's letter timing (websocket mode), in step with playback.
+  // Mouth keys: 'r' rest (the portrait), 'c' closed lips, 1-4 how open.
+  var AL=[], alAt=-1e9, LEAD=20, vpick=0, restAt=0;
+  var SHAPE={a:4,o:3,e:3,i:2,y:2,u:2,w:1,f:1,v:1,m:'c',b:'c',p:'c'};
+  function onAlign(e){
+    var a=e&&e.alignment, ch=a&&a.chars, st=a&&a.char_start_times_ms, du=a&&a.char_durations_ms;
+    if(!ch||!st||!ch.length) return;
+    var t0=performance.now(); alAt=t0;
+    AL=AL.filter(function(x){ return x.t1>t0-200; });
+    for(var i=0;i<ch.length;i++){
+      var c=String(ch[i]||'').toLowerCase(), b=t0+(+st[i]||0);
+      var d=du&&du[i]!=null ? +du[i] : (st[i+1]!=null ? st[i+1]-st[i] : 80);
+      var prevC=i>0?String(ch[i-1]).toLowerCase():'', nextC=i+1<ch.length?String(ch[i+1]):' ', last=AL[AL.length-1];
+      if(last && c==='h' && /[tscw]/.test(prevC)){ last.t1=b+d; continue; }            // th, sh, ch, wh
+      if(last && c==='h' && prevC==='p'){ last.k=1; last.t1=b+d; continue; }           // ph sounds like f
+      if(last && c==='e' && !/[a-z]/i.test(nextC) && /[a-z]/.test(prevC) && !/[aeiou]/.test(prevC)){ last.t1=b+d; continue; } // silent final e
+      AL.push({t0:b, t1:b+d, k:/[a-z]/.test(c) ? (SHAPE.hasOwnProperty(c)?SHAPE[c]:2) : 'r'});
+    }
   }
-  var FADE=70, MAXL=3, fbuf=null;  // subtle: half-open at most, quick crossfades that track the audio
+  function alignedKey(now){
+    var t=now+LEAD;
+    for(var i=0;i<AL.length;i++){ if(t>=AL[i].t0 && t<AL[i].t1) return AL[i].k; }
+    return 'r';
+  }
+  function mouthImg(k){
+    if(k==='r') return null;
+    if(k==='c') return (F.mouth[0]&&F.mouth[0][1])||null;
+    var set=F.mouth[Math.min(k,F.mouth.length-1)]||F.mouth[0]; return set[vpick%set.length];
+  }
   function drawFace(now){
     if(!F.base) return;
     ctx.globalAlpha=1; ctx.drawImage(F.base,0,0);
@@ -189,39 +210,38 @@ button.sm{padding:8px 14px;font-size:11px}
     if(F.blink && now<blinkUntil) ctx.drawImage(F.blink,F.eyes[0],F.eyes[1]);
   }
   function startTalking(){ if(speaking) return; speaking=true; stage.classList.add('talking'); setRing(true,'Speaking'); }
-  function stopTalking(){ if(!speaking) return; speaking=false; stage.classList.remove('talking'); if(conv) setRing(true,'Listening'); }
+  function stopTalking(){ AL=[]; if(!speaking) return; speaking=false; stage.classList.remove('talking'); if(conv) setRing(true,'Listening'); }
   function voiceLevel(){ if(!conv) return 0; try{ return conv.getOutputVolume()||0; }catch(e){ return 0; } }
   function tick(now){
     var v=voiceLevel();
     vs += (v>vs ? 0.7 : 0.5)*(v-vs);
     if(vs>0.06) va += 0.03*(vs-va); else va += 0.01*(0.2-va);
-    if(F.ready && now>=nextMouth){
-      // Follow syllables, not overall loudness: open on peaks above her running level, close in the dips.
+    if(vs>0.02) loudAt=now;
+    var aligned=AL.length>0 && now-alAt<1500, key=null;
+    if(F.ready && aligned){
+      key=alignedKey(now);
+      if(typeof key==='number' && key>=3 && vs<0.6*va) key--;      // softer syllables open less
+      if(now-loudAt>150) key='r';                                    // audio stopped (e.g. interrupted)
+    } else if(F.ready && now>=nextMouth){
+      // No letter timing: follow syllables, not overall loudness. Open on peaks above her running level, close in the dips.
       var open=vs<0.06?0:Math.max(0,Math.min(1,(vs-0.7*va)/(0.75*va))), n=Math.min(MAXL,F.mouth.length-1);
       var target=open<0.18?0:Math.max(1,Math.min(n,Math.round(open*n)));
-      if(target!==lvl){
-        if(speaking && target>lvl && target>=2) beat(target>=MAXL?1:0.65, now);
-        lvl=target; var set=F.mouth[lvl]||F.mouth[0];
-        prev=cur; cur= lvl===0 ? null : set[(Math.random()*set.length)|0]; fadeAt=now;
-      }
-      nextMouth=now+60;
+      key=target===0?'r':target; nextMouth=now+40;
+    }
+    if(key!==null && key!==lvl){
+      var num=typeof key==='number';
+      if(!num && typeof lvl==='number') restAt=now;
+      if(num && typeof lvl!=='number' && now-restAt>180) vpick^=1;   // new look only after a pause, no flicker
+      lvl=key; prev=cur; cur=mouthImg(key); fadeAt=now;
     }
     if(now>=nextBlink){ blinkUntil=now+140; nextBlink=now+2500+Math.random()*3500; if(Math.random()<0.15) nextBlink=now+400; }
     drawFace(now);
     // Gentle life: slow head drift and tilt, and slight breathing. Small enough that the face stays steady.
     var t=now/1000;
-    // While she talks, each stressed syllable gives a small dip and tilt, with a little extra movement between.
-    var dt=Math.min(0.05,Math.max(0.001,(now-(lastT||now))/1000)); lastT=now;
-    talkMix += ((speaking?1:0)-talkMix)*Math.min(1,dt*3);
-    var K=70, D=2*Math.sqrt(K)*0.55;
-    hvy+=(-K*hy-D*hvy)*dt; hy+=hvy*dt;
-    hvr+=(-K*hr-D*hvr)*dt; hr+=hvr*dt;
-    hvx+=(-K*hx-D*hvx)*dt; hx+=hvx*dt;
-    hy=Math.max(-1.6,Math.min(1.6,hy)); hr=Math.max(-0.7,Math.min(0.7,hr)); hx=Math.max(-0.6,Math.min(0.6,hx));
-    var x=Math.sin(t*0.31)*1.1+Math.sin(t*0.11+2)*0.6+hx*0.6+talkMix*CALM*0.2*Math.sin(t*1.7);
-    var y=Math.sin(t*0.23+1)*0.7+Math.sin(t*0.41)*0.25+hy*0.55;
-    var r=Math.sin(t*0.19+0.5)*1.1+Math.sin(t*0.37)*0.35+hr*0.9+talkMix*CALM*0.25*Math.sin(t*1.3+1);
-    var b=1+Math.sin(t*1.45)*0.006+Math.abs(hy)*0.004;
+    // Talking adds a small nod that follows her voice.
+    nod += ((speaking?Math.min(1,vs*2.2):0)-nod)*0.08;
+    var x=Math.sin(t*0.31)*1.1+Math.sin(t*0.11+2)*0.6, y=Math.sin(t*0.23+1)*0.7+Math.sin(t*0.41)*0.25+nod*0.9*Math.sin(t*3.1);
+    var r=Math.sin(t*0.19+0.5)*1.1+Math.sin(t*0.37)*0.35+nod*0.5*Math.sin(t*2.3+1), b=1+Math.sin(t*1.45)*0.006;
     face.style.transform='translate('+x.toFixed(3)+'%,'+y.toFixed(3)+'%) rotate('+r.toFixed(3)+'deg) scale('+b.toFixed(4)+')';
     raf=requestAnimationFrame(tick);
   }
@@ -255,6 +275,7 @@ button.sm{padding:8px 14px;font-size:11px}
         onConnect: function(){ countCall(); startClock(); status('You\'re live. Just talk.'); setRing(true,'Listening'); go.hidden=true; end.hidden=false; camBar.hidden=false; },
         onDisconnect: function(){ finish('Call ended. Press Talk to start again.'); },
         onError: function(m){ status('Something went wrong: '+(m && m.message ? m.message : m)); },
+        onAudioAlignmentPlayback: onAlign,
         onModeChange: function(m){ if(m && m.mode==='speaking') startTalking(); else stopTalking(); },
         onMessage: function(m){
           if(!m || !m.message) return;
