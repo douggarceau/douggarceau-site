@@ -87,11 +87,18 @@ button.sm{padding:8px 14px;font-size:11px}
       var list=(g&&g.results)||[]; if(!list.length) return 'No weather location found for '+place+'.';
       var pick=list.find(function(x){ return (x.admin1&&rest.indexOf(x.admin1.toLowerCase())>=0)||(x.country&&rest.indexOf(x.country.toLowerCase())>=0); })
         || (/jamestown/i.test(name)&&!/,/.test(place)? list.find(function(x){return x.admin1==='Rhode Island';}) : null) || list[0];
-      var w=await getJSON('https://api.open-meteo.com/v1/forecast?latitude='+pick.latitude+'&longitude='+pick.longitude+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto');
-      var c=w.current, d=w.daily, r=function(x){return Math.round(x);};
-      var out=pick.name+(pick.admin1?', '+pick.admin1:'')+' right now: '+r(c.temperature_2m)+' F (feels like '+r(c.apparent_temperature)+'), '+(WX[c.weather_code]||'conditions code '+c.weather_code)+', wind '+r(c.wind_speed_10m)+' mph.';
-      var days=['Today','Tomorrow','The day after'];
-      for(var i=0;i<d.time.length;i++) out+=' '+days[i]+': '+(WX[d.weather_code[i]]||'')+', high '+r(d.temperature_2m_max[i])+' F, low '+r(d.temperature_2m_min[i])+' F, '+(d.precipitation_probability_max[i]==null?'':d.precipitation_probability_max[i]+'% chance of precipitation')+'.';
+      var w=await getJSON('https://api.open-meteo.com/v1/forecast?latitude='+pick.latitude+'&longitude='+pick.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,uv_index&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset,uv_index_max,wind_speed_10m_max&forecast_days=4&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto');
+      var c=w.current, d=w.daily, r=function(x){return x==null?'n/a':Math.round(x);};
+      var dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+      var hm=function(iso){ if(!iso) return 'n/a'; var t=iso.split('T')[1].split(':'), h=+t[0]; return ((h%12)||12)+':'+t[1]+(h<12?' AM':' PM'); };
+      var nowRain=null; try{ var hi=w.hourly.time.indexOf(c.time.slice(0,13)+':00'); if(hi>=0) nowRain=w.hourly.precipitation_probability[hi]; }catch(e){}
+      var out=pick.name+(pick.admin1?', '+pick.admin1:'')+' right now (local time '+hm(c.time)+'): '+(WX[c.weather_code]||'conditions code '+c.weather_code)+
+        ', '+r(c.temperature_2m)+' F, feels like '+r(c.apparent_temperature)+' F. Humidity '+r(c.relative_humidity_2m)+'%, dew point '+r(c.dew_point_2m)+' F. '+
+        'Wind '+(dirs[Math.round((c.wind_direction_10m||0)/22.5)%16])+' '+r(c.wind_speed_10m)+' mph, gusts '+r(c.wind_gusts_10m)+' mph. Cloud cover '+r(c.cloud_cover)+'%. '+
+        'Visibility '+(c.visibility==null?'n/a':(c.visibility/1609.34).toFixed(1)+' miles')+'. Pressure '+(c.pressure_msl==null?'n/a':(c.pressure_msl*0.02953).toFixed(2)+' inches of mercury')+'. '+
+        'UV index '+(c.uv_index==null?'n/a':c.uv_index.toFixed(0))+'. Precipitation in the last hour '+(c.precipitation||0).toFixed(2)+' inches'+(nowRain==null?'':', chance of precipitation this hour '+nowRain+'%')+'.';
+      var days=['Today','Tomorrow','In two days','In three days'];
+      for(var i=0;i<d.time.length;i++) out+=' '+days[i]+' ('+d.time[i]+'): '+(WX[d.weather_code[i]]||'')+', high '+r(d.temperature_2m_max[i])+' F, low '+r(d.temperature_2m_min[i])+' F, '+r(d.precipitation_probability_max[i])+'% chance of precipitation, '+(d.precipitation_sum[i]||0).toFixed(2)+' inches expected, max wind '+r(d.wind_speed_10m_max[i])+' mph, UV max '+r(d.uv_index_max[i])+', sunrise '+hm(d.sunrise[i])+', sunset '+hm(d.sunset[i])+'.';
       return out;
     }catch(e){ return 'Weather service did not respond.'; }
   }
@@ -118,42 +125,46 @@ button.sm{padding:8px 14px;font-size:11px}
   var ctx=face.getContext('2d'), F={base:null,mouth:[],blink:null,box:null,eyes:null,ready:false};
   (async function loadFace(){
     try{
-      var meta=await (await fetch('/irina/media/face/meta.json')).json();
+      var meta=await (await fetch('/irina/media/face/meta.json?v=2')).json();
       var img=function(u){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ok(i);}; i.onerror=no; i.src=u; }); };
-      F.box=meta.box; F.eyes=meta.eyes; F.base=await img('/irina/media/face/base.jpg'); drawFace();
-      var ms=await Promise.all(meta.sprites.map(function(x){ return img('/irina/media/face/'+x[1].replace('.png','.webp')).then(function(i){ return [x[0],i]; }); }));
+      F.box=meta.box; F.eyes=meta.eyes; F.base=await img('/irina/media/face/base.jpg'); drawFace(performance.now());
+      var ms=await Promise.all(meta.sprites.map(function(x){ return img('/irina/media/face/'+x[1].replace('.png','.webp')+'?v=2').then(function(i){ return [x[0],i]; }); }));
       ms.forEach(function(x){ (F.mouth[x[0]]=F.mouth[x[0]]||[]).push(x[1]); });
       F.blink=await img('/irina/media/face/blink.webp'); F.ready=true;
     }catch(e){}
     if(!raf) raf=requestAnimationFrame(tick);
   })();
-  var lvl=0, cur=null, vs=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
-  function drawFace(){
+  var lvl=0, cur=null, prev=null, fadeAt=0, vs=0, nextMouth=0, blinkUntil=0, nextBlink=performance.now()+2500;
+  var FADE=70;
+  function drawFace(now){
     if(!F.base) return;
-    ctx.drawImage(F.base,0,0);
-    if(cur) ctx.drawImage(cur,F.box[0],F.box[1]);
-    if(F.blink && performance.now()<blinkUntil) ctx.drawImage(F.blink,F.eyes[0],F.eyes[1]);
+    ctx.globalAlpha=1; ctx.drawImage(F.base,0,0);
+    var k=Math.min(1,(now-fadeAt)/FADE);
+    if(prev && k<1){ ctx.globalAlpha=1-k; ctx.drawImage(prev,F.box[0],F.box[1]); }
+    if(cur){ ctx.globalAlpha=k; ctx.drawImage(cur,F.box[0],F.box[1]); }
+    ctx.globalAlpha=1;
+    if(F.blink && now<blinkUntil) ctx.drawImage(F.blink,F.eyes[0],F.eyes[1]);
   }
   function startTalking(){ if(speaking) return; speaking=true; stage.classList.add('talking'); setRing(true,'Speaking'); }
   function stopTalking(){ if(!speaking) return; speaking=false; stage.classList.remove('talking'); if(conv) setRing(true,'Listening'); }
   function tick(now){
     var v=0; if(conv){ try{ v=conv.getOutputVolume()||0; }catch(e){} }
-    // fast open, slower close, like a real jaw
-    vs += (v>vs ? 0.6 : 0.25)*(v-vs);
+    vs += (v>vs ? 0.5 : 0.2)*(v-vs);
     if(F.ready && now>=nextMouth){
       var open=Math.max(0,Math.min(1,(vs-0.03)/0.36)), n=F.mouth.length-1;
-      var target=open<0.04?0:Math.max(1,Math.min(n,Math.round(open*n+(Math.random()-0.5)*0.9)));
-      if(target!==lvl || Math.random()<0.25){
+      var target=open<0.05?0:Math.max(1,Math.min(n,Math.round(open*n)));
+      if(target>lvl+2) target=lvl+2; if(target<lvl-2) target=lvl-2;
+      if(target!==lvl){
         lvl=target; var set=F.mouth[lvl]||F.mouth[0];
-        cur= lvl===0 ? null : set[(Math.random()*set.length)|0];
+        prev=cur; cur= lvl===0 ? null : set[(Math.random()*set.length)|0]; fadeAt=now;
       }
-      nextMouth=now+55+Math.random()*35;
+      nextMouth=now+80;
     }
-    if(now>=nextBlink){ blinkUntil=now+130; nextBlink=now+2600+Math.random()*3800; }
-    drawFace();
-    // Mostly still: a slow, tiny drift, with a slight lift while she speaks.
-    var t=now/1000, k=speaking?1:0.6;
-    face.style.transform='translate('+(Math.sin(t*0.31)*0.35*k).toFixed(3)+'%,'+(Math.sin(t*0.23+1)*0.25*k - vs*0.6).toFixed(3)+'%) rotate('+(Math.sin(t*0.17+2)*0.22*k).toFixed(3)+'deg)';
+    if(now>=nextBlink){ blinkUntil=now+130; nextBlink=now+3000+Math.random()*4000; }
+    drawFace(now);
+    // Head stays still: only a very slow, barely visible drift.
+    var t=now/1000;
+    face.style.transform='translate('+(Math.sin(t*0.21)*0.18).toFixed(3)+'%,'+(Math.sin(t*0.16+1)*0.12).toFixed(3)+'%)';
     raf=requestAnimationFrame(tick);
   }
 
