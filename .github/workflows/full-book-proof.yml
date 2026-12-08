@@ -1,16 +1,8 @@
 name: Build the full book edition
+# Runs only when started by hand. Its input, book-edition/manuscript.txt, was moved to a private repo
+# on Nov 23, 2026, so a run on every save could only fail. Put the push trigger back if the file returns.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/full-book-proof.yml'
-      - 'the-names-he-carried/book-edition/**'
-      - 'the-names-he-carried/book.json'
-      - 'the-names-he-carried/img/**'
-      - 'the-names-he-carried/sir-nathaniel/index.html'
-      - 'the-names-he-carried/cold-case-file/items.json'
-      - 'the-names-he-carried/cold-case-file/register.json'
 
 permissions:
   contents: write

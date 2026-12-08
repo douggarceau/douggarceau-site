@@ -1,19 +1,8 @@
 name: Verify the book's reading pages
+# Runs only when started by hand. It still expects the book on the home page and the chapter
+# recordings that were made private on Nov 23, 2026, so a run on every save could only fail.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'the-names-he-carried/**/*.html'
-      - 'the-names-he-carried/index.html'
-      - 'the-names-he-carried/design/**'
-      - 'the-names-he-carried/img/*.svg'
-      - 'the-names-he-carried/book.json'
-      - 'the-names-he-carried/people.json'
-      - '.github/check-reading-paper.cjs'
-      - '.github/audit-book-page.cjs'
-      - '.github/check-book-sharing.cjs'
-      - '.github/workflows/reading-paper.yml'
 permissions:
   contents: read
 jobs:
