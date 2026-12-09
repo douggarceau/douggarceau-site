@@ -1,0 +1,22 @@
+{
+ "investigation": "INV-009",
+ "question": "Q-033",
+ "written": "2026-12-09 about 02:30 UTC (2026-12-08 evening, New York), cycle 14, before davinci/scripts/flanking_baserate.py was written or run",
+ "disclosure": "Before this file was written, one exploratory listing of library seal titles matching tree/plant and royal-name words was printed (rough counts seen: West Asia about 1,880 seal-type objects with 11 tree/plant and 15 royal-name titles; Egypt about 2,670 with 31 plant and 371 royal-name titles, before the exclusions below). The predictions are therefore not blind to the rough base rates; they are blind to the exact tests.",
+ "question_text": "Are trees (West Asia) and royal names (Egypt) more likely to sit in the middle of a two-sided flanking composition than their general frequency on each region's seals predicts, and are the 'no tree in Egypt / no royal name in West Asia' exclusions more than each region's base rates would produce?",
+ "units": {
+  "base_rate_objects": "Library (data/bulk.json) objects dated no later than AD 1000, title naming a seal, sealing, scarab, scaraboid, cowroid, stamp, signet, plaque or design amulet, region West Asia or Egypt (same rule as flanking_centers.py), title with at least one design code (INV-009 motif vocabulary, or the royal-name code below). Amulets shaped as objects (title says column, scepter, pendant, beads or frog) are excluded because the plant word names the amulet's shape, not a design on it. All objects coded as flanking in cycle 12 or 13 are removed. Duplicates (same region, same title, same start year) counted once.",
+  "flanked_designs": "Unique flanking designs already coded: library (data/flanking_centers.json, 19) plus held-out primary and secondary (data/flanking_heldout.json, 13). No new coding."
+ },
+ "codes": {
+  "tree / plant": "tree, trees, palmette, plant(s), palm, branch, lotus, papyrus, flower(s)",
+  "royal name / king": "cartouche, throne name, prenomen, Horus name, king, king's, pharaoh, royal, queen, princess, prince, 'name' (Met titles of Egyptian scarabs use 'name' almost only for royal names; disclosed limitation)"
+ },
+ "predictions": {
+  "B1": "West Asia: the share of flanked designs with a tree/plant centre is greater than the share of West Asian base-rate objects showing a tree/plant anywhere (one-sided exact binomial p < 0.05).",
+  "B2": "Egypt: the share of flanked designs with a royal-name centre is greater than the share of Egyptian base-rate objects showing a royal name anywhere (one-sided exact binomial p < 0.05).",
+  "B3": "The exclusions are NOT explained by base rates: under each region's own base rate of the other region's emblem, the chance that none of its flanked designs has that centre is below 0.05. (Expected to FAIL; stated so the strongest alternative explanation can be accepted or rejected on the numbers.)",
+  "B4": "Within each region, objects showing the emblem are more often flanking compositions than objects showing any other design code (one-sided Fisher exact p < 0.05): West Asia tree/plant; Egypt royal name."
+ },
+ "interpretation_rule": "If B1 and B4 hold for West Asia, the tree is a genuine flanking-centre convention there, beyond its general frequency. If B2 and B4 fail for Egypt, the Egyptian royal-name centres reflect only how common royal names are on Egyptian seals. If B3 fails, the cross-regional exclusions are expected from base rates alone and are not evidence of a regional rule."
+}

@@ -1,0 +1,128 @@
+{
+ "script": "davinci/scripts/flanking_baserate.py",
+ "prereg": "davinci/data/flanking_baserate_prereg.json",
+ "base_rate_units": {
+  "West Asia": {
+   "n": 195,
+   "tree / plant": 5,
+   "royal name / king": 14
+  },
+  "Egypt": {
+   "n": 203,
+   "tree / plant": 13,
+   "royal name / king": 118
+  }
+ },
+ "flanked_designs": {
+  "West Asia": {
+   "n": 21,
+   "centres": [
+    "animal",
+    "deity",
+    "human figure",
+    "other sign or emblem",
+    "standard / pillar",
+    "sun disc",
+    "tree / plant",
+    "unclear / none"
+   ],
+   "emblem_centres": 8
+  },
+  "Egypt": {
+   "n": 11,
+   "centres": [
+    "animal",
+    "ankh (life sign)",
+    "deity",
+    "other sign or emblem",
+    "royal name / king",
+    "standard / pillar",
+    "sun disc"
+   ],
+   "emblem_centres": 4
+  }
+ },
+ "B1_B2": {
+  "West Asia": {
+   "emblem": "tree / plant",
+   "base_rate": 0.0256,
+   "flanked_share": 0.381,
+   "k": 8,
+   "n": 21,
+   "enrichment": 14.9,
+   "p_one_sided": 2.82e-08
+  },
+  "Egypt": {
+   "emblem": "royal name / king",
+   "base_rate": 0.5813,
+   "flanked_share": 0.364,
+   "k": 4,
+   "n": 11,
+   "enrichment": 0.6,
+   "p_one_sided": 0.961
+  }
+ },
+ "B3": {
+  "West Asia": {
+   "absent_centre": "royal name / king",
+   "base_rate_of_absent_emblem": 0.0718,
+   "n_flanked": 21,
+   "observed_with_that_centre": 0,
+   "chance_none_if_base_rate": 0.209
+  },
+  "Egypt": {
+   "absent_centre": "tree / plant",
+   "base_rate_of_absent_emblem": 0.064,
+   "n_flanked": 11,
+   "observed_with_that_centre": 0,
+   "chance_none_if_base_rate": 0.483
+  }
+ },
+ "B4": {
+  "West Asia": {
+   "emblem": "tree / plant",
+   "emblem_objects_flanking": 6,
+   "emblem_objects_not": 5,
+   "other_objects_flanking": 10,
+   "other_objects_not": 190,
+   "flanking_rate_emblem": 0.545,
+   "flanking_rate_other": 0.05,
+   "p_one_sided": 2.62e-05,
+   "emblem_flanking_examples": [
+    "Seal ring: horned animals flanking a tree",
+    "Cylinder seal and modern impression: kneeling archer and goats flanking tree ",
+    "Cylinder seal and modern impression: creature flanking stylized tree",
+    "Cylinder seal and modern impression: weather gods framing heraldic griffins at tree below winged sun disc and ibexes",
+    "Seal ring and modern impression: two sphinxes flanking a tree",
+    "Cylinder seal and modern impression: palmette tree flanked by winged griffin and caprid; figure between them with raised hands; ingot"
+   ]
+  },
+  "Egypt": {
+   "emblem": "royal name / king",
+   "emblem_objects_flanking": 2,
+   "emblem_objects_not": 118,
+   "other_objects_flanking": 9,
+   "other_objects_not": 85,
+   "flanking_rate_emblem": 0.017,
+   "flanking_rate_other": 0.096,
+   "p_one_sided": 0.999,
+   "emblem_flanking_examples": [
+    "Plaque with the Name of Amenhotep III Flanked by Two Uraei",
+    "Scarab Inscribed with the Name Maatkare (Hatshepsut) Flanked by Two Red Crowns"
+   ]
+  }
+ },
+ "verdicts": {
+  "B1": "held",
+  "B2": "failed",
+  "B3": "failed",
+  "B4_West_Asia": "held",
+  "B4_Egypt": "failed"
+ },
+ "sensitivity_B2_narrow_royal_code": {
+  "base_rate": 0.4089,
+  "flanked_share": 0.364,
+  "p_one_sided": 0.724,
+  "note": "not pre-registered; bare 'name' removed from the royal code"
+ }
+}
