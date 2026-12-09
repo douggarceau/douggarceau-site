@@ -35,7 +35,7 @@ const S={
   side:'buy'
 };
 if(!S.watch.stocks)S.watch.stocks=DEF_WATCH.stocks.slice();if(!S.watch.crypto)S.watch.crypto=DEF_WATCH.crypto.slice();
-const Q={};let scanOK=null,movers=null,moversT=0,moversSrc='',lastOK=0,lastFail=0,unseen=0;
+const Q={};let scanOK=null,scanFailAt=0,movers=null,moversT=0,moversSrc='',lastOK=0,lastFail=0,unseen=0,pauseTill=0,fails=0,cacheT=0;
 const tradable=s=>isCrypto(s)||(/^(NASDAQ|NYSE|AMEX|CBOE):/.test(s)&&s!=='NASDAQ:IXIC');
 
 /* ---------- formatting ---------- */
@@ -60,19 +60,23 @@ const nameOf=s=>{const t=TAPE.find(x=>x[1]===s)||SECT.find(x=>x[1]===s);return t
 const rangeBar=q=>{if(!q||!(q.high>q.low))return '';const p=Math.max(0,Math.min(100,(q.close-q.low)/(q.high-q.low)*100));return `<i class="rb" title="Where the price sits in today's range"><i style="left:${p.toFixed(1)}%"></i></i>`};
 function nyParts(d=new Date()){const o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short',hour12:false}).formatToParts(d).forEach(p=>o[p.type]=p.value);return o}
 const nyDate=()=>{const p=nyParts();return p.year+'-'+p.month+'-'+p.day};
+/* last prices seen, kept 12 hours, so a slow or busy feed still shows real numbers with their time */
+(()=>{const c=load('qc',null);if(c&&c.t&&c.d===nyDate()&&Date.now()-c.t<432e5&&c.q){Object.assign(Q,c.q);cacheT=c.t}})();
+function saveQ(){const q={};for(const k in Q){const d=Q[k];if(d&&d.t>cacheT){const o=Object.assign({},d);delete o.tick;delete o.tk;q[k]=o}}if(Object.keys(q).length)save('qc',{t:lastOK,d:nyDate(),q:Object.assign({},(load('qc',{}).d===nyDate()&&load('qc',{}).q)||{},q)})}
 
 /* ---------- quotes ---------- */
 function put(s,d){const old=Q[s];d.t=Date.now();if(old&&isFinite(old.close)&&d.close!==old.close){d.tick=d.close>old.close?1:-1;d.tk=d.t}else if(old){d.tick=old.tick;d.tk=old.tk}Q[s]=d}
 async function one(s){try{const r=await fetch(TVQ+encodeURIComponent(s)+'&fields='+F.join(',')+'&no_404=true',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();lastOK=Date.now();if(d&&isFinite(d.close)){put(s,d);return d}}catch(_){lastFail=Date.now()}return null}
-async function scan(list){if(scanOK===false||!list.length)return false;
+async function scan(list){if(!list.length||(scanOK===false&&Date.now()-scanFailAt<60000))return false;
   try{const r=await fetch(TVSCAN,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({symbols:{tickers:list},columns:F})});
     if(!r.ok)throw 0;const j=await r.json();(j.data||[]).forEach(row=>{const d={};F.forEach((f,i)=>d[f]=row.d[i]);if(isFinite(d.close))put(row.s,d)});scanOK=true;lastOK=Date.now();return true}
-  catch(_){scanOK=false;return false}}
+  catch(_){scanOK=false;scanFailAt=Date.now();lastFail=Date.now();return false}}
 const STOCKX=/^(NASDAQ|NYSE|AMEX|CBOE):/;
-async function pull(list){list=[...new Set(list.filter(Boolean))];
+async function pull(list){if(Date.now()<pauseTill)return;list=[...new Set(list.filter(Boolean))];const before=lastOK;
   const st=list.filter(s=>STOCKX.test(s)),rest=list.filter(s=>!STOCKX.test(s));
   const ok=await scan(st);const per=ok?rest:list;
-  for(let i=0;i<per.length;i+=8)await Promise.all(per.slice(i,i+8).map(one))}
+  for(let i=0;i<per.length;i+=6){await Promise.all(per.slice(i,i+6).map(one));if(lastFail>lastOK&&lastOK===before)break}
+  if(lastOK>before){fails=0;pauseTill=0;saveQ()}else{fails++;pauseTill=Date.now()+Math.min(300000,15000*2**Math.min(fails,5))}}
 function needed(){return TAPE.map(t=>t[1]).concat(SECT.map(t=>t[1]),S.watch.stocks,S.watch.crypto,S.hold.map(h=>h.s),Object.keys(S.acct.pos),S.acct.orders.filter(o=>o.status==='Open').map(o=>o.s),S.palert.filter(a=>!a.hit).map(a=>a.s),[S.sel.stocks,S.sel.crypto])}
 function neededCrypto(){return needed().filter(isCrypto)}
 
@@ -237,7 +241,7 @@ function rTab(){root.querySelectorAll('[data-tab]').forEach(b=>{const on=b.datas
     `<div class="gd-h gd-h2">Today's market alerts <i>${AL.list.length}</i></div>`+(AL.list.length?`<table class="num"><thead><tr><th>Time (ET)</th><th>Alert</th><th>Price</th></tr></thead><tbody>${AL.list.map(a=>`<tr><td>${E(hm(a.t))}</td><td style="text-align:left"><span class="${a.ch<0?'dn':a.ch>0?'up':''}">${E(a.txt)}</span></td><td>${a.price!=null?'$'+px(a.price):''}</td></tr>`).join('')}</tbody></table>`:'<div class="gd-empty">No big moves recorded yet today.</div>');
     const b=$('gdBadge');b.hidden=true}}
 function rStat(){const ok=lastOK&&Date.now()-lastOK<60000&&!(lastFail>lastOK);const led=$('gdFeed');led.className='led '+(ok?'green':lastOK||lastFail?'red':'blue');
-  const n=Object.keys(Q).length;$('gdFeedT').textContent=ok?'Feed live · '+n+' symbols · updated '+new Date(lastOK).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}):lastFail&&!lastOK?'Feed not reachable':'Connecting'}
+  const n=Object.keys(Q).length;$('gdFeedT').textContent=ok?'Feed live · '+n+' symbols · updated '+new Date(lastOK).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}):(lastOK||cacheT)&&lastFail?'Feed busy, retrying · prices as of '+new Date(lastOK||cacheT).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):lastFail?'Feed not reachable, retrying':cacheT?'Connecting · prices as of '+new Date(cacheT).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Connecting'}
 function rClock(){const z=[['New York','America/New_York'],['London','Europe/London'],['Tokyo','Asia/Tokyo']];
   $('gdClocks').innerHTML=z.map(([n,tz],i)=>`<span><em>${n}</em>${new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:i?undefined:'2-digit',hour12:false})}</span>`).join('');
   const [k,t]=session();const m=$('gdMkt');m.className='gd-mkt '+k;m.querySelector('span').textContent=t;m.querySelector('.led').className='led '+(k==='open'?'green':k==='closed'?'red':'blue')}
@@ -312,7 +316,7 @@ new ResizeObserver(()=>{const h=root.offsetHeight;if(Math.abs(h-lastH)<2)return;
 let busy=false,first=true,cbusy=false;
 async function refresh(){if(busy||root.hidden||document.hidden)return;busy=true;try{await pull(needed());if(checkLimits())rTab();scanAlerts(first);first=false;renderData()}finally{busy=false}}
 async function refreshCrypto(){if(cbusy||busy||first||root.hidden||document.hidden)return;cbusy=true;try{await pull(neededCrypto());if(checkLimits())rTab();scanAlerts(false);renderData()}finally{cbusy=false}}
-function start(){placeDesk();setInterval(placeDesk,400);setInterval(refresh,15000);setInterval(refreshCrypto,5000);setInterval(()=>{if(!root.hidden)rClock()},1000);
+function start(){placeDesk();setInterval(placeDesk,400);setInterval(refresh,15000);setInterval(refreshCrypto,10000);setInterval(()=>{if(!root.hidden)rClock()},1000);
   setInterval(()=>{if(!root.hidden&&!document.hidden&&S.tab==='movers')loadMovers()},60000);
   setInterval(()=>{if(!root.hidden)rAlerts()},30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
