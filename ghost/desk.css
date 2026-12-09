@@ -1,120 +1,233 @@
-/* Ghost Wealth Systems: Trading Desk (top of the front page). Scoped to #gdesk. */
-#gdesk{--d0:#0A1428;--d1:#0F1F36;--d2:#13294A;--dl:rgba(255,255,255,.16);--dt:#FFFFFF;--dm:#C9CED6;--dr:#E8000B;--up:#3FD07A;--dn:#FF5A5A;
-  width:100%;max-width:1240px;margin:0 auto;display:grid;gap:12px;color:var(--dt);font:500 14px/1.4 "Libre Franklin",system-ui,sans-serif;text-align:left}
+/* Ghost Wealth Systems: Trading Desk (top of the front page). Scoped to #gdesk. Terminal look. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
+#gdesk{--b0:#03060C;--b1:#060B15;--b2:#0A1322;--hd:#0C1830;--ln:#1B2840;--ln2:#25385A;--tx:#E9EEF5;--dm:#8C9BB3;--rd:#E8000B;--up:#1FCB6A;--dn:#FF3B3B;--bl:#2F8CFF;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--sans:"Libre Franklin",system-ui,sans-serif;
+  position:relative;width:100%;max-width:1240px;margin:0 auto;display:grid;gap:8px;color:var(--tx);font:500 13px/1.35 var(--sans);text-align:left;
+  background:var(--b0);border:1px solid var(--ln);border-radius:6px;padding:8px;box-shadow:0 0 0 1px #000,0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(47,140,255,.06)}
 #gdesk[hidden]{display:none!important}
 #gdesk *{box-sizing:border-box}
-#gdesk span,#gdesk b,#gdesk i,#gdesk em,#gdesk button,#gdesk input,#gdesk select,#gdesk label,#gdesk output,#gdesk td,#gdesk th,#gdesk div{font-family:"Libre Franklin",system-ui,sans-serif!important;font-style:normal!important}
-#gdesk .num{font-variant-numeric:tabular-nums}
+#gdesk span,#gdesk b,#gdesk i,#gdesk em,#gdesk button,#gdesk input,#gdesk select,#gdesk label,#gdesk td,#gdesk th,#gdesk div,#gdesk p{font-family:var(--sans)!important;font-style:normal!important}
+#gdesk .num,#gdesk .num *,#gdesk .gd-h,#gdesk .gd-h *,#gdesk .gd-tape *,#gdesk th,#gdesk .gd-btn,#gdesk .gd-go,#gdesk .gd-seg button,#gdesk .gd-tabs button,#gdesk .gd-top *,#gdesk .gd-al-list *,#gdesk .gd-al-h *,#gdesk .gd-qh .s,#gdesk .gd-qh .p,#gdesk .gd-qh .c,#gdesk .gd-qh .lv,#gdesk .gd-row .s,#gdesk .gd-row .r *,#gdesk .gd-heat-g *{font-family:var(--mono)!important;font-variant-numeric:tabular-nums}
 #gdesk .up{color:var(--up)!important}#gdesk .dn{color:var(--dn)!important}#gdesk .fl{color:var(--dm)!important}
 #gdesk button{cursor:pointer}
-#gdesk .gd-pane{background:linear-gradient(180deg,var(--d2),var(--d1));border:1px solid var(--dl);border-radius:12px;padding:12px;min-width:0}
-#gdesk .gd-h{font:800 12px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--dt);margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-#gdesk .gd-h i{font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--dm)}
-#gdesk .gd-msg{min-height:16px;font-size:12px;color:var(--dm);margin:4px 0}
+#gdesk .gd-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gdesk .gd-pane{background:var(--b1);border:1px solid var(--ln);border-radius:3px;padding:8px;min-width:0;position:relative}
+#gdesk .gd-h{font-weight:700;font-size:11px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);margin:-8px -8px 8px;padding:6px 8px;background:linear-gradient(90deg,var(--hd),var(--b1));border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#gdesk .gd-h::before{content:"";width:3px;align-self:stretch;background:var(--rd);margin:-6px 0 -6px -8px;box-shadow:0 0 8px rgba(232,0,11,.8)}
+#gdesk .gd-h i{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--dm);margin-left:auto}
+#gdesk .gd-h2{margin:10px 0 6px}
+#gdesk .gd-msg{min-height:15px;font-size:11.5px;color:var(--dm);margin:4px 0}
 #gdesk .gd-msg.err{color:var(--dn)}#gdesk .gd-msg.ok{color:var(--up)}
 
-/* top bar */
-#gdesk .gd-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--dr);padding:0 0 10px}
-#gdesk .gd-title{font:700 26px/1.1 "Playfair Display",Georgia,serif!important;letter-spacing:0;color:#fff;margin-right:auto}
-#gdesk .gd-seg{display:inline-flex;border:1px solid var(--dl);border-radius:8px;overflow:hidden;background:var(--d0)}
-#gdesk .gd-seg button{all:unset;cursor:pointer;padding:8px 16px;font:800 12px/1 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--dm)}
-#gdesk .gd-seg button.on{background:var(--dr);color:#fff}
-#gdesk .gd-seg button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-#gdesk .gd-stat{font-size:12px;color:var(--dm);width:100%;order:3}
+/* status lights */
+#gdesk .led{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:#3A4560;vertical-align:middle}
+#gdesk .led.green{background:var(--up);box-shadow:0 0 6px var(--up),0 0 14px rgba(31,203,106,.55);animation:gdPulse 2s ease-in-out infinite}
+#gdesk .led.red{background:var(--rd);box-shadow:0 0 6px var(--rd),0 0 14px rgba(232,0,11,.6);animation:gdBlink 1.1s steps(2,jump-none) infinite}
+#gdesk .led.blue{background:var(--bl);box-shadow:0 0 6px var(--bl),0 0 14px rgba(47,140,255,.55);animation:gdPulse 1.4s ease-in-out infinite}
+@keyframes gdPulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes gdBlink{0%{opacity:1}100%{opacity:.2}}
 
-/* ticker strip */
-#gdesk .gd-tape{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-#gdesk .gd-tape button{all:unset;cursor:pointer;flex:0 0 auto;display:grid;gap:2px;padding:8px 12px;border:1px solid var(--dl);border-radius:8px;background:var(--d1);min-width:128px}
-#gdesk .gd-tape button:hover,#gdesk .gd-tape button:focus-visible{border-color:#fff}
-#gdesk .gd-tape .n{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dm)}
-#gdesk .gd-tape .p{font-size:15px;font-weight:800;color:#fff}
-#gdesk .gd-tape .c{font-size:12px;font-weight:700}
+/* top bar */
+#gdesk .gd-top{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:8px 10px;background:linear-gradient(180deg,#0E1B33,#070D19);border:1px solid var(--ln);border-bottom:2px solid var(--rd);border-radius:3px;box-shadow:0 2px 14px rgba(232,0,11,.18)}
+#gdesk .gd-brand{display:flex;align-items:center;gap:8px;margin-right:auto;min-width:0}
+#gdesk .gd-brand b{font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+#gdesk .gd-feedt{font-size:11px;color:var(--dm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gdesk .gd-clocks{display:flex;gap:14px;font-size:12px;color:#fff;font-weight:600}
+#gdesk .gd-clocks em{color:var(--dm);font-weight:500;margin-right:6px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+#gdesk .gd-mkt{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--ln2);border-radius:3px;background:#050A14}
+#gdesk .gd-mkt.open{border-color:rgba(31,203,106,.6);color:var(--up);box-shadow:0 0 12px rgba(31,203,106,.25),inset 0 0 8px rgba(31,203,106,.12)}
+#gdesk .gd-mkt.closed{border-color:rgba(232,0,11,.5);color:#FF6A6A}
+#gdesk .gd-mkt.pre,#gdesk .gd-mkt.post{border-color:rgba(47,140,255,.6);color:#6FB0FF;box-shadow:0 0 12px rgba(47,140,255,.2)}
+#gdesk .gd-seg{display:inline-flex;border:1px solid var(--ln2);border-radius:3px;overflow:hidden;background:#050A14}
+#gdesk .gd-seg button{all:unset;cursor:pointer;padding:7px 14px;font-size:11px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--dm);transition:background .2s,color .2s,box-shadow .2s}
+#gdesk .gd-seg button:hover{color:#fff}
+#gdesk .gd-seg button.on{background:var(--bl);color:#fff;box-shadow:0 0 14px rgba(47,140,255,.7)}
+#gdesk .gd-seg button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#gdesk .gd-sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(120,170,255,.10) 50%,transparent 60%);transform:translateX(-100%);animation:gdSweep 7s ease-in-out infinite}
+@keyframes gdSweep{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* ticker tape (scrolling) */
+#gdesk .gd-tape{overflow:hidden;border:1px solid var(--ln);border-radius:3px;background:#020409;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+#gdesk .gd-track{display:flex;width:max-content;animation:gdTape 60s linear infinite}
+#gdesk .gd-tape:hover .gd-track,#gdesk .gd-tape:focus-within .gd-track{animation-play-state:paused}
+@keyframes gdTape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#gdesk .gd-track button{all:unset;cursor:pointer;flex:0 0 auto;display:flex;align-items:baseline;gap:8px;padding:7px 16px;border-right:1px solid var(--ln);white-space:nowrap}
+#gdesk .gd-track button:hover,#gdesk .gd-track button:focus-visible{background:rgba(47,140,255,.12)}
+#gdesk .gd-track .n{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7FB6FF}
+#gdesk .gd-track .p{font-size:13px;font-weight:700;color:#fff;padding:0 2px;border-radius:2px}
+#gdesk .gd-track .c{font-size:12px;font-weight:600}
+
+/* tick flashes: a real price change briefly lights the number */
+#gdesk .fu{animation:gdFu 1.5s ease-out}
+#gdesk .fd{animation:gdFd 1.5s ease-out}
+@keyframes gdFu{0%{background:rgba(31,203,106,.55);color:#fff;box-shadow:0 0 14px rgba(31,203,106,.8)}100%{background:transparent;box-shadow:none}}
+@keyframes gdFd{0%{background:rgba(255,59,59,.55);color:#fff;box-shadow:0 0 14px rgba(255,59,59,.8)}100%{background:transparent;box-shadow:none}}
+
+/* market alerts strip */
+#gdesk .gd-alerts{display:flex;align-items:stretch;border:1px solid rgba(232,0,11,.55);border-radius:3px;background:linear-gradient(90deg,rgba(232,0,11,.16),#05080F 30%);box-shadow:0 0 18px rgba(232,0,11,.18),inset 0 0 12px rgba(232,0,11,.08);min-height:40px}
+#gdesk .gd-al-h{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 12px;border-right:1px solid rgba(232,0,11,.45);background:rgba(232,0,11,.14)}
+#gdesk .gd-al-h b{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+#gdesk .gd-al-h span{font-size:10.5px;color:#FF8A8A}
+#gdesk .gd-al-list{flex:1;display:flex;gap:6px;overflow-x:auto;padding:5px 6px;scrollbar-width:thin;align-items:center}
+#gdesk .al{all:unset;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--ln2);border-radius:3px;background:#070C16;font-size:12px;white-space:nowrap;transition:border-color .2s}
+#gdesk .al .tm{color:var(--dm);font-size:11px}
+#gdesk .al .tx{color:#fff;font-weight:600}
+#gdesk .al .pr{color:var(--dm);font-size:11px}
+#gdesk .al.pos{border-left:3px solid var(--up)}
+#gdesk .al.neg{border-left:3px solid var(--dn)}
+#gdesk .al.neu{border-left:3px solid var(--bl)}
+#gdesk .al.u2.pos{box-shadow:0 0 8px rgba(31,203,106,.25)}
+#gdesk .al.u2.neg{box-shadow:0 0 8px rgba(255,59,59,.3)}
+#gdesk .al.u3.pos{border-color:rgba(31,203,106,.8);box-shadow:0 0 14px rgba(31,203,106,.45);animation:gdGlowU 2.4s ease-in-out infinite}
+#gdesk .al.u3.neg{border-color:rgba(255,59,59,.85);box-shadow:0 0 14px rgba(255,59,59,.5);animation:gdGlowD 2.4s ease-in-out infinite}
+#gdesk .al.u3.neu{border-color:rgba(47,140,255,.8);box-shadow:0 0 14px rgba(47,140,255,.45)}
+#gdesk .al.new{animation:gdNew .9s steps(2,jump-none) 6}
+#gdesk .al:hover,#gdesk .al:focus-visible{border-color:#fff}
+#gdesk .al-empty{font-size:12px;color:var(--dm);padding:0 6px;white-space:nowrap}
+@keyframes gdGlowU{0%,100%{box-shadow:0 0 6px rgba(31,203,106,.3)}50%{box-shadow:0 0 18px rgba(31,203,106,.65)}}
+@keyframes gdGlowD{0%,100%{box-shadow:0 0 6px rgba(255,59,59,.35)}50%{box-shadow:0 0 18px rgba(255,59,59,.75)}}
+@keyframes gdNew{0%{background:rgba(255,255,255,.18)}100%{background:#070C16}}
+
+/* heat map */
+#gdesk .gd-heat{padding-bottom:6px}
+#gdesk .gd-heat-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:4px}
+#gdesk .gd-heat-g button{all:unset;cursor:pointer;display:grid;gap:1px;padding:6px 7px;border-radius:2px;border:1px solid rgba(255,255,255,.06);transition:box-shadow .6s,background .6s}
+#gdesk .gd-heat-g button:hover,#gdesk .gd-heat-g button:focus-visible{border-color:#fff}
+#gdesk .gd-heat-g .n{font-size:10.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--sans)!important}
+#gdesk .gd-heat-g .c{font-size:14px;font-weight:700;color:#fff;border-radius:2px;justify-self:start;padding:0 2px}
+#gdesk .gd-heat-g .t{font-size:10px;color:rgba(255,255,255,.65)}
 
 /* main grid */
-#gdesk .gd-grid{display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:12px;align-items:stretch}
-#gdesk .gd-add{display:flex;gap:6px}
-#gdesk input,#gdesk select{width:100%;min-width:0;background:var(--d0)!important;color:#fff!important;border:1px solid var(--dl)!important;border-radius:8px!important;padding:8px 10px!important;font-size:14px!important;font-weight:500;height:auto;margin:0;box-shadow:none!important}
-#gdesk input:focus,#gdesk select:focus{outline:2px solid #fff;outline-offset:0}
-#gdesk .gd-btn{all:unset;cursor:pointer;flex:0 0 auto;padding:8px 12px;border-radius:8px;border:1px solid var(--dl);background:var(--d0);font:800 12px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:center}
-#gdesk .gd-btn:hover,#gdesk .gd-btn:focus-visible{border-color:#fff}
-#gdesk .gd-rows{display:grid;gap:0;overflow-y:auto;max-height:446px}
-#gdesk .gd-row{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--dl)}
+#gdesk .gd-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;gap:8px;align-items:stretch}
+#gdesk .gd-add{display:flex;gap:4px}
+#gdesk input,#gdesk select{width:100%;min-width:0;background:#02050B!important;color:#fff!important;border:1px solid var(--ln2)!important;border-radius:2px!important;padding:7px 8px!important;font-size:13px!important;font-weight:500;height:auto;margin:0;box-shadow:none!important;font-family:var(--mono)!important}
+#gdesk input::placeholder{color:#5E6E88}
+#gdesk input:focus,#gdesk select:focus{outline:1px solid var(--bl);outline-offset:0;box-shadow:0 0 10px rgba(47,140,255,.45)!important}
+#gdesk .gd-btn{all:unset;cursor:pointer;flex:0 0 auto;padding:7px 10px;border-radius:2px;border:1px solid var(--ln2);background:#0A1426;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:center;transition:border-color .2s,box-shadow .2s}
+#gdesk .gd-btn:hover,#gdesk .gd-btn:focus-visible{border-color:var(--bl);box-shadow:0 0 10px rgba(47,140,255,.45)}
+#gdesk .gd-rows{display:grid;overflow-y:auto;max-height:468px;scrollbar-width:thin}
+#gdesk .gd-row{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:6px 4px;border-top:1px solid var(--ln)}
 #gdesk .gd-row:first-child{border-top:0}
-#gdesk .gd-row:hover,#gdesk .gd-row:focus-visible,#gdesk .gd-row.sel{background:rgba(255,255,255,.06)}
-#gdesk .gd-row.sel{box-shadow:inset 3px 0 0 var(--dr)}
-#gdesk .gd-row .s{font-weight:800;color:#fff;display:block}
-#gdesk .gd-row .d{display:block;font-size:11.5px;color:var(--dm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gdesk .gd-row .r{text-align:right;display:grid}
-#gdesk .gd-row .r .p{font-weight:700;color:#fff}
-#gdesk .gd-row .r .c{font-size:12px;font-weight:700}
-#gdesk .gd-x{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;color:var(--dm);font-size:16px}
+#gdesk .gd-row:hover,#gdesk .gd-row:focus-visible{background:rgba(47,140,255,.08)}
+#gdesk .gd-row.sel{background:linear-gradient(90deg,rgba(47,140,255,.22),rgba(47,140,255,.04));box-shadow:inset 2px 0 0 var(--bl)}
+#gdesk .gd-row .s{font-weight:700;color:#fff;display:block;font-size:13px}
+#gdesk .gd-row .d{display:block;font-size:10.5px;color:var(--dm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gdesk .gd-row .r{text-align:right;display:grid;justify-items:end}
+#gdesk .gd-row .r .p{font-weight:700;color:#fff;font-size:13px;padding:0 3px;border-radius:2px}
+#gdesk .gd-row .r .c{font-size:11.5px;font-weight:600}
+#gdesk .gd-x{all:unset;cursor:pointer;width:20px;height:20px;display:grid;place-items:center;border-radius:2px;color:#5E6E88;font-size:15px}
 #gdesk .gd-x:hover,#gdesk .gd-x:focus-visible{color:#fff;background:rgba(255,255,255,.1)}
+/* day-range bar */
+#gdesk i.rb{display:block;position:relative;height:3px;margin-top:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,59,59,.55),rgba(140,155,179,.3),rgba(31,203,106,.55))}
+#gdesk i.rb>i{position:absolute;top:-2px;width:3px;height:7px;margin-left:-1px;background:#fff;border-radius:1px;box-shadow:0 0 6px #fff;transition:left .8s}
 
 /* quote + chart */
-#gdesk .gd-main{display:grid;grid-template-rows:auto 1fr;gap:10px}
-#gdesk .gd-quote{display:grid;gap:6px}
-#gdesk .gd-qh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-#gdesk .gd-qh .s{font:800 22px/1 "Libre Franklin",system-ui,sans-serif!important;color:#fff}
-#gdesk .gd-qh .d{color:var(--dm);font-size:13px}
-#gdesk .gd-qh .p{font:800 28px/1 "Libre Franklin",system-ui,sans-serif!important;color:#fff;margin-left:auto}
-#gdesk .gd-qh .c{font-size:15px;font-weight:800}
-#gdesk .gd-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:4px 12px;font-size:12.5px;color:var(--dm)}
-#gdesk .gd-facts b{color:#fff;font-weight:700;margin-left:4px}
-#gdesk .gd-chart{height:420px;border:1px solid var(--dl);border-radius:8px;overflow:hidden;background:var(--d1)}
+#gdesk .gd-main{display:grid;grid-template-rows:auto auto 1fr;gap:6px}
+#gdesk .gd-quote{display:grid;gap:6px;padding:2px 2px 4px;border-bottom:1px solid var(--ln)}
+#gdesk .gd-qh{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+#gdesk .gd-qh .s{font-size:22px;font-weight:700;line-height:1;color:#fff;letter-spacing:.02em}
+#gdesk .gd-qh .d{color:var(--dm);font-size:12px}
+#gdesk .gd-qh .lv{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dm);border:1px solid var(--ln2);padding:2px 7px;border-radius:2px}
+#gdesk .gd-qh .p{font-size:30px;font-weight:700;line-height:1;color:#fff;margin-left:auto;padding:2px 4px;border-radius:2px}
+#gdesk .gd-qh .c{font-size:14px;font-weight:700}
+#gdesk .gd-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:3px 12px;font-size:11px;color:var(--dm);text-transform:uppercase;letter-spacing:.04em}
+#gdesk .gd-facts b{display:block;color:#fff;font-weight:600;font-size:12.5px;text-transform:none;letter-spacing:0}
+#gdesk .gd-quote>i.rb{height:4px}
+#gdesk .gd-palert{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#gdesk .gd-palert select{width:auto}
+#gdesk .gd-palert input{width:110px;flex:0 0 110px}
+#gdesk .gd-pal-l{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);font-family:var(--mono)!important}
+#gdesk .gd-palert .gd-msg{margin:0}
+#gdesk .gd-chart{height:420px;border:1px solid var(--ln);border-radius:2px;overflow:hidden;background:#060B15}
 #gdesk .gd-chart>div{height:100%}
 #gdesk .gd-chart .tradingview-widget-container,#gdesk .gd-chart .tradingview-widget-container__widget{height:100%;width:100%}
 #gdesk .gd-chart .tradingview-widget-copyright{display:none}
 
 /* order ticket */
-#gdesk .gd-ticket{display:grid;gap:8px;align-content:start}
-#gdesk .gd-sub{font-size:12px;color:var(--dm);margin-top:-4px}
-#gdesk .gd-ticket label{display:grid;gap:4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--dm)}
+#gdesk .gd-ticket{display:grid;gap:7px;align-content:start}
+#gdesk .gd-sub{font-size:11px;color:var(--dm);margin-top:-2px}
+#gdesk .gd-ticket label{display:grid;gap:3px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dm);font-family:var(--mono)!important}
 #gdesk .gd-side{display:grid;grid-template-columns:1fr 1fr}
-#gdesk .gd-side button{padding:10px 0}
-#gdesk .gd-side button[data-side=buy].on{background:#1F8A4C;color:#fff}
-#gdesk .gd-side button[data-side=sell].on{background:var(--dr);color:#fff}
-#gdesk .gd-tsym{font:800 18px/1.2 "Libre Franklin",system-ui,sans-serif!important;color:#fff}
-#gdesk .gd-est{font-size:13px;color:var(--dm);border-top:1px solid var(--dl);padding-top:8px;display:grid;gap:2px}
-#gdesk .gd-est b{color:#fff}
-#gdesk .gd-go{all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:8px;background:var(--dr);color:#fff;font:800 13px/1 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase}
-#gdesk .gd-go:hover,#gdesk .gd-go:focus-visible{filter:brightness(1.15);outline:2px solid #fff;outline-offset:2px}
-#gdesk .gd-go.buy{background:#1F8A4C}
-#gdesk .gd-cash{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12.5px;color:var(--dm);border-top:1px solid var(--dl);padding-top:8px}
+#gdesk .gd-side button{padding:9px 0;text-align:center}
+#gdesk .gd-side button[data-side=buy].on{background:#14873F;color:#fff;box-shadow:0 0 14px rgba(31,203,106,.55)}
+#gdesk .gd-side button[data-side=sell].on{background:var(--rd);color:#fff;box-shadow:0 0 14px rgba(232,0,11,.6)}
+#gdesk .gd-tsym{font-size:15px;font-weight:700;color:#fff;text-transform:none;letter-spacing:0;font-family:var(--mono)!important}
+#gdesk .gd-est{font-size:12px;color:var(--dm);border-top:1px solid var(--ln);padding-top:7px;display:grid;gap:2px}
+#gdesk .gd-est b{color:#fff;font-family:var(--mono)!important}
+#gdesk .gd-go{all:unset;cursor:pointer;text-align:center;padding:11px;border-radius:2px;background:var(--rd);color:#fff;font-size:12px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 16px rgba(232,0,11,.45);transition:filter .2s,box-shadow .2s}
+#gdesk .gd-go:hover,#gdesk .gd-go:focus-visible{filter:brightness(1.15);outline:1px solid #fff;outline-offset:2px}
+#gdesk .gd-go.buy{background:#14873F;box-shadow:0 0 16px rgba(31,203,106,.4)}
+#gdesk .gd-cash{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:11.5px;color:var(--dm);border-top:1px solid var(--ln);padding-top:7px}
 #gdesk .gd-cash b{color:#fff;text-align:right}
 
 /* lower panel */
-#gdesk .gd-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--dl);margin:-2px 0 10px;padding-bottom:8px}
-#gdesk .gd-tabs button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;font:800 12px/1 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:var(--dm)}
-#gdesk .gd-tabs button.on{background:var(--d0);color:#fff;box-shadow:inset 0 -2px 0 var(--dr)}
-#gdesk .gd-tabs button:focus-visible{outline:2px solid #fff}
-#gdesk .gd-tabbody{height:340px;overflow:auto}
-#gdesk .gd-sum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:13px;color:var(--dm)}
-#gdesk .gd-sum b{display:block;font-size:18px;color:#fff;font-weight:800}
+#gdesk .gd-tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--ln);margin:-8px -8px 8px;padding:4px 4px 0;background:linear-gradient(180deg,var(--hd),var(--b1))}
+#gdesk .gd-tabs button{all:unset;cursor:pointer;padding:8px 11px;font-size:11px;font-weight:700;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:6px}
+#gdesk .gd-tabs button:hover{color:#fff}
+#gdesk .gd-tabs button.on{color:#fff;border-bottom-color:var(--bl);background:rgba(47,140,255,.1);box-shadow:0 6px 12px -8px rgba(47,140,255,.9)}
+#gdesk .gd-tabs button:focus-visible{outline:1px solid #fff}
+#gdesk .gd-badge{display:inline-block;min-width:17px;padding:1px 4px;border-radius:9px;background:var(--rd);color:#fff;font-size:10px;text-align:center;box-shadow:0 0 10px rgba(232,0,11,.8);animation:gdBlink 1s steps(2,jump-none) infinite}
+#gdesk .gd-badge[hidden]{display:none}
+#gdesk .gd-tabbody{height:330px;overflow:auto;scrollbar-width:thin}
+#gdesk .gd-sum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:10.5px;color:var(--dm);text-transform:uppercase;letter-spacing:.06em}
+#gdesk .gd-sum b{display:block;font-size:17px;color:#fff;font-weight:700;text-transform:none;letter-spacing:0}
 #gdesk .gd-form{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin:0 0 10px;align-items:end}
-#gdesk .gd-form label{display:grid;gap:3px;font-size:11.5px;font-weight:700;color:var(--dm)}
-#gdesk .gd-mvbar{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:12px;color:var(--dm)}
+#gdesk .gd-form label{display:grid;gap:3px;font-size:10.5px;font-weight:600;color:var(--dm);text-transform:uppercase;letter-spacing:.06em}
+#gdesk .gd-mvbar{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:11.5px;color:var(--dm)}
 #gdesk .gd-mvbar select{width:auto}
-#gdesk table{width:100%;border-collapse:collapse;font-size:13px}
-#gdesk th{font:800 11px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--dm)!important;text-align:right;padding:6px 8px;border-bottom:1px solid var(--dl);white-space:nowrap;background:none!important}
-#gdesk td{text-align:right;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08);color:#fff!important;white-space:nowrap;background:none!important}
+#gdesk table{width:100%;border-collapse:collapse;font-size:12.5px}
+#gdesk th{font-size:10.5px;font-weight:600;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#7FB6FF!important;text-align:right;padding:5px 8px;border-bottom:1px solid var(--ln2);white-space:nowrap;background:none!important}
+#gdesk td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln);color:#fff!important;white-space:nowrap;background:none!important}
+#gdesk tbody tr:hover td{background:rgba(47,140,255,.07)!important}
 #gdesk th:first-child,#gdesk td:first-child{text-align:left}
-#gdesk td .lk{all:unset;cursor:pointer;font-weight:800;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
-#gdesk td .lk:hover,#gdesk td .lk:focus-visible{text-decoration-color:#fff}
-#gdesk td .nm{display:block;font-size:11.5px;color:var(--dm);max-width:220px;overflow:hidden;text-overflow:ellipsis}
-#gdesk .gd-empty{padding:18px 4px;color:var(--dm);font-size:13px}
-#gdesk .gd-foot{font-size:12px;color:var(--dm);line-height:1.5}
+#gdesk td .lk{all:unset;cursor:pointer;font-weight:700;color:#7FB6FF;font-family:var(--mono)!important}
+#gdesk td .lk:hover,#gdesk td .lk:focus-visible{color:#fff;text-decoration:underline}
+#gdesk td .nm{display:block;font-size:10.5px;color:var(--dm);max-width:220px;overflow:hidden;text-overflow:ellipsis;font-family:var(--sans)!important}
+#gdesk .gd-empty{padding:16px 4px;color:var(--dm);font-size:12.5px}
+#gdesk .gd-foot{font-size:11px;color:var(--dm);line-height:1.5;padding:2px 4px}
 #gdesk .gd-foot a{color:#fff;font-weight:700}
 
-@media (max-width:1100px){#gdesk .gd-grid{grid-template-columns:230px minmax(0,1fr)}#gdesk .gd-ticket{grid-column:1 / -1;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}#gdesk .gd-ticket .gd-h,#gdesk .gd-ticket .gd-sub{grid-column:1 / -1}}
+/* pop-up alerts */
+#gdesk .gd-toasts{position:fixed;right:14px;bottom:14px;z-index:9999;display:grid;gap:8px;width:min(360px,calc(100vw - 28px));pointer-events:none}
+#gdesk .gd-toast{all:unset;pointer-events:auto;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:3px;background:#070D19;border:1px solid var(--ln2);color:#fff;font-size:12.5px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:gdIn .35s ease-out}
+#gdesk .gd-toast.pos{border-color:rgba(31,203,106,.8);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px rgba(31,203,106,.4)}
+#gdesk .gd-toast.neg{border-color:rgba(255,59,59,.85);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px rgba(255,59,59,.45)}
+#gdesk .gd-toast.neu{border-color:rgba(47,140,255,.8);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px rgba(47,140,255,.4)}
+#gdesk .gd-toast .led{margin-top:4px}
+#gdesk .gd-toast b{display:block;font-weight:600;font-family:var(--sans)!important}
+#gdesk .gd-toast em{display:block;font-size:11px;color:var(--dm);margin-top:2px}
+#gdesk .gd-toast.out{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+@keyframes gdIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* load-in */
+#gdesk.boot>*{animation:gdBoot .6s cubic-bezier(.2,.7,.2,1) both}
+#gdesk.boot>*:nth-child(2){animation-delay:.08s}#gdesk.boot>*:nth-child(3){animation-delay:.16s}#gdesk.boot>*:nth-child(4){animation-delay:.24s}#gdesk.boot>*:nth-child(5){animation-delay:.32s}#gdesk.boot>*:nth-child(6){animation-delay:.4s}#gdesk.boot>*:nth-child(7){animation-delay:.48s}
+#gdesk.boot>.gd-toasts{animation:none}
+@keyframes gdBoot{from{opacity:0;transform:translateY(10px);filter:brightness(2)}to{opacity:1;transform:none;filter:none}}
+#gdesk.boot::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--bl);box-shadow:0 0 14px var(--bl),0 0 30px rgba(47,140,255,.6);animation:gdScan 1.6s ease-in-out both;pointer-events:none;z-index:5}
+@keyframes gdScan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+
+@media (max-width:1100px){#gdesk .gd-grid{grid-template-columns:230px minmax(0,1fr)}#gdesk .gd-ticket{grid-column:1 / -1;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}#gdesk .gd-ticket .gd-h,#gdesk .gd-ticket .gd-sub{grid-column:1 / -1}#gdesk .gd-clocks span:nth-child(3){display:none}}
 @media (max-width:760px){
+  #gdesk{padding:5px;gap:6px;border-radius:0;border-left:0;border-right:0}
   #gdesk .gd-grid{grid-template-columns:minmax(0,1fr)}
   #gdesk .gd-main{order:-1}
   #gdesk .gd-rows{max-height:300px}
-  #gdesk .gd-chart{height:340px}
-  #gdesk .gd-qh .p{font-size:24px;margin-left:0;width:100%}
-  #gdesk .gd-title{font-size:22px!important}
+  #gdesk .gd-chart{height:330px}
+  #gdesk .gd-qh .p{font-size:26px;margin-left:0}
+  #gdesk .gd-brand{width:100%}
+  #gdesk .gd-feedt{display:none}
+  #gdesk .gd-clocks{gap:10px;font-size:11px}
+  #gdesk .gd-clocks span:nth-child(2),#gdesk .gd-clocks span:nth-child(3){display:none}
+  #gdesk .gd-alerts{flex-direction:column}
+  #gdesk .gd-al-h{padding:6px 10px;border-right:0;border-bottom:1px solid rgba(232,0,11,.45)}
+  #gdesk .gd-heat-g{grid-template-columns:repeat(3,minmax(0,1fr))}
   #gdesk .gd-form{grid-template-columns:1fr 1fr}
   #gdesk .gd-form .gd-btn{grid-column:1 / -1}
   #gdesk .gd-tabbody{height:380px}
-  #gdesk .gd-tabs button{padding:8px 9px;font-size:11px!important}
+  #gdesk .gd-tabs button{padding:8px 7px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  #gdesk *,#gdesk *::before,#gdesk *::after,#gdesk.boot::after{animation:none!important;transition:none!important}
+  #gdesk .gd-tape{overflow-x:auto}
 }
