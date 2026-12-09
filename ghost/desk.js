@@ -78,7 +78,7 @@ async function pull(list){if(Date.now()<pauseTill)return;list=[...new Set(list.f
   for(let i=0;i<per.length;i+=6){await Promise.all(per.slice(i,i+6).map(one));if(lastFail>lastOK&&lastOK===before)break}
   if(lastOK>before){fails=0;pauseTill=0;saveQ()}else{fails++;pauseTill=Date.now()+Math.min(300000,15000*2**Math.min(fails,5))}}
 /* only ask the feed for what is on screen or owned, to keep the request count low */
-function needed(){const cr=S.mode==='crypto';return TAPE.map(t=>t[1]).concat(cr?S.watch.crypto.concat(COINS.slice(0,12)):SECT.map(t=>t[1]).concat(S.watch.stocks),S.hold.map(h=>h.s),Object.keys(S.acct.pos),S.acct.orders.filter(o=>o.status==='Open').map(o=>o.s),S.palert.filter(a=>!a.hit).map(a=>a.s),[S.sel[S.mode]])}
+function needed(){const cr=S.mode==='crypto';return tapeList().concat(cr?S.watch.crypto.concat(COINS.slice(0,12)):SECT.map(t=>t[1]).concat(S.watch.stocks),S.hold.map(h=>h.s),Object.keys(S.acct.pos),S.acct.orders.filter(o=>o.status==='Open').map(o=>o.s),S.palert.filter(a=>!a.hit).map(a=>a.s),[S.sel[S.mode]])}
 function neededCrypto(){return S.mode==='crypto'?[S.sel.crypto]:[]}
 
 /* symbol lookup: AAPL -> NASDAQ:AAPL, sol -> CRYPTO:SOLUSD */
