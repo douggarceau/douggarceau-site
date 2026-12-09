@@ -10,7 +10,7 @@ const TVQ='https://scanner.tradingview.com/symbol?symbol=';
 const TVSCAN='https://scanner.tradingview.com/america/scan';
 const F=['close','change','change_abs','description','high','low','open','volume','market_cap_basic','price_52_week_high','price_52_week_low','update_mode'];
 const START_CASH=100000;
-const TAPE=[['S&P 500','SP:SPX','idx'],['Dow Jones','DJ:DJI','idx'],['Nasdaq','NASDAQ:IXIC','idx'],['Russell 2000','TVC:RUT','idx'],['VIX','TVC:VIX','vix'],['10-Yr Yield','TVC:US10Y','yield'],['Bitcoin','CRYPTO:BTCUSD'],['Ether','CRYPTO:ETHUSD'],['Gold','TVC:GOLD','cmd'],['Crude Oil','TVC:USOIL','cmd']];
+const TAPE=[['S&P 500','SP:SPX','idx'],['Dow Jones','DJ:DJI','idx'],['Nasdaq','NASDAQ:IXIC','idx'],['Russell 2000','TVC:RUT','idx'],['VIX','TVC:VIX','vix'],['10-Yr Yield','TVC:US10Y','yield'],['Bitcoin','CRYPTO:BTCUSD'],['Ether','CRYPTO:ETHUSD'],['Gold','TVC:GOLD','cmd'],['Crude Oil','NYMEX:CL1!','cmd']];
 const SECT=[['Technology','AMEX:XLK'],['Communication','AMEX:XLC'],['Consumer Disc.','AMEX:XLY'],['Financials','AMEX:XLF'],['Health Care','AMEX:XLV'],['Industrials','AMEX:XLI'],['Energy','AMEX:XLE'],['Materials','AMEX:XLB'],['Consumer Staples','AMEX:XLP'],['Utilities','AMEX:XLU'],['Real Estate','AMEX:XLRE']];
 const DEF_WATCH={stocks:['NASDAQ:NVDA','NASDAQ:AAPL','NASDAQ:MSFT','NASDAQ:TSLA','NASDAQ:AMZN','NASDAQ:GOOGL','NASDAQ:META','NASDAQ:AVGO','AMEX:SPY','NASDAQ:QQQ'],
   crypto:['CRYPTO:BTCUSD','CRYPTO:ETHUSD','CRYPTO:SOLUSD','CRYPTO:XRPUSD','CRYPTO:DOGEUSD','CRYPTO:ADAUSD','CRYPTO:LINKUSD','CRYPTO:AVAXUSD']};

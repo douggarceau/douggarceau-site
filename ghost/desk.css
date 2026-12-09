@@ -2,12 +2,15 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
 #gdesk{--b0:#03060C;--b1:#060B15;--b2:#0A1322;--hd:#0C1830;--ln:#1B2840;--ln2:#25385A;--tx:#E9EEF5;--dm:#8C9BB3;--rd:#E8000B;--up:#1FCB6A;--dn:#FF3B3B;--bl:#2F8CFF;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--sans:"Libre Franklin",system-ui,sans-serif;
-  position:relative;width:100%;max-width:1240px;margin:0 auto;display:grid;gap:8px;color:var(--tx);font:500 13px/1.35 var(--sans);text-align:left;
+  position:relative;width:min(1380px,calc(100vw - 48px));max-width:none;margin:0 0 0 calc(50% - min(690px,50vw - 24px));display:grid;gap:8px;color:var(--tx);font:500 13px/1.35 var(--sans);text-align:left;
   background:var(--b0);border:1px solid var(--ln);border-radius:6px;padding:8px;box-shadow:0 0 0 1px #000,0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(47,140,255,.06)}
 #gdesk[hidden]{display:none!important}
 #gdesk *{box-sizing:border-box}
-#gdesk span,#gdesk b,#gdesk i,#gdesk em,#gdesk button,#gdesk input,#gdesk select,#gdesk label,#gdesk td,#gdesk th,#gdesk div,#gdesk p{font-family:var(--sans)!important;font-style:normal!important}
-#gdesk .num,#gdesk .num *,#gdesk .gd-h,#gdesk .gd-h *,#gdesk .gd-tape *,#gdesk th,#gdesk .gd-btn,#gdesk .gd-go,#gdesk .gd-seg button,#gdesk .gd-tabs button,#gdesk .gd-top *,#gdesk .gd-al-list *,#gdesk .gd-al-h *,#gdesk .gd-qh .s,#gdesk .gd-qh .p,#gdesk .gd-qh .c,#gdesk .gd-qh .lv,#gdesk .gd-row .s,#gdesk .gd-row .r *,#gdesk .gd-heat-g *{font-family:var(--mono)!important;font-variant-numeric:tabular-nums}
+/* fonts: the page forces its own fonts with very strong rules, so these use a stronger selector */
+#gdesk:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) :where(*){font-family:var(--sans)!important;font-style:normal!important}
+#gdesk:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) :where(.num,.num *,.gd-h,.gd-h *,.gd-tape *,th,.gd-btn,.gd-go,.gd-seg button,.gd-tabs button,.gd-tabs button *,.gd-top *,.gd-al-list *,.gd-al-h *,.gd-qh .s,.gd-qh .p,.gd-qh .c,.gd-qh .lv,.gd-row .s,.gd-row .r *,.gd-heat-g *,input,select,.gd-pal-l,.gd-ticket label,.gd-tsym,.gd-est b,td .lk,.gd-toast em){font-family:var(--mono)!important;font-variant-numeric:tabular-nums}
+#gdesk:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) :where(.gd-heat-g .n,td .nm,.gd-toast b,.gd-feedt,.gd-qh .d,.gd-row .d,.gd-ticket label select,.gd-ticket label input){font-family:var(--sans)!important}
+#gdesk:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) :where(.gd-ticket label input){font-family:var(--mono)!important}
 #gdesk .up{color:var(--up)!important}#gdesk .dn{color:var(--dn)!important}#gdesk .fl{color:var(--dm)!important}
 #gdesk button{cursor:pointer}
 #gdesk .gd-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -209,7 +212,7 @@
 
 @media (max-width:1100px){#gdesk .gd-grid{grid-template-columns:230px minmax(0,1fr)}#gdesk .gd-ticket{grid-column:1 / -1;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}#gdesk .gd-ticket .gd-h,#gdesk .gd-ticket .gd-sub{grid-column:1 / -1}#gdesk .gd-clocks span:nth-child(3){display:none}}
 @media (max-width:760px){
-  #gdesk{padding:5px;gap:6px;border-radius:0;border-left:0;border-right:0}
+  #gdesk{width:auto;margin:0;padding:5px;gap:6px;border-radius:0;border-left:0;border-right:0}
   #gdesk .gd-grid{grid-template-columns:minmax(0,1fr)}
   #gdesk .gd-main{order:-1}
   #gdesk .gd-rows{max-height:300px}
