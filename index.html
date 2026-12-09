@@ -156,6 +156,11 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 /* Government rows on phones: thumbnail above the text instead of squeezing it */
 @media(max-width:600px){.row.gs{grid-template-columns:1fr;gap:10px}.gs .acts{grid-column:auto}}
 
+/* Masthead: centre the subtitle under the name, keep its rules off the box edge, and line the header up with the content column */
+.mast{padding:12px 16px 10px}
+.msub{margin:6px auto 0}
+header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
+@media(max-width:680px){header.wrap,.strip .wrap{width:calc(100% - 28px)}}
 .project-grid #power-map .pmlive{aspect-ratio:4/3!important}
 .project-grid #defender .shot{flex:1;display:flex;flex-direction:column}.project-grid #defender .live-frame{flex:1;aspect-ratio:auto!important;min-height:380px}
 </style>
