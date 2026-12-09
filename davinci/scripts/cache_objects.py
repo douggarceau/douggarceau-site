@@ -43,7 +43,8 @@ print(len(ids), "records;", len(todo), "to fetch", flush=True)
 # probe: stop early if the Met refuses this machine
 probe = [get(i) for i in todo[:5]]
 print("probe:", [("ok" if not o.get("error") else o["error"]) for _, o in probe], flush=True)
-if todo and all(o.get("error") for _, o in probe):
+# One or two stubborn records are not a refusal: they keep their error and are retried next run.
+if len(probe) >= 3 and all(o.get("error") for _, o in probe):
     raise SystemExit("The Met API refused every probe request from this runner")
 for i, o in probe:
     cache[i] = o
