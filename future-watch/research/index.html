@@ -5,8 +5,22 @@
 *{box-sizing:border-box}body{margin:0;background:#0d0d0f;color:#f3f4f6;font:16px/1.65 system-ui,sans-serif}main{width:min(920px,calc(100% - 32px));margin:34px auto 64px}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2.3rem,7vw,4.5rem);margin:.25em 0}h2{margin:.25em 0 .6em;font-size:clamp(1.45rem,4vw,2rem)}h3{font-size:1rem;margin:1.15em 0 .3em}p{margin:.42em 0 .9em}nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:1.15rem 0}article{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;margin:1rem 0;padding:clamp(1rem,3vw,1.75rem);scroll-margin-top:1rem}small{color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:700}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:.55rem;text-align:left;vertical-align:top}th{color:var(--accent)}@media(max-width:520px){th,td{padding:.35rem;overflow-wrap:anywhere}}
 </style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Abril+Fatface&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/future-watch/subpages.css">
+<style>
+.fw-article-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.65rem 0;font:600 .76rem system-ui,sans-serif}
+.fw-article-actions button{border:1px solid currentColor;border-radius:.35rem;padding:.25rem .5rem;background:transparent;color:inherit;cursor:pointer}
+.fw-article-actions button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.fw-print-copy{display:none}
+@media print{body.fw-printing>:not(.fw-print-copy){display:none!important}
+body.fw-printing>.fw-print-copy{display:block!important;color:#000;background:#fff;font:12pt/1.5 Georgia,serif;margin:0;padding:0}
+.fw-print-copy a{color:#000}.fw-print-copy a[href^="https://"]::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
+.fw-print-copy table{border-collapse:collapse}.fw-print-copy th,.fw-print-copy td{border:1px solid #777;padding:.3em}}
+</style>
 </head><body><main>
-<header><a href="/future-watch/">← Future Watch daily news</a><h1>Deep Research</h1><p>Future Watch · <time datetime="2026-12-08">December 8, 2026</time></p><nav aria-label="Research desks"><a href="#humanoids">Robotics &amp; humanoids</a><a href="#neural-interfaces">Neural implants &amp; transhumanism</a><a href="#extended-life">Extended life through technology</a><a href="#coding-agents">AI &amp; white papers</a></nav></header>
+<header><a href="/future-watch/">← Future Watch daily news</a><h1>Deep Research</h1><p>Future Watch · <time datetime="2026-12-09">December 9, 2026</time></p><nav aria-label="Research desks"><a href="#reembody">Cross-robot training</a><a href="#humanoids">Robotics &amp; humanoids</a><a href="#neural-interfaces">Neural implants &amp; transhumanism</a><a href="#extended-life">Extended life through technology</a><a href="#coding-agents">AI &amp; white papers</a></nav></header>
+<article id="reembody"><small>Robotics · arXiv preprint · December 7, 2026</small><h2>ReEmbody tests whether a robot can learn from another robot’s demonstrations</h2>
+<p>The team converts source demonstrations into task relations and contact and timing cues. Target-specific controllers supply candidate executions. Accepted executions are rendered from the target camera viewpoints and paired with target actions for policy training. The reported transfer uses no task-specific demonstrations collected on the target robot. It still needs task-family definitions and a target workspace model.</p>
+<h3>What ran on hardware</h3><p>The paper reports <strong>51 of 60</strong> completed trials on Franka and <strong>47 of 60</strong> on Astribot S1. Each robot ran 20 placements each for cups, blocks and a drawer interaction. On the paper’s separate 16-pair RoboTwin simulation comparison, policy success was 51.8% versus 33.3% for its code-generation baseline. The simulation comparison and hardware trials answer different questions.</p>
+<h3>What a replication should isolate</h3><p>Hold out an entirely new robot and task family before writing the task definitions. Compare equal engineering time spent on transfer, direct data collection and simulation-only training. Count controller generation, workspace modeling, rejected executions and operator resets as costs. The hardware sample supports a proof of concept on two setups. It leaves cross-site uptime, generalization to unrelated tasks and break-even collection cost unmeasured.</p><p><a href="https://arxiv.org/html/2612.11007v1">Full preprint and hardware results →</a></p></article>
 <article id="humanoids"><small>Robotics &amp; humanoids · Johns Hopkins Alliance AI Lab · December 6</small><h2>Can a humanoid survive a full shift?</h2>
 <p>Johns Hopkins researchers report that a physical humanoid performed 17 tasks across an eight-hour test without a fall or motor overheating. Their BEAT-IT system pairs a learned body-dynamics model with a physics-based motor thermal model. A monitor evaluates candidate actions and can invoke a fallback policy. CoolMimic adds active thermal management to the whole-body controller.</p>
 <h3>What the benchmark measured</h3><p>In simulation, the authors report that BEAT-IT certified 85% of mission-relevant states at a 1% failure threshold, versus at most 64% for baseline filters. The percentage describes the evaluated state set under the authors’ experimental conditions. The physical run demonstrates endurance under one test protocol. It leaves fleet-level incident rates and operating margins to be measured across repeated shifts.</p>
@@ -30,4 +44,59 @@
 <p>Anthropic’s working paper follows social scientists who received randomized access to Claude Code. The treatment group started more empirical projects over six months. The authors report similar completed-paper output and similar automated scores for paper quality and effort across the randomized groups. Separately, pre-existing adopters produced more research, an observational comparison sensitive to differences between who adopted early and who did not.</p>
 <h3>What a founder can test</h3><p>Track median time to first runnable analysis, the fraction of starts reaching a preregistered completion milestone, and verification and rework hours. Set the evaluation window before rollout. If starts rise while review capacity stays fixed, unfinished work can accumulate even while early-stage velocity improves. Measure both against a comparable control group before expanding access.</p>
 <p><a href="https://www.anthropic.com/research/working-papers/2026-03">Working paper, methods and figures →</a></p></article>
-</main></body></html>
+</main><script>
+(() => {
+  let printCopy;
+  const resetPrint = () => {
+    printCopy?.remove();
+    printCopy = undefined;
+    document.body.classList.remove("fw-printing");
+  };
+  addEventListener("afterprint", resetPrint);
+  for (const article of document.querySelectorAll("main article[id]")) {
+    const title = article.querySelector("h2,h4")?.textContent;
+    if (!title) continue;
+    const actions = document.createElement("div");
+    actions.className = "fw-article-actions";
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    const print = () => {
+      resetPrint();
+      printCopy = document.createElement("div");
+      printCopy.className = "fw-print-copy";
+      const copy = article.cloneNode(true);
+      copy.removeAttribute("id");
+      copy.querySelector(".fw-article-actions")?.remove();
+      printCopy.append(copy);
+      document.body.append(printCopy);
+      document.body.classList.add("fw-printing");
+      window.print();
+    };
+    const share = async () => {
+      const url = new URL(location.href);
+      url.hash = article.id;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, url: url.href });
+          return;
+        }
+        await navigator.clipboard.writeText(url.href);
+        status.textContent = "Link copied.";
+      } catch (error) {
+        if (error.name !== "AbortError") status.textContent = "Article link: " + url.href;
+      }
+    };
+    for (const [label, run] of [["Print", print], ["Save as PDF", print], ["Share", share]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      if (label === "Save as PDF") button.title = "Choose Save as PDF in the print dialog";
+      button.addEventListener("click", run);
+      actions.append(button);
+    }
+    actions.append(status);
+    article.append(actions);
+  }
+})();
+</script>
+</body></html>
