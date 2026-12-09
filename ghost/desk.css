@@ -1,0 +1,120 @@
+/* Ghost Wealth Systems: Trading Desk (top of the front page). Scoped to #gdesk. */
+#gdesk{--d0:#0A1428;--d1:#0F1F36;--d2:#13294A;--dl:rgba(255,255,255,.16);--dt:#FFFFFF;--dm:#C9CED6;--dr:#E8000B;--up:#3FD07A;--dn:#FF5A5A;
+  width:100%;max-width:1240px;margin:0 auto;display:grid;gap:12px;color:var(--dt);font:500 14px/1.4 "Libre Franklin",system-ui,sans-serif;text-align:left}
+#gdesk[hidden]{display:none!important}
+#gdesk *{box-sizing:border-box}
+#gdesk span,#gdesk b,#gdesk i,#gdesk em,#gdesk button,#gdesk input,#gdesk select,#gdesk label,#gdesk output,#gdesk td,#gdesk th,#gdesk div{font-family:"Libre Franklin",system-ui,sans-serif!important;font-style:normal!important}
+#gdesk .num{font-variant-numeric:tabular-nums}
+#gdesk .up{color:var(--up)!important}#gdesk .dn{color:var(--dn)!important}#gdesk .fl{color:var(--dm)!important}
+#gdesk button{cursor:pointer}
+#gdesk .gd-pane{background:linear-gradient(180deg,var(--d2),var(--d1));border:1px solid var(--dl);border-radius:12px;padding:12px;min-width:0}
+#gdesk .gd-h{font:800 12px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--dt);margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#gdesk .gd-h i{font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--dm)}
+#gdesk .gd-msg{min-height:16px;font-size:12px;color:var(--dm);margin:4px 0}
+#gdesk .gd-msg.err{color:var(--dn)}#gdesk .gd-msg.ok{color:var(--up)}
+
+/* top bar */
+#gdesk .gd-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--dr);padding:0 0 10px}
+#gdesk .gd-title{font:700 26px/1.1 "Playfair Display",Georgia,serif!important;letter-spacing:0;color:#fff;margin-right:auto}
+#gdesk .gd-seg{display:inline-flex;border:1px solid var(--dl);border-radius:8px;overflow:hidden;background:var(--d0)}
+#gdesk .gd-seg button{all:unset;cursor:pointer;padding:8px 16px;font:800 12px/1 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--dm)}
+#gdesk .gd-seg button.on{background:var(--dr);color:#fff}
+#gdesk .gd-seg button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#gdesk .gd-stat{font-size:12px;color:var(--dm);width:100%;order:3}
+
+/* ticker strip */
+#gdesk .gd-tape{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+#gdesk .gd-tape button{all:unset;cursor:pointer;flex:0 0 auto;display:grid;gap:2px;padding:8px 12px;border:1px solid var(--dl);border-radius:8px;background:var(--d1);min-width:128px}
+#gdesk .gd-tape button:hover,#gdesk .gd-tape button:focus-visible{border-color:#fff}
+#gdesk .gd-tape .n{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dm)}
+#gdesk .gd-tape .p{font-size:15px;font-weight:800;color:#fff}
+#gdesk .gd-tape .c{font-size:12px;font-weight:700}
+
+/* main grid */
+#gdesk .gd-grid{display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:12px;align-items:stretch}
+#gdesk .gd-add{display:flex;gap:6px}
+#gdesk input,#gdesk select{width:100%;min-width:0;background:var(--d0)!important;color:#fff!important;border:1px solid var(--dl)!important;border-radius:8px!important;padding:8px 10px!important;font-size:14px!important;font-weight:500;height:auto;margin:0;box-shadow:none!important}
+#gdesk input:focus,#gdesk select:focus{outline:2px solid #fff;outline-offset:0}
+#gdesk .gd-btn{all:unset;cursor:pointer;flex:0 0 auto;padding:8px 12px;border-radius:8px;border:1px solid var(--dl);background:var(--d0);font:800 12px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:center}
+#gdesk .gd-btn:hover,#gdesk .gd-btn:focus-visible{border-color:#fff}
+#gdesk .gd-rows{display:grid;gap:0;overflow-y:auto;max-height:446px}
+#gdesk .gd-row{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--dl)}
+#gdesk .gd-row:first-child{border-top:0}
+#gdesk .gd-row:hover,#gdesk .gd-row:focus-visible,#gdesk .gd-row.sel{background:rgba(255,255,255,.06)}
+#gdesk .gd-row.sel{box-shadow:inset 3px 0 0 var(--dr)}
+#gdesk .gd-row .s{font-weight:800;color:#fff;display:block}
+#gdesk .gd-row .d{display:block;font-size:11.5px;color:var(--dm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gdesk .gd-row .r{text-align:right;display:grid}
+#gdesk .gd-row .r .p{font-weight:700;color:#fff}
+#gdesk .gd-row .r .c{font-size:12px;font-weight:700}
+#gdesk .gd-x{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;color:var(--dm);font-size:16px}
+#gdesk .gd-x:hover,#gdesk .gd-x:focus-visible{color:#fff;background:rgba(255,255,255,.1)}
+
+/* quote + chart */
+#gdesk .gd-main{display:grid;grid-template-rows:auto 1fr;gap:10px}
+#gdesk .gd-quote{display:grid;gap:6px}
+#gdesk .gd-qh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#gdesk .gd-qh .s{font:800 22px/1 "Libre Franklin",system-ui,sans-serif!important;color:#fff}
+#gdesk .gd-qh .d{color:var(--dm);font-size:13px}
+#gdesk .gd-qh .p{font:800 28px/1 "Libre Franklin",system-ui,sans-serif!important;color:#fff;margin-left:auto}
+#gdesk .gd-qh .c{font-size:15px;font-weight:800}
+#gdesk .gd-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:4px 12px;font-size:12.5px;color:var(--dm)}
+#gdesk .gd-facts b{color:#fff;font-weight:700;margin-left:4px}
+#gdesk .gd-chart{height:420px;border:1px solid var(--dl);border-radius:8px;overflow:hidden;background:var(--d1)}
+#gdesk .gd-chart>div{height:100%}
+#gdesk .gd-chart .tradingview-widget-container,#gdesk .gd-chart .tradingview-widget-container__widget{height:100%;width:100%}
+#gdesk .gd-chart .tradingview-widget-copyright{display:none}
+
+/* order ticket */
+#gdesk .gd-ticket{display:grid;gap:8px;align-content:start}
+#gdesk .gd-sub{font-size:12px;color:var(--dm);margin-top:-4px}
+#gdesk .gd-ticket label{display:grid;gap:4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--dm)}
+#gdesk .gd-side{display:grid;grid-template-columns:1fr 1fr}
+#gdesk .gd-side button{padding:10px 0}
+#gdesk .gd-side button[data-side=buy].on{background:#1F8A4C;color:#fff}
+#gdesk .gd-side button[data-side=sell].on{background:var(--dr);color:#fff}
+#gdesk .gd-tsym{font:800 18px/1.2 "Libre Franklin",system-ui,sans-serif!important;color:#fff}
+#gdesk .gd-est{font-size:13px;color:var(--dm);border-top:1px solid var(--dl);padding-top:8px;display:grid;gap:2px}
+#gdesk .gd-est b{color:#fff}
+#gdesk .gd-go{all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:8px;background:var(--dr);color:#fff;font:800 13px/1 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase}
+#gdesk .gd-go:hover,#gdesk .gd-go:focus-visible{filter:brightness(1.15);outline:2px solid #fff;outline-offset:2px}
+#gdesk .gd-go.buy{background:#1F8A4C}
+#gdesk .gd-cash{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12.5px;color:var(--dm);border-top:1px solid var(--dl);padding-top:8px}
+#gdesk .gd-cash b{color:#fff;text-align:right}
+
+/* lower panel */
+#gdesk .gd-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--dl);margin:-2px 0 10px;padding-bottom:8px}
+#gdesk .gd-tabs button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;font:800 12px/1 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:var(--dm)}
+#gdesk .gd-tabs button.on{background:var(--d0);color:#fff;box-shadow:inset 0 -2px 0 var(--dr)}
+#gdesk .gd-tabs button:focus-visible{outline:2px solid #fff}
+#gdesk .gd-tabbody{height:340px;overflow:auto}
+#gdesk .gd-sum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:13px;color:var(--dm)}
+#gdesk .gd-sum b{display:block;font-size:18px;color:#fff;font-weight:800}
+#gdesk .gd-form{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin:0 0 10px;align-items:end}
+#gdesk .gd-form label{display:grid;gap:3px;font-size:11.5px;font-weight:700;color:var(--dm)}
+#gdesk .gd-mvbar{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:12px;color:var(--dm)}
+#gdesk .gd-mvbar select{width:auto}
+#gdesk table{width:100%;border-collapse:collapse;font-size:13px}
+#gdesk th{font:800 11px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--dm)!important;text-align:right;padding:6px 8px;border-bottom:1px solid var(--dl);white-space:nowrap;background:none!important}
+#gdesk td{text-align:right;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08);color:#fff!important;white-space:nowrap;background:none!important}
+#gdesk th:first-child,#gdesk td:first-child{text-align:left}
+#gdesk td .lk{all:unset;cursor:pointer;font-weight:800;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+#gdesk td .lk:hover,#gdesk td .lk:focus-visible{text-decoration-color:#fff}
+#gdesk td .nm{display:block;font-size:11.5px;color:var(--dm);max-width:220px;overflow:hidden;text-overflow:ellipsis}
+#gdesk .gd-empty{padding:18px 4px;color:var(--dm);font-size:13px}
+#gdesk .gd-foot{font-size:12px;color:var(--dm);line-height:1.5}
+#gdesk .gd-foot a{color:#fff;font-weight:700}
+
+@media (max-width:1100px){#gdesk .gd-grid{grid-template-columns:230px minmax(0,1fr)}#gdesk .gd-ticket{grid-column:1 / -1;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}#gdesk .gd-ticket .gd-h,#gdesk .gd-ticket .gd-sub{grid-column:1 / -1}}
+@media (max-width:760px){
+  #gdesk .gd-grid{grid-template-columns:minmax(0,1fr)}
+  #gdesk .gd-main{order:-1}
+  #gdesk .gd-rows{max-height:300px}
+  #gdesk .gd-chart{height:340px}
+  #gdesk .gd-qh .p{font-size:24px;margin-left:0;width:100%}
+  #gdesk .gd-title{font-size:22px!important}
+  #gdesk .gd-form{grid-template-columns:1fr 1fr}
+  #gdesk .gd-form .gd-btn{grid-column:1 / -1}
+  #gdesk .gd-tabbody{height:380px}
+  #gdesk .gd-tabs button{padding:8px 9px;font-size:11px!important}
+}
