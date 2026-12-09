@@ -77,8 +77,9 @@ async function pull(list){if(Date.now()<pauseTill)return;list=[...new Set(list.f
   const ok=await scan(st);const per=ok?rest:list;
   for(let i=0;i<per.length;i+=6){await Promise.all(per.slice(i,i+6).map(one));if(lastFail>lastOK&&lastOK===before)break}
   if(lastOK>before){fails=0;pauseTill=0;saveQ()}else{fails++;pauseTill=Date.now()+Math.min(300000,15000*2**Math.min(fails,5))}}
-function needed(){return TAPE.map(t=>t[1]).concat(SECT.map(t=>t[1]),S.watch.stocks,S.watch.crypto,S.hold.map(h=>h.s),Object.keys(S.acct.pos),S.acct.orders.filter(o=>o.status==='Open').map(o=>o.s),S.palert.filter(a=>!a.hit).map(a=>a.s),[S.sel.stocks,S.sel.crypto])}
-function neededCrypto(){return needed().filter(isCrypto)}
+/* only ask the feed for what is on screen or owned, to keep the request count low */
+function needed(){const cr=S.mode==='crypto';return TAPE.map(t=>t[1]).concat(cr?S.watch.crypto.concat(COINS.slice(0,12)):SECT.map(t=>t[1]).concat(S.watch.stocks),S.hold.map(h=>h.s),Object.keys(S.acct.pos),S.acct.orders.filter(o=>o.status==='Open').map(o=>o.s),S.palert.filter(a=>!a.hit).map(a=>a.s),[S.sel[S.mode]])}
+function neededCrypto(){return S.mode==='crypto'?[S.sel.crypto]:[]}
 
 /* symbol lookup: AAPL -> NASDAQ:AAPL, sol -> CRYPTO:SOLUSD */
 const RES=load('res',{});
@@ -272,7 +273,7 @@ root.addEventListener('click',e=>{const t=e.target.closest('button,[data-pick]')
   if(t.dataset.parm!=null){S.palert.splice(+t.dataset.parm,1);save('palert',S.palert);rTab();return}
   if(t.dataset.cancel){const o=S.acct.orders.find(x=>x.id===t.dataset.cancel);if(o&&o.status==='Open'){o.status='Canceled';save('acct',S.acct);rTab()}return}
   if(t.dataset.pick){pick(t.dataset.pick);if(innerWidth<760)$('gdQuote').scrollIntoView({block:'start',behavior:'smooth'});return}
-  if(t.dataset.mode){S.mode=t.dataset.mode;save('mode',S.mode);renderAll();if(S.mode==='crypto')refreshCrypto();return}
+  if(t.dataset.mode){S.mode=t.dataset.mode;save('mode',S.mode);renderAll();refresh();return}
   if(t.dataset.side){S.side=t.dataset.side;rTicket();return}
   if(t.dataset.tab){S.tab=t.dataset.tab;save('tab',S.tab);rTab();if(S.tab==='movers')loadMovers();return}
   if(t.dataset.act==='reset'){if(confirm('Reset the practice account to $100,000 in practice cash? This clears practice positions and order history.')){S.acct={cash:START_CASH,start:START_CASH,pos:{},orders:[]};save('acct',S.acct);renderData()}return}
@@ -316,7 +317,7 @@ new ResizeObserver(()=>{const h=root.offsetHeight;if(Math.abs(h-lastH)<2)return;
 let busy=false,first=true,cbusy=false;
 async function refresh(){if(busy||root.hidden||document.hidden)return;busy=true;try{await pull(needed());if(checkLimits())rTab();scanAlerts(first);first=false;renderData()}finally{busy=false}}
 async function refreshCrypto(){if(cbusy||busy||first||root.hidden||document.hidden)return;cbusy=true;try{await pull(neededCrypto());if(checkLimits())rTab();scanAlerts(false);renderData()}finally{cbusy=false}}
-function start(){placeDesk();setInterval(placeDesk,400);setInterval(refresh,15000);setInterval(refreshCrypto,10000);setInterval(()=>{if(!root.hidden)rClock()},1000);
+function start(){placeDesk();setInterval(placeDesk,400);setInterval(refresh,20000);setInterval(refreshCrypto,10000);setInterval(()=>{if(!root.hidden)rClock()},1000);
   setInterval(()=>{if(!root.hidden&&!document.hidden&&S.tab==='movers')loadMovers()},60000);
   setInterval(()=>{if(!root.hidden)rAlerts()},30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
