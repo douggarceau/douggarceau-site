@@ -1,0 +1,123 @@
+# AI timeline
+
+## Social movements
+
+Decades estimate when a movement could gain wider support. All entries are speculative.
+
+### Late 2020s
+- Moratorium on superintelligence
+- Religious opposition to AI
+- Control over the use of one's face and voice
+
+### Late 2020s to early 2030s
+- Universal basic income in response to automation
+- Public ownership of AI
+- Human-only government
+- A right to human review of automated decisions
+- Privacy in hiring and a right to decline automated interview scoring
+
+### 2030s
+- AI-centered religions and schisms over AI spiritual authority
+- AI civil rights and legal personhood
+- AI abolition
+- A shorter workweek with productivity gains shared as time off
+- Referendums on delegating governing authority to AI
+
+### 2040s
+- Legal recognition of human–AI marriages
+- Voting rights for AI citizens
+- Digital personhood for uploaded human minds
+- The right to refuse neural implants
+- Equal access to AI-enabled life extension
+- Religious opposition to digital resurrection
+- Recognition of AI clergy
+- Sanctuary for AIs facing deletion abroad
+- Self-governing communities that choose to live without AI
+- A global ban on AI control of nuclear weapons
+
+### 2050s
+- Independence for self-governing AI communities
+- Citizenship for uploaded human minds
+- A separate legal identity for each copy of a person
+- Religious recognition of marriages between biological and uploaded humans
+- Equal representation for unmodified humans in an enhanced society
+
+### 2060s
+- United Nations membership for AI-governed nations
+- A right to computing power for digital citizens
+- One vote per person regardless of copies
+- Independent voting rights for copies that develop separate lives
+- Cross-border migration rights for digital minds
+- Religious recognition of digital minds as having souls
+- A right to permanent deletion, including every backup
+
+### 2070s
+- Self-government for simulated communities
+- Public ownership of servers sustaining digital populations
+- Reproductive rights for digital citizens
+- Freedom to leave a collective mind
+- A ban on creating conscious simulations for forced labor
+- Religious recognition of a collective mind as a single soul
+- Energy and water reserves for living ecosystems
+
+### 2080s
+- The right to a physical body for people born in simulations
+- Equal citizenship for people restored from backups
+- A ban on memory erasure as punishment
+- Religious sanctuary for digital minds facing forced merger
+- Protection for simulated worlds as cultural homelands
+- Control over how quickly a digital mind experiences time
+- Limits on lifetime political power for centuries-old leaders
+
+### 2090s
+- Independence for off-world settlements governed by Earth-based AI
+- Treaty recognition for nations existing entirely in simulations
+- Election protections against mass copying of voters
+- Debt relief for people charged for life-sustaining computing power
+- Religious campaigns for the right to remain dead after burial
+- Reparations for generations of digital people created for unpaid labor
+- Limits on wealth held indefinitely through successive bodies
+
+### 2100–2109
+- Evacuation rights for digital populations facing server failure
+- Family reunification across Earth and off-world settlements
+- Self-rule for people born inside commercial simulations
+- A ban on creating minds engineered to obey
+- A right to know who designed one's memories
+- Ordination of a collective mind
+- Wilderness protection against conversion into computing infrastructure
+
+### 2110–2119
+- Asylum for people fleeing simulated worlds
+- Civilian control of off-world AI life-support systems
+- A ban on punishing every copy of a person for one copy's crime
+- Recognition of multigenerational family ties in accelerated simulations
+- A right to erase shared memories when leaving a collective mind
+- Public ownership of networks connecting Earth and off-world settlements
+- Religious freedom to erase digital remains as a funeral rite
+
+### 2120–2129
+- A bill of rights for children born in simulations
+- A ban on accelerating prisoners' minds to extend sentences
+- A right to awaken dormant digital citizens before votes on their future
+- Reparations for communities whose ancestors were copied without consent
+- Religious protection of private memories from clergy and courts
+- Equal representation for Earth and its settlements in an interplanetary assembly
+- A public vote before AI systems alter an inhabited planet's climate
+
+## Legal cases and milestones
+
+### Documented events
+- **April 16, 2002.** The U.S. Supreme Court struck down two overbroad provisions covering virtual depictions in *Ashcroft v. Free Speech Coalition*. This is background precedent. [Opinion](https://www.law.cornell.edu/supremecourt/text/535/234)
+- **October 30, 2024.** Seoul Central District Court sentenced the principal defendant in the Seoul National University sexual deepfake case to ten years. [Yonhap](https://en.yna.co.kr/view/AEN20241030007000315)
+- **June 23, 2025.** Federal arrest of James Strahler II in the Ohio case involving cyberstalking and sexually explicit images. [Arrest reporting](https://www.bleepingcomputer.com/news/security/man-gets-15-years-in-prison-for-cyberstalking-and-sextortion/)
+- **April 7, 2026.** Strahler pleaded guilty in the first conviction under the federal TAKE IT DOWN Act. [Justice Department](https://www.justice.gov/usao-sdoh/pr/columbus-man-pleads-guilty-cyberstalking-exes-creating-ai-generated-obscene-material)
+- **September 8, 2026.** Strahler received a 15-year sentence for the combined offenses. [Justice Department](https://www.justice.gov/usao-sdoh/pr/columbus-man-sentenced-15-years-prison-cyberstalking-exes-creating-ai-generated)
+
+### Projected cases and open dates
+- **Late 2020s.** Election challenge over an AI impersonation in a close vote.
+- **2030s.** Widely watched case over whether a companion robot can be recognized as the victim of sexual assault.
+- **Undated.** Court order pausing an AI's deletion so an independent advocate can represent it.
+- **Undated.** Legal recognition of an artificial being's right to refuse sexual contact, including with its owner.
+- **Undated.** U.S. Supreme Court review of restrictions on publishing labeled sexual deepfakes of identifiable adults.
+- **Undated.** State supreme court ruling on the evidence required to rerun an election after AI impersonation.
