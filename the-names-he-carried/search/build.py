@@ -27,7 +27,7 @@ for p in json.load(open(R/'people.json')):
 SKIP = {'index.html', '404.html'}
 for f in sorted(R.rglob('*.html')):
     rel = f.relative_to(R).as_posix()
-    if rel in SKIP or rel.startswith(('book-edition/', 'design/', 'search/')): continue
+    if rel in SKIP or rel.startswith(('book-edition/', 'design/', 'search/', 'louanne/')): continue
     s = f.read_text(errors='ignore')
     if 'http-equiv="refresh"' in s.lower() and len(s) < 3000: continue
     m = re.search(r'(?is)<title>(.*?)</title>', s)
