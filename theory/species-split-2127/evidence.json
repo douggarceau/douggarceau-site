@@ -1,20 +1,234 @@
-[
-  {
-    "date": "2026-12-06",
-    "speaker": "Elon Musk",
-    "source": "The Tim Pool Show interview",
-    "url": "https://elonmuskarchive.org/video/tim-pool-2026-12",
-    "quote": "there will be most likely billions of robots",
-    "forecast": "Billions of robots worldwide by approximately 2036–2041.",
-    "status": "Open forecast"
+{
+  "schema_version": "1.0",
+  "study": {
+    "id": "species-split-2127",
+    "title": "A Split in the Species by 2127",
+    "url": "https://douggarceau.com/theory/species-split-2127/",
+    "author": "Doug Garceau",
+    "baseline_year": 2026,
+    "study_window": { "start": 2027, "end": 2127 },
+    "last_updated": "2026-12-10",
+    "current_assessment": "No probability estimate. The likelihood of each outcome remains undetermined. The two baseline records are attributed forecasts made before the study window. Neither measures divergence between people."
   },
-  {
-    "date": "2026-12-03",
-    "speaker": "Elon Musk",
-    "source": "Tesla annual shareholder meeting",
-    "url": "https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/",
-    "quote": "a very useful robot, and one that is made at scale, in roughly Q4 of next year",
-    "forecast": "Tesla expects Optimus production at scale around October–December 2027. Musk gave no unit threshold in this statement.",
-    "status": "Open forecast"
-  }
-]
+  "schema": {
+    "about": "Field guide for this file. Every record has a stable id that is never reused or renumbered. Add new records instead of overwriting old ones; record changes to an existing record in its revisions list and in the top-level changelog. Dates use ISO 8601 (YYYY-MM-DD, or YYYY-MM or YYYY when the source is less precise). Use null where a value is not reported, and \"unknown\" where a vocabulary allows it.",
+    "id_patterns": {
+      "hypotheses": "H-<n>",
+      "advancements": "ADV-<4 digits>",
+      "subjects": "S-<4 digits>",
+      "records": "<prefix>-<year of record date>-<3 digits>. Prefixes: F attributed forecast, O adoption observation, T trust statement, D deployment or production figure, R forecast outcome"
+    },
+    "hypotheses": "Study hypotheses. Fields: id, record_type \"study_hypothesis\", title, statement, outcome_class, criteria[], evidence_needed[], possible_findings[], status, likelihood (null means undetermined), likelihood_note.",
+    "advancements": "Any AI product or capability whose adoption the study tracks, including categories nobody anticipated in 2027. Fields: id, name, category (free text), what_it_does, availability[] {date, places, who_could_access, conditions, source}, ai_design_role {level: unknown | none | assisted | primary, note, source}. Use level \"unknown\" when the source gives no basis to determine AI involvement. Fields also include sources[] and revisions[].",
+    "subjects": "Units of observation followed over time so later decisions can be compared with earlier ones. Fields: id, scale (individual | group | planetary), description, consent_basis (public | consented | anonymized; required for individuals), population_coverage, geography.",
+    "records": {
+      "attributed_forecast": "A dated prediction by a named person. Fields: speaker, speaker_role, event, quote (verbatim), forecast (plain summary), scope, geography, forecast_window {start, end, basis}, outcome_to_check, threshold, threshold_note, advancement_ids[], status (open | resolved | withdrawn), outcome_record_ids[], related_record_ids[].",
+      "adoption_observation": "One documented decision about one advancement. Fields: advancement_id, subject_id, unit {scale, description, geography}, decision (individual or collective decision; see vocabularies) OR shares (fractions of the denominator; see vocabularies; null means not reported), access_status, denominator {value, description}, coverage, adoption_definition, uncertainty, related_forecast_ids[].",
+      "trust_statement": "What a person or group says about how they will approach future advancements. Stored apart from actual use. Fields: subject_id, unit, stance, quote or summary, scope.",
+      "deployment_figure": "A sourced production, deployment or installed-base figure. Fields: advancement_id, metric, value, unit_of_count, definition, counting_method, geography, period, uncertainty, related_forecast_ids[].",
+      "forecast_outcome": "A dated check of an attributed forecast against later evidence. Fields: forecast_id, verdict, summary, evidence_record_ids[]."
+    },
+    "common_record_fields": "id, record_type, date, title, summary, sources[] {label, url, type, publisher, accessed}, notes, revisions[] {date, change, reason}.",
+    "vocabularies": {
+      "decision": {
+        "adopted": "Uses or has taken up the advancement",
+        "declined": "Deliberate refusal",
+        "postponed": "Has chosen to wait or decide later",
+        "no_access": "Cannot obtain it (availability, cost, location, eligibility)",
+        "discontinued": "Used it and stopped",
+        "unknown": "Status cannot be determined from the source"
+      },
+      "shares": "Keys match the decision vocabulary: adopted, declined, postponed, no_access, discontinued, unknown. Values are fractions from 0 to 1 of denominator.value, or null if not reported.",
+      "access_status": {
+        "available_with_choice": "Available to the unit, and the unit could meaningfully choose",
+        "available_constrained": "Available, but cost, mandate or other pressure limits the choice",
+        "mandated": "Use is required",
+        "not_available": "Not available to the unit",
+        "unknown": "Not stated in the source"
+      },
+      "stance": {
+        "follow_trusted_ai": "Says they intend to follow future recommendations from a trusted AI system",
+        "evaluate_individually": "Says they evaluate each advancement on its own",
+        "decline_ai_recommendations": "Says they will not act on AI recommendations",
+        "undecided": "Has not settled on an approach",
+        "unknown": "Not determinable from the source"
+      },
+      "verdict": ["met", "partly_met", "not_met", "indeterminate", "pending"],
+      "box_rules": "AI adopters box: subjects whose latest decision on any advancement is adopted, group or planetary adopted shares, and trust statements with stance follow_trusted_ai (shown as stated willingness, not use). AI non-adopters box: latest decisions of declined, postponed, no_access or discontinued, and the matching shares. A subject can appear in both boxes. Unknown status is shown, never assigned to a box."
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H-1",
+      "record_type": "study_hypothesis",
+      "title": "Social and technological divergence",
+      "outcome_class": "social_technological",
+      "statement": "Populations that differ in AI adoption will show gaps in how they live and work that widen and persist over the study window.",
+      "criteria": [
+        "Repeated measurements of comparable populations, using the same adoption definition, at different dates",
+        "Gaps that persist after accounting for age, income, location and access",
+        "Movement between groups recorded rather than hidden"
+      ],
+      "evidence_needed": ["adoption_observation", "trust_statement"],
+      "possible_findings": ["widening gap", "stable difference", "convergence", "insufficient evidence"],
+      "status": "Untested",
+      "likelihood": null,
+      "likelihood_note": "Undetermined. No adoption observations recorded yet."
+    },
+    {
+      "id": "H-2",
+      "record_type": "study_hypothesis",
+      "title": "Durable human augmentation",
+      "outcome_class": "augmentation",
+      "statement": "Some populations will adopt lasting bodily or cognitive augmentations that others do not, producing persistent physical or functional differences between people.",
+      "criteria": [
+        "Advancements that change the body or mind and stay in place, such as implants or gene therapies",
+        "Documented prevalence among identifiable populations over time",
+        "Differences that remain if a person later stops using AI products"
+      ],
+      "evidence_needed": ["advancement", "adoption_observation"],
+      "possible_findings": ["widening gap", "stable difference", "convergence", "insufficient evidence"],
+      "status": "Untested",
+      "likelihood": null,
+      "likelihood_note": "Undetermined. No augmentation advancement recorded yet."
+    },
+    {
+      "id": "H-3",
+      "record_type": "study_hypothesis",
+      "title": "Biological speciation",
+      "outcome_class": "speciation",
+      "statement": "The strongest version: diverging populations become separate biological species.",
+      "criteria": [
+        "Heritable divergence: genetic differences passed to offspring that distinguish the populations",
+        "Reproductive isolation: the populations do not, or cannot, produce fertile offspring together, whether by biological incompatibility or by sustained barriers to mating",
+        "Both conditions documented by genetic and demographic evidence, not inferred from technology use alone"
+      ],
+      "evidence_needed": ["genetic studies", "demographic studies of partnering and reproduction"],
+      "possible_findings": ["criteria met", "partial divergence", "no divergence", "insufficient evidence"],
+      "status": "Untested",
+      "likelihood": null,
+      "likelihood_note": "Undetermined. A century spans roughly three to four human generations. The study records evidence against both criteria without estimating likelihood."
+    },
+    {
+      "id": "H-4",
+      "record_type": "study_hypothesis",
+      "title": "Stated trust and later behavior",
+      "outcome_class": "mechanism",
+      "statement": "People who say they will follow recommendations from a trusted AI system adopt later advancements differently from people who evaluate each advancement individually, even when both use the same technology today.",
+      "criteria": [
+        "A trust statement recorded before the advancement becomes available",
+        "A later adoption observation for the same subject",
+        "Access status available_with_choice at the time of the decision"
+      ],
+      "evidence_needed": ["trust_statement", "adoption_observation"],
+      "possible_findings": ["stated trust predicts adoption", "no predictive difference", "insufficient evidence"],
+      "status": "Untested",
+      "likelihood": null,
+      "likelihood_note": "Undetermined. No trust statements recorded yet."
+    }
+  ],
+  "advancements": [
+    {
+      "id": "ADV-0001",
+      "name": "Tesla Optimus humanoid robot",
+      "category": "Humanoid robot",
+      "what_it_does": "A general-purpose humanoid robot under development by Tesla.",
+      "availability": [],
+      "availability_note": "No public availability is documented in this database. Record dates, places and eligibility when sources report them.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The baseline source does not describe the role of AI in the robot's design."
+      },
+      "sources": [
+        {
+          "label": "Tesla annual shareholder meeting transcript",
+          "url": "https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/",
+          "type": "transcript",
+          "publisher": "Stock Analysis"
+        }
+      ],
+      "revisions": [
+        { "date": "2026-12-10", "change": "Record created.", "reason": "Referenced by forecast F-2026-001." }
+      ]
+    }
+  ],
+  "subjects": [],
+  "records": [
+    {
+      "id": "F-2026-001",
+      "record_type": "attributed_forecast",
+      "date": "2026-12-03",
+      "title": "Tesla annual shareholder meeting",
+      "event": "Tesla annual shareholder meeting",
+      "speaker": "Elon Musk",
+      "speaker_role": "Tesla CEO",
+      "quote": "a very useful robot, and one that is made at scale, in roughly Q4 of next year",
+      "forecast": "Tesla expects Optimus production at scale around October–December 2027. Musk gave no unit threshold in this statement.",
+      "scope": "Tesla Optimus production",
+      "geography": "Not specified",
+      "forecast_window": {
+        "start": "2027-10-01",
+        "end": "2027-12-31",
+        "basis": "“Roughly Q4 of next year,” said in December 2026."
+      },
+      "outcome_to_check": "Documented Optimus production volumes and timing.",
+      "threshold": null,
+      "threshold_note": "The statement sets no unit threshold for “at scale.”",
+      "advancement_ids": ["ADV-0001"],
+      "status": "open",
+      "outcome_record_ids": [],
+      "related_record_ids": [],
+      "sources": [
+        {
+          "label": "Read the transcript",
+          "url": "https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/",
+          "type": "transcript",
+          "publisher": "Stock Analysis"
+        }
+      ],
+      "revisions": [
+        { "date": "2026-12-10", "change": "Assigned stable id F-2026-001 and added structured fields. Quote unchanged.", "reason": "Schema 1.0" }
+      ]
+    },
+    {
+      "id": "F-2026-002",
+      "record_type": "attributed_forecast",
+      "date": "2026-12-06",
+      "title": "The Tim Pool Show interview",
+      "event": "The Tim Pool Show interview",
+      "speaker": "Elon Musk",
+      "speaker_role": "Tesla CEO",
+      "quote": "there will be most likely billions of robots",
+      "forecast": "Billions of robots worldwide by approximately 2036–2041.",
+      "scope": "Robots of all makers",
+      "geography": "Worldwide",
+      "forecast_window": {
+        "start": "2036",
+        "end": "2041",
+        "basis": "Approximate, from Musk's 10-to-15-year horizon counted from December 2026."
+      },
+      "outcome_to_check": "The estimated number of robots worldwide, with the definition of a robot and the counting method recorded.",
+      "threshold": null,
+      "threshold_note": "The statement gives no exact figure beyond “billions.” Record each worldwide estimate with the robot definition and counting method its source uses.",
+      "advancement_ids": [],
+      "status": "open",
+      "outcome_record_ids": [],
+      "related_record_ids": [],
+      "sources": [
+        {
+          "label": "Watch the interview and read the transcript",
+          "url": "https://elonmuskarchive.org/video/tim-pool-2026-12",
+          "type": "interview video and transcript",
+          "publisher": "Elon Musk Archive"
+        }
+      ],
+      "revisions": [
+        { "date": "2026-12-10", "change": "Assigned stable id F-2026-002 and added structured fields. Quote unchanged.", "reason": "Schema 1.0" }
+      ]
+    }
+  ],
+  "changelog": [
+    { "date": "2026-12-10", "change": "Created the two baseline forecast records." },
+    { "date": "2026-12-10", "change": "Moved to schema 1.0: stable ids, study hypotheses H-1 to H-4, advancement ADV-0001, and empty lists for subjects and observations. Both founding quotes are unchanged." }
+  ]
+}
