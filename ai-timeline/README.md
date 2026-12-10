@@ -134,6 +134,12 @@ Decades estimate when a movement could gain wider support. All entries are specu
 - **2024.** Implanted brain sensors let a participant with ALS convert attempted speech into computer-spoken words. [UC Davis](https://www.ucdavis.edu/news/brain-computer-interface-allows-man-als-speak)
 - **2025.** A retinal chip paired with glasses helped 27 of 32 trial participants with advanced macular degeneration regain the ability to read after one year. [Stanford Medicine](https://med.stanford.edu/ophthalmology/news-media/news-archive/2025news/PRIMA2025.html)
 
+### Around 2030 — projected early uses
+
+- **Silent-speech wearable.** A person silently articulates a short text message; skin sensors capture speech-muscle signals and a phone displays the words for confirmation.
+- **Brain-to-speech implant.** A person with severe paralysis uses an implant and a speech synthesizer to hold conversations at home.
+- **Retinal implant with camera glasses.** A patient with advanced central vision loss uses an implanted chip and adjustable magnification to read labels at home.
+
 ### 2030s onward — projections
 
 Projected milestones. Decades estimate wider use; timing remains uncertain.
