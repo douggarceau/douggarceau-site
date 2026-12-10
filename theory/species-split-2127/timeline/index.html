@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Century Timeline 2027–2127 · A Split in the Species by 2127</title>
-<meta name="description" content="An interactive timeline of products, human–machine integration milestones, social movements and forecasts from 2027 to 2127, with the evidence behind each entry.">
+<meta name="description" content="An interactive timeline of products, human–machine integration milestones, social movements, legal cases and forecasts from 2027 to 2127, with the evidence behind each entry.">
 <link rel="canonical" href="https://douggarceau.com/theory/species-split-2127/timeline/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau AI Labs">
 <meta property="og:title" content="Century Timeline 2027–2127">
@@ -13,7 +13,7 @@
 <script src="/nav.js" defer></script>
 <style>
 :root{color-scheme:dark;--bg:#050B18;--bg2:#0A1428;--ink:#EAF6FF;--lt:#9FB3C8;--line:rgba(120,200,255,.14);
---c-available:#9CFF57;--c-demonstrated:#3EF0FF;--c-target:#FFC857;--c-estimate:#5AA9FF;--c-projected:#5AA9FF;--c-speculative:#B79BFF;--c-notpublic:#8C99A8;--c-movement:#FF5FD7;--c-forecast:#FFE066;
+--c-available:#9CFF57;--c-demonstrated:#3EF0FF;--c-target:#FFC857;--c-estimate:#5AA9FF;--c-projected:#5AA9FF;--c-speculative:#B79BFF;--c-notpublic:#8C99A8;--c-movement:#FF5FD7;--c-forecast:#FFE066;--c-legal:#FF8A3D;
 --hd:"Playfair Display",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--lb)}
@@ -118,6 +118,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
 <div class="stat"><b id="st-prod">0</b><span>Products placed</span></div>
 <div class="stat"><b id="st-trans">0</b><span>Human–machine</span></div>
 <div class="stat"><b id="st-mov">0</b><span>Movements</span></div>
+<div class="stat"><b id="st-legal">0</b><span>Legal</span></div>
 </div>
 </header>
 
@@ -137,7 +138,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
 <noscript><p class="err">This timeline needs JavaScript. Every entry is also listed on the <a href="../">study page</a>.</p></noscript>
 
 <section class="legend">
-<p><b>How to read it.</b> Each bar spans the year or window in which an entry is placed. <b style="color:var(--c-available)">Available</b> means in use or approved by the 2026 baseline. <b style="color:var(--c-demonstrated)">Demonstrated</b> means shown in research. <b style="color:var(--c-target)">Developer target</b> is a date the developer or agency gave. <b style="color:var(--c-estimate)">Estimate or projected</b> is the author’s placement. <b style="color:var(--c-speculative)">Speculative</b> bars are hatched. <b style="color:var(--c-movement)">Social movements</b> are the author’s projections. Dotted outlines mark approximate placements such as “late 2020s.” Entries with no date sit in the Open date column at the right.</p>
+<p><b>How to read it.</b> Each bar spans the year or window in which an entry is placed. <b style="color:var(--c-available)">Available</b> means in use or approved by the 2026 baseline. <b style="color:var(--c-demonstrated)">Demonstrated</b> means shown in research. <b style="color:var(--c-target)">Developer target</b> is a date the developer or agency gave. <b style="color:var(--c-estimate)">Estimate or projected</b> is the author’s placement. <b style="color:var(--c-speculative)">Speculative</b> bars are hatched. <b style="color:var(--c-movement)">Social movements</b> are the author’s projections. <b style="color:var(--c-legal)">Legal</b> entries are court cases and laws, documented or projected. “Leads to screen” are links from the author’s research register that have not yet been checked. Dotted outlines mark approximate placements such as “late 2020s.” Entries with no date sit in the Open date column at the right.</p>
 <p><b>Evidence signal.</b> Three bars: a linked source. Two: a reference cited in the author’s inventory with no page link saved. One: a projection with no source yet. Nothing on this timeline counts as an adoption observation. Those are recorded on the <a href="../">study page</a>, along with the full <a href="../evidence.json">evidence database (JSON)</a>.</p>
 </section>
 
@@ -151,11 +152,12 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
     { id: 'forecasts', label: 'Forecasts', sub: 'attributed', color: 'var(--c-forecast)' },
     { id: 'products', label: 'Products', sub: 'named inventory', color: 'var(--c-available)' },
     { id: 'trans', label: 'Human–machine', sub: 'transhumanism', color: 'var(--c-demonstrated)' },
-    { id: 'movements', label: 'Social movements', sub: 'projected', color: 'var(--c-movement)' }
+    { id: 'movements', label: 'Social movements', sub: 'projected', color: 'var(--c-movement)' },
+    { id: 'legal', label: 'Legal', sub: 'cases and laws', color: 'var(--c-legal)' }
   ];
   var STATUS = [
     ['available', 'Available'], ['demonstrated', 'Demonstrated'], ['target', 'Developer target'], ['estimate', 'Estimate or projected'],
-    ['speculative', 'Speculative'], ['notpublic', 'Not public'], ['movement', 'Movement'], ['forecast', 'Forecast']
+    ['speculative', 'Speculative'], ['notpublic', 'Not public'], ['movement', 'Movement'], ['legal', 'Legal'], ['forecast', 'Forecast']
   ];
   var STATUS_LABEL = {}; STATUS.forEach(function (s) { STATUS_LABEL[s[0]] = s[1]; });
   LANES.forEach(function (l) { state.lanes[l.id] = true; });
@@ -200,6 +202,13 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
       events.push({ id: m.id, kind: 'mv', lane: 'movements', cls: 'movement', name: m.movement, start: s, end: e, approx: approx,
         group: 'mv|' + p.label, groupLabel: p.label, raw: m, text: m.movement, ev: evidenceLevel(m) });
     });
+    (d.legal_milestones || []).forEach(function (l) {
+      var p = l.period || {}, s = p.start, e = p.end, approx = false, early = false;
+      if (s == null && APPROX[p.label]) { s = APPROX[p.label][0]; e = APPROX[p.label][1]; approx = true; }
+      if (s != null && s < Y0) { s = e = Y0; early = true; }
+      events.push({ id: l.id, kind: 'lg', lane: 'legal', cls: 'legal', name: l.title, start: s, end: e, approx: approx, early: early,
+        group: 'lg|' + l.status + '|' + p.label, groupLabel: l.status === 'documented' ? 'Documented case' : 'Projected case', raw: l, text: l.title, ev: evidenceLevel(l) });
+    });
     events.forEach(function (e) { byId[e.id] = e; });
   }
 
@@ -227,6 +236,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
       var c = m[0].cat; return m.every(function (e) { return e.cat === c; }) ? c : m[0].name + ' +' + (m.length - 1);
     }
     if (u.lane === 'movements') return 'Social movements';
+    if (u.lane === 'legal') return m[0].groupLabel + 's';
     return m[0].groupLabel.replace(/ — .*$/, '').replace(/^Ten (additional )?/, '');
   }
   function unitCls(u) {
@@ -305,6 +315,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
     document.getElementById('st-prod').textContent = placed('products');
     document.getElementById('st-trans').textContent = placed('trans');
     document.getElementById('st-mov').textContent = placed('movements');
+    document.getElementById('st-legal').textContent = placed('legal');
   }
 
   // Year changes restyle in place instead of rebuilding the layout.
@@ -347,6 +358,14 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
       (d.correction ? '<p style="border-left:3px solid #FF5A6E;padding-left:8px"><strong>Correction:</strong> ' + esc(d.correction) + '</p>' : '') +
       (d.notes ? '<p class="muted">' + esc(d.notes) + '</p>' : '');
   }
+  function reg(r) {
+    var g = r.register; if (!g) return '';
+    var h = g.assessment ? '<p class="muted"><strong>Research register ' + esc(g.entry) + ':</strong> ' + esc(g.assessment) + '</p>' : '';
+    if ((g.leads || []).length) h += '<details class="mem"><summary>Leads to screen (' + g.leads.length + '). Not yet evidence.</summary><ul class="src">' + g.leads.map(function (l) {
+      return '<li><a href="' + esc(/^https?:\/\//.test(l.url) ? l.url : '#') + '" target="_blank" rel="noopener">' + esc(l.label) + '</a> <span class="muted">' + esc(host(l.url)) + '</span></li>';
+    }).join('') + '</ul></details>';
+    return h;
+  }
   function kv(rows) {
     return '<dl class="kv">' + rows.filter(function (r) { return r[1] != null && r[1] !== ''; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
   }
@@ -378,10 +397,16 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
       ]);
       var fc = (data.records || []).filter(function (x) { return (x.advancement_ids || []).indexOf(r.id) > -1; });
       if (fc.length) h += '<p>Named in forecast ' + fc.map(function (x) { return '<a href="#' + x.id + '" data-jump="' + x.id + '">' + x.id + '</a>'; }).join(', ') + '.</p>';
+      h += reg(r);
       h += '<p class="evh">Adoption evidence</p><p class="muted">No adoption observations recorded yet.</p>';
+    } else if (e.kind === 'lg') {
+      h += '<p>' + esc(r.title) + '</p>';
+      h += kv([['When', esc(r.date || (r.period || {}).label) + (e.early ? ' <span class="muted">(before the axis; shown at its left edge)</span>' : e.approx ? ' <span class="muted">(placed approximately)</span>' : '')],
+        ['Status', r.status === 'documented' ? 'Documented event' : 'Projected'], ['Source of entry', esc(r.attribution)]]);
+      h += '<p class="evh">Evidence</p>' + doc(r) + ((r.sources || []).length ? links(r.sources) : '<p class="muted">No source yet. This entry is a projection.</p>') + reg(r);
     } else {
       h += kv([['Period', esc((r.period || {}).label) + (e.approx ? ' <span class="muted">(placed approximately on the timeline)</span>' : '')], ['Status', 'Projected'], ['Projected by', esc(r.attribution)]]);
-      h += '<p class="evh">Evidence</p>' + doc(r) + ((r.sources || []).length ? links(r.sources) + '<p class="muted">These sources document a precursor or an existing debate. The movement itself remains a projection.</p>' : '<p class="muted">No source documents this movement yet. It is a projection.</p>');
+      h += '<p class="evh">Evidence</p>' + doc(r) + ((r.sources || []).length ? links(r.sources) + '<p class="muted">These sources document a precursor or an existing debate. The movement itself remains a projection.</p>' : '<p class="muted">No source documents this movement yet. It is a projection.</p>') + reg(r);
     }
     h += histHtml(r.revisions);
     h += '<p><a href="../#' + esc(e.id) + '">Open ' + esc(e.id) + ' on the study page</a></p>';
