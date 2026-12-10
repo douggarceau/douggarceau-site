@@ -141,3 +141,4 @@ Projected milestones. Decades estimate wider use; timing remains uncertain.
 - **2040s.** Some people choose neural implants to operate computers hands-free without a medical need.
 - **Open date.** Two people exchange a sensation directly through linked neural interfaces.
 - **Open date.** A person controls a remote robotic body and feels touch through it during everyday activities.
+- **Open date — speculative.** A human mind is uploaded to a computer; the resulting digital mind then operates from inside a humanoid robot such as a future Tesla Optimus. Whether the original person would experience continuity of consciousness is unresolved.
