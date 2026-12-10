@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "study": {
     "id": "species-split-2127",
     "title": "A Split in the Species by 2127",
@@ -71,7 +71,8 @@
         "projected": "Forecast with a stated period or as an open date",
         "speculative": "Speculative application; the list marks the dates as possible, not expected",
         "available": "Available to at least some people outside research; record details under availability",
-        "not_public": "Built for research, space or infrastructure; no public release planned"
+        "not_public": "Built for research, space or infrastructure; no public release planned",
+        "withdrawn": "Was approved or sold, then withdrawn from the market"
       }
     },
     "social_movements": "Movements the author projects could gain wider support. Fields: id, record_type \"projected_movement\", movement, period {label, start, end}, status (projected | emerging | documented), attribution, origin {list, section, url}, observed[] (ids of records that later document the movement), revisions[]. These are projections, not evidence.",
@@ -2257,11 +2258,11 @@
       "name": "Digital sense of direction",
       "category": "Human–machine integration",
       "what_it_does": "A body-worn compass continuously signals north through vibrations, giving the wearer a learned directional sense.",
-      "development_status": "projected",
+      "development_status": "demonstrated",
       "projected_period": {
-        "label": "2040s",
-        "start": 2040,
-        "end": 2049
+        "label": "2014 · demonstrated (feelSpace belt studies)",
+        "start": 2014,
+        "end": 2014
       },
       "attribution": "Doug Garceau, AI timeline",
       "origin": {
@@ -2317,6 +2318,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: status \"projected\" → \"demonstrated\"; period \"2040s\" → \"2014 · demonstrated (feelSpace belt studies)\". The north-signaling belt was shown in studies in 2014 and 2016; the author’s 2040s placement was late.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "register": {
@@ -2344,6 +2350,9 @@
         "correction": null,
         "notes": "This application is essentially already demonstrated: the feelSpace belt exists as a research and commercial device. A 2040s placement is late for what has been shown. PMC IDs map to the 2014 and 2016 papers per the search summary; verify the IDs.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      },
+      "demonstration": {
+        "date": "2014"
       }
     },
     {
@@ -4499,6 +4508,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: text only. Basic capability demonstrated in 2006; the full felt map stays in the 2070s.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "register": {
@@ -4526,7 +4540,11 @@
         "correction": null,
         "notes": "Labels are descriptive. Ultrasonic-to-vibration travel aids already exist, so a 2070s placement is late for the basic capability. A full 'felt map' is the projected step.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
-      }
+      },
+      "demonstration": {
+        "date": "2006"
+      },
+      "projection_note": "Wearables that turn ultrasonic echoes into vibration were shown in 2006 and 2016. The full felt map of surroundings remains speculative."
     },
     {
       "id": "ADV-0062",
@@ -5714,12 +5732,12 @@
       "name": "Roctavian",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2023 for specific skin, bleeding or blood disorders.",
-      "development_status": "available",
+      "development_status": "withdrawn",
       "placement_basis": "baseline",
       "projected_period": {
-        "label": "FDA approval 2023 · available at the 2026 baseline",
+        "label": "FDA approval 2023 · withdrawn from the market 2026",
         "start": 2023,
-        "end": 2023
+        "end": 2026
       },
       "attribution": "Documented at the baseline, recorded in the author’s product inventory",
       "origin": {
@@ -5770,6 +5788,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: status \"available\" → \"withdrawn\"; period \"FDA approval 2023 · available at the 2026 baseline\" → \"FDA approval 2023 · withdrawn from the market 2026\". BioMarin withdrew Roctavian in 2026.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -5778,7 +5801,8 @@
         "correction": "Roctavian is not available at the 2026 baseline. BioMarin announced on Feb 23, 2026 that it is voluntarily withdrawing Roctavian from the market (after an unsuccessful divestiture effort begun Oct 2025); US supply continued only through the end of May 2026. The 2023 FDA approval is correct, but the 'available' status is wrong.",
         "notes": "Fierce Pharma: 'BioMarin pulls hemophilia gene therapy Roctavian' (https://www.fiercepharma.com/pharma/biomarin-officially-pulls-plug-hemophilia-gene-therapy-roctavian-taking-119m-write-after) corroborates.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
-      }
+      },
+      "availability_note": "BioMarin announced its withdrawal on Feb 23, 2026; US supply continued only through the end of May 2026. Not available at the Dec 2026 baseline."
     },
     {
       "id": "ADV-0131",
@@ -8048,9 +8072,9 @@
     {
       "id": "ADV-0163",
       "product_number": 92,
-      "name": "Viz PE & AD",
+      "name": "Viz PE and Viz Aortic (Avicenna CINA Chest)",
       "category": "Hospital AI software",
-      "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
+      "what_it_does": "Hospital software that flags pulmonary embolism and aortic dissection on scans for specialist review. The algorithms are Avicenna.AI’s FDA-cleared CINA Chest (2021), offered on the Viz platform through a partnership.",
       "development_status": "available",
       "placement_basis": "baseline",
       "projected_period": {
@@ -8107,6 +8131,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: name \"Viz PE & AD\" → \"Viz PE and Viz Aortic (Avicenna CINA Chest)\". Was listed as “Viz PE & AD”; no single product by that name has its own clearance.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -8192,13 +8221,13 @@
       "product_number": 52,
       "name": "Gentle Monster intelligent eyewear",
       "category": "Consumer robot or eyewear",
-      "what_it_does": "Early consumer offering a person could plausibly order in 2027. Reliable, unassisted household labor is a later milestone.",
-      "development_status": "projected",
-      "placement_basis": "estimate",
+      "what_it_does": "Early consumer offering a person could plausibly order in 2027.",
+      "development_status": "available",
+      "placement_basis": "baseline",
       "projected_period": {
-        "label": "2027 · early consumer access estimate",
-        "start": 2027,
-        "end": 2027
+        "label": "Preorders Nov 2026 · shipping Dec 2026 · audio only, no display",
+        "start": 2026,
+        "end": 2026
       },
       "attribution": "Estimate in the author’s product inventory",
       "origin": {
@@ -8206,7 +8235,13 @@
         "section": "2027 · early consumer access estimate",
         "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
       },
-      "availability": [],
+      "availability": [
+        {
+          "date": "2026-12",
+          "places": "Initial markets",
+          "who_could_access": "Consumers who preorder"
+        }
+      ],
       "availability_note": "No public availability recorded.",
       "ai_design_role": {
         "level": "unknown",
@@ -8243,6 +8278,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2027 · early consumer access estimate\" → \"Preorders Nov 2026 · shipping Dec 2026 · audio only, no display\". Orders opened in Nov 2026 with shipping in Dec 2026; removed a sentence that belonged to the robot entry.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "projection_note": "Reached preorder.",
@@ -8259,13 +8299,13 @@
       "product_number": 53,
       "name": "Warby Parker intelligent eyewear",
       "category": "Consumer robot or eyewear",
-      "what_it_does": "Early consumer offering a person could plausibly order in 2027. Reliable, unassisted household labor is a later milestone.",
-      "development_status": "projected",
-      "placement_basis": "estimate",
+      "what_it_does": "Early consumer offering a person could plausibly order in 2027.",
+      "development_status": "available",
+      "placement_basis": "baseline",
       "projected_period": {
-        "label": "2027 · early consumer access estimate",
-        "start": 2027,
-        "end": 2027
+        "label": "Preorders Nov 2026 · shipping Dec 2026 · audio only, no display",
+        "start": 2026,
+        "end": 2026
       },
       "attribution": "Estimate in the author’s product inventory",
       "origin": {
@@ -8273,7 +8313,13 @@
         "section": "2027 · early consumer access estimate",
         "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
       },
-      "availability": [],
+      "availability": [
+        {
+          "date": "2026-12",
+          "places": "Initial markets",
+          "who_could_access": "Consumers who preorder"
+        }
+      ],
       "availability_note": "No public availability recorded.",
       "ai_design_role": {
         "level": "unknown",
@@ -8310,6 +8356,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2027 · early consumer access estimate\" → \"Preorders Nov 2026 · shipping Dec 2026 · audio only, no display\". Orders opened in Nov 2026 with shipping in Dec 2026; removed a sentence that belonged to the robot entry.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "projection_note": "Reached preorder.",
@@ -8330,9 +8381,9 @@
       "development_status": "projected",
       "placement_basis": "target",
       "projected_period": {
-        "label": "2027 · developer targets",
+        "label": "Production 2027 · first deliveries 2028 · developer target",
         "start": 2027,
-        "end": 2027
+        "end": 2028
       },
       "attribution": "Developer or agency target, recorded in the author’s product inventory",
       "origin": {
@@ -8377,6 +8428,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: period \"2027 · developer targets\" → \"Production 2027 · first deliveries 2028 · developer target\". Scout moved production to 2027 and deliveries to 2028.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "projection_note": "Initial production.",
@@ -8395,11 +8451,11 @@
       "category": "Vehicle",
       "what_it_does": "Developer target for the milestone shown.",
       "development_status": "projected",
-      "placement_basis": "target",
+      "placement_basis": "estimate",
       "projected_period": {
-        "label": "2027 · developer targets",
-        "start": 2027,
-        "end": 2027
+        "label": "2028–2030 · estimate, after the Traveler",
+        "start": 2028,
+        "end": 2030
       },
       "attribution": "Developer or agency target, recorded in the author’s product inventory",
       "origin": {
@@ -8444,6 +8500,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: basis \"target\" → \"estimate\"; period \"2027 · developer targets\" → \"2028–2030 · estimate, after the Traveler\". Terra follows the Traveler; one outside forecast places production in 2030.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "projection_note": "Initial production.",
@@ -8661,12 +8722,12 @@
       "name": "Johnson & Johnson Ottava surgical robot",
       "category": "Surgical robot",
       "what_it_does": "First eligible patients receive procedures with the system at early hospitals.",
-      "development_status": "projected",
-      "placement_basis": "estimate",
+      "development_status": "available",
+      "placement_basis": "baseline",
       "projected_period": {
-        "label": "2027–2032 · estimate",
-        "start": 2027,
-        "end": 2032
+        "label": "FDA De Novo July 22, 2026 · first commercial installation Nov 19, 2026",
+        "start": 2026,
+        "end": 2026
       },
       "attribution": "Estimate in the author’s product inventory",
       "origin": {
@@ -8674,7 +8735,13 @@
         "section": "2027–2032 · estimate",
         "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
       },
-      "availability": [],
+      "availability": [
+        {
+          "date": "2026-11",
+          "places": "United States",
+          "who_could_access": "Patients at early hospitals that install the system"
+        }
+      ],
       "availability_note": "No public availability recorded.",
       "ai_design_role": {
         "level": "unknown",
@@ -8716,6 +8783,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2027–2032 · estimate\" → \"FDA De Novo July 22, 2026 · first commercial installation Nov 19, 2026\". FDA authorized Ottava and the first commercial system was installed in 2026.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "projection_note": "Conditional on regulatory clearance and deployment.",
@@ -8949,7 +9021,7 @@
       "development_status": "projected",
       "placement_basis": "estimate",
       "projected_period": {
-        "label": "2027–2033 · estimate",
+        "label": "2027–2033 · estimate · paying-passenger service now expected 2027 at the earliest",
         "start": 2027,
         "end": 2033
       },
@@ -8996,6 +9068,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: period \"2027–2033 · estimate\" → \"2027–2033 · estimate · paying-passenger service now expected 2027 at the earliest\". Dubai service target slipped; no paying passengers by Dec 2026.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -9015,7 +9092,7 @@
       "development_status": "projected",
       "placement_basis": "estimate",
       "projected_period": {
-        "label": "2027–2033 · estimate",
+        "label": "2027–2033 · estimate · Q1 2026 first-flight target missed",
         "start": 2027,
         "end": 2033
       },
@@ -9062,6 +9139,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: period \"2027–2033 · estimate\" → \"2027–2033 · estimate · Q1 2026 first-flight target missed\". No paying-passenger service by Dec 2026.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -10266,12 +10348,12 @@
       "name": "PRIMA retinal prosthesis",
       "category": "Sensory prosthesis",
       "what_it_does": "Broader specialist access in an initial market, conditional on successful clinical and regulatory progress.",
-      "development_status": "projected",
-      "placement_basis": "estimate",
+      "development_status": "available",
+      "placement_basis": "baseline",
       "projected_period": {
-        "label": "2028–2036 · estimate",
-        "start": 2028,
-        "end": 2036
+        "label": "CE mark and EU launch July 2026 · available at the 2026 baseline in Europe only",
+        "start": 2026,
+        "end": 2026
       },
       "attribution": "Estimate in the author’s product inventory",
       "origin": {
@@ -10279,7 +10361,13 @@
         "section": "2028–2036 · estimate",
         "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
       },
-      "availability": [],
+      "availability": [
+        {
+          "date": "2026-07",
+          "places": "European Union",
+          "who_could_access": "Eligible patients at specialist centers"
+        }
+      ],
       "availability_note": "No public availability recorded.",
       "ai_design_role": {
         "level": "unknown",
@@ -10316,6 +10404,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2028–2036 · estimate\" → \"CE mark and EU launch July 2026 · available at the 2026 baseline in Europe only\". PRIMA received a CE mark and launched in Europe in July 2026.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "related_advancement_ids": [
@@ -10327,7 +10420,8 @@
         "correction": "PRIMA is already CE marked and commercially launched in Europe (July 2026), so initial-market access began before the 2028-2036 window; status 'projected' understates it. Not FDA approved.",
         "notes": "Pivotal trial published in NEJM 2025 (Holz et al.), but no NEJM URL appeared in results. 'Broader' access window may still be reasonable.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
-      }
+      },
+      "projection_note": "Not FDA approved. US access remains a projection."
     },
     {
       "id": "ADV-0102",
@@ -10464,14 +10558,14 @@
     {
       "id": "ADV-0092",
       "product_number": 21,
-      "name": "Vertical Aerospace VX4",
+      "name": "Vertical Aerospace Valo (formerly VX4)",
       "category": "Electric aircraft",
       "what_it_does": "Limited commercial service using the aircraft or a production successor. An early cargo operation and a passenger ticket count as separate milestones.",
       "development_status": "projected",
       "placement_basis": "estimate",
       "projected_period": {
-        "label": "2028–2038 · estimate",
-        "start": 2028,
+        "label": "2029–2038 · estimate, after certification targeted for 2029",
+        "start": 2029,
         "end": 2038
       },
       "attribution": "Estimate in the author’s product inventory",
@@ -10517,6 +10611,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: name \"Vertical Aerospace VX4\" → \"Vertical Aerospace Valo (formerly VX4)\"; period \"2028–2038 · estimate\" → \"2029–2038 · estimate, after certification targeted for 2029\". The production aircraft is now Valo; certification has slipped to 2029.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -10673,7 +10772,7 @@
       "development_status": "projected",
       "placement_basis": "estimate",
       "projected_period": {
-        "label": "2030–2042 · low-confidence estimate",
+        "label": "2030–2042 · low-confidence estimate · program delayed",
         "start": 2030,
         "end": 2042
       },
@@ -10725,6 +10824,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: period \"2030–2042 · low-confidence estimate\" → \"2030–2042 · low-confidence estimate · program delayed\". Engine testing slipped; Overture has not flown.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -10810,7 +10914,7 @@
       "development_status": "projected",
       "placement_basis": "estimate",
       "projected_period": {
-        "label": "2032–2045 · estimate",
+        "label": "2032–2045 · estimate · trials paused Nov 2026",
         "start": 2032,
         "end": 2045
       },
@@ -10857,6 +10961,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: period \"2032–2045 · estimate\" → \"2032–2045 · estimate · trials paused Nov 2026\". Second-generation trials paused in Nov 2026.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -11146,7 +11255,7 @@
       "development_status": "projected",
       "placement_basis": "estimate",
       "projected_period": {
-        "label": "2035–2050 · low-confidence estimate",
+        "label": "2035–2050 · low-confidence estimate · no first human implant reported",
         "start": 2035,
         "end": 2050
       },
@@ -11193,6 +11302,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Corrected: period \"2035–2050 · low-confidence estimate\" → \"2035–2050 · low-confidence estimate · no first human implant reported\". No first-in-human implant has been reported.",
+          "reason": "Author request: correct entries to match the documentation"
         }
       ],
       "documentation": {
@@ -11647,11 +11761,15 @@
     },
     {
       "date": "2026-12-10",
+      "change": "Schema 1.3: added documentation to 215 entries (103 supported, 86 partly supported, 26 no source_found). Corrections are shown on each entry."
+    },
+    {
+      "date": "2026-12-10",
       "change": "Schema 1.4: imported the author’s claim-by-claim research register (158 entries). Added assessments, noted sources and leads to screen for 77 social movements and 70 transhumanism entries, added 11 legal cases and milestones (LM-0001 to LM-0011), and added an adoption measurement source to H-1."
     },
     {
       "date": "2026-12-10",
-      "change": "Schema 1.3: added documentation to 215 entries (103 supported, 86 partly supported, 26 no source_found). Corrections are shown on each entry."
+      "change": "Corrections: Corrected statuses, names and dates of 16 entries to match the documentation (Roctavian withdrawn; PRIMA, Ottava and the Android XR glasses available at the baseline; Scout, Valo and others re-dated). Each entry’s record history shows the earlier value."
     }
   ],
   "social_movements": [

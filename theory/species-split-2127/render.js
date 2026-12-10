@@ -227,7 +227,7 @@
 
   /* ---------- Advancements (inventions) and social movements ---------- */
 
-  var DEV_LABELS = { demonstrated: 'Demonstrated', projected: 'Projected', speculative: 'Speculative', available: 'Available', not_public: 'Not for public release' };
+  var DEV_LABELS = { demonstrated: 'Demonstrated', projected: 'Projected', speculative: 'Speculative', available: 'Available', not_public: 'Not for public release', withdrawn: 'Withdrawn from market' };
   var BASIS_LABELS = { baseline: 'Baseline record', target: 'Developer target', estimate: 'Estimate', none: 'No release date' };
 
   // Keep list order; one heading per section of the source list.

@@ -13,7 +13,7 @@
 <script src="/nav.js" defer></script>
 <style>
 :root{color-scheme:dark;--bg:#050B18;--bg2:#0A1428;--ink:#EAF6FF;--lt:#9FB3C8;--line:rgba(120,200,255,.14);
---c-available:#9CFF57;--c-demonstrated:#3EF0FF;--c-target:#FFC857;--c-estimate:#5AA9FF;--c-projected:#5AA9FF;--c-speculative:#B79BFF;--c-notpublic:#8C99A8;--c-movement:#FF5FD7;--c-forecast:#FFE066;--c-legal:#FF8A3D;
+--c-available:#9CFF57;--c-demonstrated:#3EF0FF;--c-target:#FFC857;--c-estimate:#5AA9FF;--c-projected:#5AA9FF;--c-speculative:#B79BFF;--c-notpublic:#8C99A8;--c-movement:#FF5FD7;--c-forecast:#FFE066;--c-legal:#FF8A3D;--c-withdrawn:#FF5A6E;
 --hd:"Playfair Display",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--lb)}
@@ -157,7 +157,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
   ];
   var STATUS = [
     ['available', 'Available'], ['demonstrated', 'Demonstrated'], ['target', 'Developer target'], ['estimate', 'Estimate or projected'],
-    ['speculative', 'Speculative'], ['notpublic', 'Not public'], ['movement', 'Movement'], ['legal', 'Legal'], ['forecast', 'Forecast']
+    ['speculative', 'Speculative'], ['notpublic', 'Not public'], ['withdrawn', 'Withdrawn'], ['movement', 'Movement'], ['legal', 'Legal'], ['forecast', 'Forecast']
   ];
   var STATUS_LABEL = {}; STATUS.forEach(function (s) { STATUS_LABEL[s[0]] = s[1]; });
   LANES.forEach(function (l) { state.lanes[l.id] = true; });
@@ -189,7 +189,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
     (d.advancements || []).forEach(function (a) {
       var o = a.origin || {}, lane = o.list === 'Named product inventory' ? 'products' : /^Transhumanism/.test(o.section || '') ? 'trans' : null;
       if (!lane) return;
-      var s = a.development_status, cls = s === 'available' ? 'available' : s === 'demonstrated' ? 'demonstrated' : s === 'not_public' ? 'notpublic' :
+      var s = a.development_status, cls = s === 'available' ? 'available' : s === 'demonstrated' ? 'demonstrated' : s === 'not_public' ? 'notpublic' : s === 'withdrawn' ? 'withdrawn' :
         s === 'speculative' ? 'speculative' : a.placement_basis === 'target' ? 'target' : 'estimate';
       var p = a.projected_period || {};
       events.push({ id: a.id, kind: 'adv', lane: lane, cls: cls, name: a.name, num: a.product_number, start: p.start, end: p.end,
