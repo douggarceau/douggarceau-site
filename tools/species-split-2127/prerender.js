@@ -38,11 +38,19 @@ function reg(id, kind) { if (!id) return err(kind + ' without id'); if (ids[id])
   if (!/^SM-\d{4}$/.test(m.id)) err('bad movement id ' + m.id);
   if (!m.movement) err(m.id + ' missing movement');
   if (['projected', 'emerging', 'documented'].indexOf(m.status) < 0) err(m.id + ' bad status ' + m.status);
+  (m.sources || []).forEach(function (s) { if (!/^https?:\/\//.test(s.url || '')) err(m.id + ' source url ' + s.url); });
 });
 (data.subjects || []).forEach(function (s) {
   reg(s.id, 'subject');
   if (['individual', 'group', 'planetary'].indexOf(s.scale) < 0) err(s.id + ' bad scale');
   if (s.scale === 'individual' && ['public', 'consented', 'anonymized'].indexOf(s.consent_basis) < 0) err(s.id + ' individual needs consent_basis public|consented|anonymized');
+});
+(data.legal_milestones || []).forEach(function (l) {
+  reg(l.id, 'legal');
+  if (!/^LM-\d{4}$/.test(l.id)) err('bad legal id ' + l.id);
+  if (['documented', 'projected'].indexOf(l.status) < 0) err(l.id + ' bad status');
+  if (l.status === 'documented' && !DATE.test(l.date || '')) err(l.id + ' documented event needs a date');
+  (l.sources || []).forEach(function (s) { if (!/^https?:\/\//.test(s.url || '')) err(l.id + ' source url ' + s.url); });
 });
 (data.records || []).forEach(function (r) {
   reg(r.id, 'record');

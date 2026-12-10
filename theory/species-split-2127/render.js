@@ -62,12 +62,28 @@
     rows.forEach(function (r) { if (r[1] != null && r[1] !== '') h += '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; });
     return h ? '<dl class="facts">' + h + '</dl>' : '';
   }
+  var SRC_TYPES = { peer_reviewed: 'peer-reviewed', regulatory: 'regulatory', clinical_trial_registry: 'trial registry', government: 'government', official_company: 'developer', news: 'news', other: 'other' };
+  var VERDICTS = { supported: 'Supported by the sources below', partly_supported: 'Partly supported by the sources below', contradicted: 'Contradicted by the sources below', no_source_found: 'No source found yet' };
+  function docLine(t) {
+    var d = t.documentation; if (!d) return '';
+    return '<p class="doc doc-' + esc(d.verdict) + '"><strong>Documentation:</strong> ' + esc(VERDICTS[d.verdict] || d.verdict) + ' <span class="muted">(checked ' + esc(fmtDate(d.checked)) + ')</span>' +
+      (d.correction ? '<br><strong>Correction:</strong> ' + esc(d.correction) : '') + (d.notes ? '<br><span class="muted">' + esc(d.notes) + '</span>' : '') + '</p>';
+  }
+  function leadsHtml(t) {
+    var r = t.register; if (!r) return '';
+    var h = r.assessment ? '<p class="muted"><strong>Research register ' + esc(r.entry) + ':</strong> ' + esc(r.assessment) + '</p>' : '';
+    if ((r.leads || []).length) h += '<details class="leads"><summary>Leads to screen (' + r.leads.length + '). Not yet evidence.</summary><ul>' + r.leads.map(function (l) {
+      return '<li><a href="' + esc(safeUrl(l.url)) + '" rel="noopener">' + esc(l.label) + '</a></li>';
+    }).join('') + '</ul></details>';
+    return h;
+  }
   function sourceLinks(sources) {
     if (!sources || !sources.length) return '<p class="src muted">No source linked.</p>';
     return '<ul class="src">' + sources.map(function (s) {
       var host = '';
       try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) { host = s.publisher || ''; }
-      return '<li><a href="' + esc(safeUrl(s.url)) + '" rel="noopener">' + esc(s.label || s.url) + '</a> <span class="muted">(' + esc(host) + (s.type ? ' · ' + esc(s.type) : '') + ')</span></li>';
+      return '<li><a href="' + esc(safeUrl(s.url)) + '" rel="noopener">' + esc(s.label || s.url) + '</a> <span class="muted">(' + esc(host) + (s.type ? ' · ' + esc(SRC_TYPES[s.type] || s.type) : '') + (s.date ? ' · ' + esc(s.date) : '') + ')</span>' +
+        (s.supports ? '<br><span class="muted">' + esc(s.supports) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
   }
   function idLinks(ids) {
@@ -205,13 +221,14 @@
           ['Possible findings', esc((h.possible_findings || []).join(' · '))],
           ['Status', esc(h.status)],
           ['Likelihood', h.likelihood == null ? esc(h.likelihood_note || 'Undetermined') : esc(h.likelihood)]
-        ]) + '</article>';
+        ]) + ((h.sources || []).length ? '<p class="muted">Measurement source:</p>' + sourceLinks(h.sources) : '') + '</article>';
     }).join('');
   }
 
   /* ---------- Advancements (inventions) and social movements ---------- */
 
-  var DEV_LABELS = { demonstrated: 'Demonstrated', projected: 'Projected', speculative: 'Speculative', available: 'Available' };
+  var DEV_LABELS = { demonstrated: 'Demonstrated', projected: 'Projected', speculative: 'Speculative', available: 'Available', not_public: 'Not for public release', withdrawn: 'Withdrawn from market' };
+  var BASIS_LABELS = { baseline: 'Baseline record', target: 'Developer target', estimate: 'Estimate', none: 'No release date' };
 
   // Keep list order; one heading per section of the source list.
   function groupBy(list, keyFn) {
@@ -227,20 +244,28 @@
       }).join('; ')
       : esc(a.availability_note || 'No public availability recorded.');
     var role = a.ai_design_role || { level: 'unknown' }, per = a.projected_period;
-    return '<li class="item" id="' + esc(a.id) + '"><p class="tag"><span class="rid">' + esc(a.id) + '</span>' +
+    return '<li class="item" id="' + esc(a.id) + '"><p class="tag"><span class="rid">' + (a.product_number ? 'No. ' + a.product_number + ' · ' : '') + esc(a.id) + '</span>' +
+      (a.placement_basis ? ' <span>' + esc(BASIS_LABELS[a.placement_basis] || a.placement_basis) + '</span>' : '') +
       (a.development_status ? ' <span class="dev dev-' + esc(a.development_status) + '">' + esc(DEV_LABELS[a.development_status] || a.development_status) + '</span>' : '') +
       (per && per.label ? ' <span>' + esc(per.label) + '</span>' : '') + '</p>' +
       '<h4>' + esc(a.name) + '</h4><p>' + esc(a.what_it_does) + '</p>' +
       (a.projection_note ? '<p class="muted">' + esc(a.projection_note) + '</p>' : '') +
       '<p class="muted">' + (a.attribution ? esc(a.attribution) + ' · ' : '') + 'Availability: ' + avail + ' · AI role in its design: ' + esc(AI_ROLE_LABELS[role.level] || role.level) + '</p>' +
-      ((a.sources || []).length ? sourceLinks(a.sources) : '') + '</li>';
+      docLine(a) +
+      ((a.related_advancement_ids || []).length ? '<p class="muted">See also ' + idLinks(a.related_advancement_ids) + '</p>' : '') +
+      ((a.sources || []).length ? sourceLinks(a.sources) : '') +
+      ((a.reference_domains || []).length ? '<p class="muted">Reference cited in the inventory (no page link saved): ' + esc(a.reference_domains.join(', ')) + '</p>' : '') + leadsHtml(a) + '</li>';
   }
 
   function advancements(data) {
     var list = data.advancements || [];
     if (!list.length) return '<p class="empty">No advancements recorded yet.</p>';
-    return groupBy(list, function (a) { return a.origin ? a.origin.section.replace(/^Transhumanism · /, '') : 'Named in baseline forecasts'; }).map(function (g) {
-      return '<section class="group"><h3>' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h3><ul class="items">' + g[1].map(advItem).join('') + '</ul></section>';
+    var listName = function (a) { return !a.origin ? 'Named in the baseline forecasts' : /^Transhumanism/.test(a.origin.section) ? 'Transhumanism: humans merging with machines' : a.origin.list; };
+    return groupBy(list, listName).map(function (L) {
+      return '<section class="alist"><h3 class="lh">' + esc(L[0]) + ' <span class="count">' + L[1].length + '</span></h3>' +
+        groupBy(L[1], function (a) { return a.origin ? a.origin.section.replace(/^Transhumanism · /, '') : 'Tesla'; }).map(function (g) {
+          return '<section class="group"><h4 class="gh">' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h4><ul class="items">' + g[1].map(advItem).join('') + '</ul></section>';
+        }).join('') + '</section>';
     }).join('');
   }
 
@@ -251,7 +276,23 @@
       return '<section class="group"><h3>' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h3><ul class="mv">' + g[1].map(function (m) {
         var changed = m.status !== 'projected' || (m.observed || []).length;
         return '<li id="' + esc(m.id) + '"><span class="rid">' + esc(m.id) + '</span> ' + esc(m.movement) +
-          (changed ? ' <span class="muted">' + esc(m.status.charAt(0).toUpperCase() + m.status.slice(1)) + ((m.observed || []).length ? ' · documented in ' + idLinks(m.observed) : '') + '</span>' : '') + '</li>';
+          (changed ? ' <span class="muted">' + esc(m.status.charAt(0).toUpperCase() + m.status.slice(1)) + ((m.observed || []).length ? ' · documented in ' + idLinks(m.observed) : '') + '</span>' : '') +
+          ((m.sources || []).length ? ' <span class="muted">· ' + (m.documentation && m.documentation.verdict === 'supported' ? 'Active now' : 'Precursor documented') + ': ' + m.sources.map(function (s, i) {
+            return '<a href="' + esc(safeUrl(s.url)) + '" rel="noopener" title="' + esc((s.label || '') + (s.supports ? ': ' + s.supports : '')) + '">' + esc(s.publisher || 'source ' + (i + 1)) + '</a>';
+          }).join(', ') + '</span>' : '') +
+          (m.register && (m.register.leads || []).length ? '<details class="leads"><summary>Leads to screen (' + m.register.leads.length + ')</summary><ul>' + m.register.leads.map(function (l) { return '<li><a href="' + esc(safeUrl(l.url)) + '" rel="noopener">' + esc(l.label) + '</a></li>'; }).join('') + '</ul></details>' : '') + '</li>';
+      }).join('') + '</ul></section>';
+    }).join('');
+  }
+
+  function legal(data) {
+    var list = data.legal_milestones || [];
+    if (!list.length) return '<p class="empty">No legal milestones recorded yet.</p>';
+    return groupBy(list, function (l) { return l.status === 'documented' ? 'Documented events' : 'Projected cases and open dates'; }).map(function (g) {
+      return '<section class="group"><h4 class="gh">' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h4><ul class="items">' + g[1].map(function (l) {
+        return '<li class="item" id="' + esc(l.id) + '"><p class="tag"><span class="rid">' + esc(l.id) + '</span> <span class="dev dev-' + (l.status === 'documented' ? 'demonstrated' : 'projected') + '">' + (l.status === 'documented' ? 'Documented' : 'Projected') + '</span> <span>' +
+          esc(l.date ? fmtDate(l.date) : l.period.label) + '</span></p><p>' + esc(l.title) + '</p><p class="muted">' + esc(l.attribution) + '</p>' +
+          ((l.sources || []).length ? sourceLinks(l.sources) : '<p class="muted">No source yet.</p>') + leadsHtml(l) + '</li>';
       }).join('') + '</ul></section>';
     }).join('');
   }
@@ -341,13 +382,13 @@
     var recs = data.records || [], n = function (t) { return recs.filter(function (r) { return r.record_type === t; }).length; };
     return 'Schema ' + esc(data.schema_version) + ' · updated ' + esc(fmtDate(data.study && data.study.last_updated)) + ' · ' +
       n('attributed_forecast') + ' forecasts · ' + n('adoption_observation') + ' adoption observations · ' + n('trust_statement') + ' trust statements · ' +
-      n('deployment_figure') + ' figures · ' + n('forecast_outcome') + ' outcomes · ' + (data.advancements || []).length + ' advancements · ' + (data.social_movements || []).length + ' social movements';
+      n('deployment_figure') + ' figures · ' + n('forecast_outcome') + ' outcomes · ' + (data.advancements || []).length + ' advancements · ' + (data.social_movements || []).length + ' social movements · ' + (data.legal_milestones || []).length + ' legal milestones';
   }
 
   var api = {
-    boxes: boxes, hypotheses: hypotheses, advancements: advancements, movements: movements, register: register, changelog: changelog, summary: summary,
+    boxes: boxes, hypotheses: hypotheses, advancements: advancements, movements: movements, legal: legal, register: register, changelog: changelog, summary: summary,
     sections: function (data) {
-      return { boxes: boxes(data), hypotheses: hypotheses(data), advancements: advancements(data), movements: movements(data), register: register(data), changelog: changelog(data), summary: summary(data) };
+      return { boxes: boxes(data), hypotheses: hypotheses(data), advancements: advancements(data), movements: movements(data), legal: legal(data), register: register(data), changelog: changelog(data), summary: summary(data) };
     },
     labels: { types: TYPE_LABELS, decisions: DECISION_LABELS, access: ACCESS_LABELS, stances: STANCE_LABELS }
   };
