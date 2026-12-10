@@ -45,6 +45,20 @@ function reg(id, kind) { if (!id) return err(kind + ' without id'); if (ids[id])
   if (['individual', 'group', 'planetary'].indexOf(s.scale) < 0) err(s.id + ' bad scale');
   if (s.scale === 'individual' && ['public', 'consented', 'anonymized'].indexOf(s.consent_basis) < 0) err(s.id + ' individual needs consent_basis public|consented|anonymized');
 });
+var pnums = {};
+(data.advancements || []).forEach(function (a) {
+  if (a.product_number == null) return;
+  if (pnums[a.product_number]) err('duplicate product number ' + a.product_number + ' (' + a.id + ', ' + pnums[a.product_number] + ')');
+  pnums[a.product_number] = a.id;
+});
+((data.scenario_draft || {}).entries || []).forEach(function (e, i, all) {
+  reg(e.id, 'scenario');
+  if (!/^PS-\d{4}$/.test(e.id)) err('bad scenario id ' + e.id);
+  if (!(e.year >= 2027 && e.year <= 2127)) err(e.id + ' year out of range');
+  if (i && all[i - 1].year >= e.year) err(e.id + ' years must rise');
+  if (['D', 'E', 'S'].indexOf(e.basis) < 0 && !e.truncated) err(e.id + ' basis must be D, E or S');
+  (e.sources || []).forEach(function (s) { if (!/^https?:\/\//.test(s.url || '')) err(e.id + ' source url ' + s.url); });
+});
 (data.legal_milestones || []).forEach(function (l) {
   reg(l.id, 'legal');
   if (!/^LM-\d{4}$/.test(l.id)) err('bad legal id ' + l.id);

@@ -78,7 +78,8 @@
     "social_movements": "Movements the author projects could gain wider support. Fields: id, record_type \"projected_movement\", movement, period {label, start, end}, status (projected | emerging | documented), attribution, origin {list, section, url}, observed[] (ids of records that later document the movement), revisions[]. These are projections, not evidence.",
     "documentation": "Optional on advancements and social movements: documentation {verdict (supported | partly_supported | contradicted | no_source_found), checked, correction, notes, method}. Each researched source carries type (peer_reviewed | regulatory | clinical_trial_registry | government | official_company | news | other), publisher, date and supports (what it establishes). For projections, a source documents precursor research or an existing debate, not the projected outcome.",
     "legal_milestones": "Legal cases and milestones from the author’s AI timeline. Fields: id, record_type \"legal_milestone\", status (documented | projected), date (for documented events), title, period {label, start, end}, attribution, origin, sources[], register, revisions[].",
-    "register": "Optional on movements, advancements and legal milestones: register {entry, assessment, leads[] {label, url}, note} from the author’s claim-by-claim research register. Sources taken from the register carry from \"author_register\". Leads are unscreened search results and are never counted as evidence."
+    "register": "Optional on movements, advancements and legal milestones: register {entry, assessment, leads[] {label, url}, note} from the author’s claim-by-claim research register. Sources taken from the register carry from \"author_register\". Leads are unscreened search results and are never counted as evidence.",
+    "numbering_note": "Named products keep their original inventory numbers. Numbers 6–13 were not recovered from the original conversation; possible members are listed without a number until confirmed."
   },
   "hypotheses": [
     {
@@ -5236,7 +5237,7 @@
     },
     {
       "id": "ADV-0097",
-      "product_number": 26,
+      "product_number": 34,
       "name": "Precision Neuroscience Layer 7",
       "category": "Brain–computer interface",
       "what_it_does": "Brain interfaces already used in clinical research when the timeline begins.",
@@ -5290,6 +5291,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 34 (was shown as 26).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5302,7 +5308,7 @@
     },
     {
       "id": "ADV-0098",
-      "product_number": 27,
+      "product_number": 35,
       "name": "BrainGate2 with Utah Array",
       "category": "Brain–computer interface",
       "what_it_does": "Brain interfaces already used in clinical research when the timeline begins.",
@@ -5356,6 +5362,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 35 (was shown as 27).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5368,7 +5379,7 @@
     },
     {
       "id": "ADV-0125",
-      "product_number": 54,
+      "product_number": 62,
       "name": "Zynteglo",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
@@ -5428,6 +5439,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 62 (was shown as 54).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5440,7 +5456,7 @@
     },
     {
       "id": "ADV-0126",
-      "product_number": 55,
+      "product_number": 63,
       "name": "Skysona",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
@@ -5500,6 +5516,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 63 (was shown as 55).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5512,7 +5533,7 @@
     },
     {
       "id": "ADV-0127",
-      "product_number": 56,
+      "product_number": 64,
       "name": "Hemgenix",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
@@ -5572,6 +5593,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 64 (was shown as 56).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5584,7 +5610,7 @@
     },
     {
       "id": "ADV-0128",
-      "product_number": 57,
+      "product_number": 65,
       "name": "Adstiladrin",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
@@ -5644,6 +5670,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 65 (was shown as 57).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5656,7 +5687,7 @@
     },
     {
       "id": "ADV-0129",
-      "product_number": 58,
+      "product_number": 66,
       "name": "Vyjuvek",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2023 for specific skin, bleeding or blood disorders.",
@@ -5716,6 +5747,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 66 (was shown as 58).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5728,7 +5764,7 @@
     },
     {
       "id": "ADV-0130",
-      "product_number": 59,
+      "product_number": 67,
       "name": "Roctavian",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2023 for specific skin, bleeding or blood disorders.",
@@ -5793,6 +5829,11 @@
           "date": "2026-12-10",
           "change": "Corrected: status \"available\" → \"withdrawn\"; period \"FDA approval 2023 · available at the 2026 baseline\" → \"FDA approval 2023 · withdrawn from the market 2026\". BioMarin withdrew Roctavian in 2026.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 67 (was shown as 59).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5806,7 +5847,7 @@
     },
     {
       "id": "ADV-0131",
-      "product_number": 60,
+      "product_number": 68,
       "name": "Lyfgenia",
       "category": "Gene therapy",
       "what_it_does": "Gene therapy approved by the FDA in 2023 for specific skin, bleeding or blood disorders.",
@@ -5858,6 +5899,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 1 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 68 (was shown as 60).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5870,7 +5916,7 @@
     },
     {
       "id": "ADV-0132",
-      "product_number": 61,
+      "product_number": 69,
       "name": "Lenmeldy",
       "category": "Gene therapy",
       "what_it_does": "Therapy approved by the FDA in 2024.",
@@ -5922,6 +5968,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 1 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 69 (was shown as 61).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -5934,7 +5985,7 @@
     },
     {
       "id": "ADV-0133",
-      "product_number": 62,
+      "product_number": 70,
       "name": "Tecelra",
       "category": "Gene therapy",
       "what_it_does": "Therapy approved by the FDA in 2024.",
@@ -5994,6 +6045,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 70 (was shown as 62).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6006,7 +6062,7 @@
     },
     {
       "id": "ADV-0134",
-      "product_number": 63,
+      "product_number": 71,
       "name": "Kebilidi",
       "category": "Gene therapy",
       "what_it_does": "Therapy approved by the FDA in 2024.",
@@ -6066,6 +6122,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 71 (was shown as 63).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6078,7 +6139,7 @@
     },
     {
       "id": "ADV-0135",
-      "product_number": 64,
+      "product_number": 72,
       "name": "Apple Vision Pro",
       "category": "Consumer device",
       "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
@@ -6130,6 +6191,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 1 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 72 (was shown as 64).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6142,7 +6208,7 @@
     },
     {
       "id": "ADV-0136",
-      "product_number": 65,
+      "product_number": 73,
       "name": "Dexcom Stelo glucose sensor",
       "category": "Consumer device",
       "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
@@ -6202,6 +6268,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 73 (was shown as 65).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6214,7 +6285,7 @@
     },
     {
       "id": "ADV-0137",
-      "product_number": 66,
+      "product_number": 74,
       "name": "Apple Watch sleep apnea notifications",
       "category": "Consumer device",
       "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
@@ -6274,6 +6345,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 74 (was shown as 66).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6286,7 +6362,7 @@
     },
     {
       "id": "ADV-0138",
-      "product_number": 67,
+      "product_number": 75,
       "name": "AirPods Pro 2 Hearing Aid feature",
       "category": "Consumer device",
       "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
@@ -6338,6 +6414,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 1 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 75 (was shown as 67).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6350,7 +6431,7 @@
     },
     {
       "id": "ADV-0139",
-      "product_number": 68,
+      "product_number": 76,
       "name": "Meta Ray-Ban Display with Neural Band",
       "category": "Consumer device",
       "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
@@ -6410,6 +6491,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 76 (was shown as 68).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6422,7 +6508,7 @@
     },
     {
       "id": "ADV-0140",
-      "product_number": 69,
+      "product_number": 77,
       "name": "MiniMed 780G",
       "category": "Automated insulin delivery",
       "what_it_does": "Automated insulin-delivery system documented by 2026.",
@@ -6482,6 +6568,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 77 (was shown as 69).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6494,7 +6585,7 @@
     },
     {
       "id": "ADV-0141",
-      "product_number": 70,
+      "product_number": 78,
       "name": "Omnipod 5",
       "category": "Automated insulin delivery",
       "what_it_does": "Automated insulin-delivery system documented by 2026.",
@@ -6554,6 +6645,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 78 (was shown as 70).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6566,7 +6662,7 @@
     },
     {
       "id": "ADV-0142",
-      "product_number": 71,
+      "product_number": 79,
       "name": "Tandem Mobi",
       "category": "Automated insulin delivery",
       "what_it_does": "Automated insulin-delivery system documented by 2026.",
@@ -6626,6 +6722,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 79 (was shown as 71).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6638,7 +6739,7 @@
     },
     {
       "id": "ADV-0143",
-      "product_number": 72,
+      "product_number": 80,
       "name": "Tandem t:slim X2 with Control-IQ",
       "category": "Automated insulin delivery",
       "what_it_does": "Automated insulin-delivery system documented by 2026.",
@@ -6698,6 +6799,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 80 (was shown as 72).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6710,7 +6816,7 @@
     },
     {
       "id": "ADV-0144",
-      "product_number": 73,
+      "product_number": 81,
       "name": "iLet Bionic Pancreas",
       "category": "Automated insulin delivery",
       "what_it_does": "Automated insulin-delivery system documented by 2026.",
@@ -6770,6 +6876,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 81 (was shown as 73).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6782,7 +6893,7 @@
     },
     {
       "id": "ADV-0145",
-      "product_number": 74,
+      "product_number": 82,
       "name": "Sequel twiist",
       "category": "Automated insulin delivery",
       "what_it_does": "Automated insulin-delivery system documented by 2026.",
@@ -6842,6 +6953,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 82 (was shown as 74).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6854,7 +6970,7 @@
     },
     {
       "id": "ADV-0146",
-      "product_number": 75,
+      "product_number": 83,
       "name": "mylife YpsoPump with CamAPS FX",
       "category": "Automated insulin delivery",
       "what_it_does": "Automated insulin-delivery system documented by 2026.",
@@ -6914,6 +7030,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 83 (was shown as 75).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6926,7 +7047,7 @@
     },
     {
       "id": "ADV-0147",
-      "product_number": 76,
+      "product_number": 84,
       "name": "Medtronic Hugo RAS",
       "category": "Surgical robot",
       "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
@@ -6986,6 +7107,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 84 (was shown as 76).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -6998,7 +7124,7 @@
     },
     {
       "id": "ADV-0148",
-      "product_number": 77,
+      "product_number": 85,
       "name": "CMR Versius",
       "category": "Surgical robot",
       "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
@@ -7058,6 +7184,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 85 (was shown as 77).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7070,7 +7201,7 @@
     },
     {
       "id": "ADV-0149",
-      "product_number": 78,
+      "product_number": 86,
       "name": "Distalmotion Dexter",
       "category": "Surgical robot",
       "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
@@ -7130,6 +7261,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 86 (was shown as 78).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7142,7 +7278,7 @@
     },
     {
       "id": "ADV-0150",
-      "product_number": 79,
+      "product_number": 87,
       "name": "Medtronic Mazor",
       "category": "Surgical robot",
       "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
@@ -7202,6 +7338,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 87 (was shown as 79).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7214,7 +7355,7 @@
     },
     {
       "id": "ADV-0151",
-      "product_number": 80,
+      "product_number": 88,
       "name": "CMR Versius Plus",
       "category": "Surgical robot",
       "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
@@ -7274,6 +7415,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 88 (was shown as 80).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7286,7 +7432,7 @@
     },
     {
       "id": "ADV-0152",
-      "product_number": 81,
+      "product_number": 89,
       "name": "Wandercraft Eve",
       "category": "Exoskeleton",
       "what_it_does": "Powered walking and rehabilitation exoskeleton.",
@@ -7346,6 +7492,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 89 (was shown as 81).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "projection_note": "Eve’s 2026 FDA record specifies hands-free walking in defined settings with a trained companion.",
@@ -7359,7 +7510,7 @@
     },
     {
       "id": "ADV-0153",
-      "product_number": 82,
+      "product_number": 90,
       "name": "Wandercraft Atalante X",
       "category": "Exoskeleton",
       "what_it_does": "Powered walking and rehabilitation exoskeleton.",
@@ -7419,6 +7570,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 90 (was shown as 82).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7431,7 +7587,7 @@
     },
     {
       "id": "ADV-0154",
-      "product_number": 83,
+      "product_number": 91,
       "name": "Indego",
       "category": "Exoskeleton",
       "what_it_does": "Powered walking and rehabilitation exoskeleton.",
@@ -7491,6 +7647,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 91 (was shown as 83).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7503,7 +7664,7 @@
     },
     {
       "id": "ADV-0155",
-      "product_number": 84,
+      "product_number": 92,
       "name": "Envision Glasses",
       "category": "Assistive eyewear",
       "what_it_does": "Assistive eyewear for people with sight loss.",
@@ -7563,6 +7724,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 92 (was shown as 84).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7575,7 +7741,7 @@
     },
     {
       "id": "ADV-0156",
-      "product_number": 85,
+      "product_number": 93,
       "name": "Ally Solos Glasses",
       "category": "Assistive eyewear",
       "what_it_does": "Assistive eyewear for people with sight loss.",
@@ -7635,6 +7801,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 93 (was shown as 85).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7647,7 +7818,7 @@
     },
     {
       "id": "ADV-0157",
-      "product_number": 86,
+      "product_number": 94,
       "name": "eSight Eyewear",
       "category": "Assistive eyewear",
       "what_it_does": "Assistive eyewear for people with sight loss.",
@@ -7707,6 +7878,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 94 (was shown as 86).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7719,7 +7895,7 @@
     },
     {
       "id": "ADV-0158",
-      "product_number": 87,
+      "product_number": 95,
       "name": "NuEyes Pro",
       "category": "Assistive eyewear",
       "what_it_does": "Assistive eyewear for people with sight loss.",
@@ -7779,6 +7955,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 95 (was shown as 87).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7791,7 +7972,7 @@
     },
     {
       "id": "ADV-0159",
-      "product_number": 88,
+      "product_number": 96,
       "name": "Viz LVO",
       "category": "Hospital AI software",
       "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
@@ -7843,6 +8024,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 1 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 96 (was shown as 88).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7855,7 +8041,7 @@
     },
     {
       "id": "ADV-0160",
-      "product_number": 89,
+      "product_number": 97,
       "name": "Viz ICH",
       "category": "Hospital AI software",
       "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
@@ -7915,6 +8101,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 97 (was shown as 89).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7927,7 +8118,7 @@
     },
     {
       "id": "ADV-0161",
-      "product_number": 90,
+      "product_number": 98,
       "name": "Viz ANEURYSM",
       "category": "Hospital AI software",
       "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
@@ -7987,6 +8178,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 98 (was shown as 90).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -7999,7 +8195,7 @@
     },
     {
       "id": "ADV-0162",
-      "product_number": 91,
+      "product_number": 99,
       "name": "Viz SDH",
       "category": "Hospital AI software",
       "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
@@ -8059,6 +8255,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 99 (was shown as 91).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -8071,7 +8272,7 @@
     },
     {
       "id": "ADV-0163",
-      "product_number": 92,
+      "product_number": 100,
       "name": "Viz PE and Viz Aortic (Avicenna CINA Chest)",
       "category": "Hospital AI software",
       "what_it_does": "Hospital software that flags pulmonary embolism and aortic dissection on scans for specialist review. The algorithms are Avicenna.AI’s FDA-cleared CINA Chest (2021), offered on the Viz platform through a partnership.",
@@ -8136,6 +8337,11 @@
           "date": "2026-12-10",
           "change": "Corrected: name \"Viz PE & AD\" → \"Viz PE and Viz Aortic (Avicenna CINA Chest)\". Was listed as “Viz PE & AD”; no single product by that name has its own clearance.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 100 (was shown as 92).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -8148,7 +8354,7 @@
     },
     {
       "id": "ADV-0122",
-      "product_number": 51,
+      "product_number": 59,
       "name": "1X NEO home robot",
       "category": "Consumer robot or eyewear",
       "what_it_does": "Early consumer offering a person could plausibly order in 2027. Reliable, unassisted household labor is a later milestone.",
@@ -8205,6 +8411,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 59 (was shown as 51).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "projection_note": "NEO advertised initial U.S. deliveries for 2026 and describes remote expert help with unfamiliar jobs.",
@@ -8218,7 +8429,7 @@
     },
     {
       "id": "ADV-0123",
-      "product_number": 52,
+      "product_number": 60,
       "name": "Gentle Monster intelligent eyewear",
       "category": "Consumer robot or eyewear",
       "what_it_does": "Early consumer offering a person could plausibly order in 2027.",
@@ -8283,6 +8494,11 @@
           "date": "2026-12-10",
           "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2027 · early consumer access estimate\" → \"Preorders Nov 2026 · shipping Dec 2026 · audio only, no display\". Orders opened in Nov 2026 with shipping in Dec 2026; removed a sentence that belonged to the robot entry.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 60 (was shown as 52).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "projection_note": "Reached preorder.",
@@ -8296,7 +8512,7 @@
     },
     {
       "id": "ADV-0124",
-      "product_number": 53,
+      "product_number": 61,
       "name": "Warby Parker intelligent eyewear",
       "category": "Consumer robot or eyewear",
       "what_it_does": "Early consumer offering a person could plausibly order in 2027.",
@@ -8361,6 +8577,11 @@
           "date": "2026-12-10",
           "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2027 · early consumer access estimate\" → \"Preorders Nov 2026 · shipping Dec 2026 · audio only, no display\". Orders opened in Nov 2026 with shipping in Dec 2026; removed a sentence that belonged to the robot entry.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 61 (was shown as 53).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "projection_note": "Reached preorder.",
@@ -8718,7 +8939,7 @@
     },
     {
       "id": "ADV-0118",
-      "product_number": 47,
+      "product_number": 55,
       "name": "Johnson & Johnson Ottava surgical robot",
       "category": "Surgical robot",
       "what_it_does": "First eligible patients receive procedures with the system at early hospitals.",
@@ -8788,6 +9009,11 @@
           "date": "2026-12-10",
           "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2027–2032 · estimate\" → \"FDA De Novo July 22, 2026 · first commercial installation Nov 19, 2026\". FDA authorized Ottava and the first commercial system was installed in 2026.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 55 (was shown as 47).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "projection_note": "Conditional on regulatory clearance and deployment.",
@@ -8801,7 +9027,7 @@
     },
     {
       "id": "ADV-0119",
-      "product_number": 48,
+      "product_number": 56,
       "name": "Rivian R3",
       "category": "Vehicle",
       "what_it_does": "Early buyer access to the vehicle.",
@@ -8860,6 +9086,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 56 (was shown as 48).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -8872,7 +9103,7 @@
     },
     {
       "id": "ADV-0120",
-      "product_number": 49,
+      "product_number": 57,
       "name": "Rivian R3X",
       "category": "Vehicle",
       "what_it_does": "Early buyer access to the vehicle.",
@@ -8931,6 +9162,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 57 (was shown as 49).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -8943,7 +9179,7 @@
     },
     {
       "id": "ADV-0121",
-      "product_number": 50,
+      "product_number": 58,
       "name": "Polestar 7",
       "category": "Vehicle",
       "what_it_does": "Early buyer access to the vehicle. This placement is the least certain in its window.",
@@ -9002,6 +9238,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 58 (was shown as 50).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9014,7 +9255,7 @@
     },
     {
       "id": "ADV-0089",
-      "product_number": 18,
+      "product_number": 26,
       "name": "Joby S4",
       "category": "Air taxi",
       "what_it_does": "First fare-paying passenger service on limited routes in an initial market. Aircraft certification and commercial operation are the decisive events.",
@@ -9073,6 +9314,11 @@
           "date": "2026-12-10",
           "change": "Corrected: period \"2027–2033 · estimate\" → \"2027–2033 · estimate · paying-passenger service now expected 2027 at the earliest\". Dubai service target slipped; no paying passengers by Dec 2026.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 26 (was shown as 18).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9085,7 +9331,7 @@
     },
     {
       "id": "ADV-0090",
-      "product_number": 19,
+      "product_number": 27,
       "name": "Archer Midnight",
       "category": "Air taxi",
       "what_it_does": "First fare-paying passenger service on limited routes in an initial market. Aircraft certification and commercial operation are the decisive events.",
@@ -9144,6 +9390,11 @@
           "date": "2026-12-10",
           "change": "Corrected: period \"2027–2033 · estimate\" → \"2027–2033 · estimate · Q1 2026 first-flight target missed\". No paying-passenger service by Dec 2026.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 27 (was shown as 19).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9156,7 +9407,7 @@
     },
     {
       "id": "ADV-0077",
-      "product_number": 6,
+      "product_number": 14,
       "name": "Figure 03",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9210,6 +9461,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 14 (was shown as 6).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9222,7 +9478,7 @@
     },
     {
       "id": "ADV-0078",
-      "product_number": 7,
+      "product_number": 15,
       "name": "Apptronik Apollo",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9276,6 +9532,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 15 (was shown as 7).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9288,7 +9549,7 @@
     },
     {
       "id": "ADV-0079",
-      "product_number": 8,
+      "product_number": 16,
       "name": "Agility Digit",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9342,6 +9603,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 16 (was shown as 8).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9354,7 +9620,7 @@
     },
     {
       "id": "ADV-0080",
-      "product_number": 9,
+      "product_number": 17,
       "name": "Boston Dynamics electric Atlas",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9408,6 +9674,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 17 (was shown as 9).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9420,7 +9691,7 @@
     },
     {
       "id": "ADV-0081",
-      "product_number": 10,
+      "product_number": 18,
       "name": "Fourier GR-3",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9474,6 +9745,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 18 (was shown as 10).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9486,7 +9762,7 @@
     },
     {
       "id": "ADV-0082",
-      "product_number": 11,
+      "product_number": 19,
       "name": "AgiBot A2",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9540,6 +9816,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 19 (was shown as 11).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9552,7 +9833,7 @@
     },
     {
       "id": "ADV-0083",
-      "product_number": 12,
+      "product_number": 20,
       "name": "AgiBot X2",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9606,6 +9887,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 20 (was shown as 12).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9618,7 +9904,7 @@
     },
     {
       "id": "ADV-0084",
-      "product_number": 13,
+      "product_number": 21,
       "name": "Booster T1",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9672,6 +9958,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 21 (was shown as 13).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9684,7 +9975,7 @@
     },
     {
       "id": "ADV-0085",
-      "product_number": 14,
+      "product_number": 22,
       "name": "EngineAI PM01",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9738,6 +10029,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 22 (was shown as 14).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9750,7 +10046,7 @@
     },
     {
       "id": "ADV-0086",
-      "product_number": 15,
+      "product_number": 23,
       "name": "EngineAI T800",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9804,6 +10100,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 23 (was shown as 15).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9816,7 +10117,7 @@
     },
     {
       "id": "ADV-0087",
-      "product_number": 16,
+      "product_number": 24,
       "name": "Kepler K2 Bumblebee",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9870,6 +10171,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 24 (was shown as 16).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9882,7 +10188,7 @@
     },
     {
       "id": "ADV-0088",
-      "product_number": 17,
+      "product_number": 25,
       "name": "Unitree H2",
       "category": "Humanoid robot",
       "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
@@ -9936,6 +10242,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 25 (was shown as 17).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -9948,7 +10259,7 @@
     },
     {
       "id": "ADV-0108",
-      "product_number": 37,
+      "product_number": 45,
       "name": "CHIME",
       "category": "Earth-observation satellite",
       "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
@@ -10002,6 +10313,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 45 (was shown as 37).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10014,7 +10330,7 @@
     },
     {
       "id": "ADV-0109",
-      "product_number": 38,
+      "product_number": 46,
       "name": "ROSE-L",
       "category": "Earth-observation satellite",
       "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
@@ -10068,6 +10384,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 46 (was shown as 38).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10080,7 +10401,7 @@
     },
     {
       "id": "ADV-0110",
-      "product_number": 39,
+      "product_number": 47,
       "name": "LSTM",
       "category": "Earth-observation satellite",
       "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
@@ -10134,6 +10455,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 47 (was shown as 39).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10146,7 +10472,7 @@
     },
     {
       "id": "ADV-0111",
-      "product_number": 40,
+      "product_number": 48,
       "name": "CIMR",
       "category": "Earth-observation satellite",
       "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
@@ -10200,6 +10526,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 48 (was shown as 40).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10212,7 +10543,7 @@
     },
     {
       "id": "ADV-0112",
-      "product_number": 41,
+      "product_number": 49,
       "name": "CO2M",
       "category": "Earth-observation satellite",
       "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
@@ -10266,6 +10597,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 49 (was shown as 41).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10278,7 +10614,7 @@
     },
     {
       "id": "ADV-0113",
-      "product_number": 42,
+      "product_number": 50,
       "name": "CRISTAL",
       "category": "Earth-observation satellite",
       "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
@@ -10332,6 +10668,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 50 (was shown as 42).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10344,7 +10685,7 @@
     },
     {
       "id": "ADV-0099",
-      "product_number": 28,
+      "product_number": 36,
       "name": "PRIMA retinal prosthesis",
       "category": "Sensory prosthesis",
       "what_it_does": "Broader specialist access in an initial market, conditional on successful clinical and regulatory progress.",
@@ -10409,6 +10750,11 @@
           "date": "2026-12-10",
           "change": "Corrected: status \"projected\" → \"available\"; basis \"estimate\" → \"baseline\"; period \"2028–2036 · estimate\" → \"CE mark and EU launch July 2026 · available at the 2026 baseline in Europe only\". PRIMA received a CE mark and launched in Europe in July 2026.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 36 (was shown as 28).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "related_advancement_ids": [
@@ -10425,7 +10771,7 @@
     },
     {
       "id": "ADV-0102",
-      "product_number": 31,
+      "product_number": 39,
       "name": "Envoy Acclaim fully implanted cochlear implant",
       "category": "Sensory prosthesis",
       "what_it_does": "Broader specialist access in an initial market, conditional on successful clinical and regulatory progress.",
@@ -10479,6 +10825,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 39 (was shown as 31).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10491,7 +10842,7 @@
     },
     {
       "id": "ADV-0091",
-      "product_number": 20,
+      "product_number": 28,
       "name": "BETA ALIA",
       "category": "Electric aircraft",
       "what_it_does": "Limited commercial service using the aircraft or a production successor. An early cargo operation and a passenger ticket count as separate milestones.",
@@ -10545,6 +10896,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 28 (was shown as 20).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10557,7 +10913,7 @@
     },
     {
       "id": "ADV-0092",
-      "product_number": 21,
+      "product_number": 29,
       "name": "Vertical Aerospace Valo (formerly VX4)",
       "category": "Electric aircraft",
       "what_it_does": "Limited commercial service using the aircraft or a production successor. An early cargo operation and a passenger ticket count as separate milestones.",
@@ -10616,6 +10972,11 @@
           "date": "2026-12-10",
           "change": "Corrected: name \"Vertical Aerospace VX4\" → \"Vertical Aerospace Valo (formerly VX4)\"; period \"2028–2038 · estimate\" → \"2029–2038 · estimate, after certification targeted for 2029\". The production aircraft is now Valo; certification has slipped to 2029.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 29 (was shown as 21).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10628,7 +10989,7 @@
     },
     {
       "id": "ADV-0103",
-      "product_number": 32,
+      "product_number": 40,
       "name": "BiVACOR Total Artificial Heart",
       "category": "Artificial heart",
       "what_it_does": "Eligible patients at specialist centers obtain the device outside its early research setting, if trials support it. First human clinical testing took place in 2024.",
@@ -10682,6 +11043,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 40 (was shown as 32).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10694,7 +11060,7 @@
     },
     {
       "id": "ADV-0093",
-      "product_number": 22,
+      "product_number": 30,
       "name": "Wisk Generation 6 autonomous air taxi",
       "category": "Aircraft",
       "what_it_does": "First fare-paying passenger, should the program reach service. Service also depends on approval for autonomous passenger operation.",
@@ -10753,6 +11119,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 30 (was shown as 22).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10765,7 +11136,7 @@
     },
     {
       "id": "ADV-0094",
-      "product_number": 23,
+      "product_number": 31,
       "name": "Boom Overture supersonic airliner",
       "category": "Aircraft",
       "what_it_does": "First fare-paying passenger on a supersonic airliner, should the program reach service.",
@@ -10829,6 +11200,11 @@
           "date": "2026-12-10",
           "change": "Corrected: period \"2030–2042 · low-confidence estimate\" → \"2030–2042 · low-confidence estimate · program delayed\". Engine testing slipped; Overture has not flown.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 31 (was shown as 23).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10841,7 +11217,7 @@
     },
     {
       "id": "ADV-0114",
-      "product_number": 43,
+      "product_number": 51,
       "name": "Darlington BWRX-300 reactor",
       "category": "Nuclear reactor",
       "what_it_does": "Electricity from the project. Ontario Power Generation withdrew its previous October 2030 commercial-operation date.",
@@ -10895,6 +11271,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 51 (was shown as 43).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10907,7 +11288,7 @@
     },
     {
       "id": "ADV-0095",
-      "product_number": 24,
+      "product_number": 32,
       "name": "Synchron Stentrode",
       "category": "Brain–computer interface",
       "what_it_does": "Some eligible people with severe paralysis obtain a prescribed communication or computer-control system for sustained home use.",
@@ -10966,6 +11347,11 @@
           "date": "2026-12-10",
           "change": "Corrected: period \"2032–2045 · estimate\" → \"2032–2045 · estimate · trials paused Nov 2026\". Second-generation trials paused in Nov 2026.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 32 (was shown as 24).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -10978,7 +11364,7 @@
     },
     {
       "id": "ADV-0096",
-      "product_number": 25,
+      "product_number": 33,
       "name": "Paradromics Connexus Direct",
       "category": "Brain–computer interface",
       "what_it_does": "Some eligible people with severe paralysis obtain a prescribed communication or computer-control system for sustained home use.",
@@ -11032,6 +11418,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 33 (was shown as 25).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11044,7 +11435,7 @@
     },
     {
       "id": "ADV-0104",
-      "product_number": 33,
+      "product_number": 41,
       "name": "UP421 pancreatic islet transplant or a successor",
       "category": "Cell therapy",
       "what_it_does": "A gene-edited pancreatic islet cell transplant designed to restore insulin production without immune rejection, or a successor product. The milestone is specialist access if larger trials succeed.",
@@ -11103,6 +11494,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 41 (was shown as 33).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "projection_note": "Low-confidence estimate. The family decision is whether an eligible person accepts a cell transplant to restore insulin production.",
@@ -11116,7 +11512,7 @@
     },
     {
       "id": "ADV-0105",
-      "product_number": 34,
+      "product_number": 42,
       "name": "UCSF streaming brain-to-voice system or its clinical successor",
       "category": "Brain–computer interface",
       "what_it_does": "Some eligible people with severe paralysis obtain a prescribed communication or computer-control system for sustained home use.",
@@ -11170,6 +11566,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 42 (was shown as 34).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11182,7 +11583,7 @@
     },
     {
       "id": "ADV-0100",
-      "product_number": 29,
+      "product_number": 37,
       "name": "Cortigent Orion",
       "category": "Visual prosthesis",
       "what_it_does": "Limited specialist access if development continues successfully. Both pursue partial restoration of visual function.",
@@ -11236,6 +11637,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 37 (was shown as 29).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11248,7 +11654,7 @@
     },
     {
       "id": "ADV-0101",
-      "product_number": 30,
+      "product_number": 38,
       "name": "Phoenix99 visual prosthesis",
       "category": "Visual prosthesis",
       "what_it_does": "Limited specialist access if development continues successfully. Both pursue partial restoration of visual function.",
@@ -11307,6 +11713,11 @@
           "date": "2026-12-10",
           "change": "Corrected: period \"2035–2050 · low-confidence estimate\" → \"2035–2050 · low-confidence estimate · no first human implant reported\". No first-in-human implant has been reported.",
           "reason": "Author request: correct entries to match the documentation"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 38 (was shown as 30).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11319,7 +11730,7 @@
     },
     {
       "id": "ADV-0106",
-      "product_number": 35,
+      "product_number": 43,
       "name": "ARPA-H PRINT personalized organs",
       "category": "Organ and eye engineering",
       "what_it_does": "Scenario window for a first narrowly eligible patient group if the research succeeds. Neither supports a precise release year, and either could fall outside the window.",
@@ -11373,6 +11784,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 43 (was shown as 35).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11385,7 +11801,7 @@
     },
     {
       "id": "ADV-0107",
-      "product_number": 36,
+      "product_number": 44,
       "name": "ARPA-H THEA whole-eye transplantation",
       "category": "Organ and eye engineering",
       "what_it_does": "Scenario window for a first narrowly eligible patient group if the research succeeds. Neither supports a precise release year, and either could fall outside the window.",
@@ -11439,6 +11855,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 44 (was shown as 36).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11451,7 +11872,7 @@
     },
     {
       "id": "ADV-0115",
-      "product_number": 44,
+      "product_number": 52,
       "name": "Kairos Hermes test reactor",
       "category": "Test reactor",
       "what_it_does": "Belongs in the research or infrastructure history. A household release year would misrepresent who the program serves.",
@@ -11508,6 +11929,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 52 (was shown as 44).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11520,7 +11946,7 @@
     },
     {
       "id": "ADV-0116",
-      "product_number": 45,
+      "product_number": 53,
       "name": "Axiom AxEMU lunar suit",
       "category": "Spacesuit",
       "what_it_does": "Belongs in the research or infrastructure history. A household release year would misrepresent who the program serves.",
@@ -11577,6 +12003,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 53 (was shown as 45).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11589,7 +12020,7 @@
     },
     {
       "id": "ADV-0117",
-      "product_number": 46,
+      "product_number": 54,
       "name": "NASA Lunar Terrain Vehicle",
       "category": "Lunar rover",
       "what_it_does": "Belongs in the research or infrastructure history. A household release year would misrepresent who the program serves.",
@@ -11646,6 +12077,11 @@
           "date": "2026-12-10",
           "change": "Documentation added: 2 source(s), verdict supported.",
           "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Restored the original inventory number 54 (was shown as 46).",
+          "reason": "Author request: keep the original numbering; numbers 6–13 were not recovered"
         }
       ],
       "documentation": {
@@ -11653,6 +12089,572 @@
         "checked": "2026-12-10",
         "correction": null,
         "notes": "Institutional NASA program; no public release. Note the program changed in 2026: two awards (Astrolab, Lunar Outpost) instead of the single winner NASA said in 2024; Intuitive Machines was not selected. Cited site bciintel.com is unrelated and was not used.",
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0164",
+      "product_number": null,
+      "name": "Lucid Cosmos",
+      "category": "Vehicle",
+      "what_it_does": "Lucid Cosmos is Lucid Group's first midsize electric SUV, built on its new midsize platform and expected to start under $50,000. Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2027 · developer target (H2 production)",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "Lucid postpones mid-size EV launch to 2027",
+          "url": "https://electrive.com/2026/08/05/lucid-postpones-mid-size-ev-launch-to-2027",
+          "type": "news",
+          "publisher": "electrive",
+          "date": "2026-08-05",
+          "supports": "Reports that Lucid moved the start of midsize (Cosmos) production from late 2026 to 2027 at its Q2 2026 earnings, with CEO Silvio Napoli citing quality concerns."
+        },
+        {
+          "label": "Lucid's $50,000 Tesla Model Y Rival Is Getting Closer To Production. Here's The Latest",
+          "url": "https://insideevs.com/news/815062/lucid-cosmos-tesla-model-y-production-on-track/",
+          "type": "news",
+          "publisher": "InsideEVs",
+          "date": null,
+          "supports": "Later update quoting Napoli that the midsize program is 'now on track' toward the revised 2027 schedule."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at 2027 · developer target (H2 production) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": "Delayed: Lucid originally targeted late 2026 for the first midsize model. In August 2026 it moved Cosmos production to 2027, 'most likely' the second half, starting at its Saudi Arabia (AMP-2) plant. Arizona production is to follow about 6-12 months later. The name 'Cosmos' is real: Lucid confirmed it in March 2026.",
+        "notes": "Some reports say production starts in early 2027 and ramps up in H2 2027. I did not find a Lucid press release in the search results. All sources are news reports of company statements.",
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0165",
+      "product_number": null,
+      "name": "Lucid Earth",
+      "category": "Vehicle",
+      "what_it_does": "Lucid Earth is the second model on Lucid's midsize EV platform, a crossover/SUV variant that follows the Cosmos. Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "~2028 · developer target (about a year after Cosmos)",
+        "start": 2028,
+        "end": 2028
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "Lucid's Cosmos EV Takes Shape, But It's Launching Later Than Planned",
+          "url": "https://carscoops.com/2315861/lucid-cosmos-ev-teaser-video",
+          "type": "news",
+          "publisher": "Carscoops",
+          "date": null,
+          "supports": "Reports Lucid's statement that Earth will roll out roughly a year after Cosmos, which itself slipped to H2 2027."
+        },
+        {
+          "label": "Lucid’s Midsize Push: Cosmos and Earth Chase a $50,000 EV",
+          "url": "https://www.thetruthaboutcars.com/cars/news-blog/lucids-midsize-push-cosmos-and-earth-chase-a-50-000-ev-45137371",
+          "type": "news",
+          "publisher": "The Truth About Cars",
+          "date": null,
+          "supports": "Confirms Cosmos and Earth as the names of Lucid's first two midsize models."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at ~2028 · developer target (about a year after Cosmos) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": "Delayed along with Cosmos. Lucid gives no specific Earth date beyond 'about a year after Cosmos'. With Cosmos now H2 2027, that implies around H2 2028, versus earlier expectations of 2027. The name 'Earth' is real: Lucid confirmed it in March 2026.",
+        "notes": "The 2028 placement is derived from Lucid's relative statement ('a year after Cosmos'), not from an explicit calendar date.",
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0166",
+      "product_number": null,
+      "name": "BMW iX5 Hydrogen",
+      "category": "Vehicle",
+      "what_it_does": "The BMW iX5 Hydrogen is a fuel-cell electric version of the BMW X5 SUV, using a third-generation fuel cell co-developed with Toyota. Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2028 · developer target (series production)",
+        "start": 2028,
+        "end": 2028
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "From pilot fleet to series production: the new BMW iX5 Hydrogen",
+          "url": "https://www.press.bmwgroup.com/global/article/detail/T0452737EN/from-pilot-fleet-to-series-production-the-new-bmw-ix5-hydrogen",
+          "type": "official_company",
+          "publisher": "BMW Group",
+          "date": null,
+          "supports": "BMW states that from 2028 the iX5 Hydrogen will be its first series-produced hydrogen fuel-cell model."
+        },
+        {
+          "label": "BMW iX5 Hydrogen 60h xDrive production August 2028",
+          "url": "https://www.bmwblog.com/2026/12/01/bmw-ix5-hydrogen-60h-xdrive-production-august-2028/",
+          "type": "news",
+          "publisher": "BMWBlog",
+          "date": "2026-12-01",
+          "supports": "An insider report that production starts in August 2028. BMW itself has said only '2028'."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at 2028 · developer target (series production) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": null,
+        "notes": "The August 2028 month comes from an unconfirmed insider report. The official BMW target is '2028'. The target range is 750 km. Fuel-cell production preparations are under way at Steyr.",
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0167",
+      "product_number": null,
+      "name": "Helion Orion fusion power plant",
+      "category": "Energy",
+      "what_it_does": "Helion's Orion is a planned 50 MW pulsed magneto-inertial fusion power plant in Malaga, Washington, intended to supply electricity to Microsoft. Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2028 · developer target (initial operations; full power 2029-30)",
+        "start": 2028,
+        "end": 2030
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "The world's first fusion power plant (Orion)",
+          "url": "https://helionenergy.com/orion",
+          "type": "official_company",
+          "publisher": "Helion Energy",
+          "date": null,
+          "supports": "Helion says Orion will 'begin initial operations in 2028'."
+        },
+        {
+          "label": "Seattle-area Helion quietly moves goalpost on fusion",
+          "url": "https://www.axios.com/local/seattle/2026/09/28/helion-energy-orion-fusion-microsoft-commercial-power-altman",
+          "type": "news",
+          "publisher": "Axios",
+          "date": "2026-09-28",
+          "supports": "Reports that a Helion official said the 50 MW full output will not be reached in 2028, with full power around 2029-2030, despite the Microsoft contract's end-2028 grid-connection requirement."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at 2028 · developer target (initial operations; full power 2029-30) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": "Softened: the original commitment was electricity to Microsoft by 2028. Helion now describes 2028 as 'initial operations' and acknowledges full 50 MW operation will not come before 2029-2030. Helion has not yet published net-electricity results from its Polaris prototype.",
+        "notes": "Construction began July 2025. Washington state radioactive-materials and air-emissions licenses were granted June 2026.",
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0168",
+      "product_number": null,
+      "name": "Fervo Cape Station geothermal plant",
+      "category": "Energy",
+      "what_it_does": "Cape Station is Fervo Energy's utility-scale enhanced geothermal power plant in Beaver County, Utah. Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "Commercial operation Sept 2026 · in operation at the 2026 baseline",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [
+        {
+          "date": "2026-09",
+          "places": "Utah, United States",
+          "who_could_access": "Grid electricity; no direct consumer purchase"
+        }
+      ],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "Fervo Energy declares commercial operation at Cape Station ahead of schedule",
+          "url": "https://www.energyglobal.com/other-renewables/05102026/fervo-energy-declares-commercial-operation-at-cape-station-ahead-of-schedule/",
+          "type": "news",
+          "publisher": "Energy Global",
+          "date": "2026-10-05",
+          "supports": "Reports that Fervo declared commercial operation of Cape Station Phase I on 30 September 2026, ahead of the contractual date."
+        },
+        {
+          "label": "Fervo Energy reports first power generation at Cape Station enhanced geothermal site, Utah",
+          "url": "https://www.thinkgeoenergy.com/fervo-energy-reports-first-power-generation-at-cape-station-enhanced-geothermal-site-utah/",
+          "type": "news",
+          "publisher": "ThinkGeoEnergy",
+          "date": null,
+          "supports": "Reports first power and grid synchronization at Cape Station in September 2026."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at 2026 · achieved (commercial operation Sept 2026) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": null,
+        "notes": "Phase I is about 100 MW, built as three ~33 MW GeoBlocks. Earlier guidance put GeoBlocks 2-3 in Q1 2027. Phase II adds about 400 MW, now under construction, with COD targeted for 2028. About 900 MW is contracted, including a PPA with Google. Basis is 'target' because the date is developer-stated, and the milestone has now been achieved.",
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0169",
+      "product_number": null,
+      "name": "X-energy Xe-100 reactor",
+      "category": "Energy",
+      "what_it_does": "The Xe-100 is X-energy's 80 MWe high-temperature gas-cooled small modular reactor using TRISO pebble fuel; the first deployment is planned as a four-unit plant at Dow's Seadrift site (Long Mott, Texas). Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "Early 2030s · developer target (commercial operation)",
+        "start": 2030,
+        "end": 2033
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "NRC news release 26-083: construction permit for Long Mott Generating Station",
+          "url": "https://www.nrc.gov/about-nrc/news-releases/2026/26-083",
+          "type": "regulatory",
+          "publisher": "U.S. Nuclear Regulatory Commission",
+          "date": "2026-11",
+          "supports": "The NRC issued the construction permit for the four-unit Xe-100 Long Mott project, its first construction permit for an HTGR in nearly 60 years."
+        },
+        {
+          "label": "NRC issues construction permit for Dow/X-energy Long Mott project",
+          "url": "https://www.ans.org/news/2026-11-10/article-8573/nrc-issues-construction-permit-for-dowxenergy-long-mott-project/",
+          "type": "news",
+          "publisher": "American Nuclear Society (Nuclear Newswire)",
+          "date": "2026-11-10",
+          "supports": "Reports that Dow has not made a final investment decision. A preliminary decision is expected in 2027, with commercial operation in the early 2030s if it goes ahead. An operating license is still required."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at Early 2030s · developer target (commercial operation) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": null,
+        "notes": "The construction permit was issued in November 2026. There is no final investment decision and no firm first-power date. The 'early 2030s' window is conditional on Dow's investment decision. The Amazon/Energy Northwest Xe-100 project was not researched here.",
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0170",
+      "product_number": null,
+      "name": "TerraPower Natrium reactor",
+      "category": "Energy",
+      "what_it_does": "Natrium is TerraPower's 345 MWe sodium-cooled fast reactor with molten-salt energy storage, under construction near Kemmerer, Wyoming. Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2030-2031 · developer target (fuel load 2030, commercial operation 2031)",
+        "start": 2030,
+        "end": 2031
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "NRC Issues Construction Permit for TerraPower’s Natrium Advanced Reactor",
+          "url": "https://www.energy.gov/ne/articles/nrc-issues-construction-permit-terrapowers-natrium-advanced-reactor?ref=nexi.fund",
+          "type": "government",
+          "publisher": "U.S. Department of Energy, Office of Nuclear Energy",
+          "date": "2026-03",
+          "supports": "The NRC granted the Kemmerer Unit 1 construction permit in March 2026, the first NRC construction permit for a commercial non-light-water power reactor."
+        },
+        {
+          "label": "TerraPower begins construction on Natrium power plant in Kemmerer",
+          "url": "https://ans.org/news/2026-04-24/article-7975/terrapower-begins-construction-on-natrium-power-plant-in-kemmerer",
+          "type": "news",
+          "publisher": "American Nuclear Society (Nuclear Newswire)",
+          "date": "2026-04-24",
+          "supports": "Reports the start of nuclear construction, with completion targeted for 2030."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported. Correction noted.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at 2030-2031 · developer target (fuel load 2030, commercial operation 2031) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": "Delayed from the original plan: DOE's ARDP originally targeted about 2027, and completion is now targeted for 2030, three years later. TerraPower's COO has given fuel load by 2030 and commercial operation by 2031. A separate operating license is still pending.",
+        "notes": null,
+        "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+      }
+    },
+    {
+      "id": "ADV-0171",
+      "product_number": null,
+      "name": "Commonwealth Fusion Systems ARC power plant",
+      "category": "Energy",
+      "what_it_does": "ARC is Commonwealth Fusion Systems' planned ~400 MWe tokamak fusion power plant (the Fall Line Fusion Power Station) in Chesterfield County, Virginia. Named in the original conversation as a possible member of the missing products 6–13; its original number and the author’s placement were not recovered.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "Early 2030s · developer target (commercial operation)",
+        "start": 2030,
+        "end": 2033
+      },
+      "attribution": "Placement from the developer’s stated date (Dec 2026); the author’s original placement was not recovered",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Possibly products 6–13 · original number not confirmed",
+        "note": "Recovered from conversation search. Verify the original number and placement before assigning one."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [
+        {
+          "label": "Going to the grid: CFS applies to plug our first ARC fusion power plant into PJM",
+          "url": "https://blog.cfs.energy/going-to-the-grid-cfs-applies-to-plug-our-first-arc-fusion-power-plant-into-pjm/",
+          "type": "official_company",
+          "publisher": "Commonwealth Fusion Systems",
+          "date": "2026-04",
+          "supports": "CFS restates its 'early 2030s' schedule for ARC commercial operation and its PJM interconnection filing."
+        },
+        {
+          "label": "Commonwealth Fusion Systems picks Virginia site for its first power plant",
+          "url": "https://www.ans.org/news/article-6643/commonwealth-fusion-systems-picks-virginia-site-for-its-first-power-plant/",
+          "type": "news",
+          "publisher": "American Nuclear Society (Nuclear Newswire)",
+          "date": "2024-12",
+          "supports": "Documents the Chesterfield County site and the early-2030s target set at the December 2024 announcement."
+        }
+      ],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as a possible member of the missing products 6–13.",
+          "reason": "Author upload: recovered product lists"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Documentation added: 2 source(s), verdict supported.",
+          "reason": "Author request: documentation for all claims"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Placed at Early 2030s · developer target (commercial operation) from the developer’s stated date.",
+          "reason": "Author request: build it as Claude judges best"
+        }
+      ],
+      "documentation": {
+        "verdict": "supported",
+        "checked": "2026-12-10",
+        "correction": null,
+        "notes": "ARC depends on the SPARC demonstration tokamak, which is still being completed. PJM review may take 4-6 years. Google has agreed to buy half the output. I found no independent confirmation of ARC construction progress.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     }
@@ -11770,6 +12772,14 @@
     {
       "date": "2026-12-10",
       "change": "Corrections: Corrected statuses, names and dates of 16 entries to match the documentation (Roctavian withdrawn; PRIMA, Ottava and the Android XR glasses available at the baseline; Scout, Valo and others re-dated). Each entry’s record history shows the earlier value."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Restored original product numbers (87 renumbered; 6–13 left open), added 8 possible members of the missing products 6–13, and imported the author’s earlier public-access scenario draft (72 entries, 2027–2098)."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Documented the 8 possible members of products 6–13 and placed them at their developers’ stated dates; documented the 9 development-anchored (D) scenario entries."
     }
   ],
   "social_movements": [
@@ -17307,5 +18317,1966 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       }
     }
-  ]
+  ],
+  "scenario_draft": {
+    "title": "Public-access scenario draft: 100 products across 100 years",
+    "description": "An earlier draft by the author. Each year is his estimate for a specific public-access milestone in the United States: for a household product, when someone can buy, rent or subscribe to it; for a medical product, when an eligible patient can obtain it through a clinic. The annual spacing is an editorial choice. Actual releases will cluster, competing approaches may win, and some products may never arrive.",
+    "basis_key": {
+      "D": "A cited development program or demonstration directly supports the underlying capability",
+      "E": "The author’s engineering extrapolation",
+      "S": "Speculative scenario"
+    },
+    "recovery_note": "The surviving text stops during the 2098 entry. Entries for 2099–2127 were not recovered.",
+    "entries": [
+      {
+        "id": "PS-0001",
+        "year": 2027,
+        "title": "Camera-equipped accessibility assistant",
+        "milestone": "A subscriber points a phone at an unfamiliar appliance and asks follow-up questions about the controls while operating it. The milestone is dependable use across everyday appliances.",
+        "basis": "D",
+        "basis_note": "Google Project Astra",
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "Google DeepMind",
+            "url": "https://deepmind.google/models/project-astra/",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "Gemini Live Astra camera rollout starts",
+            "url": "https://9to5google.com/2025/03/22/gemini-live-astra-rollout-start/",
+            "type": "news",
+            "publisher": "9to5Google",
+            "date": "2025-03-22",
+            "supports": "Astra-derived live camera sharing in Gemini Live began rolling out to Android users in March 2025 and later expanded to all Gemini app users."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "Kept the cited DeepMind Astra URL because it appeared in search results. The capability (point a phone camera and ask live follow-up questions) is publicly deployed. 'Dependable use across everyday appliances' has not been formally benchmarked.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0002",
+        "year": 2028,
+        "title": "Hands-free repair glasses",
+        "milestone": "A homeowner looking inside a cabinet can ask which fitting matches a replacement part and keep both hands on the job.",
+        "basis": "D",
+        "basis_note": "Astra glasses research",
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "Google DeepMind",
+            "url": "https://deepmind.google/models/project-astra/",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "Intelligent eyewear is coming this fall",
+            "url": "https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026?hl=pt",
+            "type": "official_company",
+            "publisher": "Google",
+            "date": "2026-05",
+            "supports": "At I/O 2026, Google announced Android XR Gemini glasses with Warby Parker, Gentle Monster and Samsung. Audio-first glasses come first (fall 2026) and display models follow on a separate track."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict partly supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "partly_supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "Kept the cited DeepMind Astra URL (it appeared in results). Camera-equipped Gemini glasses are moving from prototype to product, but as of Dec 2026 I found no confirmation that they have shipped. I found no evidence of reliable part-matching for repair tasks. The Google blog URL appeared only with a language parameter.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0003",
+        "year": 2029,
+        "title": "Appointment agent with spending authority",
+        "milestone": "A household gives software a budget and calendar permissions. It calls providers, compares openings, books the visit, and produces a receipt.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0004",
+        "year": 2030,
+        "title": "One-ear translation hearing aid",
+        "milestone": "Two people can hold a sustained conversation across languages in a noisy restaurant while the wearer still hears the other person’s voice.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0005",
+        "year": 2031,
+        "title": "Semester-long personal tutor",
+        "milestone": "A family subscription retains the student’s misconceptions across a school term and can show a teacher which skills transferred to unaided work.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0006",
+        "year": 2032,
+        "title": "Medical-bill appeal agent",
+        "milestone": "A patient authorizes software to reconcile a bill with the insurer’s explanation of benefits, assemble supporting records, and track an appeal to resolution.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0007",
+        "year": 2033,
+        "title": "Laundry robot rental",
+        "milestone": "A service installs a robot that collects a hamper, loads compatible machines, and returns dry clothes. Human assistance and its cost appear on the service statement.",
+        "basis": "D",
+        "basis_note": "1X home humanoid and Gemini Robotics are development anchors",
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "1X NEO home robot",
+            "url": "https://www.1x.tech/discover/neo-home-robot",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "1X NEO Home Robot",
+            "url": "https://1x.tech/discover/neo-home-robot",
+            "type": "official_company",
+            "publisher": "1X Technologies",
+            "date": null,
+            "supports": "1X sells the NEO home humanoid ($20,000 or $499/month), lists laundry among its chores, and targets US deliveries in 2026."
+          },
+          {
+            "label": "Gemini Robotics 1.5 brings AI agents into the physical world",
+            "url": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+            "type": "official_company",
+            "publisher": "Google DeepMind",
+            "date": "2025-09-25",
+            "supports": "Demonstrates a robot sorting laundry by color with multi-step reasoning. The action model is available only to select partners."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict partly supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "partly_supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "The cited 1X URL appears verbatim with 'https://1x.tech/...'; the input cited 'https://www.1x.tech/...', which did not appear, so the non-www form is recorded. NEO relies heavily on remote human teleoperators, and early reports show limited autonomy. I found no confirmation of customer deliveries as of Dec 2026. No system yet does autonomous end-to-end laundry (collect, load machines, return dry clothes).",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0008",
+        "year": 2034,
+        "title": "Driverless wheelchair-accessible ride",
+        "milestone": "A rider can book a vehicle that deploys its ramp and verifies wheelchair securement without requiring a traveling companion, within a covered city.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0009",
+        "year": 2035,
+        "title": "Home electricity purchasing agent",
+        "milestone": "A utility customer sets a monthly budget and backup-power reserve. The system bids, charges the car, and schedules appliances under an eligible tariff.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0010",
+        "year": 2036,
+        "title": "Domestic robot privacy controller",
+        "milestone": "A household can enforce room boundaries, approve remote human viewing, and inspect a record of who accessed the robot’s cameras.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 1,
+          "label": "2027–2036",
+          "theme": "AI moves from answering to acting"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0011",
+        "year": 2037,
+        "title": "Robotic transfer chair",
+        "milestone": "A home-care provider leases a device that helps a qualified user move between bed, wheelchair, and toilet in a standard apartment.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0012",
+        "year": 2038,
+        "title": "Robotic kitchen workstation",
+        "milestone": "A retrofit counter prepares a limited menu, handles hot cookware, and cleans its own food-contact surfaces.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0013",
+        "year": 2039,
+        "title": "Prescription fall-prevention garment",
+        "milestone": "A soft powered garment detects a developing stumble and supplies enough assistance for selected patients to recover their balance.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0014",
+        "year": 2040,
+        "title": "Autonomous home inspection rover",
+        "milestone": "A homeowner can order an overnight inspection that maps moisture, crawl-space damage, and changes since the previous visit.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0015",
+        "year": 2041,
+        "title": "Neighborhood multiday backup subscription",
+        "milestone": "Apartment residents can purchase guaranteed essential electricity through a local long-duration storage installation.",
+        "basis": "D",
+        "basis_note": "U.S. Department of Energy storage demonstration portfolio",
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "Department of Energy",
+            "url": "https://www.energy.gov/cmei/oced/long-duration-energy-storage",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "Awarded Projects for the Long-Duration Energy Storage Demonstrations Lab Call",
+            "url": "https://www.energy.gov/cmei/oced/awarded-projects-long-duration-energy-storage-demonstrations-lab-call",
+            "type": "government",
+            "publisher": "U.S. Department of Energy, OCED",
+            "date": null,
+            "supports": "Documents DOE's LDES demonstration portfolio, including multi-day storage (36-160+ hours) at national labs."
+          },
+          {
+            "label": "One Year into the Trump Administration: DOE Awards Cancelled and Programs Stalled",
+            "url": "https://fas.org/publication/doe-awards-cancelled-programs-stalled/",
+            "type": "news",
+            "publisher": "Federation of American Scientists",
+            "date": null,
+            "supports": "Documents DOE's 2025 termination of OCED awards, which included most of the long-duration storage demonstration projects."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict partly supported. Correction noted.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "partly_supported",
+          "checked": "2026-12-10",
+          "correction": "The anchor is weaker than cited. In 2025 DOE terminated many OCED awards, reportedly including six of nine LDES demonstrations, among them the Xcel/Form Energy 100-hour iron-air project. The portfolio the author cites is now substantially reduced.",
+          "notes": "The cited URL (https://www.energy.gov/cmei/oced/long-duration-energy-storage) appeared in results only with a '?lv=true' suffix, so it is not kept. Multi-day (100-hour) storage technology exists commercially (e.g., Form Energy iron-air). I found no consumer subscription to guaranteed neighborhood backup power.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0016",
+        "year": 2042,
+        "title": "Portable dialysis travel system",
+        "milestone": "An eligible patient can book a week away with a carry-on-size treatment unit and locally delivered consumables.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0017",
+        "year": 2043,
+        "title": "Take-home speech neuroprosthesis",
+        "milestone": "A specialist clinic prescribes an implant that converts intended speech into a personalized audible voice for daily conversation at home.",
+        "basis": "D",
+        "basis_note": "Published streaming brain-to-voice demonstration",
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "pubmed.ncbi.nlm.nih.gov",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40164740/",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "Brain-to-voice neuroprosthesis restores naturalistic speech",
+            "url": "https://engineering.berkeley.edu/news/2025/03/brain-to-voice-neuroprosthesis-restores-naturalistic-speech/",
+            "type": "news",
+            "publisher": "UC Berkeley College of Engineering",
+            "date": "2025-03-31",
+            "supports": "Describes the Littlejohn et al. Nature Neuroscience (2025) streaming brain-to-voice system: speech synthesized in near-real time in the participant's pre-injury voice."
+          },
+          {
+            "label": "Brain-computer interface restores natural speech after paralysis",
+            "url": "https://www.nih.gov/news-events/nih-research-matters/brain-computer-interface-restores-natural-speech-after-paralysis",
+            "type": "government",
+            "publisher": "National Institutes of Health",
+            "date": "2025",
+            "supports": "NIH summary of the same NIH-funded study, reporting audible output within about 1 second of speech intent."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "The cited PubMed URL (pubmed.ncbi.nlm.nih.gov/40164740/) did not appear verbatim in results, so it is not recorded. The paper is Littlejohn et al., Nat Neurosci 2025;28:902-912. The study had one participant in a research setting. Take-home, prescribed use is not yet available.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0018",
+        "year": 2044,
+        "title": "Touch-feedback prosthetic hand",
+        "milestone": "A regional prosthetics clinic fits a hand with sensory feedback sufficient for a user to grip a thin paper cup without watching it.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0019",
+        "year": 2045,
+        "title": "School telepresence body",
+        "milestone": "A homebound student rents a mobile classroom device that can move between classes, join a lab table, and let the student manipulate simple objects remotely.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0020",
+        "year": 2046,
+        "title": "Home rehabilitation coach with powered assistance",
+        "milestone": "A physical therapist prescribes a device that measures recovery and changes how much support it supplies during each exercise.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 2,
+          "label": "2037–2046",
+          "theme": "Robots and medical devices enter family decisions"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0021",
+        "year": 2047,
+        "title": "Retinal navigation prosthesis",
+        "milestone": "Selected patients with retinal disease receive a system that helps them locate doors, curbs, and large obstacles in unfamiliar places.",
+        "basis": "D",
+        "basis_note": "Visual neuroprosthetics research",
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "pmc.ncbi.nlm.nih.gov",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13615277/pdf/#page=1",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "Subretinal Photovoltaic Implant to Restore Vision in Geographic Atrophy Due to AMD",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41124203/",
+            "type": "peer_reviewed",
+            "publisher": "New England Journal of Medicine (PubMed)",
+            "date": "2025-10-20",
+            "supports": "In the PRIMA pivotal trial, 38 implanted patients showed significant improvement in central visual acuity at 12 months, shown mainly as letter reading."
+          },
+          {
+            "label": "PRIMA retinal implant restores vision in patients with advanced GA",
+            "url": "https://www.optometrytimes.com/view/prima-retinal-implant-restores-vision-in-patients-with-advanced-ga",
+            "type": "news",
+            "publisher": "Optometry Times",
+            "date": "2026-01-15",
+            "supports": "Reports that Science Corp. sought European approval, with availability hoped for in 2026, and that the FDA process is under way."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict partly supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "partly_supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "The cited PMC URL (PMC13615277) did not appear in results and is not recorded. Current retinal prostheses restore limited central form vision. The navigation capability (doors, curbs, obstacles in unfamiliar places) is not shown by PRIMA. The earlier Argus II, which aided mobility, was discontinued. I found no FDA approval of PRIMA as of the sources found.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0022",
+        "year": 2048,
+        "title": "Patient-specific cartilage graft",
+        "milestone": "An orthopedic clinic orders a living graft shaped to a patient’s focal knee defect.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0023",
+        "year": 2049,
+        "title": "Home ultrasound patch",
+        "milestone": "A specialist prescribes a wearable scanner for a specific condition and receives repeat measurements without asking the patient to travel.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0024",
+        "year": 2050,
+        "title": "Adaptive prescription lens implant",
+        "milestone": "A cataract patient receives an artificial lens whose focusing behavior a clinician can adjust years after implantation.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0025",
+        "year": 2051,
+        "title": "Implanted bladder-control system",
+        "milestone": "Selected patients with spinal injury can initiate bladder emptying on demand and check device status at home.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0026",
+        "year": 2052,
+        "title": "Personal drug-response assay",
+        "milestone": "An oncology clinic tests several candidate treatments against a patient-derived tissue model quickly enough to inform a treatment decision.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0027",
+        "year": 2053,
+        "title": "Living skin graft with sensory recovery",
+        "milestone": "A burn center offers a patient-matched graft designed to restore protective sensation across a treated area.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0028",
+        "year": 2054,
+        "title": "Speech-and-expression interface",
+        "milestone": "A person with paralysis can control both a synthetic voice and a live expressive avatar from home.",
+        "basis": "D",
+        "basis_note": "NIH-supported communication research",
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "www.nih.gov",
+            "url": "https://www.nih.gov/news-events/nih-research-matters/device-helps-people-paralysis-communicate",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "Neuroprosthesis for paralysis enables simultaneous speech and body language",
+            "url": "https://www.nih.gov/news-events/news-releases/neuroprosthesis-paralysis-enables-simultaneous-speech-body-language",
+            "type": "government",
+            "publisher": "National Institutes of Health",
+            "date": "2026-09-14",
+            "supports": "Brosler et al., Nature Neuroscience 2026 (doi:10.1038/s41593-026-02446-2): simultaneous speech and gesture decoding to drive an avatar. This builds on Metzger et al., Nature 2023 (voice plus facial avatar)."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "Kept the cited NIH URL (it appeared in results). Voice-plus-expressive-avatar control is demonstrated, but only in research and clinical-trial settings. Independent home use is not yet shown.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0029",
+        "year": 2055,
+        "title": "Personal mobility exosuit",
+        "milestone": "A qualified user rents a lightweight suit for an entire workday, including stairs and ordinary public transportation.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0030",
+        "year": 2056,
+        "title": "Clinical memory notebook",
+        "milestone": "A patient with cognitive impairment uses a consent-controlled wearable that recognizes familiar places and retrieves personally recorded prompts.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 3,
+          "label": "2047–2056",
+          "theme": "Specialized medicine becomes available through regional clinics"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0031",
+        "year": 2057,
+        "title": "Overnight care robot",
+        "milestone": "A care agency provides a home machine that can deliver supplies, summon help, and complete a defined set of assistance tasks under remote supervision.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0032",
+        "year": 2058,
+        "title": "Searchable personal-history glasses",
+        "milestone": "A wearer can ask where they last handled an object or what they agreed to at a recorded meeting, with deletion controls for other participants.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0033",
+        "year": 2059,
+        "title": "Home dexterity workstation",
+        "milestone": "A user with impaired hand control can direct robotic arms to open packages, fasten clothing, and prepare personal items.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0034",
+        "year": 2060,
+        "title": "Autonomous home dental scanner",
+        "milestone": "A prescribed device produces a clinically usable serial map so a dentist can monitor selected problems between appointments.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0035",
+        "year": 2061,
+        "title": "Self-fitting hearing reconstruction system",
+        "milestone": "A patient’s hearing device separates speakers in a moving crowd using gaze and continuously updated acoustic models.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0036",
+        "year": 2062,
+        "title": "Robotic home-repair service",
+        "milestone": "A licensed provider dispatches a general-purpose machine for a fixed-price repair and assumes responsibility for inspection and rework.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0037",
+        "year": 2063,
+        "title": "Household water-recovery cabinet",
+        "milestone": "A building retrofit recovers usable water from several household waste streams and certifies output quality continuously.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0038",
+        "year": 2064,
+        "title": "Patient-matched printed kidney",
+        "milestone": "If vascularization, long-term function, and manufacturing are solved, a transplant center could order a working organ matched to its recipient.",
+        "basis": "D",
+        "basis_note": "ARPA-H PRINT supports the organ-development direction; kidney availability in 2064 is my projection",
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "ARPA-H",
+            "url": "https://arpa-h.gov/explore-funding/programs/print",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "ARPA-H PRINT program supports WFIRM-led award to create on-demand, bioprinted kidneys",
+            "url": "https://newsroom.wakehealth.edu/news-releases/2026/01/arpa-h-print-program-supports-wfirm-led-award",
+            "type": "official_company",
+            "publisher": "Wake Forest University School of Medicine",
+            "date": "2026-01",
+            "supports": "The WFIRM kidney award (up to $24.8M over 60 months) aims at implantable, vascularized, patient-cell-derived kidney tissue that augments renal function, not a whole replacement kidney."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict partly supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "partly_supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "Kept the cited ARPA-H PRINT URL (it appeared in results). The current state is early-stage tissue/organ-augmentation research. No bioprinted kidney has been implanted in a human.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0039",
+        "year": 2065,
+        "title": "Portable personal AI appliance",
+        "milestone": "A household can move its accumulated tutoring, scheduling, and accessibility history to a replacement device without losing years of useful context.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0040",
+        "year": 2066,
+        "title": "Independent-living apartment retrofit",
+        "milestone": "A tenant leases a coordinated package of movable storage, robotic assistance, and accessible fixtures that can be removed at the end of the tenancy.",
+        "basis": "E",
+        "basis_note": null,
+        "decade": {
+          "number": 4,
+          "label": "2057–2066",
+          "theme": "Households choose how much independence to delegate"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0041",
+        "year": 2067,
+        "title": "Living heart-repair patch",
+        "milestone": "A cardiac center offers a contractile graft for a defined area of damaged heart muscle.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0042",
+        "year": 2068,
+        "title": "Peripheral-nerve repair graft",
+        "milestone": "A clinic orders a patient-matched implant to bridge an injury and restore useful sensation or movement.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0043",
+        "year": 2069,
+        "title": "Implantable artificial kidney",
+        "milestone": "A patient can choose a continuously operating filtration device as an alternative to scheduled external treatment.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0044",
+        "year": 2070,
+        "title": "Personalized immune-tolerance therapy",
+        "milestone": "A transplant recipient can receive a treatment intended to reduce lifelong dependence on broad immunosuppression.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0045",
+        "year": 2071,
+        "title": "Powered vision-assistance contact lens",
+        "milestone": "A low-vision user obtains a fitted lens that highlights edges and hazards without external glasses.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0046",
+        "year": 2072,
+        "title": "Household fabrication-and-repair station",
+        "milestone": "A family can make certified replacement parts for covered appliances from licensed designs.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0047",
+        "year": 2073,
+        "title": "Remote skilled-work body",
+        "milestone": "A tradesperson leases a local robotic body in another city and performs billable physical work through it.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0048",
+        "year": 2074,
+        "title": "Whole-eye transplant with useful vision",
+        "milestone": "A specialist center offers selected patients a transplant capable of transmitting useful visual information to the brain.",
+        "basis": "D",
+        "basis_note": "ARPA-H THEA explicitly pursues this goal; the year is highly speculative",
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [
+          {
+            "label": "ARPA-H",
+            "url": "https://arpa-h.gov/news-and-events/sources-sought-novel-and-enhanced-modalities-optic-nerve-imaging",
+            "type": "other",
+            "supports": "Cited by the author as the development anchor for this entry.",
+            "from": "author_draft"
+          },
+          {
+            "label": "ARPA-H announces pioneering investments to restore vision to people who are blind",
+            "url": "https://arpa-h.gov/news-and-events/arpa-h-announces-pioneering-investments-restore-vision-people-who-are-blind",
+            "type": "government",
+            "publisher": "ARPA-H",
+            "date": "2024-12-02",
+            "supports": "THEA program (up to $125M) funds teams pursuing functional whole-eye transplantation, including donor-eye preservation, optic nerve regeneration and surgery."
+          },
+          {
+            "label": "Up to $47 million award supports collaborative eye transplant research co-led by USC",
+            "url": "https://keck.usc.edu/news/up-to-47-million-award-supports-collaborative-eye-transplant-research-co-led-by-usc/",
+            "type": "official_company",
+            "publisher": "Keck School of Medicine of USC",
+            "date": null,
+            "supports": "Notes that the only human whole-eye transplant (NYU Langone, 2023) remained viable but has not provided sight."
+          }
+        ],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          },
+          {
+            "date": "2026-12-10",
+            "change": "Documentation added: 2 source(s), verdict partly supported.",
+            "reason": "Author request: documentation for all claims"
+          }
+        ],
+        "documentation": {
+          "verdict": "partly_supported",
+          "checked": "2026-12-10",
+          "correction": null,
+          "notes": "The cited ARPA-H 'sources sought' optic-nerve imaging URL did not appear in results and is not recorded. The program goal exists, but no transplanted eye has yet transmitted useful vision. Optic nerve regeneration is the key unsolved step.",
+          "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
+        }
+      },
+      {
+        "id": "PS-0049",
+        "year": 2075,
+        "title": "Personal emergency-care capsule",
+        "milestone": "An isolated community subscribes to a staffed remote-care enclosure that can stabilize a patient during a long evacuation wait.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0050",
+        "year": 2076,
+        "title": "Lifelong tutoring account",
+        "milestone": "A student’s learning record remains usable across childhood, employment, disability, and retraining, even when providers change.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 5,
+          "label": "2067–2076",
+          "theme": "Replacement tissues and persistent assistance"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0051",
+        "year": 2077,
+        "title": "Silent-speech collar",
+        "milestone": "A wearer issues private commands or communicates through subtle muscular activity while walking through a public place.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0052",
+        "year": 2078,
+        "title": "Implanted cursor-and-keyboard substitute",
+        "milestone": "A qualified user obtains a durable interface for operating ordinary computers across successive device generations.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0053",
+        "year": 2079,
+        "title": "Sensory-feedback foot prosthesis",
+        "milestone": "A user can perceive changes in ground surface through a fitted prosthesis well enough to walk uneven terrain in poor light.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0054",
+        "year": 2080,
+        "title": "Personal sleep-regulation implant",
+        "milestone": "A sleep clinic can offer a closed-loop implant for a narrowly defined, otherwise refractory disorder.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0055",
+        "year": 2081,
+        "title": "External memory-retrieval earpiece",
+        "milestone": "A wearer can privately retrieve a prior conversation with its date, participants, and original recording attached.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0056",
+        "year": 2082,
+        "title": "Patient-specific liver replacement",
+        "milestone": "A transplant program can provide a manufactured full-size liver to eligible recipients.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0057",
+        "year": 2083,
+        "title": "Wearable tactile telepresence gloves",
+        "milestone": "A distant caregiver can feel grip pressure and texture through a rented remote manipulator.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0058",
+        "year": 2084,
+        "title": "Robotic guide companion",
+        "milestone": "A blind traveler can rent a machine that navigates unfamiliar buildings and physically guides them around temporary obstacles.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0059",
+        "year": 2085,
+        "title": "Personal data trustee appliance",
+        "milestone": "A family owns a device that negotiates access to its health, education, and financial records and can revoke that access across cooperating services.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0060",
+        "year": 2086,
+        "title": "Portable accessible room",
+        "milestone": "A traveler books a hotel-room conversion kit that reproduces the physical controls and assistance layout they use at home.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 6,
+          "label": "2077–2086",
+          "theme": "People begin choosing between external and implanted tools"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0061",
+        "year": 2087,
+        "title": "Regrown replacement tooth",
+        "milestone": "A dentist offers an adult patient a living replacement that integrates with the jaw and withstands routine chewing.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0062",
+        "year": 2088,
+        "title": "Balance-system prosthesis",
+        "milestone": "A specialist fits an implant that provides usable balance cues while the patient moves freely outdoors.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0063",
+        "year": 2089,
+        "title": "Engineered replacement lung",
+        "milestone": "A transplant center can offer a manufactured organ with clinically useful long-term gas exchange.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0064",
+        "year": 2090,
+        "title": "Elective extra robotic arm",
+        "milestone": "A worker rents a wearable third arm that can stabilize an object while both biological hands perform another task.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0065",
+        "year": 2091,
+        "title": "Personalized pain-control implant",
+        "milestone": "An eligible patient uses a closed-loop device tuned to their condition and adjustable within clinical limits.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0066",
+        "year": 2092,
+        "title": "Independent mobility pod",
+        "milestone": "A person unable to transfer from bed to car can use one powered module through home, street, and compatible transit.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0067",
+        "year": 2093,
+        "title": "Home diagnostic tissue sampler",
+        "milestone": "A prescribed device collects and preserves a clinically useful sample for a particular condition under remote supervision.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0068",
+        "year": 2094,
+        "title": "Living tendon replacement",
+        "milestone": "A surgeon orders a patient-matched graft engineered for the mechanical demands of a particular joint.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0069",
+        "year": 2095,
+        "title": "Immersive tactile classroom",
+        "milestone": "A household subscribes to practical training in which a remote instructor can demonstrate forces and motions the student physically feels.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0070",
+        "year": 2096,
+        "title": "Personal computing implant with an external equivalent",
+        "milestone": "A buyer can choose an implanted interface or an external wearable providing substantially the same everyday functions.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 7,
+          "label": "2087–2096",
+          "theme": "Replacement, restoration, and enhancement begin to overlap"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0071",
+        "year": 2097,
+        "title": "Implant migration service",
+        "milestone": "A clinic transfers settings and learned controls from a discontinued implant to a competing replacement.",
+        "basis": "S",
+        "basis_note": null,
+        "decade": {
+          "number": 8,
+          "label": "2097–2106",
+          "theme": "Long-term ownership becomes a product feature"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      },
+      {
+        "id": "PS-0072",
+        "year": 2098,
+        "title": "Personal AI continuity vault",
+        "milestone": null,
+        "basis": null,
+        "basis_note": null,
+        "decade": {
+          "number": 8,
+          "label": "2097–2106",
+          "theme": "Long-term ownership becomes a product feature"
+        },
+        "status": "projected",
+        "attribution": "Doug Garceau, earlier public-access scenario draft",
+        "sources": [],
+        "truncated": true,
+        "revisions": [
+          {
+            "date": "2026-12-10",
+            "change": "Imported from the recovered scenario draft.",
+            "reason": "Author upload: recovered product lists"
+          }
+        ]
+      }
+    ]
+  }
 }

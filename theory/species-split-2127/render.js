@@ -297,6 +297,24 @@
     }).join('');
   }
 
+  var SC_BASIS = { D: ['D · Development anchor', 'demonstrated'], E: ['E · Engineering extrapolation', 'projected'], S: ['S · Speculative', 'speculative'] };
+  function scenario(data) {
+    var sd = data.scenario_draft;
+    if (!sd || !(sd.entries || []).length) return '<p class="empty">No scenario entries recorded yet.</p>';
+    var h = '<p class="muted">' + esc(sd.description) + ' ' + esc(sd.recovery_note || '') + '</p><p class="muted">Basis key: ' +
+      Object.keys(sd.basis_key || {}).map(function (k) { return '<strong>' + esc(k) + '</strong> ' + esc(sd.basis_key[k]); }).join(' · ') + '.</p>';
+    return h + groupBy(sd.entries, function (e) { return 'Decade ' + e.decade.number + ' · ' + e.decade.label + ' · ' + e.decade.theme; }).map(function (g) {
+      return '<section class="group"><h4 class="gh">' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h4><ul class="items">' + g[1].map(function (e) {
+        var b = SC_BASIS[e.basis];
+        return '<li class="item" id="' + esc(e.id) + '"><p class="tag"><span class="rid">' + esc(e.id) + '</span> <span>' + esc(e.year) + '</span>' +
+          (b ? ' <span class="dev dev-' + b[1] + '">' + esc(b[0]) + '</span>' : ' <span class="dev dev-projected">Text not recovered</span>') + '</p><h4>' + esc(e.title) + '</h4>' +
+          (e.milestone ? '<p>' + esc(e.milestone) + '</p>' : '<p class="muted">The surviving draft stops partway through this entry.</p>') +
+          (e.basis_note ? '<p class="muted">Author’s anchor: ' + esc(e.basis_note) + '</p>' : '') + docLine(e) +
+          ((e.sources || []).length ? sourceLinks(e.sources) : '') + '</li>';
+      }).join('') + '</ul></section>';
+    }).join('');
+  }
+
   /* ---------- Evidence register ---------- */
 
   function recordBody(r, idx) {
@@ -382,13 +400,13 @@
     var recs = data.records || [], n = function (t) { return recs.filter(function (r) { return r.record_type === t; }).length; };
     return 'Schema ' + esc(data.schema_version) + ' · updated ' + esc(fmtDate(data.study && data.study.last_updated)) + ' · ' +
       n('attributed_forecast') + ' forecasts · ' + n('adoption_observation') + ' adoption observations · ' + n('trust_statement') + ' trust statements · ' +
-      n('deployment_figure') + ' figures · ' + n('forecast_outcome') + ' outcomes · ' + (data.advancements || []).length + ' advancements · ' + (data.social_movements || []).length + ' social movements · ' + (data.legal_milestones || []).length + ' legal milestones';
+      n('deployment_figure') + ' figures · ' + n('forecast_outcome') + ' outcomes · ' + (data.advancements || []).length + ' advancements · ' + (data.social_movements || []).length + ' social movements · ' + (data.legal_milestones || []).length + ' legal milestones · ' + ((data.scenario_draft || {}).entries || []).length + ' scenario entries';
   }
 
   var api = {
-    boxes: boxes, hypotheses: hypotheses, advancements: advancements, movements: movements, legal: legal, register: register, changelog: changelog, summary: summary,
+    boxes: boxes, hypotheses: hypotheses, advancements: advancements, movements: movements, legal: legal, scenario: scenario, register: register, changelog: changelog, summary: summary,
     sections: function (data) {
-      return { boxes: boxes(data), hypotheses: hypotheses(data), advancements: advancements(data), movements: movements(data), legal: legal(data), register: register(data), changelog: changelog(data), summary: summary(data) };
+      return { boxes: boxes(data), hypotheses: hypotheses(data), advancements: advancements(data), movements: movements(data), legal: legal(data), scenario: scenario(data), register: register(data), changelog: changelog(data), summary: summary(data) };
     },
     labels: { types: TYPE_LABELS, decisions: DECISION_LABELS, access: ACCESS_LABELS, stances: STANCE_LABELS }
   };
