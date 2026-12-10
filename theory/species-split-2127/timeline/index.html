@@ -198,7 +198,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
       var p = m.period || {}, s = p.start, e = p.end, approx = false;
       if (s == null && APPROX[p.label]) { s = APPROX[p.label][0]; e = APPROX[p.label][1]; approx = true; }
       events.push({ id: m.id, kind: 'mv', lane: 'movements', cls: 'movement', name: m.movement, start: s, end: e, approx: approx,
-        group: 'mv|' + p.label, groupLabel: p.label, raw: m, text: m.movement, ev: 1 });
+        group: 'mv|' + p.label, groupLabel: p.label, raw: m, text: m.movement, ev: evidenceLevel(m) });
     });
     events.forEach(function (e) { byId[e.id] = e; });
   }
@@ -331,10 +331,21 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
   /* ---------- Evidence dropdown ---------- */
   function sig(n) { return '<span class="sig" title="Evidence signal ' + n + ' of 3"><i class="on"></i><i' + (n > 1 ? ' class="on"' : '') + '></i><i' + (n > 2 ? ' class="on"' : '') + '></i></span>'; }
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  var SRC_TYPES = { peer_reviewed: 'Peer-reviewed', regulatory: 'Regulatory', clinical_trial_registry: 'Trial registry', government: 'Government', official_company: 'Developer', news: 'News', other: 'Other' };
+  var VERDICTS = { supported: ['Supported', 'var(--c-available)'], partly_supported: ['Partly supported', 'var(--c-target)'], contradicted: ['Contradicted', '#FF5A6E'], no_source_found: ['No source found yet', 'var(--c-notpublic)'] };
   function links(srcs) {
     return '<ul class="src">' + srcs.map(function (s) {
-      return '<li><a href="' + esc(/^https?:\/\//.test(s.url) ? s.url : '#') + '" target="_blank" rel="noopener">' + esc(s.label || s.url) + '</a> <span class="muted">' + esc(host(s.url)) + '</span></li>';
+      return '<li>' + (s.type ? '<span class="pill" style="--c:var(--c-demonstrated)">' + esc(SRC_TYPES[s.type] || s.type) + '</span> ' : '') +
+        '<a href="' + esc(/^https?:\/\//.test(s.url) ? s.url : '#') + '" target="_blank" rel="noopener">' + esc(s.label || s.url) + '</a> <span class="muted">' + esc(host(s.url)) + (s.date ? ' · ' + esc(s.date) : '') + '</span>' +
+        (s.supports ? '<br><span class="muted">' + esc(s.supports) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
+  }
+  function doc(r) {
+    var d = r.documentation; if (!d) return '';
+    var v = VERDICTS[d.verdict] || [d.verdict, 'var(--lt)'];
+    return '<p><span class="pill" style="--c:' + v[1] + '">' + esc(v[0]) + '</span> <span class="muted">checked ' + esc(d.checked) + '</span></p>' +
+      (d.correction ? '<p style="border-left:3px solid #FF5A6E;padding-left:8px"><strong>Correction:</strong> ' + esc(d.correction) + '</p>' : '') +
+      (d.notes ? '<p class="muted">' + esc(d.notes) + '</p>' : '');
   }
   function kv(rows) {
     return '<dl class="kv">' + rows.filter(function (r) { return r[1] != null && r[1] !== ''; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
@@ -353,7 +364,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
       h += '<p class="evh">Evidence</p>' + links(r.sources || []);
     } else if (e.kind === 'adv') {
       h += '<p>' + esc(r.what_it_does) + '</p>' + (r.projection_note ? '<p class="muted">' + esc(r.projection_note) + '</p>' : '');
-      h += '<p class="evh">Evidence</p>';
+      h += '<p class="evh">Evidence</p>' + doc(r);
       if ((r.sources || []).length) h += links(r.sources);
       if ((r.reference_domains || []).length) h += '<p>Reference cited in the inventory: <strong>' + esc(r.reference_domains.join(', ')) + '</strong> <span class="muted">(no page link saved yet)</span></p>';
       if (!(r.sources || []).length && !(r.reference_domains || []).length) h += '<p class="muted">No source yet. This entry is a projection.</p>';
@@ -370,7 +381,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
       h += '<p class="evh">Adoption evidence</p><p class="muted">No adoption observations recorded yet.</p>';
     } else {
       h += kv([['Period', esc((r.period || {}).label) + (e.approx ? ' <span class="muted">(placed approximately on the timeline)</span>' : '')], ['Status', 'Projected'], ['Projected by', esc(r.attribution)]]);
-      h += '<p class="evh">Evidence</p>' + ((r.observed || []).length ? '<p>Documented in ' + esc(r.observed.join(', ')) + '</p>' : '<p class="muted">No source documents this movement yet. It is a projection.</p>');
+      h += '<p class="evh">Evidence</p>' + doc(r) + ((r.sources || []).length ? links(r.sources) + '<p class="muted">These sources document a precursor or an existing debate. The movement itself remains a projection.</p>' : '<p class="muted">No source documents this movement yet. It is a projection.</p>');
     }
     h += histHtml(r.revisions);
     h += '<p><a href="../#' + esc(e.id) + '">Open ' + esc(e.id) + ' on the study page</a></p>';

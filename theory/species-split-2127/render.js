@@ -62,12 +62,20 @@
     rows.forEach(function (r) { if (r[1] != null && r[1] !== '') h += '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; });
     return h ? '<dl class="facts">' + h + '</dl>' : '';
   }
+  var SRC_TYPES = { peer_reviewed: 'peer-reviewed', regulatory: 'regulatory', clinical_trial_registry: 'trial registry', government: 'government', official_company: 'developer', news: 'news', other: 'other' };
+  var VERDICTS = { supported: 'Supported by the sources below', partly_supported: 'Partly supported by the sources below', contradicted: 'Contradicted by the sources below', no_source_found: 'No source found yet' };
+  function docLine(t) {
+    var d = t.documentation; if (!d) return '';
+    return '<p class="doc doc-' + esc(d.verdict) + '"><strong>Documentation:</strong> ' + esc(VERDICTS[d.verdict] || d.verdict) + ' <span class="muted">(checked ' + esc(fmtDate(d.checked)) + ')</span>' +
+      (d.correction ? '<br><strong>Correction:</strong> ' + esc(d.correction) : '') + (d.notes ? '<br><span class="muted">' + esc(d.notes) + '</span>' : '') + '</p>';
+  }
   function sourceLinks(sources) {
     if (!sources || !sources.length) return '<p class="src muted">No source linked.</p>';
     return '<ul class="src">' + sources.map(function (s) {
       var host = '';
       try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) { host = s.publisher || ''; }
-      return '<li><a href="' + esc(safeUrl(s.url)) + '" rel="noopener">' + esc(s.label || s.url) + '</a> <span class="muted">(' + esc(host) + (s.type ? ' · ' + esc(s.type) : '') + ')</span></li>';
+      return '<li><a href="' + esc(safeUrl(s.url)) + '" rel="noopener">' + esc(s.label || s.url) + '</a> <span class="muted">(' + esc(host) + (s.type ? ' · ' + esc(SRC_TYPES[s.type] || s.type) : '') + (s.date ? ' · ' + esc(s.date) : '') + ')</span>' +
+        (s.supports ? '<br><span class="muted">' + esc(s.supports) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
   }
   function idLinks(ids) {
@@ -235,6 +243,7 @@
       '<h4>' + esc(a.name) + '</h4><p>' + esc(a.what_it_does) + '</p>' +
       (a.projection_note ? '<p class="muted">' + esc(a.projection_note) + '</p>' : '') +
       '<p class="muted">' + (a.attribution ? esc(a.attribution) + ' · ' : '') + 'Availability: ' + avail + ' · AI role in its design: ' + esc(AI_ROLE_LABELS[role.level] || role.level) + '</p>' +
+      docLine(a) +
       ((a.related_advancement_ids || []).length ? '<p class="muted">See also ' + idLinks(a.related_advancement_ids) + '</p>' : '') +
       ((a.sources || []).length ? sourceLinks(a.sources) : '') +
       ((a.reference_domains || []).length ? '<p class="muted">Reference cited in the inventory (no page link saved): ' + esc(a.reference_domains.join(', ')) + '</p>' : '') + '</li>';
@@ -259,7 +268,10 @@
       return '<section class="group"><h3>' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h3><ul class="mv">' + g[1].map(function (m) {
         var changed = m.status !== 'projected' || (m.observed || []).length;
         return '<li id="' + esc(m.id) + '"><span class="rid">' + esc(m.id) + '</span> ' + esc(m.movement) +
-          (changed ? ' <span class="muted">' + esc(m.status.charAt(0).toUpperCase() + m.status.slice(1)) + ((m.observed || []).length ? ' · documented in ' + idLinks(m.observed) : '') + '</span>' : '') + '</li>';
+          (changed ? ' <span class="muted">' + esc(m.status.charAt(0).toUpperCase() + m.status.slice(1)) + ((m.observed || []).length ? ' · documented in ' + idLinks(m.observed) : '') + '</span>' : '') +
+          ((m.sources || []).length ? ' <span class="muted">· ' + (m.documentation && m.documentation.verdict === 'supported' ? 'Active now' : 'Precursor documented') + ': ' + m.sources.map(function (s, i) {
+            return '<a href="' + esc(safeUrl(s.url)) + '" rel="noopener" title="' + esc((s.label || '') + (s.supports ? ': ' + s.supports : '')) + '">' + esc(s.publisher || 'source ' + (i + 1)) + '</a>';
+          }).join(', ') + '</span>' : '') + '</li>';
       }).join('') + '</ul></section>';
     }).join('');
   }

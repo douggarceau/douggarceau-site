@@ -38,6 +38,7 @@ function reg(id, kind) { if (!id) return err(kind + ' without id'); if (ids[id])
   if (!/^SM-\d{4}$/.test(m.id)) err('bad movement id ' + m.id);
   if (!m.movement) err(m.id + ' missing movement');
   if (['projected', 'emerging', 'documented'].indexOf(m.status) < 0) err(m.id + ' bad status ' + m.status);
+  (m.sources || []).forEach(function (s) { if (!/^https?:\/\//.test(s.url || '')) err(m.id + ' source url ' + s.url); });
 });
 (data.subjects || []).forEach(function (s) {
   reg(s.id, 'subject');
