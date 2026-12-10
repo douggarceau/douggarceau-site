@@ -121,3 +121,14 @@ Decades estimate when a movement could gain wider support. All entries are specu
 - **Undated.** Legal recognition of an artificial being's right to refuse sexual contact, including with its owner.
 - **Undated.** U.S. Supreme Court review of restrictions on publishing labeled sexual deepfakes of identifiable adults.
 - **Undated.** State supreme court ruling on the evidence required to rerun an election after AI impersonation.
+
+## Humans merging with machines
+
+Projected milestones. Decades estimate wider use; timing remains uncertain.
+
+- **2030s.** People with paralysis use speech implants for everyday conversations at home.
+- **2030s.** More prosthetic hand users feel fingertip pressure through a direct nerve connection.
+- **2040s.** People with spinal injuries use implanted brain–spine links for daily movement outside the clinic.
+- **2040s.** Some people choose neural implants to operate computers hands-free without a medical need.
+- **Open date.** Two people exchange a sensation directly through linked neural interfaces.
+- **Open date.** A person controls a remote robotic body and feels touch through it during everyday activities.
