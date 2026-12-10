@@ -122,12 +122,21 @@ Decades estimate when a movement could gain wider support. All entries are specu
 - **Undated.** U.S. Supreme Court review of restrictions on publishing labeled sexual deepfakes of identifiable adults.
 - **Undated.** State supreme court ruling on the evidence required to rerun an election after AI impersonation.
 
-## Humans merging with machines
+## Transhumanism — humans merging with machines and computers
+
+### 2020s — demonstrated
+
+- **2023.** Researchers connected a lab-grown brain organoid to electrodes for computing experiments. [Nature Electronics](https://www.nature.com/articles/s41928-023-01069-w)
+- **2024.** Implanted brain sensors let a participant with ALS convert attempted speech into computer-spoken words. [UC Davis](https://www.ucdavis.edu/news/brain-computer-interface-allows-man-als-speak)
+- **2025.** A retinal chip paired with glasses helped 27 of 32 trial participants with advanced macular degeneration regain the ability to read after one year. [Stanford Medicine](https://med.stanford.edu/ophthalmology/news-media/news-archive/2025news/PRIMA2025.html)
+
+### 2030s onward — projections
 
 Projected milestones. Decades estimate wider use; timing remains uncertain.
 
 - **2030s.** People with paralysis use speech implants for everyday conversations at home.
 - **2030s.** More prosthetic hand users feel fingertip pressure through a direct nerve connection.
+- **2030s.** Retinal implants could become available at more specialist clinics for eligible patients with central vision loss.
 - **2040s.** People with spinal injuries use implanted brain–spine links for daily movement outside the clinic.
 - **2040s.** Some people choose neural implants to operate computers hands-free without a medical need.
 - **Open date.** Two people exchange a sensation directly through linked neural interfaces.
