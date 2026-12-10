@@ -168,6 +168,21 @@ Projected milestones. Decades estimate wider use; timing remains uncertain.
 - **Open date.** A person controls a remote robotic body and feels touch through it during everyday activities.
 - **Open date — speculative.** A human mind is uploaded to a computer; the resulting digital mind then operates from inside a humanoid robot such as a future Tesla Optimus. Whether the original person would experience continuity of consciousness is unresolved.
 
+### Ten 2040s implementations
+
+Projections for 2040–2049. Research links document precursors; the dates and applications are estimates.
+
+1. **Cortical vision implant.** A camera sends simplified doorway outlines directly to the visual cortex for someone with damaged optic nerves. [Research](https://www.sciencedirect.com/science/article/pii/S0092867420304967)
+2. **Brain-controlled muscle stimulation.** A person with paralysis uses their own arm and hand to pour a drink at home. [Research](https://doi.org/10.1016/S0140-6736(17)30601-3)
+3. **Bionic leg with a sense of position.** Nerve feedback lets a wearer feel the artificial knee bend while descending stairs. [Research](https://www.nature.com/articles/s41467-026-69297-0)
+4. **Memory-support implant.** Precisely timed stimulation helps a person with memory impairment retain newly learned visual information. [Research](https://pubmed.ncbi.nlm.nih.gov/38390007/)
+5. **Responsive depression implant.** A personalized device detects a brain signal linked to severe symptoms and delivers stimulation at home. [Research](https://clinicaltrials.ucsf.edu/trial/NCT04004169)
+6. **Remote robotic hands.** A technician operates a distant pair of hands and feels contact pressure while fitting a fragile component. [Research](https://pubmed.ncbi.nlm.nih.gov/34016775/)
+7. **Silent two-way communicator.** A wearable decodes silently formed words and delivers the other person's reply through bone conduction. [Research](https://www.media.mit.edu/projects/alterego/press-kit/)
+8. **Digital sense of direction.** A body-worn compass continuously signals north through vibrations, giving the wearer a learned directional sense.
+9. **Extra robotic forearm.** A wearable third arm steadies an object while the user's biological hands assemble it.
+10. **Elective neural computer control.** An early adopter uses a neural implant to manipulate a three-dimensional design hands-free.
+
 ### Working backward from a human mind in a robot
 
 - **Undated endpoint.** A person experiences waking up in a humanoid body such as a future Optimus. A working digital copy alone would leave continuity of consciousness unresolved.
