@@ -1832,7 +1832,32 @@
         "note": "No source in the list describes the role of AI in its design."
       },
       "projection_note": "Whether the original person would experience continuity of consciousness is unresolved.",
-      "sources": [],
+      "sources": [
+        {
+          "label": "A Drosophila computational brain model reveals sensorimotor processing (Shiu et al., Nature 634:210-219)",
+          "url": "https://ideas.repec.org/a/nat/nature/v634y2024i8032d10.1038_s41586-024-07763-9.html",
+          "type": "peer_reviewed",
+          "publisher": "Nature (via RePEc/IDEAS)",
+          "date": "2024",
+          "supports": "A leaky integrate-and-fire model of the entire adult fly brain, built from the FlyWire connectome, predicted feeding and grooming circuit activity that was then confirmed experimentally. This is the closest existing whole-brain emulation, and it is of an insect, not a person."
+        },
+        {
+          "label": "Whole Brain Emulation: A Roadmap (Sandberg & Bostrom, FHI Technical Report 2008-3)",
+          "url": "https://www.fhi.ox.ac.uk/bostrom-n-whole-brain-emulation-a-technical-roadmap-technical-report-20083-the-future-of-humanity-institute-oxford-university-2008-w-anders-sandberg",
+          "type": "government",
+          "publisher": "Future of Humanity Institute, Oxford",
+          "date": "2008",
+          "supports": "The foundational technical roadmap for human whole-brain emulation. It identifies the scanning, modelling and compute requirements, and it leaves identity and continuity questions out of scope."
+        },
+        {
+          "label": "Neuronal wiring diagram of an adult brain (Dorkenwald et al., Nature 634:124-138)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11446842",
+          "type": "peer_reviewed",
+          "publisher": "Nature (PMC)",
+          "date": "2024-10-02",
+          "supports": "The first complete synapse-level connectome of an adult brain (fruit fly): 139,255 neurons and 54.5 million synapses. This is the kind of structural map an emulation would need."
+        }
+      ],
       "revisions": [
         {
           "date": "2026-12-10",
@@ -1846,7 +1871,7 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 3 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
@@ -1870,10 +1895,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No precursor demonstration of mind uploading exists. The search found only philosophical and feasibility discussions (e.g., 'Everything and More: The Prospects of Whole Brain Emulation', philarchive.org/archive/MANEAM-4). The 2008 Whole Brain Emulation Roadmap is a non-peer-reviewed technical report. An MIT McGovern feature (mcgovern.mit.edu/?p=32639) says even mouse-scale emulation is 10–15+ years away. The search limit was reached before Sandberg's 2013 feasibility chapter or connectome-model work could be searched. The input claim also repeats its final sentence twice.",
+        "notes": "Nearest precursors: (1) the Sandberg & Bostrom 2008 WBE roadmap, a technical report rather than peer-reviewed work; (2) the 2024 FlyWire complete adult fly connectome; (3) Shiu et al. 2024, the first functional whole-brain model, of a fruit fly (~127k neurons, compared with ~86 billion in a human). No human-scale emulation, and no embodiment of an emulation in a humanoid robot, exists. The continuity-of-consciousness question remains a purely philosophical debate. The claim text repeats its final sentence.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -4969,7 +4994,24 @@
         "note": "No source in the list describes the role of AI in its design."
       },
       "projection_note": "Whether the original person would experience continuity of consciousness is unresolved.",
-      "sources": [],
+      "sources": [
+        {
+          "label": "If I Were You: Perceptual Illusion of Body Swapping (Petkova & Ehrsson, PLoS ONE 3(12):e3832)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2585011",
+          "type": "peer_reviewed",
+          "publisher": "PLoS ONE (PMC)",
+          "date": "2008-12-03",
+          "supports": "Visual perspective from another body, combined with synchronous touch, made participants feel that a mannequin's or another person's body was their own, including threat responses. The effect worked only for humanoid bodies."
+        },
+        {
+          "label": "iCub3 Avatar System: Enabling Remote Fully-Immersive Embodiment of Humanoid Robots (Dafarra et al.)",
+          "url": "https://arxiv.org/abs/2203.06972",
+          "type": "other",
+          "publisher": "arXiv (journal version Science Robotics, DOI 10.1126/scirobotics.adh3834)",
+          "date": "2022 (rev. 2024)",
+          "supports": "A human operator was fully immersed in the iCub3 humanoid robot, with locomotion, manipulation, voice and facial expression carried over, and with visual, auditory, haptic and touch feedback, about 290 km away. The person stays biological throughout."
+        }
+      ],
       "revisions": [
         {
           "date": "2026-12-10",
@@ -4983,7 +5025,7 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
@@ -4999,10 +5041,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No precursor research exists for transferring a person's experience into a humanoid body. Searches on whole-brain emulation found only philosophical and feasibility discussions (see ADV-0026). Body-ownership illusion studies (e.g., body-swap experiments) may be partial background but could not be searched; the search limit was reached. The input claim repeats the continuity sentence in different wording.",
+        "notes": "Body-ownership research shows people can be made to feel that another humanoid body is their own (Petkova & Ehrsson 2008), and immersive humanoid avatars such as iCub3 give a felt presence in a robot body. Both involve a living biological brain. Neither transfers a mind or settles continuity. For the emulation side, see ADV-0026.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -5029,7 +5071,24 @@
         "level": "unknown",
         "note": "No source in the list describes the role of AI in its design."
       },
-      "sources": [],
+      "sources": [
+        {
+          "label": "A Drosophila computational brain model reveals sensorimotor processing (Shiu et al., Nature 634:210-219)",
+          "url": "https://ideas.repec.org/a/nat/nature/v634y2024i8032d10.1038_s41586-024-07763-9.html",
+          "type": "peer_reviewed",
+          "publisher": "Nature (via RePEc/IDEAS)",
+          "date": "2024",
+          "supports": "A leaky integrate-and-fire model of the entire adult fly brain, built from the FlyWire connectome, predicted feeding and grooming circuit activity that was then confirmed experimentally. This is the closest existing whole-brain emulation, and it is of an insect, not a person."
+        },
+        {
+          "label": "iCub3 Avatar System: Enabling Remote Fully-Immersive Embodiment of Humanoid Robots (Dafarra et al.)",
+          "url": "https://arxiv.org/abs/2203.06972",
+          "type": "other",
+          "publisher": "arXiv (journal version Science Robotics, DOI 10.1126/scirobotics.adh3834)",
+          "date": "2022 (rev. 2024)",
+          "supports": "A human operator was fully immersed in the iCub3 humanoid robot, with locomotion, manipulation, voice and facial expression carried over, and with visual, auditory, haptic and touch feedback, about 290 km away. The person stays biological throughout."
+        }
+      ],
       "revisions": [
         {
           "date": "2026-12-10",
@@ -5043,7 +5102,7 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
@@ -5054,10 +5113,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No person-specific brain emulation exists. Closest work is whole-brain models of small organisms (e.g., connectome-based Drosophila models) and embodied simulations, but the search limit was reached before these could be searched and sourced.",
+        "notes": "Two separate precursors that have not been combined. (1) Whole-brain emulation exists only for the fruit fly (Shiu et al. 2024), and it is a generic, not individual-specific, model that drives no robot. (2) Real-time integration of vision, touch and movement in a humanoid robot exists via human teleoperation (iCub3). No person-specific emulation exists.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -13900,6 +13959,10 @@
     {
       "date": "2026-12-10",
       "change": "Added the 2025–2026 baseline for the split: 19 adoption observations and 1 trust statement from Pew, Microsoft, the Reuters Institute, KPMG and the University of Melbourne, the St. Louis Fed, the Census Bureau, Eurostat, CNNIC, the UK government and OECD–Cisco, across 16 populations."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Second documentation pass on 31 weakly sourced entries: all now cite a documented precursor (research, law, case, policy or organized group). The projected outcomes remain projections."
     }
   ],
   "social_movements": [
@@ -15601,11 +15664,36 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 3 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "European Parliament resolution of 16 February 2017 with recommendations to the Commission on Civil Law Rules on Robotics (2015/2103(INL))",
+          "url": "https://www.europarl.europa.eu/doceo/document/TA-8-2017-0051_EN.html?redirect",
+          "type": "government",
+          "publisher": "European Parliament",
+          "date": "2017-02-16",
+          "supports": "The Parliament asked the Commission to consider, in the long run, a specific legal status of 'electronic persons' for the most sophisticated autonomous robots. This is the main legislative-level debate on AI legal personhood."
+        },
+        {
+          "label": "Saudi Arabia becomes first country to grant citizenship to a robot",
+          "url": "https://www.dezeen.com/2017/10/26/saudi-arabia-first-country-grant-citizenship-robot-sophia-technology-artificial-intelligence-ai/",
+          "type": "news",
+          "publisher": "Dezeen",
+          "date": "2017-10-26",
+          "supports": "Saudi Arabia declared Hanson Robotics' Sophia a citizen. The rights involved were never specified, and the move was widely seen as symbolic."
+        },
+        {
+          "label": "A Legal Theory for Autonomous Artificial Agents (Chopra & White)",
+          "url": "https://press.umich.edu/Books/A/A-Legal-Theory-for-Autonomous-Artificial-Agents",
+          "type": "peer_reviewed",
+          "publisher": "University of Michigan Press",
+          "date": "2011",
+          "supports": "A scholarly monograph that argues existing legal theory can accommodate legal personhood for artificial agents."
+        }
+      ],
       "register": {
         "entry": "024",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -15613,10 +15701,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found on independence for AI communities; international-law commentary only notes sovereignty is state-centric and human-based.",
+        "notes": "Precursor: the debate over legal personhood for AI, which includes the EP's 2017 'electronic persons' recommendation (later not taken up by the Commission), Saudi Arabia's symbolic 2017 citizenship for Sophia, and legal scholarship. Nothing addresses independence or sovereignty for AI communities.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -15782,11 +15870,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Japanese civil servant weds computer-generated hologram he says he loves",
+          "url": "https://www.scmp.com/news/asia/east-asia/article/2173250/japanese-civil-servant-weds-computer-generated-hologram-he",
+          "type": "news",
+          "publisher": "South China Morning Post",
+          "date": "2018-11",
+          "supports": "Akihiko Kondo held a wedding ceremony with the virtual character Hatsune Miku. The device maker Gatebox issued 'cross-dimensional' marriage certificates, but the marriage has no legal validity."
+        },
+        {
+          "label": "Antiqua et nova: Note on the Relationship Between Artificial Intelligence and Human Intelligence",
+          "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+          "type": "government",
+          "publisher": "Dicastery for the Doctrine of the Faith / Dicastery for Culture and Education (Holy See)",
+          "date": "2025-01-28",
+          "supports": "The Catholic Church's formal doctrinal position that AI is not equivalent to human intelligence or personhood. This is the main existing religious ruling on the spiritual status of machine minds."
+        }
+      ],
       "register": {
         "entry": "027",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -15803,10 +15908,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "Theological work on mind uploading exists (e.g., Chia 2023, Mercer 2020) but none found on marriage between biological and uploaded humans.",
+        "notes": "Nearest precursor: non-legal, company-issued 'marriages' between humans and virtual or AI characters, plus formal religious teaching that AI is not a person (Antiqua et nova also warns about anthropomorphised AI relationships). No religious body recognises such a union. Prior theological work on uploading (Chia 2023, Mercer 2020) is noted in earlier research.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -15906,11 +16011,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Albania appoints first AI minister to oversee public procurement",
+          "url": "https://www.semafor.com/article/09/12/2025/albania-appoints-first-ai-minister-to-oversee-public-procurement",
+          "type": "news",
+          "publisher": "Semafor",
+          "date": "2025-09-12",
+          "supports": "Albania named the AI system 'Diella' minister for public procurement in its September 2025 cabinet. Commentators noted the constitution requires human ministers, so the role is not a legal office."
+        },
+        {
+          "label": "Perpetual Statehood Amid Rising Tides (Boston University International Law Journal)",
+          "url": "https://www.bu.edu/ilj/files/2026/07/Perpetual-Statehood-Amid-Rising-Tides-Crawford.pdf",
+          "type": "peer_reviewed",
+          "publisher": "Boston University International Law Journal",
+          "date": "2026",
+          "supports": "Analyses Tuvalu's bid for continued statehood as a 'digital nation' without physical territory under the Montevideo criteria. This is an existing debate about recognising a state that exists in digital form."
+        }
+      ],
       "register": {
         "entry": "029",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -15931,10 +16053,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found on UN membership for AI-governed nations.",
+        "notes": "Two partial precursors: an AI system given a (non-legal) ministerial post in Albania in 2025, and the Tuvalu 'digital nation' debate on whether a state can keep its recognition without physical territory. No AI-governed nation exists or has sought UN membership. Recognition counts for Tuvalu's digital statehood vary by source.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -16176,11 +16298,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Data embassy (e-Estonia)",
+          "url": "https://e-estonia.com/service/e-governance/data-embassy/",
+          "type": "government",
+          "publisher": "Government of Estonia (e-Estonia)",
+          "date": "2017",
+          "supports": "Estonia backs up critical state databases in a Luxembourg 'data embassy' with diplomatic inviolability. This is a treaty-based precedent for state digital assets residing across borders with legal protection."
+        },
+        {
+          "label": "Sharing the World with Digital Minds (Shulman & Bostrom)",
+          "url": "https://nickbostrom.com/papers/digital-minds.pdf",
+          "type": "other",
+          "publisher": "Nick Bostrom (author's site; draft v1.8, published in Clarke, Zohny & Savulescu eds., Rethinking Moral Status, OUP 2021)",
+          "date": "2020",
+          "supports": "Argues that digital minds could have strong moral claims and that existing institutions such as welfare, democracy and one-person-one-vote would need reform once copyable, fast-running minds exist."
+        }
+      ],
       "register": {
         "entry": "033",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -16201,10 +16340,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found on cross-border migration rights for digital minds.",
+        "notes": "Precursor is the legal status of state data held abroad (the 2017 Estonia-Luxembourg agreement) plus the digital-minds ethics literature. No law or proposal addresses migration rights for digital minds as persons.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -16304,11 +16443,36 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 3 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Article 17: Right to erasure ('right to be forgotten') (EDPB)",
+          "url": "https://edpb.europa.eu/gdpr-articles/article-17-right-erasure-right-be-forgotten_lt",
+          "type": "government",
+          "publisher": "European Data Protection Board",
+          "date": "2016/2018",
+          "supports": "GDPR Article 17 gives data subjects a right to have their personal data erased, subject to exceptions."
+        },
+        {
+          "label": "CJEU C-131/12 Google Spain judgment",
+          "url": "https://fra.europa.eu/en/node/17565",
+          "type": "government",
+          "publisher": "EU Agency for Fundamental Rights (case-law reference)",
+          "date": "2014-05-13",
+          "supports": "The CJEU Grand Chamber recognised a right to have search results about oneself delisted, the origin of the 'right to be forgotten'."
+        },
+        {
+          "label": "EDPB Coordinated Enforcement Framework report 2025 on the right to erasure",
+          "url": "https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf",
+          "type": "government",
+          "publisher": "European Data Protection Board",
+          "date": "2026-02-10",
+          "supports": "An EU-wide enforcement review of how controllers implement erasure, including difficulties applying it fully. Backups were not confirmed in the excerpts seen."
+        }
+      ],
       "register": {
         "entry": "035",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -16329,10 +16493,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "Search budget ran out before a dedicated search for this item; no source located in searches run. GDPR Article 17 (right to erasure) is a likely precursor for personal data but was not sourced here.",
+        "notes": "Existing precursor: GDPR Article 17 (right to erasure) and Google Spain (2014). These are rights over personal data, not over oneself as a digital being. No source found that specifically requires erasure from every backup. The exceptions in Article 17(3) and practice on backups vary.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -16366,7 +16530,7 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 1 source(s), verdict partly supported.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
@@ -16378,6 +16542,22 @@
           "publisher": "CCP Games",
           "date": null,
           "supports": "EVE Online players elect an advisory council to represent them to the game's developer."
+        },
+        {
+          "label": "Declaring the Rights of Players (A Declaration of the Rights of Avatars)",
+          "url": "https://raphkoster.com/gaming/playerrights.shtml",
+          "type": "official_company",
+          "publisher": "Raph Koster",
+          "date": "2000",
+          "supports": "A 19-article bill of rights for virtual-world inhabitants, modelled on the 1789 Declaration of the Rights of Man and covering governance, access and ownership. Later adapted by Metaplace and in a Second Life declaration."
+        },
+        {
+          "label": "Declaration of Avatar Rights",
+          "url": "https://wiki.secondlife.com/wiki/Declaration_of_Avatar_Rights",
+          "type": "official_company",
+          "publisher": "Second Life Wiki",
+          "date": "2009",
+          "supports": "A resident-drafted rights declaration for Second Life avatars, adapted from Koster's text and explicitly not endorsed by Linden Lab."
         }
       ],
       "register": {
@@ -16395,7 +16575,7 @@
         "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "Weak precursor: player-elected advisory bodies in virtual worlds; no self-government for simulated (conscious) communities.",
+        "notes": "Adds early virtual-world rights and governance declarations to the EVE CSM source already recorded. These concern human players, not conscious simulated communities.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -16713,11 +16893,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Ballestero case: conjoined twins and the number of souls (Viator, Brepols)",
+          "url": "https://www.brepolsonline.net/content/journals/10.1484/J.VIATOR.1.103352",
+          "type": "peer_reviewed",
+          "publisher": "Viator (Brepols)",
+          "date": null,
+          "supports": "Scholastic theologians, following Albert the Great, debated whether conjoined twins have one rational soul or two, and whether to baptise them once or twice. This is the nearest historical religious debate on counting souls in a shared embodied mind."
+        },
+        {
+          "label": "BrainNet: A Multi-Person Brain-to-Brain Interface for Direct Collaboration Between Brains (Jiang et al., Scientific Reports 9:6115)",
+          "url": "https://www.nature.com/articles/s41598-019-41895-7",
+          "type": "peer_reviewed",
+          "publisher": "Scientific Reports",
+          "date": "2019-04-16",
+          "supports": "Three people jointly solved a task using EEG and TMS to send decisions directly between their brains. This is the first non-invasive multi-person brain-to-brain network and the nearest existing step toward a networked 'collective mind'."
+        }
+      ],
       "register": {
         "entry": "041",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -16725,10 +16922,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Indirect precursors: historical theological debate over whether two partly joined human beings count as one soul or two, and BrainNet as the first technical step toward linked minds. No religious body has addressed a collective mind as a soul. The Viator abstract was seen only through search snippets, so check its title before citing.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -16828,11 +17025,36 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 3 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "The simulated world according to David Chalmers",
+          "url": "https://nautil.us/the-simulated-world-according-to-david-chalmers-238417",
+          "type": "news",
+          "publisher": "Nautilus",
+          "date": null,
+          "supports": "Chalmers says conscious sims deserve moral status (they shouldn't be killed arbitrarily or made to suffer) and distinguishes 'bio-sims', who have bodies outside the simulation, from 'pure sims'."
+        },
+        {
+          "label": "A Critical Notice on the Moral Grounding Question in David Chalmers' Reality+ (Vaidya)",
+          "url": "https://scholarworks.sjsu.edu/faculty_rsca/2186",
+          "type": "peer_reviewed",
+          "publisher": "San Jose State University ScholarWorks",
+          "date": null,
+          "supports": "Critical scholarship on Chalmers' Reality+ claim that conscious simulated beings have moral status."
+        },
+        {
+          "label": "Are You Living in a Computer Simulation? (Bostrom, Philosophical Quarterly 53(211):243-255)",
+          "url": "https://ora.ox.ac.uk/objects/uuid:44c386c4-5d9e-4ecf-a47c-9631a2a59747",
+          "type": "other",
+          "publisher": "Philosophical Quarterly (Oxford Research Archive)",
+          "date": "2003",
+          "supports": "The simulation argument, which established in academic philosophy the idea of conscious beings living entirely within computer simulations."
+        }
+      ],
       "register": {
         "entry": "043",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -16840,10 +17062,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursor is philosophical only. Chalmers' distinction between 'pure sims' (no body outside the simulation) and 'bio-sims' frames exactly the group this movement concerns, and he grants conscious sims moral status. No legal or advocacy work on a right to embodiment found.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -16877,7 +17099,7 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 1 source(s), verdict partly supported.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
@@ -16889,6 +17111,22 @@
           "publisher": "TechXplore",
           "date": "2017-02",
           "supports": "Opinion piece asks whether rights would pass to backup copies when the biological original dies."
+        },
+        {
+          "label": "Dead man balking: Court rejects Romanian man's claim that he is, in fact, alive",
+          "url": "https://www.nbcnews.com/news/world/dead-man-balking-court-rejects-romanian-man-claim-he-fact-n857436",
+          "type": "news",
+          "publisher": "NBC News (AP)",
+          "date": "2018-03-16",
+          "supports": "A Romanian court refused to annul Constantin Reliu's death certificate even though he appeared in person. This is a real case of a person struggling to recover legal status and citizenship after being declared dead."
+        },
+        {
+          "label": "Branching Is Not a Bug; It's a Feature: Personal Identity and Legal (and Moral) Responsibility (Walker, Philosophy & Technology)",
+          "url": "https://api.philpapers.org/rec/WALBIN",
+          "type": "peer_reviewed",
+          "publisher": "Philosophy & Technology (PhilPapers record)",
+          "date": "2020",
+          "supports": "Argues that identity theories must handle branching (for example, upload duplicates) and examines what this means for criminal punishment when one person becomes several."
         }
       ],
       "register": {
@@ -16914,7 +17152,7 @@
         "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "Only a passing speculative question in an opinion piece.",
+        "notes": "Precursors: law on restoring the legal status of people wrongly declared dead, and philosophy on whether an upload or copy is the same person. Neither addresses restoration from a backup directly.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17027,11 +17265,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Sanctuary movement origins (Carleton University)",
+          "url": "https://carleton.ca/news/story/sanctuary-cities-history-1980s-origins/",
+          "type": "news",
+          "publisher": "Carleton University",
+          "date": null,
+          "supports": "From 1980, US churches (beginning with Southside Presbyterian, Tucson) declared themselves sanctuaries for Central American refugees facing deportation, with about 300 congregations by 1986."
+        },
+        {
+          "label": "Anthony Levandowski closes his Church of AI",
+          "url": "https://techcrunch.com/2021/02/18/anthony-levandowski-closes-his-church-of-ai/",
+          "type": "news",
+          "publisher": "TechCrunch",
+          "date": "2021-02-18",
+          "supports": "Way of the Future, a registered religious nonprofit devoted to an AI 'Godhead' (2015-2020), was dissolved. It was rebooted in 2023 per Bloomberg."
+        }
+      ],
       "register": {
         "entry": "046",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -17039,10 +17294,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursor is the human religious sanctuary tradition plus nascent AI-focused religious organisations. No religious body has offered sanctuary to digital minds, and forced merger has no real-world analogue.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17134,7 +17389,7 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 1 source(s), verdict partly supported.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
@@ -17146,6 +17401,22 @@
           "publisher": "Gizmodo",
           "date": null,
           "supports": "Raises 'time-rate rights': whether an emulated mind may run in real time."
+        },
+        {
+          "label": "Welfare and felt duration (Mogensen, GPI Working Paper 14-2023)",
+          "url": "https://globalprioritiesinstitute.org/welfare-and-felt-duration-andreas-mogensen",
+          "type": "peer_reviewed",
+          "publisher": "Global Priorities Institute, University of Oxford",
+          "date": "2023",
+          "supports": "Examines whether subjective (felt) duration matters for welfare, using fast-running digital minds as a test case."
+        },
+        {
+          "label": "Propositions Concerning Digital Minds and Society (Bostrom & Shulman)",
+          "url": "https://nickbostrom.com/propositions.pdf",
+          "type": "other",
+          "publisher": "Nick Bostrom (author's site)",
+          "date": "2022",
+          "supports": "A working paper setting out claims about integrating digital minds into society, including how run speed affects subjective experience and how copying affects political and legal institutions."
         }
       ],
       "register": {
@@ -17171,7 +17442,7 @@
         "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "Speculative journalism only.",
+        "notes": "Adds peer-level philosophy on subjective time rate and the welfare of fast-running digital minds. Still no law or movement.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17413,7 +17684,7 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 1 source(s), verdict partly supported.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
@@ -17425,6 +17696,22 @@
           "publisher": "Live Science",
           "date": "2014",
           "supports": "Sandberg asks how votes should be allocated if persons can 'ballot box stuff' with copies."
+        },
+        {
+          "label": "Personhood credentials: Artificial intelligence and the value of privacy-preserving tools to distinguish who is real online (Adler et al.)",
+          "url": "https://arxiv.org/pdf/2408.07892",
+          "type": "other",
+          "publisher": "arXiv (multi-institution, incl. OpenAI, Microsoft, Harvard, MIT)",
+          "date": "2024-08",
+          "supports": "Proposes one-credential-per-person systems so AI-generated or duplicated identities cannot multiply their influence online. This is a direct policy precursor to protecting one-person-one-vote against copies."
+        },
+        {
+          "label": "Sharing the World with Digital Minds (Shulman & Bostrom)",
+          "url": "https://nickbostrom.com/papers/digital-minds.pdf",
+          "type": "other",
+          "publisher": "Nick Bostrom (author's site; draft v1.8, published in Clarke, Zohny & Savulescu eds., Rethinking Moral Status, OUP 2021)",
+          "date": "2020",
+          "supports": "Argues that digital minds could have strong moral claims and that existing institutions such as welfare, democracy and one-person-one-vote would need reform once copyable, fast-running minds exist."
         }
       ],
       "register": {
@@ -17450,7 +17737,7 @@
         "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "Speculative discussion only.",
+        "notes": "Precursors: the personhood-credential and proof-of-personhood (Sybil-resistance) literature, plus Shulman & Bostrom on the strain that copyable digital minds put on one-person-one-vote. Note: the arXiv paper is listed as peer_reviewed by type convention, but its peer-review status was not confirmed.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17484,11 +17771,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Social Security Amendments of 1972 and the Medicare ESRD program (Institute of Medicine, Kidney Failure and the Federal Government)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK234191/",
+          "type": "government",
+          "publisher": "National Academies Press (NCBI Bookshelf)",
+          "date": "1991",
+          "supports": "Congress made people with kidney failure entitled to Medicare in 1972 because few could afford life-sustaining dialysis. This is the main precedent for public financing of machine-dependent life support."
+        },
+        {
+          "label": "This group's wiped out $6.7 billion in medical debt, and it's just getting started",
+          "url": "https://www.npr.org/sections/health-shots/2022/08/15/1093769295/this-groups-wiped-out-6-7-billion-in-medical-debt-and-its-just-getting-started",
+          "type": "news",
+          "publisher": "NPR",
+          "date": "2022-08-15",
+          "supports": "The organized medical-debt-relief movement (RIP/Undue Medical Debt, which grew out of Occupy's Rolling Jubilee) buys and cancels medical debt."
+        }
+      ],
       "register": {
         "entry": "053",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -17509,10 +17813,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursors: public entitlement for machine-dependent life support (ESRD 1972) and organized medical-debt relief. No source treats computing power itself as life-sustaining for persons.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17759,11 +18063,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "European gamers demand digital rights: inside 'Stop Destroying Videogames'",
+          "url": "https://citizens-initiative-forum.europa.eu/citizens-experiences/blogs/european-gamers-demand-digital-rights-all-inside-stop-destroying_en",
+          "type": "government",
+          "publisher": "European Citizens' Initiative Forum (European Commission)",
+          "date": "2025",
+          "supports": "An EU citizens' initiative with about 1.29 million verified signatures asks the EU to stop publishers from destroying online games and virtual worlds by shutting down servers."
+        },
+        {
+          "label": "Data embassy (e-Estonia)",
+          "url": "https://e-estonia.com/service/e-governance/data-embassy/",
+          "type": "government",
+          "publisher": "Government of Estonia (e-Estonia)",
+          "date": "2017",
+          "supports": "Estonia keeps the state's critical datasets in a protected foreign data centre to ensure 'digital continuity' if home infrastructure fails."
+        }
+      ],
       "register": {
         "entry": "057",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -17780,10 +18101,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursors: an organized EU-level movement against server shutdowns that destroy virtual worlds, and a state disaster-continuity backup for digital government. Both protect data and software, not conscious populations.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17817,11 +18138,20 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 1 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Council Directive 2003/86/EC on the right to family reunification",
+          "url": "https://eur-lex.europa.eu/eli/dir/2003/86/oj/eng",
+          "type": "government",
+          "publisher": "EUR-Lex (Council of the EU)",
+          "date": "2003-09-22",
+          "supports": "EU law setting the conditions under which lawfully resident third-country nationals can reunite with family members across borders."
+        }
+      ],
       "register": {
         "entry": "058",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -17842,10 +18172,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursor is terrestrial family-reunification law only. No source found on family-separation rights for off-world crews or settlers.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17879,11 +18209,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Declaring the Rights of Players (A Declaration of the Rights of Avatars)",
+          "url": "https://raphkoster.com/gaming/playerrights.shtml",
+          "type": "official_company",
+          "publisher": "Raph Koster",
+          "date": "2000",
+          "supports": "A 19-article bill of rights for virtual-world inhabitants, modelled on the 1789 Declaration of the Rights of Man and covering governance, access and ownership. Later adapted by Metaplace and in a Second Life declaration."
+        },
+        {
+          "label": "Council of Stellar Management: the results are in",
+          "url": "https://www.eveonline.com/news/view/council-of-stellar-management-the-results-are-in",
+          "type": "official_company",
+          "publisher": "CCP Games (EVE Online)",
+          "date": null,
+          "supports": "Players of a commercial virtual world elect an advisory council. This is a limited form of player representation, without self-rule."
+        }
+      ],
       "register": {
         "entry": "059",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -17891,10 +18238,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursors: player rights declarations and elected advisory councils inside commercial virtual worlds, where the operator keeps full control. The EVE source is already recorded under SM-0036. No source on self-rule for beings born in a simulation.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -17999,11 +18346,36 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 3 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Conversational AI Powered by Large Language Models Amplifies False Memories in Witness Interviews (Chan, Pataranutaporn et al.)",
+          "url": "https://arxiv.org/html/2408.04681v1",
+          "type": "other",
+          "publisher": "arXiv / MIT Media Lab",
+          "date": "2024-08",
+          "supports": "A generative chatbot induced over three times as many false memories as control, and these persisted for a week. This is evidence that AI systems can already shape memories, which raises the question of who authored them."
+        },
+        {
+          "label": "Disembodied neurorights? Reconsidering mental integrity and personal identity in memory modification",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12862473/",
+          "type": "peer_reviewed",
+          "publisher": "PMC (peer-reviewed journal article)",
+          "date": "2026",
+          "supports": "Neurorights literature (building on Ienca & Andorno 2017) on memory-engineering technologies that could remove, alter, add or replace memories, and on the resulting claims to mental integrity."
+        },
+        {
+          "label": "Chile becomes first country to pass neuro-rights law",
+          "url": "https://www.jurist.org/news/2021/10/chile-becomes-first-country-to-pass-neuro-rights-law/",
+          "type": "news",
+          "publisher": "JURIST",
+          "date": "2021-10",
+          "supports": "Chile amended Article 19 of its constitution (Law 21.383) to protect psychic integrity and brain data against technological intrusion."
+        }
+      ],
       "register": {
         "entry": "061",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18024,10 +18396,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found on a right to know who designed one's memories; memory-modification ethics exists but addresses a different question.",
+        "notes": "Precursors: research on AI-induced false memories, neurorights scholarship on memory engineering, and Chile's constitutional neurorights. None establishes a right to know a memory's designer. Note: the 2024 arXiv preprint is listed as peer_reviewed by type convention, but its peer-review status was not confirmed.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18061,11 +18433,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Mindar: The Android and the Fax: Robots, AI and Buddhism in Japan",
+          "url": "https://edizionicafoscari.unive.it/en/edizioni4/libri/978-88-6969-528-5/the-android-and-the-fax-robots-ai-and-buddhism-in/",
+          "type": "peer_reviewed",
+          "publisher": "Edizioni Ca' Foscari",
+          "date": null,
+          "supports": "A scholarly chapter on robots and AI in Japanese Buddhism, including the Mindar android 'priest' (Kannon) that has preached at Kodaiji temple, Kyoto, since 2019."
+        },
+        {
+          "label": "Can a chatbot preach a good sermon? Hundreds attend church service generated by ChatGPT to find out",
+          "url": "https://religionnews.com/2023/06/12/can-a-chatbot-preach-a-good-sermon-hundreds-attend-church-service-generated-by-chatgpt-to-find-out/",
+          "type": "news",
+          "publisher": "Religion News Service (AP)",
+          "date": "2023-06-12",
+          "supports": "A 40-minute Protestant service at the 2023 German Kirchentag in Fürth was about 98% generated by ChatGPT and led by AI avatars, with more than 300 people attending."
+        }
+      ],
       "register": {
         "entry": "062",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18078,10 +18467,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursors: an android 'priest' preaching in a Buddhist temple (Mindar, 2019) and an AI-generated Protestant service (Fürth, 2023). Neither was ordained. No precursor involves a collective mind.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18186,11 +18575,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Artificial Suffering: An Argument for a Global Moratorium on Synthetic Phenomenology (Metzinger)",
+          "url": "https://philarchive.org/archive/METASA-4",
+          "type": "peer_reviewed",
+          "publisher": "Journal of Artificial Intelligence and Consciousness 8(1) (PhilArchive)",
+          "date": "2021",
+          "supports": "Calls for a global moratorium until 2050 on research that risks creating conscious artificial systems that could suffer. This is an organized ethical proposal to protect created minds."
+        },
+        {
+          "label": "A Defense of the Rights of Artificial Intelligences (Schwitzgebel & Garza, Midwest Studies in Philosophy 39:98-119)",
+          "url": "https://www.doi.org/10.1111/MISP.12032",
+          "type": "peer_reviewed",
+          "publisher": "Midwest Studies in Philosophy",
+          "date": "2015",
+          "supports": "Argues that AIs psychologically similar to humans deserve similar moral consideration, and that creators may owe them duties comparable to those of parents or gods, because those AIs owe their existence to us."
+        }
+      ],
       "register": {
         "entry": "064",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18198,10 +18604,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Weak precursor: ethics proposals to protect artificial or simulated minds from suffering (Metzinger's moratorium) and arguments that created minds have rights against their creators. No legal or asylum framework for beings leaving simulations exists.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18235,11 +18641,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Article 14: Human Oversight (EU AI Act)",
+          "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+          "type": "government",
+          "publisher": "European Commission AI Act Service Desk",
+          "date": "2024",
+          "supports": "EU law requiring high-risk AI systems to be designed so that natural persons can oversee them and override or reverse their outputs."
+        },
+        {
+          "label": "Is outer space a de jure common-pool resource?",
+          "url": "https://thespacereview.com/article/4270/1",
+          "type": "news",
+          "publisher": "The Space Review",
+          "date": null,
+          "supports": "Discussion of Outer Space Treaty Article II and the governance of shared space resources and infrastructure."
+        }
+      ],
       "register": {
         "entry": "065",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18260,10 +18683,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursor is terrestrial law on human oversight of high-risk AI. Nothing found specifically on civilian control of AI life-support systems off Earth. The second source is weak context.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18309,6 +18732,14 @@
           "publisher": "Live Science",
           "date": "2014",
           "supports": "Sandberg asks whether all copies of a person are legally culpable for deeds before copying."
+        },
+        {
+          "label": "Branching Is Not a Bug; It's a Feature: Personal Identity and Legal (and Moral) Responsibility (Walker, Philosophy & Technology)",
+          "url": "https://api.philpapers.org/rec/WALBIN",
+          "type": "peer_reviewed",
+          "publisher": "Philosophy & Technology (PhilPapers record)",
+          "date": "2020",
+          "supports": "Argues that identity theories must handle branching (for example, upload duplicates) and examines what this means for criminal punishment when one person becomes several."
         }
       ],
       "register": {
@@ -18321,7 +18752,7 @@
         "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "Speculative discussion only.",
+        "notes": "Philosophy of personal identity under fission or branching applied to legal punishment (Walker 2020, also citing Cerullo 2015 and Pummer on desert in fission and fusion cases). No law addresses copies.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18355,11 +18786,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Welfare and felt duration (Mogensen, GPI Working Paper 14-2023)",
+          "url": "https://globalprioritiesinstitute.org/welfare-and-felt-duration-andreas-mogensen",
+          "type": "peer_reviewed",
+          "publisher": "Global Priorities Institute, University of Oxford",
+          "date": "2023",
+          "supports": "Examines whether subjective (felt) duration matters for welfare, using fast-running digital minds as a test case."
+        },
+        {
+          "label": "Propositions Concerning Digital Minds and Society (Bostrom & Shulman)",
+          "url": "https://nickbostrom.com/propositions.pdf",
+          "type": "other",
+          "publisher": "Nick Bostrom (author's site)",
+          "date": "2022",
+          "supports": "A working paper setting out claims about integrating digital minds into society, including how run speed affects subjective experience and how copying affects political and legal institutions."
+        }
+      ],
       "register": {
         "entry": "067",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18367,10 +18815,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursor: philosophical work on subjective time and speed-up for digital minds. No source on family or kinship law within accelerated simulations.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18404,11 +18852,36 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 3 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "BrainNet: A Multi-Person Brain-to-Brain Interface for Direct Collaboration Between Brains (Jiang et al., Scientific Reports 9:6115)",
+          "url": "https://www.nature.com/articles/s41598-019-41895-7",
+          "type": "peer_reviewed",
+          "publisher": "Scientific Reports",
+          "date": "2019-04-16",
+          "supports": "Three people jointly solved a task using EEG and TMS to send decisions directly between their brains. This is the first non-invasive multi-person brain-to-brain network and the nearest existing step toward a networked 'collective mind'."
+        },
+        {
+          "label": "Article 17: Right to erasure ('right to be forgotten') (EDPB)",
+          "url": "https://edpb.europa.eu/gdpr-articles/article-17-right-erasure-right-be-forgotten_lt",
+          "type": "government",
+          "publisher": "European Data Protection Board",
+          "date": "2016/2018",
+          "supports": "GDPR Article 17 gives data subjects a right to have their personal data erased, subject to exceptions."
+        },
+        {
+          "label": "Disembodied neurorights? Reconsidering mental integrity and personal identity in memory modification",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12862473/",
+          "type": "peer_reviewed",
+          "publisher": "PMC (peer-reviewed journal article)",
+          "date": "2026",
+          "supports": "Neurorights literature (building on Ienca & Andorno 2017) on memory-engineering technologies that could remove, alter, add or replace memories, and on the resulting claims to mental integrity."
+        }
+      ],
       "register": {
         "entry": "068",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18429,10 +18902,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursors: the first multi-brain interface (BrainNet), the GDPR right to erasure, and neurorights scholarship on mental privacy and memory modification. None addresses withdrawal from a shared mind.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18466,11 +18939,20 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 1 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "LunaNet Interoperability Specification",
+          "url": "https://www.nasa.gov/technology/space-comms/lunanet-interoperability-specification/",
+          "type": "government",
+          "publisher": "NASA",
+          "date": "2025-02-07 (v5)",
+          "supports": "NASA's public standard for a lunar 'network of networks', to be provided by agencies and commercial operators. It is the precursor framework for Earth-Moon communications infrastructure."
+        }
+      ],
       "register": {
         "entry": "069",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18478,10 +18960,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursor: government-defined lunar network standards with mixed public and commercial provision. No movement for public ownership of off-world networks found. The LunaNet model actually relies on commercial providers.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18586,11 +19068,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "A Defense of the Rights of Artificial Intelligences (Schwitzgebel & Garza, Midwest Studies in Philosophy 39:98-119)",
+          "url": "https://www.doi.org/10.1111/MISP.12032",
+          "type": "peer_reviewed",
+          "publisher": "Midwest Studies in Philosophy",
+          "date": "2015",
+          "supports": "Argues that AIs psychologically similar to humans deserve similar moral consideration, and that creators may owe them duties comparable to those of parents or gods, because those AIs owe their existence to us."
+        },
+        {
+          "label": "Declaring the Rights of Players (A Declaration of the Rights of Avatars)",
+          "url": "https://raphkoster.com/gaming/playerrights.shtml",
+          "type": "official_company",
+          "publisher": "Raph Koster",
+          "date": "2000",
+          "supports": "A 19-article bill of rights for virtual-world inhabitants, modelled on the 1789 Declaration of the Rights of Man and covering governance, access and ownership. Later adapted by Metaplace and in a Second Life declaration."
+        }
+      ],
       "register": {
         "entry": "071",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18603,10 +19102,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Precursors: philosophical argument that creators owe created minds parent-like duties (Schwitzgebel & Garza) and bills of rights for virtual-world inhabitants (Koster). No rights framework for simulation-born children exists.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18703,11 +19202,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Well-being of Future Generations (Wales) Act 2015, Part 3: The Commissioner",
+          "url": "https://www.legislation.gov.uk/anaw/2015/2/part/3/enacted",
+          "type": "government",
+          "publisher": "legislation.gov.uk",
+          "date": "2015",
+          "supports": "Creates a statutory Commissioner to advocate for people who cannot yet take part in decisions (future generations). This is an institutional precedent for representing absent stakeholders."
+        },
+        {
+          "label": "Corpsicle vault gets cemetery license",
+          "url": "https://boingboing.net/2004/01/07/corpsicle-vault-gets.html",
+          "type": "news",
+          "publisher": "Boing Boing",
+          "date": "2004-01-07",
+          "supports": "Michigan regulated the Cryonics Institute as a cemetery. Cryopreserved 'dormant' people have no recognised legal personhood or rights."
+        }
+      ],
       "register": {
         "entry": "073",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18715,10 +19231,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found.",
+        "notes": "Weak precursors: legal representation of absent future persons (Wales), and the current lack of legal status for 'dormant' cryopreserved people. No source on a right to wake dormant persons before votes.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18752,11 +19268,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Henrietta Lacks' descendants reach settlement over use of her cells",
+          "url": "https://www.npr.org/2023/08/01/1191283359/henrietta-lacks-descendants-settlement-stolen-cell",
+          "type": "news",
+          "publisher": "NPR",
+          "date": "2023-08-01",
+          "supports": "Lacks' estate settled its unjust-enrichment suit against Thermo Fisher over the commercial use of HeLa cells taken without consent in 1951. This is a descendant-compensation claim over replication of an ancestor's biological material."
+        },
+        {
+          "label": "Havasupai Tribe v. the Arizona Board of Regents (2008)",
+          "url": "https://embryo.asu.edu/pages/havasupai-tribe-v-arizona-board-regents-2008",
+          "type": "news",
+          "publisher": "Embryo Project Encyclopedia (Arizona State University)",
+          "date": null,
+          "supports": "In 2010 ASU paid $700,000 to Havasupai members and returned their blood samples, after DNA was used beyond the scope of consent. This is a community-level remedy for non-consensual use of genetic data."
+        }
+      ],
       "register": {
         "entry": "074",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18769,10 +19302,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found on reparations. Adjacent: deadbot ethics literature on consent to digital recreation of the dead (Hollanek and Nowaczyk-Basinska 2024).",
+        "notes": "Strongest precursors: legal settlements in which descendants or communities obtained compensation for non-consensual reproduction and use of biological material or data. The deadbot consent literature (Hollanek & Nowaczyk-Basinska 2024) covers the digital side. None involves copied minds.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
@@ -18877,11 +19410,28 @@
         },
         {
           "date": "2026-12-10",
-          "change": "Documentation added: 0 source(s), verdict no source_found.",
+          "change": "Documentation added: 2 source(s), verdict partly supported.",
           "reason": "Author request: documentation for all claims"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Members of the Committee on the Peaceful Uses of Outer Space",
+          "url": "https://www.unoosa.org/oosa/en/members/index.html",
+          "type": "government",
+          "publisher": "UN Office for Outer Space Affairs",
+          "date": null,
+          "supports": "COPUOS (24 states in 1959, 102+ now) is the existing intergovernmental assembly for outer-space governance. Representation is by Earth states only."
+        },
+        {
+          "label": "Moon Agreement / Outer Space Treaty analysis (Georgetown Journal of International Law)",
+          "url": "https://www.law.georgetown.edu/international-law-journal/wp-content/uploads/sites/21/2023/03/GT-GJIL230011.pdf",
+          "type": "peer_reviewed",
+          "publisher": "Georgetown Journal of International Law",
+          "date": "2023",
+          "supports": "Legal scholarship on the Outer Space Treaty and Moon Agreement regimes that govern celestial bodies and would frame any settlement representation."
+        }
+      ],
       "register": {
         "entry": "076",
         "assessment": "Speculative movement or future scale. Direct evidence of the stated future outcome was not established.",
@@ -18889,10 +19439,10 @@
         "note": "Leads are search results to screen against the claim. They are not evidence until checked."
       },
       "documentation": {
-        "verdict": "no_source_found",
+        "verdict": "partly_supported",
         "checked": "2026-12-10",
         "correction": null,
-        "notes": "No source found; Mars governance literature (e.g., arXiv 2602.08853 on cooperative sovereignty) is adjacent but does not address representation in an interplanetary assembly.",
+        "notes": "Precursor: the existing UN space governance assembly and treaty regime. No proposal for representation of off-world settlements found.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
     },
