@@ -22,3 +22,14 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* Project controls are only loaded for the four AI Divide pages. */
+(function () {
+  var base = '/theory/species-split-2127/';
+  var routes = ['', 'timeline/', 'research/', 'book/'];
+  var route = location.pathname.slice(base.length).replace(/index\.html$/, '');
+  if (!location.pathname.startsWith(base) || routes.indexOf(route) < 0) return;
+  var script = document.createElement('script');
+  script.src = base + 'project-tools.js';
+  document.head.appendChild(script);
+})();
