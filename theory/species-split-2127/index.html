@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A Split in the Species by 2127</title>
+<style>body{max-width:52rem;margin:auto;padding:2rem 1.2rem 5rem;background:#faf9f4;color:#172c35;font:1.1rem/1.55 Georgia,serif}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08}h2{margin-top:2rem}a{color:#005d73}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}.groups section,article{border:1px solid #bac9c7;padding:1rem;background:white}article{margin-bottom:1rem}h3{margin:.2rem 0}blockquote{margin:1rem 0;padding-left:1rem;border-left:3px solid #69978c}</style></head>
+<body><main><a href="/">Home</a><p>Theory · Longitudinal study · 2027–2127</p><h1>A Split in the Species by 2127</h1>
+<p>Could sustained differences in AI adoption lead to a lasting divide between human populations by 2127? The study will track social and technological differences over time. A biological species split is a separate hypothesis requiring evidence of heritable divergence and reproductive isolation.</p>
+<div class="groups"><section><h3>AI adopters</h3><p>Track documented use by individuals and groups, and the share using AI worldwide.</p></section><section><h3>AI non-adopters</h3><p>Track documented non-use at the same scales. Record barriers to access and voluntary non-use separately.</p></section></div>
+<h2>How the hypothesis will be assessed</h2><p>Compare changes over time among comparable populations. Record each source’s definition of adoption, survey dates, denominator and uncertainty. Allow people to change groups and leave unknown status unclassified. Track whether gaps widen, narrow or persist after accounting for differences such as age, income and access.</p>
+<p><strong>Current assessment:</strong> No probability estimate. The two baseline records below document predictions made before the study period. Neither measures divergence between people. Review the forecasts against subsequent production and deployment figures as those become available.</p>
+<h2>2026 baseline evidence</h2><div id="records"></div><p><a href="evidence.json">Open the evidence database (JSON)</a></p></main>
+<script>
+async function showRecords() {
+ const container = document.getElementById('records');
+ try {
+  const response = await fetch('evidence.json');
+  if (!response.ok) throw Error();
+  for (const record of await response.json()) {
+   const article = document.createElement('article');
+   for (const [tag, value] of [['h3', record.source], ['p', record.date + ' · ' + record.speaker + ' · ' + record.status], ['blockquote', '“' + record.quote + '”'], ['p', record.forecast]]) {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    article.append(element);
+   }
+   const link = document.createElement('a');
+   link.href = record.url;
+   link.textContent = 'Read the transcript';
+   article.append(link);
+   container.append(article);
+  }
+ } catch { container.textContent = 'The records could not be displayed. Use the database link below.'; }
+}
+showRecords();
+</script></body></html>
