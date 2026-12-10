@@ -78,3 +78,15 @@ a.h{font-family:var(--lb);font-size:.85em;font-weight:800;text-decoration:none;b
 .chart .lbl.ad{fill:var(--sky)}.chart .lbl.non{fill:var(--lt)}
 .chart figcaption{font-family:var(--lb);font-size:13px;color:var(--lt);margin-top:8px}
 .foot{margin-top:64px;border-top:1px solid var(--line);padding-top:18px;font-size:15px}
+
+.src{font-family:var(--lb);font-size:14px;color:var(--lt)}
+.mcheck{margin:22px 0 0;border:1px dashed rgba(143,184,232,.5);border-radius:14px;padding:14px 16px;background:rgba(143,184,232,.05)}
+.mlabel{font-family:var(--lb);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin:0 0 8px}
+.mcheck table{width:100%;border-collapse:collapse;font:14px/1.4 var(--lb)}
+.mcheck th,.mcheck td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mcheck thead th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lt)}
+.mcheck td{font-variant-numeric:tabular-nums}
+@media (max-width:760px){.mcheck thead{display:none}.mcheck tr,.mcheck th,.mcheck td{display:block}.mcheck tr{padding:6px 0;border-bottom:1px solid var(--line)}.mcheck th,.mcheck td{border:0;padding:2px 4px}.mcheck td::before{content:attr(data-label) ": ";color:var(--lt)}}
+.formula{font:600 1.15rem var(--lb);color:var(--yel);background:rgba(243,233,210,.06);display:inline-block;padding:8px 14px;border-radius:10px}
+.yt.params,.yt.corr{font-size:15px}
+.chart .hd{fill:var(--ink);font-weight:600}
