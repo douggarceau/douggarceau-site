@@ -142,3 +142,13 @@ Projected milestones. Decades estimate wider use; timing remains uncertain.
 - **Open date.** Two people exchange a sensation directly through linked neural interfaces.
 - **Open date.** A person controls a remote robotic body and feels touch through it during everyday activities.
 - **Open date — speculative.** A human mind is uploaded to a computer; the resulting digital mind then operates from inside a humanoid robot such as a future Tesla Optimus. Whether the original person would experience continuity of consciousness is unresolved.
+
+### Working backward from a human mind in a robot
+
+- **Undated endpoint.** A person experiences waking up in a humanoid body such as a future Optimus. A working digital copy alone would leave continuity of consciousness unresolved.
+- **Undated engineering milestone.** A person-specific emulation controls a robot, integrating its vision, touch and movement in real time.
+- **Around 2125.** Human whole-brain emulation.
+- **Around 2065.** Mouse whole-brain emulation.
+- **Around 2045.** Roundworm (*C. elegans*) whole-brain emulation.
+
+The three dates are median respondents’ 50% probability estimates in a [2025 neuroscience survey](https://doi.org/10.1371/journal.pone.0326920). For human emulation, the median 10% and 90% estimates were 2075 and 2200. The survey did not date robot embodiment or consciousness transfer.
