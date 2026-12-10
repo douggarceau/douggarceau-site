@@ -1,12 +1,15 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "study": {
     "id": "species-split-2127",
     "title": "A Split in the Species by 2127",
     "url": "https://douggarceau.com/theory/species-split-2127/",
     "author": "Doug Garceau",
     "baseline_year": 2026,
-    "study_window": { "start": 2027, "end": 2127 },
+    "study_window": {
+      "start": 2027,
+      "end": 2127
+    },
     "last_updated": "2026-12-10",
     "current_assessment": "No probability estimate. The likelihood of each outcome remains undetermined. The two baseline records are attributed forecasts made before the study window. Neither measures divergence between people."
   },
@@ -16,10 +19,11 @@
       "hypotheses": "H-<n>",
       "advancements": "ADV-<4 digits>",
       "subjects": "S-<4 digits>",
-      "records": "<prefix>-<year of record date>-<3 digits>. Prefixes: F attributed forecast, O adoption observation, T trust statement, D deployment or production figure, R forecast outcome"
+      "records": "<prefix>-<year of record date>-<3 digits>. Prefixes: F attributed forecast, O adoption observation, T trust statement, D deployment or production figure, R forecast outcome",
+      "social_movements": "SM-<4 digits>"
     },
     "hypotheses": "Study hypotheses. Fields: id, record_type \"study_hypothesis\", title, statement, outcome_class, criteria[], evidence_needed[], possible_findings[], status, likelihood (null means undetermined), likelihood_note.",
-    "advancements": "Any AI product or capability whose adoption the study tracks, including categories nobody anticipated in 2027. Fields: id, name, category (free text), what_it_does, availability[] {date, places, who_could_access, conditions, source}, ai_design_role {level: unknown | none | assisted | primary, note, source}. Use level \"unknown\" when the source gives no basis to determine AI involvement. Fields also include sources[] and revisions[].",
+    "advancements": "Any AI product or capability whose adoption the study tracks, including categories nobody anticipated in 2027. Fields: id, name, category (free text), what_it_does, availability[] {date, places, who_could_access, conditions, source}, ai_design_role {level: unknown | none | assisted | primary, note, source}. Use level \"unknown\" when the source gives no basis to determine AI involvement. Fields also include sources[] and revisions[]. Optional fields for items that are not yet available: development_status (demonstrated | projected | speculative | available), projected_period {label, start, end} (years, null when the list gives no date), demonstration {date}, attribution (who made the projection), projection_note, origin {list, section, url} for items imported from the author’s lists. Optional fields for items that are not yet available: development_status (demonstrated | projected | speculative | available), projected_period {label, start, end} (years, null when the list gives no date), demonstration {date}, attribution (who made the projection), projection_note, origin {list, section, url} for items imported from the author’s lists.",
     "subjects": "Units of observation followed over time so later decisions can be compared with earlier ones. Fields: id, scale (individual | group | planetary), description, consent_basis (public | consented | anonymized; required for individuals), population_coverage, geography.",
     "records": {
       "attributed_forecast": "A dated prediction by a named person. Fields: speaker, speaker_role, event, quote (verbatim), forecast (plain summary), scope, geography, forecast_window {start, end, basis}, outcome_to_check, threshold, threshold_note, advancement_ids[], status (open | resolved | withdrawn), outcome_record_ids[], related_record_ids[].",
@@ -53,9 +57,22 @@
         "undecided": "Has not settled on an approach",
         "unknown": "Not determinable from the source"
       },
-      "verdict": ["met", "partly_met", "not_met", "indeterminate", "pending"],
-      "box_rules": "AI adopters box: subjects whose latest decision on any advancement is adopted, group or planetary adopted shares, and trust statements with stance follow_trusted_ai (shown as stated willingness, not use). AI non-adopters box: latest decisions of declined, postponed, no_access or discontinued, and the matching shares. A subject can appear in both boxes. Unknown status is shown, never assigned to a box."
-    }
+      "verdict": [
+        "met",
+        "partly_met",
+        "not_met",
+        "indeterminate",
+        "pending"
+      ],
+      "box_rules": "AI adopters box: subjects whose latest decision on any advancement is adopted, group or planetary adopted shares, and trust statements with stance follow_trusted_ai (shown as stated willingness, not use). AI non-adopters box: latest decisions of declined, postponed, no_access or discontinued, and the matching shares. A subject can appear in both boxes. Unknown status is shown, never assigned to a box.",
+      "development_status": {
+        "demonstrated": "Shown in research or trials; not generally available",
+        "projected": "Forecast with a stated period or as an open date",
+        "speculative": "Speculative application; the list marks the dates as possible, not expected",
+        "available": "Available to at least some people outside research; record details under availability"
+      }
+    },
+    "social_movements": "Movements the author projects could gain wider support. Fields: id, record_type \"projected_movement\", movement, period {label, start, end}, status (projected | emerging | documented), attribution, origin {list, section, url}, observed[] (ids of records that later document the movement), revisions[]. These are projections, not evidence."
   },
   "hypotheses": [
     {
@@ -69,8 +86,16 @@
         "Gaps that persist after accounting for age, income, location and access",
         "Movement between groups recorded rather than hidden"
       ],
-      "evidence_needed": ["adoption_observation", "trust_statement"],
-      "possible_findings": ["widening gap", "stable difference", "convergence", "insufficient evidence"],
+      "evidence_needed": [
+        "adoption_observation",
+        "trust_statement"
+      ],
+      "possible_findings": [
+        "widening gap",
+        "stable difference",
+        "convergence",
+        "insufficient evidence"
+      ],
       "status": "Untested",
       "likelihood": null,
       "likelihood_note": "Undetermined. No adoption observations recorded yet."
@@ -86,8 +111,16 @@
         "Documented prevalence among identifiable populations over time",
         "Differences that remain if a person later stops using AI products"
       ],
-      "evidence_needed": ["advancement", "adoption_observation"],
-      "possible_findings": ["widening gap", "stable difference", "convergence", "insufficient evidence"],
+      "evidence_needed": [
+        "advancement",
+        "adoption_observation"
+      ],
+      "possible_findings": [
+        "widening gap",
+        "stable difference",
+        "convergence",
+        "insufficient evidence"
+      ],
       "status": "Untested",
       "likelihood": null,
       "likelihood_note": "Undetermined. No augmentation advancement recorded yet."
@@ -103,8 +136,16 @@
         "Reproductive isolation: the populations do not, or cannot, produce fertile offspring together, whether by biological incompatibility or by sustained barriers to mating",
         "Both conditions documented by genetic and demographic evidence, not inferred from technology use alone"
       ],
-      "evidence_needed": ["genetic studies", "demographic studies of partnering and reproduction"],
-      "possible_findings": ["criteria met", "partial divergence", "no divergence", "insufficient evidence"],
+      "evidence_needed": [
+        "genetic studies",
+        "demographic studies of partnering and reproduction"
+      ],
+      "possible_findings": [
+        "criteria met",
+        "partial divergence",
+        "no divergence",
+        "insufficient evidence"
+      ],
       "status": "Untested",
       "likelihood": null,
       "likelihood_note": "Undetermined. A century spans roughly three to four human generations. The study records evidence against both criteria without estimating likelihood."
@@ -120,8 +161,15 @@
         "A later adoption observation for the same subject",
         "Access status available_with_choice at the time of the decision"
       ],
-      "evidence_needed": ["trust_statement", "adoption_observation"],
-      "possible_findings": ["stated trust predicts adoption", "no predictive difference", "insufficient evidence"],
+      "evidence_needed": [
+        "trust_statement",
+        "adoption_observation"
+      ],
+      "possible_findings": [
+        "stated trust predicts adoption",
+        "no predictive difference",
+        "insufficient evidence"
+      ],
       "status": "Untested",
       "likelihood": null,
       "likelihood_note": "Undetermined. No trust statements recorded yet."
@@ -148,7 +196,2415 @@
         }
       ],
       "revisions": [
-        { "date": "2026-12-10", "change": "Record created.", "reason": "Referenced by forecast F-2026-001." }
+        {
+          "date": "2026-12-10",
+          "change": "Record created.",
+          "reason": "Referenced by forecast F-2026-001."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0002",
+      "name": "AlterEgo silent-speech wearable",
+      "category": "Human–machine integration",
+      "what_it_does": "MIT demonstrated AlterEgo, a wearable that recognizes deliberately articulated silent words from electrical muscle signals at the skin of the lower face and neck.",
+      "development_status": "demonstrated",
+      "projected_period": {
+        "label": "2018",
+        "start": 2018,
+        "end": 2018
+      },
+      "attribution": "Documented demonstration, listed in Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2010s — demonstrated",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "demonstration": {
+        "date": "2018"
+      },
+      "sources": [
+        {
+          "label": "MIT research paper",
+          "url": "https://www.media.mit.edu/publications/alterego-IUI/",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0003",
+      "name": "Brain organoid connected to electrodes",
+      "category": "Human–machine integration",
+      "what_it_does": "Researchers connected a lab-grown brain organoid to electrodes for computing experiments.",
+      "development_status": "demonstrated",
+      "projected_period": {
+        "label": "2023",
+        "start": 2023,
+        "end": 2023
+      },
+      "attribution": "Documented demonstration, listed in Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2020s — demonstrated",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "demonstration": {
+        "date": "2023"
+      },
+      "sources": [
+        {
+          "label": "Nature Electronics",
+          "url": "https://www.nature.com/articles/s41928-023-01069-w",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0004",
+      "name": "Brain-to-speech implant for ALS",
+      "category": "Human–machine integration",
+      "what_it_does": "Implanted brain sensors let a participant with ALS convert attempted speech into computer-spoken words.",
+      "development_status": "demonstrated",
+      "projected_period": {
+        "label": "2024",
+        "start": 2024,
+        "end": 2024
+      },
+      "attribution": "Documented demonstration, listed in Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2020s — demonstrated",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "demonstration": {
+        "date": "2024"
+      },
+      "sources": [
+        {
+          "label": "UC Davis",
+          "url": "https://www.ucdavis.edu/news/brain-computer-interface-allows-man-als-speak",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0005",
+      "name": "Retinal chip with glasses (PRIMA trial)",
+      "category": "Human–machine integration",
+      "what_it_does": "A retinal chip paired with glasses helped 27 of 32 trial participants with advanced macular degeneration regain the ability to read after one year.",
+      "development_status": "demonstrated",
+      "projected_period": {
+        "label": "2025",
+        "start": 2025,
+        "end": 2025
+      },
+      "attribution": "Documented demonstration, listed in Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2020s — demonstrated",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "demonstration": {
+        "date": "2025"
+      },
+      "sources": [
+        {
+          "label": "Stanford Medicine",
+          "url": "https://med.stanford.edu/ophthalmology/news-media/news-archive/2025news/PRIMA2025.html",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0006",
+      "name": "Silent-speech wearable",
+      "category": "Human–machine integration",
+      "what_it_does": "A person silently articulates a short text message; skin sensors capture speech-muscle signals and a phone displays the words for confirmation.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Around 2030",
+        "start": 2030,
+        "end": 2030
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Around 2030 — projected early uses",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0007",
+      "name": "Brain-to-speech implant",
+      "category": "Human–machine integration",
+      "what_it_does": "A person with severe paralysis uses an implant and a speech synthesizer to hold conversations at home.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Around 2030",
+        "start": 2030,
+        "end": 2030
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Around 2030 — projected early uses",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0008",
+      "name": "Retinal implant with camera glasses",
+      "category": "Human–machine integration",
+      "what_it_does": "A patient with advanced central vision loss uses an implanted chip and adjustable magnification to read labels at home.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Around 2030",
+        "start": 2030,
+        "end": 2030
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Around 2030 — projected early uses",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0009",
+      "name": "Prosthetic hand with temperature feedback",
+      "category": "Human–machine integration",
+      "what_it_does": "Feel whether a cup is warm or cool through a prosthetic finger.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.sciencedirect.com/science/article/pii/S266663402300404X",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0010",
+      "name": "Muscle-controlled bionic ankle",
+      "category": "Human–machine integration",
+      "what_it_does": "Flex a powered ankle using signals from remaining leg muscles.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www-prod.media.mit.edu/projects/agonist-antagonist-myoneural-interface-ami/overview/",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0011",
+      "name": "Robotic arm with touch feedback",
+      "category": "Human–machine integration",
+      "what_it_does": "Feel when a remotely controlled gripper makes contact through brain stimulation.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34016775/",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0012",
+      "name": "Wearable extra thumb",
+      "category": "Human–machine integration",
+      "what_it_does": "Steady a part and manipulate it with the same hand using a toe-controlled robotic thumb.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.cam.ac.uk/stories/third-thumb",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0013",
+      "name": "Handwriting-to-text implant",
+      "category": "Human–machine integration",
+      "what_it_does": "Write a message by attempting pen strokes with a paralyzed hand.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://doi.org/10.1038/s41586-021-03506-2",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0014",
+      "name": "Brain–spine walking bridge",
+      "category": "Human–machine integration",
+      "what_it_does": "Practice stepping in specialist rehabilitation using brain signals to trigger spinal stimulation.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.nature.com/articles/s41586-023-06094-5",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0015",
+      "name": "Adaptive Parkinson’s implant",
+      "category": "Human–machine integration",
+      "what_it_does": "Adjust stimulation automatically as movement-related brain signals change.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/P960009S478B.pdf",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0016",
+      "name": "Responsive epilepsy implant",
+      "category": "Human–machine integration",
+      "what_it_does": "Detect seizure-related electrical activity and deliver a targeted pulse.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11103217/",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0017",
+      "name": "Inner-ear balance implant",
+      "category": "Human–machine integration",
+      "what_it_does": "Use head-motion sensors and electrical stimulation to help steady balance after severe vestibular loss.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.hopkinsmedicine.org/clinical-trials/results/irb00346924",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0018",
+      "name": "Brain-controlled computer pointer",
+      "category": "Human–machine integration",
+      "what_it_does": "Move a cursor and select household controls by attempting hand movements.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten additional 2030s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.wipo.int/en/web/ip-advantage/w/stories/braingate-brain-computer-interface",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0019",
+      "name": "Everyday speech implants for paralysis",
+      "category": "Human–machine integration",
+      "what_it_does": "People with paralysis use speech implants for everyday conversations at home.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0020",
+      "name": "Fingertip pressure through a direct nerve connection",
+      "category": "Human–machine integration",
+      "what_it_does": "More prosthetic hand users feel fingertip pressure through a direct nerve connection.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0021",
+      "name": "Retinal implants at more specialist clinics",
+      "category": "Human–machine integration",
+      "what_it_does": "Retinal implants could become available at more specialist clinics for eligible patients with central vision loss.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0022",
+      "name": "Daily-use brain–spine links",
+      "category": "Human–machine integration",
+      "what_it_does": "People with spinal injuries use implanted brain–spine links for daily movement outside the clinic.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0023",
+      "name": "Elective neural implants for hands-free computing",
+      "category": "Human–machine integration",
+      "what_it_does": "Some people choose neural implants to operate computers hands-free without a medical need.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0024",
+      "name": "Direct sensation exchange between people",
+      "category": "Human–machine integration",
+      "what_it_does": "Two people exchange a sensation directly through linked neural interfaces.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Open date",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0025",
+      "name": "Remote robotic body with touch",
+      "category": "Human–machine integration",
+      "what_it_does": "A person controls a remote robotic body and feels touch through it during everyday activities.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Open date",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0026",
+      "name": "Mind upload into a humanoid robot",
+      "category": "Human–machine integration",
+      "what_it_does": "A human mind is uploaded to a computer; the resulting digital mind then operates from inside a humanoid robot such as a future Tesla Optimus. Whether the original person would experience continuity of consciousness is unresolved.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "Open date — speculative",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · 2030s onward — projections",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "projection_note": "Whether the original person would experience continuity of consciousness is unresolved.",
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0027",
+      "name": "Cortical vision implant",
+      "category": "Human–machine integration",
+      "what_it_does": "A camera sends simplified doorway outlines directly to the visual cortex for someone with damaged optic nerves.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0092867420304967",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0028",
+      "name": "Brain-controlled muscle stimulation",
+      "category": "Human–machine integration",
+      "what_it_does": "A person with paralysis uses their own arm and hand to pour a drink at home.30601-3)",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://doi.org/10.1016/S0140-6736(17",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0029",
+      "name": "Bionic leg with a sense of position",
+      "category": "Human–machine integration",
+      "what_it_does": "Nerve feedback lets a wearer feel the artificial knee bend while descending stairs.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.nature.com/articles/s41467-026-69297-0",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0030",
+      "name": "Memory-support implant",
+      "category": "Human–machine integration",
+      "what_it_does": "Precisely timed stimulation helps a person with memory impairment retain newly learned visual information.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38390007/",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0031",
+      "name": "Responsive depression implant",
+      "category": "Human–machine integration",
+      "what_it_does": "A personalized device detects a brain signal linked to severe symptoms and delivers stimulation at home.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://clinicaltrials.ucsf.edu/trial/NCT04004169",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0032",
+      "name": "Remote robotic hands",
+      "category": "Human–machine integration",
+      "what_it_does": "A technician operates a distant pair of hands and feels contact pressure while fitting a fragile component.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34016775/",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0033",
+      "name": "Silent two-way communicator",
+      "category": "Human–machine integration",
+      "what_it_does": "A wearable decodes silently formed words and delivers the other person's reply through bone conduction.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [
+        {
+          "label": "Precursor research",
+          "url": "https://www.media.mit.edu/projects/alterego/press-kit/",
+          "type": "research"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0034",
+      "name": "Digital sense of direction",
+      "category": "Human–machine integration",
+      "what_it_does": "A body-worn compass continuously signals north through vibrations, giving the wearer a learned directional sense.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0035",
+      "name": "Extra robotic forearm",
+      "category": "Human–machine integration",
+      "what_it_does": "A wearable third arm steadies an object while the user's biological hands assemble it.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0036",
+      "name": "Elective neural computer control",
+      "category": "Human–machine integration",
+      "what_it_does": "An early adopter uses a neural implant to manipulate a three-dimensional design hands-free.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2040s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0037",
+      "name": "Home-piloted humanoid robot",
+      "category": "Human–machine integration",
+      "what_it_does": "A person pilots a full humanoid robot from home, seeing through its cameras and feeling contact at its feet.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0038",
+      "name": "Stumble-catching exoskeleton",
+      "category": "Human–machine integration",
+      "what_it_does": "A powered exoskeleton reads the wearer’s intended movement and automatically catches a stumble.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0039",
+      "name": "Coordinated paired bionic hands",
+      "category": "Human–machine integration",
+      "what_it_does": "Paired bionic hands coordinate grip so one can steady a jar while the other twists the lid.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0040",
+      "name": "Infrared-to-touch sensory glove",
+      "category": "Human–machine integration",
+      "what_it_does": "A sensory glove translates infrared readings into touch, letting a technician feel where a circuit board is overheating.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0041",
+      "name": "Gaze-directed hearing implant",
+      "category": "Human–machine integration",
+      "what_it_does": "A hearing implant lets its wearer select a voice by looking at the speaker in a crowded room.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0042",
+      "name": "Bladder-control implant",
+      "category": "Human–machine integration",
+      "what_it_does": "A bladder implant detects fullness and lets someone with spinal cord injury initiate emptying on command.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0043",
+      "name": "Adaptive breathing implant",
+      "category": "Human–machine integration",
+      "what_it_does": "A breathing implant adjusts diaphragm stimulation as its wearer moves from rest to exercise.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0044",
+      "name": "Silent gesture computer control with nerve feedback",
+      "category": "Human–machine integration",
+      "what_it_does": "A person silently controls a computer by attempting a hand gesture and feels its confirmation through the same nerve interface.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0045",
+      "name": "Personalized motor-circuit model for implant programming",
+      "category": "Human–machine integration",
+      "what_it_does": "A personalized computer model of a patient’s motor circuits helps clinicians test stimulation settings before programming an implant.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0046",
+      "name": "Touch-pattern exchange through paired interfaces",
+      "category": "Human–machine integration",
+      "what_it_does": "Two volunteers exchange a deliberately chosen touch pattern through paired neural interfaces.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2050s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0047",
+      "name": "Robot body switching",
+      "category": "Human–machine integration",
+      "what_it_does": "One neural interface lets a person switch between a humanoid and a four-legged inspection robot.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0048",
+      "name": "Artificial balance sense",
+      "category": "Human–machine integration",
+      "what_it_does": "A pilot feels a remote robot tilt before seeing it tip.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0049",
+      "name": "Robotic skin for a burn survivor",
+      "category": "Human–machine integration",
+      "what_it_does": "A sensor patch routes pressure signals around damaged nerves so the wearer can locate a touch.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0050",
+      "name": "Neural magnification",
+      "category": "Human–machine integration",
+      "what_it_does": "A low-vision user deliberately zooms a cortical camera implant to read a distant sign.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0051",
+      "name": "Tremor-canceling hand implant",
+      "category": "Human–machine integration",
+      "what_it_does": "Timed muscle stimulation steadies a spoon while preserving the intended reach.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0052",
+      "name": "Artificial swallowing control",
+      "category": "Human–machine integration",
+      "what_it_does": "An implant coordinates throat muscles on demand for someone with impaired swallowing.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0053",
+      "name": "Sensory replay",
+      "category": "Human–machine integration",
+      "what_it_does": "A prosthesis records the pressure sequence of a skilled grip and plays it back as a tactile lesson.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0054",
+      "name": "Neural music performance",
+      "category": "Human–machine integration",
+      "what_it_does": "A musician independently controls an electronic instrument’s pitch and volume through attempted movements.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0055",
+      "name": "Spoken-word retrieval aid",
+      "category": "Human–machine integration",
+      "what_it_does": "A neural interface offers candidate names when a user deliberately tries to recall a familiar person.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0056",
+      "name": "Personalized sensory-circuit emulation",
+      "category": "Human–machine integration",
+      "what_it_does": "A digital model predicts which stimulation patterns an individual will perceive as distinct touches.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2060s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0057",
+      "name": "Four-handed control",
+      "category": "Human–machine integration",
+      "what_it_does": "A technician uses two biological hands and two robotic hands to tension, align, and fasten a part.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0058",
+      "name": "Artificial joint sense",
+      "category": "Human–machine integration",
+      "what_it_does": "A remote operator can tell where every limb of a humanoid robot is with its cameras off.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0059",
+      "name": "Shared robotic embodiment",
+      "category": "Human–machine integration",
+      "what_it_does": "Two people inhabit one robotic workspace, with one controlling locomotion while the other performs delicate hand movements.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0060",
+      "name": "Microscopic touch",
+      "category": "Human–machine integration",
+      "what_it_does": "A surgeon feels resistance from a microscopic robotic probe as a scaled-up sensation in a fingertip.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0061",
+      "name": "Ultrasonic spatial sense",
+      "category": "Human–machine integration",
+      "what_it_does": "A wearable converts echoes into a felt map of nearby obstacles for walking in darkness.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0062",
+      "name": "Artificial speech-circuit bridge",
+      "category": "Human–machine integration",
+      "what_it_does": "An implant routes intended speech around an injured neural pathway to coordinate a person’s own tongue and jaw.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0063",
+      "name": "On-demand scent cues",
+      "category": "Human–machine integration",
+      "what_it_does": "An artificial nose converts otherwise imperceptible airborne chemicals into recognizable sensory cues.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0064",
+      "name": "Interchangeable prosthetic limbs",
+      "category": "Human–machine integration",
+      "what_it_does": "A wearer carries learned movements and touch settings from one replacement limb to the next.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0065",
+      "name": "Voluntary visual sharing",
+      "category": "Human–machine integration",
+      "what_it_does": "A person selects an outline from their camera implant and sends it to another user’s visual prosthesis.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0066",
+      "name": "Personal motor-circuit emulation",
+      "category": "Human–machine integration",
+      "what_it_does": "A digital model of one person’s learned grip adjusts a robotic hand as an object slips, without waiting for a conscious command.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Ten 2070s implementations",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0067",
+      "name": "Waking up in a humanoid body",
+      "category": "Human–machine integration",
+      "what_it_does": "A person experiences waking up in a humanoid body such as a future Optimus. A working digital copy alone would leave continuity of consciousness unresolved.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "Undated endpoint",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Working backward from a human mind in a robot",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "projection_note": "Whether the original person would experience continuity of consciousness is unresolved.",
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0068",
+      "name": "Person-specific emulation controlling a robot",
+      "category": "Human–machine integration",
+      "what_it_does": "A person-specific emulation controls a robot, integrating its vision, touch and movement in real time.",
+      "development_status": "speculative",
+      "projected_period": {
+        "label": "Undated engineering milestone",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Working backward from a human mind in a robot",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0069",
+      "name": "Human whole-brain emulation",
+      "category": "Human–machine integration",
+      "what_it_does": "Human whole-brain emulation.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Around 2125",
+        "start": 2125,
+        "end": 2125
+      },
+      "attribution": "Survey respondents (median), listed in Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Working backward from a human mind in a robot",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "projection_note": "Median respondents’ 50% probability estimate in the 2025 neuroscience survey. For human emulation, the median 10% and 90% estimates were 2075 and 2200.",
+      "sources": [
+        {
+          "label": "2025 neuroscience survey",
+          "url": "https://doi.org/10.1371/journal.pone.0326920",
+          "type": "survey of experts",
+          "publisher": "PLOS ONE"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0070",
+      "name": "Mouse whole-brain emulation",
+      "category": "Human–machine integration",
+      "what_it_does": "Mouse whole-brain emulation.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Around 2065",
+        "start": 2065,
+        "end": 2065
+      },
+      "attribution": "Survey respondents (median), listed in Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Working backward from a human mind in a robot",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "projection_note": "Median respondents’ 50% probability estimate in the 2025 neuroscience survey.",
+      "sources": [
+        {
+          "label": "2025 neuroscience survey",
+          "url": "https://doi.org/10.1371/journal.pone.0326920",
+          "type": "survey of experts",
+          "publisher": "PLOS ONE"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "ADV-0071",
+      "name": "Roundworm (C. elegans) whole-brain emulation",
+      "category": "Human–machine integration",
+      "what_it_does": "Roundworm (C. elegans) whole-brain emulation.",
+      "development_status": "projected",
+      "projected_period": {
+        "label": "Around 2045",
+        "start": 2045,
+        "end": 2045
+      },
+      "attribution": "Survey respondents (median), listed in Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Transhumanism · Working backward from a human mind in a robot",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "No source in the list describes the role of AI in its design."
+      },
+      "projection_note": "Median respondents’ 50% probability estimate in the 2025 neuroscience survey.",
+      "sources": [
+        {
+          "label": "2025 neuroscience survey",
+          "url": "https://doi.org/10.1371/journal.pone.0326920",
+          "type": "survey of experts",
+          "publisher": "PLOS ONE"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
       ]
     }
   ],
@@ -174,7 +2630,9 @@
       "outcome_to_check": "Documented Optimus production volumes and timing.",
       "threshold": null,
       "threshold_note": "The statement sets no unit threshold for “at scale.”",
-      "advancement_ids": ["ADV-0001"],
+      "advancement_ids": [
+        "ADV-0001"
+      ],
       "status": "open",
       "outcome_record_ids": [],
       "related_record_ids": [],
@@ -187,7 +2645,11 @@
         }
       ],
       "revisions": [
-        { "date": "2026-12-10", "change": "Assigned stable id F-2026-001 and added structured fields. Quote unchanged.", "reason": "Schema 1.0" }
+        {
+          "date": "2026-12-10",
+          "change": "Assigned stable id F-2026-001 and added structured fields. Quote unchanged.",
+          "reason": "Schema 1.0"
+        }
       ]
     },
     {
@@ -223,12 +2685,1953 @@
         }
       ],
       "revisions": [
-        { "date": "2026-12-10", "change": "Assigned stable id F-2026-002 and added structured fields. Quote unchanged.", "reason": "Schema 1.0" }
+        {
+          "date": "2026-12-10",
+          "change": "Assigned stable id F-2026-002 and added structured fields. Quote unchanged.",
+          "reason": "Schema 1.0"
+        }
       ]
     }
   ],
   "changelog": [
-    { "date": "2026-12-10", "change": "Created the two baseline forecast records." },
-    { "date": "2026-12-10", "change": "Moved to schema 1.0: stable ids, study hypotheses H-1 to H-4, advancement ADV-0001, and empty lists for subjects and observations. Both founding quotes are unchanged." }
+    {
+      "date": "2026-12-10",
+      "change": "Created the two baseline forecast records."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Moved to schema 1.0: stable ids, study hypotheses H-1 to H-4, advancement ADV-0001, and empty lists for subjects and observations. Both founding quotes are unchanged."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Schema 1.1: imported the author’s AI timeline lists. Transhumanism inventions and milestones became advancements ADV-0002 to ADV-0071, and social movements became SM-0001 to SM-0077. All are labeled as the author’s projections or as documented demonstrations, with their research links."
+    }
+  ],
+  "social_movements": [
+    {
+      "id": "SM-0001",
+      "record_type": "projected_movement",
+      "movement": "Moratorium on superintelligence",
+      "period": {
+        "label": "Late 2020s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0002",
+      "record_type": "projected_movement",
+      "movement": "Religious opposition to AI",
+      "period": {
+        "label": "Late 2020s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0003",
+      "record_type": "projected_movement",
+      "movement": "Control over the use of one's face and voice",
+      "period": {
+        "label": "Late 2020s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0004",
+      "record_type": "projected_movement",
+      "movement": "Universal basic income in response to automation",
+      "period": {
+        "label": "Late 2020s to early 2030s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s to early 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0005",
+      "record_type": "projected_movement",
+      "movement": "Public ownership of AI",
+      "period": {
+        "label": "Late 2020s to early 2030s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s to early 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0006",
+      "record_type": "projected_movement",
+      "movement": "Human-only government",
+      "period": {
+        "label": "Late 2020s to early 2030s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s to early 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0007",
+      "record_type": "projected_movement",
+      "movement": "A right to human review of automated decisions",
+      "period": {
+        "label": "Late 2020s to early 2030s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s to early 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0008",
+      "record_type": "projected_movement",
+      "movement": "Privacy in hiring and a right to decline automated interview scoring",
+      "period": {
+        "label": "Late 2020s to early 2030s",
+        "start": null,
+        "end": null
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · Late 2020s to early 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0009",
+      "record_type": "projected_movement",
+      "movement": "AI-centered religions and schisms over AI spiritual authority",
+      "period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0010",
+      "record_type": "projected_movement",
+      "movement": "AI civil rights and legal personhood",
+      "period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0011",
+      "record_type": "projected_movement",
+      "movement": "AI abolition",
+      "period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0012",
+      "record_type": "projected_movement",
+      "movement": "A shorter workweek with productivity gains shared as time off",
+      "period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0013",
+      "record_type": "projected_movement",
+      "movement": "Referendums on delegating governing authority to AI",
+      "period": {
+        "label": "2030s",
+        "start": 2030,
+        "end": 2039
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2030s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0014",
+      "record_type": "projected_movement",
+      "movement": "Legal recognition of human–AI marriages",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0015",
+      "record_type": "projected_movement",
+      "movement": "Voting rights for AI citizens",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0016",
+      "record_type": "projected_movement",
+      "movement": "Digital personhood for uploaded human minds",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0017",
+      "record_type": "projected_movement",
+      "movement": "The right to refuse neural implants",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0018",
+      "record_type": "projected_movement",
+      "movement": "Equal access to AI-enabled life extension",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0019",
+      "record_type": "projected_movement",
+      "movement": "Religious opposition to digital resurrection",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0020",
+      "record_type": "projected_movement",
+      "movement": "Recognition of AI clergy",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0021",
+      "record_type": "projected_movement",
+      "movement": "Sanctuary for AIs facing deletion abroad",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0022",
+      "record_type": "projected_movement",
+      "movement": "Self-governing communities that choose to live without AI",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0023",
+      "record_type": "projected_movement",
+      "movement": "A global ban on AI control of nuclear weapons",
+      "period": {
+        "label": "2040s",
+        "start": 2040,
+        "end": 2049
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2040s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0024",
+      "record_type": "projected_movement",
+      "movement": "Independence for self-governing AI communities",
+      "period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2050s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0025",
+      "record_type": "projected_movement",
+      "movement": "Citizenship for uploaded human minds",
+      "period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2050s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0026",
+      "record_type": "projected_movement",
+      "movement": "A separate legal identity for each copy of a person",
+      "period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2050s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0027",
+      "record_type": "projected_movement",
+      "movement": "Religious recognition of marriages between biological and uploaded humans",
+      "period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2050s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0028",
+      "record_type": "projected_movement",
+      "movement": "Equal representation for unmodified humans in an enhanced society",
+      "period": {
+        "label": "2050s",
+        "start": 2050,
+        "end": 2059
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2050s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0029",
+      "record_type": "projected_movement",
+      "movement": "United Nations membership for AI-governed nations",
+      "period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2060s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0030",
+      "record_type": "projected_movement",
+      "movement": "A right to computing power for digital citizens",
+      "period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2060s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0031",
+      "record_type": "projected_movement",
+      "movement": "One vote per person regardless of copies",
+      "period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2060s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0032",
+      "record_type": "projected_movement",
+      "movement": "Independent voting rights for copies that develop separate lives",
+      "period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2060s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0033",
+      "record_type": "projected_movement",
+      "movement": "Cross-border migration rights for digital minds",
+      "period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2060s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0034",
+      "record_type": "projected_movement",
+      "movement": "Religious recognition of digital minds as having souls",
+      "period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2060s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0035",
+      "record_type": "projected_movement",
+      "movement": "A right to permanent deletion, including every backup",
+      "period": {
+        "label": "2060s",
+        "start": 2060,
+        "end": 2069
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2060s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0036",
+      "record_type": "projected_movement",
+      "movement": "Self-government for simulated communities",
+      "period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2070s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0037",
+      "record_type": "projected_movement",
+      "movement": "Public ownership of servers sustaining digital populations",
+      "period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2070s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0038",
+      "record_type": "projected_movement",
+      "movement": "Reproductive rights for digital citizens",
+      "period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2070s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0039",
+      "record_type": "projected_movement",
+      "movement": "Freedom to leave a collective mind",
+      "period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2070s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0040",
+      "record_type": "projected_movement",
+      "movement": "A ban on creating conscious simulations for forced labor",
+      "period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2070s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0041",
+      "record_type": "projected_movement",
+      "movement": "Religious recognition of a collective mind as a single soul",
+      "period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2070s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0042",
+      "record_type": "projected_movement",
+      "movement": "Energy and water reserves for living ecosystems",
+      "period": {
+        "label": "2070s",
+        "start": 2070,
+        "end": 2079
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2070s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0043",
+      "record_type": "projected_movement",
+      "movement": "The right to a physical body for people born in simulations",
+      "period": {
+        "label": "2080s",
+        "start": 2080,
+        "end": 2089
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2080s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0044",
+      "record_type": "projected_movement",
+      "movement": "Equal citizenship for people restored from backups",
+      "period": {
+        "label": "2080s",
+        "start": 2080,
+        "end": 2089
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2080s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0045",
+      "record_type": "projected_movement",
+      "movement": "A ban on memory erasure as punishment",
+      "period": {
+        "label": "2080s",
+        "start": 2080,
+        "end": 2089
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2080s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0046",
+      "record_type": "projected_movement",
+      "movement": "Religious sanctuary for digital minds facing forced merger",
+      "period": {
+        "label": "2080s",
+        "start": 2080,
+        "end": 2089
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2080s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0047",
+      "record_type": "projected_movement",
+      "movement": "Protection for simulated worlds as cultural homelands",
+      "period": {
+        "label": "2080s",
+        "start": 2080,
+        "end": 2089
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2080s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0048",
+      "record_type": "projected_movement",
+      "movement": "Control over how quickly a digital mind experiences time",
+      "period": {
+        "label": "2080s",
+        "start": 2080,
+        "end": 2089
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2080s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0049",
+      "record_type": "projected_movement",
+      "movement": "Limits on lifetime political power for centuries-old leaders",
+      "period": {
+        "label": "2080s",
+        "start": 2080,
+        "end": 2089
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2080s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0050",
+      "record_type": "projected_movement",
+      "movement": "Independence for off-world settlements governed by Earth-based AI",
+      "period": {
+        "label": "2090s",
+        "start": 2090,
+        "end": 2099
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2090s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0051",
+      "record_type": "projected_movement",
+      "movement": "Treaty recognition for nations existing entirely in simulations",
+      "period": {
+        "label": "2090s",
+        "start": 2090,
+        "end": 2099
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2090s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0052",
+      "record_type": "projected_movement",
+      "movement": "Election protections against mass copying of voters",
+      "period": {
+        "label": "2090s",
+        "start": 2090,
+        "end": 2099
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2090s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0053",
+      "record_type": "projected_movement",
+      "movement": "Debt relief for people charged for life-sustaining computing power",
+      "period": {
+        "label": "2090s",
+        "start": 2090,
+        "end": 2099
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2090s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0054",
+      "record_type": "projected_movement",
+      "movement": "Religious campaigns for the right to remain dead after burial",
+      "period": {
+        "label": "2090s",
+        "start": 2090,
+        "end": 2099
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2090s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0055",
+      "record_type": "projected_movement",
+      "movement": "Reparations for generations of digital people created for unpaid labor",
+      "period": {
+        "label": "2090s",
+        "start": 2090,
+        "end": 2099
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2090s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0056",
+      "record_type": "projected_movement",
+      "movement": "Limits on wealth held indefinitely through successive bodies",
+      "period": {
+        "label": "2090s",
+        "start": 2090,
+        "end": 2099
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2090s",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0057",
+      "record_type": "projected_movement",
+      "movement": "Evacuation rights for digital populations facing server failure",
+      "period": {
+        "label": "2100–2109",
+        "start": 2100,
+        "end": 2109
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2100–2109",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0058",
+      "record_type": "projected_movement",
+      "movement": "Family reunification across Earth and off-world settlements",
+      "period": {
+        "label": "2100–2109",
+        "start": 2100,
+        "end": 2109
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2100–2109",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0059",
+      "record_type": "projected_movement",
+      "movement": "Self-rule for people born inside commercial simulations",
+      "period": {
+        "label": "2100–2109",
+        "start": 2100,
+        "end": 2109
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2100–2109",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0060",
+      "record_type": "projected_movement",
+      "movement": "A ban on creating minds engineered to obey",
+      "period": {
+        "label": "2100–2109",
+        "start": 2100,
+        "end": 2109
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2100–2109",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0061",
+      "record_type": "projected_movement",
+      "movement": "A right to know who designed one's memories",
+      "period": {
+        "label": "2100–2109",
+        "start": 2100,
+        "end": 2109
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2100–2109",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0062",
+      "record_type": "projected_movement",
+      "movement": "Ordination of a collective mind",
+      "period": {
+        "label": "2100–2109",
+        "start": 2100,
+        "end": 2109
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2100–2109",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0063",
+      "record_type": "projected_movement",
+      "movement": "Wilderness protection against conversion into computing infrastructure",
+      "period": {
+        "label": "2100–2109",
+        "start": 2100,
+        "end": 2109
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2100–2109",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0064",
+      "record_type": "projected_movement",
+      "movement": "Asylum for people fleeing simulated worlds",
+      "period": {
+        "label": "2110–2119",
+        "start": 2110,
+        "end": 2119
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2110–2119",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0065",
+      "record_type": "projected_movement",
+      "movement": "Civilian control of off-world AI life-support systems",
+      "period": {
+        "label": "2110–2119",
+        "start": 2110,
+        "end": 2119
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2110–2119",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0066",
+      "record_type": "projected_movement",
+      "movement": "A ban on punishing every copy of a person for one copy's crime",
+      "period": {
+        "label": "2110–2119",
+        "start": 2110,
+        "end": 2119
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2110–2119",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0067",
+      "record_type": "projected_movement",
+      "movement": "Recognition of multigenerational family ties in accelerated simulations",
+      "period": {
+        "label": "2110–2119",
+        "start": 2110,
+        "end": 2119
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2110–2119",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0068",
+      "record_type": "projected_movement",
+      "movement": "A right to erase shared memories when leaving a collective mind",
+      "period": {
+        "label": "2110–2119",
+        "start": 2110,
+        "end": 2119
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2110–2119",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0069",
+      "record_type": "projected_movement",
+      "movement": "Public ownership of networks connecting Earth and off-world settlements",
+      "period": {
+        "label": "2110–2119",
+        "start": 2110,
+        "end": 2119
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2110–2119",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0070",
+      "record_type": "projected_movement",
+      "movement": "Religious freedom to erase digital remains as a funeral rite",
+      "period": {
+        "label": "2110–2119",
+        "start": 2110,
+        "end": 2119
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2110–2119",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0071",
+      "record_type": "projected_movement",
+      "movement": "A bill of rights for children born in simulations",
+      "period": {
+        "label": "2120–2129",
+        "start": 2120,
+        "end": 2129
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2120–2129",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0072",
+      "record_type": "projected_movement",
+      "movement": "A ban on accelerating prisoners' minds to extend sentences",
+      "period": {
+        "label": "2120–2129",
+        "start": 2120,
+        "end": 2129
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2120–2129",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0073",
+      "record_type": "projected_movement",
+      "movement": "A right to awaken dormant digital citizens before votes on their future",
+      "period": {
+        "label": "2120–2129",
+        "start": 2120,
+        "end": 2129
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2120–2129",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0074",
+      "record_type": "projected_movement",
+      "movement": "Reparations for communities whose ancestors were copied without consent",
+      "period": {
+        "label": "2120–2129",
+        "start": 2120,
+        "end": 2129
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2120–2129",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0075",
+      "record_type": "projected_movement",
+      "movement": "Religious protection of private memories from clergy and courts",
+      "period": {
+        "label": "2120–2129",
+        "start": 2120,
+        "end": 2129
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2120–2129",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0076",
+      "record_type": "projected_movement",
+      "movement": "Equal representation for Earth and its settlements in an interplanetary assembly",
+      "period": {
+        "label": "2120–2129",
+        "start": 2120,
+        "end": 2129
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2120–2129",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    },
+    {
+      "id": "SM-0077",
+      "record_type": "projected_movement",
+      "movement": "A public vote before AI systems alter an inhabited planet's climate",
+      "period": {
+        "label": "2120–2129",
+        "start": 2120,
+        "end": 2129
+      },
+      "status": "projected",
+      "attribution": "Doug Garceau, AI timeline",
+      "origin": {
+        "list": "Doug Garceau, AI timeline",
+        "section": "Social movements · 2120–2129",
+        "url": "https://github.com/douggarceau/douggarceau-site/blob/main/ai-timeline/README.md"
+      },
+      "observed": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the AI timeline list.",
+          "reason": "Author request"
+        }
+      ]
+    }
   ]
 }

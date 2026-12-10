@@ -209,24 +209,50 @@
     }).join('');
   }
 
-  /* ---------- Advancements ---------- */
+  /* ---------- Advancements (inventions) and social movements ---------- */
+
+  var DEV_LABELS = { demonstrated: 'Demonstrated', projected: 'Projected', speculative: 'Speculative', available: 'Available' };
+
+  // Keep list order; one heading per section of the source list.
+  function groupBy(list, keyFn) {
+    var order = [], groups = {};
+    list.forEach(function (x) { var k = keyFn(x); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(x); });
+    return order.map(function (k) { return [k, groups[k]]; });
+  }
+
+  function advItem(a) {
+    var avail = (a.availability || []).length
+      ? a.availability.map(function (v) {
+        return esc(fmtDate(v.date)) + ' · ' + esc(v.places || 'Places not recorded') + ' · ' + esc(v.who_could_access || 'Eligibility not recorded') + (v.conditions ? ' · ' + esc(v.conditions) : '');
+      }).join('; ')
+      : esc(a.availability_note || 'No public availability recorded.');
+    var role = a.ai_design_role || { level: 'unknown' }, per = a.projected_period;
+    return '<li class="item" id="' + esc(a.id) + '"><p class="tag"><span class="rid">' + esc(a.id) + '</span>' +
+      (a.development_status ? ' <span class="dev dev-' + esc(a.development_status) + '">' + esc(DEV_LABELS[a.development_status] || a.development_status) + '</span>' : '') +
+      (per && per.label ? ' <span>' + esc(per.label) + '</span>' : '') + '</p>' +
+      '<h4>' + esc(a.name) + '</h4><p>' + esc(a.what_it_does) + '</p>' +
+      (a.projection_note ? '<p class="muted">' + esc(a.projection_note) + '</p>' : '') +
+      '<p class="muted">' + (a.attribution ? esc(a.attribution) + ' · ' : '') + 'Availability: ' + avail + ' · AI role in its design: ' + esc(AI_ROLE_LABELS[role.level] || role.level) + '</p>' +
+      ((a.sources || []).length ? sourceLinks(a.sources) : '') + '</li>';
+  }
 
   function advancements(data) {
     var list = data.advancements || [];
     if (!list.length) return '<p class="empty">No advancements recorded yet.</p>';
-    return list.map(function (a) {
-      var avail = (a.availability || []).length
-        ? '<ul>' + a.availability.map(function (v) {
-          return '<li>' + esc(fmtDate(v.date)) + ' · ' + esc(v.places || 'Places not recorded') + ' · ' + esc(v.who_could_access || 'Eligibility not recorded') + (v.conditions ? ' · ' + esc(v.conditions) : '') + '</li>';
-        }).join('') + '</ul>'
-        : esc(a.availability_note || 'No availability recorded.');
-      var role = a.ai_design_role || { level: 'unknown' };
-      return '<article class="rec adv" id="' + esc(a.id) + '"><p class="tag"><span class="type">Advancement</span> <span class="rid">' + esc(a.id) + '</span></p><h3>' + esc(a.name) + '</h3>' + dl([
-        ['Category', esc(a.category)],
-        ['What it does', esc(a.what_it_does)],
-        ['Availability', avail],
-        ['Role of AI in its design', esc(AI_ROLE_LABELS[role.level] || role.level) + (role.note ? '. ' + esc(role.note) : '')]
-      ]) + sourceLinks(a.sources) + revisions(a.revisions) + '</article>';
+    return groupBy(list, function (a) { return a.origin ? a.origin.section.replace(/^Transhumanism · /, '') : 'Named in baseline forecasts'; }).map(function (g) {
+      return '<section class="group"><h3>' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h3><ul class="items">' + g[1].map(advItem).join('') + '</ul></section>';
+    }).join('');
+  }
+
+  function movements(data) {
+    var list = data.social_movements || [];
+    if (!list.length) return '<p class="empty">No social movements recorded yet.</p>';
+    return groupBy(list, function (m) { return m.period && m.period.label || 'Undated'; }).map(function (g) {
+      return '<section class="group"><h3>' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h3><ul class="mv">' + g[1].map(function (m) {
+        var changed = m.status !== 'projected' || (m.observed || []).length;
+        return '<li id="' + esc(m.id) + '"><span class="rid">' + esc(m.id) + '</span> ' + esc(m.movement) +
+          (changed ? ' <span class="muted">' + esc(m.status.charAt(0).toUpperCase() + m.status.slice(1)) + ((m.observed || []).length ? ' · documented in ' + idLinks(m.observed) : '') + '</span>' : '') + '</li>';
+      }).join('') + '</ul></section>';
     }).join('');
   }
 
@@ -315,13 +341,13 @@
     var recs = data.records || [], n = function (t) { return recs.filter(function (r) { return r.record_type === t; }).length; };
     return 'Schema ' + esc(data.schema_version) + ' · updated ' + esc(fmtDate(data.study && data.study.last_updated)) + ' · ' +
       n('attributed_forecast') + ' forecasts · ' + n('adoption_observation') + ' adoption observations · ' + n('trust_statement') + ' trust statements · ' +
-      n('deployment_figure') + ' figures · ' + n('forecast_outcome') + ' outcomes · ' + (data.advancements || []).length + ' advancements';
+      n('deployment_figure') + ' figures · ' + n('forecast_outcome') + ' outcomes · ' + (data.advancements || []).length + ' advancements · ' + (data.social_movements || []).length + ' social movements';
   }
 
   var api = {
-    boxes: boxes, hypotheses: hypotheses, advancements: advancements, register: register, changelog: changelog, summary: summary,
+    boxes: boxes, hypotheses: hypotheses, advancements: advancements, movements: movements, register: register, changelog: changelog, summary: summary,
     sections: function (data) {
-      return { boxes: boxes(data), hypotheses: hypotheses(data), advancements: advancements(data), register: register(data), changelog: changelog(data), summary: summary(data) };
+      return { boxes: boxes(data), hypotheses: hypotheses(data), advancements: advancements(data), movements: movements(data), register: register(data), changelog: changelog(data), summary: summary(data) };
     },
     labels: { types: TYPE_LABELS, decisions: DECISION_LABELS, access: ACCESS_LABELS, stances: STANCE_LABELS }
   };
