@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Century Timeline 2027–2127 · A Split in the Species by 2127</title>
+<meta name="description" content="An interactive timeline of products, human–machine integration milestones, social movements and forecasts from 2027 to 2127, with the evidence behind each entry.">
+<link rel="canonical" href="https://douggarceau.com/theory/species-split-2127/timeline/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau AI Labs">
+<meta property="og:title" content="Century Timeline 2027–2127">
+<meta property="og:description" content="Products, transhumanism milestones, social movements and forecasts across a century, with evidence for each.">
+<meta property="og:url" content="https://douggarceau.com/theory/species-split-2127/timeline/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Libre+Franklin:wght@500;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/nav.js" defer></script>
+<style>
+:root{color-scheme:dark;--bg:#050B18;--bg2:#0A1428;--ink:#EAF6FF;--lt:#9FB3C8;--line:rgba(120,200,255,.14);
+--c-available:#9CFF57;--c-demonstrated:#3EF0FF;--c-target:#FFC857;--c-estimate:#5AA9FF;--c-projected:#5AA9FF;--c-speculative:#B79BFF;--c-notpublic:#8C99A8;--c-movement:#FF5FD7;--c-forecast:#FFE066;
+--hd:"Playfair Display",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--lb)}
+body{background:
+ radial-gradient(80% 50% at 50% -10%,rgba(62,240,255,.12),transparent 60%),
+ linear-gradient(rgba(120,200,255,.035) 1px,transparent 1px) 0 0/100% 32px,
+ linear-gradient(90deg,rgba(120,200,255,.035) 1px,transparent 1px) 0 0/32px 100%,var(--bg)}
+a{color:var(--c-demonstrated)}
+:focus-visible{outline:2px solid var(--c-demonstrated);outline-offset:2px}
+.top{padding:22px clamp(14px,3vw,32px) 8px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+@media (max-width:860px){.top{grid-template-columns:1fr}}
+.kick{font:800 12px var(--lb);letter-spacing:.18em;text-transform:uppercase;color:var(--lt);margin:0}
+.kick a{color:var(--lt)}
+h1{font:900 clamp(1.9rem,4.6vw,3.2rem)/1.05 var(--hd);margin:.15em 0 .2em;text-shadow:0 0 28px rgba(62,240,255,.25)}
+.sub{color:var(--lt);max-width:70ch;margin:0}
+.hud{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.yr{font:700 clamp(2.4rem,6vw,3.6rem)/1 var(--mono);color:var(--c-demonstrated);text-shadow:0 0 18px rgba(62,240,255,.6);min-width:4.2ch;text-align:right;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(5,11,24,.7)}
+.stat{border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:rgba(5,11,24,.7);min-width:92px}
+.stat b{display:block;font:700 22px var(--mono)}.stat span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lt)}
+.controls{position:sticky;top:0;z-index:30;padding:10px clamp(14px,3vw,32px);background:rgba(5,11,24,.88);backdrop-filter:blur(8px);border-block:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lbl{font:800 11px var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--lt);margin-right:2px}
+.chipbtn{font:600 12px var(--lb);color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chipbtn[aria-pressed="false"]{opacity:.45}
+.chipbtn i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.iconbtn{font:700 13px var(--mono);color:var(--ink);background:rgba(62,240,255,.08);border:1px solid rgba(62,240,255,.35);border-radius:8px;padding:5px 10px;cursor:pointer;min-width:34px}
+.iconbtn:hover,.chipbtn:hover{border-color:var(--c-demonstrated)}
+.play{background:var(--c-demonstrated);color:#001018;border-color:var(--c-demonstrated)}
+input[type=search]{font:500 13px var(--lb);color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:min(240px,60vw)}
+input[type=range]{accent-color:var(--c-demonstrated);width:min(360px,70vw)}
+.showing{font:500 12px var(--mono);color:var(--lt)}
+.density{display:flex;gap:3px;align-items:flex-end;height:46px;padding:0 clamp(14px,3vw,32px);margin:10px 0 4px}
+.density button{flex:1;min-width:0;border:0;padding:0;background:none;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px}
+.density .bar{background:linear-gradient(var(--c-demonstrated),rgba(62,240,255,.15));border-radius:3px 3px 0 0;box-shadow:0 0 10px rgba(62,240,255,.35);min-height:2px}
+.density .dl{font:500 10px var(--mono);color:var(--lt);text-align:center;white-space:nowrap;overflow:hidden}
+.density button.cur .bar{background:linear-gradient(var(--c-target),rgba(255,200,87,.2));box-shadow:0 0 12px rgba(255,200,87,.5)}
+.vp{overflow-x:auto;overflow-y:hidden;margin:6px 0 0;border-top:1px solid var(--line);scrollbar-color:rgba(62,240,255,.4) transparent;cursor:grab;position:relative}
+.vp.drag{cursor:grabbing;user-select:none}
+.world{position:relative}
+.axis{position:relative;height:62px;border-bottom:1px solid var(--line);z-index:5}
+.tick{position:absolute;bottom:0;width:1px;background:rgba(120,200,255,.25);height:8px}
+.tick.dec{height:16px;background:rgba(62,240,255,.6)}
+.tick b{position:absolute;bottom:18px;left:4px;font:700 12px var(--mono);color:var(--ink);white-space:nowrap}
+.shade{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(62,240,255,.06),rgba(255,95,215,.05));border-inline:1px dashed rgba(62,240,255,.25);z-index:0;pointer-events:none}
+.shade span{position:absolute;top:6px;left:8px;font:800 10px var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--lt)}
+.mark{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(255,200,87,.6);z-index:1;pointer-events:none}
+.mark span{position:absolute;top:6px;right:6px;font:700 10px var(--mono);color:var(--c-target);white-space:nowrap}
+.undated{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 8px,transparent 8px 16px);z-index:0;pointer-events:none}
+.undated span{position:absolute;top:4px;left:10px;font:800 10px var(--lb);letter-spacing:.16em;text-transform:uppercase;color:var(--lt)}
+.cursor{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--c-demonstrated);box-shadow:0 0 14px var(--c-demonstrated),0 0 2px #fff;z-index:6;pointer-events:none}
+.lane{position:relative;border-bottom:1px solid var(--line);z-index:2}
+.lane-h{position:sticky;left:0;width:150px;height:100%;padding:10px 12px;background:linear-gradient(90deg,rgba(5,11,24,.97) 75%,rgba(5,11,24,0));z-index:4}
+.lane-h b{display:block;font:800 13px var(--lb);letter-spacing:.04em}
+.lane-h span{font:500 11px var(--mono);color:var(--lt)}
+.lane-h::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--lane)}
+.ev{position:absolute;height:24px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;text-align:left;font:600 12px var(--lb);transition:opacity .25s,filter .25s}
+.ev .bar{position:absolute;inset:0 auto 0 0;height:24px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 18%,transparent));border:1px solid color-mix(in srgb,var(--c) 80%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--c) 30%,transparent)}
+.ev.spec .bar{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,transparent) 0 6px,transparent 6px 12px);border-style:dashed}
+.ev.approx .bar{border-style:dotted}
+.ev .t{position:relative;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 6px #000}
+.ev .n{font:700 10px var(--mono);background:var(--c);color:#02101a;border-radius:4px;padding:1px 5px}
+.ev:hover .bar,.ev[aria-expanded="true"] .bar{box-shadow:0 0 18px var(--c),0 0 2px #fff}
+.ev.fut{opacity:.38;filter:saturate(.5)}
+.ev.live .bar{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 22px var(--c),0 0 3px #fff}}
+.ev.dia .bar{width:24px!important;transform:rotate(45deg) scale(.7);border-radius:4px}
+.pop{position:absolute;z-index:20;width:min(460px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;background:rgba(7,16,32,.97);border:1px solid rgba(62,240,255,.45);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.6),0 0 30px rgba(62,240,255,.15);padding:14px 16px;cursor:auto}
+@media (max-width:700px){.pop{position:fixed;left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-height:72vh}}
+.pop h2{font:900 1.25rem/1.2 var(--hd);margin:2px 0 4px}
+.pop .meta{font:500 12px var(--mono);color:var(--lt);margin:0 0 10px}
+.pop .x{position:sticky;top:0;float:right;font:700 14px var(--mono);background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:2px 9px;cursor:pointer}
+.mem{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:rgba(255,255,255,.02)}
+.mem>summary{cursor:pointer;padding:9px 12px;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mem>summary::-webkit-details-marker{display:none}
+.mem>summary::before{content:"▸";color:var(--c-demonstrated);transition:transform .2s}
+.mem[open]>summary::before{transform:rotate(90deg)}
+.mem>summary strong{font-weight:800}
+.mem .body{padding:0 12px 12px 30px;font-size:14px}
+.mem .body p{margin:.4em 0}
+.pill{font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 8px;color:#02101a;background:var(--c)}
+.sig{display:inline-flex;gap:2px;align-items:flex-end;height:12px}.sig i{width:3px;background:var(--lt);opacity:.25;border-radius:1px}.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:8px}.sig i:nth-child(3){height:12px}.sig i.on{opacity:1;background:var(--c-available)}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:.5em 0}
+dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;color:var(--lt);padding-top:.25em}dl.kv dd{margin:0}
+.evh{font:800 11px var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--c-demonstrated);margin:12px 0 4px}
+.src{margin:.3em 0;padding-left:1.1em}
+.muted{color:var(--lt)}
+.legend{padding:14px clamp(14px,3vw,32px) 40px;color:var(--lt);font-size:13px;max-width:100ch}
+.legend b{color:var(--ink)}
+.err{margin:20px clamp(14px,3vw,32px);padding:12px 14px;border:1px solid var(--c-target);border-radius:10px}
+@media (prefers-reduced-motion:reduce){.ev.live .bar{animation:none}.ev{transition:none}}
+</style></head>
+<body>
+<header class="top">
+<div>
+<p class="kick"><a href="../">A Split in the Species by 2127</a> · Interactive timeline</p>
+<h1>Century Timeline 2027–2127</h1>
+<p class="sub">Products, human–machine integration, social movements and forecasts, placed by year. Drag or scroll to move through the century, scrub the year, and open any entry for the evidence behind it.</p>
+</div>
+<div class="hud" aria-live="polite">
+<div class="yr" id="yr">2027</div>
+<div class="stat"><b id="st-active">0</b><span>Active this year</span></div>
+<div class="stat"><b id="st-prod">0</b><span>Products placed</span></div>
+<div class="stat"><b id="st-trans">0</b><span>Human–machine</span></div>
+<div class="stat"><b id="st-mov">0</b><span>Movements</span></div>
+</div>
+</header>
+
+<div class="controls" role="region" aria-label="Timeline controls">
+<div class="row"><button class="iconbtn play" id="play" type="button" aria-label="Play the century">▶</button>
+<input type="range" id="year" min="2018" max="2130" step="1" value="2027" aria-label="Year"></div>
+<div class="row"><span class="lbl">Zoom</span><button class="iconbtn" id="zout" type="button" aria-label="Zoom out">−</button><button class="iconbtn" id="zin" type="button" aria-label="Zoom in">+</button><button class="iconbtn" id="zfit" type="button">Fit</button></div>
+<div class="row" id="lanes-f" role="group" aria-label="Lanes"></div>
+<div class="row" id="status-f" role="group" aria-label="Status"></div>
+<div class="row"><input type="search" id="q" placeholder="Search entries…" aria-label="Search entries">
+<button class="chipbtn" id="group" type="button" aria-pressed="true">Grouped</button>
+<span class="showing" id="showing"></span></div>
+</div>
+
+<nav class="density" id="density" aria-label="Entries per decade"></nav>
+<div class="vp" id="vp"><div class="world" id="world"></div></div>
+<noscript><p class="err">This timeline needs JavaScript. Every entry is also listed on the <a href="../">study page</a>.</p></noscript>
+
+<section class="legend">
+<p><b>How to read it.</b> Each bar spans the year or window in which an entry is placed. <b style="color:var(--c-available)">Available</b> means in use or approved by the 2026 baseline. <b style="color:var(--c-demonstrated)">Demonstrated</b> means shown in research. <b style="color:var(--c-target)">Developer target</b> is a date the developer or agency gave. <b style="color:var(--c-estimate)">Estimate or projected</b> is the author’s placement. <b style="color:var(--c-speculative)">Speculative</b> bars are hatched. <b style="color:var(--c-movement)">Social movements</b> are the author’s projections. Dotted outlines mark approximate placements such as “late 2020s.” Entries with no date sit in the Open date column at the right.</p>
+<p><b>Evidence signal.</b> Three bars: a linked source. Two: a reference cited in the author’s inventory with no page link saved. One: a projection with no source yet. Nothing on this timeline counts as an adoption observation. Those are recorded on the <a href="../">study page</a>, along with the full <a href="../evidence.json">evidence database (JSON)</a>.</p>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var Y0 = 2018, Y1 = 2131, LABEL_W = 150, ROW_H = 30, PAD = 10, UND_W = 300;
+  var vp = document.getElementById('vp'), world = document.getElementById('world');
+  var state = { ppy: 26, year: 2027, grouped: true, q: '', lanes: {}, status: {}, open: null, playing: false };
+  var LANES = [
+    { id: 'forecasts', label: 'Forecasts', sub: 'attributed', color: 'var(--c-forecast)' },
+    { id: 'products', label: 'Products', sub: 'named inventory', color: 'var(--c-available)' },
+    { id: 'trans', label: 'Human–machine', sub: 'transhumanism', color: 'var(--c-demonstrated)' },
+    { id: 'movements', label: 'Social movements', sub: 'projected', color: 'var(--c-movement)' }
+  ];
+  var STATUS = [
+    ['available', 'Available'], ['demonstrated', 'Demonstrated'], ['target', 'Developer target'], ['estimate', 'Estimate or projected'],
+    ['speculative', 'Speculative'], ['notpublic', 'Not public'], ['movement', 'Movement'], ['forecast', 'Forecast']
+  ];
+  var STATUS_LABEL = {}; STATUS.forEach(function (s) { STATUS_LABEL[s[0]] = s[1]; });
+  LANES.forEach(function (l) { state.lanes[l.id] = true; });
+  STATUS.forEach(function (s) { state.status[s[0]] = true; });
+
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function yr(d) { var n = parseInt(String(d || ''), 10); return isNaN(n) ? null : n; }
+  function x(y) { return LABEL_W + (y - Y0) * state.ppy; }
+  function undX() { return x(Y1) + 40; }
+  var ctx = document.createElement('canvas').getContext('2d');
+  function textW(s) { ctx.font = '600 12px "Libre Franklin", system-ui, sans-serif'; return ctx.measureText(s).width; }
+
+  /* ---------- Build events from evidence.json ---------- */
+  var APPROX = { 'Late 2020s': [2026, 2029], 'Late 2020s to early 2030s': [2027, 2033] };
+  var events = [], byId = {}, data;
+
+  function evidenceLevel(o) {
+    if ((o.sources || []).some(function (s) { return /^https?:/.test(s.url || ''); })) return 3;
+    if ((o.reference_domains || []).length) return 2;
+    return 1;
+  }
+  function build(d) {
+    data = d;
+    (d.records || []).filter(function (r) { return r.record_type === 'attributed_forecast'; }).forEach(function (r) {
+      var w = r.forecast_window || {}, q = r.quote || '';
+      events.push({ id: r.id, kind: 'fc', lane: 'forecasts', cls: 'forecast', name: r.speaker + ': “' + (q.length > 44 ? q.slice(0, 42) + '…' : q) + '”',
+        start: yr(w.start), end: yr(w.end), group: r.id, raw: r, text: r.forecast, ev: evidenceLevel(r) });
+    });
+    (d.advancements || []).forEach(function (a) {
+      var o = a.origin || {}, lane = o.list === 'Named product inventory' ? 'products' : /^Transhumanism/.test(o.section || '') ? 'trans' : null;
+      if (!lane) return;
+      var s = a.development_status, cls = s === 'available' ? 'available' : s === 'demonstrated' ? 'demonstrated' : s === 'not_public' ? 'notpublic' :
+        s === 'speculative' ? 'speculative' : a.placement_basis === 'target' ? 'target' : 'estimate';
+      var p = a.projected_period || {};
+      events.push({ id: a.id, kind: 'adv', lane: lane, cls: cls, name: a.name, num: a.product_number, start: p.start, end: p.end,
+        group: lane + '|' + (o.section || p.label), groupLabel: (o.section || p.label || '').replace(/^Transhumanism · /, ''), raw: a,
+        text: a.what_it_does + ' ' + (a.category || '') + ' ' + (a.projection_note || ''), ev: evidenceLevel(a), cat: a.category });
+    });
+    (d.social_movements || []).forEach(function (m) {
+      var p = m.period || {}, s = p.start, e = p.end, approx = false;
+      if (s == null && APPROX[p.label]) { s = APPROX[p.label][0]; e = APPROX[p.label][1]; approx = true; }
+      events.push({ id: m.id, kind: 'mv', lane: 'movements', cls: 'movement', name: m.movement, start: s, end: e, approx: approx,
+        group: 'mv|' + p.label, groupLabel: p.label, raw: m, text: m.movement, ev: 1 });
+    });
+    events.forEach(function (e) { byId[e.id] = e; });
+  }
+
+  /* ---------- Filtering, grouping, layout ---------- */
+  function visibleEvents() {
+    var q = state.q.trim().toLowerCase();
+    return events.filter(function (e) {
+      return state.lanes[e.lane] && state.status[e.cls] && (!q || (e.name + ' ' + e.id + ' ' + (e.text || '')).toLowerCase().indexOf(q) > -1);
+    });
+  }
+  function units(list) {
+    if (!state.grouped) return list.map(function (e) { return { key: e.id, lane: e.lane, members: [e], start: e.start, end: e.end }; });
+    var map = {}, out = [];
+    list.forEach(function (e) {
+      var k = e.lane + '#' + e.group + '#' + e.start + '-' + e.end;
+      if (!map[k]) { map[k] = { key: k, lane: e.lane, members: [], start: e.start, end: e.end }; out.push(map[k]); }
+      map[k].members.push(e);
+    });
+    return out;
+  }
+  function unitLabel(u) {
+    var m = u.members;
+    if (m.length === 1) return m[0].name;
+    if (u.lane === 'products') {
+      var c = m[0].cat; return m.every(function (e) { return e.cat === c; }) ? c : m[0].name + ' +' + (m.length - 1);
+    }
+    if (u.lane === 'movements') return 'Social movements';
+    return m[0].groupLabel.replace(/ — .*$/, '').replace(/^Ten (additional )?/, '');
+  }
+  function unitCls(u) {
+    var c = u.members[0].cls;
+    return u.members.every(function (e) { return e.cls === c; }) ? c : 'estimate';
+  }
+
+  function layout() {
+    var list = visibleEvents(), us = units(list);
+    document.getElementById('showing').textContent = list.length + ' of ' + events.length + ' entries';
+    var W = undX() + UND_W;
+    var html = '<div class="axis" style="width:' + W + 'px">';
+    var step = state.ppy >= 14 ? 1 : 5;
+    for (var y = Y0; y <= Y1; y += step) {
+      var dec = y % 10 === 0;
+      if (!dec && state.ppy < 7) continue;
+      html += '<div class="tick' + (dec ? ' dec' : '') + '" style="left:' + x(y) + 'px">' + (dec || state.ppy >= 60 ? '<b>' + y + '</b>' : '') + '</div>';
+    }
+    html += '</div>';
+    html += '<div class="shade" style="left:' + x(2027) + 'px;width:' + (x(2128) - x(2027)) + 'px"><span>Study window 2027–2127</span></div>';
+    html += '<div class="mark" style="left:' + x(2026.95) + 'px"><span>Dec 2026 · baseline</span></div>';
+    html += '<div class="undated" style="left:' + undX() + 'px;width:' + UND_W + 'px"><span>Open date</span></div>';
+    var cursorTop = 0;
+    LANES.forEach(function (L) {
+      if (!state.lanes[L.id]) return;
+      var lu = us.filter(function (u) { return u.lane === L.id; });
+      var rows = [], undRow = 0, items = '';
+      lu.sort(function (a, b) { return ((a.start == null ? 9999 : a.start) - (b.start == null ? 9999 : b.start)) || (a.end - b.end); });
+      lu.forEach(function (u) {
+        var label = unitLabel(u), n = u.members.length, cls = unitCls(u), left, barW, occ, row;
+        var lw = textW(label) + (n > 1 ? 34 : 0) + 22;
+        if (u.start == null) { left = undX() + 12; barW = Math.min(lw, UND_W - 24); row = undRow++; }
+        else {
+          left = x(u.start); barW = Math.max((Math.max(u.end == null ? u.start : u.end, u.start) + 1 - u.start) * state.ppy, 10);
+          occ = left + Math.max(barW, lw) + 8;
+          for (row = 0; row < rows.length && rows[row] > left; row++);
+          rows[row] = occ;
+        }
+        var fut = u.start != null && u.start > state.year, live = u.start != null && u.start <= state.year && state.year <= (u.end == null ? u.start : u.end);
+        var single = n === 1 ? u.members[0] : null;
+        var aria = (n > 1 ? n + ' entries: ' : '') + label + ', ' + (u.start == null ? 'open date' : u.start + (u.end && u.end !== u.start ? '–' + u.end : ''));
+        items += '<button type="button" class="ev' + (cls === 'speculative' ? ' spec' : '') + (u.members.some(function (e) { return e.approx; }) ? ' approx' : '') +
+          (fut ? ' fut' : '') + (live ? ' live' : '') + (single && single.kind === 'fc' ? '' : '') + '" data-key="' + esc(u.key) + '" aria-expanded="false" aria-haspopup="dialog" aria-label="' + esc(aria) + '"' +
+          ' style="--c:var(--c-' + cls + ');left:' + left + 'px;top:' + (PAD + row * ROW_H) + 'px;width:' + barW + 'px">' +
+          '<span class="bar" style="width:' + barW + 'px"></span><span class="t">' + (n > 1 ? '<span class="n">' + n + '</span>' : single && single.num ? '<span class="n">' + single.num + '</span>' : '') + esc(label) + '</span></button>';
+      });
+      var h = PAD * 2 + Math.max(rows.length, undRow, 1) * ROW_H;
+      html += '<div class="lane" style="height:' + h + 'px;width:' + W + 'px;--lane:' + L.color + '"><div class="lane-h"><b>' + esc(L.label) + '</b><span>' +
+        lu.reduce(function (s, u) { return s + u.members.length; }, 0) + ' · ' + esc(L.sub) + '</span></div>' + items + '</div>';
+    });
+    html += '<div class="cursor" id="cursor" style="left:' + x(state.year + 0.5) + 'px"></div>';
+    world.style.width = W + 'px';
+    world.innerHTML = html;
+    world._units = {}; us.forEach(function (u) { world._units[u.key] = u; });
+    density(list); stats();
+    if (state.open) reopen();
+  }
+
+  function density(list) {
+    var el = document.getElementById('density'), decs = [], max = 1, d;
+    for (d = 2010; d <= 2120; d += 10) decs.push([d, list.filter(function (e) { return e.start != null && Math.floor(e.start / 10) * 10 === d; }).length]);
+    decs.push(['Open', list.filter(function (e) { return e.start == null; }).length]);
+    decs.forEach(function (r) { max = Math.max(max, r[1]); });
+    el.innerHTML = decs.map(function (r) {
+      var cur = r[0] !== 'Open' && state.year >= r[0] && state.year < r[0] + 10;
+      return '<button type="button" class="' + (cur ? 'cur' : '') + '" data-dec="' + r[0] + '" aria-label="' + (r[0] === 'Open' ? 'Open date' : r[0] + 's') + ': ' + r[1] + ' entries">' +
+        '<span class="bar" style="height:' + Math.round(4 + 30 * r[1] / max) + 'px"></span><span class="dl">' + (r[0] === 'Open' ? 'Open' : String(r[0]).slice(2) + 's') + ' · ' + r[1] + '</span></button>';
+    }).join('');
+  }
+
+  function stats() {
+    var y = state.year, list = visibleEvents();
+    var placed = function (lane) { return list.filter(function (e) { return e.lane === lane && e.start != null && e.start <= y; }).length; };
+    document.getElementById('yr').textContent = y;
+    document.getElementById('st-active').textContent = list.filter(function (e) { return e.start != null && e.start <= y && y <= (e.end == null ? e.start : e.end); }).length;
+    document.getElementById('st-prod').textContent = placed('products');
+    document.getElementById('st-trans').textContent = placed('trans');
+    document.getElementById('st-mov').textContent = placed('movements');
+  }
+
+  // Year changes restyle in place instead of rebuilding the layout.
+  function setYear(y, follow) {
+    state.year = Math.max(Y0, Math.min(2130, Math.round(y)));
+    document.getElementById('year').value = state.year;
+    var c = document.getElementById('cursor'); if (c) c.style.left = x(state.year + 0.5) + 'px';
+    world.querySelectorAll('.ev').forEach(function (b) {
+      var u = world._units[b.dataset.key]; if (!u || u.start == null) return;
+      var e = u.end == null ? u.start : u.end;
+      b.classList.toggle('fut', u.start > state.year);
+      b.classList.toggle('live', u.start <= state.year && state.year <= e);
+    });
+    document.querySelectorAll('#density button').forEach(function (b) {
+      var d = +b.dataset.dec; b.classList.toggle('cur', !isNaN(d) && state.year >= d && state.year < d + 10);
+    });
+    stats();
+    if (follow) {
+      var cx = x(state.year + 0.5), l = vp.scrollLeft, w = vp.clientWidth;
+      if (cx < l + LABEL_W + 40 || cx > l + w - 80) vp.scrollLeft = cx - w * 0.4;
+    }
+  }
+
+  /* ---------- Evidence dropdown ---------- */
+  function sig(n) { return '<span class="sig" title="Evidence signal ' + n + ' of 3"><i class="on"></i><i' + (n > 1 ? ' class="on"' : '') + '></i><i' + (n > 2 ? ' class="on"' : '') + '></i></span>'; }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  function links(srcs) {
+    return '<ul class="src">' + srcs.map(function (s) {
+      return '<li><a href="' + esc(/^https?:\/\//.test(s.url) ? s.url : '#') + '" target="_blank" rel="noopener">' + esc(s.label || s.url) + '</a> <span class="muted">' + esc(host(s.url)) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function kv(rows) {
+    return '<dl class="kv">' + rows.filter(function (r) { return r[1] != null && r[1] !== ''; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+  }
+  function histHtml(revs) {
+    if (!revs || !revs.length) return '';
+    return '<p class="evh">Record history</p><ul class="src">' + revs.map(function (r) { return '<li>' + esc(r.date) + ': ' + esc(r.change) + '</li>'; }).join('') + '</ul>';
+  }
+  function evidence(e) {
+    var r = e.raw, h = '';
+    if (e.kind === 'fc') {
+      h += '<p><em>“' + esc(r.quote) + '”</em></p>';
+      h += kv([['Speaker', esc(r.speaker + (r.speaker_role ? ', ' + r.speaker_role : ''))], ['Said', esc(r.date + ' · ' + r.event)], ['Forecast', esc(r.forecast)],
+        ['Window', esc((r.forecast_window || {}).start + ' to ' + (r.forecast_window || {}).end + '. ' + ((r.forecast_window || {}).basis || ''))],
+        ['Outcome to check', esc(r.outcome_to_check)], ['Threshold', esc(r.threshold_note)], ['Status', 'Open. Outcome not yet checked.']]);
+      h += '<p class="evh">Evidence</p>' + links(r.sources || []);
+    } else if (e.kind === 'adv') {
+      h += '<p>' + esc(r.what_it_does) + '</p>' + (r.projection_note ? '<p class="muted">' + esc(r.projection_note) + '</p>' : '');
+      h += '<p class="evh">Evidence</p>';
+      if ((r.sources || []).length) h += links(r.sources);
+      if ((r.reference_domains || []).length) h += '<p>Reference cited in the inventory: <strong>' + esc(r.reference_domains.join(', ')) + '</strong> <span class="muted">(no page link saved yet)</span></p>';
+      if (!(r.sources || []).length && !(r.reference_domains || []).length) h += '<p class="muted">No source yet. This entry is a projection.</p>';
+      if (r.demonstration) h += '<p>Demonstrated in research: ' + esc(r.demonstration.date) + '.</p>';
+      h += kv([
+        ['Status', esc(STATUS_LABEL[e.cls])], ['Placement', esc((r.projected_period || {}).label)], ['Placed by', esc(r.attribution)],
+        ['Availability', (r.availability || []).length ? esc(r.availability.map(function (v) { return v.date + ' · ' + v.places + ' · ' + v.who_could_access; }).join('; ')) : esc(r.availability_note || 'None recorded')],
+        ['AI role in design', esc((r.ai_design_role || {}).level === 'unknown' ? 'Unknown' : (r.ai_design_role || {}).level)],
+        ['Category', esc(r.category)],
+        ['See also', (r.related_advancement_ids || []).map(function (i) { return '<a href="#' + esc(i) + '" data-jump="' + esc(i) + '">' + esc(byId[i] ? byId[i].name : i) + '</a>'; }).join(', ')]
+      ]);
+      var fc = (data.records || []).filter(function (x) { return (x.advancement_ids || []).indexOf(r.id) > -1; });
+      if (fc.length) h += '<p>Named in forecast ' + fc.map(function (x) { return '<a href="#' + x.id + '" data-jump="' + x.id + '">' + x.id + '</a>'; }).join(', ') + '.</p>';
+      h += '<p class="evh">Adoption evidence</p><p class="muted">No adoption observations recorded yet.</p>';
+    } else {
+      h += kv([['Period', esc((r.period || {}).label) + (e.approx ? ' <span class="muted">(placed approximately on the timeline)</span>' : '')], ['Status', 'Projected'], ['Projected by', esc(r.attribution)]]);
+      h += '<p class="evh">Evidence</p>' + ((r.observed || []).length ? '<p>Documented in ' + esc(r.observed.join(', ')) + '</p>' : '<p class="muted">No source documents this movement yet. It is a projection.</p>');
+    }
+    h += histHtml(r.revisions);
+    h += '<p><a href="../#' + esc(e.id) + '">Open ' + esc(e.id) + ' on the study page</a></p>';
+    return h;
+  }
+
+  var pop = null, opener = null;
+  function closePop(restore) {
+    if (pop) { pop.remove(); pop = null; }
+    if (opener) { opener.setAttribute('aria-expanded', 'false'); if (restore) opener.focus(); }
+    opener = null; state.open = null;
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  }
+  function openUnit(btn, focusId) {
+    var u = world._units[btn.dataset.key]; if (!u) return;
+    closePop(false);
+    opener = btn; btn.setAttribute('aria-expanded', 'true'); state.open = { key: u.key, focusId: focusId };
+    var m = u.members, first = m[0];
+    var title = m.length > 1 ? unitLabel(u) : first.name;
+    var when = u.start == null ? 'Open date' : u.start + (u.end != null && u.end !== u.start ? '–' + u.end : '');
+    pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', title + ' evidence');
+    pop.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h2>' + esc(title) + '</h2>' +
+      '<p class="meta">' + esc(when) + ' · ' + esc(LANES.filter(function (l) { return l.id === u.lane; })[0].label) + (m.length > 1 ? ' · ' + m.length + ' entries' : '') +
+      (first.groupLabel && m.length > 1 ? ' · ' + esc(first.groupLabel) : '') + '</p>' +
+      m.map(function (e) {
+        var openIt = m.length === 1 || e.id === focusId;
+        return '<details class="mem" id="pop-' + esc(e.id) + '"' + (openIt ? ' open' : '') + ' style="--c:var(--c-' + e.cls + ')"><summary>' +
+          (e.num ? '<span class="pill">No. ' + e.num + '</span>' : '<span class="pill">' + esc(e.id) + '</span>') + '<strong>' + esc(e.name) + '</strong>' + sig(e.ev) +
+          '<span class="muted" style="font-size:12px">' + esc(STATUS_LABEL[e.cls]) + '</span></summary><div class="body">' + evidence(e) + '</div></details>';
+      }).join('');
+    world.appendChild(pop);
+    if (getComputedStyle(pop).position === 'absolute') {
+      var lane = btn.parentNode, top = lane.offsetTop + btn.offsetTop + 28;
+      var left = Math.max(vp.scrollLeft + LABEL_W + 8, Math.min(btn.offsetLeft, vp.scrollLeft + vp.clientWidth - pop.offsetWidth - 12));
+      pop.style.left = left + 'px'; pop.style.top = top + 'px';
+      world.style.minHeight = Math.max(world.scrollHeight, top + pop.offsetHeight + 20) + 'px';
+    }
+    pop.querySelector('.x').onclick = function () { closePop(true); };
+    var tgt = focusId && document.getElementById('pop-' + focusId);
+    if (tgt) tgt.scrollIntoView({ block: 'nearest' });
+    pop.querySelector(focusId ? '#pop-' + CSS.escape(focusId) + ' summary' : 'summary').focus({ preventScroll: true });
+    history.replaceState(null, '', '#' + (focusId || first.id));
+  }
+  function reopen() {
+    var o = state.open; state.open = null;
+    var b = world.querySelector('.ev[data-key="' + CSS.escape(o.key) + '"]');
+    if (b) openUnit(b, o.focusId); else closePop(false);
+  }
+  function openById(id) {
+    var e = byId[id]; if (!e) return;
+    if (!state.lanes[e.lane] || !state.status[e.cls]) { state.lanes[e.lane] = true; state.status[e.cls] = true; filters(); }
+    if (state.q) { state.q = ''; document.getElementById('q').value = ''; }
+    layout();
+    var key = Object.keys(world._units).filter(function (k) { return world._units[k].members.indexOf(e) > -1; })[0];
+    var b = key && world.querySelector('.ev[data-key="' + CSS.escape(key) + '"]');
+    if (!b) return;
+    vp.scrollLeft = b.offsetLeft - vp.clientWidth * 0.3;
+    if (e.start != null) setYear(e.start);
+    openUnit(b, id);
+    b.scrollIntoView({ block: 'nearest' });
+  }
+
+  /* ---------- Controls ---------- */
+  function filters() {
+    document.getElementById('lanes-f').innerHTML = '<span class="lbl">Lanes</span>' + LANES.map(function (l) {
+      return '<button type="button" class="chipbtn" data-lane="' + l.id + '" aria-pressed="' + state.lanes[l.id] + '" style="color:' + l.color + '"><i></i><span style="color:var(--ink)">' + esc(l.label) + '</span></button>';
+    }).join('');
+    document.getElementById('status-f').innerHTML = '<span class="lbl">Status</span>' + STATUS.map(function (s) {
+      return '<button type="button" class="chipbtn" data-st="' + s[0] + '" aria-pressed="' + state.status[s[0]] + '" style="color:var(--c-' + s[0] + ')"><i></i><span style="color:var(--ink)">' + esc(s[1]) + '</span></button>';
+    }).join('');
+  }
+  function zoom(f, anchorYear) {
+    var ay = anchorYear != null ? anchorYear : Y0 + (vp.scrollLeft + vp.clientWidth / 2 - LABEL_W) / state.ppy;
+    var px = x(ay) - vp.scrollLeft;
+    state.ppy = Math.max(6, Math.min(160, state.ppy * f));
+    layout();
+    vp.scrollLeft = x(ay) - px;
+  }
+  function wire() {
+    document.getElementById('lanes-f').onclick = function (ev) { var b = ev.target.closest('[data-lane]'); if (!b) return; state.lanes[b.dataset.lane] = !state.lanes[b.dataset.lane]; filters(); layout(); };
+    document.getElementById('status-f').onclick = function (ev) { var b = ev.target.closest('[data-st]'); if (!b) return; state.status[b.dataset.st] = !state.status[b.dataset.st]; filters(); layout(); };
+    document.getElementById('q').oninput = function (ev) { state.q = ev.target.value; closePop(false); layout(); };
+    document.getElementById('group').onclick = function () { state.grouped = !state.grouped; this.setAttribute('aria-pressed', String(state.grouped)); this.textContent = state.grouped ? 'Grouped' : 'Every item'; closePop(false); layout(); };
+    document.getElementById('year').oninput = function (ev) { setYear(+ev.target.value, true); };
+    document.getElementById('zin').onclick = function () { zoom(1.5); };
+    document.getElementById('zout').onclick = function () { zoom(1 / 1.5); };
+    document.getElementById('zfit').onclick = function () { closePop(false); state.ppy = Math.max(6, (vp.clientWidth - LABEL_W - 20) / (Y1 - Y0 + 14)); layout(); vp.scrollLeft = 0; };
+    document.getElementById('density').onclick = function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.dec === 'Open') { vp.scrollLeft = undX() - vp.clientWidth / 2; return; }
+      setYear(+b.dataset.dec + 5); vp.scrollLeft = x(+b.dataset.dec) - LABEL_W - 20;
+    };
+    world.addEventListener('click', function (ev) {
+      var j = ev.target.closest('[data-jump]'); if (j) { ev.preventDefault(); openById(j.dataset.jump); return; }
+      var b = ev.target.closest('.ev'); if (!b || moved) return;
+      if (opener === b) closePop(true); else openUnit(b);
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && pop) closePop(true); });
+    document.addEventListener('click', function (ev) { if (pop && !pop.contains(ev.target) && !ev.target.closest('.ev')) closePop(false); });
+    vp.addEventListener('wheel', function (ev) {
+      if (ev.ctrlKey || ev.metaKey) { ev.preventDefault(); var r = vp.getBoundingClientRect(); zoom(ev.deltaY < 0 ? 1.15 : 1 / 1.15, Y0 + (vp.scrollLeft + ev.clientX - r.left - LABEL_W) / state.ppy); }
+      else if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX) && !ev.shiftKey && !(pop && pop.contains(ev.target))) { /* let the page scroll vertically */ }
+    }, { passive: false });
+    // Drag to pan
+    var down = null, moved = false;
+    vp.addEventListener('pointerdown', function (ev) { if (ev.pointerType !== 'mouse' || (pop && pop.contains(ev.target))) return; down = { x: ev.clientX, s: vp.scrollLeft }; moved = false; });
+    window.addEventListener('pointermove', function (ev) { if (!down) return; var dx = ev.clientX - down.x; if (Math.abs(dx) > 4) { moved = true; vp.classList.add('drag'); } vp.scrollLeft = down.s - dx; });
+    window.addEventListener('pointerup', function () { if (!down) return; down = null; vp.classList.remove('drag'); setTimeout(function () { moved = false; }, 0); });
+    // Play the century
+    var playBtn = document.getElementById('play'), raf = null, last = 0, fy = 0;
+    function stop() { state.playing = false; playBtn.textContent = '▶'; playBtn.setAttribute('aria-label', 'Play the century'); cancelAnimationFrame(raf); }
+    function tick(t) {
+      if (!state.playing) return;
+      if (last) fy += (t - last) / 1000 * 7;
+      last = t;
+      if (Math.round(fy) !== state.year) setYear(fy, true);
+      if (fy >= 2127) { stop(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    playBtn.onclick = function () {
+      if (state.playing) return stop();
+      closePop(false);
+      state.playing = true; last = 0; fy = state.year >= 2127 ? 2026 : state.year;
+      playBtn.textContent = '❚❚'; playBtn.setAttribute('aria-label', 'Pause');
+      raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener('resize', function () { if (!pop) layout(); });
+  }
+
+  fetch('../evidence.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    build(d); filters(); wire();
+    if (window.innerWidth < 700) state.ppy = 18;
+    layout();
+    vp.scrollLeft = 0;
+    setYear(2027);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!pop) layout(); });
+    var h = decodeURIComponent(location.hash.slice(1)); if (byId[h]) openById(h);
+    window.addEventListener('hashchange', function () { var k = decodeURIComponent(location.hash.slice(1)); if (byId[k]) openById(k); });
+  }).catch(function (err) {
+    vp.insertAdjacentHTML('beforebegin', '<p class="err">The timeline data could not be loaded. Every entry is listed on the <a href="../">study page</a>.</p>');
+  });
+})();
+</script>
+</body></html>

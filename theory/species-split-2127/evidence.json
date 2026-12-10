@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "study": {
     "id": "species-split-2127",
     "title": "A Split in the Species by 2127",
@@ -23,7 +23,7 @@
       "social_movements": "SM-<4 digits>"
     },
     "hypotheses": "Study hypotheses. Fields: id, record_type \"study_hypothesis\", title, statement, outcome_class, criteria[], evidence_needed[], possible_findings[], status, likelihood (null means undetermined), likelihood_note.",
-    "advancements": "Any AI product or capability whose adoption the study tracks, including categories nobody anticipated in 2027. Fields: id, name, category (free text), what_it_does, availability[] {date, places, who_could_access, conditions, source}, ai_design_role {level: unknown | none | assisted | primary, note, source}. Use level \"unknown\" when the source gives no basis to determine AI involvement. Fields also include sources[] and revisions[]. Optional fields for items that are not yet available: development_status (demonstrated | projected | speculative | available), projected_period {label, start, end} (years, null when the list gives no date), demonstration {date}, attribution (who made the projection), projection_note, origin {list, section, url} for items imported from the author’s lists. Optional fields for items that are not yet available: development_status (demonstrated | projected | speculative | available), projected_period {label, start, end} (years, null when the list gives no date), demonstration {date}, attribution (who made the projection), projection_note, origin {list, section, url} for items imported from the author’s lists.",
+    "advancements": "Any AI product or capability whose adoption the study tracks, including categories nobody anticipated in 2027. Fields: id, name, category (free text), what_it_does, availability[] {date, places, who_could_access, conditions, source}, ai_design_role {level: unknown | none | assisted | primary, note, source}. Use level \"unknown\" when the source gives no basis to determine AI involvement. Fields also include sources[] and revisions[]. Optional fields for items that are not yet available: development_status (demonstrated | projected | speculative | available), projected_period {label, start, end} (years, null when the list gives no date), demonstration {date}, attribution (who made the projection), projection_note, origin {list, section, url} for items imported from the author’s lists. Optional fields for items that are not yet available: development_status (demonstrated | projected | speculative | available), projected_period {label, start, end} (years, null when the list gives no date), demonstration {date}, attribution (who made the projection), projection_note, origin {list, section, url} for items imported from the author’s lists. Products from the named inventory also carry product_number (1–92, renumbered without gaps), placement_basis (baseline | target | estimate | none), reference_domains (sites cited in the inventory; no page links were saved) and related_advancement_ids.",
     "subjects": "Units of observation followed over time so later decisions can be compared with earlier ones. Fields: id, scale (individual | group | planetary), description, consent_basis (public | consented | anonymized; required for individuals), population_coverage, geography.",
     "records": {
       "attributed_forecast": "A dated prediction by a named person. Fields: speaker, speaker_role, event, quote (verbatim), forecast (plain summary), scope, geography, forecast_window {start, end, basis}, outcome_to_check, threshold, threshold_note, advancement_ids[], status (open | resolved | withdrawn), outcome_record_ids[], related_record_ids[].",
@@ -69,7 +69,8 @@
         "demonstrated": "Shown in research or trials; not generally available",
         "projected": "Forecast with a stated period or as an open date",
         "speculative": "Speculative application; the list marks the dates as possible, not expected",
-        "available": "Available to at least some people outside research; record details under availability"
+        "available": "Available to at least some people outside research; record details under availability",
+        "not_public": "Built for research, space or infrastructure; no public release planned"
       }
     },
     "social_movements": "Movements the author projects could gain wider support. Fields: id, record_type \"projected_movement\", movement, period {label, start, end}, status (projected | emerging | documented), attribution, origin {list, section, url}, observed[] (ids of records that later document the movement), revisions[]. These are projections, not evidence."
@@ -2606,6 +2607,3654 @@
           "reason": "Author request"
         }
       ]
+    },
+    {
+      "id": "ADV-0097",
+      "product_number": 26,
+      "name": "Precision Neuroscience Layer 7",
+      "category": "Brain–computer interface",
+      "what_it_does": "Brain interfaces already used in clinical research when the timeline begins.",
+      "development_status": "demonstrated",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · clinical research",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · clinical research",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 26.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0098",
+      "product_number": 27,
+      "name": "BrainGate2 with Utah Array",
+      "category": "Brain–computer interface",
+      "what_it_does": "Brain interfaces already used in clinical research when the timeline begins.",
+      "development_status": "demonstrated",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · clinical research",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · clinical research",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 27.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0125",
+      "product_number": 54,
+      "name": "Zynteglo",
+      "category": "Gene therapy",
+      "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2022 · available at the 2026 baseline",
+        "start": 2022,
+        "end": 2022
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2022 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2022",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 54.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0126",
+      "product_number": 55,
+      "name": "Skysona",
+      "category": "Gene therapy",
+      "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2022 · available at the 2026 baseline",
+        "start": 2022,
+        "end": 2022
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2022 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2022",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 55.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0127",
+      "product_number": 56,
+      "name": "Hemgenix",
+      "category": "Gene therapy",
+      "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2022 · available at the 2026 baseline",
+        "start": 2022,
+        "end": 2022
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2022 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2022",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 56.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0128",
+      "product_number": 57,
+      "name": "Adstiladrin",
+      "category": "Gene therapy",
+      "what_it_does": "Gene therapy approved by the FDA in 2022 for a specific eligible patient population.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2022 · available at the 2026 baseline",
+        "start": 2022,
+        "end": 2022
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2022 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2022",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 57.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0129",
+      "product_number": 58,
+      "name": "Vyjuvek",
+      "category": "Gene therapy",
+      "what_it_does": "Gene therapy approved by the FDA in 2023 for specific skin, bleeding or blood disorders.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2023 · available at the 2026 baseline",
+        "start": 2023,
+        "end": 2023
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2023 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2023",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 58.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0130",
+      "product_number": 59,
+      "name": "Roctavian",
+      "category": "Gene therapy",
+      "what_it_does": "Gene therapy approved by the FDA in 2023 for specific skin, bleeding or blood disorders.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2023 · available at the 2026 baseline",
+        "start": 2023,
+        "end": 2023
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2023 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2023",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 59.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0131",
+      "product_number": 60,
+      "name": "Lyfgenia",
+      "category": "Gene therapy",
+      "what_it_does": "Gene therapy approved by the FDA in 2023 for specific skin, bleeding or blood disorders.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2023 · available at the 2026 baseline",
+        "start": 2023,
+        "end": 2023
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2023 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2023",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 60.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0132",
+      "product_number": 61,
+      "name": "Lenmeldy",
+      "category": "Gene therapy",
+      "what_it_does": "Therapy approved by the FDA in 2024.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2024 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2024
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2024 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 61.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0133",
+      "product_number": 62,
+      "name": "Tecelra",
+      "category": "Gene therapy",
+      "what_it_does": "Therapy approved by the FDA in 2024.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2024 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2024
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2024 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 62.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0134",
+      "product_number": 63,
+      "name": "Kebilidi",
+      "category": "Gene therapy",
+      "what_it_does": "Therapy approved by the FDA in 2024.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "FDA approval 2024 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2024
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "FDA approval 2024 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 63.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0135",
+      "product_number": 64,
+      "name": "Apple Vision Pro",
+      "category": "Consumer device",
+      "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2025
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "apple.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 64.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0136",
+      "product_number": 65,
+      "name": "Dexcom Stelo glucose sensor",
+      "category": "Consumer device",
+      "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2025
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "apple.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 65.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0137",
+      "product_number": 66,
+      "name": "Apple Watch sleep apnea notifications",
+      "category": "Consumer device",
+      "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2025
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "apple.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 66.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0138",
+      "product_number": 67,
+      "name": "AirPods Pro 2 Hearing Aid feature",
+      "category": "Consumer device",
+      "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2025
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "apple.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 67.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0139",
+      "product_number": 68,
+      "name": "Meta Ray-Ban Display with Neural Band",
+      "category": "Consumer device",
+      "what_it_does": "Consumer product or feature already introduced, with eligibility requirements for its health uses.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "start": 2024,
+        "end": 2025
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "Introduced or cleared 2024–2025 · available at the 2026 baseline",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2024",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "apple.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 68.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0140",
+      "product_number": 69,
+      "name": "MiniMed 780G",
+      "category": "Automated insulin delivery",
+      "what_it_does": "Automated insulin-delivery system documented by 2026.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · automated insulin delivery",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · automated insulin delivery",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "diabetesjournals.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 69.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0141",
+      "product_number": 70,
+      "name": "Omnipod 5",
+      "category": "Automated insulin delivery",
+      "what_it_does": "Automated insulin-delivery system documented by 2026.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · automated insulin delivery",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · automated insulin delivery",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "diabetesjournals.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 70.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0142",
+      "product_number": 71,
+      "name": "Tandem Mobi",
+      "category": "Automated insulin delivery",
+      "what_it_does": "Automated insulin-delivery system documented by 2026.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · automated insulin delivery",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · automated insulin delivery",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "diabetesjournals.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 71.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0143",
+      "product_number": 72,
+      "name": "Tandem t:slim X2 with Control-IQ",
+      "category": "Automated insulin delivery",
+      "what_it_does": "Automated insulin-delivery system documented by 2026.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · automated insulin delivery",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · automated insulin delivery",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "diabetesjournals.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 72.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0144",
+      "product_number": 73,
+      "name": "iLet Bionic Pancreas",
+      "category": "Automated insulin delivery",
+      "what_it_does": "Automated insulin-delivery system documented by 2026.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · automated insulin delivery",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · automated insulin delivery",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "diabetesjournals.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 73.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0145",
+      "product_number": 74,
+      "name": "Sequel twiist",
+      "category": "Automated insulin delivery",
+      "what_it_does": "Automated insulin-delivery system documented by 2026.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · automated insulin delivery",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · automated insulin delivery",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "diabetesjournals.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 74.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0146",
+      "product_number": 75,
+      "name": "mylife YpsoPump with CamAPS FX",
+      "category": "Automated insulin delivery",
+      "what_it_does": "Automated insulin-delivery system documented by 2026.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · automated insulin delivery",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · automated insulin delivery",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "diabetesjournals.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 75.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0147",
+      "product_number": 76,
+      "name": "Medtronic Hugo RAS",
+      "category": "Surgical robot",
+      "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · surgical robots",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · surgical robots",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 76.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0148",
+      "product_number": 77,
+      "name": "CMR Versius",
+      "category": "Surgical robot",
+      "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · surgical robots",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · surgical robots",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 77.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0149",
+      "product_number": 78,
+      "name": "Distalmotion Dexter",
+      "category": "Surgical robot",
+      "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · surgical robots",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · surgical robots",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 78.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0150",
+      "product_number": 79,
+      "name": "Medtronic Mazor",
+      "category": "Surgical robot",
+      "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · surgical robots",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · surgical robots",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 79.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0151",
+      "product_number": 80,
+      "name": "CMR Versius Plus",
+      "category": "Surgical robot",
+      "what_it_does": "Surgical robotic system. Patient access depends on the hospital, country and procedure.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · surgical robots",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · surgical robots",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 80.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0152",
+      "product_number": 81,
+      "name": "Wandercraft Eve",
+      "category": "Exoskeleton",
+      "what_it_does": "Powered walking and rehabilitation exoskeleton.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · walking exoskeletons",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · walking exoskeletons",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "accessdata.fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 81.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Eve’s 2026 FDA record specifies hands-free walking in defined settings with a trained companion."
+    },
+    {
+      "id": "ADV-0153",
+      "product_number": 82,
+      "name": "Wandercraft Atalante X",
+      "category": "Exoskeleton",
+      "what_it_does": "Powered walking and rehabilitation exoskeleton.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · walking exoskeletons",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · walking exoskeletons",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "accessdata.fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 82.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0154",
+      "product_number": 83,
+      "name": "Indego",
+      "category": "Exoskeleton",
+      "what_it_does": "Powered walking and rehabilitation exoskeleton.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · walking exoskeletons",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · walking exoskeletons",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "accessdata.fda.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 83.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0155",
+      "product_number": 84,
+      "name": "Envision Glasses",
+      "category": "Assistive eyewear",
+      "what_it_does": "Assistive eyewear for people with sight loss.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · assistive eyewear",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · assistive eyewear",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "cnib.ca"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 84.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0156",
+      "product_number": 85,
+      "name": "Ally Solos Glasses",
+      "category": "Assistive eyewear",
+      "what_it_does": "Assistive eyewear for people with sight loss.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · assistive eyewear",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · assistive eyewear",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "cnib.ca"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 85.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0157",
+      "product_number": 86,
+      "name": "eSight Eyewear",
+      "category": "Assistive eyewear",
+      "what_it_does": "Assistive eyewear for people with sight loss.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · assistive eyewear",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · assistive eyewear",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "cnib.ca"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 86.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0158",
+      "product_number": 87,
+      "name": "NuEyes Pro",
+      "category": "Assistive eyewear",
+      "what_it_does": "Assistive eyewear for people with sight loss.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · assistive eyewear",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · assistive eyewear",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "cnib.ca"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 87.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0159",
+      "product_number": 88,
+      "name": "Viz LVO",
+      "category": "Hospital AI software",
+      "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · hospital AI",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · hospital AI",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "viz.ai"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 88.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0160",
+      "product_number": 89,
+      "name": "Viz ICH",
+      "category": "Hospital AI software",
+      "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · hospital AI",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · hospital AI",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "viz.ai"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 89.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0161",
+      "product_number": 90,
+      "name": "Viz ANEURYSM",
+      "category": "Hospital AI software",
+      "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · hospital AI",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · hospital AI",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "viz.ai"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 90.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0162",
+      "product_number": 91,
+      "name": "Viz SDH",
+      "category": "Hospital AI software",
+      "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · hospital AI",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · hospital AI",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "viz.ai"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 91.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0163",
+      "product_number": 92,
+      "name": "Viz PE & AD",
+      "category": "Hospital AI software",
+      "what_it_does": "Hospital software that flags scans for specialist review. Patients can encounter it through emergency care.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In use at the 2026 baseline · hospital AI",
+        "start": 2026,
+        "end": 2026
+      },
+      "attribution": "Documented at the baseline, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "In use at the 2026 baseline · hospital AI",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [
+        {
+          "date": "2026",
+          "places": "United States and other markets; varies by product",
+          "who_could_access": "Eligible patients or buyers",
+          "conditions": "Access depends on eligibility, provider and location"
+        }
+      ],
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "viz.ai"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 92.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0122",
+      "product_number": 51,
+      "name": "1X NEO home robot",
+      "category": "Consumer robot or eyewear",
+      "what_it_does": "Early consumer offering a person could plausibly order in 2027. Reliable, unassisted household labor is a later milestone.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027 · early consumer access estimate",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027 · early consumer access estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "blog.google"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 51.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "NEO advertised initial U.S. deliveries for 2026 and describes remote expert help with unfamiliar jobs."
+    },
+    {
+      "id": "ADV-0123",
+      "product_number": 52,
+      "name": "Gentle Monster intelligent eyewear",
+      "category": "Consumer robot or eyewear",
+      "what_it_does": "Early consumer offering a person could plausibly order in 2027. Reliable, unassisted household labor is a later milestone.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027 · early consumer access estimate",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027 · early consumer access estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "blog.google"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 52.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Reached preorder."
+    },
+    {
+      "id": "ADV-0124",
+      "product_number": 53,
+      "name": "Warby Parker intelligent eyewear",
+      "category": "Consumer robot or eyewear",
+      "what_it_does": "Early consumer offering a person could plausibly order in 2027. Reliable, unassisted household labor is a later milestone.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027 · early consumer access estimate",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027 · early consumer access estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "blog.google"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 53.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Reached preorder."
+    },
+    {
+      "id": "ADV-0072",
+      "product_number": 1,
+      "name": "Scout Traveler SUV",
+      "category": "Vehicle",
+      "what_it_does": "Developer target for the milestone shown.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2027 · developer targets",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Developer or agency target, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027 · developer targets",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "scoutmotors.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 1.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Initial production."
+    },
+    {
+      "id": "ADV-0073",
+      "product_number": 2,
+      "name": "Scout Terra pickup",
+      "category": "Vehicle",
+      "what_it_does": "Developer target for the milestone shown.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2027 · developer targets",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Developer or agency target, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027 · developer targets",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "scoutmotors.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 2.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Initial production."
+    },
+    {
+      "id": "ADV-0074",
+      "product_number": 3,
+      "name": "Waymo Tokyo",
+      "category": "Driverless ride service",
+      "what_it_does": "Developer target for the milestone shown.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2027 · developer targets",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Developer or agency target, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027 · developer targets",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "scoutmotors.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 3.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Commercial driverless ride service in Tokyo."
+    },
+    {
+      "id": "ADV-0075",
+      "product_number": 4,
+      "name": "Lonvoguran ziclumeran (lonvo-z)",
+      "category": "Gene-editing therapy",
+      "what_it_does": "FDA decision on the hereditary angioedema treatment. Intellia projected a first-half 2027 launch if approved.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "March 10, 2027 · FDA decision target",
+        "start": 2027,
+        "end": 2027
+      },
+      "attribution": "Developer or agency target, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "March 10, 2027 · FDA decision target",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "ir.intelliatx.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 4.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0076",
+      "product_number": 5,
+      "name": "Toyota–Idemitsu all-solid-state EV battery",
+      "category": "Battery",
+      "what_it_does": "Start of battery production for use in electric vehicles.",
+      "development_status": "projected",
+      "placement_basis": "target",
+      "projected_period": {
+        "label": "2027–2028 · developer target",
+        "start": 2027,
+        "end": 2028
+      },
+      "attribution": "Developer or agency target, recorded in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2028 · developer target",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 5.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0118",
+      "product_number": 47,
+      "name": "Johnson & Johnson Ottava surgical robot",
+      "category": "Surgical robot",
+      "what_it_does": "First eligible patients at early hospitals for Ottava, and early buyer access for the vehicles. Polestar 7 has the least certain placement.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2032 · estimate",
+        "start": 2027,
+        "end": 2032
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2032 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 47.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Conditional on regulatory clearance and deployment."
+    },
+    {
+      "id": "ADV-0119",
+      "product_number": 48,
+      "name": "Rivian R3",
+      "category": "Vehicle",
+      "what_it_does": "First eligible patients at early hospitals for Ottava, and early buyer access for the vehicles. Polestar 7 has the least certain placement.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2032 · estimate",
+        "start": 2027,
+        "end": 2032
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2032 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 48.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0120",
+      "product_number": 49,
+      "name": "Rivian R3X",
+      "category": "Vehicle",
+      "what_it_does": "First eligible patients at early hospitals for Ottava, and early buyer access for the vehicles. Polestar 7 has the least certain placement.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2032 · estimate",
+        "start": 2027,
+        "end": 2032
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2032 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 49.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0121",
+      "product_number": 50,
+      "name": "Polestar 7",
+      "category": "Vehicle",
+      "what_it_does": "First eligible patients at early hospitals for Ottava, and early buyer access for the vehicles. Polestar 7 has the least certain placement.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2032 · estimate",
+        "start": 2027,
+        "end": 2032
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2032 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "massdevice.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 50.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0089",
+      "product_number": 18,
+      "name": "Joby S4",
+      "category": "Air taxi",
+      "what_it_does": "First fare-paying passenger service on limited routes in an initial market. Aircraft certification and commercial operation are the decisive events.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2033 · estimate",
+        "start": 2027,
+        "end": 2033
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2033 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "evtolindex.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 18.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0090",
+      "product_number": 19,
+      "name": "Archer Midnight",
+      "category": "Air taxi",
+      "what_it_does": "First fare-paying passenger service on limited routes in an initial market. Aircraft certification and commercial operation are the decisive events.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2033 · estimate",
+        "start": 2027,
+        "end": 2033
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2033 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "evtolindex.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 19.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0077",
+      "product_number": 6,
+      "name": "Figure 03",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 6.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0078",
+      "product_number": 7,
+      "name": "Apptronik Apollo",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 7.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0079",
+      "product_number": 8,
+      "name": "Agility Digit",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 8.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0080",
+      "product_number": 9,
+      "name": "Boston Dynamics electric Atlas",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 9.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0081",
+      "product_number": 10,
+      "name": "Fourier GR-3",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 10.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0082",
+      "product_number": 11,
+      "name": "AgiBot A2",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 11.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0083",
+      "product_number": 12,
+      "name": "AgiBot X2",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 12.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0084",
+      "product_number": 13,
+      "name": "Booster T1",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 13.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0085",
+      "product_number": 14,
+      "name": "EngineAI PM01",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 14.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0086",
+      "product_number": 15,
+      "name": "EngineAI T800",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 15.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0087",
+      "product_number": 16,
+      "name": "Kepler K2 Bumblebee",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 16.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0088",
+      "product_number": 17,
+      "name": "Unitree H2",
+      "category": "Humanoid robot",
+      "what_it_does": "Wider contact with this humanoid platform through workplaces, research or services. A privately owned robot that reliably handles several chores in an unfamiliar home is a lower-confidence 2030–2040 estimate for early buyers.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "robotscount.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 17.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0108",
+      "product_number": 37,
+      "name": "CHIME",
+      "category": "Earth-observation satellite",
+      "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate · Earth observation",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate · Earth observation",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "climate.esa.int"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 37.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0109",
+      "product_number": 38,
+      "name": "ROSE-L",
+      "category": "Earth-observation satellite",
+      "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate · Earth observation",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate · Earth observation",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "climate.esa.int"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 38.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0110",
+      "product_number": 39,
+      "name": "LSTM",
+      "category": "Earth-observation satellite",
+      "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate · Earth observation",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate · Earth observation",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "climate.esa.int"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 39.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0111",
+      "product_number": 40,
+      "name": "CIMR",
+      "category": "Earth-observation satellite",
+      "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate · Earth observation",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate · Earth observation",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "climate.esa.int"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 40.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0112",
+      "product_number": 41,
+      "name": "CO2M",
+      "category": "Earth-observation satellite",
+      "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate · Earth observation",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate · Earth observation",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "climate.esa.int"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 41.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0113",
+      "product_number": 42,
+      "name": "CRISTAL",
+      "category": "Earth-observation satellite",
+      "what_it_does": "First usable public data from this Earth-observation mission, staggered by mission. Launch and data validation determine actual access.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2027–2036 · estimate · Earth observation",
+        "start": 2027,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2027–2036 · estimate · Earth observation",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "climate.esa.int"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 42.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0099",
+      "product_number": 28,
+      "name": "PRIMA retinal prosthesis",
+      "category": "Sensory prosthesis",
+      "what_it_does": "Broader specialist access in an initial market, conditional on successful clinical and regulatory progress.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2028–2036 · estimate",
+        "start": 2028,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2028–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "science.xyz"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 28.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "related_advancement_ids": [
+        "ADV-0005"
+      ]
+    },
+    {
+      "id": "ADV-0102",
+      "product_number": 31,
+      "name": "Envoy Acclaim fully implanted cochlear implant",
+      "category": "Sensory prosthesis",
+      "what_it_does": "Broader specialist access in an initial market, conditional on successful clinical and regulatory progress.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2028–2036 · estimate",
+        "start": 2028,
+        "end": 2036
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2028–2036 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "science.xyz"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 31.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0091",
+      "product_number": 20,
+      "name": "BETA ALIA",
+      "category": "Electric aircraft",
+      "what_it_does": "Limited commercial service using the aircraft or a production successor. An early cargo operation and a passenger ticket count as separate milestones.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2028–2038 · estimate",
+        "start": 2028,
+        "end": 2038
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2028–2038 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "evtolindex.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 20.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0092",
+      "product_number": 21,
+      "name": "Vertical Aerospace VX4",
+      "category": "Electric aircraft",
+      "what_it_does": "Limited commercial service using the aircraft or a production successor. An early cargo operation and a passenger ticket count as separate milestones.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2028–2038 · estimate",
+        "start": 2028,
+        "end": 2038
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2028–2038 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "evtolindex.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 21.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0103",
+      "product_number": 32,
+      "name": "BiVACOR Total Artificial Heart",
+      "category": "Artificial heart",
+      "what_it_does": "Eligible patients at specialist centers obtain the device outside its early research setting, if trials support it. First human clinical testing took place in 2024.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2030–2040 · estimate",
+        "start": 2030,
+        "end": 2040
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2030–2040 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "sec.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 32.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0093",
+      "product_number": 22,
+      "name": "Wisk Generation 6 autonomous air taxi",
+      "category": "Aircraft",
+      "what_it_does": "First fare-paying passenger, should the program reach service. Wisk also depends on approval for autonomous passenger operation.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2030–2042 · low-confidence estimate",
+        "start": 2030,
+        "end": 2042
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2030–2042 · low-confidence estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "evtolindex.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 22.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0094",
+      "product_number": 23,
+      "name": "Boom Overture supersonic airliner",
+      "category": "Aircraft",
+      "what_it_does": "First fare-paying passenger, should the program reach service. Wisk also depends on approval for autonomous passenger operation.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2030–2042 · low-confidence estimate",
+        "start": 2030,
+        "end": 2042
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2030–2042 · low-confidence estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "evtolindex.org"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 23.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0114",
+      "product_number": 43,
+      "name": "Darlington BWRX-300 reactor",
+      "category": "Nuclear reactor",
+      "what_it_does": "Electricity from the project. Ontario Power Generation withdrew its previous October 2030 commercial-operation date.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2030s · exact year open",
+        "start": 2030,
+        "end": 2039
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2030s · exact year open",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "opg.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 43.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0095",
+      "product_number": 24,
+      "name": "Synchron Stentrode",
+      "category": "Brain–computer interface",
+      "what_it_does": "Some eligible people with severe paralysis obtain a prescribed communication or computer-control system for sustained home use.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2032–2045 · estimate",
+        "start": 2032,
+        "end": 2045
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2032–2045 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 24.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0096",
+      "product_number": 25,
+      "name": "Paradromics Connexus Direct",
+      "category": "Brain–computer interface",
+      "what_it_does": "Some eligible people with severe paralysis obtain a prescribed communication or computer-control system for sustained home use.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2032–2045 · estimate",
+        "start": 2032,
+        "end": 2045
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2032–2045 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 25.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0104",
+      "product_number": 33,
+      "name": "UP421 pancreatic islet transplant or a successor",
+      "category": "Cell therapy",
+      "what_it_does": "Some eligible people with severe paralysis obtain a prescribed communication or computer-control system for sustained home use.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2032–2045 · estimate",
+        "start": 2032,
+        "end": 2045
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2032–2045 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "clinicaltrials.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 33.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ],
+      "projection_note": "Low-confidence estimate. The family decision is whether an eligible person accepts a cell transplant to restore insulin production."
+    },
+    {
+      "id": "ADV-0105",
+      "product_number": 34,
+      "name": "UCSF streaming brain-to-voice system or its clinical successor",
+      "category": "Brain–computer interface",
+      "what_it_does": "Some eligible people with severe paralysis obtain a prescribed communication or computer-control system for sustained home use.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2032–2045 · estimate",
+        "start": 2032,
+        "end": 2045
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2032–2045 · estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 34.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0100",
+      "product_number": 29,
+      "name": "Cortigent Orion",
+      "category": "Visual prosthesis",
+      "what_it_does": "Limited specialist access if development continues successfully. Both pursue partial restoration of visual function.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2035–2050 · low-confidence estimate",
+        "start": 2035,
+        "end": 2050
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2035–2050 · low-confidence estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "pmc.ncbi.nlm.nih.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 29.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0101",
+      "product_number": 30,
+      "name": "Phoenix99 visual prosthesis",
+      "category": "Visual prosthesis",
+      "what_it_does": "Limited specialist access if development continues successfully. Both pursue partial restoration of visual function.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2035–2050 · low-confidence estimate",
+        "start": 2035,
+        "end": 2050
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2035–2050 · low-confidence estimate",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "pmc.ncbi.nlm.nih.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 30.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0106",
+      "product_number": 35,
+      "name": "ARPA-H PRINT personalized organs",
+      "category": "Organ and eye engineering",
+      "what_it_does": "Scenario window for a first narrowly eligible patient group if the research succeeds. Neither supports a precise release year, and either could fall outside the window.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2040–2060 · exploratory",
+        "start": 2040,
+        "end": 2060
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2040–2060 · exploratory",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "arpa-h.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 35.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0107",
+      "product_number": 36,
+      "name": "ARPA-H THEA whole-eye transplantation",
+      "category": "Organ and eye engineering",
+      "what_it_does": "Scenario window for a first narrowly eligible patient group if the research succeeds. Neither supports a precise release year, and either could fall outside the window.",
+      "development_status": "projected",
+      "placement_basis": "estimate",
+      "projected_period": {
+        "label": "2040–2060 · exploratory",
+        "start": 2040,
+        "end": 2060
+      },
+      "attribution": "Estimate in the author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "2040–2060 · exploratory",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "arpa-h.gov"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 36.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0115",
+      "product_number": 44,
+      "name": "Kairos Hermes test reactor",
+      "category": "Test reactor",
+      "what_it_does": "Belongs in the research or infrastructure history. A household release year would misrepresent who the program serves.",
+      "development_status": "not_public",
+      "placement_basis": "none",
+      "projected_period": {
+        "label": "No public release · research or institutional",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "No public release · research or institutional",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 44.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0116",
+      "product_number": 45,
+      "name": "Axiom AxEMU lunar suit",
+      "category": "Spacesuit",
+      "what_it_does": "Belongs in the research or infrastructure history. A household release year would misrepresent who the program serves.",
+      "development_status": "not_public",
+      "placement_basis": "none",
+      "projected_period": {
+        "label": "No public release · research or institutional",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "No public release · research or institutional",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 45.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
+    },
+    {
+      "id": "ADV-0117",
+      "product_number": 46,
+      "name": "NASA Lunar Terrain Vehicle",
+      "category": "Lunar rover",
+      "what_it_does": "Belongs in the research or infrastructure history. A household release year would misrepresent who the program serves.",
+      "development_status": "not_public",
+      "placement_basis": "none",
+      "projected_period": {
+        "label": "No public release · research or institutional",
+        "start": null,
+        "end": null
+      },
+      "attribution": "Author’s product inventory",
+      "origin": {
+        "list": "Named product inventory",
+        "section": "No public release · research or institutional",
+        "note": "Compiled December 2026. Placements are estimates unless marked as a target or baseline record."
+      },
+      "availability": [],
+      "availability_note": "No public availability recorded.",
+      "ai_design_role": {
+        "level": "unknown",
+        "note": "The inventory does not describe the role of AI in its design."
+      },
+      "reference_domains": [
+        "bciintel.com"
+      ],
+      "sources": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Imported from the author’s named product inventory as product 46.",
+          "reason": "Author request. Products 6–13 of the original inventory were never provided, so the list was renumbered without a gap."
+        }
+      ]
     }
   ],
   "subjects": [],
@@ -2705,6 +6354,10 @@
     {
       "date": "2026-12-10",
       "change": "Schema 1.1: imported the author’s AI timeline lists. Transhumanism inventions and milestones became advancements ADV-0002 to ADV-0071, and social movements became SM-0001 to SM-0077. All are labeled as the author’s projections or as documented demonstrations, with their research links."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Schema 1.2: imported the author’s named product inventory as products 1–92 (ADV-0072 to ADV-0163). Original items 6–13 were never provided, so the list was renumbered without a gap. Each product is placed at its baseline year, developer target or estimated window."
     }
   ],
   "social_movements": [

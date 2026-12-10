@@ -211,7 +211,8 @@
 
   /* ---------- Advancements (inventions) and social movements ---------- */
 
-  var DEV_LABELS = { demonstrated: 'Demonstrated', projected: 'Projected', speculative: 'Speculative', available: 'Available' };
+  var DEV_LABELS = { demonstrated: 'Demonstrated', projected: 'Projected', speculative: 'Speculative', available: 'Available', not_public: 'Not for public release' };
+  var BASIS_LABELS = { baseline: 'Baseline record', target: 'Developer target', estimate: 'Estimate', none: 'No release date' };
 
   // Keep list order; one heading per section of the source list.
   function groupBy(list, keyFn) {
@@ -227,20 +228,27 @@
       }).join('; ')
       : esc(a.availability_note || 'No public availability recorded.');
     var role = a.ai_design_role || { level: 'unknown' }, per = a.projected_period;
-    return '<li class="item" id="' + esc(a.id) + '"><p class="tag"><span class="rid">' + esc(a.id) + '</span>' +
+    return '<li class="item" id="' + esc(a.id) + '"><p class="tag"><span class="rid">' + (a.product_number ? 'No. ' + a.product_number + ' · ' : '') + esc(a.id) + '</span>' +
+      (a.placement_basis ? ' <span>' + esc(BASIS_LABELS[a.placement_basis] || a.placement_basis) + '</span>' : '') +
       (a.development_status ? ' <span class="dev dev-' + esc(a.development_status) + '">' + esc(DEV_LABELS[a.development_status] || a.development_status) + '</span>' : '') +
       (per && per.label ? ' <span>' + esc(per.label) + '</span>' : '') + '</p>' +
       '<h4>' + esc(a.name) + '</h4><p>' + esc(a.what_it_does) + '</p>' +
       (a.projection_note ? '<p class="muted">' + esc(a.projection_note) + '</p>' : '') +
       '<p class="muted">' + (a.attribution ? esc(a.attribution) + ' · ' : '') + 'Availability: ' + avail + ' · AI role in its design: ' + esc(AI_ROLE_LABELS[role.level] || role.level) + '</p>' +
-      ((a.sources || []).length ? sourceLinks(a.sources) : '') + '</li>';
+      ((a.related_advancement_ids || []).length ? '<p class="muted">See also ' + idLinks(a.related_advancement_ids) + '</p>' : '') +
+      ((a.sources || []).length ? sourceLinks(a.sources) : '') +
+      ((a.reference_domains || []).length ? '<p class="muted">Reference cited in the inventory (no page link saved): ' + esc(a.reference_domains.join(', ')) + '</p>' : '') + '</li>';
   }
 
   function advancements(data) {
     var list = data.advancements || [];
     if (!list.length) return '<p class="empty">No advancements recorded yet.</p>';
-    return groupBy(list, function (a) { return a.origin ? a.origin.section.replace(/^Transhumanism · /, '') : 'Named in baseline forecasts'; }).map(function (g) {
-      return '<section class="group"><h3>' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h3><ul class="items">' + g[1].map(advItem).join('') + '</ul></section>';
+    var listName = function (a) { return !a.origin ? 'Named in the baseline forecasts' : /^Transhumanism/.test(a.origin.section) ? 'Transhumanism: humans merging with machines' : a.origin.list; };
+    return groupBy(list, listName).map(function (L) {
+      return '<section class="alist"><h3 class="lh">' + esc(L[0]) + ' <span class="count">' + L[1].length + '</span></h3>' +
+        groupBy(L[1], function (a) { return a.origin ? a.origin.section.replace(/^Transhumanism · /, '') : 'Tesla'; }).map(function (g) {
+          return '<section class="group"><h4 class="gh">' + esc(g[0]) + ' <span class="count">' + g[1].length + '</span></h4><ul class="items">' + g[1].map(advItem).join('') + '</ul></section>';
+        }).join('') + '</section>';
     }).join('');
   }
 
