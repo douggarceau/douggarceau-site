@@ -1,32 +1,199 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A Split in the Species by 2127</title>
-<style>body{max-width:52rem;margin:auto;padding:2rem 1.2rem 5rem;background:#faf9f4;color:#172c35;font:1.1rem/1.55 Georgia,serif}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08}h2{margin-top:2rem}a{color:#005d73}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}.groups section,article{border:1px solid #bac9c7;padding:1rem;background:white}article{margin-bottom:1rem}h3{margin:.2rem 0}blockquote{margin:1rem 0;padding-left:1rem;border-left:3px solid #69978c}</style></head>
-<body><main><a href="/">Home</a><p>Theory · Longitudinal study · 2027–2127</p><h1>A Split in the Species by 2127</h1>
-<p>Could sustained differences in AI adoption lead to a lasting divide between human populations by 2127? The study will track social and technological differences over time. A biological species split is a separate hypothesis requiring evidence of heritable divergence and reproductive isolation.</p>
-<div class="groups"><section><h3>AI adopters</h3><p>Track documented use by individuals and groups, and the share using AI worldwide.</p></section><section><h3>AI non-adopters</h3><p>Track documented non-use at the same scales. Record barriers to access and voluntary non-use separately.</p></section></div>
-<h2>How the hypothesis will be assessed</h2><p>Compare changes over time among comparable populations. Record each source’s definition of adoption, survey dates, denominator and uncertainty. Allow people to change groups and leave unknown status unclassified. Track whether gaps widen, narrow or persist after accounting for differences such as age, income and access.</p>
-<p><strong>Current assessment:</strong> No probability estimate. The two baseline records below document predictions made before the study period. Neither measures divergence between people. Review the forecasts against subsequent production and deployment figures as those become available.</p>
-<h2>2026 baseline evidence</h2><div id="records"></div><p><a href="evidence.json">Open the evidence database (JSON)</a></p></main>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Split in the Species by 2127</title>
+<meta name="description" content="A living, source-linked study by Doug Garceau of how people who adopt AI products and people who do not might diverge between 2027 and 2127.">
+<link rel="canonical" href="https://douggarceau.com/theory/species-split-2127/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Doug Garceau AI Labs">
+<meta property="og:title" content="A Split in the Species by 2127">
+<meta property="og:description" content="A century-long, source-linked study of AI adopters and non-adopters, with every record dated and linked to its source.">
+<meta property="og:url" content="https://douggarceau.com/theory/species-split-2127/">
+<link rel="alternate" type="application/json" href="evidence.json" title="Evidence database (JSON)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap" rel="stylesheet">
+<script src="/nav.js" defer></script>
+<style>
+:root{color-scheme:dark;--bg:#0A1428;--p1:#13294A;--p2:#0F1F36;--ink:#F4F6F9;--lt:#D2D6DB;--red:#B5123A;--yel:#F3E9D2;--sky:#8FB8E8;--line:rgba(212,236,245,.16);--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,#0A1428;color:var(--ink);font:18px/1.6 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:var(--yel)}a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,calc(100% - 32px));margin:auto;padding:28px 0 72px}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:900;max-width:18ch}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}h3{font-size:1.3rem}h4{font-size:1.08rem}
+.kick,.tag,.facts dt,.ctl,.muted,.status,.meta{font-family:var(--lb)}
+.kick{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lt);margin:18px 0 10px}
+.kick a{color:var(--lt)}
+.intro{max-width:62ch;color:var(--lt);font-size:1.1rem}
+.box,.pbox,.rec{background:linear-gradient(var(--p1),var(--p2));border:1px solid var(--line);border-radius:16px}
+section.part{margin-top:56px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 14px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.ctl[hidden]{display:none}
+.ctl .lbl{color:var(--lt);text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-right:4px}
+.ctl button{font:inherit;color:var(--yel);background:transparent;border:1px solid rgba(243,233,210,.55);border-radius:999px;padding:7px 14px;cursor:pointer}
+.ctl button[aria-pressed="true"]{background:var(--yel);color:var(--bg)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.boxes{grid-template-columns:1fr}}
+.pbox{padding:22px 22px 10px;border-top:5px solid var(--sky)}
+.pbox-non{border-top-color:var(--yel)}
+.pbox h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+.pbox .lede{color:var(--lt);margin-top:0}
+.scale{border-top:1px solid var(--line);padding:14px 0 8px}
+.scale h3{font-family:var(--lb);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lt)}
+.js .scale{display:none}.js .scale.on{display:block}
+.planet-note{display:none;font-family:var(--lb);font-size:14px;color:var(--lt);margin:0 0 12px}
+.js.show-planetary .planet-note{display:block}
+.empty{color:var(--lt);font-style:italic;margin:.3em 0 .8em}
+.obs-list{list-style:none;padding:0;margin:0}.obs{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:.6em 0;font-size:.95rem}
+.facts dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lt);padding-top:.25em}
+.facts dd{margin:0}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:6px}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.rec{padding:20px 22px;margin:0 0 18px;scroll-margin-top:60px}
+.rec:target{border-color:var(--yel);box-shadow:0 0 0 2px rgba(243,233,210,.35)}
+.tag{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.tag span{border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.tag .type{color:var(--bg);background:var(--sky);border-color:var(--sky)}
+.rec[data-type="attributed_forecast"] .type{background:var(--yel);border-color:var(--yel)}
+.hyp .type{background:#C9C2E8;border-color:#C9C2E8}
+.adv .type{background:#9FD3C1;border-color:#9FD3C1}
+.tag .rid{color:var(--lt)}.tag .status{color:var(--yel)}
+.who{font-family:var(--lb);font-weight:600;color:var(--lt);margin:0}
+blockquote{margin:12px 0;padding:4px 0 4px 16px;border-left:3px solid var(--red);font-size:1.25rem;font-style:italic}
+.src{padding-left:1.1em;margin:.6em 0}.src li{margin:.2em 0}
+.src a{font-family:var(--lb);font-weight:600}
+.muted{color:var(--lt);font-size:.85em}
+.revs{margin-top:8px;font-size:.92rem}.revs summary{cursor:pointer;font-family:var(--lb);font-size:13px;font-weight:600;color:var(--lt)}
+.period>h3{font-family:var(--lb);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin:26px 0 12px}
+.method{padding:24px}.method p,.method li{max-width:72ch}
+.note{font-family:var(--lb);font-size:14px;color:var(--lt)}
+.notice{border:1px solid var(--yel);border-radius:10px;padding:10px 14px;font-family:var(--lb);font-size:14px}
+.notice:empty{display:none}
+.filtered-empty{display:none}.filtered-empty.on{display:block}
+code{font-size:.9em}
+</style></head>
+<body>
+<main class="wrap">
+<p class="kick">Theory · Longitudinal study · <span>2027–2127</span>, with a 2026 baseline</p>
+<h1>A Split in the Species by 2127</h1>
+<p class="intro">Do people who adopt AI products and people who do not drift apart over a century? This study records dated, sourced evidence about both groups. The evidence may show a widening gap, a stable difference, convergence, or too little evidence to say.</p>
+<p class="notice" id="data-status" role="status"></p>
+
+<div class="ctl" id="scale-ctl" role="group" aria-label="Scale shown in both boxes" hidden>
+<span class="lbl">Scale</span>
+<button type="button" data-scale="individual" aria-pressed="true">Individual</button>
+<button type="button" data-scale="group" aria-pressed="false">Group</button>
+<button type="button" data-scale="planetary" aria-pressed="false">Planetary</button>
+</div>
+<p class="planet-note">Both planetary views describe the same world population. Each share is shown with its date, denominator, coverage and unknown share. Shares from different sources may not add up to 100%.</p>
+<div class="boxes" id="gen-boxes"><!--gen:boxes--><section class="pbox pbox-adopters" aria-labelledby="box-adopters"><h2 id="box-adopters">AI adopters</h2><p class="lede">People and groups with documented adoption, including people who accept some advances and decline others, and people who say they are willing to adopt future AI-recommended advances.</p><div class="scale" data-scale="individual"><h3>Individual</h3><p class="empty">No individual examples are recorded yet. Individuals are added only from public, consented or anonymized information.</p></div><div class="scale" data-scale="group"><h3>Group</h3><p class="empty">No group-level observation is recorded yet.</p></div><div class="scale" data-scale="planetary"><h3>Planetary</h3><p class="empty">No planetary estimate is recorded yet. This view stays empty until a source with worldwide population coverage reports a share.</p></div></section><section class="pbox pbox-non" aria-labelledby="box-non"><h2 id="box-non">AI non-adopters</h2><p class="lede">People and groups with documented non-use, kept apart by reason: deliberate refusal, postponement, lack of access, or stopping.</p><div class="scale" data-scale="individual"><h3>Individual</h3><p class="empty">No individual examples are recorded yet. Individuals are added only from public, consented or anonymized information.</p></div><div class="scale" data-scale="group"><h3>Group</h3><p class="empty">No group-level observation is recorded yet.</p></div><div class="scale" data-scale="planetary"><h3>Planetary</h3><p class="empty">No planetary estimate is recorded yet. This view stays empty until a source with worldwide population coverage reports a share.</p></div></section><!--/gen:boxes--></div>
+
+<section class="part" aria-labelledby="h-hyp">
+<h2 id="h-hyp">Hypothesis</h2>
+<div class="box method">
+<p>The author’s hypothesis is that differences in AI adoption could eventually divide people strongly enough to raise the question of whether humanity is becoming two distinct populations or, in the strongest version, two species. The study keeps three possible outcomes separate: social and technological divergence, durable human augmentation, and biological speciation. A fourth hypothesis tests whether what people say about trusting AI predicts what they later choose.</p>
+<p><strong>Current assessment:</strong> No probability estimate. The likelihood of each outcome is undetermined. The two baseline records are forecasts made before the study window. Neither measures divergence between people.</p>
+</div>
+<div class="cols" id="gen-hypotheses" style="margin-top:18px"><!--gen:hypotheses--><article class="rec hyp" id="H-1"><p class="tag"><span class="type">Study hypothesis</span> <span class="rid">H-1</span></p><h3>Social and technological divergence</h3><p>Populations that differ in AI adoption will show gaps in how they live and work that widen and persist over the study window.</p><h4>Criteria</h4><ul><li>Repeated measurements of comparable populations, using the same adoption definition, at different dates</li><li>Gaps that persist after accounting for age, income, location and access</li><li>Movement between groups recorded rather than hidden</li></ul><dl class="facts"><dt>Possible findings</dt><dd>widening gap · stable difference · convergence · insufficient evidence</dd><dt>Status</dt><dd>Untested</dd><dt>Likelihood</dt><dd>Undetermined. No adoption observations recorded yet.</dd></dl></article><article class="rec hyp" id="H-2"><p class="tag"><span class="type">Study hypothesis</span> <span class="rid">H-2</span></p><h3>Durable human augmentation</h3><p>Some populations will adopt lasting bodily or cognitive augmentations that others do not, producing persistent physical or functional differences between people.</p><h4>Criteria</h4><ul><li>Advancements that change the body or mind and stay in place, such as implants or gene therapies</li><li>Documented prevalence among identifiable populations over time</li><li>Differences that remain if a person later stops using AI products</li></ul><dl class="facts"><dt>Possible findings</dt><dd>widening gap · stable difference · convergence · insufficient evidence</dd><dt>Status</dt><dd>Untested</dd><dt>Likelihood</dt><dd>Undetermined. No augmentation advancement recorded yet.</dd></dl></article><article class="rec hyp" id="H-3"><p class="tag"><span class="type">Study hypothesis</span> <span class="rid">H-3</span></p><h3>Biological speciation</h3><p>The strongest version: diverging populations become separate biological species.</p><h4>Criteria</h4><ul><li>Heritable divergence: genetic differences passed to offspring that distinguish the populations</li><li>Reproductive isolation: the populations do not, or cannot, produce fertile offspring together, whether by biological incompatibility or by sustained barriers to mating</li><li>Both conditions documented by genetic and demographic evidence, not inferred from technology use alone</li></ul><dl class="facts"><dt>Possible findings</dt><dd>criteria met · partial divergence · no divergence · insufficient evidence</dd><dt>Status</dt><dd>Untested</dd><dt>Likelihood</dt><dd>Undetermined. A century spans roughly three to four human generations. The study records evidence against both criteria without estimating likelihood.</dd></dl></article><article class="rec hyp" id="H-4"><p class="tag"><span class="type">Study hypothesis</span> <span class="rid">H-4</span></p><h3>Stated trust and later behavior</h3><p>People who say they will follow recommendations from a trusted AI system adopt later advancements differently from people who evaluate each advancement individually, even when both use the same technology today.</p><h4>Criteria</h4><ul><li>A trust statement recorded before the advancement becomes available</li><li>A later adoption observation for the same subject</li><li>Access status available_with_choice at the time of the decision</li></ul><dl class="facts"><dt>Possible findings</dt><dd>stated trust predicts adoption · no predictive difference · insufficient evidence</dd><dt>Status</dt><dd>Untested</dd><dt>Likelihood</dt><dd>Undetermined. No trust statements recorded yet.</dd></dl></article><!--/gen:hypotheses--></div>
+</section>
+
+<section class="part" aria-labelledby="h-method">
+<h2 id="h-method">Method</h2>
+<div class="box method">
+<h3>Decisions are recorded one advancement at a time</h3>
+<p>A person can adopt one product, decline a second, and reconsider a third years later. Each decision is a separate dated observation, and earlier decisions stay in the record so changes remain visible. A person or group can appear in both boxes.</p>
+<h3>Non-adoption is split by reason</h3>
+<p>Deliberate refusal, postponement, lack of access and stopping are recorded separately. Each decision also records whether the advancement was available and whether the person had a meaningful choice. Unknown status is shown and never assigned to either box.</p>
+<h3>Stated trust is stored apart from actual use</h3>
+<p>Two people may use the same technology in 2027 while approaching the next advancement differently. One evaluates each advancement on its own. The other says they will follow recommendations from a trusted AI system. Their statements are trust statements. Their later choices are adoption observations. Hypothesis H-4 compares the two when a product becomes available and the person can choose.</p>
+<h3>Any new kind of advancement can be added</h3>
+<p>The database accepts product categories that nobody anticipated in 2027. Each advancement records what it does, when and where it became available, who could get it, and the documented role of AI in its design. AI involvement is recorded as unknown when the source gives no basis to determine it.</p>
+<h3>Scale and coverage</h3>
+<p>Individual examples come only from public, consented or anonymized information. Group and planetary figures come only from sources whose population coverage supports them. Each one shows its date, denominator, coverage, the source’s definition of adoption, the share of unknown status, and any stated uncertainty. A view stays empty until the evidence supports it.</p>
+<h3>Reading the evidence over time</h3>
+<p>Comparable populations are compared across dates, after accounting for differences such as age, income, location and access. Biological speciation is assessed only against hypothesis H-3: heritable divergence and reproductive isolation, documented by genetic and demographic evidence.</p>
+<h3>Forecasts are checked, not counted as evidence of divergence</h3>
+<p>Attributed forecasts are kept as quoted. Later production, deployment and adoption figures are entered only when a source supports them, and are linked back to the forecast they test. Each check is published as a dated forecast outcome. Corrections are dated in each record’s history.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="h-reg">
+<h2 id="h-reg">Evidence register</h2>
+<p class="note">Records are listed in date order and labeled by type. Each record has a stable ID, so you can link to it from this page, for example <a href="#F-2026-002">#F-2026-002</a>.</p>
+<div class="ctl" id="type-ctl" role="group" aria-label="Filter records by type" hidden>
+<span class="lbl">Show</span>
+<button type="button" data-type="" aria-pressed="true">All records</button>
+<button type="button" data-type="attributed_forecast" aria-pressed="false">Attributed forecasts</button>
+<button type="button" data-type="adoption_observation" aria-pressed="false">Adoption observations</button>
+<button type="button" data-type="trust_statement" aria-pressed="false">Trust statements</button>
+<button type="button" data-type="deployment_figure" aria-pressed="false">Figures</button>
+<button type="button" data-type="forecast_outcome" aria-pressed="false">Forecast outcomes</button>
+</div>
+<p class="empty filtered-empty" id="filtered-empty">No records of this type yet.</p>
+<div id="gen-register"><!--gen:register--><section class="period"><h3>2026 baseline · before the study window</h3><article class="rec" id="F-2026-001" data-type="attributed_forecast"><p class="tag"><span class="type">Attributed forecast</span> <span class="rid">F-2026-001</span> <span class="status">Open: outcome to be checked</span></p><h4><time datetime="2026-12-03">December 3, 2026</time> · Tesla annual shareholder meeting</h4><p class="who">Elon Musk, Tesla CEO</p><blockquote>“a very useful robot, and one that is made at scale, in roughly Q4 of next year”</blockquote><dl class="facts"><dt>Forecast</dt><dd>Tesla expects Optimus production at scale around October–December 2027. Musk gave no unit threshold in this statement.</dd><dt>Forecast window</dt><dd>October 1, 2027 to December 31, 2027. “Roughly Q4 of next year,” said in December 2026.</dd><dt>Geography</dt><dd>Not specified</dd><dt>Outcome to check</dt><dd>Documented Optimus production volumes and timing.</dd><dt>Note on threshold</dt><dd>The statement sets no unit threshold for “at scale.”</dd><dt>Advancements</dt><dd><a href="#ADV-0001">ADV-0001</a></dd><dt>Outcome</dt><dd>Not yet checked</dd><dt>Later observations</dt><dd>None recorded yet</dd></dl><ul class="src"><li><a href="https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/" rel="noopener">Read the transcript</a> <span class="muted">(stockanalysis.com · transcript)</span></li></ul><details class="revs"><summary>Record history (1)</summary><ul><li><time datetime="2026-12-10">December 10, 2026</time>: Assigned stable id F-2026-001 and added structured fields. Quote unchanged. <span class="muted">Schema 1.0</span></li></ul></details></article><article class="rec" id="F-2026-002" data-type="attributed_forecast"><p class="tag"><span class="type">Attributed forecast</span> <span class="rid">F-2026-002</span> <span class="status">Open: outcome to be checked</span></p><h4><time datetime="2026-12-06">December 6, 2026</time> · The Tim Pool Show interview</h4><p class="who">Elon Musk, Tesla CEO</p><blockquote>“there will be most likely billions of robots”</blockquote><dl class="facts"><dt>Forecast</dt><dd>Billions of robots worldwide by approximately 2036–2041.</dd><dt>Forecast window</dt><dd>2036 to 2041. Approximate, from Musk&#39;s 10-to-15-year horizon counted from December 2026.</dd><dt>Geography</dt><dd>Worldwide</dd><dt>Outcome to check</dt><dd>The estimated number of robots worldwide, with the definition of a robot and the counting method recorded.</dd><dt>Note on threshold</dt><dd>The statement gives no exact figure beyond “billions.” Record each worldwide estimate with the robot definition and counting method its source uses.</dd><dt>Outcome</dt><dd>Not yet checked</dd><dt>Later observations</dt><dd>None recorded yet</dd></dl><ul class="src"><li><a href="https://elonmuskarchive.org/video/tim-pool-2026-12" rel="noopener">Watch the interview and read the transcript</a> <span class="muted">(elonmuskarchive.org · interview video and transcript)</span></li></ul><details class="revs"><summary>Record history (1)</summary><ul><li><time datetime="2026-12-10">December 10, 2026</time>: Assigned stable id F-2026-002 and added structured fields. Quote unchanged. <span class="muted">Schema 1.0</span></li></ul></details></article></section><!--/gen:register--></div>
+
+<h3 style="margin-top:34px">Advancements tracked</h3>
+<div class="cols" id="gen-advancements"><!--gen:advancements--><article class="rec adv" id="ADV-0001"><p class="tag"><span class="type">Advancement</span> <span class="rid">ADV-0001</span></p><h3>Tesla Optimus humanoid robot</h3><dl class="facts"><dt>Category</dt><dd>Humanoid robot</dd><dt>What it does</dt><dd>A general-purpose humanoid robot under development by Tesla.</dd><dt>Availability</dt><dd>No public availability is documented in this database. Record dates, places and eligibility when sources report them.</dd><dt>Role of AI in its design</dt><dd>Unknown. The baseline source does not describe the role of AI in the robot&#39;s design.</dd></dl><ul class="src"><li><a href="https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/" rel="noopener">Tesla annual shareholder meeting transcript</a> <span class="muted">(stockanalysis.com · transcript)</span></li></ul><details class="revs"><summary>Record history (1)</summary><ul><li><time datetime="2026-12-10">December 10, 2026</time>: Record created. <span class="muted">Referenced by forecast F-2026-001.</span></li></ul></details></article><!--/gen:advancements--></div>
+</section>
+
+<section class="part" aria-labelledby="h-data">
+<h2 id="h-data">Data</h2>
+<div class="box method">
+<p><a href="evidence.json"><strong>Open the evidence database (JSON)</strong></a></p>
+<p class="note" id="gen-summary"><!--gen:summary-->Schema 1.0 · updated December 10, 2026 · 2 forecasts · 0 adoption observations · 0 trust statements · 0 figures · 0 outcomes · 1 advancements<!--/gen:summary--></p>
+<p>The file holds hypotheses, advancements, subjects, records and a changelog. Every record has a stable ID that is never reused. Record types are <code>attributed_forecast</code>, <code>adoption_observation</code>, <code>trust_statement</code>, <code>deployment_figure</code> and <code>forecast_outcome</code>. The <code>schema</code> section of the file documents each field and the allowed values for decisions, access status and stated trust. New evidence is added as new records, and changes to existing records are logged with a date.</p>
+<h3>Changes to the record</h3>
+<div id="gen-changelog"><!--gen:changelog--><ul><li><time datetime="2026-12-10">December 10, 2026</time>: Moved to schema 1.0: stable ids, study hypotheses H-1 to H-4, advancement ADV-0001, and empty lists for subjects and observations. Both founding quotes are unchanged.</li><li><time datetime="2026-12-10">December 10, 2026</time>: Created the two baseline forecast records.</li></ul><!--/gen:changelog--></div>
+</div>
+</section>
+</main>
+<script src="render.js"></script>
 <script>
-async function showRecords() {
- const container = document.getElementById('records');
- try {
-  const response = await fetch('evidence.json');
-  if (!response.ok) throw Error();
-  for (const record of await response.json()) {
-   const article = document.createElement('article');
-   for (const [tag, value] of [['h3', record.source], ['p', record.date + ' · ' + record.speaker + ' · ' + record.status], ['blockquote', '“' + record.quote + '”'], ['p', record.forecast]]) {
-    const element = document.createElement(tag);
-    element.textContent = value;
-    article.append(element);
-   }
-   const link = document.createElement('a');
-   link.href = record.url;
-   link.textContent = 'Read the transcript';
-   article.append(link);
-   container.append(article);
+(function () {
+  var doc = document.documentElement, status = document.getElementById('data-status');
+  doc.classList.add('js');
+  var scale = 'individual', type = '';
+
+  function applyScale() {
+    document.querySelectorAll('#gen-boxes .scale').forEach(function (el) { el.classList.toggle('on', el.dataset.scale === scale); });
+    document.querySelectorAll('#scale-ctl button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scale === scale)); });
+    doc.classList.toggle('show-planetary', scale === 'planetary');
   }
- } catch { container.textContent = 'The records could not be displayed. Use the database link below.'; }
-}
-showRecords();
-</script></body></html>
+  function applyType() {
+    var shown = 0;
+    document.querySelectorAll('#gen-register .period').forEach(function (p) {
+      var any = false;
+      p.querySelectorAll('.rec').forEach(function (r) { var ok = !type || r.dataset.type === type; r.hidden = !ok; if (ok) any = true; });
+      p.hidden = !any; if (any) shown++;
+    });
+    document.getElementById('filtered-empty').classList.toggle('on', shown === 0);
+    document.querySelectorAll('#type-ctl button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === type)); });
+  }
+  function wire() {
+    document.getElementById('scale-ctl').hidden = false;
+    document.getElementById('type-ctl').hidden = false;
+    document.querySelectorAll('#scale-ctl button').forEach(function (b) { b.onclick = function () { scale = b.dataset.scale; applyScale(); }; });
+    document.querySelectorAll('#type-ctl button').forEach(function (b) { b.onclick = function () { type = b.dataset.type; applyType(); }; });
+    applyScale(); applyType();
+  }
+  // A link to a record ID shows all record types so the target is visible.
+  window.addEventListener('hashchange', function () { if (type) { type = ''; applyType(); var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } });
+
+  wire();
+  if (!window.SpeciesSplit || !window.fetch) return;
+  fetch('evidence.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var s = window.SpeciesSplit.sections(data);
+      Object.keys(s).forEach(function (k) { var el = document.getElementById('gen-' + k); if (el) el.innerHTML = s[k]; });
+      applyScale(); applyType();
+      if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    })
+    .catch(function () {
+      status.textContent = 'The live evidence database could not be loaded. The records below are the copy built into this page. Use the JSON link under Data for the current file.';
+    });
+})();
+</script>
+</body></html>
