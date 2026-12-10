@@ -124,6 +124,10 @@ Decades estimate when a movement could gain wider support. All entries are specu
 
 ## Transhumanism — humans merging with machines and computers
 
+### 2010s — demonstrated
+
+- **2018.** MIT demonstrated AlterEgo, a wearable that recognizes deliberately articulated silent words from electrical muscle signals at the skin of the lower face and neck. [MIT research paper](https://www.media.mit.edu/publications/alterego-IUI/)
+
 ### 2020s — demonstrated
 
 - **2023.** Researchers connected a lab-grown brain organoid to electrodes for computing experiments. [Nature Electronics](https://www.nature.com/articles/s41928-023-01069-w)
