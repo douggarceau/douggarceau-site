@@ -30,6 +30,14 @@ function reg(id, kind) { if (!id) return err(kind + ' without id'); if (ids[id])
   var lvl = a.ai_design_role && a.ai_design_role.level;
   if (['unknown', 'none', 'assisted', 'primary'].indexOf(lvl) < 0) err(a.id + ' ai_design_role.level must be unknown|none|assisted|primary');
   (a.availability || []).forEach(function (v) { if (!DATE.test(v.date || '')) err(a.id + ' availability date ' + v.date); });
+  if (a.development_status && !(V.development_status || {})[a.development_status]) err(a.id + ' bad development_status ' + a.development_status);
+  (a.sources || []).forEach(function (s) { if (!/^https?:\/\//.test(s.url || '')) err(a.id + ' source url ' + s.url); });
+});
+(data.social_movements || []).forEach(function (m) {
+  reg(m.id, 'movement');
+  if (!/^SM-\d{4}$/.test(m.id)) err('bad movement id ' + m.id);
+  if (!m.movement) err(m.id + ' missing movement');
+  if (['projected', 'emerging', 'documented'].indexOf(m.status) < 0) err(m.id + ' bad status ' + m.status);
 });
 (data.subjects || []).forEach(function (s) {
   reg(s.id, 'subject');
@@ -72,6 +80,7 @@ function ref(from, id, kind) { if (id && ids[id] !== kind) err(from + ' refers t
   ref(r.id, r.forecast_id, 'record');
   ['outcome_record_ids', 'related_record_ids', 'related_forecast_ids', 'evidence_record_ids'].forEach(function (f) { (r[f] || []).forEach(function (i) { ref(r.id, i, 'record'); }); });
 });
+(data.social_movements || []).forEach(function (m) { (m.observed || []).forEach(function (i) { ref(m.id, i, 'record'); }); });
 // The two founding records must stay, with their quotes unchanged.
 var founding = {
   'F-2026-001': ['2026-12-03', 'a very useful robot, and one that is made at scale, in roughly Q4 of next year', 'https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/'],
