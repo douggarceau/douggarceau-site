@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Divide · Research Paper and Century Projection</title>
+<meta name="description" content="A sourced 2026 baseline, a prospective field study, and reproducible adopter and non-adopter projections for every January 31 through 2127.">
+<link rel="canonical" href="https://douggarceau.com/theory/species-split-2127/research/">
+<meta property="og:title" content="The AI Divide · Research Paper and Century Projection">
+<meta property="og:url" content="https://douggarceau.com/theory/species-split-2127/research/">
+<script src="/nav.js" defer></script>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-padding-top:4rem}
+body{margin:0;background:#10171e;color:#e9edf0;font:1rem/1.7 system-ui,sans-serif}
+main{max-width:74rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+a{color:#a8dded;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:focus-visible{outline:2px solid #f1d394;outline-offset:4px}
+h1,h2,h3{color:#f6ebd5;line-height:1.22}
+h1{font-size:clamp(2.5rem,7vw,4rem);margin:.6rem 0}
+h2{margin-top:2rem;font-size:clamp(1.4rem,4vw,2rem)}
+h3{margin-top:1.6rem}
+p,li{max-width:81ch}
+nav ul{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;padding:0;list-style:none}
+.kicker{color:#b9cad1;margin-bottom:.2rem}
+.downloads{padding:.65rem 1.2rem;border:1px solid #405462;border-radius:.7rem;background:#18242d;margin:1.2rem 0}
+.downloads h2{margin:0;font-size:1.15rem}
+.table-scroll{overflow:auto;margin:1rem 0;border:1px solid #405462;border-radius:.4rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:.6rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid #405462}
+thead{background:#20323e}
+pre{overflow:auto;padding:1rem;background:#18242d;border-radius:.35rem}
+code{font-size:.93em}
+@media print{html{color-scheme:light}body{background:#fff;color:#111}main{padding:0}nav,.downloads{display:none}h1,h2,h3,a{color:#111}thead,pre{background:#eee}.table-scroll{overflow:visible}table{font-size:.78rem}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Project navigation"><ul>
+<li><a href="../">Study</a></li>
+<li><a href="../timeline/">Century Timeline</a></li>
+<li><a href="../book/">Scenario archive</a></li>
+</ul></nav>
+<p class="kicker">Research paper and century projection</p>
+<section class="downloads" aria-labelledby="downloads-title">
+<h2 id="downloads-title">Research downloads</h2>
+<nav aria-label="Research downloads"><ul>
+<li><a href="AI-Divide-Research-Paper-v2.md" download>Paper source</a></li>
+<li><a href="AI-Divide-Research-Series-v2.csv" download>Annual projections (CSV)</a></li>
+<li><a href="AI-Divide-Sensitivity-Envelope.csv" download>Sensitivity analysis (CSV)</a></li>
+<li><a href="AI-Divide-Research-Model-v2.py" download>Reproducible model (Python)</a></li>
+</ul></nav>
+</section>
+<article>
+<section id="the-ai-divide" class="level1">
+<h1>The AI Divide</h1>
+<section id="a-century-study-of-adoption-and-refusal-20272127" class="level2">
+<h2>A Century Study of Adoption and Refusal, 2027–2127</h2>
+<p><strong>A project by Doug Garceau</strong><br />
+<strong>Research article and prospective study protocol · Revision 2 · December 2026 · with a January 31, 2026 evidence baseline</strong></p>
+<section id="abstract" class="level3">
+<h3>Abstract</h3>
+<p>This study asks whether repeated choices about artificial intelligence produce durable differences in work, access to services, autonomy or biological function. It uses a published baseline, specifies a prospective observational design, and projects outcomes for adopters and non-adopters every January 31 from 2027 to 2127. The complementary model treats adoption as a reversible annual state and derives outcome gaps from explicit assumptions about task exposure, institutional spillovers and access channels. In 2127 its three scenarios yield work gaps of 1.3, 8.5 and 23.4 hours per 100 reference hours for an identical task basket, and service gaps of 0.2, 5.6 and 16.5 percentage points. These are conditional model outputs. A signed sensitivity envelope admits reversals on both outcomes. The proposed primary study is a cluster-randomized test of whether equivalent staffed service channels improve completion among baseline non-users, including residents who never initiate a renewal. Near-term experiments show that measured work effects vary by task and context. The available evidence supplies no estimate of century-long divergence, durable augmentation prevalence or biological speciation attributable to AI adoption.</p>
+</section>
+</section>
+<section id="1-who-is-the-adopter" class="level2">
+<h2>1. Who is the adopter?</h2>
+<p>One person can use an AI writing tool, refuse an automated spending agent, and depend on a public agency that uses AI behind the scenes. Each is a different exposure. Treating those decisions as one personality trait would confuse what someone uses with what they can afford, what their employer requires and what they are willing to delegate.</p>
+<p>The unit of observation is therefore a person, a specific advancement and a time interval. Record the capability, the decision, intensity of use, whether there was meaningful choice and the source of the record. Distinguish voluntary adoption, constrained use, deliberate refusal, postponement, lack of access, discontinuation and unknown status. Keep institutional exposure and stated trust as separate fields. People may move among these states. Each interval remains in the record.</p>
+<p>The century model uses a simpler population variable: direct use of general-purpose generative AI or a functionally comparable successor in the previous three months. “Non-user” in that model is the complement of recent use. It includes former users and people who never had a practical opportunity to adopt. When the empirical question concerns refusal, its comparison group must consist of people who had that opportunity and chose to decline. The model’s exposure definition is deliberately narrow enough to give future versions a measurement anchor.</p>
+</section>
+<section id="2-what-was-knowable-on-january-31-2026" class="level2">
+<h2>2. What was knowable on January 31, 2026?</h2>
+<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Population and period</th>
+<th>What can be inferred</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>32.7% reported generative AI use in the prior three months</td>
+<td>EU residents aged 16–74 in the 2025 Eurostat ICT survey. Released December 16, 2025.</td>
+<td>Uptake among a defined population. The remainder contains distinct non-use reasons that this estimate does not resolve.</td>
+</tr>
+<tr class="even">
+<td>34% reported ever using ChatGPT. The figures were 58% among ages 18–29 and 10% among ages 65 and older.</td>
+<td>Pew survey of 5,123 U.S. adults, February 24–March 2, 2025.</td>
+<td>A product-specific adoption difference by age. Cohort, access and lifecycle effects remain entangled.</td>
+</tr>
+<tr class="odd">
+<td>More than one third used generative AI, with a reported age gap of 53.6 percentage points</td>
+<td>Public OECD report on available 2025 uptake data, released January 28, 2026.</td>
+<td>Uptake differed across the surveyed populations. The OECD percentage is a separate series from the EU and U.S. estimates.</td>
+</tr>
+<tr class="even">
+<td>A 40% reduction in time and an 18% increase in rated quality</td>
+<td>Randomized access to ChatGPT for selected professional writing tasks involving 453 participants.</td>
+<td>An experimental effect on the studied assignments and participants. Broad productivity and wage effects require separate evidence.</td>
+</tr>
+<tr class="odd">
+<td>An estimated 19% increase in completion time</td>
+<td>Early-2025 randomized trial on 246 tasks among 16 experienced open-source developers working in familiar repositories.</td>
+<td>A task- and tool-specific result from a small developer sample. It is evidence for testing unfavorable effects as well as favorable effects.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three rows measure uptake or differences in uptake. The last two measure work under an intervention. The two kinds of result answer different questions. Even within work studies, a writing time saving and slower completion on familiar codebases can coexist. Customer-support field research and Danish administrative-record research add a third distinction. Changes in task performance and changes in earnings or paid hours can occur on different schedules and depend on how a workplace distributes gains. The Danish paper reports small early aggregate effects for the covered workplaces and occupations. Its revised evidence belongs to the ongoing literature review, with its publication date carried separately from the January baseline. <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20251216-3">Eurostat December release</a> · <a href="https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/">Pew 2025</a> · <a href="https://www.oecd.org/en/about/news/announcements/2026/01/ai-use-by-individuals-surges-across-the-oecd-as-adoption-by-firms-continues-to-expand.html">OECD January release</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37440646/">Noy and Zhang</a> · <a href="https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf">METR developer trial</a> · <a href="https://doi.org/10.1093/qje/qjae044">Brynjolfsson, Li and Raymond</a> · <a href="https://www.nber.org/papers/w33777">Humlum and Vestergaard</a>.</p>
+<section id="later-2026-releases-and-the-baseline-cutoff" class="level3">
+<h3>Later 2026 releases and the baseline cutoff</h3>
+<p>The evidence register should carry both observation dates and publication dates. A February survey cannot enter the record as knowledge available on January 31. Pew’s June 2026 report gives a 44% ChatGPT estimate under changed question wording. Retain the published value and flag the series break. Separately, 67% of surveyed chatbot non-users said they were unlikely to use chatbots over the next 12 months. Store that as stated intention with its non-user denominator. It supplies no record of a person declining after receiving a practical offer. <a href="https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-appendix-detailed-chart-and-tables/">Pew appendix</a> · <a href="https://www.pewresearch.org/internet/2026/06/17/why-dont-people-use-chatbots/">Pew non-use study</a>.</p>
+</section>
+</section>
+<section id="3-four-hypotheses-and-what-could-overturn-them" class="level2">
+<h2>3. Four hypotheses and what could overturn them</h2>
+<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Hypothesis</th>
+<th>Measurement</th>
+<th>Decision rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H-1. Social and technological divergence</td>
+<td>Compare a fixed work basket, successful completion of eligible transactions within 30 days, and decision autonomy. Report employment, earnings, take-up of services and costs as secondary endpoints.</td>
+<td>A gap must widen on a prespecified outcome over comparable waves by a meaningful margin, with uncertainty and attrition assessed. Stable, narrowing and directionally mixed outcomes are allowed.</td>
+</tr>
+<tr class="even">
+<td>H-2. Durable augmentation</td>
+<td>Compare people eligible for a specified intervention. Record baseline function, dependence on active support, follow-up after cessation where appropriate, complications and alternative care.</td>
+<td>Demonstrate durable functional or physical differences in identified cohorts. Effects that require active equipment and effects that persist after its removal answer different questions.</td>
+</tr>
+<tr class="odd">
+<td>H-3. Biological speciation</td>
+<td>Use consented, disclosure-reviewed genetic and demographic evidence of heritable divergence and sustained reproductive isolation. Track gene flow and fertile descendants across defined populations.</td>
+<td>Distinctive inherited traits and social clustering are insufficient by themselves. Continued intergroup reproduction can count against a claimed split in the populations observed. Sparse or unrepresentative evidence yields an unresolved finding.</td>
+</tr>
+<tr class="even">
+<td>H-4. Stated trust predicts later use</td>
+<td>Record trust before a specific technology becomes available and measure adoption after the same practical offer.</td>
+<td>Evaluate incremental prediction over prior use, access, price and product class. Test calibration and prediction on future or held-out cohorts. Attitude surveys alone cannot establish predictive validity.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Long-lasting somatic interventions already exist. The 2023 FDA approval of Casgevy, which uses modified blood stem cells from the treated person, illustrates why durability and inheritance are separate questions. It supplies no evidence that AI users are developing into a different species. A genomic study estimates historical human generation time at 26.9 years on average, which places a century on the scale of roughly four generations. The project’s numerical projection concerns H-1. H-2 through H-4 require distinct evidence and have no defensible numerical century estimate in the available inputs. <a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease">FDA</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36608127/">Wang et al.</a>.</p>
+</section>
+<section id="31-primary-empirical-paper-does-an-equivalent-service-channel-prevent-an-ai-access-penalty" class="level2">
+<h2>3.1 Primary empirical paper: Does an equivalent service channel prevent an AI access penalty?</h2>
+<p>The primary empirical contribution is a prospective test of whether an institutional design choice changes access for baseline non-users. The target service is a recurring public-benefit renewal with an auditable eligibility roster, a fixed renewal deadline and an administrative outcome. Recruit agencies in which maintaining a staffed channel is feasible and where the public-service interface can vary across catchments. Report the eligible roster, including people who never initiate a renewal. The century simulation uses an attempted-transaction endpoint. The field study's primary endpoint instead includes all eligibles, through the decomposition in Section 3.3. Estimation requires partner-agency data and prospective registration.</p>
+<section id="intervention-allocation-and-sample" class="level3">
+<h3>Intervention, allocation, and sample</h3>
+<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Specification to register before examining outcomes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Eligibility and time zero</td>
+<td>An otherwise eligible beneficiary enters on the date their renewal window opens. Determine baseline AI use and covariates before catchment assignment is disclosed. Define recent direct use using the same three-month window across sites.</td>
+</tr>
+<tr class="even">
+<td>Assignment</td>
+<td>Randomize independent service catchments, blocked by jurisdiction, baseline completion, backlog and catchment size. Assignment changes the availability of enhanced non-AI access. Enrollment and service eligibility follow existing rules.</td>
+</tr>
+<tr class="odd">
+<td>Intervention</td>
+<td>Offer a staffed phone or in-person workflow with equivalent eligibility rules, appeal rights, fees and processing priority, plus accessible notices explaining both routes. Record actual hours, abandonment, language coverage, backlog and staff adherence.</td>
+</tr>
+<tr class="even">
+<td>Comparison</td>
+<td>Usual compliant access with existing channels and protections. Specify what usual access provides at every site. Estimate the incremental effect of improving equivalence from that local baseline.</td>
+</tr>
+<tr class="odd">
+<td>Primary endpoint</td>
+<td>Valid renewal recorded within 30 days of eligibility-window opening among everyone in the eligible roster, whether or not a request was initiated. A confirmed non-initiation with complete ascertainment counts as zero. Unlinked or unobservable outcomes remain missing.</td>
+</tr>
+<tr class="even">
+<td>Follow-up and secondary endpoints</td>
+<td>30-day primary window. Report 90-day completion, initiation, waiting and appeal times, administrative errors, cost, and channel use. Check whether faster completion comes at the expense of accuracy or access for other groups.</td>
+</tr>
+<tr class="odd">
+<td>Analysis population</td>
+<td>All eligible residents in randomized catchments. The primary estimand is prespecified for baseline non-users. Capture baseline use by multiple survey modes and publish the share with unobserved use.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Let Z be the assigned catchment policy, B=0 denote baseline direct non-use, and Y(z) be whether a person completes renewal within 30 days under assignment z. The primary estimand is the intention-to-treat risk difference <strong>τ₀ = E[Y(1) − Y(0) | B=0]</strong>. Positive τ₀ means the channel intervention improves completion among baseline non-users. Let τ₁ be the corresponding contrast for baseline users. Under a fixed target population, <strong>τ₀ − τ₁</strong> is the policy-induced reduction of the user-minus-non-user completion gap. This interaction is secondary and requires its own precision calculation. Baseline use is an effect modifier, not a randomized treatment. A coefficient contrasting users with non-users cannot inherit the causal interpretation of randomized channel assignment.</p>
+<p>Prespecify a five-percentage-point policy-relevant effect and report the estimate with a 95% interval. A result with a lower bound above zero supports improvement. A lower bound above five points supports an improvement that clears the policy threshold. An upper bound below five points rules out an improvement of that size under the model and assumptions. A wide interval spanning the threshold leaves that decision unresolved. For scientific claims about narrowing the gap, report the interval on the interaction directly. A benefit to non-users and an individually non-significant result for users are insufficient evidence of a differential effect.</p>
+</section>
+<section id="estimation-precision-and-threats-to-validity" class="level3">
+<h3>Estimation, precision, and threats to validity</h3>
+<p>Estimate person-weighted marginal risks within the prespecified baseline group, accounting for blocked randomization and catchment clustering. Use prespecified adjustment for prior completion, age, geography and other preassignment predictors to improve precision. Include allocation-respecting randomization inference for a sharp null as a check, and report finite-cluster uncertainty with the number of effective clusters. Distinguish the person-average from the catchment-average effect, particularly if cluster size is informative. Treat actual channel choice as a postassignment mediator. The intention-to-treat estimate remains the primary result under noncompliance. Any mechanism or adherence analysis needs additional assumptions.</p>
+<p>An illustrative equal-allocation calculation for 80% power, two-sided 5% size, a baseline probability of 0.80 and a five-point effect uses about 2,007 effective baseline non-users across both arms under a common-variance normal approximation. At 40 baseline non-users per catchment and an intraclass correlation of 0.02, the design effect is 1.78, requiring roughly 90 catchments before allowance for missing data or size imbalance. Dividing by 0.85 as a rough allowance for 15% data loss puts the budget near 106 catchments. These quantities are planning assumptions. Use blinded pilot data for the actual sample plan and simulate the blocked estimand, effective number of catchments, unequal cluster sizes and expected outcome ascertainment before enrollment. The main-effect calculation confers no power guarantee for the interaction.</p>
+<p><strong>Interference.</strong> Staffing can draw callers from control catchments or shift queues across jurisdictions. Record cross-catchment calls, overflow, common contractor capacity and resident crossover. Use non-overlapping operational clusters where possible. If shared staffing defeats that unit of randomization, redesign at the provider level or explicitly randomize coverage saturation and estimate spillovers within a prespecified exposure mapping. Randomization of a catchment can identify the assignment effect under the implemented allocation. Transporting it to universal coverage requires additional interference assumptions. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2600548/">Hudgens and Halloran, 2008</a>.</p>
+<p><strong>Missing outcomes.</strong> For an arm with observed completion rate r and missing-outcome fraction m, the all-eligible completion risk lies between (1−m)r and (1−m)r+m without assumptions about missing binary outcomes. For the risk difference, subtract the control upper bound from the treatment lower bound, and the control lower bound from the treatment upper bound. For example, observed rates of 85% and 80% with 10% missing in each arm yield a risk-difference interval of −5.5 to +14.5 points before sampling uncertainty. A five-point complete-case difference therefore does not establish even the sign under arbitrary missingness. Report parallel sensitivity analyses for unobserved baseline AI status and validation error from a re-interview subsample.</p>
+<p><strong>Observational fallback.</strong> If randomized rollout is infeasible, preregister eligibility, treatment timing and target estimand before using staggered adoption. Estimate group-time effects with appropriate never-treated or not-yet-treated jurisdictions. Document concurrent policy changes, test for anticipation and inspect pre-period trends and placebo outcomes. Use design-based cohort comparisons that allow heterogeneous effects over time. Report the credible identifying assumptions and treat the resulting estimates as associational where parallel trends, overlap, or interference control fail. <a href="https://pubmed.ncbi.nlm.nih.gov/26994063/">Hernán and Robins, 2016</a> · <a href="https://arxiv.org/abs/1803.09015">Callaway and Sant’Anna</a>.</p>
+</section>
+</section>
+<section id="32-what-the-trial-would-identify" class="level2">
+<h2>3.2 What the trial would identify</h2>
+<p>The channel experiment can identify the causal effect of an improved service option in the study population, conditional on implementation and the assignment design. It cannot identify the causal effect of adopting personal AI. That second question requires an access or encouragement trial with its own treatment definition, selection assumptions and account of employer or agency use. The field experiment likewise cannot validate a century trajectory in one step. It directly tests one mechanism that would otherwise be stipulated in the long-range model.</p>
+</section>
+<section id="33-transporting-the-experiment-into-the-projection" class="level2">
+<h2>3.3 Transporting the experiment into the projection</h2>
+<p>Separate initiation and completion. For a specified eligible population and policy, let I be initiation within the follow-up window and C be timely completion given initiation. Since completion requires initiation, the eligible-population probability is Pr(I=1) × Pr(C=1 | I=1). Both components can respond to policy. The conditional completion contrast can reflect a change in the composition of applicants, even under randomized catchment assignment. Retain it as an operational measure and treat the all-eligible contrast as the causal policy endpoint.</p>
+<p>The book’s service scenario isolates one term in this decomposition. A service disadvantage of q×d can be consistent with many combinations of the fraction experiencing a disadvantaged route q and the conditional shortfall d. Completing the study would measure channel opportunity, initiation and processing outcomes separately. A field effect on the eligible roster can revise the combined policy scenario. Updating q and d individually requires additional channel-level information and assumptions about selection into channels. Adoption rates alone update neither. When transport to a new jurisdiction is contemplated, report differences in population, capacity and legal requirements, standardize only over supported covariate ranges, and leave unsupported settings as scenario analyses.</p>
+</section>
+<section id="4-the-century-model" class="level2">
+<h2>4. The century model</h2>
+<p>The adoption series uses an EU-like reference population ages 16–74. The model starts from the EU’s measured 32.7% recent use. The work metric is hours required to produce the same output at a fixed quality on a reference basket, originally normalized to 100 hours. The service metric is the share of attempted eligible routine transactions completed within 30 days. People who never attempt to apply are outside that metric and must be measured independently. The hypothetical 85% service starting condition and the 100-hour reference are modeling conventions. The data export includes only observed uptake for 2026.</p>
+<section id="41-entry-and-exit" class="level3">
+<h3>4.1 Entry and exit</h3>
+<p>If p is this year’s direct-use share, a is the probability that a non-user enters use and b the probability that a user exits, the next wave is:</p>
+<pre><code>p_next = p + a × (1 − p) − b × p</code></pre>
+<p>This is a population accounting model with constant scenario-specific transition parameters. Given those parameters the long-run share is a/(a+b). In this implementation age entry, exit, migration and cohort replacement are absorbed into the aggregate rates. The rates are scenario inputs. A single prevalence point cannot identify them. Repeated cohort transitions would let a later model estimate them separately.</p>
+</section>
+<section id="42-work" class="level3">
+<h3>4.2 Work</h3>
+<p>Let t be years after the 2026 baseline. The build-out factor B(t) = 1 − 2^(−t/25) grows from zero toward one. The 25-year half-life is an assumption common to all scenarios. Let f be the susceptible share of the reference basket, g the net time saving on that share when the scenario is mature, and s the fraction of the direct gain available indirectly to non-users. Then:</p>
+<pre><code>Direct-user hours = 100 × (1 − f × g × B)
+Non-user hours    = 100 × (1 − s × f × g × B)
+Work gap          = 100 × f × g × (1 − s) × B</code></pre>
+<p>The index concerns additional system diffusion after the baseline. Its zero starting gap is a normalization, and it makes no claim that adopter and non-adopter outcomes were equal in 2026. Net savings include any review and rework. If an intervention increases the time needed to reach equal quality, g can be negative in a sensitivity test.</p>
+</section>
+<section id="43-public-services" class="level3">
+<h3>4.3 Public services</h3>
+<p>The common completion benchmark improves from 0.85 toward 0.90 as systems mature. Let q be the mature fraction of transactions for which users without direct AI face a channel disadvantage and d the probability-point shortfall within those transactions. Then:</p>
+<pre><code>Direct-user completion = 0.85 + 0.05 × B
+Non-user completion    = Direct-user completion − q × d × B
+Service gap            = q × d × B</code></pre>
+<p>This is a mixture calculation. An agency that improves its processing for everyone changes the common benchmark. An agency that keeps equivalent access routes reduces q or d. The design does not infer service completion from adoption prevalence. A high-adoption jurisdiction can have a small or a large service gap depending on its institutional rules.</p>
+</section>
+<section id="44-inputs" class="level3">
+<h3>4.4 Inputs</h3>
+<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th style="text-align: right;">Annual entry / exit</th>
+<th style="text-align: right;">Susceptible task share f</th>
+<th style="text-align: right;">Net mature gain g</th>
+<th style="text-align: right;">Spillover s</th>
+<th style="text-align: right;">Disadvantaged channel share q</th>
+<th style="text-align: right;">Within-channel shortfall d</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Near parity</td>
+<td style="text-align: right;">7.5% / 0.5%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">35%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">3 points</td>
+</tr>
+<tr class="even">
+<td>Persistent gap</td>
+<td style="text-align: right;">5.0% / 1.2%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">20 points</td>
+</tr>
+<tr class="odd">
+<td>Widening gap</td>
+<td style="text-align: right;">4.0% / 1.8%</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">32 points</td>
+</tr>
+</tbody>
+</table></div>
+<p>These parameter bundles illustrate strong sharing of gains, partial sharing and concentration. Their names identify outcome patterns within a conditional exercise. No probabilities attach to them. Near parity includes a small emerging gap from the normalized zero baseline. An observed convergence claim would require a measured prior gap that subsequently shrank.</p>
+</section>
+</section>
+<section id="5-results-to-january-31-2127" class="level2">
+<h2>5. Results to January 31, 2127</h2>
+<p>Work values below are hours per 100 reference hours. Service values show the share completed within 30 days. Each pair reports the direct user first. The export carries all years and all three scenarios. Displayed values have been rounded.</p>
+<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Wave</th>
+<th>Scenario</th>
+<th style="text-align: right;">Recent users</th>
+<th style="text-align: right;">Work hours, user / non-user</th>
+<th style="text-align: right;">Service completion, user / non-user</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2027</td>
+<td>Near parity</td>
+<td style="text-align: right;">37.6%</td>
+<td style="text-align: right;">99.6 / 99.7</td>
+<td style="text-align: right;">85.14% / 85.13%</td>
+</tr>
+<tr class="even">
+<td>2027</td>
+<td>Persistent gap</td>
+<td style="text-align: right;">35.7%</td>
+<td style="text-align: right;">99.5 / 99.7</td>
+<td style="text-align: right;">85.14% / 84.97%</td>
+</tr>
+<tr class="odd">
+<td>2027</td>
+<td>Widening gap</td>
+<td style="text-align: right;">34.8%</td>
+<td style="text-align: right;">99.2 / 99.9</td>
+<td style="text-align: right;">85.14% / 84.66%</td>
+</tr>
+<tr class="even">
+<td>2052</td>
+<td>Near parity</td>
+<td style="text-align: right;">86.8%</td>
+<td style="text-align: right;">92.8 / 93.5</td>
+<td style="text-align: right;">87.57% / 87.46%</td>
+</tr>
+<tr class="odd">
+<td>2052</td>
+<td>Persistent gap</td>
+<td style="text-align: right;">71.6%</td>
+<td style="text-align: right;">89.7 / 94.3</td>
+<td style="text-align: right;">87.57% / 84.49%</td>
+</tr>
+<tr class="even">
+<td>2052</td>
+<td>Widening gap</td>
+<td style="text-align: right;">61.3%</td>
+<td style="text-align: right;">85.0 / 97.7</td>
+<td style="text-align: right;">87.57% / 78.53%</td>
+</tr>
+<tr class="odd">
+<td>2077</td>
+<td>Near parity</td>
+<td style="text-align: right;">92.9%</td>
+<td style="text-align: right;">89.4 / 90.5</td>
+<td style="text-align: right;">88.78% / 88.63%</td>
+</tr>
+<tr class="even">
+<td>2077</td>
+<td>Persistent gap</td>
+<td style="text-align: right;">78.8%</td>
+<td style="text-align: right;">84.9 / 91.7</td>
+<td style="text-align: right;">88.78% / 84.24%</td>
+</tr>
+<tr class="odd">
+<td>2077</td>
+<td>Widening gap</td>
+<td style="text-align: right;">67.2%</td>
+<td style="text-align: right;">77.9 / 96.7</td>
+<td style="text-align: right;">88.78% / 75.46%</td>
+</tr>
+<tr class="even">
+<td>2127</td>
+<td>Near parity</td>
+<td style="text-align: right;">93.7%</td>
+<td style="text-align: right;">86.9 / 88.2</td>
+<td style="text-align: right;">89.70% / 89.50%</td>
+</tr>
+<tr class="odd">
+<td>2127</td>
+<td>Persistent gap</td>
+<td style="text-align: right;">80.6%</td>
+<td style="text-align: right;">81.2 / 89.7</td>
+<td style="text-align: right;">89.70% / 84.06%</td>
+</tr>
+<tr class="even">
+<td>2127</td>
+<td>Widening gap</td>
+<td style="text-align: right;">68.9%</td>
+<td style="text-align: right;">72.5 / 95.9</td>
+<td style="text-align: right;">89.70% / 73.17%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The widest outcome gap occurs in the scenario with the lowest uptake of the three. That is a consequence of independently varying institutional access and spillovers. It supplies a testable research question: after measuring uptake, do jurisdictions with equivalent non-AI service channels show lower access penalties for direct non-users?</p>
+<p>In the middle scenario, a ten-percentage-point increase in the spillover share reduces the 2127 work gap by about 1.88 hours. A ten-point reduction in disadvantaged channel coverage reduces the modeled service gap by about 1.88 percentage points. With that same scenario’s task share and spillover rate, setting net task savings to zero makes the work gap zero. Setting g to −10% reverses its sign to an approximately 2.11-hour disadvantage for users. This is a stress test of model dependence. These comparisons change one assumption at a time and do not estimate a policy effect.</p>
+<p>This model has no changing task composition, structural breaks, interactions between work gains and later uptake, or estimates of mortality or heredity. It has no empirical claim to year-level precision. A later version should compare these smooth paths against a stable-gap baseline, a negative-gain scenario, and structural breaks that are dated and justified. Treat outputs as conditional calculations across a wide range of institutional possibilities.</p>
+<section id="51-identification-and-sensitivity" class="level3">
+<h3>5.1 Identification and sensitivity</h3>
+<p>The equations are deliberately more restrictive than the possible future. The first uptake observation supplies a starting value, with no information identifying the two transition rates. Even a long-run prevalence would identify only their ratio under this constant-rate model. Likewise, the work gap identifies a product of task exposure, net effect and unshared gain at a given diffusion level. The work and service time constants are imposed. Agreement with a single observed gap would not validate their mechanisms or fix a century path.</p>
+<p>To test direction as well as magnitude, evaluate the model over independent input intervals. Use susceptible task share 0.25–0.70, net task gain −0.20 to +0.50, spillover 0.10–0.95, disadvantaged-channel share 0–0.65 and signed channel shortfall −0.10 to +0.40. Negative shortfall permits an advantage for non-users in the affected channel. Evaluate the exact corner extrema for the multilinear products at each of three build-out half-lives. Work and service lower bounds can occur at different input combinations. These intervals express declared stress assumptions, with no confidence level or probability mass.</p>
+<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>2127 build-out half-life</th>
+<th style="text-align: right;">Work gap, hours per 100 reference hours</th>
+<th style="text-align: right;">Service gap, percentage points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15 years</td>
+<td style="text-align: right;">−12.48 to +31.20</td>
+<td style="text-align: right;">−6.44 to +25.76</td>
+</tr>
+<tr class="even">
+<td>25 years</td>
+<td style="text-align: right;">−11.83 to +29.59</td>
+<td style="text-align: right;">−6.10 to +24.42</td>
+</tr>
+<tr class="odd">
+<td>50 years</td>
+<td style="text-align: right;">−9.49 to +23.73</td>
+<td style="text-align: right;">−4.90 to +19.59</td>
+</tr>
+</tbody>
+</table></div>
+<p>These stress envelopes contain zero and both directions at each half-life. The main scenarios quantify plausible mechanisms under selected assumptions. <strong>The sign of the eventual gap is not identified by the observed baseline.</strong> The envelope is available for every January 31 through 2127. Use pilot contrasts to replace speculative ranges only where measurement supports a narrower range. Preserve stress cases for structural breaks and mismatched populations.</p>
+</section>
+<section id="52-prospective-forecasting-contest" class="level3">
+<h3>5.2 Prospective forecasting contest</h3>
+<p>Freeze the annual prediction and data cutoff before scoring. Fit and tune only on past waves. Hold out at least one jurisdiction as well as later dates, and publish each forecast vintage before opening those outcomes. Compare with a last-observed-value benchmark, a stable-gap forecast and a simple adoption-only model. Report absolute error on uptake and service gaps, accuracy separately by baseline-use group, and error when transporting to new jurisdictions. If later versions issue probabilistic forecasts, publish nominal interval coverage and use proper scores for calibration and sharpness, such as Brier scores for binary risks and CRPS for predictive distributions. Compare against simple benchmarks at prespecified horizons. Until those data exist, deterministic scenario envelopes have no forecast coverage to score. <a href="https://stat.uw.edu/research/tech-reports/strictly-proper-scoring-rules-prediction-and-estimation">Gneiting and Raftery, 2007</a>.</p>
+</section>
+</section>
+<section id="6-how-to-run-the-study" class="level2">
+<h2>6. How to run the study</h2>
+<p><strong>Recruit and refresh.</strong> Start in jurisdictions that have enough compatible survey and administrative coverage, and retain offline enrollment. Use a probability-based panel where feasible. Follow original participants and periodically draw replacement samples to keep jurisdiction-wide estimates representative. Prospectively record death, migration, withdrawal, nonresponse and switching. Where global coverage is unsupported, name the covered jurisdictions.</p>
+<p><strong>Define and time each outcome.</strong> Set January 31 as the annual reporting cutoff. Preserve an observation window, publication timestamp, population, denominator, source version, uncertainty and missingness for each estimate. Adjust only comparable surveys. Track changes in wording with overlap samples and preserve the old series. Maintain primary work and service endpoints for comparability. Lock the practical difference that counts as widening or narrowing before analyzing outcome data. Publish values for each group, a signed gap and an interval, even when the difference is small.</p>
+<p><strong>Test a descriptive gap and a causal contrast separately.</strong> Standardize descriptive comparisons to the same age, income, location, education and baseline employment distribution. For causal comparisons, define a common eligibility date, intervention options, follow-up and outcome as if specifying a trial. Compare new users with eligible contemporaneous non-users and inspect overlap. When prior adoption changes later eligibility, earnings or use, choose longitudinal methods that account for time-varying confounders under explicit identification assumptions. Treat worksite and household effects as potential spillovers. Account for clustered uncertainty, and report how missingness or exposure misclassification could change the result. <a href="https://miguelhernan.org/whatifbook">Hernán and Robins, Causal Inference: What If</a>.</p>
+<p><strong>Assign an empirical result only when warranted.</strong> For H-1, separate a level difference from a change in the gap. For H-2, keep clinical records and longer follow-up under appropriate consent and oversight. For H-3, jointly evaluate heredity and reproduction within ethically collected data and a clearly defined population. For H-4, measure trust before an offer, test whether it improves out-of-sample prediction, and capture decisions when both access and meaningful choice existed. Publish null or unresolved findings alongside positive ones. Keep identifiable records in restricted systems.</p>
+<p><strong>Preserve every forecast vintage.</strong> The public record should make it possible to reconstruct what the project projected on any January 31 and what was subsequently measured. Version inputs, code and generated exports. A new data release can change the next forecast. It should leave the original projection available for calibration tests. When there are several comparable waves, estimate entry and exit separately, use held-out waves to test prediction, and compare error against a stable-rate or stable-gap benchmark.</p>
+</section>
+<section id="7-present-conclusion" class="level2">
+<h2>7. Present conclusion</h2>
+<p>The 2026 evidence supports unequal uptake and heterogeneous effects on selected work tasks. The century model establishes how different assumptions generate different group outcomes. The empirical study ultimately has to determine which mechanisms operate, how strongly they matter and whether outcomes move together. The strongest claim this book can make now is a research claim: equitable access to the same underlying institutions and broad sharing of technological gains could leave a much smaller divide than access patterns alone would predict. The data needed to decide among those paths have yet to be collected.</p>
+<section id="reproduction-and-research-status" class="level3">
+<h3>Reproduction and research status</h3>
+<p>Run <code>python3 AI-Divide-Research-Model-v2.py AI-Divide-Research-Series-v2.csv</code>. The first export contains one observed uptake row and 303 conditional scenario rows. The second export, AI-Divide-Sensitivity-Envelope.csv, contains 303 envelopes covering the same 101 future dates at three half-lives. Paired negative and positive limits are assumption-conditioned extrema. The study design and numerical thresholds are proposed. Enrollment, registration, and collection of administrative outcomes have yet to occur.</p>
+<p>Version 2 retains the original scenario calculations so readers can compare releases, adds a two-sided sensitivity analysis, and makes the primary policy test and its identification assumptions explicit. Report both the original scenario forecast and any later recalibration alongside each January 31 observation.</p>
+</section>
+</section>
+</section>
+</article>
+</main>
+</body>
+</html>
