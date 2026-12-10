@@ -163,19 +163,10 @@
     return '<li class="obs"><strong>' + esc(unitName(r, idx)) + '</strong>: ' + esc(advName(r.advancement_id, idx)) + dl(rows) + '</li>';
   }
 
-  function trustItem(r, idx) {
-    return '<li class="obs"><strong>' + esc(unitName(r, idx)) + '</strong>: stated willingness, not observed use' + dl([
-      ['Stance', esc(STANCE_LABELS[r.stance] || r.stance)],
-      ['Statement', r.quote ? '“' + esc(r.quote) + '”' : esc(r.summary || '')],
-      ['Date', esc(fmtDate(r.date))],
-      ['Record', '<a href="#' + esc(r.id) + '">' + esc(r.id) + '</a>']
-    ]) + '</li>';
-  }
-
   var EMPTY = {
     individual: 'No individual examples are recorded yet. Individuals are added only from public, consented or anonymized information.',
-    group: 'No group-level observation is recorded yet.',
-    planetary: 'No planetary estimate is recorded yet. This view stays empty until a source with worldwide population coverage reports a share.'
+    group: 'No group-level estimate for this category is recorded.',
+    planetary: 'No worldwide estimate for this category is recorded.'
   };
 
   function boxView(data, idx, box, scale) {
@@ -190,10 +181,6 @@
       var s = r.shares, has = box === 'adopters' ? s.adopted != null : NON_ADOPTION.some(function (k) { return s[k] != null; });
       if (has) items.push([r.date, sharesItem(r, box, idx)]);
     });
-    if (box === 'adopters') {
-      recs.filter(function (r) { return r.record_type === 'trust_statement' && r.stance === 'follow_trusted_ai' && scaleOf(r, idx) === scale; })
-        .forEach(function (r) { items.push([r.date, trustItem(r, idx)]); });
-    }
     items.sort(function (a, b) { return String(b[0]).localeCompare(String(a[0])); });
     return items.length ? '<ul class="obs-list">' + items.map(function (i) { return i[1]; }).join('') + '</ul>'
       : '<p class="empty">' + esc(EMPTY[scale]) + '</p>';
@@ -202,7 +189,7 @@
   function boxes(data) {
     var idx = index(data);
     var spec = [
-      ['adopters', 'AI adopters', 'People and groups with documented adoption, including people who accept some advances and decline others, and people who say they are willing to adopt future AI-recommended advances.'],
+      ['adopters', 'AI adopters', 'People and groups with documented use of a specific advancement.'],
       ['non', 'AI non-adopters', 'People and groups with documented non-use, kept apart by reason: deliberate refusal, postponement, lack of access, or stopping.']
     ];
     return spec.map(function (b) {
@@ -343,7 +330,7 @@
         ['Advancement', r.advancement_id ? idLinks([r.advancement_id]) + ' ' + esc(advName(r.advancement_id, idx)) : null],
         ['Unit', esc(unitName(r, idx)) + ' (' + esc(scaleOf(r, idx) || 'scale not recorded') + ')'],
         ['Decision', r.decision ? esc(DECISION_LABELS[r.decision] || r.decision) : null],
-        ['Shares', r.shares ? esc(Object.keys(r.shares).map(function (k) { return (DECISION_LABELS[k] || k) + ' ' + pct(r.shares[k]); }).join(' · ')) : null],
+        ['Shares', r.shares && Object.keys(r.shares).some(function (k) { return r.shares[k] != null; }) ? esc(Object.keys(r.shares).map(function (k) { return (DECISION_LABELS[k] || k) + ' ' + pct(r.shares[k]); }).join(' · ')) : null],
         ['Access', esc(ACCESS_LABELS[r.access_status] || 'Access unknown')],
         ['Denominator', r.denominator ? esc((r.denominator.value != null ? r.denominator.value + ' · ' : '') + (r.denominator.description || '')) : null],
         ['Coverage', r.coverage ? esc(r.coverage) : null],
@@ -382,7 +369,7 @@
     });
     var keys = Object.keys(groups).sort(function (a, b) { return a === 'baseline' ? -1 : b === 'baseline' ? 1 : a.localeCompare(b); });
     return keys.map(function (k) {
-      var head = k === 'baseline' ? base + ' baseline · before the study window' : k;
+      var head = k === 'baseline' ? base + ' evidence inventory · before the annual study waves' : k;
       return '<section class="period"><h3>' + esc(head) + '</h3>' + groups[k].map(function (r) {
         return '<article class="rec" id="' + esc(r.id) + '" data-type="' + esc(r.record_type) + '">' +
           '<p class="tag"><span class="type">' + esc(TYPE_LABELS[r.record_type] || r.record_type) + '</span> <span class="rid">' + esc(r.id) + '</span>' +

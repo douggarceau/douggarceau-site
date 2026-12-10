@@ -108,13 +108,13 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
 <body>
 <header class="top">
 <div>
-<p class="kick"><a href="../">The AI Divide</a> · Interactive timeline · <a href="../book/">Read the book</a></p>
+<p class="kick"><a href="../">The AI Divide</a> · Interactive timeline · <a href="../research/">Research paper</a> · <a href="../book/">Scenario archive</a></p>
 <h1>Century Timeline 2027–2127</h1>
 <p class="sub">Products, human–machine integration, social movements and forecasts, placed by year. Drag or scroll to move through the century, scrub the year, and open any entry for the evidence behind it.</p>
 </div>
 <div class="hud" aria-live="polite">
 <div class="yr" id="yr">2027</div>
-<div class="stat"><b id="st-active">0</b><span>Active this year</span></div>
+<div class="stat"><b id="st-active">0</b><span>Entries spanning year</span></div>
 <div class="stat"><b id="st-prod">0</b><span>Products placed</span></div>
 <div class="stat"><b id="st-trans">0</b><span>Human–machine</span></div>
 <div class="stat"><b id="st-mov">0</b><span>Movements</span></div>
@@ -140,7 +140,7 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
 
 <section class="legend">
 <p><b>How to read it.</b> Each bar spans the year or window in which an entry is placed. <b style="color:var(--c-available)">Available</b> means in use or approved by the 2026 baseline. <b style="color:var(--c-demonstrated)">Demonstrated</b> means shown in research. <b style="color:var(--c-target)">Developer target</b> is a date the developer or agency gave. <b style="color:var(--c-estimate)">Estimate or projected</b> is the author’s placement. <b style="color:var(--c-speculative)">Speculative</b> bars are hatched. <b style="color:var(--c-movement)">Social movements</b> are the author’s projections. <b style="color:var(--c-legal)">Legal</b> entries are court cases and laws, documented or projected. <b style="color:var(--c-scenario)">Scenario draft</b> entries are the author’s earlier forecasts of everyday products, one per year; they are forecasts, not existing products. “Leads to screen” are links from the author’s research register that have not yet been checked. Dotted outlines mark approximate placements such as “late 2020s.” Entries with no date sit in the Open date column at the right.</p>
-<p><b>Evidence signal.</b> Three bars: a linked source. Two: a reference cited in the author’s inventory with no page link saved. One: a projection with no source yet. Nothing on this timeline counts as an adoption observation. Those are recorded on the <a href="../">study page</a>, along with the full <a href="../evidence.json">evidence database (JSON)</a>.</p>
+<p><b>Evidence signal.</b> Three bars: a link is available. Link availability does not grade source quality. Two: a reference cited in the author’s inventory with no page link saved. One: a projection with no source yet. Nothing on this timeline counts as an adoption observation. Those are recorded on the <a href="../">study page</a>, along with the full <a href="../evidence.json">evidence database (JSON)</a>.</p>
 </section>
 
 <script>
@@ -310,10 +310,11 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
     for (d = 2010; d <= 2120; d += 10) decs.push([d, list.filter(function (e) { return e.start != null && Math.floor(e.start / 10) * 10 === d; }).length]);
     decs.push(['Open', list.filter(function (e) { return e.start == null; }).length]);
     decs.forEach(function (r) { max = Math.max(max, r[1]); });
+    max = Math.max(1, max);
     el.innerHTML = decs.map(function (r) {
       var cur = r[0] !== 'Open' && state.year >= r[0] && state.year < r[0] + 10;
       return '<button type="button" class="' + (cur ? 'cur' : '') + '" data-dec="' + r[0] + '" aria-label="' + (r[0] === 'Open' ? 'Open date' : r[0] + 's') + ': ' + r[1] + ' entries">' +
-        '<span class="bar" style="height:' + Math.round(4 + 30 * r[1] / max) + 'px"></span><span class="dl">' + (r[0] === 'Open' ? 'Open' : String(r[0]).slice(2) + 's') + ' · ' + r[1] + '</span></button>';
+        '<span class="bar" style="height:' + Math.round(4 + 30 * r[1] / max) + 'px"></span><span class="dl">' + (r[0] === 'Open' ? 'Open' : r[0] + 's') + ' · ' + r[1] + '</span></button>';
     }).join('');
   }
 

@@ -109,7 +109,7 @@
       ],
       "status": "Untested",
       "likelihood": null,
-      "likelihood_note": "Undetermined. No adoption observations recorded yet.",
+      "likelihood_note": "Undetermined. Baseline uptake observations do not estimate longitudinal differences in outcomes.",
       "sources": [
         {
           "label": "OECD individual and firm adoption data",
@@ -200,7 +200,7 @@
       ],
       "status": "Untested",
       "likelihood": null,
-      "likelihood_note": "Undetermined. No trust statements recorded yet."
+      "likelihood_note": "Undetermined. A group-level attitude survey does not link prior trust to a later product choice."
     }
   ],
   "advancements": [
@@ -14408,12 +14408,17 @@
           "accessed": "2026-12-10"
         }
       ],
-      "notes": "ChatGPT only, not all generative AI. Older series point for comparison with 2026 (44%).",
+      "notes": "ChatGPT only. The 2026 release changed the wording and asked about other chatbots, creating a measurement break.",
       "revisions": [
         {
           "date": "2026-12-10",
           "change": "Recorded from the baseline adoption survey review.",
           "reason": "Author request: measure the split"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Clarified the measure or linked the original release.",
+          "reason": "Source and classification audit."
         }
       ]
     },
@@ -14547,6 +14552,14 @@
       "related_forecast_ids": [],
       "sources": [
         {
+          "label": "32.7% of EU people used generative AI tools in 2025",
+          "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20251216-3",
+          "type": "government",
+          "publisher": "Eurostat",
+          "date": "2025-12-16",
+          "accessed": "2026-12-10"
+        },
+        {
           "label": "64% of 16-24-year-olds used AI in 2025",
           "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260210-1",
           "type": "government",
@@ -14561,6 +14574,11 @@
           "date": "2026-12-10",
           "change": "Recorded from the baseline adoption survey review.",
           "reason": "Author request: measure the split"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Clarified the measure or linked the original release.",
+          "reason": "Source and classification audit."
         }
       ]
     },
@@ -14912,7 +14930,7 @@
       "record_type": "adoption_observation",
       "date": "2026-02",
       "title": "Pew: Americans and AI 2026",
-      "summary": "Use AI chatbots (any) at all. Other figures: 51% say they do not ever use chatbots; about a quarter use chatbots daily; ChatGPT use 44% (up from 34% last year); Gemini 24%",
+      "summary": "Use AI chatbots (any) at all. Other figures: 51% say they do not ever use chatbots; about a quarter use chatbots daily; ChatGPT use 44% (the 2025 table reports 34%; question wording changed in 2026); Gemini 24%",
       "advancement_id": "ADV-0172",
       "subject_id": "S-0005",
       "unit": {
@@ -14947,12 +14965,17 @@
           "accessed": "2026-12-10"
         }
       ],
-      "notes": "51% non-users are not split into refusal vs lack of access; see separate Pew non-user measurement. Pew text says 'about half'; 49%/51% from Pew's chatbot non-use page.",
+      "notes": "51% non-users are not split into refusal vs lack of access; see separate Pew non-user measurement. Pew text says 'about half'; 49%/51% from Pew's chatbot non-use page. Do not treat the two ChatGPT estimates as a harmonized change series.",
       "revisions": [
         {
           "date": "2026-12-10",
           "change": "Recorded from the baseline adoption survey review.",
           "reason": "Author request: measure the split"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Clarified the measure or linked the original release.",
+          "reason": "Source and classification audit."
         }
       ]
     },
@@ -15058,8 +15081,8 @@
       "id": "O-2026-008",
       "record_type": "adoption_observation",
       "date": "2026-02",
-      "title": "Pew: Why don't people use chatbots",
-      "summary": "Non-users: likelihood of using a chatbot in the next 12 months (not too / not at all likely). Other figures: 5% of non-users extremely/very likely to use in next 12 months. Reasons (major reason): lack of interest 60% (83% major or minor); privacy concerns 54% (79%); accuracy concerns 45% (76%); not knowing how to use them 29% (55%); judgment by others 3% (14%)",
+      "title": "Pew: chatbot non-use and stated intent",
+      "summary": "Among U.S. adults who report never using chatbots, 67% said they were not too or not at all likely to use one in the following year, 16% somewhat likely, 5% very or extremely likely, and 12% unsure. Major reasons for non-use included lack of interest (60%), privacy (54%), and accuracy (45%). These answers measure stated expectations and reasons; they do not document decisions made after an offer.",
       "advancement_id": "ADV-0172",
       "subject_id": "S-0009",
       "unit": {
@@ -15069,7 +15092,7 @@
       },
       "shares": {
         "adopted": null,
-        "declined": 0.67,
+        "declined": null,
         "postponed": null,
         "no_access": null,
         "discontinued": null,
@@ -15081,7 +15104,7 @@
         "description": "U.S. adults who say they do not ever use chatbots (51% of adults)"
       },
       "coverage": "United States, 18+ · Non-user subset of 5,119 U.S. adults, Feb 17-23, 2026, American Trends Panel",
-      "adoption_definition": "Non-users: likelihood of using a chatbot in the next 12 months (not too / not at all likely)",
+      "adoption_definition": "Self-reported never use defines the survey subgroup; the percentages in this record describe stated intent.",
       "uncertainty": null,
       "related_forecast_ids": [],
       "sources": [
@@ -15094,14 +15117,26 @@
           "accessed": "2026-12-10"
         }
       ],
-      "notes": "Denominator is non-users only, not all adults. 'Unlikely in next 12 months' is stated unwillingness, not a permanent refusal. Short-read follow-up: https://www.pewresearch.org/internet/2026/10/09/why-dont-some-people-use-chatbots/",
+      "notes": "No meaningful-choice refusal rate was measured.",
       "revisions": [
         {
           "date": "2026-12-10",
           "change": "Recorded from the baseline adoption survey review.",
           "reason": "Author request: measure the split"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Clarified the measure or linked the original release.",
+          "reason": "Source and classification audit."
         }
-      ]
+      ],
+      "stated_intent": {
+        "horizon_months": 12,
+        "unlikely": 0.67,
+        "somewhat_likely": 0.16,
+        "very_or_extremely_likely": 0.05,
+        "unsure": 0.12
+      }
     },
     {
       "id": "O-2026-009",
@@ -15205,7 +15240,7 @@
       "id": "T-2025-001",
       "record_type": "trust_statement",
       "date": "2025-06",
-      "title": "Pew 2025: Americans reject AI in faith and matters of the heart (news coverage)",
+      "title": "Pew: attitudes about AI advice on religious faith",
       "summary": "Say AI should play no role at all in advising people about their faith in God: 73% of U.S. adults 18+.",
       "subject_id": "S-0005",
       "unit": {
@@ -15218,6 +15253,14 @@
       "share": 0.73,
       "sources": [
         {
+          "label": "Views of AI’s impact on society and human abilities",
+          "url": "https://www.pewresearch.org/science/2025/09/17/views-of-ais-impact-on-society-and-human-abilities/",
+          "type": "other",
+          "publisher": "Pew Research Center",
+          "date": "2025-09-17",
+          "accessed": "2026-12-10"
+        },
+        {
           "label": "Majority of Americans surveyed reject AI in matters of heart and soul",
           "url": "https://www.churchtimes.co.uk/articles/2025/3-october/news/world/majority-of-americans-surveyed-reject-ai-in-matters-of-heart-and-soul",
           "type": "news",
@@ -15226,12 +15269,17 @@
           "accessed": "2026-12-10"
         }
       ],
-      "notes": "Figure reported by news coverage of Pew's 'How Americans View AI and Its Impact on People and Society' (https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/); verify in Pew topline. Domain-specific refusal, not refusal of AI use overall.",
+      "notes": "Domain-specific attitude verified in the primary Pew release. This does not measure chatbot adoption or predict future choices on its own.",
       "revisions": [
         {
           "date": "2026-12-10",
           "change": "Recorded.",
           "reason": "Author request: measure the split"
+        },
+        {
+          "date": "2026-12-10",
+          "change": "Clarified the measure or linked the original release.",
+          "reason": "Source and classification audit."
         }
       ]
     }
@@ -15300,6 +15348,10 @@
     {
       "date": "2026-12-10",
       "change": "Corrected the book’s H-4 finding: removed an unsupported “85–94%” compliance range. The story gives one figure, 94% of delegators in the 2092 edit halt, against 50% of case-by-case adopters."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Corrected the classification of stated chatbot intent, flagged a survey wording change, and linked primary Eurostat and Pew releases."
     }
   ],
   "social_movements": [
