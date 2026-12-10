@@ -72,10 +72,13 @@
   function leadsHtml(t) {
     var r = t.register; if (!r) return '';
     var h = r.assessment ? '<p class="muted"><strong>Research register ' + esc(r.entry) + ':</strong> ' + esc(r.assessment) + '</p>' : '';
-    if ((r.leads || []).length) h += '<details class="leads"><summary>Leads to screen (' + r.leads.length + '). Not yet evidence.</summary><ul>' + r.leads.map(function (l) {
-      return '<li><a href="' + esc(safeUrl(l.url)) + '" rel="noopener">' + esc(l.label) + '</a></li>';
-    }).join('') + '</ul></details>';
-    return h;
+    return h + leadLists(r);
+  }
+  function leadLists(r) {
+    var L = (r && r.leads) || [], open = L.filter(function (l) { return !l.screen; }), out = L.filter(function (l) { return l.screen && l.screen.decision === 'drop'; });
+    var li = function (l) { return '<li><a href="' + esc(safeUrl(l.url)) + '" rel="noopener">' + esc(l.label) + '</a>' + (l.screen && l.screen.reason ? ' <span class="muted">· ' + esc(l.screen.reason) + '</span>' : '') + '</li>'; };
+    return (open.length ? '<details class="leads"><summary>Leads to screen (' + open.length + '). Not yet evidence.</summary><ul>' + open.map(li).join('') + '</ul></details>' : '') +
+      (out.length ? '<details class="leads"><summary>Leads screened and set aside (' + out.length + ')</summary><ul>' + out.map(li).join('') + '</ul></details>' : '');
   }
   function sourceLinks(sources) {
     if (!sources || !sources.length) return '<p class="src muted">No source linked.</p>';
@@ -280,7 +283,7 @@
           ((m.sources || []).length ? ' <span class="muted">· ' + (m.documentation && m.documentation.verdict === 'supported' ? 'Active now' : 'Precursor documented') + ': ' + m.sources.map(function (s, i) {
             return '<a href="' + esc(safeUrl(s.url)) + '" rel="noopener" title="' + esc((s.label || '') + (s.supports ? ': ' + s.supports : '')) + '">' + esc(s.publisher || 'source ' + (i + 1)) + '</a>';
           }).join(', ') + '</span>' : '') +
-          (m.register && (m.register.leads || []).length ? '<details class="leads"><summary>Leads to screen (' + m.register.leads.length + ')</summary><ul>' + m.register.leads.map(function (l) { return '<li><a href="' + esc(safeUrl(l.url)) + '" rel="noopener">' + esc(l.label) + '</a></li>'; }).join('') + '</ul></details>' : '') + '</li>';
+          leadLists(m.register) + '</li>';
       }).join('') + '</ul></section>';
     }).join('');
   }

@@ -12659,9 +12659,158 @@
         "notes": "ARC depends on the SPARC demonstration tokamak, which is still being completed. PJM review may take 4-6 years. Google has agreed to buy half the output. I found no independent confirmation of ARC construction progress.",
         "method": "Web search for peer-reviewed, regulatory, registry, government and developer sources; URLs taken from search results."
       }
+    },
+    {
+      "id": "ADV-0172",
+      "name": "Generative AI tools (chatbots and assistants)",
+      "category": "General-purpose AI",
+      "what_it_does": "Software that writes, answers questions, summarizes and creates images or code from plain-language requests, such as ChatGPT, Gemini, Copilot, Claude and DeepSeek. The baseline adoption measurements in this study are about this category.",
+      "development_status": "available",
+      "placement_basis": "baseline",
+      "projected_period": {
+        "label": "In wide use at the 2026 baseline",
+        "start": 2022,
+        "end": 2026
+      },
+      "attribution": "Category defined for the adoption measurements",
+      "availability": [
+        {
+          "date": "2022-11",
+          "places": "Worldwide, where the services operate",
+          "who_could_access": "Anyone with an internet connection and a supported device; some features paid",
+          "conditions": "Blocked or restricted in some countries"
+        }
+      ],
+      "availability_note": null,
+      "ai_design_role": {
+        "level": "primary",
+        "note": "These products are AI systems."
+      },
+      "sources": [],
+      "related_advancement_ids": [],
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Added as the subject of the baseline adoption measurements.",
+          "reason": "Author request: measure the split"
+        }
+      ]
     }
   ],
-  "subjects": [],
+  "subjects": [
+    {
+      "id": "S-0001",
+      "scale": "planetary",
+      "description": "Working-age population (15-64), Worldwide",
+      "population_coverage": "Global, ages 15-64",
+      "geography": "Worldwide"
+    },
+    {
+      "id": "S-0002",
+      "scale": "group",
+      "description": "Working-age population (15-64), United States",
+      "population_coverage": "United States, ages 15-64",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0003",
+      "scale": "group",
+      "description": "Online adults in six countries",
+      "population_coverage": "Argentina, Denmark, France, Japan, UK, US; adults 18+",
+      "geography": "Argentina, Denmark, France, Japan, UK, US"
+    },
+    {
+      "id": "S-0004",
+      "scale": "group",
+      "description": "Adults in 47 countries",
+      "population_coverage": "47 countries; adults",
+      "geography": "47 countries, all global regions"
+    },
+    {
+      "id": "S-0005",
+      "scale": "group",
+      "description": "U.S. adults 18+",
+      "population_coverage": "United States, 18+",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0006",
+      "scale": "group",
+      "description": "U.S. adults under 30",
+      "population_coverage": "United States, ages 18-29",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0007",
+      "scale": "group",
+      "description": "U.S. adults under 50",
+      "population_coverage": "United States, ages 18-49",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0008",
+      "scale": "group",
+      "description": "U.S. adults 65+",
+      "population_coverage": "United States, ages 65+",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0009",
+      "scale": "group",
+      "description": "U.S. adults who do not use AI chatbots",
+      "population_coverage": "United States, 18+",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0010",
+      "scale": "group",
+      "description": "U.S. adults 18-64",
+      "population_coverage": "United States, ages 18-64",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0011",
+      "scale": "group",
+      "description": "U.S. employer firms",
+      "population_coverage": "United States, employer firms",
+      "geography": "United States"
+    },
+    {
+      "id": "S-0012",
+      "scale": "group",
+      "description": "Individuals aged 16-74, European Union (EU-27)",
+      "population_coverage": "EU-27, ages 16-74",
+      "geography": "European Union (EU-27)"
+    },
+    {
+      "id": "S-0013",
+      "scale": "group",
+      "description": "Individuals aged 16-24, European Union (EU-27)",
+      "population_coverage": "EU-27, ages 16-24",
+      "geography": "European Union (EU-27)"
+    },
+    {
+      "id": "S-0014",
+      "scale": "group",
+      "description": "Chinese generative AI users as a share of the population (denominator unclear: internet users or total population)",
+      "population_coverage": "China",
+      "geography": "China"
+    },
+    {
+      "id": "S-0015",
+      "scale": "group",
+      "description": "Adults aged 16+, United Kingdom",
+      "population_coverage": "United Kingdom, adults",
+      "geography": "United Kingdom"
+    },
+    {
+      "id": "S-0016",
+      "scale": "group",
+      "description": "Adults in India (from a 14-country OECD–Cisco study)",
+      "population_coverage": "14 countries, adults",
+      "geography": "India"
+    }
+  ],
   "records": [
     {
       "id": "F-2026-001",
@@ -12744,6 +12893,971 @@
           "reason": "Schema 1.0"
         }
       ]
+    },
+    {
+      "id": "O-2025-001",
+      "record_type": "adoption_observation",
+      "date": "2025-10",
+      "title": "Reuters Institute Generative AI and News Report 2025",
+      "summary": "Ever used any generative AI tool. Other figures: Ever used: 40% in 2024 -> 61% in 2025. Weekly use of any AI system: 18% (2024) -> 34% (2025). ChatGPT used in last week: 22% on average. Only 10% say they have heard of none of 13 AI tools.",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0003",
+      "unit": {
+        "scale": "group",
+        "description": "Online adults in six countries",
+        "geography": "Argentina, Denmark, France, Japan, UK, US"
+      },
+      "shares": {
+        "adopted": 0.61,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "Online population, six-country average"
+      },
+      "coverage": "Argentina, Denmark, France, Japan, UK, US; adults 18+ · Online survey by YouGov, approx. 2,000 per country (six countries)",
+      "adoption_definition": "Ever used any generative AI tool",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Generative AI and news report 2025: How people think about AI's role in journalism and society",
+          "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2025-how-people-think-about-ais-role-journalism-and-society",
+          "type": "other",
+          "publisher": "Reuters Institute for the Study of Journalism, University of Oxford",
+          "date": "2025-10",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Online samples under-represent offline people. Report states large shares have never used or heard of tools but a 'never used' share is not recorded here (not computed). Per-country sample size not verified in search results.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-002",
+      "record_type": "adoption_observation",
+      "date": "2025-04",
+      "title": "KPMG / University of Melbourne Trust in AI global study 2025",
+      "summary": "Intentionally using AI with some regularity. Other figures: 46% of global respondents willing to trust AI",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0004",
+      "unit": {
+        "scale": "group",
+        "description": "Adults in 47 countries",
+        "geography": "47 countries, all global regions"
+      },
+      "shares": {
+        "adopted": 0.66,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "Adults in 47 surveyed countries"
+      },
+      "coverage": "47 countries; adults · 48,340 respondents, online survey, Nov 2024 - mid-Jan 2025",
+      "adoption_definition": "Intentionally using AI with some regularity",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Trust, attitudes and use of artificial intelligence: A global study 2025",
+          "url": "https://kpmg.com/xx/en/our-insights/ai-and-technology/trust-attitudes-and-use-of-ai.html?ref=blog.zeroh.io",
+          "type": "official_company",
+          "publisher": "KPMG and University of Melbourne",
+          "date": "2025-04",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "66% comes from the KPMG press release; 'AI' is broader than generative AI. Online samples. Not tagged planetary because it is a 47-country sample, not a world estimate. Full report also at https://figshare.unimelb.edu.au/articles/report/Trust_attitudes_and_use_of_artificial_intelligence_A_global_study_2025/28822919",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-003",
+      "record_type": "adoption_observation",
+      "date": "2025-03",
+      "title": "Pew: 34% of U.S. adults have used ChatGPT",
+      "summary": "Ever used ChatGPT. Other figures: Roughly double the share in summer 2023",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0005",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults 18+",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": 0.34,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. adults"
+      },
+      "coverage": "United States, 18+ · 5,123 U.S. adults, Feb 24 - Mar 2, 2025, American Trends Panel (probability panel)",
+      "adoption_definition": "Ever used ChatGPT",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "34% of U.S. adults have used ChatGPT, about double the share in 2023",
+          "url": "https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/",
+          "type": "other",
+          "publisher": "Pew Research Center",
+          "date": "2025-06-25",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "ChatGPT only, not all generative AI. Older series point for comparison with 2026 (44%).",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-004",
+      "record_type": "adoption_observation",
+      "date": "2025-03",
+      "title": "Pew 2025: ChatGPT use among adults under 30",
+      "summary": "Ever used ChatGPT (age split). Other figures: Under 30: 33% (2023), 43% (2024), 58% (2025); ages 30-49: 41%",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0006",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults under 30",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": 0.58,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. adults ages 18-29"
+      },
+      "coverage": "United States, ages 18-29 · Subset of 5,123 U.S. adults, American Trends Panel",
+      "adoption_definition": "Ever used ChatGPT (age split)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "34% of U.S. adults have used ChatGPT, about double the share in 2023",
+          "url": "https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/",
+          "type": "other",
+          "publisher": "Pew Research Center",
+          "date": "2025-06-25",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Age split of the 2025 Pew survey.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-005",
+      "record_type": "adoption_observation",
+      "date": "2025-08",
+      "title": "St. Louis Fed: The State of Generative AI Adoption in 2025",
+      "summary": "Used generative AI (work or nonwork) - Real-Time Population Survey. Other figures: Overall 45% (Aug 2024) -> 55% (Aug 2025); work use 33% -> 37%; nonwork use 36% -> 49%. Fed Board note: work use ~41% of workforce and nonwork ~50% as of Nov 2025. Time savings equal to 1.6% of all work hours.",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0010",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults 18-64",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": 0.55,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. working-age adults 18-64"
+      },
+      "coverage": "United States, ages 18-64 · Real-Time Population Survey, national online survey, quarterly genAI questions since Aug 2024",
+      "adoption_definition": "Used generative AI (work or nonwork) - Real-Time Population Survey",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "The State of Generative AI Adoption in 2025",
+          "url": "https://www.stlouisfed.org/on-the-economy/2025/nov/state-generative-ai-adoption-2025",
+          "type": "government",
+          "publisher": "Federal Reserve Bank of St. Louis (Bick, Blandin, Deming)",
+          "date": "2025-11",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "A change in question sequencing in Aug 2025 suggested earlier results underestimated usage, so 2024-2025 change is partly methodological. FRED series RPSGENAIUSAGESHAREALL: https://fred.stlouisfed.org/graph/?g=1XQ3Q. Nov 2025 figures from https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-006",
+      "record_type": "adoption_observation",
+      "date": "2025",
+      "title": "Eurostat: generative AI use 2025",
+      "summary": "Used generative AI tools in the previous 3 months. Other figures: Rounded 33%. Highest: Denmark 48%, Estonia and Malta 47%, Finland 46%. Private-purpose use 25.1% (all) vs 44.2% (16-24); professional use 15.1% vs 15.8%.",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0012",
+      "unit": {
+        "scale": "group",
+        "description": "Individuals aged 16-74, European Union (EU-27)",
+        "geography": "European Union (EU-27)"
+      },
+      "shares": {
+        "adopted": 0.327,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "EU residents aged 16-74"
+      },
+      "coverage": "EU-27, ages 16-74 · EU survey on ICT usage in households and by individuals (official household survey)",
+      "adoption_definition": "Used generative AI tools in the previous 3 months",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "64% of 16-24-year-olds used AI in 2025",
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260210-1",
+          "type": "government",
+          "publisher": "Eurostat",
+          "date": "2026-02-10",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Official statistics; 3-month recall. Non-users not split by reason in this release.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-007",
+      "record_type": "adoption_observation",
+      "date": "2025",
+      "title": "Eurostat: generative AI use among 16-24s, 2025",
+      "summary": "Used generative AI tools in the previous 3 months (age split). Other figures: Lowest among 16-24s: Romania 44.1%, Italy 47.2%, Poland 49.3%",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0013",
+      "unit": {
+        "scale": "group",
+        "description": "Individuals aged 16-24, European Union (EU-27)",
+        "geography": "European Union (EU-27)"
+      },
+      "shares": {
+        "adopted": 0.638,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "EU residents aged 16-24"
+      },
+      "coverage": "EU-27, ages 16-24 · EU ICT household survey",
+      "adoption_definition": "Used generative AI tools in the previous 3 months (age split)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "64% of 16-24-year-olds used AI in 2025",
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260210-1",
+          "type": "government",
+          "publisher": "Eurostat",
+          "date": "2026-02-10",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Age split of the Eurostat 2025 measurement.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-008",
+      "record_type": "adoption_observation",
+      "date": "2025-06",
+      "title": "CNNIC: China generative AI users reach 515 million",
+      "summary": "Generative AI users (CNNIC Statistical Report on Internet Development). Other figures: 515 million generative AI users as of June 2025, up 266 million from December 2024; users under 40 = 74.6% of AI users; college/bachelor's or higher = 37.5% of AI users",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0014",
+      "unit": {
+        "scale": "group",
+        "description": "Chinese generative AI users as a share of the population (denominator unclear: internet users or total population)",
+        "geography": "China"
+      },
+      "shares": {
+        "adopted": 0.365,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "Most likely China's internet population (one report said total population)"
+      },
+      "coverage": "China · CNNIC national internet survey",
+      "adoption_definition": "Generative AI users (CNNIC Statistical Report on Internet Development)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "China's generative AI users double to 515 million (State Council English site)",
+          "url": "https://english.www.gov.cn/archive/statistics/202510/18/content_WS68f30556c6d00ca5f9a06e05.html",
+          "type": "government",
+          "publisher": "State Council of the PRC (reporting CNNIC)",
+          "date": "2025-10-18",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Denominator ambiguity: coverage states 36.5% of internet population; a Russian-language report said total population. CNNIC report itself not directly verified.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2025-009",
+      "record_type": "adoption_observation",
+      "date": "2025-12-04",
+      "title": "OECD-Cisco study: AI uptake and digital well-being",
+      "summary": "Use generative AI regularly (India). Other figures: India 66% vs Germany 19% use generative AI regularly; more than half of adults under 35 actively use AI; more than half of adults over 45 do not use it at all; India estimate also reported as 66.4%",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0016",
+      "unit": {
+        "scale": "group",
+        "description": "Adults in India (from a 14-country OECD–Cisco study)",
+        "geography": "India"
+      },
+      "shares": {
+        "adopted": 0.66,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "Surveyed adults in India (approx. 1,500)"
+      },
+      "coverage": "14 countries, adults · 14,611 respondents across 14 countries, early 2025; about 1,500 in India",
+      "adoption_definition": "Use generative AI regularly (India)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "OECD-Cisco research finds stark geographical and generational divides in AI uptake and digital well-being",
+          "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m12/oecd-cisco-research-finds-stark-geographical-and-generational-divides-in-ai-uptake-and-digital-well-being.html",
+          "type": "official_company",
+          "publisher": "Cisco (with OECD)",
+          "date": "2025-12-04",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "66%/19% figures reported by news coverage (Business Today, Euronews) of the study; OECD report itself not reached. Likely online samples; India figure not representative of offline population.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-001",
+      "record_type": "adoption_observation",
+      "date": "2026-01",
+      "title": "Microsoft AI Diffusion Report 2025 H2",
+      "summary": "Share of working-age people who used a generative AI product during the period (H2 2025), estimated from Microsoft telemetry. Other figures: H1 2025 world usage 15.10%, H2 2025 16.30%; Global North 24.7% vs Global South 14.1%; UAE 64.0%",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0001",
+      "unit": {
+        "scale": "planetary",
+        "description": "Working-age population (15-64), Worldwide",
+        "geography": "Worldwide"
+      },
+      "shares": {
+        "adopted": 0.163,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "Working-age population aged 15-64, worldwide"
+      },
+      "coverage": "Global, ages 15-64 · Modeled estimate from aggregated Microsoft product telemetry adjusted for market share; not a survey",
+      "adoption_definition": "Share of working-age people who used a generative AI product during the period (H2 2025), estimated from Microsoft telemetry",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Microsoft AI Diffusion Report 2025 H2",
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/01/Microsoft-AI-Diffusion-Report-2025-H2.pdf",
+          "type": "official_company",
+          "publisher": "Microsoft AI Economy Institute",
+          "date": "2026-01",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Telemetry-based model, not self-report. One Microsoft blog called 16.3% a share of 'the world's population'; the report's methodology uses working-age (15-64). Non-users are not split into refusers vs no access.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-002",
+      "record_type": "adoption_observation",
+      "date": "2026-06",
+      "title": "Microsoft: continued state of global AI diffusion in 2026",
+      "summary": "Share of working-age people using generative AI, Q2 2026 (June). Other figures: Q1 2026: 17.8%; Global North 28.8% vs Global South 16.2%",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0001",
+      "unit": {
+        "scale": "planetary",
+        "description": "Working-age population (15-64), Worldwide",
+        "geography": "Worldwide"
+      },
+      "shares": {
+        "adopted": 0.188,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "Working-age population aged 15-64, worldwide"
+      },
+      "coverage": "Global, ages 15-64 · Modeled estimate from Microsoft telemetry",
+      "adoption_definition": "Share of working-age people using generative AI, Q2 2026 (June)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "The continued state of global AI diffusion in 2026",
+          "url": "https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/",
+          "type": "official_company",
+          "publisher": "Microsoft",
+          "date": "2026-09-21",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Same series as H2 2025 report; allows comparison over time (15.1% H1 2025, 16.3% H2 2025, 17.8% Q1 2026, 18.8% Q2 2026). The Q1 2026 17.8% figure was reported in a Microsoft news release covered in search results.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-003",
+      "record_type": "adoption_observation",
+      "date": "2026-05",
+      "title": "Microsoft AI Diffusion Report 2026 Q1 (US figure)",
+      "summary": "Share of working-age population using AI, Q1 2026. Other figures: US moved from 24th to 21st in country ranking; UAE 70.1%; 26 economies exceed 30% working-age usage",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0002",
+      "unit": {
+        "scale": "group",
+        "description": "Working-age population (15-64), United States",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": 0.313,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. population aged 15-64"
+      },
+      "coverage": "United States, ages 15-64 · Modeled estimate from Microsoft telemetry",
+      "adoption_definition": "Share of working-age population using AI, Q1 2026",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Microsoft AI Diffusion Report 2026 Q1",
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/05/Microsoft-AI-Diffusion-Report-2026-Q1.pdf",
+          "type": "official_company",
+          "publisher": "Microsoft AI Economy Institute",
+          "date": "2026-05",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "31.3% figure was surfaced via search summary of the May 2026 Microsoft report; verify in the PDF table. Telemetry measure is much lower than US self-report surveys (Pew, St. Louis Fed).",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-004",
+      "record_type": "adoption_observation",
+      "date": "2026",
+      "title": "Reuters Institute Generative AI and News Report 2026",
+      "summary": "Used standalone generative AI tools in the last week. Other figures: Weekly use up from one-third (34%) last year to half (51%) in 2026; ChatGPT weekly 34%; Gemini weekly grew from 11% to 24%",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0003",
+      "unit": {
+        "scale": "group",
+        "description": "Online adults in six countries",
+        "geography": "Argentina, Denmark, France, Japan, UK, US"
+      },
+      "shares": {
+        "adopted": 0.51,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "Online population, six-country average"
+      },
+      "coverage": "Same six countries as 2025 edition · Online survey (YouGov), six countries",
+      "adoption_definition": "Used standalone generative AI tools in the last week",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Generative AI and news report 2026: standalone tools, information infrastructure",
+          "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+          "type": "other",
+          "publisher": "Reuters Institute for the Study of Journalism, University of Oxford",
+          "date": "2026",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Comparable with the 2025 edition (weekly 34% -> 51%). Exact publication month not confirmed in search results; sample sizes not verified.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-005",
+      "record_type": "adoption_observation",
+      "date": "2026-02",
+      "title": "Pew: Americans and AI 2026",
+      "summary": "Use AI chatbots (any) at all. Other figures: 51% say they do not ever use chatbots; about a quarter use chatbots daily; ChatGPT use 44% (up from 34% last year); Gemini 24%",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0005",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults 18+",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": 0.49,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. adults"
+      },
+      "coverage": "United States, 18+ · 5,119 U.S. adults, Feb 17-23, 2026, American Trends Panel",
+      "adoption_definition": "Use AI chatbots (any) at all",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Americans and AI 2026: Chatbots, Smart Devices and Views on Impact",
+          "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/",
+          "type": "other",
+          "publisher": "Pew Research Center",
+          "date": "2026-06-17",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "51% non-users are not split into refusal vs lack of access; see separate Pew non-user measurement. Pew text says 'about half'; 49%/51% from Pew's chatbot non-use page.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-006",
+      "record_type": "adoption_observation",
+      "date": "2026-02",
+      "title": "Pew 2026: chatbot use, adults under 50",
+      "summary": "Use AI chatbots (age split). Other figures: About four-in-ten of ages 50-64 use chatbots, fewer among 65+; a third of adults under 50 use them daily",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0007",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults under 50",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": 0.63,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. adults ages 18-49"
+      },
+      "coverage": "United States, ages 18-49 · Subset of 5,119 U.S. adults, American Trends Panel",
+      "adoption_definition": "Use AI chatbots (age split)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Americans and AI 2026: Chatbots, Smart Devices and Views on Impact",
+          "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/",
+          "type": "other",
+          "publisher": "Pew Research Center",
+          "date": "2026-06-17",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Age split. Education and income splits not confirmed in search results; check PDF https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/PI_2026.06.17_Americans-and-AI_REPORT.pdf",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-007",
+      "record_type": "adoption_observation",
+      "date": "2026-02",
+      "title": "Pew 2026: ChatGPT use, adults 65+",
+      "summary": "Use ChatGPT (age split). Other figures: ChatGPT use by age: 18-29 61%, 30-49 55%, 50-64 37%, 65+ 19%; roughly three-quarters of adults 65+ do not use chatbots",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0008",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults 65+",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": 0.19,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. adults ages 65+"
+      },
+      "coverage": "United States, ages 65+ · Subset of 5,119 U.S. adults, American Trends Panel",
+      "adoption_definition": "Use ChatGPT (age split)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Americans and AI 2026: Chatbots, Smart Devices and Views on Impact",
+          "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/",
+          "type": "other",
+          "publisher": "Pew Research Center",
+          "date": "2026-06-17",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "ChatGPT only; age figures came from search summary of Pew's age table.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-008",
+      "record_type": "adoption_observation",
+      "date": "2026-02",
+      "title": "Pew: Why don't people use chatbots",
+      "summary": "Non-users: likelihood of using a chatbot in the next 12 months (not too / not at all likely). Other figures: 5% of non-users extremely/very likely to use in next 12 months. Reasons (major reason): lack of interest 60% (83% major or minor); privacy concerns 54% (79%); accuracy concerns 45% (76%); not knowing how to use them 29% (55%); judgment by others 3% (14%)",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0009",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults who do not use AI chatbots",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": null,
+        "declined": 0.67,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. adults who say they do not ever use chatbots (51% of adults)"
+      },
+      "coverage": "United States, 18+ · Non-user subset of 5,119 U.S. adults, Feb 17-23, 2026, American Trends Panel",
+      "adoption_definition": "Non-users: likelihood of using a chatbot in the next 12 months (not too / not at all likely)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Why don't people use chatbots?",
+          "url": "https://www.pewresearch.org/internet/2026/06/17/why-dont-people-use-chatbots/",
+          "type": "other",
+          "publisher": "Pew Research Center",
+          "date": "2026-06-17",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Denominator is non-users only, not all adults. 'Unlikely in next 12 months' is stated unwillingness, not a permanent refusal. Short-read follow-up: https://www.pewresearch.org/internet/2026/10/09/why-dont-some-people-use-chatbots/",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-009",
+      "record_type": "adoption_observation",
+      "date": "2026-05",
+      "title": "Census BTOS: business AI use",
+      "summary": "Share of firms using AI in any business function (BTOS, biweekly). Other figures: Dec 2025 - May 2026: overall AI usage hovered between 17% and 20%; expected use in next six months 20%-23%. AI supplement (Nov 2025 - Jan 2026): 18% of firms, 32% employment-weighted; Fed note ~18% at year-end 2025.",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0011",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. employer firms",
+        "geography": "United States"
+      },
+      "shares": {
+        "adopted": null,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "U.S. employer businesses"
+      },
+      "coverage": "United States, employer firms · Census Bureau Business Trends and Outlook Survey, biweekly firm survey",
+      "adoption_definition": "Share of firms using AI in any business function (BTOS, biweekly)",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "Large Firms With at Least 20 Employees Biggest AI Users",
+          "url": "https://census.gov/library/stories/2026/05/ai-use-businesses.html",
+          "type": "government",
+          "publisher": "U.S. Census Bureau",
+          "date": "2026-05",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Firms, not people. adopted left null because the source gives a range (17%-20%), not a single figure. Question wording changed in Nov 2025 from use in 'producing goods or services' to 'any of its business functions'; earlier readings not directly comparable. Working paper: https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "O-2026-010",
+      "record_type": "adoption_observation",
+      "date": "2026-03",
+      "title": "DSIT Public Engagement Survey 2025/2026",
+      "summary": "Used any form of generative AI in the last three months. Other figures: Usage highest among adults aged 16-44. Earlier government-commissioned Ipsos KnowledgePanel study (to March 2025): 35% used generative AI in past month (not comparable). ONS OPN (June 2026 bulletin): around 1 in 3 adults (33%) had not knowingly used AI in the past 12 months.",
+      "advancement_id": "ADV-0172",
+      "subject_id": "S-0015",
+      "unit": {
+        "scale": "group",
+        "description": "Adults aged 16+, United Kingdom",
+        "geography": "United Kingdom"
+      },
+      "shares": {
+        "adopted": 0.59,
+        "declined": null,
+        "postponed": null,
+        "no_access": null,
+        "discontinued": null,
+        "unknown": null
+      },
+      "access_status": "unknown",
+      "denominator": {
+        "value": null,
+        "description": "UK adults"
+      },
+      "coverage": "United Kingdom, adults · DSIT Public Engagement Survey, fieldwork Nov 2025 - Mar 2026; coverage reports 30,698 respondents",
+      "adoption_definition": "Used any form of generative AI in the last three months",
+      "uncertainty": null,
+      "related_forecast_ids": [],
+      "sources": [
+        {
+          "label": "DSIT public engagement survey 2025/2026",
+          "url": "https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026",
+          "type": "government",
+          "publisher": "UK Department for Science, Innovation and Technology",
+          "date": "2026",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Sample size from news coverage. ONS non-use figure ('not knowingly used AI') is at https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/bulletins/publicopinionsandsocialtrendsgreatbritain/june2026 and refers to Great Britain, all AI, 12 months.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded from the baseline adoption survey review.",
+          "reason": "Author request: measure the split"
+        }
+      ]
+    },
+    {
+      "id": "T-2025-001",
+      "record_type": "trust_statement",
+      "date": "2025-06",
+      "title": "Pew 2025: Americans reject AI in faith and matters of the heart (news coverage)",
+      "summary": "Say AI should play no role at all in advising people about their faith in God: 73% of U.S. adults 18+.",
+      "subject_id": "S-0005",
+      "unit": {
+        "scale": "group",
+        "description": "U.S. adults 18+",
+        "geography": "United States"
+      },
+      "stance": "decline_ai_recommendations",
+      "scope": "Advice about religious faith",
+      "share": 0.73,
+      "sources": [
+        {
+          "label": "Majority of Americans surveyed reject AI in matters of heart and soul",
+          "url": "https://www.churchtimes.co.uk/articles/2025/3-october/news/world/majority-of-americans-surveyed-reject-ai-in-matters-of-heart-and-soul",
+          "type": "news",
+          "publisher": "Church Times (reporting Pew Research Center)",
+          "date": "2025-10-03",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "notes": "Figure reported by news coverage of Pew's 'How Americans View AI and Its Impact on People and Society' (https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/); verify in Pew topline. Domain-specific refusal, not refusal of AI use overall.",
+      "revisions": [
+        {
+          "date": "2026-12-10",
+          "change": "Recorded.",
+          "reason": "Author request: measure the split"
+        }
+      ]
     }
   ],
   "changelog": [
@@ -12782,6 +13896,10 @@
     {
       "date": "2026-12-10",
       "change": "Documented the 8 possible members of products 6–13 and placed them at their developers’ stated dates; documented the 9 development-anchored (D) scenario entries."
+    },
+    {
+      "date": "2026-12-10",
+      "change": "Added the 2025–2026 baseline for the split: 19 adoption observations and 1 trust statement from Pew, Microsoft, the Reuters Institute, KPMG and the University of Melbourne, the St. Louis Fed, the Census Bureau, Eurostat, CNNIC, the UK government and OECD–Cisco, across 16 populations."
     }
   ],
   "social_movements": [

@@ -372,9 +372,10 @@ dl.kv dt{font:800 10px var(--lb);letter-spacing:.1em;text-transform:uppercase;co
   function reg(r) {
     var g = r.register; if (!g) return '';
     var h = g.assessment ? '<p class="muted"><strong>Research register ' + esc(g.entry) + ':</strong> ' + esc(g.assessment) + '</p>' : '';
-    if ((g.leads || []).length) h += '<details class="mem"><summary>Leads to screen (' + g.leads.length + '). Not yet evidence.</summary><ul class="src">' + g.leads.map(function (l) {
-      return '<li><a href="' + esc(/^https?:\/\//.test(l.url) ? l.url : '#') + '" target="_blank" rel="noopener">' + esc(l.label) + '</a> <span class="muted">' + esc(host(l.url)) + '</span></li>';
-    }).join('') + '</ul></details>';
+    var L = g.leads || [], open = L.filter(function (l) { return !l.screen; }), out = L.filter(function (l) { return l.screen && l.screen.decision === 'drop'; });
+    var li = function (l) { return '<li><a href="' + esc(/^https?:\/\//.test(l.url) ? l.url : '#') + '" target="_blank" rel="noopener">' + esc(l.label) + '</a> <span class="muted">' + esc(host(l.url)) + (l.screen && l.screen.reason ? ' · ' + esc(l.screen.reason) : '') + '</span></li>'; };
+    if (open.length) h += '<details class="mem"><summary>Leads to screen (' + open.length + '). Not yet evidence.</summary><ul class="src">' + open.map(li).join('') + '</ul></details>';
+    if (out.length) h += '<details class="mem"><summary>Leads screened and set aside (' + out.length + ')</summary><ul class="src">' + out.map(li).join('') + '</ul></details>';
     return h;
   }
   function kv(rows) {
