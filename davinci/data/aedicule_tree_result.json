@@ -1,0 +1,65 @@
+{
+ "investigation": "INV-009",
+ "question": "Q-034",
+ "scored": "2026-12-10",
+ "prereg": "data/aedicule_tree_prereg.json",
+ "objects": [
+  {
+   "id": "Met 327435 (1989.361.2)",
+   "culture": "Old Syrian",
+   "date": "ca. 1720-1650 BCE",
+   "centre": "tree, flanked by recumbent ibexes and heraldic griffins, framed by two weather gods",
+   "winged_disc_above_centre": true,
+   "royal_name": false,
+   "url": "https://metmuseum.org/art/collection/search/327435"
+  },
+  {
+   "id": "Morgan Seal 1049",
+   "culture": "Mitannian (per Porada note on the page)",
+   "date": "between 1350 and 1200 BC",
+   "centre": "tree between two sitting griffins",
+   "winged_disc_above_centre": true,
+   "royal_name": false,
+   "url": "https://themorgan.org/node/161401"
+  },
+  {
+   "id": "Walters 42.992",
+   "culture": "Mitannian",
+   "date": "no date field on page",
+   "centre": "stylized tree held by two facing males",
+   "winged_disc_above_centre": false,
+   "royal_name": false,
+   "url": "https://art.thewalters.org/detail/9720"
+  },
+  {
+   "id": "Hittite aedicule seal of Suppiluliuma I (secondary description)",
+   "culture": "Hittite",
+   "date": "reign 1344-1322 BCE",
+   "centre": "king's name flanked by 'Great King' signs under winged sun",
+   "winged_disc_above_centre": true,
+   "royal_name": true,
+   "url": "https://isaw.nyu.edu/publications/newsletters/023/expansionist-politics"
+  },
+  {
+   "id": "Ashurnasirpal II throne-room relief (secondary description)",
+   "culture": "Neo-Assyrian",
+   "date": "reign 883-859 BCE",
+   "centre": "sacred tree flanked by two images of the king under winged disc",
+   "winged_disc_above_centre": true,
+   "royal_name": false,
+   "url": "https://isaw.nyu.edu/publications/newsletters/023/expansionist-politics"
+  }
+ ],
+ "approx_distances_miles": {
+  "Hattusa-Aleppo region": 298,
+  "Aleppo region-Nimrud": 344,
+  "Hattusa-Nimrud": 545,
+  "note": "great-circle, approximate site coordinates; Old Syrian seal's find-spot unknown, Aleppo used as a stand-in for inland Syria"
+ },
+ "scoring": {
+  "A1": "FAILED. Earliest flanked tree under winged disc (ca. 1720-1650 BCE) lies wholly before the earliest dated Hittite royal name-aedicule (1344-1322 BCE), about 300-400 years earlier.",
+  "A2": "HELD. An Old Syrian tree-under-disc composition precedes the aedicule by about three centuries; a Mitannian one (1350-1200 BC) is roughly contemporary with it.",
+  "A3": "HELD. No object read puts a royal name and a tree together in one flanked centre."
+ },
+ "limits": "Five dated compositions, two known only from a secondary description; one Old Syrian object carries the decisive early date; dates are period ranges from museum records."
+}
