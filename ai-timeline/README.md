@@ -140,6 +140,21 @@ Decades estimate when a movement could gain wider support. All entries are specu
 - **Brain-to-speech implant.** A person with severe paralysis uses an implant and a speech synthesizer to hold conversations at home.
 - **Retinal implant with camera glasses.** A patient with advanced central vision loss uses an implanted chip and adjustable magnification to read labels at home.
 
+### Ten additional 2030s implementations
+
+Forecasts of wider use during 2030–2039. Sources document precursor research or devices already in use.
+
+- **Prosthetic hand with temperature feedback.** Feel whether a cup is warm or cool through a prosthetic finger. [Source](https://www.sciencedirect.com/science/article/pii/S266663402300404X)
+- **Muscle-controlled bionic ankle.** Flex a powered ankle using signals from remaining leg muscles. [Source](https://www-prod.media.mit.edu/projects/agonist-antagonist-myoneural-interface-ami/overview/)
+- **Robotic arm with touch feedback.** Feel when a remotely controlled gripper makes contact through brain stimulation. [Source](https://pubmed.ncbi.nlm.nih.gov/34016775/)
+- **Wearable extra thumb.** Steady a part and manipulate it with the same hand using a toe-controlled robotic thumb. [Source](https://www.cam.ac.uk/stories/third-thumb)
+- **Handwriting-to-text implant.** Write a message by attempting pen strokes with a paralyzed hand. [Source](https://doi.org/10.1038/s41586-021-03506-2)
+- **Brain–spine walking bridge.** Practice stepping in specialist rehabilitation using brain signals to trigger spinal stimulation. [Source](https://www.nature.com/articles/s41586-023-06094-5)
+- **Adaptive Parkinson’s implant.** Adjust stimulation automatically as movement-related brain signals change. [Source](https://www.accessdata.fda.gov/cdrh_docs/pdf/P960009S478B.pdf)
+- **Responsive epilepsy implant.** Detect seizure-related electrical activity and deliver a targeted pulse. [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11103217/)
+- **Inner-ear balance implant.** Use head-motion sensors and electrical stimulation to help steady balance after severe vestibular loss. [Source](https://www.hopkinsmedicine.org/clinical-trials/results/irb00346924)
+- **Brain-controlled computer pointer.** Move a cursor and select household controls by attempting hand movements. [Source](https://www.wipo.int/en/web/ip-advantage/w/stories/braingate-brain-computer-interface)
+
 ### 2030s onward — projections
 
 Projected milestones. Decades estimate wider use; timing remains uncertain.
