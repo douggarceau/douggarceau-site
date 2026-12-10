@@ -213,6 +213,21 @@ Speculative applications for 2060–2069.
 9. Spoken-word retrieval aid — a neural interface offers candidate names when a user deliberately tries to recall a familiar person.
 10. Personalized sensory-circuit emulation — a digital model predicts which stimulation patterns an individual will perceive as distinct touches.
 
+### Ten 2070s implementations
+
+Speculative applications for 2070–2079.
+
+1. Four-handed control. A technician uses two biological hands and two robotic hands to tension, align, and fasten a part.
+2. Artificial joint sense. A remote operator can tell where every limb of a humanoid robot is with its cameras off.
+3. Shared robotic embodiment. Two people inhabit one robotic workspace, with one controlling locomotion while the other performs delicate hand movements.
+4. Microscopic touch. A surgeon feels resistance from a microscopic robotic probe as a scaled-up sensation in a fingertip.
+5. Ultrasonic spatial sense. A wearable converts echoes into a felt map of nearby obstacles for walking in darkness.
+6. Artificial speech-circuit bridge. An implant routes intended speech around an injured neural pathway to coordinate a person’s own tongue and jaw.
+7. On-demand scent cues. An artificial nose converts otherwise imperceptible airborne chemicals into recognizable sensory cues.
+8. Interchangeable prosthetic limbs. A wearer carries learned movements and touch settings from one replacement limb to the next.
+9. Voluntary visual sharing. A person selects an outline from their camera implant and sends it to another user’s visual prosthesis.
+10. Personal motor-circuit emulation. A digital model of one person’s learned grip adjusts a robotic hand as an object slips, without waiting for a conscious command.
+
 ### Working backward from a human mind in a robot
 
 - **Undated endpoint.** A person experiences waking up in a humanoid body such as a future Optimus. A working digital copy alone would leave continuity of consciousness unresolved.
