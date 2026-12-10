@@ -1,4 +1,4 @@
-/* A Split in the Species by 2127: renders evidence.json into HTML.
+/* The AI Divide (species-split study): renders evidence.json into HTML.
    Shared by the page (window.SpeciesSplit) and tools/species-split-2127/prerender.js (Node),
    so the static copy baked into index.html matches what the browser draws. */
 (function (root) {
