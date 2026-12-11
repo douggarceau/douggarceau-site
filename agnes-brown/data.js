@@ -139,18 +139,22 @@ window.AGNES = (function () {
      t:'Census: Agnes’s household in Kinghorn, the last sighting',
      x:'Cottage at schedule 24. Agnes, wife, 36 years 6 months, born Peebles, “Home Duties.” Thomas, labourer with the British Aluminium Company. Mary 9y 1m and Jean 6y 10m, scholars; Thomas 4y 7m; Donald 1y 1m. A boarder, apparently Peter Laing. The cottage name needs a second reading. Laurence, now fourteen, is at 5 Foundry Street, Dunfermline. Measured on this page: about 11 miles apart.',
      src:'National Records of Scotland, 1921 census, Kinghorn, 439/4/3, page 3, schedule 24', link:''},
-    {d:'1921-06-20', when:'June 1921 to ?', who:'A', cat:'Residence', g:'open', place:'', phase:'dark',
-     t:'The trail goes dark',
-     x:'After the 1921 census no record yet found names Agnes. Her later work, homes and death are unknown. Every later entry on this timeline comes from her children’s lives.',
+    {d:'1921-06-20', when:'June 1921 to May 1927', who:'A', cat:'Residence', g:'open', place:'', phase:'fife',
+     t:'Kinghorn to Burntisland: six years with few records',
+     x:'Between the 1921 census and her death no record yet found names Agnes. By May 1927 the family had moved from Kinghorn to 49 High Binn, Burntisland, the next town along the coast.',
      src:'Gap analysis', link:''},
+    {d:'1927-05-20', when:'20 May 1927, 6 a.m.', who:'A', cat:'Birth and death', g:'verified', place:'burntisland', phase:'fife',
+     t:'Agnes dies at Burntisland, aged 41',
+     x:'At 49 High Binn, Burntisland, of pulmonary tuberculosis, certified by Dr John McLogie. The register names her as Agnes McKenzie, wife of Thomas McKenzie, aluminium worker, and gives her parents as George Brown, farm grieve, and Christina Brown, maiden surname Henderson, both deceased: the same parents named at her 1911 marriage. Thomas registered the death the same morning. The register gives her age as 40. A note in the margin refers to the Register of Corrected Entries, July 1927.',
+     src:'National Records of Scotland, Statutory registers, Deaths, Burntisland, 1927, 411/30, page 10, entry 30', link:'#new-1927', img:'/the-names-he-carried/img/agnes-death-register-1927.jpg'},
     {d:'1929-09-07', when:'Sep 1929', who:'L', cat:'Laurence trail', g:'verified', place:'grieve', phase:'dark',
      t:'Laurence sails for America as “Lawrence Brown”',
      x:'From Greenock on the Duchess of Bedford with Janet. He enters at Detroit as Lawrence Brown, using the surname Agnes registered, not Douglas, and names Mrs Elizabeth Anderson of 39 Grieve Street as his mother. Why he used his birth name is one of the strongest unexplained links back to Agnes.',
      src:'UK outward passenger list; Detroit border card, 1929', link:CC+'outward-passenger-list-1929.html', img:'/the-names-he-carried/img/laurence-brown-1929-outward-passenger-list.png'},
-    {d:'1937-07-02', when:'2 Jul 1937', who:'F', cat:'Family', g:'lead', place:'', phase:'dark',
+    {d:'1937-07-02', when:'2 Jul 1937', who:'F', cat:'Family', g:'verified', place:'', phase:'dark',
      t:'Jean marries Dennis Patrick Carabine in Edinburgh',
-     x:'At St Mark’s Unitarian Church, with Alex Imrie and Marion Affleck Tait as witnesses. A Scottish marriage entry names both parents of the bride and marks any who had died, so this entry would show whether Agnes was alive in 1937.',
-     src:'Ross member tree (Ancestry)', link:''},
+     x:'At St Mark’s Unitarian Church, Castle Terrace, Edinburgh, after banns. Jean, 22, rubber worker, of 3 Merchant Street; Dennis Patrick Carabine, 25, process artist. The entry names her father as Thomas McKenzie, aluminium worker, and her mother as Agnes McKenzie, maiden surname Brown, deceased. Witnesses Alex Imrie and Marion Affleck Tait.',
+     src:'National Records of Scotland, Statutory registers, Marriages, Edinburgh, 1937, 685/4 698', link:''},
     {d:'1938-01-01', when:'1938–1966', who:'F', cat:'Residence', g:'index', place:'candlemaker', phase:'dark',
      t:'Jean H. Carabine on the Edinburgh voter rolls',
      x:'36B Candlemaker Row (1938–40); 10 Dublin Street (1946), where the 1938–40 rolls also list a Mrs Jean Carabine at 10A; 40 Bonaly Road (1947–52); 25a Merchiston Avenue (1953–54); 90 Colinton Road (1961–64). The rolls continue to 1966. If Agnes lived with or near her daughter, she may appear on the same rolls.',
@@ -165,11 +169,11 @@ window.AGNES = (function () {
      src:'Naturalization petition and oath, 1943', link:'/the-names-he-carried/', img:'/the-names-he-carried/img/laurence-brown-douglas-1943-petition.png'},
     {d:'1961-03-09', when:'9 Mar 1961', who:'L', cat:'Birth and death', g:'verified', place:'providence', phase:'after',
      t:'Laurence dies in Providence, aged 53',
-     x:'At St. Joseph’s Hospital, Providence; buried at Saint Ann Cemetery, Cranston. If Agnes was living she was 75. No record yet shows whether she outlived him or learned of his death.',
+     x:'At St. Joseph’s Hospital, Providence; buried at Saint Ann Cemetery, Cranston. Agnes had died 34 years earlier, in 1927.',
      src:'Obituary, 1961', link:CC+'obituary-1961.html', img:'/the-names-he-carried/img/laurence-b-douglas-1961-obituary.png'},
     {d:'1974-07-13', when:'13 Jul 1974', who:'F', cat:'Birth and death', g:'lead', place:'kirkcaldy', phase:'after',
      t:'Mary Christina reportedly dies in Kirkcaldy',
-     x:'A Scottish death entry names both parents, including the mother’s maiden surname, and states whether each is deceased, so Mary’s entry should say whether Agnes had died by 1974. Mary’s married name is needed to find it.',
+     x:'A Scottish death entry names both parents, including the mother’s maiden surname. Mary’s married name is needed to find it.',
      src:'Family-tree comparison', link:''},
     {d:'2003-01-01', when:'2003–2008', who:'F', cat:'Residence', g:'index', place:'burntisland', phase:'after',
      t:'Jean H. Carabine in Burntisland, Fife',
@@ -186,16 +190,16 @@ window.AGNES = (function () {
     shieldhill: 'Shieldhill and the birth (1906–1907)',
     edinburgh: 'Edinburgh: nurse, wife, mother (1907–1915)',
     war: 'War years: Morningside and Bonnyrigg (1915–1919)',
-    fife: 'Fife: Kinghorn (1920–1921)',
-    dark: 'The dark years (1921–1961)',
+    fife: 'Fife: Kinghorn and Burntisland (1920–1927)',
+    dark: 'Her children and Laurence after 1927 (1927–1961)',
     after: 'After Laurence died (1961 onward)'
   };
 
   /* year-by-year accounting for Agnes herself (A) */
-  var coverage = {from: 1885, to: 1990};
+  var coverage = {from: 1885, to: 1927};
 
   var people = [
-    {id:'agnes', n:'Agnes McGarth Brown', r:'Subject', y:'1885 – death not found', g:'core', d:'Laurence’s mother. Servant, asylum nurse, wife of Thomas McKenzie, mother of five.'},
+    {id:'agnes', n:'Agnes McGarth Brown', r:'Subject', y:'1885 – 1927', g:'core', d:'Laurence’s mother. Asylum nurse, wife of Thomas McKenzie, mother of five. Died at Burntisland, 20 May 1927.'},
     {id:'laurence', n:'Laurence Brown Douglas', r:'First son', y:'1907–1961', g:'son', d:'Born Lawrence Brown; raised by Robert and Lizzie Douglas; died in Providence, Rhode Island.'},
     {id:'thomas', n:'Thomas McKay McKenzie', r:'Husband', y:'b. about 1890', g:'family', d:'Asylum attendant 1911, barman 1915, home service 1916–19, labourer with British Aluminium 1921.'},
     {id:'mary', n:'Mary Christina McKenzie', r:'Daughter', y:'1912 – 1974?', g:'family', d:'Born 9 Stewart Terrace. Reported death Kirkcaldy, 13 July 1974. Married name unknown.'},
@@ -261,7 +265,7 @@ window.AGNES = (function () {
      links:['robert','jean']},
     {id:'nrs', n:'National Records of Scotland (ScotlandsPeople)', y:'1885–present', place:'',
      role:'Holds every Scottish birth, marriage and death entry on this page.',
-     ask:'Agnes McKenzie’s death entry, which would name her parents George Brown and Christina Henderson. The births of Jean, Thomas and Donald. Mary’s marriage and 1974 death. Jean’s 1937 marriage.',
+     ask:'The births of Jean, Thomas and Donald. Mary’s marriage and 1974 death. The Register of Corrected Entries item noted beside Agnes’s 1927 death entry.',
      links:['agnes','mary','jean','tomjr','donald']}
   ];
 
@@ -299,16 +303,16 @@ window.AGNES = (function () {
   ];
 
   var queue = [
-    {p:1, q:'Agnes McKenzie’s death entry', how:'Search Scottish deaths for Agnes McKenzie, born about 1885, from 1921 onward. The entry names her parents (George Brown, Christina Henderson), so a match can be proved. It also names the informant, often a child.', closes:'Her death, her last address, and whether she outlived Laurence'},
-    {p:1, q:'Jean’s 1937 marriage entry', how:'Statutory marriages, Edinburgh, 2 July 1937, McKenzie–Carabine.', closes:'Whether Agnes was alive in 1937 and Jean’s address'},
-    {p:1, q:'Mary Christina McKenzie’s marriage and 1974 death', how:'Find her marriage after 1930 for her married surname, then her death in Kirkcaldy, 13 July 1974.', closes:'Whether Agnes had died by 1974; Mary’s family and descendants'},
+    {p:1, q:'Register of Corrected Entries, Burntisland, 1927', how:'The margin of Agnes’s death entry points to Vol. III, page 48, July 1927. The corrected entry may change a detail such as her age, the cause of death or the address.', closes:'What was corrected on her death entry'},
+    {p:1, q:'Her burial and a death notice, May 1927', how:'Fife Council burial records for Burntisland, and Fife newspapers for a death notice.', closes:'Where she is buried and how the family announced her death'},
+    {p:1, q:'Mary Christina McKenzie’s marriage and 1974 death', how:'Find her marriage after 1930 for her married surname, then her death in Kirkcaldy, 13 July 1974.', closes:'Mary’s family and descendants'},
     {p:1, q:'DNA matches', how:'Autosomal DNA from Laurence’s descendants, compared with known descendants of the McKenzie children (Agnes’s side) and of the Dunlop and Archibald families. The family-tree tools on DNA sites can sort matches by side.', closes:'Separates Agnes’s side from the father’s side, and tests each person of interest'},
     {p:2, q:'Births of Jean (1914), Thomas (1916) and Donald (1920)', how:'Statutory births, Edinburgh and Kinghorn.', closes:'Agnes’s addresses in 1914, 1916 and 1920'},
     {p:2, q:'Valuation rolls, Libberton, 1905–1907', how:'ScotlandsPeople valuation rolls for Gean Cottage.', closes:'Who owned and occupied the cottage Agnes gave as her home'},
     {p:2, q:'Royal Edinburgh Asylum staff registers', how:'Nursing staff registers, 1907–1911.', closes:'Where Agnes was between 1907 and 1911'},
     {p:2, q:'Edinburgh Parish Council records', how:'Minute indexes SL14/1/13–14; relief applications; children chargeable.', closes:'Whether the parish arranged the placement with the Douglases'},
     {p:3, q:'1921 cottage name and boarder', how:'A second reading of Kinghorn 439/4/3, page 3, schedule 24.', closes:'The family’s exact home in 1921'},
-    {p:3, q:'Electoral rolls 1922–1966', how:'Kinghorn and Burntisland rolls, then Edinburgh rolls at Jean’s addresses, for Agnes or Thomas McKenzie.', closes:'Agnes’s homes after 1921'},
+    {p:3, q:'Valuation and electoral rolls, 1922–1927', how:'Kinghorn and Burntisland rolls for Thomas McKenzie, including 49 High Binn.', closes:'When the family moved to Burntisland'},
     {p:3, q:'Mary Henderson Brown, Agnes’s sister', how:'Her marriage and death entries.', closes:'A second family line that may have kept in touch with Laurence'}
   ];
 

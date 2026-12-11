@@ -51,7 +51,7 @@
     var lines = ['> mount /the-names-he-carried/cold-case-file ...', '> open subject AGNES_McGARTH_BROWN  [b. 1885-12-18 · Edston, Lyne]',
       '> index ' + A.events.length + ' events · ' + A.people.length + ' persons · ' + A.orgs.length + ' organizations · ' + Object.keys(A.places).length + ' places',
       '> cross-reference: LAURENCE_BROWN_DOUGLAS (1907–1961)', '> father field ....................... <span class="w">BLANK</span>',
-      '> date of death ...................... <span class="w">NOT FOUND</span>', '> <span class="ok">subject file ready</span>'];
+      '> date of death ...................... <span class="ok">20 MAY 1927 · BURNTISLAND</span>', '> <span class="ok">subject file ready</span>'];
     var i = 0, out = '';
     (function next() {
       if (i >= lines.length) { setTimeout(done, 450); return; }
@@ -110,9 +110,9 @@
     A.events.forEach(function (e) {
       var span = [e.y];
       if (/missing years/i.test(e.t)) span = [1907, 1908, 1909, 1910, 1911];
-      if (/goes dark/i.test(e.t)) { span = []; }
+      if (/goes dark|six years with few/i.test(e.t)) { span = []; }
       span.forEach(function (y) { if (yearInfo[y]) yearInfo[y].ev.push(e); });
-      if (e.who === 'A' && yearInfo[e.y] && !/goes dark|missing years/i.test(e.t)) {
+      if (e.who === 'A' && yearInfo[e.y] && !/goes dark|six years with few|missing years/i.test(e.t)) {
         var cur = yearInfo[e.y].g; if (cur === 'none' || GRANK[e.g] > GRANK[cur]) yearInfo[e.y].g = e.g;
       }
     });
@@ -135,7 +135,7 @@
     box.innerHTML = html;
     var pct = Math.round(known / total * 100), last = 1921;
     $('#covPct').innerHTML = known + '<small>/ ' + total + ' years</small>';
-    $('#covTxt').innerHTML = 'Records place Agnes in <b style="color:var(--ink)">' + known + '</b> of the ' + total + ' years shown (' + pct + '%). Her life is covered from 1885 to ' + last + '. After the Kinghorn census of June 1921 there is no record of her: that is <b style="color:var(--red)">' + (1990 - last) + ' dark years</b>, and Laurence’s death in 1961 (amber) falls inside them. Closing that gap starts with her death entry.';
+    $('#covTxt').innerHTML = 'Records place Agnes in <b style="color:var(--ink)">' + known + '</b> of the ' + total + ' years of her life (' + pct + '%), from her birth at Edston in December 1885 to her death at Burntisland on 20 May 1927. The open years are mostly between 1922 and 1926.';
     function show(y) {
       var info = yearInfo[y], age = y - 1885, s = '<b>' + y + '</b> · age ' + (age < 0 ? '—' : age) + ' · <span style="color:var(--k)" class="g-' + info.g + '">' + (info.g === 'none' ? 'NO RECORD OF AGNES' : GL[info.g].toUpperCase()) + '</span>';
       if (info.note) s += '<br>› ' + esc(info.note);
@@ -155,7 +155,7 @@
     var nv = A.events.filter(function (e) { return e.g === 'verified'; }).length;
     var addr = {}; A.events.forEach(function (e) { if (e.place && (e.who === 'A' || e.who === 'F')) addr[e.place] = 1; });
     var s = [[A.events.length, 'Timeline events', 'var(--cyan)'], [nv, 'Original records', 'var(--green)'], [Object.keys(addr).length, 'Family addresses', 'var(--violet)'],
-      [A.people.length, 'Persons indexed', 'var(--cyan)'], ['<span id="statRec">…</span>', 'Records searchable', 'var(--amber)'], ['?', 'Father · Death', 'var(--red)']];
+      [A.people.length, 'Persons indexed', 'var(--cyan)'], ['<span id="statRec">…</span>', 'Records searchable', 'var(--amber)'], ['1927', 'Year of death', 'var(--green)']];
     $('#stats').innerHTML = s.map(function (x) { return '<div class="stat" role="listitem" style="--c:' + x[2] + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
   })();
 
@@ -265,8 +265,9 @@
       {y: 'Aug 1912–1915', a: 'balcarres', l: 'victoria', w: '62 Balcarres Street', i: '36 Victoria Terrace, Dunfermline, across the Forth'},
       {y: '1916–1919', a: 'bonnyrigg', l: 'foundry', w: 'Sherwood, Bonnyrigg', i: '5 Foundry Street, Dunfermline'},
       {y: 'Jun 1921', a: 'kinghorn', l: 'foundry', w: 'Kinghorn, Fife', i: '5 Foundry Street, Dunfermline, in the same county'},
-      {y: 'Sep 1929', a: null, l: 'chicago', w: 'Agnes not found', i: 'emigrates to Chicago as Lawrence Brown'},
-      {y: '9 Mar 1961', a: null, l: 'providence', w: 'Agnes not found (she would be 75)', i: 'dies in Providence'}
+      {y: 'May 1927', a: 'burntisland', l: null, w: '49 High Binn, Burntisland, where she died on 20 May', i: 'not recorded'},
+      {y: 'Sep 1929', a: null, l: 'chicago', w: 'Agnes had died in 1927', i: 'emigrates to Chicago as Lawrence Brown'},
+      {y: '9 Mar 1961', a: null, l: 'providence', w: 'Agnes had died in 1927', i: 'dies in Providence'}
     ];
     var h = '<h3>// Mother–son distance</h3>';
     rows.forEach(function (r, i) {
@@ -378,7 +379,7 @@
   /* ---------- descendants tree ---------- */
   (function () {
     function node(g, name, info, tagTxt) { return '<span class="node g-' + g + '"><b>' + esc(name) + '</b><span>' + esc(info) + '</span>' + (tagTxt ? '<em>' + esc(tagTxt) + '</em>' : '') + '</span>'; }
-    var h = '<ul><li>' + node('verified', 'Agnes McGarth Brown', 'b. 18 Dec 1885, Edston · d. not found', 'subject') +
+    var h = '<ul><li>' + node('verified', 'Agnes McGarth Brown', 'b. 18 Dec 1885, Edston · d. 20 May 1927, Burntisland', 'subject') +
       '<ul>' +
       '<li>' + node('verified', 'Laurence Brown Douglas', 'b. 14 Jun 1907, Edinburgh · d. 9 Mar 1961, Providence · father not recorded', 'son, raised by the Douglases') +
         '<ul><li>' + node('verified', 'm. Constance Eugenie Darcy (1912–1994)', '9 Oct 1939, Birmingham, Alabama', '') +
