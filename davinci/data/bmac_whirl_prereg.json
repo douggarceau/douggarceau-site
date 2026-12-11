@@ -1,0 +1,18 @@
+{
+ "investigation": "INV-010",
+ "filed": "2026-12-11T02:30Z (cycle 16), before any catalogue of BMAC seal designs was opened in this session",
+ "question": "On Bronze Age compartmented metal stamp seals of the Bactria-Margiana Archaeological Complex (BMAC, ca. 2300-1700 BCE), do whirl-like designs (rotational symmetry without mirror symmetry: hooked crosses, pinwheels, rotating arms) turn one way much more often than the other?",
+ "why_this_test": "Turning direction is a property with a clean coincidence model: if makers did not care, each chiral design is a coin flip (50/50). Common geometric forms (crosses, rosettes) are expected everywhere and are not evidence; a consistent handedness would be a maker's convention that can be tested on held-out objects.",
+ "definitions": {
+  "chiral design": "has rotational symmetry of order 2 or more but no mirror line",
+  "direction": "Looking at the image, follow each arm outward from the centre; if its bent or hooked end turns clockwise around the centre the design is 'clockwise' (CW), otherwise 'counterclockwise' (CCW).",
+  "face vs impression": "Recorded for each image; an impression or a drawing of an impression is the mirror image of the seal face, so directions are converted to the seal-face view before counting. If a source does not say which it shows, the design is counted in a separate 'unknown view' group and excluded from C2."
+ },
+ "predictions": {
+  "C1": "Chiral designs are at least 15% of the distinct BMAC compartmented designs coded.",
+  "C2": "Direction is not balanced: one direction makes up at least 75% of chiral designs in seal-face view, with two-sided binomial p < 0.05 against 50/50.",
+  "C3": "Order-4 rotational symmetry is the most common order among rotationally symmetric designs (more than half)."
+ },
+ "failure_meaning": "If C2 fails, BMAC makers had no handedness convention detectable in this sample and the whirl is treated as an ordinary geometric form.",
+ "stopping_rule": "Code every compartmented design visible in the catalogue(s) found this session; no designs dropped after seeing their direction."
+}
