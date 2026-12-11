@@ -4,41 +4,477 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agnes Brown | The Names He Carried</title>
-<meta name="description" content="A chronological record of the evidence about Agnes McGarth Brown, mother of Laurence Brown Douglas.">
+<meta name="description" content="Subject file: Agnes McGarth Brown (born 1885), mother of Laurence Brown Douglas. A year-by-year accounting of her life, her family, her addresses and the trail that ties her to her son and his unknown father.">
+<meta name="theme-color" content="#04090f">
+<meta property="og:title" content="Agnes Brown · Subject File">
+<meta property="og:description" content="Every record of Agnes McGarth Brown, mother of Laurence Brown Douglas, from 1885: timeline, map, family network and a searchable data center.">
+<meta property="og:image" content="https://douggarceau.com/the-names-he-carried/img/agnes-portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
-:root{color-scheme:light;--ink:#232923;--paper:#f7f4eb;--accent:#254936;--line:#cbc7bb}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.15rem/1.65 Georgia,serif}main,nav{max-width:48rem;margin:auto;padding:1.2rem clamp(1rem,5vw,2.5rem)}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2.8rem,10vw,5.2rem);margin:.15em 0}h2{margin-top:2.2rem}h3{margin:.25rem 0}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}nav{font:1rem/1.6 system-ui,sans-serif}ol{list-style:none;padding:0}li{border-top:1px solid var(--line);padding:1.4rem 0}.status,.source{font: .95rem/1.55 system-ui,sans-serif}.status{color:var(--accent);font-weight:700}.source{margin-bottom:0}p{margin:.55rem 0 1rem}li li{border:0;padding:.15rem 0}
+:root{
+  color-scheme:dark;
+  --bg:#04090f;--bg2:#08111d;--panel:rgba(12,24,42,.66);--panel2:rgba(8,17,30,.9);
+  --line:rgba(120,200,255,.14);--line2:rgba(120,200,255,.3);
+  --ink:#e9f0f8;--soft:#a3b5cc;--dim:#6b809e;
+  --cyan:#5ee6ff;--amber:#ffc46b;--green:#6dffb0;--violet:#b49bff;--red:#ff7a8a;--pink:#ff8fd6;--cream:#F3E9D2;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --serif:"PT Serif",Georgia,serif;--display:"Playfair Display",Georgia,serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:1.04rem/1.65 var(--serif);min-height:100vh;overflow-x:hidden;background:
+  radial-gradient(1100px 700px at 90% -10%,rgba(94,230,255,.10),transparent 60%),
+  radial-gradient(900px 700px at -10% 40%,rgba(180,155,255,.07),transparent 60%),var(--bg)}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+.wrap{position:relative;z-index:1;max-width:84rem;margin:0 auto;padding:0 clamp(.9rem,3.5vw,2.4rem)}
+a{color:var(--cyan);text-underline-offset:.2em;text-decoration-color:rgba(94,230,255,.4)}
+a:hover{text-decoration-color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--mono)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:var(--bg2);padding:.5rem 1rem}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* boot */
+#boot{position:fixed;inset:0;z-index:1000;background:#020509;display:grid;place-items:center;font:500 .86rem/1.7 var(--mono);color:var(--cyan);transition:opacity .5s}
+#boot.done{opacity:0;pointer-events:none}
+#boot pre{margin:0;white-space:pre-wrap;max-width:min(40rem,90vw);min-height:12em}
+#boot .ok{color:var(--green)}#boot .w{color:var(--amber)}
+#boot button{position:absolute;bottom:1.5rem;right:1.5rem;background:none;border:1px solid var(--line2);color:var(--soft);padding:.4rem .8rem;border-radius:6px;cursor:pointer;font:600 .72rem var(--mono);letter-spacing:.1em}
+
+/* hud bar */
+.hud{position:sticky;top:0;z-index:50;background:rgba(4,9,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hud .wrap{display:flex;align-items:center;gap:1rem;padding-top:.6rem;padding-bottom:.6rem;font:600 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.hud .id{color:var(--ink);white-space:nowrap}.hud .id b{color:var(--cyan)}
+.hud nav{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;flex:1}
+.hud nav a{color:var(--soft);text-decoration:none;padding:.35rem .55rem;border-radius:6px;white-space:nowrap}
+.hud nav a:hover,.hud nav a.on{color:var(--bg);background:var(--cyan)}
+.kbd{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line2);border-radius:6px;padding:.3rem .55rem;cursor:pointer;background:rgba(94,230,255,.06);white-space:nowrap}
+.kbd kbd{font:700 .66rem var(--mono);border:1px solid var(--line2);border-radius:4px;padding:0 .3rem;color:var(--cyan)}
+.clock{color:var(--green);white-space:nowrap}
+@media(max-width:820px){.hud .id,.clock{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(15rem,22rem) 1fr minmax(16rem,21rem);gap:clamp(1.2rem,3vw,2.4rem);padding:clamp(2rem,5vw,4rem) 0 2rem;align-items:center}
+.portrait{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);background:#000;aspect-ratio:3/4;box-shadow:0 30px 80px -30px rgba(94,230,255,.35)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.25) contrast(1.08) sepia(.12)}
+.portrait::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 55%,rgba(4,9,15,.85));pointer-events:none}
+.portrait .sweep{position:absolute;left:0;right:0;height:22%;background:linear-gradient(180deg,transparent,rgba(94,230,255,.25),transparent);animation:sweep 4.5s ease-in-out infinite;z-index:2}
+@keyframes sweep{0%{top:-22%}60%,100%{top:100%}}
+.reticle{position:absolute;left:28%;top:16%;width:44%;height:42%;border:1px solid rgba(94,230,255,.0);z-index:3}
+.reticle i{position:absolute;width:16px;height:16px;border:2px solid var(--cyan)}
+.reticle i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.reticle i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.reticle i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.reticle i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.reticle span{position:absolute;top:-1.5rem;left:0;font:700 .62rem var(--mono);letter-spacing:.12em;color:var(--cyan);background:rgba(4,9,15,.75);padding:.1rem .35rem;white-space:nowrap}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:.8rem .9rem;font:500 .68rem/1.45 var(--mono);color:var(--soft)}
+.portrait figcaption b{color:var(--amber);font-weight:700;letter-spacing:.08em}
+.kick{font:700 .74rem/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.kick::before{content:"▍";color:var(--amber);margin-right:.4rem}
+h1{font:900 clamp(3rem,8.5vw,6.6rem)/.9 var(--display);margin:.55rem 0 .3rem;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 0%,var(--cream) 45%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aka{font:500 .9rem/1.5 var(--mono);color:var(--amber);letter-spacing:.05em;margin:0 0 1rem}
+.lede{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--soft);margin:0 0 1.2rem}
+.lede b{color:var(--ink);font-weight:400}
+.mission{border:1px solid var(--line2);border-left:3px solid var(--amber);background:rgba(255,196,107,.05);border-radius:10px;padding:.8rem 1rem;font:500 .8rem/1.6 var(--mono);color:#f4e2c2}
+.mission b{color:var(--amber);letter-spacing:.12em}
+.profile{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:1.1rem 1.15rem;backdrop-filter:blur(8px)}
+.profile h2{margin:0 0 .8rem;font:700 .7rem/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.profile dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.42rem .9rem;font:.8rem/1.45 var(--mono)}
+.profile dt{color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;padding-top:.15rem}
+.profile dd{margin:0}.profile em{font-style:normal;color:var(--amber)}.profile .x{color:var(--red)}
+@media(max-width:1100px){.hero{grid-template-columns:minmax(13rem,18rem) 1fr}.profile{grid-column:1/-1}}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.portrait{max-width:20rem}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 3.2rem}
+.stat{background:rgba(6,14,26,.9);padding:1rem 1.1rem}
+.stat b{display:block;font:700 clamp(1.5rem,3vw,2.2rem)/1 var(--mono);color:var(--c,var(--cyan))}
+.stat>span{font:500 .64rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section.s{margin:0 0 4.2rem}
+.sh{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap;margin:0 0 1.3rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+.sh h2{font:700 clamp(1.55rem,3.2vw,2.25rem)/1.1 var(--display);margin:0}
+.sh .idx{font:700 .74rem var(--mono);color:var(--cyan);letter-spacing:.15em}
+.sh p{flex-basis:100%;margin:.15rem 0 0;color:var(--soft);font-size:.97rem;max-width:62rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(6px)}
+
+/* grades */
+.g-verified{--k:var(--green)}.g-index{--k:var(--cyan)}.g-inferred{--k:var(--violet)}.g-lead{--k:var(--amber)}.g-open{--k:var(--red)}.g-none{--k:#1a2638}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font:500 .7rem var(--mono);color:var(--soft);letter-spacing:.06em;text-transform:uppercase;margin:.6rem 0 0}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}.legend i{width:10px;height:10px;border-radius:2px;background:var(--k)}
+
+/* coverage */
+.cov{padding:1.1rem 1.1rem .9rem}
+.covhead{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;margin-bottom:.9rem}
+.covhead .big{font:700 clamp(2rem,5vw,3.2rem)/1 var(--mono);color:var(--red)}
+.covhead .big small{font-size:.4em;color:var(--soft);margin-left:.3rem}
+.covhead p{margin:0;font:500 .8rem/1.6 var(--mono);color:var(--soft);max-width:44rem}
+.years{display:grid;grid-template-columns:3.4rem repeat(10,minmax(0,1fr));gap:4px;max-width:46rem}
+.years .dl{font:700 .7rem/1 var(--mono);color:var(--dim);align-self:center}
+.years .ch{font:600 .58rem var(--mono);color:var(--dim);text-align:center}
+.yr .a{position:absolute;inset:0;display:grid;place-items:center;font:600 .58rem var(--mono);color:rgba(0,0,0,.55)}
+.yr.g-none .a{color:#2f4560}
+.yr.pad{visibility:hidden}
+.yr{aspect-ratio:1.6;border-radius:4px;background:var(--k);position:relative;cursor:pointer;opacity:.92;transition:transform .12s;border:0;padding:0}
+.yr.g-none{background:repeating-linear-gradient(45deg,#101c2c 0 3px,#0b1522 3px 6px)}
+.yr:hover,.yr:focus{transform:scale(1.25);z-index:2;opacity:1;outline:1px solid #fff}
+.yr.mark{box-shadow:0 0 0 2px var(--amber),0 0 12px var(--amber)}
+.yrs-wrap{padding-top:.4rem}
+.covtip{font:500 .78rem/1.5 var(--mono);color:var(--soft);min-height:3em;margin-top:.7rem;border-top:1px dashed var(--line2);padding-top:.6rem}
+.covtip b{color:var(--ink)}
+
+/* controls */
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));gap:.6rem;margin:0 0 1rem}
+.field{display:flex;flex-direction:column;gap:.25rem}
+.field label{font:700 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+select,input[type=search],input[type=text]{appearance:none;width:100%;background:rgba(4,10,18,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235ee6ff'/%3E%3C/svg%3E") no-repeat right .7rem center;border:1px solid var(--line2);color:var(--ink);font:500 .82rem var(--mono);padding:.62rem 2rem .62rem .7rem;border-radius:8px}
+input[type=search],input[type=text]{background-image:none;padding-right:.7rem}
+select:focus,input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(94,230,255,.15)}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--cyan);background:rgba(94,230,255,.08);color:var(--cyan);font:700 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.62rem .9rem;border-radius:8px;display:inline-flex;align-items:center;gap:.45rem;text-decoration:none}
+.btn:hover{background:var(--cyan);color:var(--bg)}
+.btn.pri{background:var(--cyan);color:var(--bg)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end}
+
+/* dual timeline */
+.tlwrap{display:grid;grid-template-columns:1fr;gap:0;position:relative}
+.tlhead{display:grid;grid-template-columns:1fr 6.5rem 1fr;gap:1rem;font:700 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:0 0 .6rem;border-bottom:1px solid var(--line);margin-bottom:.8rem;position:sticky;top:46px;background:rgba(4,9,15,.92);z-index:5;padding-top:.6rem}
+.tlhead .a{color:var(--cyan)}.tlhead .l{color:var(--amber);text-align:left}.tlhead .m{text-align:center;color:var(--dim)}
+.phase{grid-column:1/-1;margin:1.4rem 0 .6rem;font:700 .74rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--violet);display:flex;align-items:center;gap:.8rem}
+.phase::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--violet),transparent)}
+.ev{display:grid;grid-template-columns:1fr 6.5rem 1fr;gap:1rem;align-items:start;margin:0 0 .75rem}
+.ev .yrc{text-align:center;font:700 .82rem var(--mono);color:var(--soft);padding-top:1rem;position:relative}
+.ev .yrc::before{content:"";position:absolute;left:50%;top:0;bottom:-1rem;width:1px;background:var(--line2)}
+.ev .yrc span{position:relative;background:var(--bg);padding:.15rem .4rem;border:1px solid var(--line2);border-radius:20px;display:inline-block}
+.ev .yrc{grid-column:2;grid-row:1}
+.ev.side-L .card{grid-column:3;grid-row:1}
+.ev.side-A .card{grid-column:1;grid-row:1}
+.card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--k);border-radius:12px;padding:.95rem 1.1rem;transition:box-shadow .2s,transform .2s;position:relative}
+.card:hover{box-shadow:0 14px 44px -22px var(--k);transform:translateY(-1px)}
+.card.flash{animation:flash 1.8s}
+@keyframes flash{0%,40%{box-shadow:0 0 0 2px var(--k),0 0 40px -6px var(--k)}100%{box-shadow:none}}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin-bottom:.3rem}
+.tag{font:700 .6rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--k);border:1px solid var(--k);padding:.2rem .45rem;border-radius:4px}
+.tag.c{color:var(--soft);border-color:var(--line2)}
+.who{font:700 .6rem var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:.2rem .45rem;border-radius:4px;background:rgba(255,255,255,.05);color:var(--soft)}
+.card h3{font:700 1.14rem/1.28 var(--display);margin:.25rem 0 .35rem;color:#fff}
+.card .when{font:700 .78rem var(--mono);color:var(--cyan);display:block;margin-bottom:.1rem}
+.side-L .card .when{color:var(--amber)}
+.card p{margin:.4rem 0;color:#d2dce9;font-size:.98rem}
+.card .src{font:500 .72rem/1.55 var(--mono);color:var(--soft);border-top:1px dashed var(--line2);padding-top:.55rem;margin-top:.6rem}
+.card .src::before{content:"SRC › ";color:var(--k);font-weight:700}
+.card .acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem}
+.mini{font:600 .66rem var(--mono);letter-spacing:.05em;text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:rgba(94,230,255,.06);padding:.32rem .5rem;border-radius:6px;cursor:pointer}
+.mini:hover{border-color:var(--cyan);background:rgba(94,230,255,.16)}
+.card img.th{float:right;width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line2);margin:0 0 .4rem .7rem;cursor:zoom-in;filter:grayscale(.3)}
+.dist{font:600 .68rem var(--mono);color:var(--green);margin-top:.35rem}
+.tlempty{font:500 .9rem var(--mono);color:var(--dim);padding:1.2rem 0}
+@media(max-width:760px){
+  .tlhead{display:none}
+  .ev{grid-template-columns:3.6rem 1fr;gap:.6rem}
+  .ev .yrc{grid-column:1 !important;grid-row:1}
+  .ev .card,.ev.side-L .card{grid-column:2 !important;grid-row:1}
+  .ev .yrc span{font-size:.7rem}
+}
+.play{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:0 0 1rem}
+.prog{flex:1;min-width:10rem;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem}
+#map{height:min(68vh,560px);border-radius:var(--r);border:1px solid var(--line2);overflow:hidden;background:#0b1522}
+.leaflet-container{background:#0b1522;font:500 .78rem var(--mono)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0d1a2d;color:var(--ink);border:1px solid var(--line2)}
+.leaflet-popup-content{margin:.7rem .8rem;line-height:1.5}
+.leaflet-popup-content b{color:var(--cyan)}
+.leaflet-control-attribution{background:rgba(4,9,15,.7)!important;color:var(--dim)!important}
+.leaflet-control-attribution a{color:var(--soft)!important}
+.leaflet-bar a{background:#0d1a2d;color:var(--cyan);border-color:var(--line2)}
+.prox{padding:1rem;display:flex;flex-direction:column;gap:.6rem;max-height:min(68vh,560px);overflow:auto}
+.prox h3{margin:0;font:700 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.pr{border:1px solid var(--line);border-radius:10px;padding:.65rem .75rem;cursor:pointer;background:rgba(4,10,18,.6)}
+.pr:hover{border-color:var(--cyan)}
+.pr .y{font:700 .72rem var(--mono);color:var(--soft)}
+.pr .d{font:700 1.3rem/1.1 var(--mono);color:var(--green);margin:.15rem 0}
+.pr .d.far{color:var(--red)}
+.pr .w{font:500 .72rem/1.5 var(--mono);color:var(--soft)}
+.pr .w b{color:var(--cyan);font-weight:600}.pr .w i{color:var(--amber);font-style:normal}
+.maplegend{display:flex;gap:1rem;flex-wrap:wrap;font:600 .68rem var(--mono);color:var(--soft);margin-top:.6rem;text-transform:uppercase;letter-spacing:.08em}
+.maplegend span::before{content:"●";margin-right:.35rem;color:var(--c)}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
+
+/* suspects */
+.sus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.su{padding:1.1rem;position:relative;overflow:hidden}
+.su h3{margin:.1rem 0 .1rem;font:700 1.2rem var(--display)}
+.su .tg{font:700 .64rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.su .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin:.7rem 0 .2rem;overflow:hidden}
+.su .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--red))}
+.su .bl{font:500 .62rem var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.su ul{list-style:none;padding:0;margin:.6rem 0 0;font-size:.92rem;color:#d2dce9}
+.su li{padding-left:1.3rem;position:relative;margin:.25rem 0}
+.su li::before{position:absolute;left:0;font:700 .8rem var(--mono)}
+.su li.f::before{content:"+";color:var(--green)}.su li.a::before{content:"−";color:var(--red)}
+.verdict{margin-top:1rem;padding:1rem 1.1rem;font:500 .84rem/1.65 var(--mono);color:#f4e2c2;border-left:3px solid var(--amber)}
+.verdict b{color:var(--amber)}
+
+/* network */
+.netgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem}
+.netbox{position:relative;height:min(70vh,580px);overflow:hidden}
+#net{width:100%;height:100%;display:block;cursor:grab}
+#net:active{cursor:grabbing}
+.netinfo{padding:1.1rem;display:flex;flex-direction:column;gap:.8rem}
+.netinfo h3{margin:0;font:700 1.25rem var(--display)}
+.netinfo .r{font:700 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.netinfo p{margin:0;color:#d2dce9}
+.netinfo .ask{border:1px solid var(--line2);border-radius:10px;padding:.7rem .8rem;font:500 .78rem/1.6 var(--mono);color:var(--soft);background:rgba(4,10,18,.6)}
+.netinfo .ask b{color:var(--amber)}
+.netinfo ul{margin:0;padding-left:1.1rem;font:500 .78rem/1.6 var(--mono);color:var(--soft)}
+.nethint{position:absolute;left:.8rem;bottom:.6rem;font:500 .66rem var(--mono);color:var(--dim)}
+@media(max-width:900px){.netgrid{grid-template-columns:1fr}}
+
+/* tree */
+.tree{padding:1.2rem;overflow-x:auto}
+.tree ul{list-style:none;margin:0;padding-left:1.4rem;position:relative}
+.tree>ul{padding-left:0}
+.tree li{position:relative;padding:.35rem 0 .35rem 1.2rem}
+.tree ul ul li::before{content:"";position:absolute;left:0;top:1.15rem;width:.9rem;height:1px;background:var(--line2)}
+.tree ul ul::before{content:"";position:absolute;left:1.4rem;top:0;bottom:1rem;width:1px;background:var(--line2)}
+.tree ul ul{margin-left:-1.4rem}
+.node{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;border:1px solid var(--line2);border-left:3px solid var(--k);border-radius:8px;padding:.4rem .7rem;background:rgba(4,10,18,.7)}
+.node b{font:700 .98rem var(--display)}
+.node span{font:500 .7rem var(--mono);color:var(--soft)}
+.node em{font:600 .62rem var(--mono);font-style:normal;color:var(--k);text-transform:uppercase;letter-spacing:.1em}
+
+/* data center */
+.dc{padding:1.1rem}
+.dcbar{display:grid;grid-template-columns:2.2fr repeat(3,1fr) auto;gap:.6rem;align-items:end}
+@media(max-width:900px){.dcbar{grid-template-columns:1fr 1fr}.dcbar .q{grid-column:1/-1}}
+.q input{font-size:1rem;padding:.8rem .9rem .8rem 2.4rem;background:rgba(4,10,18,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235ee6ff' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat .8rem center}
+.dcstat{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font:600 .7rem var(--mono);color:var(--soft);margin:.8rem 0;letter-spacing:.06em;text-transform:uppercase}
+.dcstat b{color:var(--green)}
+.res{display:flex;flex-direction:column;gap:.5rem;max-height:70vh;overflow:auto;padding-right:.3rem}
+.ri{display:grid;grid-template-columns:5.6rem 1fr auto;gap:.8rem;align-items:start;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;background:rgba(4,10,18,.6);cursor:pointer;text-align:left;width:100%}
+.ri:hover,.ri:focus{border-color:var(--cyan);outline:none}
+.ri .dt{font:700 .74rem var(--mono);color:var(--soft)}
+.ri .ti{font:700 .96rem/1.35 var(--display);color:#fff}
+.ri .sn{font:500 .76rem/1.5 var(--mono);color:var(--soft);margin-top:.2rem}
+.ri .ds{font:700 .58rem var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:.2rem .4rem;border-radius:4px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.ri mark{background:rgba(255,196,107,.28);color:#fff;border-radius:2px;padding:0 .1rem}
+.ri.ag{box-shadow:inset 3px 0 0 var(--cyan)}
+@media(max-width:600px){.ri{grid-template-columns:1fr}.ri .ds{justify-self:start}}
+
+/* drawer */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(34rem,100vw);z-index:200;background:#07101c;border-left:1px solid var(--line2);transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+#drawer.on{transform:none}
+#drawer header{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border-bottom:1px solid var(--line);font:700 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#drawer .body{padding:1.2rem;overflow:auto}
+#drawer h3{font:700 1.4rem/1.25 var(--display);margin:.2rem 0 .7rem}
+#drawer p{color:#d2dce9}
+#drawer img{max-width:100%;border-radius:8px;border:1px solid var(--line2)}
+#drawer .kv{font:500 .76rem/1.6 var(--mono);color:var(--soft);border-top:1px dashed var(--line2);padding-top:.7rem;margin-top:.8rem}
+.x{cursor:pointer;background:none;border:1px solid var(--line2);border-radius:6px;padding:.3rem .55rem;color:var(--soft)}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199;opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.on{opacity:1;pointer-events:auto}
+
+/* palette */
+#pal{position:fixed;inset:0;z-index:300;display:none;place-items:start center;padding-top:12vh;background:rgba(2,5,9,.7);backdrop-filter:blur(4px)}
+#pal.on{display:grid}
+#pal .box{width:min(40rem,94vw);background:#07101c;border:1px solid var(--cyan);border-radius:14px;box-shadow:0 0 0 1px rgba(94,230,255,.2),0 40px 120px rgba(0,0,0,.7);overflow:hidden}
+#pal input{border:0;border-bottom:1px solid var(--line2);border-radius:0;font-size:1.05rem;padding:1rem 1.1rem;background:transparent}
+#pal ul{list-style:none;margin:0;padding:.4rem;max-height:52vh;overflow:auto}
+#pal li{padding:.55rem .7rem;border-radius:8px;cursor:pointer;display:flex;gap:.7rem;align-items:baseline}
+#pal li.on,#pal li:hover{background:rgba(94,230,255,.12)}
+#pal li small{font:600 .62rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.1em;min-width:4.8rem}
+#pal li span{font:500 .86rem var(--mono)}
+#pal .ft{font:500 .64rem var(--mono);color:var(--dim);padding:.5rem 1rem;border-top:1px solid var(--line);letter-spacing:.08em}
+
+/* queue + terminal */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.8rem}
+.qi{padding:.9rem 1rem;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem}
+.qi .p{grid-row:span 3;font:700 .66rem var(--mono);letter-spacing:.1em;padding:.3rem .45rem;border-radius:5px;height:max-content;border:1px solid var(--c);color:var(--c)}
+.qi h3{margin:0;font:700 1.02rem/1.3 var(--display)}
+.qi p{margin:0;font-size:.92rem;color:#d2dce9}
+.qi .cl{font:500 .72rem/1.5 var(--mono);color:var(--green)}
+.qi .cl::before{content:"CLOSES › ";color:var(--dim)}
+.term{background:#02060b;border:1px solid var(--line2);border-radius:12px;overflow:hidden;font:.92rem/1.6 var(--mono)}
+.term .tb{display:flex;gap:.45rem;align-items:center;padding:.55rem .9rem;border-bottom:1px solid var(--line);background:rgba(14,28,52,.8);font-size:.68rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#2a3b57}.term .tb i:first-child{background:var(--red)}.term .tb i:nth-child(2){background:var(--amber)}.term .tb i:nth-child(3){background:var(--green)}
+.term ul{list-style:none;margin:0;padding:1rem 1.2rem 1.2rem}
+.term li{margin:0 0 .6rem;color:#cfe9f2;padding-left:1.6rem;text-indent:-1.6rem}
+.term li::before{content:"?> ";color:var(--amber);font-weight:700}
+.term li:last-child::after{content:"█";color:var(--cyan);margin-left:.3rem;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.rel{display:flex;flex-wrap:wrap;gap:.6rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 3rem;font:500 .72rem/1.7 var(--mono);color:var(--dim);letter-spacing:.04em}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{#bgfx,#boot,.hud,.ctrls,.play,#map,.netbox,.dc,#pal{display:none!important}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
-<nav aria-label="Site navigation"><a href="/">Home</a> · <a href="/the-names-he-carried/">The Names He Carried</a></nav>
-<main>
-<header><h1>Agnes Brown</h1><p>A record-by-record chronology of Agnes McGarth Brown, mother of Laurence Brown Douglas, from her childhood in Peeblesshire through her working and family life in Edinburgh.</p></header>
-<section aria-labelledby="chronology"><h2 id="chronology">Chronology</h2>
-<ol>
-<li><span class="status">Family research lead</span><h3><time datetime="1885-12-18">18 December 1885</time> · Birth in Peeblesshire</h3><p>Family research gives 18 December 1885 and Edston, Peeblesshire. A member tree gives Eddleston. These locality readings are unresolved. The 1921 return records her age as 36 years and 6 months, implying a birth around December 1884, about a year earlier than the family date. Her birth entry is needed to resolve both points.</p></li>
-<li><span class="status">Family research lead</span><h3><time datetime="1901">1901</time> · Lime Tree Cottage</h3><p>The family research places Agnes at Lime Tree Cottage. Confirm the locality, census reference, household members, and Agnes’s occupation from the original census page.</p></li>
-<li><span class="status">Family research lead</span><h3><time datetime="1907-06-14">14 June 1907</time> · Laurence is born in Edinburgh</h3><p>The family chronology identifies Agnes as Laurence’s mother and gives the Royal Maternity Hospital as his birthplace. Her residence and employment in the years immediately following his birth are open questions.</p></li>
-<li><span class="status">Open question</span><h3><time datetime="1911-04-02">2 April 1911</time> · Where was Agnes on census night?</h3><p>The family chronology places Laurence at 16 Lochrin Place, Edinburgh. Agnes’s census household still needs to be identified. Her documented address later that year gives the search a place to start.</p></li>
-<li><span class="status">Original register inspected</span><h3><time datetime="1911-08-28">28 August 1911</time> · Marriage to Thomas McKay McKenzie</h3><p>Agnes, 25, was recorded as an asylum nurse. Thomas, 21, was an asylum attendant. Both gave the same usual residence, West House, Royal Asylum, Morningside, Edinburgh. The marriage was recorded at 34 Chambers Street and registered on the authority of a sheriff-substitute’s warrant dated that day.</p><p>The register names Agnes’s parents as George Brown, a farm grieve, and Christina Brown, née Henderson. Both were marked deceased by the wedding date. This gives an upper bound for their deaths. Henderson provides a family connection to investigate when checking daughter Jean’s reported middle name.</p><p class="source">National Records of Scotland, statutory marriages, St Giles, Edinburgh, 1911, <strong>685/4/616</strong>, page 308. <a href="https://www.scotlandspeople.gov.uk/search-records/statutory-records/stat_marriages">Scotland’s People marriage register</a>.</p></li>
-<li><span class="status">Member-tree lead</span><h3><time datetime="1912-05-06">6 May 1912</time> · Mary Christina is born</h3><p>The family-tree comparison gives 9 Stewart Terrace, Edinburgh. A separate wartime record places that street address in Gorgie. Mary’s birth entry is needed to verify the family’s address.</p></li>
-<li><span class="status">Conflicting dates</span><h3><time datetime="1914-08">August 1914</time> · Jean is born</h3><p>The Ross member tree gives 11 August at 8 Herne Terrace, Edinburgh. The family tree’s note on Thomas’s army record gives 14 August. Horne Terrace in Fountainbridge is a possible reading of the address. Jean’s birth entry is needed for the exact date, street spelling, and registered name.</p></li>
-<li><span class="status">Date inferred from the 1921 census</span><h3>About November 1916 · Thomas is born</h3><p>The 1921 census lists a son, Thomas, born in Edinburgh and aged 4 years and 7 months. The month is an estimate calculated from the recorded age.</p></li>
-<li><span class="status">Date inferred from the 1921 census</span><h3>About May 1920 · Donald is born in Kinghorn</h3><p>The 1921 return lists Donald as the youngest child in the household, aged 1 year and 1 month, and gives Kinghorn, Fife, as his birthplace. His birth entry could establish the family’s address at the time.</p></li>
-<li><span class="status">Original census inspected</span><h3><time datetime="1921-06-19">19 June 1921</time> · Agnes’s household in Kinghorn, Fife</h3><p>At the cottage listed in schedule 24, Agnes was recorded as Thomas McKenzie’s wife, aged 36 years and 6 months, born in Peebles, with her occupation entered as “Home Duties.” Thomas was recorded as a labourer with the British Aluminium Company.</p><p>Four children were listed with them. Mary was 9 years and 1 month, Jean 6 years and 10 months, Thomas 4 years and 7 months, and Donald 1 year and 1 month. Mary and Jean were recorded as scholars. A boarder, whose name appears to read Peter Laing, was also listed. The cottage name needs a second reading.</p><p class="source">National Records of Scotland, 1921 census, Kinghorn, <strong>439/4/3</strong>, page 3, schedule 24. <a href="https://www.scotlandspeople.gov.uk/search-records/census-returns/census">Scotland’s People census search</a>.</p></li>
-<li><span class="status">Member-tree lead</span><h3><time datetime="1937-07-02">2 July 1937</time> · Jean’s reported Edinburgh wedding</h3><p>The Ross tree records Jean’s marriage to Dennis Patrick Carabine at St Mark’s Unitarian Church, with Alex Imrie and Marion Affleck Tait as witnesses. The original entry may indicate whether Agnes was still living and identify Jean’s address.</p></li>
-<li><span class="status">Later family leads</span><h3><time datetime="1974-07-13">13 July 1974</time> · Mary’s reported death in Kirkcaldy</h3><p>Mary’s civil death record may confirm Agnes’s name and identify the person who registered the death. The comparison also places Jean’s death in Kirkcaldy in 2007. These are leads for finding family notices and burial records in Fife.</p></li>
-</ol></section>
-<section aria-labelledby="clues"><h2 id="clues">Clues</h2>
-<p>Records found on Ancestry, December 2026. Each one is a lead to check against the original.</p>
-<ol>
-<li><span class="status">Ancestry index</span><h3>Jean Henderson McKenzie · Edinburgh voter rolls as Jean H. Carabine</h3><p>The Edinburgh Electoral Registers list a Jean H. Carabine at these addresses:</p><ul><li>1938–1940: 36B Candlemaker Row</li><li>1946: 10 Dublin Street. The 1938–1940 rolls also list a Mrs. Jean Carabine, without the middle initial, at 10A Dublin Street.</li><li>1947–1952: 40 Bonaly Road</li><li>1953–1954: 25a Merchiston Avenue</li><li>1961–1964: 90 Colinton Road</li></ul><p>The registers continue to 1966.</p><p class="source">Edinburgh City Archives, Register of Voters for the City of Edinburgh and the Burgh of Leith, via Ancestry, Edinburgh, Scotland, Electoral Registers, 1832–1966.</p></li>
-<li><span class="status">Ancestry index</span><h3>Jean H. Carabine · Burntisland, Fife, 2003–2008</h3><p>The UK electoral registers list a Jean H. Carabine in Burntisland, Fife, from 2003 to 2008. She also appears there in the 2003 phone book. Burntisland is next to Kirkcaldy, where the family tree places Jean’s death in 2007. That the listing runs to 2008 needs checking against her death record.</p><p class="source">Ancestry, UK Electoral Registers, 2003–2010; UK Phone Book Indexes, 2001 and 2003.</p></li>
-<li><span class="status">Ancestry record</span><h3>Jean’s birth date in her father’s army record</h3><p>Thomas McKay McKenzie’s First World War service record gives Jean’s birth as 14 August 1914 in Edinburgh.</p><p class="source">Ancestry, UK, British Army World War I Service Records, 1914–1920.</p></li>
-<li><span class="status">Still to search</span><h3>Mary Christina McKenzie</h3><p>Her married name is needed to find her 1974 death record in Kirkcaldy.</p></li>
-</ol></section>
-<section aria-labelledby="questions"><h2 id="questions">Open questions</h2><ul><li>When did Agnes begin nursing at the Royal Asylum, and how long did she stay?</li><li>Where was she living between Laurence’s birth and her marriage, and when did the McKenzie family move from Edinburgh to Kinghorn?</li><li>What records trace her later work, residences, and death?</li><li>Does any surviving record document contact between Agnes and Laurence after their early years apart?</li></ul></section>
-<section aria-labelledby="people"><h2 id="people">People in the records</h2><ul><li><strong>George Brown and Christina Henderson</strong> · Agnes’s parents, named in the 1911 marriage register.</li><li><strong>Laurence Brown Douglas</strong> · Agnes’s son, born in 1907 according to the family chronology.</li><li><strong>Thomas McKay McKenzie</strong> · Agnes’s husband, an asylum attendant in 1911 and a labourer in 1921.</li><li><strong>Mary, Jean, Thomas and Donald McKenzie</strong> · The four children listed with Agnes and Thomas in 1921.</li><li><strong>Peter Laing</strong> · Provisional reading of the name of the boarder in the 1921 household.</li><li><strong>Dennis Patrick Carabine, Alex Imrie and Marion Affleck Tait</strong> · Jean’s reported husband and wedding witnesses.</li></ul></section>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<div id="boot" aria-hidden="true"><pre id="bootTxt"></pre><button type="button" id="bootSkip">SKIP ›</button></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hud"><div class="wrap">
+  <span class="id">SUBJECT <b>AGNES_McGARTH_BROWN</b></span>
+  <nav aria-label="Sections">
+    <a href="#coverage">Coverage</a><a href="#timeline">Timeline</a><a href="#map-s">Map</a><a href="#father">Father</a><a href="#network">Network</a><a href="#family">Descendants</a><a href="#data">Data center</a><a href="#queue">Next records</a>
+  </nav>
+  <button class="kbd" type="button" id="palBtn" aria-label="Open search (Control K)">Search <kbd>Ctrl</kbd><kbd>K</kbd></button>
+  <span class="clock" id="clock" aria-hidden="true"></span>
+</div></div>
+
+<div class="wrap">
+<main id="main">
+
+<header class="hero">
+  <figure class="portrait">
+    <img src="/the-names-he-carried/img/agnes-portrait.jpg" width="375" height="500" alt="Portrait of a woman with her hair piled high, in a high-collared pale blouse, said to be Agnes Brown">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><span>ID · UNCONFIRMED</span></div>
+    <figcaption><b>PORTRAIT ·</b> Said to be Agnes, from an Ancestry member gallery. The sharer identified her; the identification is not confirmed. The only portrait of her that is known.</figcaption>
+  </figure>
+  <div>
+    <div class="kick">The Names He Carried · Subject file 001</div>
+    <h1>Agnes Brown</h1>
+    <p class="aka">AGNES McGARTH BROWN · MRS AGNES McKENZIE · b. 18 DEC 1885</p>
+    <p class="lede">Laurence Brown Douglas’s mother. She was born in a ploughman’s cottage near Peebles and orphaned at five. At twenty-one she gave birth to <b>Lawrence Brown</b> in Edinburgh and left the father’s name blank. Then she let him be raised as someone else’s son, nursed in an asylum, married, had four more children and, after 1921, disappeared from the records.</p>
+    <div class="mission"><b>OBJECTIVE ›</b> Account for every year of her life from birth to death. Find any record that ties her to Laurence after she gave him up, and identify his father.</div>
+  </div>
+  <aside class="profile" aria-labelledby="pf">
+    <h2 id="pf">// Subject profile</h2>
+    <dl>
+      <dt>Born</dt><dd>18 Dec 1885, 2:30 p.m., Edston, Lyne, Peeblesshire</dd>
+      <dt>Parents</dt><dd>George Brown, ploughman (d. 1886) · Christina Henderson (d. 1891)</dd>
+      <dt>Raised</dt><dd>Castle row and Lime Tree Cottage, Quothquan</dd>
+      <dt>1907</dt><dd>Domestic servant, Gean Cottage, Shieldhill</dd>
+      <dt>First son</dt><dd>Lawrence Brown, 14 Jun 1907 · <em>father blank</em></dd>
+      <dt>Work</dt><dd>Asylum nurse, West House, Morningside (1911)</dd>
+      <dt>Married</dt><dd>Thomas McKay McKenzie, 28 Aug 1911</dd>
+      <dt>Children</dt><dd>Laurence, Mary, Jean, Thomas, Donald</dd>
+      <dt>Last seen</dt><dd>Kinghorn, Fife, 19 Jun 1921</dd>
+      <dt>Died</dt><dd class="x">NOT FOUND</dd>
+    </dl>
+  </aside>
+</header>
+
+<div class="stats" id="stats" role="list" aria-label="File summary"></div>
+
+<section class="s" id="coverage" aria-labelledby="h-cov">
+  <div class="sh"><span class="idx">01</span><h2 id="h-cov">Life coverage: every year accounted for</h2><p>One square for each year of her life, from 1885 to 1990, the year she would have turned 105. Each square is coloured by the best record that places Agnes herself in that year. Hatched squares are years with no record of her. Select a square to see what is known.</p></div>
+  <div class="panel cov">
+    <div class="covhead"><div class="big" id="covPct">0%</div><p id="covTxt"></p></div>
+    <div class="yrs-wrap"><div class="years" id="years" role="group" aria-label="Years 1885 to 1990"></div></div>
+    <div class="legend"><span class="g-verified"><i></i>Original record</span><span class="g-index"><i></i>Index or transcript</span><span class="g-inferred"><i></i>Inferred</span><span class="g-lead"><i></i>Family or tree lead</span><span class="g-open"><i></i>Open or conflicting</span><span class="g-none"><i style="background:repeating-linear-gradient(45deg,#1b2a3e 0 2px,#0b1522 2px 4px)"></i>No record</span><span style="color:var(--amber)">▢ Laurence dies, 1961</span></div>
+    <div class="covtip" id="covTip" aria-live="polite">Select a year.</div>
+  </div>
+</section>
+
+<section class="s" id="timeline" aria-labelledby="h-tl">
+  <div class="sh"><span class="idx">02</span><h2 id="h-tl">Dual-track timeline: Agnes and Laurence</h2><p>Her life runs on the left and her son’s on the right, so the two can be read side by side. Each entry shows how far apart they were. Use the dropdowns to filter, or press Play to step through her life on the map.</p></div>
+  <div class="ctrls">
+    <div class="field"><label for="fPhase">Life phase</label><select id="fPhase"><option value="">All phases</option></select></div>
+    <div class="field"><label for="fCat">Category</label><select id="fCat"><option value="">All categories</option></select></div>
+    <div class="field"><label for="fWho">Track</label><select id="fWho"><option value="">Everyone</option><option value="A">Agnes herself</option><option value="L">Laurence</option><option value="F">Her McKenzie family</option><option value="K">Her own kin</option><option value="X">Father investigation</option></select></div>
+    <div class="field"><label for="fGrade">Evidence grade</label><select id="fGrade"><option value="">All grades</option><option value="verified">Original record</option><option value="index">Index or transcript</option><option value="inferred">Inferred</option><option value="lead">Family or tree lead</option><option value="open">Open or conflicting</option></select></div>
+    <div class="field"><label for="fText">Filter text</label><input type="text" id="fText" placeholder="e.g. Kinghorn, asylum, Jean"></div>
+  </div>
+  <div class="play"><button class="btn pri" type="button" id="playBtn">▶ Play her life</button><button class="btn" type="button" id="resetBtn">Reset filters</button><div class="prog" aria-hidden="true"><i id="progBar"></i></div><span class="mono" id="tlCount" style="font-size:.74rem;color:var(--soft)"></span></div>
+  <div class="tlwrap">
+    <div class="tlhead" aria-hidden="true"><span class="a">◀ Agnes and her family</span><span class="m">Year</span><span class="l">Laurence ▶</span></div>
+    <div id="tl"></div>
+  </div>
+</section>
+
+<section class="s" id="map-s" aria-labelledby="h-map">
+  <div class="sh"><span class="idx">03</span><h2 id="h-map">Address tracker and proximity</h2><p>Every address on record for Agnes, her children and Laurence. The tracker measures the straight-line distance between mother and son at each point where both can be placed. Positions are approximate, at street or village level.</p></div>
+  <div class="mapgrid">
+    <div><div id="map" role="region" aria-label="Map of addresses"></div>
+      <div class="maplegend"><span style="--c:var(--cyan)">Agnes</span><span style="--c:var(--violet)">Her McKenzie children</span><span style="--c:var(--amber)">Laurence</span><span style="--c:var(--green)">Her childhood</span></div></div>
+    <div class="panel prox" id="prox"><h3>// Mother–son distance</h3></div>
+  </div>
+</section>
+
+<section class="s" id="father" aria-labelledby="h-fa">
+  <div class="sh"><span class="idx">04</span><h2 id="h-fa">Who was the father?</h2><p>The birth register leaves the father’s column blank. The family has always said “a doctor at the estate” was the father and “a gardener took him in.” Below are the persons of interest from the case file, with the evidence for and against each. The bars show how much documented connection there is to Shieldhill in 1906–07. They are not probabilities.</p></div>
+  <div class="sus" id="sus"></div>
+  <div class="panel verdict"><b>STATUS ›</b> Unresolved. No document yet names the father, and no record links any person of interest to Agnes directly. The records most likely to settle it are DNA comparisons and the maternity hospital’s admission register. <a href="/the-names-he-carried/grand-jury/">Open the full case file (LBD-001) →</a></div>
+</section>
+
+<section class="s" id="network" aria-labelledby="h-net">
+  <div class="sh"><span class="idx">05</span><h2 id="h-net">Network: people and organizations</h2><p>Everyone and every institution in the records around Agnes. Dashed lines are unproven links. Drag to rearrange, scroll to zoom, and select a node for details. The dropdown lists each organization and the records it may hold.</p></div>
+  <div class="netgrid">
+    <div class="panel netbox"><canvas id="net" aria-label="Network graph of people and organizations connected to Agnes Brown" role="img"></canvas><span class="nethint">drag · scroll to zoom · select a node</span></div>
+    <div class="panel netinfo">
+      <div class="field"><label for="orgSel">Organization</label><select id="orgSel"><option value="">Choose an organization…</option></select></div>
+      <div class="field"><label for="perSel">Person</label><select id="perSel"><option value="">Choose a person…</option></select></div>
+      <div id="netInfo"><p class="mono" style="color:var(--dim);font-size:.8rem">Select a node in the graph or choose from the lists above.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="family" aria-labelledby="h-fam">
+  <div class="sh"><span class="idx">06</span><h2 id="h-fam">Descendants: her children and their children</h2><p>Every child of Agnes on record. Her daughters’ and sons’ descendants are living relatives of Laurence’s family and the most direct route to any letters, photographs or memories of Agnes.</p></div>
+  <div class="panel tree" id="tree"></div>
+</section>
+
+<section class="s" id="data" aria-labelledby="h-dc">
+  <div class="sh"><span class="idx">07</span><h2 id="h-dc">Data center</h2><p>Search every record in the project: this subject file, the Cold Case File exhibits, the source register and the people file. Results that mention Agnes or her family are marked. Press <kbd class="mono">/</kbd> to jump to the search box.</p></div>
+  <div class="panel dc">
+    <div class="dcbar">
+      <div class="field q"><label for="dq">Search</label><input type="search" id="dq" placeholder="Search names, places, years, record numbers…" autocomplete="off"></div>
+      <div class="field"><label for="dset">Dataset</label><select id="dset"><option value="">All datasets</option></select></div>
+      <div class="field"><label for="ddec">Decade</label><select id="ddec"><option value="">Any decade</option></select></div>
+      <div class="field"><label for="dlink">Scope</label><select id="dlink"><option value="">All records</option><option value="1">Agnes-linked only</option></select></div>
+      <button class="btn" type="button" id="dcsv">⇩ CSV</button>
+    </div>
+    <div class="dcstat" id="dstat">Loading records…</div>
+    <div class="res" id="dres" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="s" id="queue" aria-labelledby="h-q">
+  <div class="sh"><span class="idx">08</span><h2 id="h-q">Records that would close the gaps</h2><p>The research queue, ranked by how much each record would explain. Priority 1 records bear directly on her death, on contact with Laurence after 1907, or on the father.</p></div>
+  <div class="qgrid" id="qgrid"></div>
+</section>
+
+<section class="s" aria-labelledby="h-oq">
+  <div class="sh"><span class="idx">09</span><h2 id="h-oq">Open questions</h2></div>
+  <div class="term"><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>agnes-brown › unresolved</span></div>
+  <ul>
+    <li>Who was Laurence’s father, and did he know?</li>
+    <li>Where did Agnes go between registering Laurence on 4 July 1907 and her marriage in 1911, and who introduced her to Lizzie Douglas?</li>
+    <li>When did she begin nursing at the Royal Asylum, and how long did she stay?</li>
+    <li>When did the family move to Sherwood, Bonnyrigg, and then to Kinghorn? Where did they go after 1921?</li>
+    <li>Did she see Laurence after 1907? In 1911 she lived about a mile from him, and in 1921 about eleven miles.</li>
+    <li>Why did Laurence travel in 1929 under the name she gave him, Lawrence Brown?</li>
+    <li>Did her husband and children know about Laurence?</li>
+    <li>When and where did Agnes die, and did she outlive her son?</li>
+  </ul></div>
+</section>
+
+<section class="s" aria-labelledby="h-more">
+  <div class="sh"><span class="idx">10</span><h2 id="h-more">Continue the investigation</h2></div>
+  <div class="rel"><a class="btn pri" href="/the-names-he-carried/">Read The Names He Carried</a><a class="btn" href="/the-names-he-carried/cold-case-file/">Cold Case File</a><a class="btn" href="/the-names-he-carried/grand-jury/">Case LBD-001: the father</a><a class="btn" href="/the-names-he-carried/web/">Genealogy Matrix</a><a class="btn" href="/the-names-he-carried/research/">Research File</a><a class="btn" href="/jane-robb-henderson/">Jane Robb Henderson</a></div>
+</section>
 </main>
+<footer>A research file by Doug Garceau · Part of <a href="/the-names-he-carried/">The Names He Carried: The Laurence Brown Douglas Story</a>. Facts on this page come from the project’s Cold Case File, Research File and people file, and each one is graded by its evidence. Coordinates and distances are approximate. Map data © OpenStreetMap contributors, © CARTO.</footer>
+</div>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Record detail" aria-hidden="true"><header><span id="drK">Record</span><button class="x" type="button" id="drX" aria-label="Close">ESC ✕</button></header><div class="body" id="drB"></div></aside>
+<div id="pal" role="dialog" aria-modal="true" aria-label="Search everything"><div class="box"><input type="text" id="palQ" placeholder="Search events, people, organizations, places, records…" autocomplete="off" aria-label="Search"><ul id="palL" role="listbox"></ul><div class="ft">↑↓ to move · Enter to open · Esc to close</div></div></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="/nav.js" defer></script>
 </body>
 </html>
