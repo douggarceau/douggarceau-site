@@ -19,6 +19,15 @@
     .table-scroll { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; min-width: 35rem; }
     th, td { padding: .65rem; border: 1px solid #536170; text-align: left; vertical-align: top; line-height: 1.5; }
+    .map-key { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+    .jane { --pin-color: #e8c58a; } .other { --pin-color: #a9d7ff; } .both { --pin-color: #bce3b3; }
+    .map-key span::before { content: "● "; color: var(--pin-color); }
+    .robb-map { position: relative; height: clamp(25rem, 68vw, 31rem); border: 1px solid #536170; border-radius: .4rem; background-color: #182633; background-image: linear-gradient(#61798b33 1px, transparent 1px), linear-gradient(90deg, #61798b33 1px, transparent 1px); background-size: 20% 20%; }
+    .map-north { position: absolute; top: .75rem; right: .75rem; }
+    .map-pin { position: absolute; left: var(--x); top: var(--y); transform: translateY(-50%); display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .35rem; border-radius: .25rem; background: #111820; color: var(--pin-color); font: 600 clamp(.72rem, 2.7vw, .95rem) system-ui, sans-serif; white-space: nowrap; }
+    .map-pin::before { content: "●"; }
+    .map-pin[href="#place-edston"] { transform: translate(-65%, -50%); flex-direction: row-reverse; }
+    .map-records dt:target { outline: 2px solid #e8c58a; }
   </style>
 </head>
 <body>
@@ -27,7 +36,7 @@
     <h1>Jane Robb Henderson</h1>
     <p>Jane Robb Henderson also appears as Jean Robb. She was the mother of Christina Henderson Brown, the grandmother of Mary and Agnes Brown, and the great-grandmother of Laurence Brown Douglas through Agnes.</p>
 
-    <p><a href="#robb-family-dossier">Read the two-family dossier</a></p>
+    <p><a href="#robb-family-dossier">Read the two-family dossier</a> · <a href="#robb-family-map">View the family map</a></p>
     <h2>Timeline</h2>
     <ol>
       <li><strong>11 July 1833 · Forth, Lanarkshire.</strong> Birth date and place recorded in the family research. The original birth or baptism entry remains to be checked. The recorded census ages point to slightly different birth years.</li>
@@ -44,6 +53,40 @@
     <article id="robb-family-dossier" aria-labelledby="dossier-heading">
       <h2 id="dossier-heading">The Two Robb Families</h2>
       <p>Did the David Robb who was proclaimed with Jean McDonald in 1822 also appear with Mary Reid in 1831? Both entries are in the Lanark Old Parish Register. No record currently establishes that they refer to the same man or that the two households met.</p>
+
+
+      <section id="robb-family-map" aria-labelledby="robb-map-heading">
+        <h3 id="robb-map-heading">Map of the two Robb families</h3>
+        <p>Lanark is the only parish both branches are directly tied to in the two banns entries. Tap a place to read its dated records. Points show settlements or parish reference locations. The records provide snapshots of the families’ lives, with gaps between dates.</p>
+        <p class="map-key"><span class="jane">Mary Reid and Jane Robb’s branch</span><span class="other">Jean McDonald and the proposed James Robb branch</span><span class="both">Both branches</span></p>
+        <div class="robb-map" aria-label="Map of Lanark and surrounding settlements, north at top">
+          <span class="map-north" aria-hidden="true">↑ N</span>
+          <a class="map-pin other" style="--x:11.64%;--y:21.28%" href="#place-wishaw">Wishaw</a>
+          <a class="map-pin jane" style="--x:39.07%;--y:25.21%" href="#place-forth">Forth</a>
+          <a class="map-pin jane" style="--x:46.40%;--y:55.11%" href="#place-carnwath">Carnwath</a>
+          <a class="map-pin both" style="--x:28.73%;--y:67.31%" href="#place-lanark">Lanark</a>
+          <a class="map-pin jane" style="--x:48.56%;--y:69.45%" href="#place-libberton">Libberton</a>
+          <a class="map-pin jane" style="--x:49.19%;--y:83.33%" href="#place-quothquan">Quothquan</a>
+          <a class="map-pin jane" style="--x:88.24%;--y:78.08%" href="#place-edston">Edston</a>
+        </div>
+        <dl class="map-records">
+          <dt id="place-lanark"><strong>Lanark</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6736&amp;mlon=-3.7758#map=13/55.6736/-3.7758">Street map</a></dt><dd>11 August 1822 · The banns say David Robb and Jean McDonald both resided in Lanark parish. 5 June 1831 · Mary Reid was resident in Lanark parish and her banns with David Robb of Carnwath were recorded in Lanark. Neither entry gives a street or a household address.</dd>
+          <dt id="place-carnwath"><strong>Carnwath</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7003&amp;mlon=-3.6256#map=13/55.7003/-3.6256">Street map</a></dt><dd>5 June 1831 · The Lanark banns describe David Robb as living in Carnwath parish. 1855 · Jane’s marriage registration to Alexander Henderson was recorded in Carnwath. The point represents the village as a parish reference.</dd>
+          <dt id="place-forth"><strong>Forth</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7658&amp;mlon=-3.6879#map=13/55.7658/-3.6879">Street map</a></dt><dd>11 July 1833 · Reported birthplace of Jane Robb. The original birth or baptism record remains outstanding. Forth was historically in Carnwath parish.</dd>
+          <dt id="place-wishaw"><strong>Wishaw</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7744&amp;mlon=-3.9211#map=13/55.7744/-3.9211">Street map</a></dt><dd>1850 · James and Cecilia Spittal are named in a reported Relief church entry for their son James. The original entry still needs checking.</dd>
+          <dt id="place-libberton"><strong>Libberton</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6689&amp;mlon=-3.6072#map=13/55.6689/-3.6072">Street map</a></dt><dd>19 March 1860 · Reported birthplace of Christina Henderson. 1871 · The Henderson family appears in the Libberton census index. 1 June 1883 · Christina married George Brown in Libberton. 5 April 1891 · Jane appears with Mary and Agnes at “Castle,” whose exact site is unresolved. 31 March 1901 · Agnes and Mary appear with their uncle Andrew Henderson at Lime Tree Cottage, Libberton. The marker is a parish reference for the two addresses.</dd>
+          <dt id="place-quothquan"><strong>Quothquan</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6385&amp;mlon=-3.6019#map=13/55.6385/-3.6019">Street map</a></dt><dd>18 August 1883 · Birth of Mary Henderson Brown. February 1891 · Christina’s death is associated with Quothquan in the research, with conflicting readings of the day. The pin marks the village near the historic church.</dd>
+          <dt id="place-edston"><strong>Edston</strong> · <a href="https://www.openstreetmap.org/?mlat=55.65&amp;mlon=-3.27#map=13/55.65/-3.27">Street map</a></dt><dd>18 December 1885 · Birth of Agnes McGarth Brown. 5 April 1886 · Death of George Brown. The pin is approximate and refers to the Edston locality west of Peebles.</dd>
+        </dl>
+        <p>Jane’s death is dated 8 June 1891 on the Henderson monument. The dossier does not locate the death precisely. James’s reported 1831 birth is likewise unpinned pending a birthplace record.</p>
+        <h4>Records outside the local map</h4>
+        <ul>
+          <li><a href="https://www.openstreetmap.org/search?query=Hutchesontown%2C%20Glasgow">Hutchesontown, Glasgow</a> · 1873 birth index cited for Charles Spittal Robb. The original registration still needs checking.</li>
+          <li><a href="https://www.openstreetmap.org/search?query=Cumberland%2C%20Maryland">Cumberland, Maryland</a> · 1880 census lead for James, Cecilia and a Charles aged 16. His age conflicts with the 1873 birth lead.</li>
+          <li><a href="https://www.openstreetmap.org/search?query=Edinburgh%2C%20Scotland">Edinburgh</a> · 1907 birth registration for Laurence Brown Douglas, son of Agnes Brown. <a href="/agnes-brown/">Agnes Brown timeline</a></li>
+        </ul>
+        <p>Map sources · <a href="https://www.britishplacenames.uk/lanark-south-lanarkshire-ns884436">Lanark gazetteer location</a> · <a href="https://www.visionofbritain.org.uk/descriptions/127920">Historical Libberton and Quothquan geography</a> · <a href="https://www.geograph.org.uk/photo/2165948">Edston locality</a> · <a href="https://www.ancestry.com/search/collections/1101/records/2271691">1901 Lime Tree Cottage census index</a></p>
+      </section>
 
       <h3>The two register entries</h3>
       <dl>
