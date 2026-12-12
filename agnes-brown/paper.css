@@ -18,6 +18,16 @@ h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.1;font-weight:900;margin:0 0
 .subtitle{font-size:1.1rem;color:var(--lt);margin:0 0 .8rem}
 .byline{font-size:.95rem;color:var(--lt);margin:0}
 .byline b{color:var(--ink);font-weight:normal}
+.family-relationship{display:flex;flex-wrap:wrap;gap:.7rem 2rem;margin:1rem 0}
+.family-relationship p{margin:0;line-height:1.4}
+.family-relationship span{display:block;margin-bottom:.16rem;color:var(--lt);font:800 .78rem/1.4 var(--lb);letter-spacing:.07em;text-transform:uppercase}
+.family-relationship a{font-weight:700}
+.family-context{font-size:1rem;line-height:1.55;margin:.75rem 0 .45rem}
+.research-credit.byline{font-size:.94rem;line-height:1.55;color:var(--lt)}
+main>.research-credit{margin-bottom:1.25rem}
+.research-credit time{display:inline-block}
+@media(max-width:580px){.family-relationship{display:grid;grid-template-columns:1fr}}
+@media print{.family-relationship span,.research-credit.byline,.research-credit.byline b{color:#000}}
 .abstract{background:linear-gradient(var(--p1),var(--p2));border:1px solid var(--rule);border-radius:14px;padding:1rem 1.2rem;margin:1.5rem 0;font-size:1rem}
 .abstract h2{font-size:1.1rem;margin:0 0 .3rem;padding:0;border:0}
 .abstract p{margin:0}

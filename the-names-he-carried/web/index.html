@@ -67,7 +67,7 @@ header{top:58px}#panel{top:150px}.legend{top:190px}
 <div class="ctrl"><button id="play" type="button">Play the years</button><label for="year">Year</label><input id="year" type="range" min="1830" max="1961" step="1" value="1907"><span id="yr">1907</span><button id="all" type="button">Show everyone</button><input id="q" type="search" placeholder="Find a name…" aria-label="Find a name"></div>
 <script src="d3.min.js"></script>
 <script>
-const GROUPS={"Laurence":["#F3E9D2","Laurence"],"His mother's family":["#5FA8D3","His mother's family"],"Quothquan and Shieldhill":["#9AA5B4","Quothquan and Shieldhill"],"The family that raised him":["#3D7DFF","The family that raised him"],"His wife's family":["#C8102E","His wife's family"],"Churches and ministers":["#FFFFFF","Churches and ministers"]};
+const GROUPS={"Laurence":["#F3E9D2","Laurence"],"Laurence’s family":["#B7DBFF","Laurence’s family"],"His mother's family":["#5FA8D3","His mother's family"],"Quothquan and Shieldhill":["#9AA5B4","Quothquan and Shieldhill"],"The family that raised him":["#3D7DFF","The family that raised him"],"His wife's family":["#C8102E","His wife's family"],"Churches and ministers":["#FFFFFF","Churches and ministers"]};
 const ETYPE={family:["#5FA8D3","Family",""],marriage:["#C8102E","Marriage",""],raised:["#3D7DFF","Raised / took in",""],estate:["#9AA5B4","Estate and village",""]};
 function yrs(s){s=String(s||'');const m=s.match(/\d{4}/g)||[];let b=m[0]?+m[0]:null,d=null;if(/–|-/.test(s)&&m[1]&&!/and/.test(s))d=+m[1];if(/^married/.test(s)){b=null}return[b,d]}
 function etype(r){r=r.toLowerCase();if(/wife|husband/.test(r))return'marriage';if(/raise|took/.test(r))return'raised';if(/owner|gardener|estate|cottage|mains|house/.test(r))return'estate';return'family'}
@@ -96,11 +96,12 @@ fetch('../people.json').then(r=>r.json()).then(d=>{
  node.call(d3.drag().on('start',(e,n)=>{if(!e.active)sim.alphaTarget(.3).restart();n.fx=n.x;n.fy=n.y}).on('drag',(e,n)=>{n.fx=e.x;n.fy=e.y}).on('end',(e,n)=>{if(!e.active)sim.alphaTarget(0);n.fx=null;n.fy=null}));
  const nb=id=>new Set(links.filter(l=>l.source.id===id||l.target.id===id).flatMap(l=>[l.source.id,l.target.id]));
  let year=1907,all=false,focus=null;
- const alive=n=>all||n.id==='shieldhill'||n.b==null||(n.b<=year&&(n.d==null?year<=n.b+90:year<=n.d));
+ // Undated relatives appear in All years, without assigning an invented lifespan.
+ const alive=n=>all||(!n.p.allYearsOnly&&(n.id==='shieldhill'||n.b==null||(n.b<=year&&(n.d==null?year<=n.b+90:year<=n.d))));
  function paint(){const f=focus?nb(focus):null;node.attr('opacity',n=>(f&&!f.has(n.id))?.12:alive(n)?1:.14);link.attr('stroke-opacity',l=>{const on=alive(l.source)&&alive(l.target);if(f)return(l.source.id===focus||l.target.id===focus)?.95:.05;return on?.75:.08})}
  function show(id){const n=nodes.find(x=>x.id===id);if(!n)return;focus=id;const p=n.p;const rel=links.filter(l=>l.source.id===id||l.target.id===id).map(l=>{const o=l.source.id===id?l.target:l.source;const t=(LB[id]&&LB[id][o.id])||(l.type==='candidate'||!LB[o.id]?l.label:ETYPE[l.type][1]);return`<li><a data-id="${o.id}">${o.p.name}</a> — ${t}</li>`}).join('');
   const anc=(p.links||[]).filter(x=>/ancestry\.com\/family-tree/.test(x.url)).map(x=>`<a href="${x.url}" target="_blank" rel="noopener">Ancestry tree ↗</a>`).join('');
-  document.getElementById('panel').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${p.name}</h2><div class="d">${p.dates||''}${p.role?' · '+p.role:''}</div><p>${((p.story||[])[0]||'').slice(0,420)}${((p.story||[])[0]||'').length>420?'…':''}</p><b>Connections</b><ul>${rel}</ul><div class="go">${p.external?'':`<a href="../#person-${p.slug}">Full page →</a>`}${anc}</div>`;
+  document.getElementById('panel').innerHTML=`<button class="x" aria-label="Close">×</button><h2>${p.name}</h2><div class="d">${[p.dates,p.role].filter(Boolean).join(' · ')}</div><p>${((p.story||[])[0]||'').slice(0,420)}${((p.story||[])[0]||'').length>420?'…':''}</p><b>Connections</b><ul>${rel}</ul><div class="go">${p.external?'':`<a href="../#person-${p.slug}">Full page →</a>`}${anc}</div>`;
   const pn=document.getElementById('panel');pn.style.display='block';pn.querySelector('.x').onclick=()=>{pn.style.display='none';focus=null;paint()};pn.querySelectorAll('a[data-id]').forEach(a=>a.onclick=()=>show(a.dataset.id));paint()}
  node.on('click',(e,n)=>{e.stopPropagation();show(n.id)}).on('mouseenter',(e,n)=>{if(!focus){const f=nb(n.id);node.attr('opacity',m=>f.has(m.id)?1:.25);link.attr('stroke-opacity',l=>(l.source.id===n.id||l.target.id===n.id)?.95:.06)}}).on('mouseleave',()=>{if(!focus)paint()});
  svg.on('click',()=>{if(focus){document.getElementById('panel').style.display='none';focus=null;paint()}});
