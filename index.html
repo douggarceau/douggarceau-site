@@ -148,6 +148,12 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 .family-purpose{font:17px/1.55 var(--tx);margin:1.2rem 0 .65rem;color:var(--ink)}
 .family-purpose a{color:var(--yel);text-underline-offset:.16em}
 .acts.family-links{margin-top:0}
+#family-history{scroll-margin-top:1rem;padding:0}
+.ancestry-title{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin:1.4rem 0 .6rem}
+.ancestry-title h3{font:700 1.32rem/1.25 var(--hd);margin:0}
+.ancestry-title a,.family-other{font:600 .94rem/1.55 var(--lb);color:var(--yel);text-underline-offset:.2em}
+.family-other{margin:.65rem 0 1.5rem}
+@media(min-width:761px){#family-history .descent li{padding:.38rem .5rem}}
 .acts.family-links .btn + .btn{margin:0}
 @media(max-width:600px){.family-links .btn{width:100%;justify-content:center;text-align:center}}
 /* Feature titles read as headings, matching the other cards */
@@ -169,6 +175,7 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 .project-grid #power-map .pmlive{aspect-ratio:4/3!important}
 .project-grid #defender .shot{flex:1;display:flex;flex-direction:column}.project-grid #defender .live-frame{flex:1;aspect-ratio:auto!important;min-height:380px}
 </style>
+<link rel="stylesheet" href="/agnes-brown/family-line.css">
 </head>
 <body>
 <a class="skip" href="#book">Skip to the work</a>
@@ -195,12 +202,28 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 </article>
 </section>
 
-<p class="family-purpose">Doug Garceau built this site to trace his family back to the <a href="/david-and-mary-robb/#banns">1831 banns</a> of his fourth-great-grandparents, David Robb and Mary Reid.</p>
+<section id="family-history" aria-label="Doug Garceau’s Scottish family">
+<p class="family-purpose">Doug Garceau built this site to trace his Scottish ancestry back to his fifth-great-grandparents in <a href="/the-names-he-carried/bloodline-report/#goldie-records">1790</a>.</p>
 <p class="acts family-links">
   <a class="btn" href="/agnes-brown/">Agnes Brown</a>
   <a class="btn" href="/jane-robb-henderson/">Jane Robb Henderson</a>
   <a class="btn" href="/david-and-mary-robb/">David Robb and Mary Robb</a>
 </p>
+
+<div class="ancestry-title"><h3>Doug Garceau’s family through George Brown</h3><a href="/the-names-he-carried/bloodline-report/">Baptism index and sources</a></div>
+<ol class="descent" role="list" aria-label="George Brown’s branch of Doug Garceau’s family">
+  <li class="keyrow" aria-hidden="true" role="presentation"><span>Date and event</span><span>Relationship to Doug Garceau</span><span>Name</span></li>
+  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#goldie-records">1790</a> <span class="event">· Baptism of their son James</span></span> <span class="kin">Fifth-great-grandparents</span> <span class="person"><a href="/the-names-he-carried/#person-alexander-goldie">Alexander Goldie and Agnes Mundell</a></span></li>
+  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#goldie-records">21 November 1808</a> <span class="event">· Birth</span></span> <span class="kin">Fourth-great-grandmother</span> <span class="person"><a href="/the-names-he-carried/#person-jean-goldie">Jean Goldie McGarth</a></span></li>
+  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#mcgarth-records">20 January 1840</a> <span class="event">· Birth</span></span> <span class="kin">Third-great-grandmother</span> <span class="person"><a href="/the-names-he-carried/#person-agnes-mcgarth">Agnes McGarth</a></span></li>
+  <li><span class="date"><a href="/agnes-brown/documents/#d1">1 June 1883</a> <span class="event">· Marriage</span></span> <span class="kin">Great-great-grandfather</span> <span class="person"><a href="/the-names-he-carried/#person-george-brown">George Brown</a></span></li>
+  <li><span class="date"><a href="/agnes-brown/documents/#d1">18 December 1885</a> <span class="event">· Birth</span></span> <span class="kin">Great-grandmother</span> <span class="person"><a href="/agnes-brown/">Agnes McGarth Brown</a></span></li>
+  <li><span class="date"><a href="/agnes-brown/documents/#d3">14 June 1907</a> <span class="event">· Birth</span></span> <span class="kin">Maternal grandfather</span> <span class="person"><a href="/the-names-he-carried/">Laurence Brown Douglas</a></span></li>
+  <li><span class="date">Date private</span> <span class="kin">Mother</span> <span class="person"><a href="/agnes-brown/children/#constance">Constance Anderson Douglas</a></span></li>
+  <li><span class="date">Today</span> <span class="kin">Site owner and researcher</span> <span class="person"><a href="/agnes-brown/children/#great-grandchildren">Doug Garceau</a></span></li>
+</ol>
+<p class="family-other"><a href="/david-and-mary-robb/#family-line">Robb line through George’s wife, Christina Henderson</a> · <a href="/david-and-mary-robb/#banns">1831 marriage banns</a></p>
+</section>
 
 <section id="species-split" aria-labelledby="hss"><article class="box feat" style="grid-template-columns:1fr"><div><div class="kick">Theory · Longitudinal study, 2027–2127</div><h2 id="hss"><a href="/theory/species-split-2127/">The AI Divide</a></h2><p class="byline" style="font:600 1rem/1.4 var(--lb,inherit);letter-spacing:.04em;margin:.1em 0 .5em;color:#F3E9D2">A project by Doug Garceau</p><p><em>A Century Study of Adoption and Refusal, 2027–2127.</em> Do people who adopt AI and people who don’t drift apart, a split in the species by 2127? A living, source-linked database of AI adoption and refusal, 172 inventions, 77 social movements, legal cases and forecasts, with the evidence behind every entry.</p><div class="compact-actions"><a class="btn pri" href="/theory/species-split-2127/">Open the study →</a><a class="btn sec" href="/theory/species-split-2127/timeline/">Century Timeline →</a></div></div></article></section>
 

@@ -8,14 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/agnes-brown/paper.css">
+  <link rel="stylesheet" href="/agnes-brown/family-line.css">
   <style>
     .home-link { display: inline-block; margin-top: 1rem; font: 800 15px var(--lb); }
     .page-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 1rem 0; font: 600 15px/1.6 var(--lb); }
     :target { scroll-margin-top: 1rem; }
     blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 3px solid var(--cream); background: var(--p2); }
-    .family-line { padding-left: 1.5rem; }
-    .family-line li { padding-left: .35rem; margin: .8rem 0; }
-    .family-line li::marker { font: 800 1rem var(--lb); color: var(--cream); }
     .record-link { display: block; max-width: 100%; }
     .record-link svg { display: block; width: 100%; height: auto; background: white; border: 2px solid var(--cream); border-radius: 6px; }
     .register-pair { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 1rem 1.5rem; align-items: start; }
@@ -45,11 +43,36 @@
 
     <p><strong>David Robb</strong> worked as a molecatcher. <strong>Mary Robb’s maiden name was Reid.</strong> Their daughter Jane’s marriage register and their son Andrew’s death register give the same names and occupation, thirty years apart.</p>
     <nav class="page-links" aria-label="On this page">
+      <a href="#family-line">Family line</a>
       <a href="#records">Original records</a>
       <a href="#banns">1831 banns</a>
-      <a href="#family-line">Family line</a>
       <a href="#questions">Open questions</a>
     </nav>
+
+    <section id="family-line" aria-labelledby="line-heading">
+      <h2 id="line-heading">Doug Garceau’s family through Jane Robb</h2>
+      <p>Read down from parents to child. Select a date to see the record.</p>
+      <ol class="descent" role="list" aria-label="The Robb line and each person’s relationship to Doug Garceau">
+        <li class="keyrow" aria-hidden="true" role="presentation"><span>Date and event</span><span>Relationship to Doug Garceau</span><span>Name</span></li>
+        <li><span class="date"><a href="#banns">5 June 1831</a> <span class="event">· Marriage banns</span></span> <span class="kin">Fourth-great-grandparents</span> <span class="person"><a href="#records">David Robb and Mary Reid</a></span></li>
+        <li><span class="date"><a href="/jane-robb-henderson/#marriage-record-1855">11 July 1833</a> <span class="event">· Birth</span></span> <span class="kin">Third-great-grandmother</span> <span class="person"><a href="/jane-robb-henderson/">Jane Robb Henderson</a></span></li>
+        <li><span class="date"><a href="/agnes-brown/documents/#d1">1 June 1883</a> <span class="event">· Marriage</span></span> <span class="kin">Great-great-grandmother</span> <span class="person"><a href="/the-names-he-carried/#person-christina-henderson-brown">Christina Henderson Brown</a></span></li>
+        <li><span class="date"><a href="/agnes-brown/documents/#d1">18 December 1885</a> <span class="event">· Birth</span></span> <span class="kin">Great-grandmother</span> <span class="person"><a href="/agnes-brown/">Agnes McGarth Brown</a></span></li>
+        <li><span class="date"><a href="/agnes-brown/documents/#d3">14 June 1907</a> <span class="event">· Birth</span></span> <span class="kin">Maternal grandfather</span> <span class="person"><a href="/the-names-he-carried/">Laurence Brown Douglas</a></span></li>
+        <li><span class="date">Date private</span> <span class="kin">Mother</span> <span class="person"><a href="/agnes-brown/children/#constance">Constance Anderson Douglas</a></span></li>
+        <li><span class="date">Today</span> <span class="kin">Site owner and researcher</span> <span class="person"><a href="/agnes-brown/children/#great-grandchildren">Doug Garceau</a></span></li>
+      </ol>
+      <p class="docmeta">Doug’s parents are <a href="/agnes-brown/children/#constance">Constance Anderson Douglas</a> and <a href="/the-names-he-carried/#person-lucien-j-garceau">Lucien J. Garceau</a>.</p>
+      <details>
+        <summary>How the records connect these generations</summary>
+        <p><strong>5 June 1831 · Marriage banns.</strong> The Lanark parish clerk recorded David Robb and Mary Reid’s intention to marry. Their daughter’s <a href="/jane-robb-henderson/#marriage-record-1855">1855 marriage entry</a> names them both.</p>
+        <p><strong>11 July 1833 · Jane’s birth.</strong> The marriage entry calls her Jean Robb and gives Forth, Carnwath, as her birthplace. She worked as a farm servant, then lived in Lanark and gave Carnwath as her usual residence. Jane and Alexander Henderson raised their family in Libberton. <a href="https://www.ancestry.com/search/collections/1104/records/2455727">1871 census index</a></p>
+        <p><strong>1 June 1883 · Christina’s marriage.</strong> Jane and Alexander’s daughter Christina married <a href="/#family-history">George Brown</a> at Libberton. Their daughters were Mary Henderson Brown, born on 18 August 1883 at Quothquan, and Agnes McGarth Brown, born on 18 December 1885 at Edston. <a href="/agnes-brown/documents/#d1">Agnes’s birth entry</a> · <a href="https://www.ancestry.com/search/collections/62497/records/465989">Henderson monument</a></p>
+        <p><strong>5 April 1891 · Agnes and her grandmother.</strong> The census placed Agnes, five, and Mary, seven, with Jane at “Castle” in Libberton. The family monument gives Jane’s death as 8 June 1891. <a href="/agnes-brown/documents/#d15">1891 census household</a> · <a href="/agnes-brown/documents/#d16">1901 household</a></p>
+        <p><strong>14 June 1907 · Laurence’s birth.</strong> Agnes gave birth at the Royal Maternity Hospital in Edinburgh. On 4 July she registered her son as Lawrence Brown. <a href="/agnes-brown/documents/#d3">Original birth entry</a></p>
+        <p><strong>Laurence’s daughter Constance</strong> is Doug’s mother. That makes Laurence his maternal grandfather and Agnes his great-grandmother. <a href="/agnes-brown/children/#grandchildren">Family relationships</a></p>
+      </details>
+    </section>
 
     <section id="records" aria-labelledby="records-heading">
       <h2 id="records-heading">The parents in both registers</h2>
@@ -92,20 +115,8 @@
       <p class="docmeta"><a href="https://www.scotlandspeople.gov.uk/image-viewer/opr_marriages/opr_records-2218629">Full register at Scotland’s People</a> · <a href="https://www.scotlandspeople.gov.uk/help-and-support/guides/church-registers">How to read the banns</a> · <a href="/jane-robb-henderson/#robb-family-map">Family map</a></p>
     </section>
 
-    <section id="family-line" aria-labelledby="line-heading">
-      <h2 id="line-heading">The direct family line</h2>
-      <ol class="family-line">
-        <li><strong><a href="/jane-robb-henderson/">Jane Robb Henderson</a> · Daughter</strong><br>Her marriage entry gives her name as Jean Robb and her birth as 11 July 1833 at Forth, parish of Carnwath. It lists her as a farm servant, with a present residence in Lanark and a usual residence in Carnwath. Jane and Alexander Henderson later raised their family in Libberton. <a href="/jane-robb-henderson/#marriage-record-1855">Marriage entry</a> · <a href="https://www.ancestry.com/search/collections/1104/records/2455727">1871 census index</a></li>
-        <li><strong>Christina Henderson Brown · Granddaughter</strong><br>Jane and Alexander’s daughter Christina married George Brown at Libberton on 1 June 1883. Their daughters were Mary Henderson Brown, born on 18 August 1883 at Quothquan, and Agnes McGarth Brown, born on 18 December 1885 at Edston. <a href="/agnes-brown/documents/#d1">Agnes’s birth entry</a> · <a href="https://www.ancestry.com/search/collections/62497/records/465989">Henderson monument</a></li>
-        <li><strong><a href="/agnes-brown/">Agnes McGarth Brown</a> · Great-granddaughter</strong><br>On 5 April 1891 the census placed Agnes, aged five, and her sister Mary, aged seven, with their grandmother Jane at “Castle” in Libberton. Jane’s family monument gives her death as 8 June 1891. <a href="/agnes-brown/documents/#d15">1891 census household</a> · <a href="/agnes-brown/documents/#d16">1901 household</a></li>
-        <li><strong><a href="/the-names-he-carried/">Laurence Brown Douglas</a> · Great-great-grandson</strong><br>Agnes gave birth at the Royal Maternity Hospital in Edinburgh on 14 June 1907. She registered her son as Lawrence Brown on 4 July. <a href="/agnes-brown/documents/#d3">Original birth entry</a></li>
-        <li><strong><a href="/agnes-brown/children/#constance">Constance Anderson Douglas</a> · Third-great-granddaughter</strong><br>Constance is the daughter of Laurence Brown Douglas and the mother of Doug Garceau.</li>
-        <li><strong><a href="/agnes-brown/children/#great-grandchildren">Doug Garceau</a> · Fourth-great-grandson</strong><br>Doug’s parents are Constance Anderson Douglas and <a href="/the-names-he-carried/#person-lucien-j-garceau">Lucien J. Garceau</a>. Laurence Brown Douglas was his maternal grandfather.</li>
-      </ol>
-    </section>
-
     <section aria-labelledby="son-heading">
-      <h2 id="son-heading">Andrew Robb · Son</h2>
+      <h2 id="son-heading">Andrew Robb, Jane’s brother</h2>
       <p>Andrew’s recorded age of 43 in September 1885 places his birth around 1842. He worked as a coal miner. The 1867 Dalserf marriage index pairs him with Margaret Marchbank, reference 638/2/1.</p>
       <p>The 1881 census transcription for Forth lists Andrew, 39, and Margaret, 35, with George, Mary, Catherine, Margaret, Janet, Andrew and William. The family lived in the same village where Jane’s marriage entry says she was born.</p>
       <p class="docmeta"><a href="/jane-robb-henderson/#forth-robb-household">Andrew’s household and records</a> · <a href="https://www.wikitree.com/wiki/Robb-4042">1881 census transcription, 632/11/14</a></p>

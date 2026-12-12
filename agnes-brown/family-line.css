@@ -1,0 +1,19 @@
+/* Shared by the Scottish family lists. Dates and relationships precede names. */
+.descent{margin:.8rem 0 1rem;padding:0;list-style:none;font:1.05rem/1.4 var(--tx);color:var(--ink)}
+.descent li{display:grid;grid-template-columns:29% 32% minmax(0,1fr);gap:.35rem;padding:.5rem .2rem;align-items:baseline;margin:0;border-bottom:1px solid var(--line,var(--rule));break-inside:avoid}
+.descent .date{font-variant-numeric:tabular-nums}
+.descent .event,.descent .kin{font:600 .92rem/1.5 var(--lb);color:var(--lt)}
+.descent .event{display:inline-block;font-size:.82rem;font-weight:600}
+.descent a{color:var(--yel,var(--cream));text-underline-offset:.18em;text-decoration-thickness:1px}
+.descent a:hover,.descent a:focus-visible{color:#fff}
+.descent .person{font-weight:700}
+.descent .keyrow{font:800 .78rem/1.5 var(--lb);color:var(--lt);letter-spacing:.04em;text-transform:uppercase;border-top:1px solid var(--line,var(--rule))}
+.descent li:nth-child(even){background:rgba(19,41,74,.4)}
+@media(max-width:760px){
+  .descent li{display:block;padding:.65rem .45rem}
+  .descent .keyrow{display:none}
+  .descent .date{display:block;font-size:.95rem}
+  .descent .kin{display:block;margin:.12rem 0;font-size:.87rem}
+  .descent .person{display:block;font-size:1.08rem}
+}
+@media print{.descent :is(a,.event,.kin,.keyrow){color:inherit}}
