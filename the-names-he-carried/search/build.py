@@ -39,7 +39,7 @@ for f in sorted(R.rglob('*.html')):
     if x.startswith(t): x = x[len(t):].lstrip()
     if len(x) < 40: continue
     sec = rel.split('/')[0]
-    sec = {'cold-case-file': 'Cold Case File', 'research': 'Research File', 'docs': 'Documents', 'archive': 'Archive', 'grand-jury': 'The Case', 'sir-nathaniel': 'The Case'}.get(sec, 'Explore')
+    sec = {'cold-case-file': 'Cold Case File', 'research': 'Research File', 'docs': 'Documents', 'archive': 'Archive'}.get(sec, 'Explore')
     out.append({'t': t, 's': sec, 'u': rel, 'x': x[:60000]})
 json.dump(out, open(R/'search'/'search-index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'entries', os.path.getsize(R/'search'/'search-index.json')//1024, 'KB')

@@ -164,30 +164,6 @@ def appendix(story, chapter):
             raise ValueError("Unsupported back matter: "+el.tag)
 
 
-def case_sections(story, case):
-    base = URL + "sir-nathaniel/"
-    for sec in case.xpath("//main/section"):
-        for el in sec:
-            if el.tag == "h2":
-                story.append(Paragraph(inline(el), SUB))
-            elif el.tag == "p":
-                story.append(Paragraph(inline(el, base), SMALL if el.get("class") == "sources" else BODY))
-            elif el.tag == "div" and el.get("class") == "event":
-                date = el.findtext("h3")
-                title = el.findtext("div/h4")
-                story.append(Paragraph(escape(date + " · " + title), SUB))
-                for row in el.xpath("./div/p"):
-                    story.append(Paragraph(inline(row, base), SMALL if row.get("class") == "sources" else BODY))
-            elif el.tag == "figure":
-                caption = el.find("figcaption").text_content()
-                story.append(Paragraph(link(urljoin(base, el.find("a").get("href")), caption), CAPTION))
-            elif el.tag == "ol":
-                for row in el.xpath("./li/a"):
-                    label = " · ".join(node.text_content() for node in row.xpath("./span"))
-                    story.append(Paragraph(link(urljoin(base, row.get("href")), label), NOTE))
-            else:
-                raise ValueError("Review the new type of case material: " + el.tag)
-
 
 def build(output):
     register_fonts()
@@ -195,10 +171,6 @@ def build(output):
     web = source_json("book.json")["chapters"]
     narrative = {ch["label"]:ch for ch in web if ch["label"] in {c[0] for c in chapters}}
     back = [ch for ch in web if ch["label"] in ("Appendix", "Back Matter")]
-    case = html.parse(str(SITE/"sir-nathaniel/index.html"))
-    assessment = case.xpath("//header//p[last()]")
-    if not assessment:
-        raise ValueError("The case assessment has moved. Check the research afterword.")
     exhibits = source_json("cold-case-file/items.json")
     reg = source_json("cold-case-file/register.json")
     register_count = len(exhibits) + sum(row.get("kind") != "Family testimony" for row in reg)
@@ -240,10 +212,8 @@ def build(output):
                 story.append(Paragraph(link(href if href.startswith("https://") else URL + href, caption), SMALL))
         for figure in html.fragment_fromstring(narrative[label]["html"],create_parent="div").xpath(".//figure"):
             plate(story,figure)
-    section(story,"research","The case for Sir Nathaniel Dunlop","Research afterword")
-    story.append(Paragraph(escape(assessment[-1].text_content().strip()),BODY))
-    story.append(Paragraph("This proof follows the family’s full thirty-chapter manuscript. This afterword reproduces the current Shieldhill investigation. The four appendices, chapter notes and bibliography come from the website’s reading edition, whose wording sometimes differs from the manuscript.", BODY))
-    case_sections(story, case)
+    section(story,"research","Research note","Research afterword")
+    story.append(Paragraph("This proof follows the family’s full thirty-chapter manuscript. The four appendices, chapter notes and bibliography come from the website’s reading edition, whose wording sometimes differs from the manuscript.", BODY))
     story.append(Paragraph(f"The published case register has {register_count} entries, including {len(exhibits)} numbered exhibits. The book’s research apparatus contains {notes} chapter endnotes and {bib} bibliography entries. The same record may appear in all three lists.",BODY))
     story.append(Paragraph(link(URL+"cold-case-file/how-do-we-know.html","Browse the case register"),SMALL))
     for ch in back:

@@ -81,7 +81,7 @@ async function check() {
       }
       // A missing external stylesheet should still leave old bookmarks readable.
       await context.route('**/douglas.css*', r => r.abort());
-      for (const target of [folder + '/index.html', folder + '/cold-case-file/index.html', folder + '/sir-nathaniel/index.html', files.find(f=>f.includes('/docs/'))]) {
+      for (const target of [folder + '/index.html', folder + '/cold-case-file/index.html', files.find(f=>f.includes('/docs/'))]) {
         await page.goto(server + target, {waitUntil:'load'});
         assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor), 'rgb(255, 249, 236)', target);
         assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).backgroundColor), 'rgb(255, 249, 236)', target);

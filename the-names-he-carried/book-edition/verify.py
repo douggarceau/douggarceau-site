@@ -28,13 +28,6 @@ def verify(path):
             for paragraph in paragraphs:
                 if normalized(paragraph) not in text:
                     raise ValueError(f"{label} has missing text near {paragraph[:70]!r}")
-        case = html.parse(str(SITE / "sir-nathaniel/index.html"))
-        case_text = section_text["The case for Sir Nathaniel Dunlop"]
-        for row in case.xpath("//main/section//p|//main/section//h2|//main/section//h3|//main/section//h4|//main/section//figcaption|//main/section//li/a/span"):
-            if normalized(row.text_content()) not in case_text:
-                raise ValueError(f"Missing case discussion near {row.text_content()[:70]!r}")
-        if not case.xpath("//main/section[@id='men']"):
-            raise ValueError("Check the structure of the Shieldhill case before publishing")
         plates = 1  # Cover
         for chapter in source_json("book.json")["chapters"]:
             body = html.fragment_fromstring(chapter["html"], create_parent="div")
