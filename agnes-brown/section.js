@@ -6,20 +6,20 @@
   if (!nav) return;
   var css = document.createElement('style');
   css.textContent =
-    '.agnes-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;font:16px/1.4 Georgia,"Times New Roman",serif;border-bottom:1px solid #000;padding:.9rem 0 .7rem;margin:0 0 .5rem;position:relative;z-index:5}' +
-    '.agnes-nav a{color:#000}' +
-    '.agnes-nav .an-home{font-weight:bold;margin-right:.6rem}' +
+    '.agnes-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;font:600 15px/1.4 "Libre Franklin",system-ui,sans-serif;letter-spacing:.03em;border-bottom:2px solid rgba(212,236,245,.22);padding:.9rem 0 .7rem;margin:0 0 .5rem;position:relative;z-index:5}' +
+    '.agnes-nav a,.agnes-nav summary{color:#D2D6DB}.agnes-nav a:hover,.agnes-nav summary:hover{color:#fff}' +
+    '.agnes-nav .an-home{font-weight:800;color:#F4F6F9;margin-right:.6rem}' +
     '.agnes-nav details{position:relative}' +
     '.agnes-nav summary{cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:.15em}' +
     '.agnes-nav summary::-webkit-details-marker{display:none}' +
     '.agnes-nav summary::after{content:" \\25BE"}' +
     '.agnes-nav details[open] summary{font-weight:bold}' +
-    '.agnes-nav ul{position:absolute;left:0;top:1.7rem;margin:0;padding:.3rem 0;list-style:none;background:#fff;border:1px solid #000;min-width:16rem;max-width:80vw;box-shadow:0 2px 6px rgba(0,0,0,.15)}' +
+    '.agnes-nav ul{position:absolute;left:0;top:1.7rem;margin:0;padding:.3rem 0;list-style:none;background:#0F1F36;border:1px solid rgba(212,236,245,.22);border-radius:10px;min-width:16rem;max-width:80vw;box-shadow:0 18px 40px -12px rgba(0,0,0,.8)}' +
     '.agnes-nav li a{display:block;padding:.35rem .8rem;text-decoration:none}' +
-    '.agnes-nav li a:hover,.agnes-nav li a:focus{background:#eee;text-decoration:underline}' +
-    '.agnes-nav li a[aria-current]{font-weight:bold}' +
-    '.agnes-pn{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #000;margin:2.5rem 0 0;padding:.8rem 0;font-size:.95rem}' +
-    '.agnes-pn a{color:#000}' +
+    '.agnes-nav li a:hover,.agnes-nav li a:focus{background:#13294A;color:#fff}' +
+    '.agnes-nav li a[aria-current]{font-weight:800;color:#F3E9D2}' +
+    '.agnes-pn{display:flex;justify-content:space-between;gap:1rem;border-top:2px solid rgba(212,236,245,.22);margin:2.5rem 0 0;padding:.8rem 0;font-size:.95rem}' +
+    '.agnes-pn a{color:#F3E9D2}' +
     '@media print{.agnes-nav,.agnes-pn{display:none}}';
   document.head.appendChild(css);
   nav.classList.add('agnes-nav');
