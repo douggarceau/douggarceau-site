@@ -330,7 +330,7 @@
    "priority": 8,
    "status": "queued",
    "question": "Coded from their photographs, do the whirl designs on the Met's Bactria-Margiana compartmented seals turn one way in at least 75% of cases, and does the held-out half agree?",
-   "why": "INV-010 filed this prediction before seeing any design; museum records do not describe the designs, so only the photographs can answer it.",
+   "why": "INV-010 filed this prediction before seeing any design; museum records do not describe the designs, so only the photographs can answer it. Cycle 17: images still refused in unattended runs; written descriptions (Louvre, Sapalli) never give direction.",
    "first_test": "Open the primaryImageSmall URLs in data/bmac_corpus.json for the 68 discovery seals, code view, rotation order, mirror lines and direction, then repeat on the 85 held-out seals and run the binomial test."
   },
   {
@@ -338,9 +338,18 @@
    "category": "Knowledge encoded in symbols and artwork",
    "priority": 5,
    "status": "queued",
-   "question": "Does Baghestani's 1997 catalogue of metal compartmented seals already record whirl direction or a left/right preference?",
-   "why": "It is the standard typology of these seals and the most likely prior publication of any direction pattern; INV-010 cannot claim novelty without checking it.",
+   "question": "Does Baghestani's 1998 catalogue of metal compartmented seals already record whirl direction or a left/right preference?",
+   "why": "It is the standard typology of these seals and the most likely prior publication of any direction pattern; INV-010 cannot claim novelty without checking it. Cycle 17: publication year is 1998 (Smithsonian bibliography); no open copy found yet.",
    "first_test": "Find a library or open copy and read the sections on cross and whirl types."
+  },
+  {
+   "id": "Q-038",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 7,
+   "status": "queued",
+   "question": "Can the Louvre's photographs of its Bactrian compartmented seals be coded as a pilot for INV-010, and are any of the 'cross' or 'serpent' designs actually whirls?",
+   "why": "Cycle 17: the nine Louvre records describe designs in words but never their chirality; AO 26197 (cross of unstated type) and AO 28506 (coiled serpent) could be whirls. Louvre seals lie outside the Met split, so coding them does not spend held-out data.",
+   "first_test": "Open the photograph files listed on the Louvre record pages, code outline, rotation order, mirror lines and direction under data/bmac_whirl_prereg.json definitions, and compare with the written descriptions."
   }
  ],
  "investigations": [
@@ -1818,12 +1827,28 @@
      "pages": "preface p. xii; catalogue key p. 530; plates not read",
      "url": "https://www.vorderas-archaeologie.uni-muenchen.de/personen/wiss_mitarbeiter/kaniuth/publikationen/kaniuth-shaydullaev2022sapalli.pdf",
      "verified": "2026-12-10 (cycle 16)"
+    },
+    {
+     "description": "Nine Louvre records of Bactrian compartmented / openwork seals (Middle Bronze Age, ca. 2100-1550 BC) with written design descriptions: AO 28506: copper alloy; compartmented seal shaped as a coiled serpent (title marked uncertain); 1.7 x 1.5 in.; AO 28508: frit; compartmented seal with a Maltese cross; 1.3 in. across; AO 26190: copper; compartmented stirrup-loop seal with an eight-petal flower; 2.0 in. across; northern Afghan plain; AO 26189: copper; compartmented seal in rosette form; 1.6 in. across; northern Afghan plain; AO 26560: copper; openwork seal divided by a band across the diameter with symmetrical curved elements on each side; 1.7 in. across; AO 26197: copper; openwork seal, an incomplete circle with a cross of unstated type; 1.5 in. across; AO 26493: copper; openwork seal with a standing bird (swan?); 2.0 in. across; AO 26495: copper; openwork seal, winged figure seated on a fantastic beast; AO 26193: copper; compartmented seal in the form of a nine-petal flower; 1.8 in. across. None of the nine descriptions names a swastika, hooked cross, whirl or turning direction.",
+     "source": "Bactria, Middle Bronze Age; Musée du Louvre, Département des Antiquités orientales, AO 26189, 26190, 26193, 26197, 26493, 26495, 26560, 28506, 28508",
+     "edition": "Musée du Louvre, Collections online (catalogue records, French)",
+     "pages": "object records cl010152914, cl010152916, cl010150601, cl010150599, cl010150983, cl010150608, cl010150914, cl010150916, cl010150604",
+     "url": "https://collections.louvre.fr/en/ark:/53355/cl010150608",
+     "verified": "2026-12-11 (cycle 17); all nine records opened; four further Louvre records from the same search (cl010150598, cl010150603, cl010150984, cl010150985) redirected and were refused, not read"
+    },
+    {
+     "description": "Sapalli corpus catalogue entries re-read as text: of the Sapalli-culture seals, only two stone pieces are described as swastikas (Sap-14, round stamp seal, swastika with a query, grave 41; Sap-32, stone bead-amulet, grave 41) and one as a spiral (Dza-16, stone stamp seal, Dzharkutan citadel); no entry states a turning direction. The essay says the metal compartment seals (SC-A) mostly carry designs built on the cross or the rosette (p. lxxiii).",
+     "source": "K. Kaniuth and A. Shaydullaev, 'The Sapalli Culture Seal Corpus', Corpus of Indus Seals and Inscriptions 3.3",
+     "edition": "Annales Academiae Scientiarum Fennicae, Humaniora 386, Helsinki 2022 (author's PDF)",
+     "pages": "pp. lxxiii, lxxv (essay); pp. 668, 669, 673 (data pages); plate captions pp. 476-495; text of the catalogue pp. 1-475 and 542-666 not extractable",
+     "url": "https://www.vorderas-archaeologie.uni-muenchen.de/personen/wiss_mitarbeiter/kaniuth/publikationen/kaniuth-shaydullaev2022sapalli.pdf",
+     "verified": "2026-12-11 (cycle 17)"
     }
    ],
-   "interpretation": "No result yet; this session set up the test. Predictions C1-C3 were filed before any design was seen (data/bmac_corpus.json is built from data/bmac_whirl_prereg.json's definitions). Museum records describe these seals only as 'compartmented stamp seal' (5 of 5 BMAC records read, plus the British Museum's), so the designs must be coded from the photographs, and the photograph host refused the fetch in this unattended run. A computation (scripts/bmac_corpus.py, checked against scipy's binomial test) shows that prediction C2 needs at least 15 chiral designs before a 75% majority can reach p < 0.05; if about one design in five is a whirl, neither half of the fixed split (68 and 85 seals) will reach that alone, so C2 will need the pooled Met set or a second corpus (the excavated Sapalli seals). Confidence: none yet. Strongest alternative to any future positive result: a preference could come from a single workshop or from mould re-use, so direction must be compared against find-site and size where known.",
-   "prior_work": "Searches run this session: 'Bactria Margiana compartmented seals catalogue pdf swastika whirl designs'; 'compartmented seals Bronze Age Central Asia clockwise counterclockwise swastika direction'; 'Baghestani Metallene Compartimentsiegel Hakenkreuz linksläufig rechtsläufig' (German; no relevant results); '\"compartmented\" stamp seal Bactria swastika museum collection object description copper'. Found: S. Salvatori's typological survey of Bactria-Margiana seals (summary at https://www.harappa.com/content/bactria-and-margiana-seals-new-assessment-their-chronological-position-and-typological) classifies geometric types (cloverleaf, star, Maltese cross, stepped lozenge) without counts or direction in the page text; Kaniuth and Shaydullaev 2022 (above) give a typology of Sapalli seals and a solar reading of swastika and cross; the Sapalli preface notes S. Baghestani's 1997 typological catalogue of metal compartmented seals, which could not be reached. No published count of whirl direction was found, but Baghestani 1997 is the most likely place for one and has not been checked, so novelty is open.",
-   "next": "Code the photographs of the 68 discovery-half seals (outline, rotation order, mirror lines, whirl direction in face view), then the 85 held-out seals, as soon as the image host can be opened (Q-036). If it stays blocked, look for an open copy of the Sapalli plates or of Baghestani 1997 that can be viewed as images, because published drawings are the only other route to the designs.",
-   "plain": "The lab has moved to a new part of the world: small copper seals made in Central Asia about 4,000 years ago, many of them cut into cross and pinwheel shapes. A pinwheel can turn left or right, and if the makers did not care, each one is like a coin toss; a strong lean one way would be a rule nobody seems to have written down. Before looking at any seal, the lab wrote down what it expects and set aside about half of the 153 museum seals to check the result later. Museum websites only call these 'compartmented seals' without describing the pattern, and tonight the photographs could not be opened, so the counting has not started yet.",
+   "interpretation": "Still no direction count: the photographs remain out of reach, so predictions C1-C3 are untested and nothing has been unblinded. This session read every written design description it could reach instead. Across nine Louvre Bactrian seal records, the Met's one described seal and the excavated Sapalli corpus, written descriptions never mention a turning direction, and whirl-type designs are rare in them: the Louvre designs are crosses, rosettes, many-petal flowers, figures and animals, and the Sapalli text names only two stone swastikas and one stone spiral, with the metal compartment seals said to be mostly cross- and rosette-based. Two Louvre designs could still be chiral (a coiled serpent, AO 28506, and a cross of unstated type, AO 26197), which shows why words cannot replace pictures here. What this most likely means (low confidence): whirls may be a smaller class on these seals than assumed, so prediction C1 (at least 15% chiral) is at risk, and if it fails, C2 cannot reach the 15 whirls it needs from the Met set alone. Strongest alternative: catalogue wording hides chirality (cataloguers write 'cross' or 'rosette' for pinwheel-like forms), so text tallies undercount whirls and only coding the images can settle it. Earlier findings (power calculation, fixed split) stand; the split was not re-run because nothing new was coded.",
+   "prior_work": "Searches run this session: 'Bactria Margiana compartmented seals catalogue pdf swastika whirl designs'; 'compartmented seals Bronze Age Central Asia clockwise counterclockwise swastika direction'; 'Baghestani Metallene Compartimentsiegel Hakenkreuz linksläufig rechtsläufig' (German; no relevant results); '\"compartmented\" stamp seal Bactria swastika museum collection object description copper'. Found: S. Salvatori's typological survey of Bactria-Margiana seals (summary at https://www.harappa.com/content/bactria-and-margiana-seals-new-assessment-their-chronological-position-and-typological) classifies geometric types (cloverleaf, star, Maltese cross, stepped lozenge) without counts or direction in the page text; Kaniuth and Shaydullaev 2022 (above) give a typology of Sapalli seals and a solar reading of swastika and cross; the Sapalli preface notes S. Baghestani's typological catalogue of metal compartmented seals, which could not be reached. No published count of whirl direction was found, but Baghestani 1997 is the most likely place for one and has not been checked, so novelty is open. Cycle 17: the Smithsonian Ancient Near East Seal Collection bibliography (https://publications.asia.si.edu/seals/bibliography.php) lists Baghestani's book as Metallene Compartimentsiegel aus Ost-Iran, Zentralasien und Nord-China, Rahden: Verlag Maria Leidorf (as listed), 1998 (earlier entries here said 1997; the record and Q-037 are corrected to 1998); library records exist at https://oeaw.ac.at/resources/Record/990000800330504498/Description and https://zenon.dainst.org/Record/000131875/Access, but no open copy was found. A search for a review mentioning direction found Heidemann and Sode 1997 (https://www.aai.uni-hamburg.de/voror/personen/heidemann/medien/heidemann-sode-res-orientales-1997-metallsiegel.pdf), which is about Islamic lead seals and is irrelevant. Searches 'Bactrian compartmented seal swastika clockwise / counterclockwise / dextrogyre / sinistrogyre' returned only dealer listings and the same museum records. No published direction count found; novelty still open until Baghestani 1998 is checked.",
+   "next": "Coding needs pictures. Next session, open the Louvre photograph files that the record pages list (for example the images for AO 26197 and AO 28506, whose written descriptions could hide a whirl) and, if they open, code them as a pilot under the C1-C3 definitions before touching the Met discovery half; the Louvre seals are outside the Met split, so they do not spend held-out data. If images still cannot be viewed in unattended runs, record the investigation as blocked on access and look for a published plate volume (Sarianidi 1998, Myths of ancient Bactria and Margiana on its seals and amulets; Baghestani 1998) with an open scan.",
+   "plain": "The lab is studying small copper seals made in Central Asia about 4,000 years ago, many cut into crosses and flower shapes, to see whether pinwheel-shaped ones turn one way more often than a coin toss would give. The museum photographs still could not be opened in tonight's unattended run, so the counting has not started. Instead the lab read every written description it could find: nine at the Louvre and a published catalogue of excavated seals from Uzbekistan. None says which way a design turns, and pinwheels are rarely mentioned at all, which hints they may be less common than expected, though catalogue wording may simply hide them. Pictures are still needed before anything can be said.",
    "hypotheses": [
     {
      "id": "H-040",
@@ -1836,7 +1861,7 @@
      "id": "H-041",
      "statement": "Whirls are a substantial design class: at least 15% of distinct compartmented designs are chiral (C1).",
      "test": "Share of chiral designs among coded compartmented seals.",
-     "result": "untested",
+     "result": "untested from images; text descriptions (9 Louvre records, Sapalli corpus) name almost no whirls, a weak early sign that C1 may fail (catalogue wording may hide chirality)",
      "status": "open"
     },
     {
@@ -1859,33 +1884,46 @@
      "source": "LACMA M.76.174.569",
      "url": "https://collections.lacma.org/object/80989",
      "kind": "institutional"
+    },
+    {
+     "claim": "Baghestani's catalogue of metal compartmented seals was published in 1998 (Rahden: Leidorf)",
+     "source": "Smithsonian, Ancient Near East Seal Collection, bibliography",
+     "url": "https://publications.asia.si.edu/seals/bibliography.php",
+     "kind": "institutional"
     }
    ],
    "missing_evidence": [
-    "Viewable photographs of the 153 Met seals (image host refused the fetch)",
-    "Baghestani 1997, Metallene Compartimentsiegel aus Ost-Iran, Zentralasien und Nord-China (typology, possibly with direction)",
-    "The Sapalli corpus plates as images (pp. 476-489 per a summary, unverified)",
+    "Viewable photographs of the 153 Met seals (image host needs a permission no one can answer in unattended runs)",
+    "Baghestani 1998, Metallene Compartimentsiegel aus Ost-Iran, Zentralasien und Nord-China (typology, possibly with direction); no open copy found",
+    "Images of the Sapalli corpus plates (plate captions pp. 476-495 read as text only)",
+    "Photographs of Louvre AO 26197 and AO 28506, the two described designs that might be whirls",
     "Find-sites for the Met seals (all are from a 1983 gift without provenance), needed to separate workshop habits from a regional convention"
    ],
    "novelty": {
     "verdict": "open",
-    "notes": "No published count of whirl direction on BMAC seals found in four searches; Baghestani 1997 not yet checked."
+    "notes": "No published count of whirl direction on BMAC seals found in seven searches over two sessions; Baghestani 1998 not yet checked."
    },
    "next_steps": [
-    "Q-036: code the photographs (discovery half first, held-out half second)",
-    "Check Baghestani 1997 for a stated direction preference before calling any result new",
+    "Pilot-code Louvre photographs (AO 26197, AO 28506 first) under the C1-C3 definitions; they are outside the Met split",
+    "Q-036: code the Met photographs (discovery half first, held-out half second)",
+    "Q-037: check Baghestani 1998 for a stated direction preference before calling any result new",
     "Add coded designs to research/symbols.json as SYM entries with crop locations"
    ],
-   "status": "Awaiting computational analysis",
-   "outcome": "Opened; predictions filed and coding sheet built; coding blocked by the image host. No result.",
+   "status": "Awaiting primary evidence",
+   "outcome": "Predictions filed and coding sheet built (cycle 16). Cycle 17: photographs still unreachable; written descriptions (9 Louvre records, Sapalli corpus) give no direction and few whirls. No result.",
    "division": "Symbol Research",
    "opened": "2026-12-10",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "sessions": [
     {
      "date": "2026-12-10",
      "cycle": 16,
      "work": "Opened (Symbol Research is the only division with a target; INV-009 was closed last session and no open Symbol Research investigation had a productive step, so a new one was allowed under the every-other-session rule; follows agenda Q-035). Picked the largest non-Mediterranean photographed group in the library (153 BMAC seals). Filed predictions C1-C3 (data/bmac_whirl_prereg.json) before seeing any design. Built the coding sheet and a hash-fixed discovery/held-out split (scripts/bmac_corpus.py; output identical on two runs); computed that C2 needs at least 15 chiral designs (checked with scipy). Four web searches; read Met records 326893, 326845, 326804, 326862, the British Museum, Emory, LACMA and Google Arts records, the Sapalli corpus front matter and the Salvatori summary page. Met image host and the Kuehn PDF host refused the fetch; no designs coded."
+    },
+    {
+     "date": "2026-12-11",
+     "cycle": 17,
+     "work": "Continued (Symbol Research is the only division with a target; INV-010 is its only open investigation; no operator review notes pending). Met image host and earlier-session URLs refused in this unattended run. Five web searches. Read nine Louvre Bactrian seal records (design descriptions tallied in data/bmac_text_designs.json), re-read the Sapalli corpus as text (essay pp. lxxiii, lxxv; data pp. 668-673; captions pp. 476-495), the Smithsonian seal bibliography (Baghestani dated 1998, corrected from 1997) and an irrelevant Heidemann-Sode article. No written description gives a turning direction; whirls are rarely named, an early sign C1 may fail. Status set to Awaiting primary evidence."
     }
    ]
   }
@@ -2216,6 +2254,19 @@
    ],
    "summary": "Opened INV-010: does the turning direction of whirl designs on Bactria-Margiana compartmented seals (ca. 2300-1700 BCE) depart from a 50/50 coin-flip model? Predictions filed first; coding sheet and split built; power calculation shows at least 15 whirl designs are needed. Museum records do not describe the designs and the photographs could not be opened, so nothing was coded. No result; no discovery.",
    "plain": "Tonight the lab started a new project on small copper seals made in Central Asia about 4,000 years ago, many shaped like crosses and pinwheels. The question is simple: do the pinwheels turn one way more often than a coin toss would give? Before looking, the lab wrote down its predictions and set aside part of the seals to check them later. The museum photographs could not be opened tonight, so the counting will start next time. Discoveries so far: zero."
+  },
+  {
+   "n": 17,
+   "date": "2026-12-11",
+   "actions": [
+    "Scheduled run (nightly timer, 9:19 PM Eastern). Symbol Research is the only division with a target; continued INV-010 (its only open investigation; no operator review notes pending)",
+    "Met image host and URLs carried over from earlier sessions refused (permission prompt unanswered in an unattended run)",
+    "Five web searches; read nine Louvre Bactrian seal records and the Sapalli corpus text; tallied written design descriptions (data/bmac_text_designs.json)",
+    "Smithsonian bibliography: Baghestani's catalogue is 1998, not 1997 (corrected)",
+    "Added Q-038; INV-010 status set to Awaiting primary evidence"
+   ],
+   "summary": "INV-010: photographs still unreachable, so C1-C3 remain untested and blind. Written descriptions (nine Louvre records, the Sapalli excavated corpus) never state a turning direction and name almost no whirls (Sapalli: two stone swastikas, one stone spiral; metal compartment seals mostly cross- or rosette-based), an early, low-confidence sign that C1 may fail. No result; no discovery.",
+   "plain": "Tonight the lab kept working on the small copper seals from Central Asia, asking whether their pinwheel shapes turn one way more than the other. The museum photographs still could not be opened during the night run, so the lab read the written descriptions instead, nine from the Louvre in Paris and a published catalogue of seals dug up in Uzbekistan. None of them says which way a design turns, and pinwheels are barely mentioned, so they may be rarer than expected. Next the lab will try the Louvre's own photographs. Discoveries so far: zero."
   }
  ],
  "categories": [
