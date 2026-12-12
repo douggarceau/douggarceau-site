@@ -1,40 +1,63 @@
-/* Agnes Brown section navigation. Reads /agnes-brown/pages.json and fills
-   <nav data-agnes-nav> with: All pages · previous · next · jump list.
-   The static link to /agnes-brown/ inside the nav works without JavaScript. */
+/* Agnes Brown section navigation, built from /agnes-brown/pages.json.
+   Top: section title and one dropdown menu per group. Bottom: previous / next.
+   The static "All Agnes Brown pages" link inside the nav works without JavaScript. */
 (function () {
   var nav = document.querySelector('[data-agnes-nav]');
   if (!nav) return;
   var css = document.createElement('style');
   css.textContent =
-    '.agnes-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;font:600 .86rem/1.3 Inter,system-ui,sans-serif;border-bottom:1px solid #aaa;padding:1rem 0 .8rem;margin:0 0 .5rem}' +
-    '.agnes-nav a{color:#000;text-decoration:underline;text-underline-offset:.15em}' +
-    '.agnes-nav .an-pn{display:flex;gap:1.2rem;flex:1 1 auto}' +
-    '.agnes-nav select{font:inherit;font-weight:500;max-width:100%;padding:.25rem .3rem;border:1px solid #000;background:#fff;color:#000}' +
-    '@media print{.agnes-nav{display:none}}';
+    '.agnes-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;font:16px/1.4 Georgia,"Times New Roman",serif;border-bottom:1px solid #000;padding:.9rem 0 .7rem;margin:0 0 .5rem;position:relative;z-index:5}' +
+    '.agnes-nav a{color:#000}' +
+    '.agnes-nav .an-home{font-weight:bold;margin-right:.6rem}' +
+    '.agnes-nav details{position:relative}' +
+    '.agnes-nav summary{cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:.15em}' +
+    '.agnes-nav summary::-webkit-details-marker{display:none}' +
+    '.agnes-nav summary::after{content:" \\25BE"}' +
+    '.agnes-nav details[open] summary{font-weight:bold}' +
+    '.agnes-nav ul{position:absolute;left:0;top:1.7rem;margin:0;padding:.3rem 0;list-style:none;background:#fff;border:1px solid #000;min-width:16rem;max-width:80vw;box-shadow:0 2px 6px rgba(0,0,0,.15)}' +
+    '.agnes-nav li a{display:block;padding:.35rem .8rem;text-decoration:none}' +
+    '.agnes-nav li a:hover,.agnes-nav li a:focus{background:#eee;text-decoration:underline}' +
+    '.agnes-nav li a[aria-current]{font-weight:bold}' +
+    '.agnes-pn{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #000;margin:2.5rem 0 0;padding:.8rem 0;font-size:.95rem}' +
+    '.agnes-pn a{color:#000}' +
+    '@media print{.agnes-nav,.agnes-pn{display:none}}';
   document.head.appendChild(css);
   nav.classList.add('agnes-nav');
+  var home = nav.querySelector('a');
+  if (home) { home.className = 'an-home'; home.textContent = 'Agnes McGarth Brown (1885–1927): all pages'; }
   function norm(p) { return p.replace(/index\.html$/, '').replace(/\/?$/, '/'); }
   var here = norm(location.pathname);
   fetch('/agnes-brown/pages.json').then(function (r) { return r.json(); }).then(function (data) {
-    var pages = data.pages || [];
-    var i = -1;
-    pages.forEach(function (p, n) { if (norm(p.url) === here) i = n; });
-    var pn = document.createElement('span');
-    pn.className = 'an-pn';
-    function link(p, label) { var a = document.createElement('a'); a.href = p.url; a.textContent = label + p.title; return a; }
-    if (i > 0) pn.appendChild(link(pages[i - 1], '← '));
-    if (i >= 0 && i < pages.length - 1) pn.appendChild(link(pages[i + 1], '→ '));
-    nav.appendChild(pn);
-    var sel = document.createElement('select');
-    sel.setAttribute('aria-label', 'Go to an Agnes Brown page');
-    var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Go to page (' + pages.length + ')…'; sel.appendChild(o0);
-    var groups = {};
+    var pages = data.pages || [], i = -1, groups = {}, order = [];
     pages.forEach(function (p, n) {
-      var g = groups[p.group];
-      if (!g) { g = groups[p.group] = document.createElement('optgroup'); g.label = p.group || 'Pages'; sel.appendChild(g); }
-      var o = document.createElement('option'); o.value = p.url; o.textContent = p.title; if (n === i) o.selected = true; g.appendChild(o);
+      if (norm(p.url) === here) i = n;
+      var g = p.group || 'Pages';
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(p);
     });
-    sel.addEventListener('change', function () { if (sel.value) location.href = sel.value; });
-    nav.appendChild(sel);
+    var menus = [];
+    order.forEach(function (g) {
+      var d = document.createElement('details');
+      var s = document.createElement('summary'); s.textContent = g; d.appendChild(s);
+      var ul = document.createElement('ul');
+      groups[g].forEach(function (p) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = p.url; a.textContent = p.title;
+        if (norm(p.url) === here) a.setAttribute('aria-current', 'page');
+        li.appendChild(a); ul.appendChild(li);
+      });
+      d.appendChild(ul); nav.appendChild(d); menus.push(d);
+      d.addEventListener('toggle', function () { if (d.open) menus.forEach(function (m) { if (m !== d) m.open = false; }); });
+    });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) menus.forEach(function (m) { m.open = false; }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(function (m) { m.open = false; }); });
+    if (i >= 0) {
+      var pn = document.createElement('nav'); pn.className = 'agnes-pn'; pn.setAttribute('aria-label', 'Previous and next page');
+      var prev = document.createElement('span'), next = document.createElement('span');
+      if (i > 0) prev.innerHTML = 'Previous: <a href="' + pages[i - 1].url + '"></a>', prev.querySelector('a').textContent = pages[i - 1].title;
+      if (i < pages.length - 1) next.innerHTML = 'Next: <a href="' + pages[i + 1].url + '"></a>', next.querySelector('a').textContent = pages[i + 1].title;
+      pn.appendChild(prev); pn.appendChild(next);
+      var main = document.querySelector('main'); (main || document.body).appendChild(pn);
+    }
   }).catch(function () {});
 })();
