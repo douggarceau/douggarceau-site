@@ -9,3 +9,8 @@
 - Register every new page in agnes-brown/pages.json, then run `python3 agnes-brown/build.py` to rebuild the hub list.
 - Each Agnes page carries `<nav data-agnes-nav aria-label="Agnes Brown pages"><a href="/agnes-brown/">All Agnes Brown pages</a></nav>` and `<script src="/agnes-brown/section.js" defer></script>`.
 - Agnes pages are respectful research pages: never name or speculate about Laurence's father, and keep Cold Case File material off them.
+
+## Genealogy Matrix (/the-names-he-carried/web/)
+- The matrix draws live from the-names-he-carried/people.json, so it updates itself whenever that file changes.
+- Whenever new verified Laurence information comes in (a new person, a new link, corrected dates or roles), add it to people.json in the same change: the person entry, their `group`, and `lineage` entries ({slug, rel}) linking them to people already in the file. Records-proven facts only; no unproven links.
+- Keep the matrix in the douggarceau.com navy and fonts (Playfair Display, PT Serif, Libre Franklin). No green.

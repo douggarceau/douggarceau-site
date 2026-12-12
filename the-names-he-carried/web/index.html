@@ -21,31 +21,42 @@
 <link rel="canonical" href="https://douggarceau.com/the-names-he-carried/web/">
 
 <meta name="description" content="An interactive map of every person in The Names He Carried and how they were connected: family, the households that raised Laurence, the Shieldhill estate, and the two Dunlop candidates.">
-<meta name="theme-color" content="#fff9ec">
+<meta name="theme-color" content="#0A1428">
 <style>
-:root{--ink:#233b37;--soft:#4c6057;--green:#2e6b3e;--lg:#365f50;--navy:#14284b}
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:wght@400;700&family=Libre+Franklin:wght@600;800&display=swap");
+:root{color-scheme:dark;--ink:#F4F6F9;--soft:#D2D6DB;--cream:#F3E9D2;--p1:#13294A;--p2:#0F1F36;--line:rgba(212,236,245,.22);--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:radial-gradient(ellipse at 50% 30%,#fff9ec 0%,#edf2e5 55%,#e5ebf1 100%);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
-.band{height:18px;background-color:#14284b;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 27px),repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 1px,transparent 1px 27px),repeating-linear-gradient(90deg,rgba(31,77,43,.92) 0 13px,transparent 13px 27px),repeating-linear-gradient(0deg,rgba(31,77,43,.7) 0 13px,transparent 13px 27px)}
+body{background:radial-gradient(120% 70% at 50% 0,#12305C 0,#0A1428 60%) fixed,#0A1428;color:var(--ink);font:15px/1.5 var(--tx);overflow:hidden}
+.band{height:18px;background:#0A1428;border-bottom:3px solid #B5123A}
 header{position:absolute;top:18px;left:0;right:0;padding:14px 20px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:3}
 header>*{pointer-events:auto}
-h1{font:700 28px/1.1 Georgia,serif;margin:0 0 4px}.sub{color:var(--soft);font-size:13px;max-width:520px;margin:0}
-nav a{color:var(--lg);font-weight:600;font-size:13px;margin-left:14px;text-decoration:none}
+h1{font:900 30px/1.1 var(--hd);margin:0 0 4px;color:var(--ink)}.sub{color:var(--soft);font-size:14px;max-width:520px;margin:0}
+nav a{color:var(--cream);font:600 13px var(--lb);letter-spacing:.06em;text-transform:uppercase;margin-left:14px;text-decoration:none}nav a:hover{color:#fff}
 #graph{position:absolute;left:0;right:0;bottom:0;top:18px;width:100%;height:calc(100% - 18px)}
-.ctrl{position:absolute;left:20px;right:20px;bottom:16px;z-index:3;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff9ecef;border:1px solid #234433;padding:10px 14px;border-radius:10px;backdrop-filter:blur(4px)}
-.ctrl label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-#year{flex:1;min-width:180px;accent-color:#8cc29a}#yr{font:700 22px Georgia,serif;color:#285340;min-width:64px}
-button{background:#1f4d2b;color:#fff;border:1px solid #8cc29a;border-radius:6px;padding:7px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
-input[type=search]{background:#0b1a12;border:1px solid #2f4a38;color:#fff;border-radius:6px;padding:7px 10px;font:14px Inter,system-ui,sans-serif;width:200px}
-.legend{position:absolute;top:150px;left:20px;z-index:3;font-size:12px;color:var(--soft);background:#fff9ece6;border:1px solid #234433;border-radius:10px;padding:10px 12px}
+.ctrl{position:absolute;left:20px;right:20px;bottom:16px;z-index:3;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:rgba(15,31,54,.92);border:1px solid var(--line);padding:10px 14px;border-radius:12px;backdrop-filter:blur(4px)}
+.ctrl label{font:800 12px var(--lb);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+#year{flex:1;min-width:180px;accent-color:#F3E9D2}#yr{font:900 22px var(--hd);color:var(--cream);min-width:64px}
+button{background:#B5123A;color:#fff;border:1px solid #B5123A;border-radius:999px;padding:7px 14px;font:800 13px var(--lb);cursor:pointer}button:hover{filter:brightness(1.12)}
+#all{background:transparent;border-color:var(--soft)}
+input[type=search]{background:#0A1428;border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 12px;font:14px var(--tx);width:200px}
+.legend{position:absolute;top:150px;left:20px;z-index:3;font-size:13px;color:var(--soft);background:rgba(15,31,54,.9);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.legend b{font:800 11px var(--lb);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .legend div{display:flex;align-items:center;gap:8px;margin:3px 0}.sw{width:12px;height:12px;border-radius:50%}.ln{width:26px;height:0;border-top:2px solid}
-#panel{position:absolute;top:110px;right:20px;width:330px;max-height:calc(100% - 210px);overflow:auto;z-index:4;background:#fff9ecf7;border:1px solid #2f5a40;border-radius:12px;padding:16px 18px;display:none;box-shadow:0 10px 40px #000a}
-#panel h2{font:700 22px/1.2 Georgia,serif;margin:0 0 2px}#panel .d{color:var(--lg);font-size:13px;margin-bottom:8px}#panel p{font-size:14px;color:#354d42}
-#panel ul{padding-left:18px;margin:6px 0 10px}#panel li{font-size:13px;margin:2px 0}#panel li a{color:#245c70;cursor:pointer;text-decoration:underline;text-decoration-color:#5f8f6c}
-#panel .go a{display:inline-block;margin:6px 8px 0 0;color:var(--lg);font-weight:600;font-size:13px}
-#panel .x{float:right;background:none;border:0;color:#9ab;font-size:20px;padding:0 4px}
-.node text{fill:#263f36;font:600 11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#fff9ec;stroke-width:3px;pointer-events:none}
-@media(max-width:700px){.ctrl{gap:8px;padding:8px 10px;bottom:8px;left:8px;right:8px}.ctrl label,#all{display:none}input[type=search]{width:100%}.sub{font-size:12px}.legend{display:none}#panel{left:10px;right:10px;width:auto;top:auto;bottom:118px;max-height:45%}header{flex-direction:column}h1{font-size:22px}}
+#panel{position:absolute;top:110px;right:20px;width:330px;max-height:calc(100% - 210px);overflow:auto;z-index:4;background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:none;box-shadow:0 20px 50px -10px #000c;color:var(--ink)}
+#panel h2{font:700 23px/1.2 var(--hd);margin:0 0 2px}#panel .d{color:var(--cream);font-size:13px;margin-bottom:8px}#panel p{font-size:14px;color:var(--soft)}
+#panel b{font:800 11px var(--lb);letter-spacing:.12em;text-transform:uppercase}
+#panel ul{padding-left:18px;margin:6px 0 10px}#panel li{font-size:13px;margin:2px 0;color:var(--soft)}#panel li a{color:var(--cream);cursor:pointer;text-decoration:underline}
+#panel .go a{display:inline-block;margin:6px 8px 0 0;color:var(--cream);font:600 13px var(--lb)}
+#panel .x{float:right;background:none;border:0;color:var(--soft);font-size:20px;padding:0 4px}
+.node text{fill:#F4F6F9;font:600 11px var(--lb);paint-order:stroke;stroke:#0A1428;stroke-width:3px;pointer-events:none}
+@media(max-width:700px){.ctrl{gap:8px;padding:8px 10px;bottom:8px;left:8px;right:8px}.ctrl label,#all{display:none}input[type=search]{width:100%}.sub{font-size:12px}.legend{display:none}#panel{left:10px;right:10px;width:auto;top:auto;bottom:118px;max-height:45%}header{flex-direction:column}h1{font-size:23px}}
+button.book-share-trigger{background:transparent!important;border:1px solid rgba(212,236,245,.35)!important;color:#F4F6F9!important;border-radius:999px!important}
+header{top:58px}#panel{top:150px}.legend{top:190px}
+.ctrl{right:auto;flex-wrap:nowrap;width:calc(100% - 420px)}.ctrl input[type=search]{width:160px}#year{min-width:80px}
+@media(max-width:1000px){.ctrl{width:auto;right:20px;bottom:90px;flex-wrap:wrap}}
+#tnhc-backnav a{background:#13294A!important;border-color:rgba(212,236,245,.35)!important;font-family:"Libre Franklin",system-ui,sans-serif!important}
+#tnhc-search form{border-color:#13294A!important}#tnhc-search button{background:#13294A!important;color:#fff!important}
+@media(max-width:700px){header{top:52px}.ctrl{width:auto;right:8px}}
 </style><link rel="stylesheet" href="/the-names-he-carried/design/share.css"><script defer src="/the-names-he-carried/design/share.js"></script></head><body>
 <div class="band cloth-band" aria-hidden="true"></div>
 <header><div><h1>The Web of Names</h1><p class="sub">Every person in the story and how they were joined: blood, marriage, the households that raised Laurence, the Shieldhill estate, and the two Dunlop candidates. Drag, zoom, click anyone. Slide through the years to see who was alive.</p></div>
@@ -56,8 +67,8 @@ input[type=search]{background:#0b1a12;border:1px solid #2f4a38;color:#fff;border
 <div class="ctrl"><button id="play" type="button">Play the years</button><label for="year">Year</label><input id="year" type="range" min="1830" max="1961" step="1" value="1907"><span id="yr">1907</span><button id="all" type="button">Show everyone</button><input id="q" type="search" placeholder="Find a name…" aria-label="Find a name"></div>
 <script src="d3.min.js"></script>
 <script>
-const GROUPS={"Laurence":["#14284b","Laurence"],"His mother's family":["#8cc29a","His mother's family"],"Quothquan and Shieldhill":["#d8b77b","Quothquan and Shieldhill"],"The family that raised him":["#6fa8dc","The family that raised him"],"His wife's family":["#c58fd6","His wife's family"]};
-const ETYPE={family:["#6f8f7a","Family",""],marriage:["#c9a0dc","Marriage",""],raised:["#6fa8dc","Raised / took in",""],estate:["#d8b77b","Estate and village",""]};
+const GROUPS={"Laurence":["#F3E9D2","Laurence"],"His mother's family":["#5FA8D3","His mother's family"],"Quothquan and Shieldhill":["#9AA5B4","Quothquan and Shieldhill"],"The family that raised him":["#3D7DFF","The family that raised him"],"His wife's family":["#C8102E","His wife's family"],"Churches and ministers":["#FFFFFF","Churches and ministers"]};
+const ETYPE={family:["#5FA8D3","Family",""],marriage:["#C8102E","Marriage",""],raised:["#3D7DFF","Raised / took in",""],estate:["#9AA5B4","Estate and village",""]};
 function yrs(s){s=String(s||'');const m=s.match(/\d{4}/g)||[];let b=m[0]?+m[0]:null,d=null;if(/–|-/.test(s)&&m[1]&&!/and/.test(s))d=+m[1];if(/^married/.test(s)){b=null}return[b,d]}
 function etype(r){r=r.toLowerCase();if(/wife|husband/.test(r))return'marriage';if(/raise|took/.test(r))return'raised';if(/owner|gardener|estate|cottage|mains|house/.test(r))return'estate';return'family'}
 fetch('../people.json').then(r=>r.json()).then(d=>{
@@ -77,7 +88,7 @@ fetch('../people.json').then(r=>r.json()).then(d=>{
  const defs=svg.append('defs');const gl=defs.append('filter').attr('id','glow');gl.append('feGaussianBlur').attr('stdDeviation',4).attr('result','b');const mg=gl.append('feMerge');mg.append('feMergeNode').attr('in','b');mg.append('feMergeNode').attr('in','SourceGraphic');
  const link=g.append('g').selectAll('line').data(links).join('line').attr('stroke',l=>ETYPE[l.type][0]).attr('stroke-width',l=>l.type==='candidate'?2.4:1.6).attr('stroke-dasharray',l=>ETYPE[l.type][2]||null).attr('stroke-opacity',.75);
  const node=g.append('g').selectAll('g').data(nodes).join('g').attr('class','node').style('cursor','pointer');
- node.append('circle').attr('r',n=>n.r).attr('fill',n=>(GROUPS[n.p.group]||['#999'])[0]).attr('stroke',n=>n.id==='laurence-brown-douglas'?'#fff':'#06101b').attr('stroke-width',n=>n.id==='laurence-brown-douglas'?3:1.5).attr('filter',n=>n.id==='laurence-brown-douglas'?'url(#glow)':null);
+ node.append('circle').attr('r',n=>n.r).attr('fill',n=>(GROUPS[n.p.group]||['#999'])[0]).attr('stroke',n=>n.id==='laurence-brown-douglas'?'#fff':'#0A1428').attr('stroke-width',n=>n.id==='laurence-brown-douglas'?3:1.5).attr('filter',n=>n.id==='laurence-brown-douglas'?'url(#glow)':null);
  node.append('text').attr('dy',n=>n.r+13).attr('text-anchor','middle').text(n=>n.p.name.replace(/ \(.*\)/,''));
  const sim=d3.forceSimulation(nodes).force('link',d3.forceLink(links).id(n=>n.id).distance(l=>l.type==='estate'?110:l.type==='candidate'?170:80).strength(.5)).force('charge',d3.forceManyBody().strength(-420)).force('center',d3.forceCenter(W()/2,H()/2)).force('collide',d3.forceCollide(n=>n.r+16))
   .force('gx',d3.forceX(n=>{const G=n.p.group;const k=Math.min(1,W()/1200);return W()/2+k*({'His mother\'s family':-260,'Quothquan and Shieldhill':-60,'The family that raised him':240,"His wife's family":260,'Laurence':0}[G]||0)}).strength(.06)).force('gy',d3.forceY(n=>{const G=n.p.group;return H()/2+({"His wife's family":200,'Quothquan and Shieldhill':-170}[G]||0)}).strength(.05));
