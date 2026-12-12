@@ -4,30 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jane Robb Henderson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: dark; font-family: Georgia, serif; background: #111820; color: #f4eee3; }
-    body { margin: 0; }
-    main { max-width: 48rem; margin: 0 auto; padding: 3rem 1.5rem; }
-    a { color: #e8c58a; text-underline-offset: .2em; }
-    h1 { margin: 2rem 0 0; font-size: clamp(2.25rem, 7vw, 4rem); line-height: 1.12; }
+    :root { color-scheme: dark; --bg: #0A1428; --p1: #13294A; --p2: #0F1F36; --ink: #F4F6F9; --lt: #D2D6DB; --red: #B5123A; --yel: #F3E9D2; --line: rgba(212,236,245,.16); --hd: "Playfair Display", Georgia, serif; --tx: "PT Serif", Georgia, serif; --lb: "Libre Franklin", system-ui, sans-serif; background: #0A1428; color: var(--ink); }
+    body { margin: 0; background: radial-gradient(120% 60% at 50% 0, #12305C 0, #0A1428 55%) fixed, #0A1428; font: 18px/1.65 var(--tx); -webkit-font-smoothing: antialiased; }
+    main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    a { color: var(--yel); text-decoration-color: rgba(243,233,210,.45); text-underline-offset: .2em; }
+    a:hover { color: #fff; text-decoration-color: var(--red); }
+    :focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; border-radius: 4px; }
+    main > a:first-child { display: inline-block; font: 600 13px var(--lb); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 6px 14px; border: 1px solid rgba(243,233,210,.6); border-radius: 999px; }
+    main > a:first-child:hover { background: var(--yel); color: #0A1428; }
+    h1 { margin: 1.5rem 0 0; font: 900 clamp(2.4rem, 7vw, 4rem)/1.08 var(--hd); padding-bottom: .9rem; border-bottom: 3px solid var(--red); }
+    h2 { font: 700 clamp(1.6rem, 3.6vw, 2.1rem)/1.2 var(--hd); padding-bottom: .4rem; border-bottom: 2px solid var(--line); }
+    h3, h4 { font-family: var(--hd); }
+    .family-relationship { font: 600 14px var(--lb); letter-spacing: .04em; color: var(--yel); }
+    strong, b { color: var(--ink); }
+    cite { color: var(--lt); }
+    figure img { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    figcaption { color: var(--lt); font-size: .9rem; margin-top: .4rem; }
+    thead th, th { background: var(--p1); font: 600 14px/1.4 var(--lb); }
     p, li { line-height: 1.65; }
     li { padding-left: .35rem; margin-bottom: 1rem; }
-    h2 { margin-top: 2rem; }
-    article { border-top: 1px solid #536170; margin-top: 2.5rem; padding-top: .5rem; }
+    h2 { margin-top: 2.4rem; }
+    article { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: .5rem; }
     dd { margin-inline-start: 1rem; margin-bottom: 1.25rem; }
-    blockquote { margin: .5rem 0; padding-left: .75rem; border-left: 2px solid #e8c58a; }
+    blockquote { margin: .5rem 0; padding-left: .75rem; border-left: 3px solid var(--red); color: var(--lt); }
     .table-scroll { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; min-width: 35rem; }
-    th, td { padding: .65rem; border: 1px solid #536170; text-align: left; vertical-align: top; line-height: 1.5; }
+    th, td { padding: .65rem; border: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.5; }
     .map-key { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
-    .jane { --pin-color: #e8c58a; } .other { --pin-color: #a9d7ff; } .both { --pin-color: #bce3b3; }
+    .jane { --pin-color: #F3E9D2; } .other { --pin-color: #7FB2F0; } .both { --pin-color: #bce3b3; }
     .map-key span::before { content: "● "; color: var(--pin-color); }
-    .robb-map { position: relative; height: clamp(25rem, 68vw, 31rem); border: 1px solid #536170; border-radius: .4rem; background-color: #182633; background-image: linear-gradient(#61798b33 1px, transparent 1px), linear-gradient(90deg, #61798b33 1px, transparent 1px); background-size: 20% 20%; }
+    .robb-map { position: relative; height: clamp(25rem, 68vw, 31rem); border: 1px solid var(--line); border-radius: 14px; background-color: #13294A; background-image: linear-gradient(#61798b33 1px, transparent 1px), linear-gradient(90deg, #61798b33 1px, transparent 1px); background-size: 20% 20%; }
     .map-north { position: absolute; top: .75rem; right: .75rem; }
-    .map-pin { position: absolute; left: var(--x); top: var(--y); transform: translateY(-50%); display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .35rem; border-radius: .25rem; background: #111820; color: var(--pin-color); font: 600 clamp(.72rem, 2.7vw, .95rem) system-ui, sans-serif; white-space: nowrap; }
+    .map-pin { position: absolute; left: var(--x); top: var(--y); transform: translateY(-50%); display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .35rem; border-radius: .25rem; background: #0A1428; color: var(--pin-color); font: 600 clamp(.72rem, 2.7vw, .95rem) var(--lb); white-space: nowrap; }
     .map-pin::before { content: "●"; }
     .map-pin[href="#place-edston"] { transform: translate(-65%, -50%); flex-direction: row-reverse; }
-    .map-records dt:target { outline: 2px solid #e8c58a; }
+    .map-records dt:target { outline: 2px solid var(--yel); }
   </style>
 </head>
 <body>
