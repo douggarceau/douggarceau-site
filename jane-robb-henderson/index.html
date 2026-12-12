@@ -4,208 +4,131 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jane Robb Henderson</title>
+  <meta name="description" content="Jane Robb Henderson of Forth and Libberton. Her family, timeline, 1855 marriage register, places and household records.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/agnes-brown/paper.css">
   <style>
-    :root { color-scheme: dark; font-family: Georgia, serif; background: #111820; color: #f4eee3; }
-    body { margin: 0; }
-    main { max-width: 48rem; margin: 0 auto; padding: 3rem 1.5rem; }
-    a { color: #e8c58a; text-underline-offset: .2em; }
-    h1 { margin: 2rem 0 0; font-size: clamp(2.25rem, 7vw, 4rem); line-height: 1.12; }
-    p, li { line-height: 1.65; }
+    .home-link { display: inline-block; margin-top: 1rem; font: 800 15px var(--lb); }
+    .family-relationship { margin-bottom: 0; }
+    .page-links { margin: 1rem 0; font: 600 15px/1.6 var(--lb); }
+    h4 { font: 700 1.1rem/1.3 var(--hd); margin: 1.5rem 0 .5rem; }
+    ol, ul { padding-inline-start: 1.5rem; }
     li { padding-left: .35rem; margin-bottom: 1rem; }
-    h2 { margin-top: 2rem; }
-    article { border-top: 1px solid #536170; margin-top: 2.5rem; padding-top: .5rem; }
     dd { margin-inline-start: 1rem; margin-bottom: 1.25rem; }
-    blockquote { margin: .5rem 0; padding-left: .75rem; border-left: 2px solid #e8c58a; }
-    .table-scroll { overflow-x: auto; }
-    table { border-collapse: collapse; width: 100%; min-width: 35rem; }
-    th, td { padding: .65rem; border: 1px solid #536170; text-align: left; vertical-align: top; line-height: 1.5; }
-    .map-key { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
-    .jane { --pin-color: #e8c58a; } .other { --pin-color: #a9d7ff; } .both { --pin-color: #bce3b3; }
-    .map-key span::before { content: "● "; color: var(--pin-color); }
-    .robb-map { position: relative; height: clamp(25rem, 68vw, 31rem); border: 1px solid #536170; border-radius: .4rem; background-color: #182633; background-image: linear-gradient(#61798b33 1px, transparent 1px), linear-gradient(90deg, #61798b33 1px, transparent 1px); background-size: 20% 20%; }
-    .map-north { position: absolute; top: .75rem; right: .75rem; }
-    .map-pin { position: absolute; left: var(--x); top: var(--y); transform: translateY(-50%); display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .35rem; border-radius: .25rem; background: #111820; color: var(--pin-color); font: 600 clamp(.72rem, 2.7vw, .95rem) system-ui, sans-serif; white-space: nowrap; }
-    .map-pin::before { content: "●"; }
-    .map-pin[href="#place-edston"] { transform: translate(-65%, -50%); flex-direction: row-reverse; }
-    .map-records dt:target { outline: 2px solid #e8c58a; }
+    figure img { filter: none; } /* Keep the scans in their original colors. */
+    .map-records dt:target { outline: 2px solid var(--cream); outline-offset: 3px; }
+    :target { scroll-margin-top: 1rem; }
+
+    .robb-map {
+      position: relative;
+      height: clamp(25rem, 68vw, 31rem);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background:
+        linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 20% 20%,
+        linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 20% 20%,
+        linear-gradient(var(--p1), var(--p2));
+    }
+    .map-north { position: absolute; top: .75rem; right: .75rem; font: 800 .85rem var(--lb); }
+    .map-pin {
+      position: absolute; left: var(--x); top: var(--y);
+      transform: translate(-.7rem, -50%);
+      display: inline-flex; align-items: center; gap: .3rem;
+      padding: .25rem .35rem; border-radius: .25rem;
+      background: var(--bg); color: var(--cream);
+      font: 600 clamp(.75rem, 2.7vw, .95rem)/1.3 var(--lb); white-space: nowrap;
+    }
+    .map-pin::before { content: "●"; width: .7rem; text-align: center; }
+    /* Put close labels on opposite sides of their markers. */
+    .map-pin[href="#place-lanark"], .map-pin[href="#place-edston"], .map-pin[href="#place-quothquan"] {
+      transform: translate(calc(-100% + .7rem), -50%); flex-direction: row-reverse;
+    }
+    @media print {
+      html, .robb-map, .map-pin { background: white; }
+      .map-pin, .map-pin::before, figcaption, footer { color: black; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <a href="/">Back to homepage</a>
-    <h1>Jane Robb Henderson</h1>
-    <p class="family-relationship"><strong>Third-great-grandmother of Doug Garceau</strong></p>
-    <p>Jane Robb Henderson also appears as Jean Robb. She was the mother of Christina Henderson Brown, the grandmother of Mary and Agnes Brown, and the great-grandmother of Laurence Brown Douglas through Agnes.</p>
+  <main class="wrap">
+    <a class="home-link" href="/">Back to homepage</a>
+    <header class="titleblock">
+      <h1>Jane Robb Henderson</h1>
+      <p class="family-relationship"><strong>Third-great-grandmother of Doug Garceau</strong></p>
+    </header>
+    <p>Jane Robb Henderson appears as Jean Robb in her marriage register. Her parents were <a href="/david-and-mary-robb/">David Robb and Mary Robb, née Reid</a>. Jane was the mother of Christina Henderson Brown, the grandmother of Mary and <a href="/agnes-brown/">Agnes Brown</a>, and the great-grandmother of Laurence Brown Douglas through Agnes.</p>
 
-    <p><a href="#robb-family-dossier">Read the two-family dossier</a> · <a href="#robb-family-map">View the family map</a></p>
+    <nav class="page-links" aria-label="On this page"><a href="#marriage-record-1855">Marriage register</a> · <a href="#forth-robb-household">Jane’s brother Andrew</a> · <a href="#robb-family-map">Family map</a></nav>
     <h2>Timeline</h2>
     <ol>
-      <li><strong>11 July 1833 · Forth, Lanarkshire.</strong> Birth date and place given in Jane’s original 1855 marriage entry. A separate birth or baptism entry remains to be checked. The recorded census ages point to slightly different birth years.</li>
+      <li><strong>11 July 1833 · Forth, Lanarkshire.</strong> Birth date and place given in Jane’s original 1855 marriage entry. The <a href="https://www.ancestry.com/search/collections/60143/records/11766987">baptism index</a> is a second source to check against the original parish register. The recorded census ages point to slightly different birth years.</li>
       <li><strong>22 June 1855 · Forth, parish of Carnwath.</strong> Jean Robb married Alexander Henderson. The register gives her present residence as Lanark and her usual residence as Carnwath. <a href="#marriage-record-1855">Original entry and explanation</a>.</li>
-      <li><strong>19 March 1860 · Libberton.</strong> The family tree gives this birth date for Jane’s daughter Christina Henderson, later Christina Brown. Agnes Brown’s 1885 civil birth entry records Christina’s maiden surname as Henderson. <a href="https://www.scotlandspeople.gov.uk/">ScotlandsPeople, statutory births, Peebles 768/00 0149</a>.</li>
+      <li><strong>19 March 1860 · Libberton.</strong> The family tree gives this birth date for Jane’s daughter Christina Henderson, later Christina Brown. Agnes Brown’s 1885 civil birth entry records Christina’s maiden surname as Henderson. <a href="/agnes-brown/documents/#d1">Agnes’s birth register, Peebles 768/00 0149</a>.</li>
       <li><strong>1871 · Libberton.</strong> Census research places the Henderson family in Libberton. The family tree also lists Jean, Janet and David Henderson among Jane and Alexander’s children. <a href="https://www.ancestry.com/search/collections/1104/records/2455727">1871 census household index</a>.</li>
       <li><strong>1881.</strong> The census extract lists Jane at age 47. <cite>Brown–Douglas research export, 1881 census extract.</cite></li>
       <li><strong>10 February 1891 · Quothquan.</strong> The Henderson family monument gives this date for Christina’s death. Another memorial gives 19 February. The civil death entry is needed to settle the date. <a href="https://www.ancestry.com/search/collections/62497/records/465989">Monument transcription</a>.</li>
-      <li><strong>5 April 1891 · “Castle,” Libberton.</strong> Jane was listed as head of household at age 56. Her granddaughters Mary Brown, 7, and Agnes Brown, 5, lived there. The household also included Jane’s adult daughter Jane Henderson, 27, Andrew Henderson and James Parker. The census index leaves the precise location of “Castle” open. <a href="https://www.ancestry.com/search/collections/1108/records/4367393">1891 census household index</a>.</li>
-      <li><strong>8 June 1891.</strong> The family monument gives this as Jane’s death date. Her appearance in the April 1891 census contradicts the 1881 death year copied into an earlier tree. The civil death entry remains to be checked. <a href="https://www.ancestry.com/imageviewer/collections/62497/images/I2831972-00039?pId=465989">Henderson monument image</a>.</li>
+      <li><strong>5 April 1891 · “Castle,” Libberton.</strong> Jane was listed as head of household at age 56. Her granddaughters Mary Brown, 7, and Agnes Brown, 5, lived there. The household also included Jane’s adult daughter Jane Henderson, 27, Andrew Henderson and James Parker. The census index leaves the precise location of “Castle” open. <a href="/agnes-brown/documents/#d15">1891 census household</a>.</li>
+      <li><strong>8 June 1891.</strong> The family monument gives this as Jane’s death date. Her appearance in the April 1891 census contradicts the 1881 death year copied into an earlier tree. The civil death entry remains to be checked. <a href="/agnes-brown/documents/#d14">Henderson monument</a>.</li>
     </ol>
 
-
     <article id="robb-family-dossier" aria-labelledby="dossier-heading">
-      <h2 id="dossier-heading">The Two Robb Families</h2>
-      <p>Did the David Robb who was proclaimed with Jean McDonald in 1822 also appear with Mary Reid in 1831? Both entries are in the Lanark Old Parish Register. No record currently establishes that they refer to the same man or that the two households met.</p>
-
-
-      <section id="robb-family-map" aria-labelledby="robb-map-heading">
-        <h3 id="robb-map-heading">Map of the two Robb families</h3>
-        <p>Lanark is the only parish both branches are directly tied to in the two banns entries. Tap a place to read its dated records. Points show settlements or parish reference locations. The records provide snapshots of the families’ lives, with gaps between dates.</p>
-        <p class="map-key"><span class="jane">Mary Reid and Jane Robb’s branch</span><span class="other">Jean McDonald and the proposed James Robb branch</span><span class="both">Both branches</span></p>
-        <div class="robb-map" aria-label="Map of Lanark and surrounding settlements, north at top">
-          <span class="map-north" aria-hidden="true">↑ N</span>
-          <a class="map-pin other" style="--x:11.64%;--y:21.28%" href="#place-wishaw">Wishaw</a>
-          <a class="map-pin jane" style="--x:39.07%;--y:25.21%" href="#place-forth">Forth</a>
-          <a class="map-pin jane" style="--x:46.40%;--y:55.11%" href="#place-carnwath">Carnwath</a>
-          <a class="map-pin both" style="--x:28.73%;--y:67.31%" href="#place-lanark">Lanark</a>
-          <a class="map-pin jane" style="--x:48.56%;--y:69.45%" href="#place-libberton">Libberton</a>
-          <a class="map-pin jane" style="--x:49.19%;--y:83.33%" href="#place-quothquan">Quothquan</a>
-          <a class="map-pin jane" style="--x:88.24%;--y:78.08%" href="#place-edston">Edston</a>
-        </div>
-        <dl class="map-records">
-          <dt id="place-lanark"><strong>Lanark</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6736&amp;mlon=-3.7758#map=13/55.6736/-3.7758">Street map</a></dt><dd>11 August 1822 · The banns say David Robb and Jean McDonald both resided in Lanark parish. 5 June 1831 · Mary Reid was resident in Lanark parish and her banns with David Robb of Carnwath were recorded in Lanark. 22 June 1855 · Jean Robb’s marriage register gives Lanark as her present residence. No street address is recorded in these entries. <a href="#marriage-record-1855">Marriage record</a>.</dd>
-          <dt id="place-carnwath"><strong>Carnwath</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7003&amp;mlon=-3.6256#map=13/55.7003/-3.6256">Street map</a></dt><dd>5 June 1831 · The Lanark banns describe David Robb as living in Carnwath parish. 22 June 1855 · Jean’s marriage register gives Carnwath as her usual residence. She married at Forth and the entry was registered in Carnwath. The point represents the village as a parish reference.</dd>
-          <dt id="place-forth"><strong>Forth</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7658&amp;mlon=-3.6879#map=13/55.7658/-3.6879">Street map</a></dt><dd>11 July 1833 · Reported birthplace of Jane Robb. The 1855 marriage entry gives the birth date and place. A separate birth or baptism record remains outstanding. 22 June 1855 · Jean married at Forth, in Carnwath parish.</dd>
-          <dt id="place-wishaw"><strong>Wishaw</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7744&amp;mlon=-3.9211#map=13/55.7744/-3.9211">Street map</a></dt><dd>1850 · The Wishaw Relief register names James Robb and Cecilia Spittal as parents of James, born 3 October 1850. The family’s residence was recorded as Stewarton, Cambusnethan. 1851 · Cecelia and infant James appear in Janet Spittal’s household at High Wishaw. <a href="#wishaw-spittal-household">Original census</a>.</dd>
-          <dt id="place-libberton"><strong>Libberton</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6689&amp;mlon=-3.6072#map=13/55.6689/-3.6072">Street map</a></dt><dd>19 March 1860 · Reported birthplace of Christina Henderson. 1871 · The Henderson family appears in the Libberton census index. 1 June 1883 · Christina married George Brown in Libberton. 5 April 1891 · Jane appears with Mary and Agnes at “Castle,” whose exact site is unresolved. 31 March 1901 · Agnes and Mary appear with their uncle Andrew Henderson at Lime Tree Cottage, Libberton. The marker is a parish reference for the two addresses.</dd>
-          <dt id="place-quothquan"><strong>Quothquan</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6385&amp;mlon=-3.6019#map=13/55.6385/-3.6019">Street map</a></dt><dd>18 August 1883 · Birth of Mary Henderson Brown. February 1891 · Christina’s death is associated with Quothquan in the research, with conflicting readings of the day. The pin marks the village near the historic church.</dd>
-          <dt id="place-edston"><strong>Edston</strong> · <a href="https://www.openstreetmap.org/?mlat=55.65&amp;mlon=-3.27#map=13/55.65/-3.27">Street map</a></dt><dd>18 December 1885 · Birth of Agnes McGarth Brown. 5 April 1886 · Death of George Brown. The pin is approximate and refers to the Edston locality west of Peebles.</dd>
-        </dl>
-        <p>Jane’s death is dated 8 June 1891 on the Henderson monument. The dossier does not locate the death precisely. James’s reported 1831 birth is likewise unpinned pending a birthplace record.</p>
-        <h4>Records outside the local map</h4>
-        <ul>
-          <li><a href="https://www.openstreetmap.org/search?query=Hutchesontown%2C%20Glasgow">Hutchesontown, Glasgow</a> · 18 July 1873 · Charles Robb was born on South York Street, Glasgow, to James Robb and Cecilia Spittal. <a href="#lanark-robb-censuses">Original birth registration</a>.</li>
-          <li><a href="https://www.openstreetmap.org/search?query=Cumberland%2C%20Maryland">Cumberland, Maryland</a> · 1880 census lead for James, Cecilia and a Charles aged 16. His age conflicts with the 1873 birth lead.</li>
-          <li><a href="https://www.openstreetmap.org/search?query=Edinburgh%2C%20Scotland">Edinburgh</a> · 1907 birth registration for Laurence Brown Douglas, son of Agnes Brown. <a href="/agnes-brown/">Agnes Brown timeline</a></li>
-        </ul>
-        <p>Map sources · <a href="https://www.britishplacenames.uk/lanark-south-lanarkshire-ns884436">Lanark gazetteer location</a> · <a href="https://www.visionofbritain.org.uk/descriptions/127920">Historical Libberton and Quothquan geography</a> · <a href="https://www.geograph.org.uk/photo/2165948">Edston locality</a> · <a href="https://www.ancestry.com/search/collections/1101/records/2271691">1901 Lime Tree Cottage census index</a></p>
-      </section>
+      <h2 id="dossier-heading">Jane’s family and records</h2>
+      <p>On 5 June 1831 the Lanark parish register recorded the banns of <a href="/david-and-mary-robb/#banns">David Robb of Carnwath and Mary Reid of Lanark</a>. Two later records name them as the parents of Jane and Andrew Robb.</p>
 
       <section id="marriage-record-1855" aria-labelledby="marriage-record-heading">
         <h3 id="marriage-record-heading">Original marriage register · 22 June 1855</h3>
         <p><a href="https://www.scotlandspeople.gov.uk/image-viewer/stat_marriages/stat_marriages-2891894_2194434_2891894_182761">Open the original register image at Scotland’s People</a> (sign-in may be required). National Records of Scotland, statutory marriages, Carnwath, entry <strong>632/5</strong>, page 3.</p>
         <figure style="margin:1rem 0"><a href="jean-robb-marriage-1855.jpg"><img src="jean-robb-marriage-1855.jpg" alt="Original handwritten Carnwath marriage register, page 3. Jean Robb and Alexander Henderson are entry 5 in the upper half." width="4960" height="1713" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>Carnwath marriage register, entry 5. © Crown copyright, National Records of Scotland. <a href="jean-robb-marriage-1855.jpg">Open the full-size scan</a>.</figcaption></figure>
         <p>The marriage entry records <strong>Jean Robb and Alexander Henderson</strong> marrying at <strong>Forth, in the parish of Carnwath</strong>. Jean was entered as a <strong>22-year-old farm servant</strong>. Her <strong>present residence was Lanark</strong> and her <strong>usual residence was Carnwath</strong>.</p>
-        <p>The entry gives Jean’s birth as <strong>11 July 1833 at Forth</strong>, with registration at Carnwath. It names her parents as <strong>David Robb</strong>, a deceased molecatcher, and <strong>Mary Robb, maiden surname Reid</strong>. The birth details come from the marriage entry. A separate birth or baptism entry remains to be checked.</p>
-        <p><strong>Why the residence matters.</strong> The 1855 record places Jean herself in Lanark. The 1822 banns place David Robb and Jean McDonald in Lanark parish, and the 1831 banns place Mary Reid there. Those records document a shared locality at different dates. They give no common address and do not establish a meeting or identify the two men named David as one person. The witness surnames still need a closer reading.</p>
+        <p>The entry gives Jean’s birth as <strong>11 July 1833 at Forth</strong>, with registration at Carnwath. It names her parents as <strong>David Robb</strong>, a deceased molecatcher, and <strong>Mary Robb, maiden surname Reid</strong>. Jean made her mark in the signature column. <a href="/david-and-mary-robb/#jean">Enlarged view of her parents’ names</a>.</p>
       </section>
 
-      <h3>The two register entries</h3>
-      <dl>
-        <dt><strong>11 August 1822 · David Robb and Jean McDonald</strong></dt>
-        <dd><blockquote>“David Robb and Jean McDonald both in this parish were proclaimed the 11th of August 1st time.”</blockquote>
-        <p>Both were resident in Lanark parish. Old Parish Register 648, volume 60, handwritten page 199, image 398.</p></dd>
-        <dt><strong>5 June 1831 · David Robb and Mary Reid</strong></dt>
-        <dd><blockquote>“David Robb in Carnwath &amp; Mary Reid in this parish, were proclaimed 5th June 1831.”</blockquote>
-        <p>David was resident in Carnwath parish and Mary in Lanark parish. Old Parish Register 648, volume 60, handwritten page 235, image 472. The comparison notes also report an entry for this couple in Carnwath. Its exact register reference still needs to be checked.</p></dd>
-      </dl>
-      <p>The entries are proclamations of banns, announcements of an intended marriage. Neither gives David’s age, parents, occupation, exact address or previous marital status. The 1822 entry expressly identifies the first proclamation. <a href="https://www.scotlandspeople.gov.uk/search-records/church-registers">Scotland’s People church register search</a> · <a href="https://www.scotlandspeople.gov.uk/help-and-support/guides/family-history">Guide to the records and their gaps</a></p>
-
-      <h3>David Robb and Mary Reid</h3>
-      <p>The 1831 banns place Mary in Lanark and David in Carnwath. Jane, also recorded as Jean, reportedly was born at Forth on 11 July 1833. Her 1855 Carnwath marriage registration to Alexander Henderson names David Robb and Mary Reid as her parents and describes David as a deceased molecatcher. His date and place of death remain open. The marriage record gives Jane’s birth date and birthplace. A separate birth or baptism entry remains to be checked. <a href="https://www.scotlandspeople.gov.uk/">Scotland’s People, statutory marriages, Carnwath 632/5</a></p>
-      <p>Jane and Alexander’s family appears in the Libberton census research. Their daughter Christina Henderson married George Brown on 1 June 1883 at Libberton, according to their daughters’ birth registrations. Mary Henderson Brown was born at Quothquan on 18 August 1883 and Agnes McGarth Brown at Edston, Peebles, on 18 December 1885. George died on 5 April 1886. The Henderson monument places Christina’s death in February 1891. On 5 April that year, the census lists both granddaughters with Jane at “Castle,” Libberton. The monument gives Jane’s death as 8 June 1891. Agnes later became the mother of Laurence Brown Douglas. <a href="https://www.ancestry.com/search/collections/1104/records/2455727">1871 census index</a> · <a href="https://www.ancestry.com/search/collections/1108/records/4367393">1891 census index</a> · <a href="https://www.ancestry.com/search/collections/62497/records/465989">Henderson monument</a></p>
-
-      <h3>David Robb and Jean McDonald</h3>
-      <ul>
-        <li><strong>1822 · Lanark.</strong> This couple is directly documented by the banns. Their ages, occupations, exact addresses, parents and eventual marriage date remain unknown in this case. Jean’s later residence, death, burial and children also remain unverified.</li>
-        <li><strong>About 1831 · James Robb.</strong> The family comparison attributes James to David Robb and Jean McDonald. That parentage is a genealogy lead awaiting an independent record. A public member tree dates James to 1831–1893 and Cecilia (there spelled Cecelia) Spittal to 1833–1897. Those dates need original records. <a href="https://en.geneastar.org/genealogy/robbcharles/chuck-robb">Geneastar member genealogy</a></li>
-        <li><strong>1850 · Wishaw.</strong> The Scotland’s People Wishaw Relief index names James Robb and Cecilia Spittal as parents of a son James, born 3 October 1850. <a href="#lanark-robb-censuses">Index reference and comparison</a>. It supplies no evidence that their son was the later Charles or that the elder James’s father was David.</li>
-        <li><strong>1873 · Hutchesontown, Glasgow.</strong> The Scotland’s People birth index lists Charles Spittal Robb, Hutchesontown 644/10/1631. The original records a birth on 18 July 1873 to James Robb, shoemaker, and Cecilia Spittal. <a href="#lanark-robb-censuses">Original register scan and marriage particulars</a>. <a href="https://www.scotlandspeople.gov.uk/">Scotland’s People statutory birth search</a></li>
-        <li><strong>1880 · Cumberland, Maryland.</strong> A research note reports an indexed household with James Robb, a shoe dealer, Cecilia and Charles, age 16. A Charles born in 1873 would have been about seven. The Scottish birth entry calls James a shoemaker, which makes the reported Maryland occupation worth comparing. The original U.S. census is needed to resolve the age, birthplace and household while keeping the two Charles records separate.</li>
-        <li><strong>Later American branch.</strong> A public member tree identifies Charles Spittal Robb and Susan Gay Estill as parents of James Spittal Robb and Cecilia Calvert Robb. This traces the proposed later branch and leaves the identity of the earlier David unresolved. <a href="https://www.wikitree.com/wiki/Robb-1453">Cecilia Calvert Robb’s member genealogy</a></li>
-      </ul>
-
-      <h3>Where their lives may have crossed</h3>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Geographic overlaps">
-        <table>
-          <thead><tr><th scope="col">Place and period</th><th scope="col">Evidence</th><th scope="col">What would strengthen the connection</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Lanark parish, 1822 and 1831</th><td>Same register and male name, just under nine years apart. Jean McDonald and Mary Reid each lived in the parish at the time of her own banns.</td><td>A shared street, farm, witness, relative or clerk’s note that identifies David across the two entries.</td></tr>
-            <tr><th scope="row">Carnwath and Forth, 1831–1855</th><td>The 1831 David lived in Carnwath parish. Forth is Jane’s reported birthplace, and Carnwath is where her marriage record identifies her father as a molecatcher. Lanark and Carnwath are about seven miles apart by modern road, an approximate comparison.</td><td>A dated record placing the 1822 David in Carnwath or Forth, or identifying him as a molecatcher.</td></tr>
-            <tr><th scope="row">Wishaw, around 1850</th><td>The original Relief entry places James and Cecilia in Wishaw’s church records, and the 1851 census places Cecilia with her mother and son in High Wishaw. Wishaw is about eleven miles from Lanark by modern road. James’s link back to the 1822 couple is provisional.</td><td>A marriage record for James and Cecilia, or a later death record naming James’s parents. The Wishaw Relief entry records their first child’s birth.</td></tr>
-            <tr><th scope="row">Libberton, Quothquan and Edston, 1871–1891</th><td>Census and civil records trace Jane’s descendants through these places. Glasgow and the reported Maryland household concern a later generation of the other branch.</td><td>A source naming both families together, such as a census visit, witness, child’s baptism, employment record, letter or burial inscription.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <section id="robb-connection-leads" aria-labelledby="robb-leads-heading">
-        <h3 id="robb-leads-heading">New records to test the Robb connection</h3>
-        <table>
-          <thead><tr><th scope="col">Lead</th><th scope="col">What it could establish</th></tr></thead>
-          <tbody>
-            <tr><td><strong>5 March 1897 · Sighthill, Glasgow.</strong> The Sighthill index lists Cecelia Spittal (Robb), age 64, entry 4474. Her name, age and year agree with the published genealogy for James Robb’s wife. <a href="https://www.ronebergcairns.com/2013onwards/general2013_0218.pdf#page=79">Sighthill index, printed page 78</a>.</td><td>The full inscription, interment and lair records could identify her spouse, address and others buried with her. The index alone leaves open whether the date is a death or burial date and whether she is the same woman as Cecilia in the reported Maryland census. <a href="https://cityarchives.glasgowlife.org.uk/Record.aspx?id=D%2FCEM&amp;src=CalmView.catalog">Glasgow City Archives cemetery collection</a>.</td></tr>
-            <tr><td><strong>6 September 1850 · Lanarkshire.</strong> Charles’s 1873 birth registration records his parents’ marriage on this date at Wishaw. The Dowling member tree gives Glasgow, 1831, as James’s birthplace and 21 April 1893, Maryland, as his death date. <a href="https://gw.geneanet.org/tdowling?lang=en&amp;n=robb&amp;oc=2&amp;p=james">Geneanet member tree</a>.</td><td>The church marriage entry could identify residences or witnesses. The original Wishaw Relief register records the birth of their first child James on 3 October 1850. If the Maryland death date is accurate, Cumberland’s <em>Daily Times</em> survives for this period and may carry a death notice. <a href="https://speccol.msa.maryland.gov/pages/newspaper/number.aspx?id=941">Maryland State Archives newspaper catalogue</a>.</td></tr>
-            <tr><td><strong>1885–1892 · Forth, Carnwath.</strong> A sheriff-court index identifies Margaret Marchbank or Robb, widow of Andrew Robb, a miner, at Forth. <a href="https://www.scottishindexes.com/courtentry.aspx?courtid=38036027">Scottish Indexes court entry</a>.</td><td>Andrew’s original death entry names David Robb and Mary Reid as his parents, the same parents named in Jane’s marriage entry. <a href="#forth-robb-household">Original death entry</a>.</td></tr>
-          </tbody>
-        </table>
-        <p>Jane’s marriage record establishes her father’s identity and calls him a molecatcher. The link to the 1822 household still requires an independent record naming James’s parents, or a record that ties David Robb and Jean McDonald to a shared address or named relatives. The Sighthill lead helps identify James and Cecilia’s household before attempting that earlier link.</p>
-      </section>
+      <h3>Jane and Alexander Henderson’s family</h3>
+      <p>Jane and Alexander’s family appears in the Libberton census research. Their daughter Christina Henderson married George Brown on 1 June 1883 at Libberton, according to their daughters’ birth registrations. Mary Henderson Brown was born at Quothquan on 18 August 1883 and Agnes McGarth Brown at Edston, Peebles, on 18 December 1885. George died on 5 April 1886. The Henderson monument places Christina’s death in February 1891. On 5 April that year, the census lists both granddaughters with Jane at “Castle,” Libberton. The monument gives Jane’s death as 8 June 1891. Agnes later became the mother of Laurence Brown Douglas. <a href="https://www.ancestry.com/search/collections/1104/records/2455727">1871 census index</a> · <a href="/agnes-brown/documents/#d15">1891 census index</a> · <a href="/agnes-brown/documents/#d14">Henderson monument</a></p>
 
       <section id="forth-robb-household">
         <h3>Andrew Robb and Margaret Marchbank’s household in Forth</h3>
-        <p><strong>Andrew and Jane were siblings.</strong> Andrew’s original Forth death entry names his parents as <strong>David Robb, molecatcher</strong>, and <strong>Mary Robb, maiden surname Reid</strong>, both deceased. Jane’s 1855 marriage entry gives the same parents and her father’s occupation. That identifies the Forth household as Jane’s brother’s family. The identity of the David named with Jean McDonald in 1822 remains open.</p>
+        <p><strong>Andrew and Jane were siblings.</strong> Andrew’s original Forth death entry names his parents as <strong>David Robb, molecatcher</strong>, and <strong>Mary Robb, maiden surname Reid</strong>, both deceased. Jane’s 1855 marriage entry gives the same parents and her father’s occupation. That identifies the Forth household as Jane’s brother’s family. <a href="/david-and-mary-robb/#andrew">Enlarged view of his parents’ names</a>.</p>
         <figure style="margin:1rem 0"><a href="andrew-robb-death-1885.jpg"><img src="andrew-robb-death-1885.jpg" width="2750" height="1809" loading="lazy" style="max-width:100%;height:auto" alt="Forth statutory deaths page 7, with Andrew Robb’s entry 20 in the middle of the right-hand page"></a><figcaption>Andrew Robb’s death, Forth, 1885, page 7, entry 20, reference 632/2/20. © Crown copyright, National Records of Scotland. <a href="andrew-robb-death-1885.jpg">Open the full-size scan</a> · <a href="https://www.scotlandspeople.gov.uk/image-viewer/stat_deaths/stat_deaths-4632602_10741359">Scotland’s People viewer</a>.</figcaption></figure>
         <p>Andrew died at <strong>Forth on 22 September 1885, aged 43</strong>. The register describes him as a coal miner married to Margaret Marchbank and records pulmonary phthisis of two years’ duration. His widow Margaret was present and gave the information. His recorded age points to a birth around 1842, about nine years after Jane’s reported birth. Mary Reid was deceased by September 1885.</p>
         <ul>
           <li><strong>1867 · Dalserf.</strong> Scotland’s People lists the marriage of Andrew Robb and Margaret Marchbank, <strong>638/2/1</strong>. <a href="https://www.scotlandspeople.gov.uk/record-results/17035175426b1d3e6fc7e17">Marriage index search result</a>.</li>
           <li><strong>1881 · Forth, Carnwath.</strong> Census transcription <strong>632/11/14</strong> lists Andrew, 39, coal miner, and Margaret, 35, with George, Mary, Catherine, Margaret, Janet, Andrew and infant William. <a href="https://www.wikitree.com/wiki/Robb-4042">Transcription and census reference</a>.</li>
-          <li><strong>1882 · Carnwath.</strong> A birth index citation identifies David Robb, mother’s maiden surname Marchbanks, <strong>632/160</strong>. The compiled tree places him in this household. He was born decades after Jane’s father was recorded deceased. <a href="https://www.wikitree.com/wiki/Robb-4049">Birth index citation</a>.</li>
           <li><strong>1892 · Lanark Sheriff Court.</strong> The decree index names Margaret Marchbank or Robb of Forth as widow of Andrew Robb, miner. It records a case involving a girl born on 21 October 1885 and names Archibald Wilson, grocer and draper, as defender. The index leaves the ruling and the child’s identity to the original. <a href="https://www.scottishindexes.com/courtentry.aspx?courtid=38036027">SC38/7/36, page 93</a>.</li>
         </ul>
-        <p>A compiled tree assigns Andrew to James Robb and Mary Donald. Scotland’s People indexes an Andrew Robb, aged 52, who died in Muiravonside in 1881 with mother’s maiden surname Donald, reference 486/3. The original Forth entry identifies this Andrew’s parents as David Robb and Mary Reid.</p>
       </section>
 
-      <section id="lanark-robb-censuses">
-        <h3>Published Robb pedigree and the Lanark census pages</h3>
-        <p>The <a href="https://jhamedia.com/robb-dna-home/robb-pats/">Robb surname project’s published pedigree</a> traces the Scottish branch through David Robb (born about 1775) and Janet MacGregor, then their proposed son David (born 1801, died before 1851) and Jean MacDonald, then James Robb and Cecilia Spittal. It also lists Charles, born about 1840, and Daniel, born about 1846, in the older David’s generation of children. These are submitted pedigree claims. The census indexes below give specific pages to test them.</p>
+      <section id="robb-family-map" aria-labelledby="robb-map-heading">
+        <h3 id="robb-map-heading">Family map</h3>
+        <p>Select a place for the dates and records associated with Jane’s family. Each point marks a village, locality or parish. The precise addresses of the households are still being researched.</p>
+        <div class="robb-map" aria-label="Map of Lanark and surrounding settlements, north at top">
+          <span class="map-north" aria-hidden="true">↑ N</span>
+          <a class="map-pin" style="--x:39.07%;--y:25.21%" href="#place-forth">Forth</a>
+          <a class="map-pin" style="--x:46.40%;--y:55.11%" href="#place-carnwath">Carnwath</a>
+          <a class="map-pin" style="--x:28.73%;--y:67.31%" href="#place-lanark">Lanark</a>
+          <a class="map-pin" style="--x:48.56%;--y:69.45%" href="#place-libberton">Libberton</a>
+          <a class="map-pin" style="--x:49.19%;--y:83.33%" href="#place-quothquan">Quothquan</a>
+          <a class="map-pin" style="--x:88.24%;--y:78.08%" href="#place-edston">Edston</a>
+        </div>
+        <dl class="map-records">
+          <dt id="place-lanark"><strong>Lanark</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6736&amp;mlon=-3.7758#map=13/55.6736/-3.7758">Street map</a></dt><dd>5 June 1831 · Mary Reid was resident in Lanark parish and her banns with David Robb of Carnwath were recorded in Lanark. 22 June 1855 · Jean Robb’s marriage register gives Lanark as her present residence. No street address is recorded in these entries. <a href="#marriage-record-1855">Marriage record</a>.</dd>
+          <dt id="place-carnwath"><strong>Carnwath</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7003&amp;mlon=-3.6256#map=13/55.7003/-3.6256">Street map</a></dt><dd>5 June 1831 · The Lanark banns describe David Robb as living in Carnwath parish. 22 June 1855 · Jean’s marriage register gives Carnwath as her usual residence. She married at Forth and the entry was registered in Carnwath. The point represents the village as a parish reference.</dd>
+          <dt id="place-forth"><strong>Forth</strong> · <a href="https://www.openstreetmap.org/?mlat=55.7658&amp;mlon=-3.6879#map=13/55.7658/-3.6879">Street map</a></dt><dd>11 July 1833 · Reported birthplace of Jane Robb. The 1855 marriage entry gives the birth date and place. 22 June 1855 · Jean married at Forth, in Carnwath parish. 22 September 1885 · Her brother <a href="#forth-robb-household">Andrew Robb</a> died at Forth.</dd>
+          <dt id="place-libberton"><strong>Libberton</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6689&amp;mlon=-3.6072#map=13/55.6689/-3.6072">Street map</a></dt><dd>19 March 1860 · Reported birthplace of Christina Henderson. 1871 · The Henderson family appears in the Libberton census index. 1 June 1883 · Christina married George Brown in Libberton. 5 April 1891 · Jane appears with Mary and Agnes at “Castle,” whose exact site is unresolved. 31 March 1901 · Agnes and Mary appear with their uncle Andrew Henderson at Lime Tree Cottage, Libberton. The marker is a parish reference for the two addresses.</dd>
+          <dt id="place-quothquan"><strong>Quothquan</strong> · <a href="https://www.openstreetmap.org/?mlat=55.6385&amp;mlon=-3.6019#map=13/55.6385/-3.6019">Street map</a></dt><dd>18 August 1883 · Birth of Mary Henderson Brown. February 1891 · Christina’s death is associated with Quothquan in the research, with conflicting readings of the day. The pin marks the village near the historic church.</dd>
+          <dt id="place-edston"><strong>Edston</strong> · <a href="https://www.openstreetmap.org/?mlat=55.65&amp;mlon=-3.27#map=13/55.65/-3.27">Street map</a></dt><dd>18 December 1885 · Birth of Agnes McGarth Brown. 5 April 1886 · Death of George Brown. The pin is approximate and refers to the Edston locality west of Peebles.</dd>
+        </dl>
+        <p>Jane’s death is dated 8 June 1891 on the Henderson monument. The exact place of death remains unknown.</p>
+        <h4>Edinburgh</h4>
         <ul>
-          <li><strong>1841 · Lanark, 648/6/19.</strong> The index places David Robb (40), Jean (35), Ramsay (15), Helen (13), James (10), Ann (8), Mary (5), Jean (3) and infant Charles (0) on the same page. <a href="https://www.scotlandspeople.gov.uk/record-results/17775488576b1d3fdb35b85">Scotland’s People census index</a>.</li>
-          <li><strong>1851 · Lanark, 648/6/19–20.</strong> Jane (46), Ramsay (26), Helen (20), Anne (17) and Margaret (15) appear on page 19. Jane (13), Charles (11), Isabella (9) and Daniel (5) appear on page 20. Ramsay and the ages of Charles and Daniel make these adjacent pages strong candidates for the same family. The original pages show the household continuing across the page break, with Jane Robb as head at New Buildings, New Lanark. <a href="https://www.scotlandspeople.gov.uk/record-results/19615862976b1d3fd3672c5">Scotland’s People census index</a>.</li>
-          <li><strong>3 October 1850 · Wishaw Relief.</strong> The original register records this birth date for James and Cecilia’s first child, superseding the September date given in the submitted pedigree. Charles’s 1873 birth register independently reports his parents married on 6 September 1850 in Wishaw.</li>
-          <li><strong>1873 · Hutchesontown, Glasgow.</strong> The original birth entry names James Robb and Cecilia Spittal as Charles’s parents, and supplies the date and place of their marriage.</li>
+          <li><a href="https://www.openstreetmap.org/search?query=Edinburgh%2C%20Scotland">Edinburgh</a> · 1907 birth registration for Laurence Brown Douglas, son of Agnes Brown. <a href="/agnes-brown/documents/#d3">Birth register</a></li>
         </ul>
-        <h4>What the records establish for each person</h4>
-        <ul>
-          <li><strong>Jane Robb Henderson and Andrew Robb.</strong> Jane’s 1855 marriage and Andrew’s 1885 death independently name David Robb and Mary Reid as their parents.</li>
-          <li><strong>David and Jean in the 1841 Lanark census.</strong> David, 40, and Jean, 35, appear with James, 10, and other Robbs. The census does not state relationships or Jean’s maiden name.</li>
-          <li><strong>Jane Robb in the 1851 New Lanark census.</strong> Jane heads a household that continues onto the following page. Ramsay, Helen, the younger Jane, Charles, Isabella and Daniel are among the children identified by their relationships to her. A record giving her maiden name would help test the identification with Jean McDonald.</li>
-          <li><strong>James Robb and Cecilia Spittal.</strong> Their first child James was born in 1850. The original 1873 birth register names the couple as Charles’s parents and records that they married at Wishaw on 6 September 1850. These records identify the couple and their children. The elder James’s parents remain undocumented in the originals reviewed so far.</li>
-        </ul>
-        <p>The identity question is whether the David in the 1822 Lanark banns, the David in the 1831 Lanark banns, and the David in the 1841 census refer to one person or different people. A record naming the same relatives, spouse or household across entries would help resolve it.</p>
-        <figure style="margin:1.5rem 0"><a href="1841-lanark-david-robb-census.jpg"><img src="1841-lanark-david-robb-census.jpg" alt="1841 Lanark census, 648/6/19" loading="lazy" style="max-width:100%;height:auto"></a><figcaption><strong>1841 Lanark census, 648/6/19.</strong> High Street, Lanark. David Robb, 40, is recorded as a shoemaker. Jean, 35, James, 10, Ramsay, Helen, Ann, Mary, the younger Jean and infant Charles appear with him in the household. The 1841 schedule does not state relationships. © Crown copyright, National Records of Scotland. <a href="1841-lanark-david-robb-census.jpg">Open full-size scan</a> · <a href="https://www.scotlandspeople.gov.uk/image-viewer/census/census-619068_4313_648__6_">Original viewer</a>.</figcaption></figure>
-        <figure style="margin:1.5rem 0"><a href="1851-new-lanark-jane-robb-census.jpg"><img src="1851-new-lanark-jane-robb-census.jpg" alt="1851 New Lanark census, 648/6/19" loading="lazy" style="max-width:100%;height:auto"></a><figcaption><strong>1851 New Lanark census, 648/6/19.</strong> Jane Robb appears as head of the household at New Buildings, New Lanark. Ramsay and Helen are identified as daughters and cotton spinners. © Crown copyright, National Records of Scotland. <a href="1851-new-lanark-jane-robb-census.jpg">Open full-size scan</a> · <a href="https://www.scotlandspeople.gov.uk/image-viewer/census/census-3511623_4313_648__6_">Original viewer</a>.</figcaption></figure>
-        <figure style="margin:1.5rem 0"><a href="1851-new-lanark-daniel-robb-census.jpg"><img src="1851-new-lanark-daniel-robb-census.jpg" alt="1851 New Lanark census continuation, 648/6/20" loading="lazy" style="max-width:100%;height:auto"></a><figcaption><strong>1851 New Lanark census continuation, 648/6/20.</strong> The household continues with Jane, daughter, Charles, son, Isabella, daughter, and Daniel, son. This confirms that the adjacent census pages belong to the same household. © Crown copyright, National Records of Scotland. <a href="1851-new-lanark-daniel-robb-census.jpg">Open full-size scan</a> · <a href="https://www.scotlandspeople.gov.uk/image-viewer/census/census-3631300_4313_648__6_">Original viewer</a>.</figcaption></figure>
-        <figure style="margin:1.5rem 0"><a href="1850-wishaw-james-robb-register.jpg"><img src="1850-wishaw-james-robb-register.jpg" alt="Wishaw Relief register, CH3/1219/6, page 42" loading="lazy" style="max-width:100%;height:auto"></a><figcaption><strong>Wishaw Relief register, CH3/1219/6, page 42.</strong> James, the first child of James Robb and Cecilia Spittal, was born 3 October 1850. The entry gives Stewarton, Cambusnethan parish, as their residence. The father’s occupation appears amended to “boot closer.” The baptism date is blank. © Crown copyright, National Records of Scotland. <a href="1850-wishaw-james-robb-register.jpg">Open full-size scan</a> · <a href="https://www.scotlandspeople.gov.uk/image-viewer/ch3_baptisms/ch3_baptisms-135237">Original viewer</a>.</figcaption></figure>
-        <figure style="margin:1.5rem 0"><a href="1873-hutchesontown-charles-robb-birth.jpg"><img src="1873-hutchesontown-charles-robb-birth.jpg" alt="1873 Hutchesontown birth register, 644/10/1631, page 544" loading="lazy" style="max-width:100%;height:auto"></a><figcaption><strong>1873 Hutchesontown birth register, 644/10/1631, page 544.</strong> Charles Robb was born 18 July 1873 on South York Street, Glasgow. His mother and informant, Cecilia Robb, née Spittal, reported that she and James Robb married 6 September 1850 in Wishaw, Lanarkshire. James’s occupation is recorded as shoemaker (foreman). The name column reads Charles Robb, and the index includes Spittal. © Crown copyright, National Records of Scotland. <a href="1873-hutchesontown-charles-robb-birth.jpg">Open full-size scan</a> · <a href="https://www.scotlandspeople.gov.uk/image-viewer/stat_births/stat_births-9431364_1560718">Original viewer</a>.</figcaption></figure>
+        <p>Map sources · <a href="https://www.britishplacenames.uk/lanark-south-lanarkshire-ns884436">Lanark gazetteer location</a> · <a href="https://www.visionofbritain.org.uk/descriptions/127920">Historical Libberton and Quothquan geography</a> · <a href="https://www.geograph.org.uk/photo/2165948">Edston locality</a> · <a href="https://www.ancestry.com/search/collections/1101/records/2271691">1901 Lime Tree Cottage census index</a></p>
       </section>
-
-      <section id="wishaw-spittal-household">
-        <h3>1851 census · Cecelia Spittal and her son James in High Wishaw</h3>
-        <p>The 30 March 1851 census, Cambusnethan <strong>628/6/36</strong>, schedule 122, lists <strong>Janet Spittal</strong> as head at High Wishaw. Janet was a widow and grocer. <strong>Cecelia Spittal</strong> is entered as Janet’s daughter, <strong>Andrew Spittal</strong> as her son, and <strong>James Robb</strong>, born in Wishaw, as her grandson. Cecelia’s husband James is absent from this schedule. The 1850 Wishaw Relief register separately names James Robb and Cecilia Spittal as the infant’s parents.</p>
-        <figure style="margin:1rem 0"><a href="1851-high-wishaw-spittal-census.jpg"><img src="1851-high-wishaw-spittal-census.jpg" alt="1851 Cambusnethan census page 36. Janet and Cecelia Spittal and infant James Robb are in the first household." loading="lazy" style="max-width:100%;height:auto"></a><figcaption>1851 Cambusnethan census, 628/6/36. © Crown copyright, National Records of Scotland. <a href="1851-high-wishaw-spittal-census.jpg">Open the full-size scan</a> · <a href="https://www.scotlandspeople.gov.uk/image-viewer/census/census-3477392_4070_628__6_">Original viewer</a>.</figcaption></figure>
-        <p>The 1861 Lochwinnoch entry for Daniel Robb, 16, <a href="https://www.scotlandspeople.gov.uk/image-viewer/census/census-6521328_3669_570__9_">570/9/5</a>, is a separate household. He is recorded as the son of William and Agnes Robb and was born in Lochwinnoch. Searches for Daniel’s Scottish death and marriage returned no entry that could be tied to the New Lanark child. The death index’s Charles Robb with mother’s maiden surname McDonald was 28 when he died in 1912, too young for the Charles in the 1851 household.</p>
-        <p>The 1873 birth register reports James and Cecelia’s marriage as 6 September 1850 at Wishaw. The original banns or marriage entry remains unlocated. National Records of Scotland catalogues the <a href="https://catalogue.nrscotland.gov.uk/nrsonlinecatalogue/browseDetails.aspx?reference=CH3%2F1219&amp;st=">Wishaw Relief collection as CH3/1219</a>. The marriage place in the birth register leaves the officiating church unspecified.</p>
-      </section>
-
-      <h3>What would resolve the case</h3>
-      <ol>
-        <li><strong>Establish James’s parents.</strong> Obtain James and Cecilia’s marriage record and James’s death or probate record. Check baptisms around the reported 1831 birth year in Lanark, Carnwath and nearby congregations. Search Robb and Rob, Cecilia and Cecelia, and McDonald, MacDonald and M‘Donald. If James is established as Jean’s child, his precise birth date matters, particularly in relation to the June 1831 banns.</li>
-        <li><strong>Follow both men named David independently.</strong> Compare all banns entries and search the Lanark and Carnwath kirk-session minutes, burial records and surviving estate or parish accounts. Look for named relatives, residences, witnesses and changes of household. Test whether two contemporaneous records place the men in different households. <a href="https://www.scotlandspeople.gov.uk/help-and-support/guides/kirk-session-records">Scotland’s People kirk-session guide</a></li>
-        <li><strong>Trace Jean McDonald after 1822.</strong> A burial before June 1831 would make remarriage possible, provided the burial identifies the right Jean. A later record naming her and David as a continuing household would materially change the analysis. An absent burial entry has limited weight given gaps in surviving records.</li>
-        <li><strong>Resolve the two Charles records.</strong> Compare the complete 1873 Scottish registration with the original 1880 U.S. schedule. Compare parent names, siblings, ages, birthplaces, and occupations before using immigration, naturalization and later censuses to bridge the Atlantic.</li>
-      </ol>
-      <p>If both the common father and James’s descent are established, Jane and James would be paternal half-siblings. Until then, the register entries document two couples, with one or two men named David Robb.</p>
     </article>
 
-    <p><a href="/agnes-brown/">Agnes Brown</a> · <a href="/the-names-he-carried/">The Names He Carried</a></p>
+    <footer><a href="/agnes-brown/">Agnes Brown</a> · <a href="/david-and-mary-robb/">David Robb and Mary Robb</a> · <a href="/the-names-he-carried/">The Names He Carried</a></footer>
   </main>
 </body>
 </html>

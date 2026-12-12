@@ -145,6 +145,8 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 <style id="layout-repair">
 /* Stacked action groups: no sideways offset on the second button */
 .acts:has(>.btn.cs)>.btn+.btn{margin-left:0}
+.acts.family-links .btn + .btn{margin:0}
+@media(max-width:600px){.family-links .btn{width:100%;justify-content:center;text-align:center}}
 /* Feature titles read as headings, matching the other cards */
 #blizzard1978 h2 a,#ai-archaeology h2 a,#species-split h2 a{text-decoration:none}
 #blizzard1978 h2 a:hover,#ai-archaeology h2 a:hover,#species-split h2 a:hover{text-decoration:underline}
@@ -190,7 +192,11 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 </article>
 </section>
 
-<p class="acts"><a class="btn" href="/agnes-brown/">Agnes Brown</a> <a class="btn" href="/jane-robb-henderson/">Jane Robb Henderson</a></p>
+<p class="acts family-links">
+  <a class="btn" href="/agnes-brown/">Agnes Brown</a>
+  <a class="btn" href="/jane-robb-henderson/">Jane Robb Henderson</a>
+  <a class="btn" href="/david-and-mary-robb/">David Robb and Mary Robb</a>
+</p>
 
 <section id="species-split" aria-labelledby="hss"><article class="box feat" style="grid-template-columns:1fr"><div><div class="kick">Theory · Longitudinal study, 2027–2127</div><h2 id="hss"><a href="/theory/species-split-2127/">The AI Divide</a></h2><p class="byline" style="font:600 1rem/1.4 var(--lb,inherit);letter-spacing:.04em;margin:.1em 0 .5em;color:#F3E9D2">A project by Doug Garceau</p><p><em>A Century Study of Adoption and Refusal, 2027–2127.</em> Do people who adopt AI and people who don’t drift apart, a split in the species by 2127? A living, source-linked database of AI adoption and refusal, 172 inventions, 77 social movements, legal cases and forecasts, with the evidence behind every entry.</p><div class="compact-actions"><a class="btn pri" href="/theory/species-split-2127/">Open the study →</a><a class="btn sec" href="/theory/species-split-2127/timeline/">Century Timeline →</a></div></div></article></section>
 
