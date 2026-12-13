@@ -178,7 +178,10 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 .project-grid{gap:22px}
 .project-grid>section{padding:0;scroll-margin-top:16px}
 .project-grid>#more{grid-column:1/-1;padding-top:26px}
-@media(max-width:680px){#enclave.top{padding-top:8px}}
+#enclave .shot img{display:block;height:auto;aspect-ratio:1440/1000}
+#enclave .acts{flex-direction:row;align-items:center;gap:10px}
+#enclave .acts .btn{margin:0;font-size:15px;padding:12px 16px}
+@media(max-width:680px){#enclave.top{padding-top:8px}#enclave .feat{padding:16px;gap:16px}#enclave .caps li{font-size:16px}}
 /* Government rows on phones: thumbnail above the text instead of squeezing it */
 @media(max-width:600px){.row.gs{grid-template-columns:1fr;gap:10px}.gs .acts{grid-column:auto}}
 
@@ -212,7 +215,7 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 <h2 id="he">Enclave</h2>
 <p>Search pediatric cancer research by diagnosis, drug, author or trial number. Each record links to its original source.</p>
 <ul class="caps"><li>Neuro-oncology and other childhood cancers</li><li>Clinical trials, publications and research centers</li><li>Saved briefings, citations and topic feeds</li></ul>
-<div class="acts"><a class="btn pri" href="/enclave/">Open Enclave →</a><a class="btn cs" href="/enclave/?topic=brain&amp;view=trials">Neuro-oncology trials →</a></div>
+<div class="acts"><a class="btn pri" href="/enclave/">Open Enclave →</a><a class="btn sec" href="/enclave/?topic=brain&amp;view=trials">Neuro-oncology trials →</a></div>
 </div>
 <a class="shot" href="/enclave/" aria-label="Open Enclave"><img width="1440" height="1000" src="/showcase/img/enclave-pediatric-20261212.png" alt="Enclave pediatric oncology feed with cancer categories and the worldwide facility directory" loading="eager" fetchpriority="high"></a>
 </article>
