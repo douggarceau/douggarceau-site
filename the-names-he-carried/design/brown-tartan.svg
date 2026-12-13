@@ -1,0 +1,20 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" width="288" height="288">
+  <title>Brown family tartan</title>
+  <desc>Brown, Scottish Register of Tartans 391, STA 432. One repeat, with both axes centred on the dark blue pivot.</desc>
+  <!-- DB/24 R4 DB8 R4 DB8 K72 R32 G/8. Half of each pivot on each pass.
+       https://tartan.docs.bytestone.uk/variants/s8/db6r1db2r1db2k18r8g2~x4/ -->
+  <defs>
+    <g id="warp" shape-rendering="crispEdges">
+      <rect width="288" height="288" fill="#082077"/>
+      <path fill="#000" d="M36 0h72v288H36zM180 0h72v288h-72z"/>
+      <path fill="#D60020" d="M12 0h4v288h-4zM24 0h4v288h-4zM108 0h32v288h-32zM148 0h32v288h-32zM260 0h4v288h-4zM272 0h4v288h-4z"/>
+      <rect x="140" width="8" height="288" fill="#008B2A"/>
+    </g>
+    <pattern id="twill" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="white" d="M0 0h2L0 2zM4 0v2L2 4H0z"/>
+    </pattern>
+    <mask id="weft"><rect width="288" height="288" fill="url(#twill)"/></mask>
+  </defs>
+  <use xlink:href="#warp"/>
+  <g mask="url(#weft)"><use xlink:href="#warp" transform="rotate(90 144 144)"/></g>
+</svg>

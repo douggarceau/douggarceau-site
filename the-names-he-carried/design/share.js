@@ -1,6 +1,6 @@
 (() => {
   const book = '/the-names-he-carried/';
-  const image = book + 'design/shieldhill-book-card.jpg';
+  const image = book + 'design/shieldhill-book-card.jpg?v=brown-1';
   const panel = document.createElement('dialog');
   panel.className = 'book-share-panel';
   panel.setAttribute('aria-labelledby', 'book-share-title');

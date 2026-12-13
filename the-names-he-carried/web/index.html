@@ -6,18 +6,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Names He Carried">
 <meta property="og:url" content="https://douggarceau.com/the-names-he-carried/web/">
-<meta property="og:image" content="https://douggarceau.com/the-names-he-carried/design/shieldhill-book-card.jpg">
-<meta property="og:image:secure_url" content="https://douggarceau.com/the-names-he-carried/design/shieldhill-book-card.jpg">
+<meta property="og:image" content="https://douggarceau.com/the-names-he-carried/design/shieldhill-book-card.jpg?v=brown-1">
+<meta property="og:image:secure_url" content="https://douggarceau.com/the-names-he-carried/design/shieldhill-book-card.jpg?v=brown-1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Names He Carried in green and heather lettering, with Douglas tartan, Shieldhill House, and Laurence’s portrait on the book cover.">
+<meta property="og:image:alt" content="The Names He Carried in white and cream on navy, with Brown family tartan, Shieldhill House, and Laurence’s portrait on the book cover.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Web of Names">
 <meta name="twitter:description" content="An interactive map of every person in The Names He Carried and how they were connected: family, the households that raised Laurence, the Shieldhill estate, and the two Dunlop candidates.">
-<meta name="twitter:image" content="https://douggarceau.com/the-names-he-carried/design/shieldhill-book-card.jpg">
-<meta name="twitter:image:alt" content="The Names He Carried in green and heather lettering, with Douglas tartan, Shieldhill House, and Laurence’s portrait on the book cover.">
-<link rel="apple-touch-icon" sizes="180x180" href="https://douggarceau.com/the-names-he-carried/design/douglas-book-icon.png">
+<meta name="twitter:image" content="https://douggarceau.com/the-names-he-carried/design/shieldhill-book-card.jpg?v=brown-1">
+<meta name="twitter:image:alt" content="The Names He Carried in white and cream on navy, with Brown family tartan, Shieldhill House, and Laurence’s portrait on the book cover.">
+<link rel="apple-touch-icon" sizes="180x180" href="https://douggarceau.com/the-names-he-carried/design/douglas-book-icon.png?v=brown-1">
 <link rel="canonical" href="https://douggarceau.com/the-names-he-carried/web/">
 
 <meta name="description" content="An interactive map of every person in The Names He Carried and how they were connected: family, the households that raised Laurence, the Shieldhill estate, and the two Dunlop candidates.">
@@ -27,7 +27,7 @@
 :root{color-scheme:dark;--ink:#F4F6F9;--soft:#D2D6DB;--cream:#F3E9D2;--p1:#13294A;--p2:#0F1F36;--line:rgba(212,236,245,.22);--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{background:radial-gradient(120% 70% at 50% 0,#12305C 0,#0A1428 60%) fixed,#0A1428;color:var(--ink);font:15px/1.5 var(--tx);overflow:hidden}
-.band{height:18px;background:#0A1428;border-bottom:3px solid #B5123A}
+.band{height:18px;background:#0A1428 url("../design/brown-tartan.svg") center 32%/112px;border-bottom:1px solid #6688AE}
 header{position:absolute;top:18px;left:0;right:0;padding:14px 20px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:3}
 header>*{pointer-events:auto}
 h1{font:900 30px/1.1 var(--hd);margin:0 0 4px;color:var(--ink)}.sub{color:var(--soft);font-size:14px;max-width:520px;margin:0}
@@ -57,7 +57,7 @@ header{top:58px}#panel{top:150px}.legend{top:190px}
 #tnhc-backnav a{background:#13294A!important;border-color:rgba(212,236,245,.35)!important;font-family:"Libre Franklin",system-ui,sans-serif!important}
 #tnhc-search form{border-color:#13294A!important}#tnhc-search button{background:#13294A!important;color:#fff!important}
 @media(max-width:700px){header{top:52px}.ctrl{width:auto;right:8px}}
-</style><link rel="stylesheet" href="/the-names-he-carried/design/share.css"><script defer src="/the-names-he-carried/design/share.js"></script></head><body>
+</style><link rel="stylesheet" href="/the-names-he-carried/design/nautical-share.css?v=navy-brown-1"><script defer src="/the-names-he-carried/design/share.js?v=navy-brown-1"></script></head><body>
 <div class="band cloth-band" aria-hidden="true"></div>
 <header><div><h1>The Web of Names</h1><p class="sub">Every person in the story and how they were joined: blood, marriage, the households that raised Laurence, the Shieldhill estate, and the two Dunlop candidates. Drag, zoom, click anyone. Slide through the years to see who was alive.</p></div>
 <nav><button type="button" class="book-share-trigger" data-book-share aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/></svg>Share</button> <a href="../">The book</a><a href="../cold-case-file/how-do-we-know.html">Sources</a><a href="../families/">Are you family?</a></nav></header>
@@ -112,5 +112,5 @@ fetch('../people.json').then(r=>r.json()).then(d=>{
  addEventListener('resize',()=>{sim.force('center',d3.forceCenter(W()/2,H()/2));sim.alpha(.3).restart()});
  paint();if(innerWidth>700)setTimeout(()=>show('laurence-brown-douglas'),1200);
 });
-</script><script src="../backnav.js" defer></script><script src="/nav.js" defer></script>
+</script><script src="../backnav.js?v=navy-brown-1" defer></script><script src="/nav.js" defer></script>
 </body></html>

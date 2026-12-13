@@ -1,0 +1,239 @@
+/* Laurence Brown Douglas. Screen palette and type roles follow the main site and the Agnes Brown research pages. */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap");
+
+:root {
+  --bg:#0A1428; --p1:#13294A; --p2:#0F1F36; --navy:#0F4C9A;
+  --ink:#F4F6F9; --soft:#D2D6DB; --cream:#F3E9D2;
+  --rule:rgba(212,236,245,.22); --edge:#6688AE; --sky:#A6D3FF;
+  --hd:"Playfair Display",Georgia,serif;
+  --tx:"PT Serif",Georgia,serif;
+  --lb:"Libre Franklin",system-ui,sans-serif;
+  --weave:url("brown-tartan.svg");
+  --dim:var(--soft); --muted:var(--soft); --mute:var(--soft);
+  --paper:var(--bg); --text:var(--ink); --line:var(--rule);
+  --panel:var(--p2); --alt:var(--p2); --surface:var(--p1);
+  --white:var(--p2); --accent:var(--cream); --brass:var(--cream);
+  --gold:var(--cream); --red:#FF93A9;
+}
+@media screen {
+  html:root {color-scheme:dark; background:var(--bg)}
+  body.scotland {
+    margin:0; color:var(--ink); font-family:var(--tx); -webkit-font-smoothing:antialiased;
+    background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,var(--bg);
+  }
+  .scotland :is(h1,h2,h3) {font-family:var(--hd);font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+  .scotland h1,.scotland h2.big,.scotland .opener h2 {font-weight:900}
+  .scotland :is(.lab,.tag,.k,.eyebrow,.ed,nav,th,button,select,summary,input,.meta,.source-scope,source-counts a) {font-family:var(--lb)}
+  .scotland :is(.lab,.tag,.k,.eyebrow,.ed,.part .lab,.mast,.numw,source-counts b) {color:var(--cream)}
+  .scotland :is(.src,.meta,.note,.note2,.small,.cap,.mute,.muted,figcaption,.sub,.source-scope) {color:var(--soft)}
+  .scotland a {color:var(--cream);text-underline-offset:.17em;text-decoration-color:var(--edge)}
+  .scotland a:hover {color:#fff;text-decoration-color:currentColor}
+  .scotland :focus-visible {outline:3px solid var(--cream);outline-offset:3px}
+  .scotland :is(input,select,textarea) {background:var(--p2);color:var(--ink);border-color:var(--edge)}
+  .scotland input::placeholder {color:var(--soft);opacity:1}
+  .scotland :is(pre,pre.entry-tr,.cite,.notice,.box,.sbs,.family-read,.standard,.card,.scope,.explanation) {
+    background:var(--p2);border-color:var(--rule);color:var(--ink)
+  }
+  .scotland :is(pre,td,dd,.src,.meta,.note,.entry,.source-url) {overflow-wrap:anywhere}
+  .scotland :is(thead,th) {background:var(--p1);color:var(--ink)}
+  .scotland :is(th,td) {border-color:var(--rule)}
+  .scotland tbody tr:nth-child(even) {background:var(--p2)}
+  .scotland tbody tr:nth-child(odd) {background:var(--bg)}
+  .scotland main :is(.ch,.ch a) {color:var(--red)}
+  .scotland .ok {color:var(--sky)}
+  .scotland .rt a.on {background:var(--navy);color:white}
+  .scotland .rt a:hover {background:var(--p1)}
+  .scotland :is(.nv,.nv a,.nv button) {font-family:var(--lb)}
+  .scotland .nv {background:var(--p2);border-top:1px solid var(--edge)}
+  .scotland .nv :is(a,button),.archive-room main :is(button,.button,.actions a,.family-print,.family-jumps a) {
+    color:white;background:var(--navy);border:1px solid var(--edge)
+  }
+  .scotland .nv :is(a,button):hover,.archive-room main :is(button,.button,.actions a,.family-print,.family-jumps a):hover {
+    background:var(--p1);border-color:var(--cream);color:var(--cream)
+  }
+  .cloth-band {
+    display:flex; align-items:center; gap:10px; min-height:56px; padding:9px clamp(16px,4vw,64px);
+    box-sizing:border-box; background:var(--bg) var(--weave) center / 144px 144px;
+    border-block:1px solid var(--edge); box-shadow:inset 0 3px #0A14286b,inset 0 -3px #0A14286b;
+  }
+  .cloth-signature {
+    display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;min-height:34px;
+    padding:5px 12px 5px 8px;border:1px solid var(--edge);border-radius:4px;
+    background:var(--bg);color:var(--ink);font:800 12px/1.25 var(--lb);letter-spacing:.13em;text-transform:uppercase
+  }
+  .saltire {
+    display:inline-block;flex:none;width:30px;height:18px;
+    background:linear-gradient(31deg,transparent 44%,white 45% 55%,transparent 56%),
+               linear-gradient(-31deg,transparent 44%,white 45% 55%,transparent 56%),#1769ab
+  }
+  @media(max-width:480px) {
+    .cloth-band {padding:8px 10px;min-height:50px;gap:6px}
+    .cloth-signature {font-size:10px;letter-spacing:.07em;gap:6px;padding-right:8px}
+    .saltire {width:24px;height:15px}
+  }
+
+  /* Reader navigation, chapter lists and family index */
+  .book-room .top {background:var(--p2);border-color:var(--rule)}
+  .book-room .top .wrap {padding-block:9px}
+  .book-room .brand {color:var(--ink);font:900 21px/1.2 var(--hd)}
+  .book-room .quick :is(a,button),.book-room .top select {background:var(--p1);border-color:var(--edge);color:var(--ink)}
+  .book-room .tabmenu {background:var(--p2);border-color:var(--edge);box-shadow:0 12px 28px #0005}
+  .book-room .tabmenu .tab {color:var(--ink);white-space:normal;line-height:1.35}
+  .book-room .tabmenu .mhead {color:var(--sky)}
+  .book-room .tabmenu .tab:is(:hover,[aria-current=true]) {background:var(--navy);color:white}
+  .book-room .side {background:linear-gradient(var(--p1),var(--p2));border-color:var(--rule);scrollbar-color:var(--edge) var(--p2)}
+  .book-room #side :is(h4,.rel) {color:var(--cream)}
+  .book-room #side a {color:var(--ink);border-color:var(--rule)}
+  .book-room #side a.dl {border-left-color:var(--edge)}
+  .book-room #side :is(.role,.dt,.br) {color:var(--soft)}
+  .book-room #side a:is(:hover,[aria-current=true]) {background:var(--navy);border-left-color:var(--cream)}
+  .book-room .toc-row,.book-room .row {color:var(--ink)}
+  .book-room .toc-row :is(.t,.n),.book-room .row b,.book-room .homemore summary {font-family:var(--hd)}
+  .book-room .toc-row:hover .t,.book-room .toc-row .n,.book-room .recrow .y {color:var(--cream)}
+  .book-room :is(.part,.rows,.headline,.tl,.fam,.recrow,.apx h3,.sec h3,.pager,.chap blockquote) {border-color:var(--rule)}
+  .book-room .opener {
+    padding:clamp(24px,4vw,48px) 16px;background:linear-gradient(var(--p1),var(--p2));
+    border:1px solid var(--rule);border-left:4px solid var(--navy)
+  }
+  .book-room .opener .num {-webkit-text-stroke-color:var(--sky)}
+  .book-room .opener::after,.archive-room main > h1::after {
+    content:"";display:block;width:112px;height:10px;margin:22px auto 0;background:var(--weave) center / 112px
+  }
+  .archive-room main > h1::after {margin:.4em 0}
+  .book-room .chap .opening-line::first-letter {color:var(--cream)}
+  .book-room .chap .body,.book-room .about p,.book-room .profile-research p {font-family:var(--tx)}
+  .book-room :is(.sbox,.proof,.extlinks,.aplayer,.evidence-note,.profile-research,.wx,.alist li.on) {
+    background:var(--p2);color:var(--ink);border-color:var(--edge)
+  }
+  .book-room .evidence-note {margin:2em 0;padding:1em 1.25em;border-left:3px solid var(--sky)}
+  .book-room .evidence-note h3 {margin:0 0 .4em;font-size:1.1em}
+  .book-room .evidence-note a {font-size:.9em}
+  .book-room :is(.alist .abtn,.abtn,.scanbtn,.pager .pg.nx) {background:var(--navy);color:white;border-color:var(--edge)}
+  .book-room :is(.abtn,.scanbtn,.pager .pg):hover {background:var(--p1);color:var(--cream);border-color:var(--cream)}
+  .book-room .abtn[disabled] {background:var(--p1);color:var(--soft)}
+  .book-room .foot {background:var(--p2);border-top:1px solid var(--rule);color:var(--soft)}
+  .book-room .stops::before {border-color:var(--edge)}
+  .book-room .stop i {background:var(--cream);box-shadow:0 0 0 4px var(--bg)}
+
+  /* Shieldhill and the original book jacket */
+  .book-room .hero.estate-cover {
+    display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);align-items:center;gap:18px 28px;
+    padding:clamp(40px,4vw,72px) clamp(24px,4vw,56px) 18px;background:var(--bg);border-bottom:1px solid var(--edge)
+  }
+  .book-room .estate-cover::before {
+    background:linear-gradient(90deg,#0A1428 0%,#0A1428f5 22%,#0A1428ca 50%,#0A14283d 80%),
+               linear-gradient(0deg,#0A1428aa,transparent 33%),
+               url("../img/shieldhill-castle.jpg") center 48% / cover no-repeat
+  }
+  .estate-copy {max-width:590px}
+  .book-room .hero .estate-title {
+    font:900 clamp(48px,5.25vw,82px)/1.05 var(--hd);letter-spacing:-.015em;
+    text-transform:none;text-wrap:initial;color:var(--ink);text-shadow:0 2px 10px #0A142866
+  }
+  .estate-title span,.estate-title em {display:block}
+  .estate-title em {font-weight:700;color:var(--cream)}
+  .estate-subtitle {margin:20px 0 5px;color:var(--ink);font:700 clamp(19px,1.8vw,27px)/1.3 var(--tx)}
+  .book-room .byline {color:var(--soft);font:600 15px/1.4 var(--lb)}
+  .book-room .hook {font:italic 400 clamp(19px,1.8vw,23px)/1.45 var(--tx);color:var(--ink);text-shadow:0 1px 4px var(--bg)}
+  .book-room .estate-actions .go {display:inline-flex;align-items:center;min-height:46px;padding:11px 20px;box-sizing:border-box;background:var(--navy);border:1px solid var(--sky);border-radius:5px;color:white;font:800 16px/1.3 var(--lb)}
+  .book-room .estate-actions .go:hover {background:var(--p1);border-color:var(--cream);color:var(--cream)}
+  .book-room .launch {background:var(--p2);border:1px solid var(--edge);color:var(--cream);font:800 12px/1.45 var(--lb);letter-spacing:.1em}
+  .estate-jacket {justify-self:end;align-self:center;width:100%;max-width:300px;margin:0;text-align:right}
+  .estate-jacket img {display:block;width:100%;height:auto;border:1px solid #F3E9D287;box-shadow:0 12px 28px #0008}
+  .estate-jacket figcaption,.book-room .estate-caption {display:inline-block;margin:8px 0 0;background:#0A1428ef;color:var(--soft);font:600 12px/1.4 var(--lb);padding:4px 7px}
+  .book-room .estate-caption {grid-column:1/-1;justify-self:end;margin-top:0}
+  .book-room .research-counts {display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,20%);text-align:left;background:var(--p2);border:1px solid var(--rule)}
+  .research-ledger {align-self:center;padding:22px clamp(16px,3vw,42px)}
+  .research-ledger h2 {margin:0 0 10px;font:900 clamp(26px,3vw,37px)/1.14 var(--hd)}
+  .book-room .research-counts source-counts {justify-content:flex-start}
+  .book-room .research-counts .source-scope {margin:5px 0 0}
+  .thistle-plate {display:grid;position:relative;overflow:hidden;min-height:118px;border-left:1px solid var(--rule)}
+  .thistle-plate img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 10%}
+  .thistle-plate span {align-self:end;z-index:1;justify-self:end;background:var(--p2);color:var(--ink);font:600 12px/1.4 var(--lb);padding:3px 6px}
+  .book-room .tartan-strip {height:12px;background:var(--weave) center / 112px}
+  @media(max-width:760px) {
+    .book-room .hero.estate-cover {display:flex;align-items:flex-start;flex-direction:column;gap:16px;padding:32px 20px 16px}
+    .book-room .estate-cover::before {background:linear-gradient(165deg,#0A1428 5%,#0A1428ed 42%,#0A1428ac 67%,#0A142840),url("../img/shieldhill-castle.jpg") center 44% / cover no-repeat}
+    .estate-copy {max-width:none;width:100%}
+    .book-room .hero .estate-title {font-size:clamp(40px,11.7vw,60px)}
+    .estate-jacket {width:126px;align-self:start;text-align:left}
+    .book-room .estate-caption {text-align:left}
+    .book-room .estate-actions {gap:8px}
+    .book-room .estate-actions .go {padding:9px 13px;font-size:15px}
+    .research-ledger {padding:14px}
+  }
+
+  /* Document transcriptions, finding aid, research and evidence pages */
+  .archive-room:not(.vault-room) > main,.catalog-room .w,.papers-room main,.vault-room .shell {
+    background:var(--bg);color:var(--ink);border-inline:1px solid var(--rule)
+  }
+  .archive-room :is(.tl a:hover,.pager a:hover) {background:var(--p1);color:white}
+  .archive-room :is(.tl .n,.tl .d,.entry,.badge,.s,.count,.metadata,.source-id,.source-url,.refline,.date) {color:var(--soft)}
+  .archive-room main :is(.lab,.tag,.eyebrow,.k) {color:var(--cream)}
+  .archive-room :is(.photo-card,.photo-link,.box,.standard,.family-read,.notice,.sbs) {background:var(--p2);border-color:var(--rule)}
+  .archive-room main figure:not(.entry-crop) {background:var(--p2);border-color:var(--rule)}
+  .archive-room .photo-card h2 {color:var(--ink)}
+  .archive-room :is(.button.secondary,.source a,.contents a) {color:var(--cream)}
+  .archive-room .button.secondary:hover {background:var(--navy)}
+  .archive-room footer {color:var(--soft);border-color:var(--rule)}
+  .vault-room .rule {height:8px;background:var(--weave) center / 112px}
+  .vault-room .vault-scene {background:radial-gradient(circle at 50% 50%,#254b77,var(--p2) 50%,var(--bg));border-color:var(--edge)}
+  .vault-room .shell :is(.tally div,.tile,.standard) {background:linear-gradient(var(--p1),var(--p2));border-color:var(--edge);color:var(--ink)}
+  .vault-room .shell :is(.tile p,.standard p,.intro p,.tally-note,.tally span,header p,.actions p,.foot) {color:var(--soft)}
+  .vault-room .shell :is(.num,.go,.tally b,.top a,.foot a) {color:var(--cream)}
+  .vault-room .shell .action {background:var(--navy);color:white;border:1px solid var(--edge)}
+  .vault-room .shell :is(.action,.tile):hover {border-color:var(--cream);background:var(--p1)}
+  .vault-room .tile .plaque {color:var(--bg)}
+  .vault-room #about-investigation::before {background:var(--p2);color:var(--cream)}
+  .vault-room #about-investigation p:last-child {color:var(--cream)}
+  .catalog-room .w,.papers-room main {overflow-wrap:anywhere}
+  .catalog-room header {border-color:var(--rule)}
+  .catalog-room .an a {color:var(--cream)}
+  .catalog-room pre,.archive-room pre {white-space:pre-wrap}
+  .catalog-room .ch,.research-room .ch {color:var(--red)}
+  .papers-room .contents a {color:var(--ink)}
+  .papers-room :is(.scope,.explanation) {border-left-color:var(--edge)}
+  @media(max-width:600px) {
+    .archive-room table {overflow-wrap:anywhere}
+    .scotland .nv {gap:6px}
+    .scotland .nv :is(a,button) {padding-inline:6px;font-size:15px}
+  }
+}
+@media print {
+  :root {color-scheme:light;--ink:#111;--bg:white;--p1:white;--p2:white;--cream:#111;--soft:#333;--rule:#bbb;--red:#87213b;--navy:#222;--edge:#777;--sky:#111}
+  .cloth-band,.thistle-plate,.nv,.side,.top .section-bar,.top .jump,.estate-actions,.tartan-strip {display:none!important}
+  body.scotland,body.scotland main,.scotland .hero,.scotland .top {background:white!important;color:#111!important}
+  .scotland .hero::before,.scotland .opener::after {display:none}
+  .scotland .estate-jacket img {max-width:140px;height:auto}
+  .scotland :is(h1,h2,h3,h4,a,p,li,summary,figcaption,small,pre,.lab) {color:#111!important;text-shadow:none!important}
+}
+@media screen {
+  .book-room .side a,.book-room .tabmenu .tab,.book-room .toc-row .t,.book-room .toc-row .e {overflow-wrap:anywhere}
+  .book-room .top select.jump {max-width:min(100%,22rem)}
+  .book-room .toc-row {box-sizing:border-box}
+  .book-room .top .tab.cta {box-sizing:border-box}
+  .book-room .tabgrp[open] .cta {border-color:var(--sky)}
+  .book-room .hero .estate-title {overflow-wrap:normal}
+  .book-room .profile-research h3 a,.book-room .chap .body a:not(.scanbtn,.abtn),.book-room .lnk {color:var(--cream)}
+  .book-room .chap .body :is(p,li),.book-room .pg-person .body,.catalog-room .w {overflow-wrap:anywhere}
+  .book-room .foot p:first-child {color:var(--ink)}
+  .book-room .tabmenu {max-height:calc(100dvh - 185px);overflow-y:auto}
+  .book-room .tabgrp:first-child .tabmenu {left:0;right:auto}
+  .scotland .book-share-panel .share-choices a {color:var(--ink)}
+  .scotland .book-share-panel .share-link {font-size:16px}
+  .catalog-room :is(.ch,.ch a),.research-room :is(.ch,.ch a) {color:var(--red)}
+  .archive-room main .image-link {background:var(--p2)}
+  .archive-room .nv ~ #tnhc-backnav {display:none}
+  @media(max-width:760px) {
+    .book-room .top {position:static}
+    .book-room .top .brand {flex-basis:100%;font-size:19px}
+    .book-room .top .jump {width:100%;font-size:16px}
+    .book-room .section-bar :is(.tabs,.tabgrp) {margin-inline:0;width:100%}
+    .book-room .section-bar .tabs .cta {padding:12px 14px;margin:3px 0;width:100%}
+    .book-room .tabmenu {max-height:none}
+    .book-room .toc-row {grid-template-columns:3.1em minmax(0,1fr)}
+    .book-room .toc-row .e {grid-column:2;text-align:left}
+    .book-room .hero .estate-title {font-size:clamp(36px,11vw,60px)}
+  }
+  @media(min-width:761px) and (max-height:670px) {.book-room .top {position:static}}
+}

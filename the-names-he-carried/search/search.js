@@ -9,16 +9,17 @@
  function load(){if(IDX)return Promise.resolve(IDX);if(loading)return loading;
   loading=fetch(base+'search/search-index.json').then(function(r){return r.json()}).then(function(d){
    d.forEach(function(e){e.lt=e.t.toLowerCase();e.lx=e.x.toLowerCase()});IDX=d;return d});return loading}
- var css='#tnhc-search{position:fixed;right:14px;bottom:14px;z-index:10000;font:500 18px/1.3 Inter,system-ui,-apple-system,sans-serif}'+
- '#tnhc-search form{display:flex;align-items:center;gap:0;background:#fff;border:3px solid #1f4a35;border-radius:999px;box-shadow:0 4px 16px #0006;overflow:hidden}'+
- '#tnhc-search input{border:0;outline:0;font:500 20px/1.2 Inter,system-ui,sans-serif;padding:12px 6px 12px 18px;width:230px;color:#111;background:#fff}'+
- '#tnhc-search button.go{border:0;background:#1f4a35;color:#fff;font:700 18px/1 Inter,system-ui,sans-serif;padding:15px 18px;cursor:pointer}'+
- '#tnhc-res{position:fixed;right:14px;bottom:84px;width:min(640px,calc(100vw - 28px));max-height:min(70vh,640px);overflow:auto;background:#fff;color:#111;border:3px solid #1f4a35;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:10001;padding:6px 0}'+
- '#tnhc-res[hidden]{display:none}#tnhc-res .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 10px;border-bottom:1px solid #ddd;font:700 17px Inter,system-ui,sans-serif;color:#1f4a35}'+
- '#tnhc-res .x{border:0;background:#eee;border-radius:8px;font:700 17px Inter,system-ui,sans-serif;padding:8px 14px;cursor:pointer;color:#111}'+
- '#tnhc-res a{display:block;padding:14px 16px;border-bottom:1px solid #e6e6e6;text-decoration:none;color:#111}#tnhc-res a:hover,#tnhc-res a:focus{background:#eef5ef;outline:0}'+
- '#tnhc-res b.t{display:block;font:700 20px/1.25 Inter,system-ui,sans-serif;color:#14352b}#tnhc-res i.sec{font-style:normal;font-size:14px;color:#2e6b3e;font-weight:700;text-transform:uppercase;letter-spacing:.06em}'+
- '#tnhc-res span.sn{display:block;font:400 17px/1.45 Georgia,serif;color:#333;margin-top:4px}#tnhc-res mark,mark.tnhc-hit{background:#ffe27a;color:inherit;padding:0 1px}'+
+ var css='#tnhc-search{position:fixed;right:14px;bottom:14px;z-index:10000;font:500 18px/1.3 "Libre Franklin",system-ui,sans-serif}'+
+ '#tnhc-search form{display:flex;align-items:center;gap:0;background:#0F1F36;border:3px solid #6688AE;border-radius:999px;box-shadow:0 4px 16px #0006;overflow:hidden}'+
+ '#tnhc-search input{border:0;outline:0;font:500 20px/1.2 "Libre Franklin",system-ui,sans-serif;padding:12px 6px 12px 18px;width:230px;color:#F4F6F9;background:#0F1F36}'+
+ '#tnhc-search button.go{border:0;background:#0F4C9A;color:#fff;font:700 18px/1 "Libre Franklin",system-ui,sans-serif;padding:15px 18px;cursor:pointer}'+
+ '#tnhc-res{position:fixed;right:14px;bottom:84px;width:min(640px,calc(100vw - 28px));max-height:min(70vh,640px);overflow:auto;background:#0F1F36;color:#F4F6F9;border:3px solid #6688AE;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:10001;padding:6px 0}'+
+ '#tnhc-res[hidden]{display:none}#tnhc-res .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 10px;border-bottom:1px solid #6688AE;font:700 17px "Libre Franklin",system-ui,sans-serif;color:#F3E9D2}'+
+ '#tnhc-res .x{border:0;background:#13294A;border-radius:8px;font:700 17px "Libre Franklin",system-ui,sans-serif;padding:8px 14px;cursor:pointer;color:#F4F6F9}'+
+ '#tnhc-res a{display:block;padding:14px 16px;border-bottom:1px solid #34547D;text-decoration:none;color:#F4F6F9}#tnhc-res a:hover,#tnhc-res a:focus{background:#13294A;outline:0}'+
+ '#tnhc-res b.t{display:block;font:700 20px/1.25 "Libre Franklin",system-ui,sans-serif;color:#F4F6F9}#tnhc-res i.sec{font-style:normal;font-size:14px;color:#A6D3FF;font-weight:700;text-transform:uppercase;letter-spacing:.06em}'+
+ '#tnhc-res span.sn{display:block;font:400 17px/1.45 "PT Serif",Georgia,serif;color:#D2D6DB;margin-top:4px}#tnhc-res mark,mark.tnhc-hit{background:#F3E9D2;color:#0A1428;padding:0 1px}'+
+ '#tnhc-search input::placeholder{color:#D2D6DB;opacity:1}#tnhc-search form:focus-within{border-color:#F3E9D2}#tnhc-search button.go:hover{background:#13294A}'+
  '#tnhc-res .none{padding:18px 16px;font-size:18px}'+
  '@media(max-width:760px){#tnhc-search{left:14px;right:14px;bottom:72px}#tnhc-search form{width:100%}#tnhc-search input{flex:1;width:auto;min-width:0}#tnhc-res{right:14px}}'+
  '@media print{#tnhc-search,#tnhc-res{display:none}}';
@@ -36,7 +37,7 @@
   r.sort(function(a,b){return b[0]-a[0]});return r.slice(0,40).map(function(x){return x[1]})}
  var TOP=/\/archive\//.test(location.pathname);
  function build(){
- if(TOP)css+='#tnhc-search.top{position:sticky;top:0;left:0;right:0;bottom:auto;z-index:10000;background:#f4f6f3;border-bottom:2px solid #1f4a35;padding:10px 14px;box-shadow:0 2px 8px #0002}#tnhc-search.top form{max-width:900px;width:100%;box-sizing:border-box;margin:0 auto;box-shadow:none}#tnhc-search.top{box-sizing:border-box}#tnhc-search.top input{flex:1;width:auto;min-width:0}#tnhc-res.top{top:78px;bottom:auto!important;left:50%;right:auto;transform:translateX(-50%);width:min(900px,calc(100vw - 28px))}@media(max-width:760px){#tnhc-search.top{left:0;right:0;bottom:auto}#tnhc-res.top{bottom:auto!important}}';
+ if(TOP)css+='#tnhc-search.top{position:sticky;top:0;left:0;right:0;bottom:auto;z-index:10000;background:#0A1428;border-bottom:2px solid #6688AE;padding:10px 14px;box-shadow:0 2px 8px #0002}#tnhc-search.top form{max-width:900px;width:100%;box-sizing:border-box;margin:0 auto;box-shadow:none}#tnhc-search.top{box-sizing:border-box}#tnhc-search.top input{flex:1;width:auto;min-width:0}#tnhc-res.top{top:78px;bottom:auto!important;left:50%;right:auto;transform:translateX(-50%);width:min(900px,calc(100vw - 28px))}@media(max-width:760px){#tnhc-search.top{left:0;right:0;bottom:auto}#tnhc-res.top{bottom:auto!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var box=document.createElement('div');box.id='tnhc-search';box.setAttribute('role','search');
   box.innerHTML='<form><label for="tnhc-q" style="position:absolute;left:-9999px">Search the site</label><input id="tnhc-q" type="search" placeholder="Search the site" autocomplete="off"><button class="go" type="submit">Search</button></form>';
