@@ -6,20 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://douggarceau.com/enclave/">
   <meta name="description" content="Search pediatric oncology research, clinical trials, publications and facilities by cancer type, with links to original sources.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Enclave | Pediatric Oncology</title>
   <link rel="stylesheet" href="research.css">
   <script src="core.js" defer></script>
-  <script src="install.js" defer></script>
   <script src="app.js" defer></script>
-  <meta name="theme-color" content="#102a4e">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Enclave">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" href="icons/enclave-192.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="install.css">
 </head>
 <body>
 <a href="#content" class="skip">Skip to research</a>
@@ -41,12 +32,7 @@
       <button id="briefTab">My briefing <span id="nSaved">0</span></button>
       <button id="methodTab">How Enclave works</button>
     </nav>
-    <div class="stamp"><span>Research updated</span><time id="snapshot">Loading index…</time><span id="connection" role="status"></span></div>
-    <button class="appButton" id="downloadApp" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-      <span id="installLabel">Download the App</span>
-    </button>
-
+    <div class="stamp"><span>Research index</span><time id="snapshot">Loading index…</time></div>
   </div>
 </header>
 <div class="notice"><div class="wrap">
@@ -64,7 +50,6 @@
     </aside>
     <section class="center" aria-labelledby="heading">
       <div class="heading"><h2 id="heading">All pediatric oncology</h2><a id="rss" class="small" href="feeds/all.xml">Topic RSS</a></div>
-      <div id="topicLinks" aria-label="My categories" role="group"></div>
       <button id="mobileBrain" class="shortcut">Neuro-oncology trials <span aria-hidden="true">→</span></button>
       <div class="filters">
         <div class="search">
@@ -131,13 +116,6 @@
   </div>
   <section id="briefing" class="subpage" hidden>
     <div class="heading"><h2>My briefing</h2><button id="back" class="outline">Back to feed</button></div>
-    <section id="personal">
-      <div class="heading"><h3>My categories</h3><button id="appSettings" class="outline">App settings</button></div>
-      <label for="addCategory">Add a category to your feed shortcuts</label>
-      <select id="addCategory"><option value="">Choose a cancer type</option></select>
-      <div id="myTopics"></div>
-      <p id="categoryInfo" class="small" role="status">Your categories appear above the feed on this device.</p>
-    </section>
     <section id="daily">
       <h3>Daily briefing</h3>
       <p id="dailyText" class="small"></p>
@@ -185,42 +163,11 @@
       <li>The index hides records that fail checks.</li>
       <li>Each audit inspects PubMed correction, concern and retraction links. Updates after the snapshot are not reflected here.</li>
     </ol>
+    <h3>Privacy and limitations</h3>
+    <p>Enter only public research terms. Never enter patient information. Searches run locally. Your briefing saves public links and followed categories locally when browser storage is available. No email is sent automatically. No user accounts, messaging or clinical advice are provided.</p>
   </section>
 </main>
-<footer class="wrap"><span>Enclave &nbsp; / &nbsp; Pediatric Oncology</span><span><a href="/">Return to homepage</a></span>
-  <p id="privacy"><em><strong>Privacy and limitations.</strong> Enter only public research terms. Never enter patient information. Searches run locally. Your briefing saves public links and followed categories locally when browser storage is available. No email is sent automatically. No user accounts, messaging or clinical advice are provided.</em></p>
-  <small id="copyright">© <span id="copyrightYear">2026</span> Doug Garceau <span aria-hidden="true">·</span> <a href="mailto:doug@islandnewsmedia.com">doug@islandnewsmedia.com</a></small>
-</footer>
+<footer class="wrap"><span>Enclave &nbsp; / &nbsp; Pediatric Oncology</span><span><a href="/">Return to homepage</a></span></footer>
 <noscript>Enable JavaScript to check and display the source records.</noscript>
-<dialog id="appDialog" aria-labelledby="appTitle">
-  <div class="dialogTop"><h2 id="appTitle">Install Enclave</h2><button id="closeApp" aria-label="Close app settings" autofocus>Close</button></div>
-  <div id="installHelp">
-    <p>Open Enclave from your Home Screen, Dock or Start menu. No account required.</p>
-    <button id="nativeInstall" class="appButton" hidden>Install now</button>
-    <label for="device">Installation instructions</label>
-    <select id="device">
-      <option value="ios">iPhone or iPad · Safari</option>
-      <option value="android">Android phone or tablet · Chrome</option>
-      <option value="mac">Mac · Safari or Chrome</option>
-      <option value="windows">Windows · Edge or Chrome</option>
-      <option value="other">Other browsers · Chrome</option>
-    </select>
-    <ol id="steps"></ol>
-    <p class="small">If the option is missing, open this page in a supported browser outside private browsing. You can always bookmark it.</p>
-  </div>
-  <section>
-    <h3>Offline reading</h3>
-    <p id="offlineInfo" role="status">Preparing the public index…</p>
-    <p class="small">Search, saved records and categories work in this browser or app. External articles and registry pages require internet access. Clearing site data removes your saves.</p>
-    <button class="outline" id="checkApp">Check for updates</button>
-    <p id="updateInfo" role="status"></p>
-  </section>
-  <section>
-    <h3>Research alerts</h3>
-    <p class="small">Get an alert when Enclave finds new public records while open or when you return. Alerts are optional and apply to this device.</p>
-    <button class="outline" id="alerts" disabled>Enable alerts</button>
-    <p id="alertInfo" role="status"></p>
-  </section>
-</dialog>
 </body>
 </html>
