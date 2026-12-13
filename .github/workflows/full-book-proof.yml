@@ -1,18 +1,10 @@
-name: Build the full book edition
-# Runs only when started by hand. Its input, book-edition/manuscript.txt, was moved to a private repo
-# on Nov 23, 2026, so a run on every save could only fail. Put the push trigger back if the file returns.
+name: Distribution suspended
 on:
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-concurrency:
-  group: full-book-edition
-  cancel-in-progress: false
-
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   edition:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,3 +33,4 @@ jobs:
           else
             gh release create full-book-proof "$file" --target "$GITHUB_SHA" --prerelease --latest=false --title 'The Names He Carried — Full Book Proof' --notes 'The complete illustrated reading proof, rebuilt from the family manuscript and the published research apparatus.'
           fi
+

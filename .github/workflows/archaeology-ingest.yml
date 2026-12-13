@@ -1,18 +1,10 @@
-name: Archaeology ingestion
+name: Distribution suspended
 on:
-  push:
-    paths:
-      - '.github/workflows/archaeology-ingest.yml'
-      - 'davinci/scripts/**'
-  workflow_dispatch:
-  schedule:
-    - cron: '15 10 * * *'
-permissions:
-  contents: write
-concurrency:
-  group: archaeology-ingestion
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   collect:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -32,3 +24,4 @@ jobs:
           git config user.email "archaeology-bot@users.noreply.github.com"
           git add davinci/data/bulk.json davinci/data/leads.json davinci/data/lead_tests.json davinci/data/health.json davinci/data/search_index.json
           git diff --cached --quiet || (git commit -m "Update historical corpus" && git pull --rebase && git push)
+

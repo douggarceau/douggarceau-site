@@ -1,12 +1,10 @@
-name: Verify the book's reading pages
-# Runs only when started by hand. It has failed on every save since Nov 23, 2026: it still expects
-# the book's share card on the site home page, and it trips on book pages that redirect.
+name: Distribution suspended
 on:
-  workflow_dispatch:
-permissions:
-  contents: read
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   check:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -30,3 +28,4 @@ jobs:
           name: book-page-audit
           path: book-audit-results
           retention-days: 7
+

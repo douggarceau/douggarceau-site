@@ -1,18 +1,10 @@
-name: Archaeology museum photo cache
+name: Distribution suspended
 on:
-  push:
-    paths:
-      - 'davinci/scripts/cache_objects.py'
-      - '.github/workflows/archaeology-images.yml'
-  workflow_dispatch:
-  schedule:
-    - cron: '41 * * * *'
-permissions:
-  contents: write
-concurrency:
-  group: archaeology-images
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   cache:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -27,3 +19,4 @@ jobs:
           git config user.email "archaeology-bot@users.noreply.github.com"
           git add davinci/data/objects.json davinci/data/search_index.json
           git diff --cached --quiet || (git commit -m "Cache museum photos and catalog details" && git pull --rebase && git push)
+
