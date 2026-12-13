@@ -178,7 +178,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 .project-grid{gap:22px}
 .project-grid>section{padding:0;scroll-margin-top:16px}
 .project-grid>#more{grid-column:1/-1;padding-top:26px}
-@media(max-width:680px){#book.top{padding-top:8px}}
+@media(max-width:680px){#enclave.top{padding-top:8px}}
 /* Government rows on phones: thumbnail above the text instead of squeezing it */
 @media(max-width:600px){.row.gs{grid-template-columns:1fr;gap:10px}.gs .acts{grid-column:auto}}
 
@@ -193,7 +193,7 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 <link rel="stylesheet" href="/agnes-brown/family-line.css">
 </head>
 <body>
-<a class="skip" href="#book">Skip to the work</a>
+<a class="skip" href="#enclave">Skip to the work</a>
 <div class="strip"><div class="wrap sbar"><span id="today"></span><div class="share"><button type="button" class="sbtn" id="copyLink" aria-label="Copy link to this page">Copy link</button><span class="sr" id="copyStatus" role="status" aria-live="polite"></span><a class="sbtn fb" href="https://www.facebook.com/sharer/sharer.php?u=https://douggarceau.com/" target="_blank" rel="noopener" aria-label="Share on Facebook">Share on Facebook</a></div></div></div>
 <header class="wrap"><div class="mast">
 <h1 class="mname" id="name">DOUG GARCEAU</h1>
@@ -201,11 +201,23 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 <p class="madeby">Engineered and built by Doug Garceau.</p>
 
 </div>
-<nav class="home-nav" aria-label="Sections"><a href="#book">Books</a><a href="#family-history">Family history</a><a href="#news">News Sites</a><a href="#software">Software</a><a href="#contact">Contact</a></nav><details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile sections"><a href="#book">Books</a><a href="#family-history">Family history</a><a href="#news">News Sites</a><a href="#software">Software</a><a href="#contact">Contact</a></nav></details>
+<nav class="home-nav" aria-label="Sections"><a href="#enclave">Enclave</a><a href="#book">Books</a><a href="#family-history">Family history</a><a href="#news">News Sites</a><a href="#software">Software</a><a href="#contact">Contact</a></nav><details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile sections"><a href="#enclave">Enclave</a><a href="#book">Books</a><a href="#family-history">Family history</a><a href="#news">News Sites</a><a href="#software">Software</a><a href="#contact">Contact</a></nav></details>
 </header>
 <main id="top"><div class="wrap layout">
 <div class="mid">
-<section id="book" class="top" aria-labelledby="hb">
+<section id="enclave" class="top" aria-labelledby="he">
+<article class="box feat">
+<div>
+<div class="status"><i class="dot d-live"></i>Pediatric oncology</div>
+<h2 id="he">Enclave</h2>
+<p>Search pediatric cancer research by diagnosis, drug, author or trial number. Each record links to its original source.</p>
+<ul class="caps"><li>Neuro-oncology and other childhood cancers</li><li>Clinical trials, publications and research centers</li><li>Saved briefings, citations and topic feeds</li></ul>
+<div class="acts"><a class="btn pri" href="/enclave/">Open Enclave →</a><a class="btn cs" href="/enclave/?topic=brain&amp;view=trials">Neuro-oncology trials →</a></div>
+</div>
+<a class="shot" href="/enclave/" aria-label="Open Enclave"><img width="1440" height="1000" src="/showcase/img/enclave-pediatric-20261212.png" alt="Enclave pediatric oncology feed with cancer categories and the worldwide facility directory" loading="eager" fetchpriority="high"></a>
+</article>
+</section>
+<section id="book" aria-labelledby="hb">
 <article class="box feat bookf">
 <div>
 <div class="kick">A book and extensive research project by Doug Garceau</div>
@@ -346,18 +358,6 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 <div class="status"><i class="dot d-live"></i>Live</div><h2 id="hdf">Defender</h2><p>An arcade game built by Doug Garceau. A recreation of the 1981 classic that works with arcade controls, and the preview plays itself.</p><div class="acts"><a class="btn pri" href="/defender/">Play Defender</a><a class="btn cs" href="/case-studies/cases/defender.html">Technical Breakdown →</a></div>
 </div>
 <div class="shot"><div class="live-frame arcade"><iframe src="/defender/?preview" loading="lazy" tabindex="-1" aria-hidden="true" title="Defender playing itself"></iframe></div></div>
-</article>
-</section>
-<section id="enclave" aria-labelledby="he">
-<article class="box feat">
-<div>
-<div class="status"><i class="dot d-live"></i>Pediatric oncology</div>
-<h2 id="he">Enclave</h2>
-<p>Search pediatric cancer research by diagnosis, drug, author or trial number. Each record links to its original source.</p>
-<ul class="caps"><li>Neuro-oncology and other childhood cancers</li><li>Clinical trials, publications and research centers</li><li>Saved briefings, citations and topic feeds</li></ul>
-<div class="acts"><a class="btn pri" href="/enclave/">Open Enclave →</a><a class="btn cs" href="/enclave/?topic=brain&amp;view=trials">Neuro-oncology trials →</a></div>
-</div>
-<a class="shot" href="/enclave/" aria-label="Open Enclave"><img width="1440" height="1000" src="/showcase/img/enclave-pediatric-20261212.png" alt="Enclave pediatric oncology feed with cancer categories and the worldwide facility directory" loading="lazy"></a>
 </article>
 </section>
 <section id="newspace" aria-labelledby="hns">
