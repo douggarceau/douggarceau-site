@@ -41,7 +41,7 @@ var css=document.createElement('style');css.textContent='.qzsi{position:fixed;in
 
 
 function when(t){var d=new Date(t);return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Phoenix'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Phoenix'})}
-function load(k){clearInterval(timer);cur=k;
+function load(k){if(!window.QZ){setTimeout(function(){load(k)},0);return}clearInterval(timer);cur=k;
  if(k==='admin')return admin();
  var b=window.QZ.BOARDS[k];kind=b.kinds?b.kinds[0]:'';sex='';photo='';
  document.querySelectorAll('.kinds .kind').forEach(function(el){el.onclick=function(){kind=el.getAttribute('data-kind');document.querySelectorAll('.kinds .kind').forEach(function(x){x.setAttribute('aria-pressed',x===el)});list(k)}});
