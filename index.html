@@ -55,6 +55,7 @@ section{padding:44px 0 8px}
 /* news logos */
 .logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .logo{display:block;text-decoration:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--p2);transition:transform .2s,box-shadow .2s}
+.logo.new{position:relative}.logo .ribbon{position:absolute;top:22px;right:-44px;z-index:2;width:170px;padding:7px 0;transform:rotate(45deg);background:#D0102C;color:#fff;font:800 14px/1 var(--lb);letter-spacing:.2em;text-transform:uppercase;text-align:center;box-shadow:0 4px 12px -4px rgba(0,0,0,.7);pointer-events:none}
 .logo:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
 .logo img{width:100%;height:auto}
 .logo .ln{padding:12px 18px 16px;font-size:17px;color:var(--lt);border-top:1px solid var(--line)}
@@ -283,7 +284,7 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}.topmail{color:var(
 <a class="logo" href="https://newyorkcityscream.com"><img src="/showcase/img/mast/scream-2027.webp" alt="New York City Scream" width="1440" height="400" loading="lazy"><div class="ln"><b>New York City Scream</b>New York City news, music, clubs and events</div></a>
 <a class="logo" href="https://thebostonrambler.com"><img src="/showcase/img/mast/rambler-2027.webp" alt="The Boston Rambler" width="1440" height="400" loading="lazy"><div class="ln"><b>The Boston Rambler</b>Boston news, music, clubs and events</div></a>
 <a class="logo" href="https://theguitardougreport.com" rel="noreferrer nofollow"><img src="/showcase/img/mast/guitardoug-2027.webp?v=2" alt="The Guitar Doug Report" width="1440" height="400" loading="lazy"><div class="ln"><b>The Guitar Doug Report</b>Seattle news, rock and punk shows, clubs and events</div></a>
-<a class="logo" href="/quartzsite/"><img src="/og/quartzsite.png" alt="Quartzsite, Arizona Community Website" width="1200" height="630" loading="lazy"><div class="ln"><b>Quartzsite, Arizona Community Website</b>News, events, stores and camping for the Quartzsite, Arizona area</div></a>
+<a class="logo new" href="/quartzsite/"><span class="ribbon" aria-hidden="true">New</span><img src="/og/quartzsite.png" alt="Quartzsite, Arizona Community Website" width="1200" height="630" loading="lazy"><div class="ln"><b>Quartzsite, Arizona Community Website</b>News, events, stores and camping for the Quartzsite, Arizona area</div></a>
 <a class="logo" href="https://islandnewsmedia.com"><div class="inm" role="img" aria-label="Island News Media Productions"><div class="mk">ISLAND NEWS</div><div class="sb">MEDIA PRODUCTIONS</div><div class="rule" aria-hidden="true"><i></i><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="12" r="5"/><path d="M32 17v36M21 25h22M12 38c2 11 11 16 20 16s18-5 20-16M12 38l-3 5M12 38l5 2M52 38l3 5M52 38l-5 2"/></svg><i></i></div></div><div class="ln"><b>Island News Media Productions</b>A media company built by Doug Garceau. Island News Media LLC runs his news sites.</div></a>
 </div>
 <div class="acts csacts"><a class="btn cs" href="/case-studies/cases/news-network.html">4 Autonomous Newsrooms: Technical Breakdown →</a></div><p class="cslinks">Technical breakdown for each publication: <a href="/case-studies/cases/jamestown-island-news.html">Jamestown Island News</a> · <a href="/case-studies/cases/rhode-island-hurricane.html">Rhode Island Hurricane</a> · <a href="/case-studies/cases/new-york-city-scream.html">New York City Scream</a> · <a href="/case-studies/cases/guitar-doug-report.html">The Guitar Doug Report</a> · <a href="/case-studies/cases/shared-news-code.html">Shared publishing code</a></p>
@@ -429,5 +430,6 @@ const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(
 })();
 </script>
 <script>(function(){var m=document.querySelector('.mobile-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('nav a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
+<script src="/xpromo.js?v=1" defer></script>
 <script src="/accounts/account.js" defer></script>
 </body></html>
