@@ -296,7 +296,7 @@ addEventListener('popstate',()=>{const was=inRead,s=lastRead;if(!was||!s)return;
  [450,900,1600,2600].forEach(t=>setTimeout(put,t))})})();
 
 /* Business Directory: a small link in the top strip that opens the directory */
-(()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent='Business Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
+(()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent='Source Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
 
