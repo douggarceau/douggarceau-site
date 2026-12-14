@@ -7,7 +7,7 @@
  if(!base){var s=document.querySelector('script[src*="search/search.js"]');base=s?s.src.replace(/search\/search\.js.*$/,''):'';}
  var IDX=null,loading=null;
  function load(){if(IDX)return Promise.resolve(IDX);if(loading)return loading;
-  loading=fetch(base+'search/search-index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('Index unavailable');return r.json()}).then(function(d){
+  loading=fetch(base+'search/search-index.json?v=60da9013',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('Index unavailable');return r.json()}).then(function(d){
    d.forEach(function(e){e.lt=e.t.toLowerCase();e.lx=e.x.toLowerCase()});IDX=d;return d}).catch(function(err){loading=null;throw err});return loading}
  var css='#tnhc-search{position:fixed;right:14px;bottom:14px;z-index:10000;font:500 18px/1.3 "Libre Franklin",system-ui,sans-serif}'+
  '#tnhc-search form{display:flex;align-items:center;gap:0;background:#0F1F36;border:3px solid #6688AE;border-radius:999px;box-shadow:0 4px 16px #0006;overflow:hidden}'+
