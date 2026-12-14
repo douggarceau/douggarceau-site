@@ -1,0 +1,14 @@
+name = "quartzsite-boards"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "BOARDS"
+class_name = "Boards"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Boards"]
+
+# Set the removal key once with: npx wrangler secret put ADMIN_KEY

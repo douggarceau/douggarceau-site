@@ -39,6 +39,8 @@ var SIDE=[
  ['chat','Quartzsite Chat Room'],
  ['hippies','Hippies and Jam Band Folks'],
  ['personals','Personals'],
+ ['lost-pets','Lost Pets'],
+ ['roommates','Roommate, RV Mate, or Tent and Campsite Mate Wanted'],
  ['photos','Submit Your Photos'],
  ['newcomers',"Newcomer's Guide"],
  ['emergency','Emergency Information'],
@@ -96,7 +98,7 @@ var HUBS={
  newcomers:{t:"Newcomer's Guide",l:'Start here if this is your first winter in Quartzsite. Each page lists sources.',rows:['camping-rules','water','mail','fuel','showers','medical','emergency','safety','weather','internet','delivery','town']},
  intown:{t:'In Town',l:'Businesses and services in the town of Quartzsite.',rows:['restaurants','bars','music-venues','treats','groceries','pharmacy','laundry','banks','fuel','rv-repair','tires','camping-supply','gyms','showers','rvparks','lodging','rockshops','shops','open-season']},
  services:{t:'Services and Safety',rows:['emergency','medical','pharmacy','internet','delivery','safety','weather','border','scams','marijuana','guns','pets','town','gov','facts']},
- community:{t:'Community',l:'Boards where anyone can post. Groups and events are run by the volunteers who post them.',rows:['announcements','classifieds','volunteer','activities','musicians','music-night','jams','hippies','hippies-chat','personals','chat','photos','hometowns','lostfound','rides','pets-board','checkin','swap','critters','cleanup']}
+ community:{t:'Community',l:'Boards where anyone can post. Groups and events are run by the volunteers who post them.',rows:['announcements','classifieds','volunteer','activities','musicians','music-night','jams','hippies','hippies-chat','personals','chat','photos','hometowns','lost-pets','roommates','lostfound','rides','pets-board','checkin','swap','critters','cleanup']}
 };
 /* community boards: open posting; posting goes live when the board server is connected */
 var BOARDS={
@@ -118,7 +120,9 @@ var BOARDS={
  critters:{t:'Critter Sightings',l:'Wildlife you have seen around Quartzsite. Live animals only.',f:['What did you see?','Where and when'],photo:1},
  hippies:{t:'Hippies and Jam Band Folks',l:'A board for hanging out, drum circles, jam sessions, jam-band and Dead-style shows, and meeting people. Adults 18 and over only for meeting and dating posts.',kinds:['Hang Out','Drum Circle','Jam Session','Show or Gathering','Meet Someone (18+)'],f:['What is it?','Day, time and place','Contact']},
  'hippies-chat':{t:'Hippies and Jam Band Folks Chat Room',l:'Open chat for the hippie and jam band crowd in Quartzsite. Adults 18 and over.',chat:1},
- personals:{t:'Personals',l:'Personal ads for adults 18 and over. No explicit content. For your safety, use a separate email address to be contacted, not your home address or phone number.',kinds:['Men Seeking Women','Women Seeking Men','Women Seeking Women','Men Seeking Men','Friends Only','Activity Partner','Other'],sex:['Friends Only','Activity Partner'],f:['About you and who you would like to meet','Contact (a separate email address is safest)'],photo:1,post:'Post a Personal Ad'},
+ personals:{t:'Personals',l:'Personal ads for adults 18 and over. No explicit content. For your safety, use a separate email address to be contacted, not your home address or phone number.',kinds:['Men Seeking Women','Women Seeking Men','Women Seeking Women','Men Seeking Men','Friends Only','Activity Partner','Other'],sex:['Friends Only','Activity Partner'],f:['About you and who you would like to meet','Contact (a separate email address is safest)'],photo:1,post:'Post a Personal Ad',note:'Post whatever you like, but please keep it clean and respectful. Nothing vulgar or sexually explicit, please.'},
+ 'lost-pets':{t:'Lost Pets',l:'Post a photo of your pet and the details.',f:['Details: pet’s name, where and when last seen, how to reach you'],photo:1,post:'Post a Lost Pet'},
+ roommates:{t:'Roommate, RV Mate, or Tent and Campsite Mate Wanted',l:'For your safety, use a separate email address to be contacted and meet in a public place first.',f:['Details and how to reach you'],photo:1,post:'Post an Ad'},
  cleanup:{t:'Volunteer Cleanup Days',l:'Post a cleanup day on the desert land.',f:['Where and when','Contact']}
 };
 
@@ -183,19 +187,20 @@ function render(){
  else if(k==='distances'){h=distPage()}
  else if(HUBS[k]){h='<h1 class="room">'+esc(HUBS[k].t)+'</h1>'+(HUBS[k].l?'<p class="lede">'+esc(HUBS[k].l)+'</p>':'')+'<section class="panel">'+navRows(HUBS[k].rows)+'</section>'+(k==='community'?'<p class="qznote">This site is run by a volunteer as a public service. The webmaster does not organize and is not responsible for any events, groups or posts listed here.</p>':'')}
  else if(BOARDS[k]){h=boardPage(k)}
+ else if(k==='admin'){h='<h1 class="room">Webmaster: Reported Posts</h1><section class="panel" id="adm"></section>'}
  else if(PAGES[k]){var p=PAGES[k],items=p.get?p.get():(p.sec?PI(p.sec):[]);if(p.plus)items=items.concat(p.plus());var sec=p.sec?P(p.sec):null;
   h='<h1 class="room">'+esc(p.t)+'</h1>'+(p.l?'<p class="lede">'+esc(p.l)+'</p>':'')+(p.wx?wxPanel():'')+(sec&&sec.intro?'<section class="panel"><p class="d" style="margin:0;font-size:19px">'+esc(sec.intro)+'</p></section>':'')+'<section class="panel">'+(p.soon&&!items.length?'<p class="soon">Listings coming soon.</p>':list(items))+'</section>'+(p.board?navRows(['pets-board']):'');}
  else h='<p class="soon">Page not found. <a href="#front">Front page</a></p>';
  document.getElementById('view').innerHTML=h;
  if(document.getElementById('wxb'))weather();
  if(k==='map')mapInit();
- if(BOARDS[k]&&window.QZB)window.QZB.load(k);
+ if(window.QZB&&(BOARDS[k]||k==='admin'))window.QZB.load(k);
  document.title=(k==='front'?'':title(k.indexOf('story/')===0?'news':k)+' · ')+'Quartzsite, Arizona';
 }
 
 function boardPage(k){var b=BOARDS[k];var h='<h1 class="room">'+esc(b.t)+'</h1>'+(b.l?'<p class="lede">'+esc(b.l)+'</p>':'');
  if(b.soon)return h+(b.link?navRows([b.link]):'');
- h+='<section class="panel" id="bform"><p><button class="btn" type="button" id="bopen"'+(window.QZB?'':' disabled')+'>'+(b.chat?'Join the chat':(b.post||'Write a post'))+'</button></p>'+(window.QZB?'':'<p class="soon">Posting opens soon.</p>')+'</section>';
+ h+='<section class="panel" id="bform"><p><button class="btn" type="button" id="bopen"'+(window.QZB&&QZB.ready?'':' disabled')+'>'+(b.chat?'Join the chat':(b.post||'Write a post'))+'</button></p>'+(b.note?'<p class="d" style="font-size:19px">'+esc(b.note)+'</p>':'')+(window.QZB&&QZB.ready?'':'<p class="soon">Posting opens soon.</p>')+'</section>';
  if(b.kinds)h+='<section class="panel"><h2>Choose a section</h2><div class="kinds">'+b.kinds.map(function(x,i){return'<button type="button" class="btn btn2 kind" data-kind="'+esc(x)+'" aria-pressed="'+(i===0)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
  h+='<section class="panel"><h2>'+(b.chat?'Messages':'Posts')+'</h2><div id="bposts"><p class="soon">No posts yet.</p></div></section>';
  h+='<p class="qznote">This site is run by a volunteer as a public service. The webmaster does not organize and is not responsible for any events, groups or posts listed here.</p>';
