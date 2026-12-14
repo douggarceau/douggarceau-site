@@ -122,7 +122,7 @@ var BOARDS={
  'hippies-chat':{t:'Hippies and Jam Band Folks Chat Room',l:'Open chat for the hippie and jam band crowd in Quartzsite. Adults 18 and over.',chat:1},
  personals:{t:'Personals',l:'Personal ads for adults 18 and over. No explicit content. For your safety, use a separate email address to be contacted, not your home address or phone number.',kinds:['Men Seeking Women','Women Seeking Men','Women Seeking Women','Men Seeking Men','Friends Only','Activity Partner','Other'],sex:['Friends Only','Activity Partner'],f:['About you and who you would like to meet','Contact (a separate email address is safest)'],photo:1,post:'Post a Personal Ad',note:'Post whatever you like, but please keep it clean and respectful. Nothing vulgar or sexually explicit, please.'},
  'lost-pets':{t:'Lost Pets',l:'Post a photo of your pet and the details.',f:['Details: pet’s name, where and when last seen, how to reach you'],photo:1,post:'Post a Lost Pet'},
- roommates:{t:'Roommate, RV Mate, or Tent and Campsite Mate Wanted',l:'For your safety, use a separate email address to be contacted and meet in a public place first.',f:['Details and how to reach you'],photo:1,post:'Post an Ad'},
+ roommates:{t:'Roommate, RV Mate, or Tent and Campsite Mate Wanted',l:'For people looking for a roommate, an RV mate or a tent and campsite mate, and for people who want to share expenses or space in their RV. For your safety, use a separate email address to be contacted and meet in a public place first.',f:['Details and how to reach you'],photo:1,post:'Post an Ad'},
  cleanup:{t:'Volunteer Cleanup Days',l:'Post a cleanup day on the desert land.',f:['Where and when','Contact']}
 };
 
