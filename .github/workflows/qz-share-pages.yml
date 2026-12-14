@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build one share page per story
         run: python3 tools/qz_share_pages.py
+      - name: Support line and Contact the Publisher on every Quartzsite page (owner's request)
+        run: python3 tools/imx_inject.py . /quartzsite/imx.js?v=1 quartzsite
       - name: Commit new share pages
         run: |
           git add quartzsite/s quartzsite/sitemap.xml quartzsite/news-sitemap.xml quartzsite/feed.xml quartzsite/data/story-archive.json
