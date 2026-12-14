@@ -1,12 +1,10 @@
-/* Visitor accounts for all sites. Shows a small "Sign in" link only when the account service answers.
-   Place the link with an empty <span data-account-link></span>; otherwise it goes at the end of the page footer.
-   Reading stays open to everyone. Posting needs a sign-in: any form that sends something (method post, a text box,
-   or data-needs-account) asks the visitor to sign in first, then sends. Search forms are left alone; data-no-account skips a form.
-   Scripts can call SiteAccount.need(fn) before posting and send SiteAccount.header() with the request.
-   Whole pages are locked only if the script tag carries data-require-account. */
+/* Visitor accounts for all sites. Reading never needs an account, and nothing for accounts loads when a page opens.
+   Sign-in is asked for only when someone posts to a bulletin board, a personal ad or a chat room:
+   mark those forms data-needs-account, or call SiteAccount.need(fn) before posting. The account service is contacted at that moment.
+   A "Signed in as ... · Sign out" link shows only where a page puts an empty <span data-account-link></span>.
+   Scripts send SiteAccount.header() with their posting requests. */
 (function () {
   var API = 'https://site-accounts.douggarceau.workers.dev';
-  var me = document.currentScript, REQUIRE = me && me.hasAttribute('data-require-account');
   var KEY = 'site-account', store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   function save(s) { store = s || {}; try { s ? localStorage.setItem(KEY, JSON.stringify(s)) : localStorage.removeItem(KEY); } catch (e) {} }
@@ -32,9 +30,8 @@
       '<input class="acct-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="acct-err" role="alert"></div><button class="acct-go" type="submit"></button></form><button type="button" class="acct-alt"></button><br><button type="button" class="acct-alt acct-fg">Forgot your password?</button>';
     document.body.appendChild(dlg);
-    dlg.querySelector('.acct-x').onclick = function () { if (!REQUIRE || store.token) { after = null; dlg.close(); } };
+    dlg.querySelector('.acct-x').onclick = function () { after = null; dlg.close(); };
     dlg.querySelector('.acct-fg').onclick = function () { setMode('forgot'); };
-    dlg.addEventListener('cancel', function (e) { if (REQUIRE && !store.token) e.preventDefault(); });
     dlg.querySelector('.acct-alt').onclick = function () { setMode(mode === 'login' ? 'register' : 'login'); };
     dlg.addEventListener('close', function () { after = null; });
     dlg.querySelector('form').onsubmit = function (e) {
@@ -67,35 +64,41 @@
     if (m !== 'login' || !after) q('.acct-note').textContent = m === 'forgot' ? 'Enter the email you signed up with.' : '';
   }
   function open(m, note) { setMode(m); dlg.querySelector('.acct-note').textContent = note || dlg.querySelector('.acct-note').textContent; if (!dlg.open) dlg.showModal(); var f = dlg.querySelector(m === 'reset' ? '#acct-pw' : '#acct-email'); f.focus(); }
-  // Ask for a sign-in before an action. When the service is not running yet, the action goes ahead as before.
-  function need(fn) { if (!live || store.token) return fn(); after = fn; open('login', 'Please sign in or create an account to post. Reading stays open to everyone.'); }
+  // Contact the account service only when someone needs it. When it is not running, posting goes ahead as before.
+  var checking = null;
+  function ready() {
+    if (checking) return checking;
+    checking = fetch(API + '/health').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (h) {
+      live = true; canReset = !!h.reset; build();
+      if (store.token) return call('/me').then(function (d) { if (!d.user) save(null); }).catch(function () {});
+    }).catch(function () { live = false; }).then(function () { done = true; show(); });
+    return checking;
+  }
+  var done = false;
+  function need(fn) {
+    if (store.token) return fn();
+    ready().then(function () { if (!live || store.token) return fn(); after = fn; open('login', 'Please sign in or create an account to post. Reading stays open to everyone.'); });
+  }
   window.SiteAccount = { need: need, header: function () { return store.token ? { Authorization: 'Bearer ' + store.token } : {}; }, user: function () { return store.token ? store.email : null; } };
+  // Only forms marked data-needs-account (bulletin boards, personal ads, chat rooms) ask for a sign-in.
   document.addEventListener('submit', function (e) {
-    var f = e.target; if (!live || store.token || !f || !f.tagName || f.closest('.acct-box') || f.hasAttribute('data-no-account')) return;
-    var sends = f.hasAttribute('data-needs-account') || (f.method || '').toLowerCase() === 'post' || f.querySelector('textarea');
-    if (!sends || f.getAttribute('role') === 'search') return;
+    var f = e.target; if (store.token || (done && !live) || !f || !f.hasAttribute || !f.hasAttribute('data-needs-account') || f.closest('.acct-box')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     need(function () { if (f.requestSubmit) f.requestSubmit(); else f.submit(); });
   }, true);
   function show() {
-    if (!link) {
-      link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link';
-      var spot = document.querySelector('[data-account-link]'), foot = document.querySelector('footer');
-      if (spot) spot.appendChild(link); else { var p = document.createElement('p'); p.style.cssText = 'text-align:center;margin:10px 0'; p.appendChild(link); (foot || document.body).appendChild(p); }
-    }
-    if (store.token) { link.textContent = 'Signed in as ' + store.email + ' · Sign out'; link.onclick = function () { call('/logout', {}).catch(function () {}); save(null); show(); if (REQUIRE) open('login'); }; }
+    var spot = document.querySelector('[data-account-link]');
+    if (!live || !spot) return;
+    if (!link) { link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link'; spot.appendChild(link); }
+    if (store.token) { link.textContent = 'Signed in as ' + store.email + ' · Sign out'; link.onclick = function () { call('/logout', {}).catch(function () {}); save(null); show(); }; }
     else { link.textContent = 'Sign in'; link.onclick = function () { open('login'); }; }
   }
   function start() {
-    fetch(API + '/health').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (h) {
-      live = true; canReset = !!h.reset; build();
-      var m = /[?&]account-reset=([0-9a-f]{64})/.exec(location.search);
-      if (m) { resetToken = m[1]; history.replaceState(null, '', location.pathname + location.search.replace(/[?&]account-reset=[0-9a-f]{64}/, '').replace(/^&/, '?') + location.hash); }
-      (store.token ? call('/me').then(function (d) { if (!d.user) save(null); }).catch(function () {}) : Promise.resolve()).then(function () {
-        show();
-        if (resetToken) open('reset'); else if (REQUIRE && !store.token) open('register');
-      });
-    }).catch(function () {}); // service not live yet: show nothing
+    var m = /[?&]account-reset=([0-9a-f]{64})/.exec(location.search);
+    if (m) {
+      resetToken = m[1]; history.replaceState(null, '', location.pathname + location.search.replace(/[?&]account-reset=[0-9a-f]{64}/, '').replace(/^&/, '?') + location.hash);
+      ready().then(function () { if (live) open('reset'); });
+    } else if (store.token && document.querySelector('[data-account-link]')) ready();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
