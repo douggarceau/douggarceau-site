@@ -57,7 +57,8 @@ header{top:58px}#panel{top:150px}.legend{top:190px}
 #tnhc-backnav a{background:#13294A!important;border-color:rgba(212,236,245,.35)!important;font-family:"Libre Franklin",system-ui,sans-serif!important}
 #tnhc-search form{border-color:#13294A!important}#tnhc-search button{background:#13294A!important;color:#fff!important}
 @media(max-width:700px){header{top:52px}.ctrl{width:auto;right:8px}}
-</style><link rel="stylesheet" href="/the-names-he-carried/design/nautical-share.css?v=navy-brown-1"><script defer src="/the-names-he-carried/design/share.js?v=navy-brown-1"></script></head><body>
+</style><link rel="stylesheet" href="/the-names-he-carried/design/nautical-share.css?v=navy-brown-1"><script defer src="/the-names-he-carried/design/share.js?v=navy-brown-1"></script><link rel="stylesheet" href="/the-names-he-carried/design/edition.css?v=1"><script defer src="/the-names-he-carried/search/search.js?v=edition1"></script></head><body data-edition-book><div id="edition-banner" role="banner"><div id="edition-title"><a href="/the-names-he-carried/">The Names He Carried</a><span>The Laurence Brown Douglas Story</span></div><div id="edition-tools"><a href="/">DougGarceau.com</a><a href="/the-names-he-carried/#contents">Contents</a><a href="/the-names-he-carried/archive/">Research guide</a><a href="mailto:publisher@islandnewsmedia.com?subject=The%20Names%20He%20Carried">Contact the author</a><button data-book-share hidden type="button" aria-haspopup="dialog">Share</button></div></div>
+
 <div class="band cloth-band" aria-hidden="true"></div>
 <header><div><h1>The Web of Names</h1><p class="sub">Every person in the story and how they were joined: blood, marriage, the households that raised Laurence, the Shieldhill estate, and the two Dunlop candidates. Drag, zoom, click anyone. Slide through the years to see who was alive.</p></div>
 <nav><button type="button" class="book-share-trigger" data-book-share aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/></svg>Share</button> <a href="../">The book</a><a href="../cold-case-file/how-do-we-know.html">Sources</a><a href="../families/">Are you family?</a></nav></header>
@@ -83,7 +84,7 @@ fetch('../people.json').then(r=>r.json()).then(d=>{
  const links=[...E.values()];const deg={};links.forEach(l=>{deg[l.source]=(deg[l.source]||0)+1;deg[l.target]=(deg[l.target]||0)+1});
  const nodes=P.map(p=>{const[b,dd]=yrs(p.dates);return{id:p.slug,p,b,d:dd,r:7+Math.sqrt(deg[p.slug]||1)*3.2+(p.slug==='laurence-brown-douglas'?8:0)}});
  document.getElementById('legend').innerHTML='<b>People</b>'+Object.values(GROUPS).map(g=>`<div><span class="sw" style="background:${g[0]}"></span>${g[1]}</div>`).join('')+'<b style="display:block;margin-top:6px">Connections</b>'+Object.values(ETYPE).map(e=>`<div><span class="ln" style="border-color:${e[0]};${e[2]?'border-top-style:dashed':''}"></span>${e[1]}</div>`).join('');
- const svg=d3.select('#graph');const W=()=>innerWidth,H=()=>innerHeight-18;const g=svg.append('g');
+ const svg=d3.select('#graph');const W=()=>innerWidth,H=()=>document.getElementById('graph').clientHeight;const g=svg.append('g');
  svg.call(d3.zoom().scaleExtent([.3,4]).on('zoom',e=>g.attr('transform',e.transform)));
  const defs=svg.append('defs');const gl=defs.append('filter').attr('id','glow');gl.append('feGaussianBlur').attr('stdDeviation',4).attr('result','b');const mg=gl.append('feMerge');mg.append('feMergeNode').attr('in','b');mg.append('feMergeNode').attr('in','SourceGraphic');
  const link=g.append('g').selectAll('line').data(links).join('line').attr('stroke',l=>ETYPE[l.type][0]).attr('stroke-width',l=>l.type==='candidate'?2.4:1.6).attr('stroke-dasharray',l=>ETYPE[l.type][2]||null).attr('stroke-opacity',.75);
@@ -112,5 +113,10 @@ fetch('../people.json').then(r=>r.json()).then(d=>{
  addEventListener('resize',()=>{sim.force('center',d3.forceCenter(W()/2,H()/2));sim.alpha(.3).restart()});
  paint();if(innerWidth>700)setTimeout(()=>show('laurence-brown-douglas'),1200);
 });
-</script><script src="../backnav.js?v=navy-brown-1" defer></script><script src="/nav.js" defer></script>
-</body></html>
+</script>
+<script>
+const banner=document.getElementById('edition-banner');
+const measureBanner=()=>document.body.style.setProperty('--mast-bottom',banner.offsetHeight+'px');
+measureBanner();
+new ResizeObserver(measureBanner).observe(banner);
+</script></body></html>
