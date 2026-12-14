@@ -220,8 +220,8 @@ function render(){
  document.title=(k==='front'?'':title(k.indexOf('story/')===0?'news':k)+' · ')+'Quartzsite, Arizona';
 }
 
-function actRow(x){var L=[['What',x.w],['Where',x.p],['When',[x.d,x.t].filter(Boolean).join(', ')],['Season',x.s],["Who's welcome",x.o],['Cost',x.c],['Running since',x.y],['Contact',x.k]];
- return'<li><span class="t">'+esc(x.n)+'</span>'+L.filter(function(r){return r[1]}).map(function(r){return'<span class="d"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</span>'}).join('')+(x.u?'<span class="s">Source: '+ext(x.u,hostOf(x.u))+'</span>':'')+'</li>'}
+function actRow(x){var L=[['What',x.w],['Where',x.p],['When',x.d&&x.t?x.d+', '+x.t.charAt(0).toLowerCase()+x.t.slice(1):(x.d||x.t)],['Season',x.s],["Who's welcome",x.o],['Cost',x.c],['Running since',x.y],['Contact',x.k]];
+ return'<li><span class="t">'+esc(x.n)+'</span>'+L.filter(function(r){return r[1]}).map(function(r){return'<span class="d"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</span>'}).join('')+(x.u?'<span class="s">Source: '+ext(x.u,/squarespace\.com/.test(x.u)?'Quartzsite Chamber of Commerce events page':hostOf(x.u))+'</span>':'')+'</li>'}
 function allActs(){var A=D.actfull;if(!A||!A.groups)return'<section class="panel"><h2>What Campers Do in Quartzsite</h2>'+list(D.acts&&D.acts.items)+'</section>';
  var n=0;A.groups.forEach(function(g){n+=g.items.length});
  return'<section class="panel"><h2>Things to Do in and Around Quartzsite</h2><p class="d" style="font-size:19px">'+n+' activities, gatherings, shows and clubs. '+esc(A.note)+'</p><ul class="rows navrows">'+A.groups.map(function(g,i){return'<li><a href="#activities" data-jump="ag'+i+'">'+esc(g.t)+' ('+g.items.length+')</a></li>'}).join('')+'</ul></section>'
@@ -266,7 +266,7 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=3').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=4').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });
