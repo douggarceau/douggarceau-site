@@ -174,7 +174,7 @@ function render(){
  nav(k);window.scrollTo(0,0);
  if(k==='front'){
   var st=storiesSorted();
-  h='<h1 class="sr">Quartzsite, Arizona</h1><p class="lede">'+fd(today())+'</p>'+todayStrip()+'<div id="potw"></div>'+wxPanel()
+  h='<h1 class="sr">Quartzsite, Arizona</h1><p class="lede">'+fd(today())+'</p>'+todayStrip()+wxPanel()
    +'<section class="panel"><h2>Coming Up in Quartzsite</h2><ul class="rows">'+upcoming((D.cal&&D.cal.events||[]).concat(D.concerts&&D.concerts.events||[])).slice(0,8).map(evRow).join('')+'</ul><p><a class="btn btn2" href="#calendar">Full event calendar</a></p></section>'
    +'<section class="panel"><h2>Join In</h2>'+navRows(['activities','hippies','chat','photos','music-night','musicians','personals','classifieds'])+'</section>'
    +'<section class="panel"><h2>Latest Quartzsite News</h2><ul class="rows">'+st.slice(0,6).map(storyRow).join('')+'</ul><p><a class="btn btn2" href="#news">All Quartzsite news</a></p></section>'
@@ -215,7 +215,6 @@ function render(){
  if(document.getElementById('wxb'))weather();
  if(k==='map')mapInit();
  if(window.QZB&&(BOARDS[k]||k==='admin'))window.QZB.load(k);
- if(k==='front'&&window.QZB&&window.QZB.potw)window.QZB.potw();
  document.querySelectorAll('[data-jump]').forEach(function(l){l.onclick=function(e){e.preventDefault();var t=document.getElementById(l.getAttribute('data-jump'));if(t)t.scrollIntoView({behavior:'smooth'})}});
  document.title=(k==='front'?'':title(k.indexOf('story/')===0?'news':k)+' · ')+'Quartzsite, Arizona';
 }

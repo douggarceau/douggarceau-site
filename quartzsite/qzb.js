@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var API='https://quartzsite-boards.douggarceau.workers.dev';
-var QZB={ready:false,load:load,potw:potw};window.QZB=QZB;
+var QZB={ready:false,load:load};window.QZB=QZB;
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var timer=null,cur=null,kind='',sex='',photo='';
 fetch(API+'/health').then(function(r){return r.json()}).then(function(j){if(j&&j.ok){QZB.ready=true;if(window.QZ)window.QZ.render()}}).catch(function(){});
@@ -48,18 +48,14 @@ function groups(){var gb=document.getElementById('gbox'),gl=document.getElementB
   gl.querySelectorAll('[data-gr]').forEach(function(b){b.onclick=function(){fetch(API+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+b.getAttribute('data-gr')})}).then(function(){b.textContent='Reported. Thank you.';b.disabled=true})}});
  }).catch(function(){})}
  draw()}
-function potw(){var el=document.getElementById('potw');if(!el||!QZB.ready)return;
- fetch(API+'/pick').then(function(r){return r.json()}).then(function(j){var x=j&&j.pick;if(!x||!document.getElementById('potw'))return;
-  el.innerHTML='<section class="panel potw"><h2>Reader Photo of the Week</h2><img src="'+esc(x.photo)+'" alt="Reader photo posted by '+esc(x.name)+'"><p class="d">'+esc((x.fields||[])[0]||'')+'</p><p class="m">Posted by '+esc(x.name)+'. <a href="#photos">Submit your photos</a></p></section>'}).catch(function(){})}
 function shrink(file,cb){if(!file)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var s=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>550000&&q>.3){q-=.15;d=c.toDataURL('image/jpeg',q)}cb(d)};img.src=r.result};r.readAsDataURL(file)}
 function list(k){var el=document.getElementById('bposts');if(!el||!QZB.ready)return;var b=window.QZ.BOARDS[k];
  fetch(API+'/posts?board='+encodeURIComponent(k)).then(function(r){return r.json()}).then(function(j){if(cur!==k)return;var p=(j.posts||[]).filter(function(x){return!b.kinds||!kind||x.kind===kind});
   el.innerHTML=p.length?'<ul class="rows">'+p.map(function(x){var f=b.chat?['Message']:b.f||['Your post'];
    return'<li class="post"><span class="date">'+esc(x.name)+(x.sex?' · '+esc(x.sex):'')+' · '+when(x.at)+'</span>'+(x.photo?'<img src="'+esc(x.photo)+'" alt="Photo posted by '+esc(x.name)+'" loading="lazy" style="max-width:100%;border-radius:8px;margin:8px 0">':'')
     +x.fields.map(function(v,i){return v?'<span class="d">'+(f.length>1&&i>0?'<b>'+esc(f[i])+':</b> ':'')+esc(v)+'</span>':''}).join('')
-    +'<button type="button" class="rep" data-id="'+x.id+'">Report this post</button>'+(sessionStorage.getItem('qzk')?' <button type="button" class="rep" data-rm="'+x.id+'">Remove (webmaster)</button>'+(x.photo?' <button type="button" class="rep" data-pick="'+x.id+'">Make Photo of the Week</button>':''):'')+'</li>'}).join('')+'</ul>':'<p class="soon">No posts yet.</p>';
+    +'<button type="button" class="rep" data-id="'+x.id+'">Report this post</button>'+(sessionStorage.getItem('qzk')?' <button type="button" class="rep" data-rm="'+x.id+'">Remove (webmaster)</button>':'')+'</li>'}).join('')+'</ul>':'<p class="soon">No posts yet.</p>';
   el.querySelectorAll('[data-rm]').forEach(function(bt){bt.onclick=function(){fetch(API+'/admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':sessionStorage.getItem('qzk')},body:JSON.stringify({action:'remove',id:+bt.getAttribute('data-rm')})}).then(function(){list(k)})}});
-  el.querySelectorAll('[data-pick]').forEach(function(bt){bt.onclick=function(){fetch(API+'/admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':sessionStorage.getItem('qzk')},body:JSON.stringify({action:'pick',id:+bt.getAttribute('data-pick')})}).then(function(){bt.textContent='Picked';bt.disabled=true})}});
   el.querySelectorAll('.rep[data-id]').forEach(function(bt){bt.onclick=function(){fetch(API+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+bt.getAttribute('data-id')})}).then(function(){bt.textContent='Reported. Thank you.';bt.disabled=true})}});
  }).catch(function(){})}
 function admin(){var el=document.getElementById('adm'),key=sessionStorage.getItem('qzk')||'';

@@ -47,7 +47,6 @@ export class Boards {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY AUTOINCREMENT, board TEXT, kind TEXT, sex TEXT, name TEXT, fields TEXT, photo TEXT, who TEXT, at INTEGER, reports INTEGER DEFAULT 0, removed INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS pb ON posts(board, at)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS reports (post INTEGER, who TEXT, PRIMARY KEY(post, who))`);
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS picks (post INTEGER, at INTEGER)`);
   }
   async fetch(req) {
     const url = new URL(req.url);
@@ -60,11 +59,6 @@ export class Boards {
       const since = +url.searchParams.get('since') || 0;
       const rows = this.sql.exec(`SELECT id, kind, sex, name, fields, photo, at, reports, removed FROM posts WHERE board = ? AND at > ? ${admin ? '' : 'AND removed = 0 AND reports < 3'} ORDER BY at DESC LIMIT 200`, board, since).toArray();
       return j({ posts: rows.map(r => ({ ...r, fields: JSON.parse(r.fields || '[]') })) });
-    }
-    if (req.method === 'GET' && url.pathname === '/pick') {
-      // Reader Photo of the Week: the newest photo the webmaster picked, if it is still up.
-      const r = this.sql.exec(`SELECT p.id, p.name, p.fields, p.photo, k.at AS picked FROM picks k JOIN posts p ON p.id = k.post WHERE p.removed = 0 AND p.reports < 3 AND p.photo != '' ORDER BY k.at DESC LIMIT 1`).toArray()[0];
-      return j({ pick: r ? { ...r, fields: JSON.parse(r.fields || '[]') } : null });
     }
     if (req.method === 'POST' && url.pathname === '/posts') {
       let b; try { b = await req.json(); } catch { return j({ error: 'Bad request' }, 400); }
@@ -94,7 +88,6 @@ export class Boards {
       const b = await req.json().catch(() => ({}));
       if (b.action === 'remove') this.sql.exec(`UPDATE posts SET removed = 1 WHERE id = ?`, +b.id);
       if (b.action === 'restore') { this.sql.exec(`UPDATE posts SET removed = 0, reports = 0 WHERE id = ?`, +b.id); this.sql.exec(`DELETE FROM reports WHERE post = ?`, +b.id); }
-      if (b.action === 'pick') this.sql.exec(`INSERT INTO picks (post, at) VALUES (?, ?)`, +b.id, Date.now());
       if (b.action === 'reported') return j({ posts: this.sql.exec(`SELECT id, board, name, fields, at, reports, removed FROM posts WHERE reports > 0 ORDER BY at DESC LIMIT 200`).toArray() });
       return j({ ok: true });
     }
