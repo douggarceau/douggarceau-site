@@ -1,8 +1,9 @@
-/* Quartzsite boards and chat rooms: posting, reading, reporting. No registration. */
+/* Quartzsite boards and chat rooms: posting, reading, reporting. Posting asks for a site account sign-in once the account service is running (accounts/account.js). */
 (function(){
 'use strict';
 var API='https://quartzsite-boards.douggarceau.workers.dev';
 var QZB={ready:false,load:load};window.QZB=QZB;
+var hdr=function(){var h={'Content-Type':'application/json'},a=window.SiteAccount?window.SiteAccount.header():{};for(var k in a)h[k]=a[k];return h};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var timer=null,cur=null,kind='',sex='',photo='';
 fetch(API+'/health').then(function(r){return r.json()}).then(function(j){if(j&&j.ok){QZB.ready=true;if(window.QZ)window.QZ.render()}}).catch(function(){});
@@ -18,7 +19,7 @@ function load(k){clearInterval(timer);cur=k;
 }
 function form(k){var b=window.QZ.BOARDS[k],box=document.getElementById('bform');
  var f=b.chat?['Message']:b.f||['Your post'];
- var h='<form class="qzform" id="pf"><label>Name to show<input name="name" maxlength="40" autocomplete="nickname"></label>';
+ var h='<form class="qzform" id="pf" data-needs-account><label>Name to show<input name="name" maxlength="40" autocomplete="nickname"></label>';
  if(b.kinds)h+='<p class="m">Section: <b id="pkind">'+esc(kind)+'</b></p>';
  if(b.sex)h+='<div id="psex" hidden><p class="m">You are:</p><div class="kinds"><button type="button" class="btn btn2 kind" data-sex="Male" aria-pressed="false">Male</button><button type="button" class="btn btn2 kind" data-sex="Female" aria-pressed="false">Female</button></div></div>';
  f.forEach(function(x,i){h+='<label>'+esc(x)+(i===0||b.chat?'<textarea name="f'+i+'" rows="'+(b.chat?2:4)+'" maxlength="2000"></textarea>':'<input name="f'+i+'" maxlength="300">')+'</label>'});
@@ -33,17 +34,17 @@ function form(k){var b=window.QZ.BOARDS[k],box=document.getElementById('bform');
   if(b.sex&&b.sex.indexOf(kind)>-1&&!sex){msg.textContent='Please tap Male or Female.';return}
   var body={board:k,kind:kind,sex:b.sex&&b.sex.indexOf(kind)>-1?sex:'',name:fd.get('name'),fields:f.map(function(x,i){return fd.get('f'+i)||''}),photo:photo,website:fd.get('website')};
   msg.textContent='Posting…';
-  fetch(API+'/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j.error){msg.textContent=j.error;return}
+  fetch(API+'/posts',{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j.error){msg.textContent=j.error;return}
    if(b.chat){e.target.querySelector('textarea').value='';msg.textContent=''}else{box.innerHTML='<p class="d" style="font-size:19px">Your post is up. Thank you.</p>'}photo='';list(k)}).catch(function(){msg.textContent='The post did not go through. Please try again.'})};
 }
-function post(body){return fetch(API+'/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function post(body){return fetch(API+'/posts',{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function groups(){var gb=document.getElementById('gbox'),gl=document.getElementById('glist'),bt=document.getElementById('gform');
- if(bt)bt.onclick=function(){gb.innerHTML='<form class="qzform" id="gf"><label>Group name<input name="g" maxlength="80" required></label><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p><button class="btn" type="submit">Start the group</button></p><p class="m" id="gmsg" role="status"></p></form>';
+ if(bt)bt.onclick=function(){gb.innerHTML='<form class="qzform" id="gf" data-needs-account><label>Group name<input name="g" maxlength="80" required></label><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p><button class="btn" type="submit">Start the group</button></p><p class="m" id="gmsg" role="status"></p></form>';
   document.getElementById('gf').onsubmit=function(e){e.preventDefault();var fd=new FormData(e.target);post({board:'groups',name:'Group',fields:[fd.get('g')],website:fd.get('website')}).then(function(j){if(j.error){document.getElementById('gmsg').textContent=j.error;return}gb.innerHTML='';draw()})}};
  function draw(){Promise.all([fetch(API+'/posts?board=groups').then(function(r){return r.json()}),fetch(API+'/posts?board=group-names').then(function(r){return r.json()})]).then(function(a){var gs=a[0].posts||[],ns=a[1].posts||[];
   gl.innerHTML=gs.length?'<ul class="rows">'+gs.map(function(g){var names=ns.filter(function(n){return n.kind===String(g.id)}).reverse();
    return'<li class="grp"><span class="t">'+esc(g.fields[0])+'</span><span class="d">'+(names.length?names.length+' signed up: '+names.map(function(n){return esc(n.fields[0])}).join(', '):'No names yet.')+'</span><span><button class="btn btn2" type="button" data-add="'+g.id+'">Add My Name</button> <button type="button" class="rep" data-gr="'+g.id+'">Report this group</button></span><span class="addf"></span></li>'}).join('')+'</ul>':'<p class="soon">No groups yet. Tap Form a Group to start one.</p>';
-  gl.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var slot=b.parentNode.nextElementSibling;slot.innerHTML='<form class="qzform"><label>Your name or nickname<input name="n" maxlength="40" required></label><button class="btn" type="submit">Add</button></form>';
+  gl.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var slot=b.parentNode.nextElementSibling;slot.innerHTML='<form class="qzform" data-needs-account><label>Your name or nickname<input name="n" maxlength="40" required></label><button class="btn" type="submit">Add</button></form>';
    slot.querySelector('form').onsubmit=function(e){e.preventDefault();post({board:'group-names',kind:b.getAttribute('data-add'),name:'Member',fields:[new FormData(e.target).get('n')]}).then(function(j){if(j.error){slot.textContent=j.error;return}draw()})}}});
   gl.querySelectorAll('[data-gr]').forEach(function(b){b.onclick=function(){fetch(API+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+b.getAttribute('data-gr')})}).then(function(){b.textContent='Reported. Thank you.';b.disabled=true})}});
  }).catch(function(){})}
@@ -59,7 +60,7 @@ function list(k){var el=document.getElementById('bposts');if(!el||!QZB.ready)ret
   el.querySelectorAll('.rep[data-id]').forEach(function(bt){bt.onclick=function(){fetch(API+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+bt.getAttribute('data-id')})}).then(function(){bt.textContent='Reported. Thank you.';bt.disabled=true})}});
  }).catch(function(){})}
 function admin(){var el=document.getElementById('adm'),key=sessionStorage.getItem('qzk')||'';
- if(!key){el.innerHTML='<form class="qzform" id="ak"><label>Webmaster key<input type="password" name="k"></label><button class="btn">Open</button></form>';document.getElementById('ak').onsubmit=function(e){e.preventDefault();sessionStorage.setItem('qzk',new FormData(e.target).get('k'));admin()};return}
+ if(!key){el.innerHTML='<form class="qzform" id="ak" data-no-account><label>Webmaster key<input type="password" name="k"></label><button class="btn">Open</button></form>';document.getElementById('ak').onsubmit=function(e){e.preventDefault();sessionStorage.setItem('qzk',new FormData(e.target).get('k'));admin()};return}
  function call(body){return fetch(API+'/admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify(body)}).then(function(r){return r.json()})}
  call({action:'reported'}).then(function(j){if(j.error){sessionStorage.removeItem('qzk');el.innerHTML='<p class="soon">That key did not work.</p>';return}
   el.innerHTML='<h2>Reported posts</h2>'+((j.posts||[]).length?'<ul class="rows">'+j.posts.map(function(x){return'<li><span class="date">'+esc(x.board)+' · '+esc(x.name)+' · '+when(x.at)+' · '+x.reports+' reports'+(x.removed?' · removed':'')+'</span><span class="d">'+esc(String(x.fields).slice(0,300))+'</span><button class="btn btn2" data-a="'+(x.removed?'restore':'remove')+'" data-id="'+x.id+'">'+(x.removed?'Restore':'Remove')+'</button></li>'}).join('')+'</ul>':'<p class="soon">No reported posts.</p>')+'<h2>All site activity</h2><div id="act"><p class="soon">Loading…</p></div>';

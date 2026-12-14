@@ -11,7 +11,7 @@ function cors(req) {
   return {
     'Access-Control-Allow-Origin': ORIGINS.includes(o) ? o : ORIGINS[0],
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key, Authorization',
     'Vary': 'Origin',
   };
 }
@@ -22,6 +22,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
     const url = new URL(req.url);
     if (url.pathname === '/health') return json(req, { ok: true });
+    if (req.method === 'POST' && url.pathname === '/posts' && env.ACCOUNTS && !(await signedIn(req, env))) return json(req, { error: 'Please sign in or create an account to post.' }, 401);
     const id = env.BOARDS.idFromName('quartzsite');
     const stub = env.BOARDS.get(id);
     const ip = req.headers.get('CF-Connecting-IP') || '';
@@ -34,6 +35,16 @@ export default {
     return out;
   },
 };
+
+// Posting needs a site account (tools/site-accounts). If the account service cannot be reached, posting stays open as before.
+async function signedIn(req, env) {
+  const auth = req.headers.get('Authorization') || '';
+  try {
+    const r = await env.ACCOUNTS.fetch('https://site-accounts/me', { headers: { Authorization: auth } });
+    if (!r.ok) return true;
+    return !!(await r.json()).user;
+  } catch { return true; }
+}
 
 async function hash(s) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));

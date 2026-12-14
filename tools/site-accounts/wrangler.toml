@@ -10,3 +10,8 @@ class_name = "Accounts"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Accounts"]
+
+[vars]
+MAIL_FROM = "Island News Media <accounts@islandnewsmedia.com>"
+
+# Password reset emails need the RESEND_API_KEY secret (set by the workflow from the repository secret).

@@ -6,6 +6,8 @@ const HOSTS = ['douggarceau.com','jamestownislandnews.com','rhodeislandhurricane
 const ORIGINS = HOSTS.flatMap(h => ['https://' + h, 'https://www.' + h]);
 const ITER = 100000; // highest PBKDF2 count Workers allows
 const SESSION_DAYS = 90;
+const RESET_MINUTES = 60;
+const MAIL_FROM_DEFAULT = 'Island News Media <accounts@islandnewsmedia.com>';
 
 function cors(req) {
   const o = req.headers.get('Origin') || '';
@@ -13,11 +15,11 @@ function cors(req) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
     const url = new URL(req.url);
     let res;
-    if (url.pathname === '/health') res = Response.json({ ok: true });
+    if (url.pathname === '/health') res = Response.json({ ok: true, reset: !!env.RESEND_API_KEY });
     else {
       const o = req.headers.get('Origin') || '';
       if (req.method === 'POST' && !ORIGINS.includes(o)) res = Response.json({ error: 'Not allowed' }, { status: 403 });
@@ -26,7 +28,15 @@ export default {
         const h = new Headers(req.headers);
         h.set('X-Who', await sha(req.headers.get('CF-Connecting-IP') || '', 12));
         h.set('X-Site', o.replace(/^https:\/\/(www\.)?/, ''));
+        h.set('X-Mail', env.RESEND_API_KEY ? '1' : '0');
         res = await stub.fetch(new Request(req.url, { method: req.method, headers: h, body: req.method === 'POST' ? await req.text() : undefined }));
+        if (url.pathname === '/forgot') {
+          // The mail goes out after the answer, so the answer looks and times the same whether or not the email has an account.
+          const d = await res.json().catch(() => ({}));
+          if (d.mail) ctx.waitUntil(sendReset(env, d.mail.to, d.mail.link, d.mail.site));
+          res = Response.json({ ok: true, message: 'If that email has an account, a reset link is on its way. It works for one hour.' }, { status: d.error ? res.status : 200 });
+          if (d.error) res = Response.json({ error: d.error }, { status: 429 });
+        }
       }
     }
     const out = new Response(res.body, res);
@@ -35,6 +45,12 @@ export default {
     return out;
   },
 };
+
+async function sendReset(env, to, link, site) {
+  const text = `Someone asked to reset the password for this email address on ${site}.\n\nTo choose a new password, open this link within one hour:\n${link}\n\nIf you did not ask for this, you can ignore this email. Your password stays the same.`;
+  await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Authorization': 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: env.MAIL_FROM || MAIL_FROM_DEFAULT, to: [to], subject: 'Reset your password', text }) }).catch(() => {});
+}
 
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -54,6 +70,7 @@ export class Accounts {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE, salt TEXT, hash TEXT, site TEXT, at INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user INTEGER, site TEXT, at INTEGER, expires INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS tries (k TEXT, at INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS resets (token TEXT PRIMARY KEY, user INTEGER, expires INTEGER, used INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS tk ON tries(k, at)`);
   }
   limited(keys, max, ms) {
@@ -80,6 +97,32 @@ export class Accounts {
     let b; try { b = await req.json(); } catch { return j({ error: 'Bad request' }, 400); }
     if (url.pathname === '/logout') { if (auth) this.sql.exec(`DELETE FROM sessions WHERE token = ?`, await sha(auth)); return j({ ok: true }); }
     if (b.website) return j({ error: 'Please try again.' }, 400); // hidden field that only robots fill in
+    if (url.pathname === '/reset') {
+      const pw = String(b.password || '');
+      if (pw.length < 8 || pw.length > 200) return j({ error: 'Passwords need at least 8 characters.' }, 400);
+      if (this.limited(['rs:' + who], 20, 6e5)) return j({ error: 'Too many tries. Please wait ten minutes.' }, 429);
+      const t = await sha(String(b.token || ''));
+      const r = this.sql.exec(`SELECT user FROM resets WHERE token = ? AND used = 0 AND expires > ?`, t, Date.now()).toArray()[0];
+      if (!r) return j({ error: 'This reset link has expired or was already used. Please ask for a new one.' }, 400);
+      const salt = rand(16), hash = await pbkdf2(pw, salt);
+      this.sql.exec(`UPDATE users SET salt = ?, hash = ? WHERE id = ?`, salt, hash, r.user);
+      this.sql.exec(`DELETE FROM resets WHERE user = ?`, r.user);
+      this.sql.exec(`DELETE FROM sessions WHERE user = ?`, r.user); // signs out everywhere
+      const email = this.sql.exec(`SELECT email FROM users WHERE id = ?`, r.user).one().email;
+      return j({ token: await this.session(r.user, site), user: { email } });
+    }
+    if (url.pathname === '/forgot') {
+      if (req.headers.get('X-Mail') !== '1') return j({ ok: true });
+      const email = String(b.email || '').trim().toLowerCase();
+      if (!EMAIL.test(email)) return j({ ok: true });
+      if (this.limited(['fg:' + who], 5, 36e5) || this.limited(['fe:' + await sha(email, 8)], 3, 36e5)) return j({ error: 'Too many requests. Please try again in an hour.' }, 429);
+      const u = this.sql.exec(`SELECT id FROM users WHERE email = ?`, email).toArray()[0];
+      if (!u) return j({ ok: true });
+      const token = rand(32);
+      this.sql.exec(`DELETE FROM resets WHERE expires < ?`, Date.now());
+      this.sql.exec(`INSERT INTO resets (token, user, expires) VALUES (?,?,?)`, await sha(token), u.id, Date.now() + RESET_MINUTES * 6e4);
+      return j({ ok: true, mail: { to: email, site, link: 'https://' + (site || 'douggarceau.com') + '/?account-reset=' + token } });
+    }
     const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || '');
     if (!EMAIL.test(email) || email.length > 254) return j({ error: 'Please enter a valid email address.' }, 400);
     if (pw.length < 8 || pw.length > 200) return j({ error: 'Passwords need at least 8 characters.' }, 400);
