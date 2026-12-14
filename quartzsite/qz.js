@@ -235,6 +235,7 @@ function render(){
  if(window.QZB&&(BOARDS[k]||k==='admin'))window.QZB.load(k);
  document.querySelectorAll('[data-jump]').forEach(function(l){l.onclick=function(e){e.preventDefault();var t=document.getElementById(l.getAttribute('data-jump'));if(t)t.scrollIntoView({behavior:'smooth'})}});
  document.title=(k==='front'?'':title(k.indexOf('story/')===0?'news':k)+' · ')+'Quartzsite, Arizona Community Website';
+ try{var hk=(location.hash||'').slice(1),wp=hk.indexOf('story/')===0?'/quartzsite/s/'+hk.slice(6)+'/':'/quartzsite/';if(location.pathname!==wp)history.replaceState(history.state,'',wp+location.search+location.hash)}catch(_){}
 }
 
 function actRow(x){var L=[['What',x.w],['Where',x.p],['When',x.d&&x.t?x.d+', '+x.t.charAt(0).toLowerCase()+x.t.slice(1):(x.d||x.t)],['Season',x.s],["Who's welcome",x.o],['Cost',x.c],['Running since',x.y],['Contact',x.k]];
