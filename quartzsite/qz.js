@@ -37,6 +37,7 @@ var SIDE=[
  ['fuel','Propane and Fuel'],
  ['gas','Gas and Propane Prices'],
  ['camping-rules','Camping Rules and Permits'],
+ ['laposa','La Posa Front Office'],
  ['weather','Weather Alerts'],
  ['calendar','Event Calendar'],
  ['open-season',"What's Open This Season"],
@@ -48,6 +49,8 @@ var SIDE=[
  ['personals','Personals'],
  ['lost-pets','Lost Pets'],
  ['roommates','Roommate, RV Mate, or Tent and Campsite Mate Wanted'],
+ ['stores','Stores in Quartzsite'],
+ ['jobs','Local Help Wanted'],
  ['media','Local Media'],
  ['news-sources','Other Quartzsite News Sources'],
  ['newcomers',"Newcomer's Guide"],
@@ -101,6 +104,10 @@ var PAGES={
  'festivals':{t:'Major Music and Festival Events Within 50 Miles'},
  'donate':{t:'Support This Site'},
  'media':{t:'Local Media'},
+ 'stores':{t:'Stores in Quartzsite'},
+ 'jobs':{t:'Local Help Wanted'},
+ 'advertise':{t:'Advertise'},
+ 'laposa':{t:'La Posa Front Office',l:'Where to pay for a La Posa Long-Term Visitor Area permit, and what the camping area has.',get:function(){return(D.fun&&D.fun.laposa)||[]}},
  'facts':{t:'Quartzsite Facts',sec:'facts'},
  'funlinks':{t:'10 Fun Links',get:function(){return(D.fun&&D.fun.items)||[]}},
  'news-sources':{t:'Other Quartzsite News Sources',l:'Other places that report Quartzsite news and events. Each link was opened and checked on Dec. 14, 2026.',get:function(){return(D.fun&&D.fun.sources)||[]}}
@@ -109,7 +116,7 @@ var HUBS={
  fun:{t:'Things to Do',l:'Shows, music, dances, groups and gatherings in and around Quartzsite.',rows:['calendar','concerts','shows','rockgem','festivals','activities','funlinks','music-night','jams','musicians','hippies','hippies-chat','photos','chat','sights','critters','hometowns']},
  camping:{t:'Winter Camping in Quartzsite',l:'What winter visitors need: where to camp, where to dump and fill, mail, medical care and the rules on federal land.',rows:['newcomers','camping-rules','water','mail','showers','fuel','medical','weather','safety','internet','getting','sights','shows']},
  newcomers:{t:"Newcomer's Guide",l:'Start here if this is your first winter in Quartzsite: where to camp, where to get water and dump, where to meet people and what to do. Each page lists sources.',rows:['fun','activities','chat','camping-rules','water','mail','fuel','showers','medical','emergency','safety','weather','internet','delivery','town','gas','rockgem','distances','map']},
- intown:{t:'In Town',l:'Businesses and services in the town of Quartzsite.',rows:['restaurants','bars','music-venues','treats','groceries','pharmacy','laundry','banks','fuel','rv-repair','tires','camping-supply','gyms','showers','rvparks','lodging','rockshops','shops','open-season']},
+ intown:{t:'In Town',l:'Businesses and services in the town of Quartzsite.',rows:['stores','restaurants','bars','music-venues','treats','groceries','pharmacy','laundry','banks','fuel','rv-repair','tires','camping-supply','gyms','showers','rvparks','lodging','rockshops','shops','open-season']},
  services:{t:'Services and Safety',rows:['emergency','medical','pharmacy','internet','delivery','safety','weather','border','scams','marijuana','guns','pets','town','gov','facts']},
  community:{t:'Community',l:'Boards where anyone can post. Groups and events are run by the volunteers who post them.',rows:['activities','announcements','classifieds','volunteer','musicians','music-night','jams','hippies','hippies-chat','personals','chat','photos','hometowns','lost-pets','roommates','lostfound','rides','pets-board','checkin','swap','critters','cleanup']}
 };
@@ -177,7 +184,7 @@ function render(){
  nav(k);window.scrollTo(0,0);
  if(k==='front'){
   var st=storiesSorted();
-  h='<h1 class="sr">Quartzsite, Arizona</h1><p class="lede">'+fd(today())+'</p><p class="qzdonate"><a href="#donate">Community supported. Please donate.</a></p>'+todayStrip()+wxPanel()
+  h='<h1 class="sr">Quartzsite, Arizona Community Website</h1><p class="lede">'+fd(today())+'</p><p class="qzdonate"><a href="#donate">Community supported. Please donate.</a></p><p class="qzdonate"><a href="#advertise">Local businesses, please support by advertising. We&#x27;ll even build the ad.</a></p>'+todayStrip()+wxPanel()
    +'<section class="panel"><h2>Coming Up in Quartzsite</h2><ul class="rows">'+upcoming((D.cal&&D.cal.events||[]).concat(D.concerts&&D.concerts.events||[])).slice(0,8).map(evRow).join('')+'</ul><p><a class="btn btn2" href="#calendar">Full event calendar</a></p></section>'
    +'<section class="panel"><h2>Join In</h2>'+navRows(['activities','hippies','chat','photos','music-night','musicians','personals','classifieds'])+'</section>'
    +'<section class="panel"><h2>Latest Quartzsite News</h2><ul class="rows">'+st.slice(0,6).map(storyRow).join('')+'</ul><p><a class="btn btn2" href="#news">All Quartzsite news</a></p></section>'
@@ -204,8 +211,10 @@ function render(){
   var cats=(D.dir&&D.dir.cats)||[];h='<h1 class="room">Business Directory</h1><p class="lede">Businesses and services in Quartzsite. Confirm hours before you go.</p>'+cats.map(function(c){var it=DIR(c);return it.length?'<section class="panel"><h2>'+esc(c)+'</h2>'+list(it)+'</section>':''}).join('');
  }else if(k==='gas'){var fs=DIR('Fuel and propane').filter(function(x){return!/Supercharger/.test(x.n)});
   h='<h1 class="room">Gas and Propane Prices</h1><p class="lede">Fuel prices in Quartzsite change often. Current prices for each station are on <a href="https://www.gasbuddy.com/gasprices/arizona/quartzsite" target="_blank" rel="noopener">GasBuddy\'s Quartzsite page</a>, which shows when each price was last reported.</p><section class="panel"><h2>Fuel Stations in Quartzsite</h2><ul class="rows">'+fs.map(function(x){return'<li><span class="t">'+esc(x.n)+'</span><span class="m">'+esc(x.a)+'</span>'+(x.b?'<span class="d">'+esc(x.b)+'</span>':'')+'<span class="s">'+dirLink(x.a)+'</span></li>'}).join('')+'</ul></section>'+navRows(['fuel','distances']);
-}else if(k==='media'){
-  h='<h1 class="room">Local Media</h1><p class="lede">Radio, newspapers and scanner feeds for the Quartzsite area, plus jam band radio.</p>'+((D.fun&&D.fun.media)||[]).map(function(g){return'<section class="panel"><h2>'+esc(g.h)+'</h2><ul class="rows">'+g.items.map(function(x){var r=itemRow(x);return x.live?r.replace(/<\/li>$/,'<a class="qzlive" href="'+esc(x.live)+'" target="_blank" rel="noopener">Listen Live</a></li>'):r}).join('')+'</ul></section>'}).join('');
+}else if(k==='media'||k==='stores'||k==='jobs'){var LD={media:'Radio, newspapers, scanner feeds and radio channels for the Quartzsite area, plus jam band radio.',stores:'Groceries, camping supplies, RV dealers and repair, oil changes, firewood and ice, and liquor in and around Quartzsite. Miles are from the center of town.',jobs:'Job openings in Quartzsite and where to look for more. Check each listing with the employer before you apply.'};
+  h='<h1 class="room">'+esc(title(k))+'</h1><p class="lede">'+LD[k]+'</p>'+((D.fun&&D.fun[k])||[]).map(function(g){return'<section class="panel"><h2>'+esc(g.h)+'</h2><ul class="rows">'+g.items.map(function(x){var r=itemRow(x),add='';if(x.live)add+='<a class="qzlive" href="'+esc(x.live)+'" target="_blank" rel="noopener">Listen Live</a>';if(k==='stores'&&x.address&&/^\d/.test(x.address))add+='<a class="qzlive" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(x.address)+'" target="_blank" rel="noopener">Directions</a>';return add?r.replace(/<\/li>$/,add+'</li>'):r}).join('')+'</ul></section>'}).join('')+(k==='jobs'?'<p class="lede"><a href="#classifieds">Hiring? Post a help wanted ad in the Quartzsite Classified Ads.</a></p>':'');
+ }else if(k==='advertise'){
+  h='<h1 class="room">Advertise</h1><section class="panel qzdon"><h2>Put your business in front of the Quartzsite area</h2><p>A box in the side panel of the Quartzsite, Arizona Community Website runs $30 for 30 days. It carries your name, a line about you and a link or phone number, and it shows on every page, on desktop and phone.</p><p><strong>No money up front. No design needed.</strong> Send your business name, a logo or photo, a line about you and a phone number or website. We design the ad, run it and bill you.</p><ul class="rows"><li><span class="t">Side panel box</span><span class="d">$30 for 30 days. Shows on every page.</span></li><li><span class="t">Larger ads</span><span class="d">Ask us.</span></li></ul><p><a class="btn qzpay" href="mailto:publisher@islandnewsmedia.com?subject=Advertising%20on%20the%20Quartzsite%2C%20Arizona%20Community%20Website">Advertise with us</a></p><p class="qzsmall">publisher@islandnewsmedia.com</p></section>';
  }else if(k==='donate'){
   h='<h1 class="room">Support This Site</h1><section class="panel qzdon"><p>Researching and maintaining these sites come with real costs, and your support keeps them online and the research going. If you&#x27;ve used the listings, the stories or the research, please send what you believe is fair. Thank you.</p><p><a class="btn qzpay" href="https://donate.stripe.com/eVq28s4nr6fn32K0i42cg00" target="_blank" rel="noopener">Donate by credit or debit card</a></p><p class="qzcards" aria-label="Cards accepted"><span class="qzcard">VISA</span><span class="qzcard">Mastercard</span><span class="qzcard">AMEX</span><span class="qzcard">Discover</span><span class="qzcard">Apple Pay</span><span class="qzcard">Google Pay</span></p><p class="qzsmall">Card payments are processed securely by Stripe.</p><div class="btcbox"><p class="btch">Donate with Bitcoin</p><p class="qzsmall">Send on the Bitcoin network only (not Bitcoin Cash or other networks).</p><code>32vkMa1Lixt3zBsStWmqNRubpotAPVkdWf</code><button type="button" onclick="navigator.clipboard.writeText(\'32vkMa1Lixt3zBsStWmqNRubpotAPVkdWf\');this.textContent=\'Copied\'">Copy address</button> <a href="bitcoin:32vkMa1Lixt3zBsStWmqNRubpotAPVkdWf">Open in wallet app</a></div></section>';
  }else if(k==='festivals'){var FP=['Arise Alliance Church gospel','Tyson Wells Rock','Desert Gardens International','Parker 400','Quartzsite Sports','Content Creators','QuartzFest','QIA Pow Wow','BlueWater headline','Quartzsite Quilt','Quartzsite Gold Show','Colorado River Fair','Buck Connors'];var AL=D.actfull?[].concat.apply([],D.actfull.groups.map(function(g){return g.items})):[];
@@ -225,7 +234,7 @@ function render(){
  if(k==='map')mapInit();
  if(window.QZB&&(BOARDS[k]||k==='admin'))window.QZB.load(k);
  document.querySelectorAll('[data-jump]').forEach(function(l){l.onclick=function(e){e.preventDefault();var t=document.getElementById(l.getAttribute('data-jump'));if(t)t.scrollIntoView({behavior:'smooth'})}});
- document.title=(k==='front'?'':title(k.indexOf('story/')===0?'news':k)+' · ')+'Quartzsite, Arizona';
+ document.title=(k==='front'?'':title(k.indexOf('story/')===0?'news':k)+' · ')+'Quartzsite, Arizona Community Website';
 }
 
 function actRow(x){var L=[['What',x.w],['Where',x.p],['When',x.d&&x.t?x.d+', '+x.t.charAt(0).toLowerCase()+x.t.slice(1):(x.d||x.t)],['Season',x.s],["Who's welcome",x.o],['Cost',x.c],['Running since',x.y],['Contact',x.k]];
@@ -274,7 +283,7 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=12').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=13').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });
