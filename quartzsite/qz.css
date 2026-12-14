@@ -97,3 +97,14 @@ footer.site-footer{margin-top:40px;padding-top:22px;border-top:1px solid rgba(25
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6) .wm27 .n.qzn{white-space:normal!important;line-height:.95!important}
 :root[data-t27] #nav.qzn2 .nb27,html[data-t27] body #nav .nb27{font:600 16px/1.1 var(--f-tx)!important;padding:12px 14px!important}
 @media(max-width:600px){html[data-t27] body #nav .nb27{font-size:15px!important;padding:11px 10px!important}.wm27 .k{letter-spacing:.2em!important;font-size:12px!important}}
+
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qzpin span{display:block;width:22px;height:22px;border-radius:50%;border:3px solid #0B0D10;box-shadow:0 0 0 2px #fff}
+.qzdot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:1px solid #fff}
+.mapctl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.mapctl .kind[aria-pressed=false]{opacity:.55}
+.mapbtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.leaflet-popup-content{font-size:17px;line-height:1.4}
+.leaflet-popup-content a{color:#1F5BFF}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important;font-size:24px!important}
+.grp{display:flex;flex-direction:column;gap:6px}

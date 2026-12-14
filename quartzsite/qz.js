@@ -13,10 +13,21 @@ function today(){var d=new Date();var az=new Date(d.toLocaleString('en-US',{time
 function isNew(s){if(!s)return false;var t=Date.parse(String(s).slice(0,10)+'T12:00:00-07:00');return Date.now()-t<36e5*24}
 
 /* ---------- top menu ---------- */
-var NAV=[['front','Front Page'],['news','Quartzsite News'],['calendar','Event Calendar'],['camping','Winter Camping in Quartzsite'],['intown','In Town'],['services','Services and Safety'],['community','Community'],['faith','Religious Services'],['map','Map'],['distances','Distances'],['directory','Business Directory']];
+var NAV=[['front','Front Page'],['fun','Things to Do'],['calendar','Event Calendar'],['community','Community'],['news','Quartzsite News'],['camping','Winter Camping in Quartzsite'],['intown','In Town'],['services','Services and Safety'],['faith','Religious Services'],['map','Map'],['distances','Distances'],['directory','Business Directory']];
 
 /* ---------- side panel: add a box by adding a line here ---------- */
 var SIDE=[
+ ['Things to Do'],
+ ['calendar','Event Calendar'],
+ ['concerts','Concerts and Live Performances in Quartzsite'],
+ ['activities','Activities and Groups'],
+ ['funlinks','10 Fun Links'],
+ ['music-night',"Doug's Music Night"],
+ ['hippies','Hippies and Jam Band Folks'],
+ ['photos','Submit Your Photos'],
+ ['chat','Quartzsite Chat Room'],
+ ['shows','Big Show Guide: RV, Gem and Mineral Shows'],
+ ['festivals','Major Music and Festival Events Within 50 Miles'],
  ['Winter Camper Needs'],
  ['water','Dump, Water and Trash Stations'],
  ['mail','Mail and Package Pickup'],
@@ -29,19 +40,13 @@ var SIDE=[
  ['open-season',"What's Open This Season"],
  ['rv-repair','RV Repair'],
  ['More in Quartzsite'],
- ['concerts','Concerts and Live Performances in Quartzsite'],
- ['shows','Big Show Guide: RV, Gem and Mineral Shows'],
- ['festivals','Major Music and Festival Events Within 50 Miles'],
- ['music-night',"Doug's Music Night"],
  ['gov','Local Government Announcements'],
  ['announcements','Community Announcements'],
  ['classifieds','Quartzsite Classified Ads'],
- ['chat','Quartzsite Chat Room'],
- ['hippies','Hippies and Jam Band Folks'],
  ['personals','Personals'],
  ['lost-pets','Lost Pets'],
  ['roommates','Roommate, RV Mate, or Tent and Campsite Mate Wanted'],
- ['photos','Submit Your Photos'],
+ ['news-sources','Other Quartzsite News Sources'],
  ['newcomers',"Newcomer's Guide"],
  ['emergency','Emergency Information'],
  ['distances','Distances'],
@@ -91,21 +96,24 @@ var PAGES={
  'town':{t:'Town Government and Public Services',get:function(){return V('government').concat(DIR('Community and public services'))}},
  'open-season':{t:"What's Open This Season",l:'Many Quartzsite businesses keep seasonal hours that change during the winter. Confirmed seasonal hours will be listed here as each business posts them; until then, check the In Town listings and call ahead.',soon:1},
  'festivals':{t:'Major Music and Festival Events Within 50 Miles',soon:1},
- 'facts':{t:'Quartzsite Facts',sec:'facts'}
+ 'facts':{t:'Quartzsite Facts',sec:'facts'},
+ 'funlinks':{t:'10 Fun Links',get:function(){return(D.fun&&D.fun.items)||[]}},
+ 'news-sources':{t:'Other Quartzsite News Sources',soon:1}
 };
 var HUBS={
+ fun:{t:'Things to Do',l:'Shows, music, dances, groups and gatherings in and around Quartzsite.',rows:['calendar','concerts','shows','festivals','activities','funlinks','music-night','jams','musicians','hippies','hippies-chat','photos','chat','sights','critters','hometowns']},
  camping:{t:'Winter Camping in Quartzsite',l:'What winter visitors need: where to camp, where to dump and fill, mail, medical care and the rules on federal land.',rows:['newcomers','camping-rules','water','mail','showers','fuel','medical','weather','safety','internet','getting','sights','shows']},
  newcomers:{t:"Newcomer's Guide",l:'Start here if this is your first winter in Quartzsite. Each page lists sources.',rows:['camping-rules','water','mail','fuel','showers','medical','emergency','safety','weather','internet','delivery','town']},
  intown:{t:'In Town',l:'Businesses and services in the town of Quartzsite.',rows:['restaurants','bars','music-venues','treats','groceries','pharmacy','laundry','banks','fuel','rv-repair','tires','camping-supply','gyms','showers','rvparks','lodging','rockshops','shops','open-season']},
  services:{t:'Services and Safety',rows:['emergency','medical','pharmacy','internet','delivery','safety','weather','border','scams','marijuana','guns','pets','town','gov','facts']},
- community:{t:'Community',l:'Boards where anyone can post. Groups and events are run by the volunteers who post them.',rows:['announcements','classifieds','volunteer','activities','musicians','music-night','jams','hippies','hippies-chat','personals','chat','photos','hometowns','lost-pets','roommates','lostfound','rides','pets-board','checkin','swap','critters','cleanup']}
+ community:{t:'Community',l:'Boards where anyone can post. Groups and events are run by the volunteers who post them.',rows:['activities','announcements','classifieds','volunteer','musicians','music-night','jams','hippies','hippies-chat','personals','chat','photos','hometowns','lost-pets','roommates','lostfound','rides','pets-board','checkin','swap','critters','cleanup']}
 };
 /* community boards: open posting; posting goes live when the board server is connected */
 var BOARDS={
  announcements:{t:'Community Announcements',l:'Post your own Quartzsite-related announcement. Official town notices are under Local Government Announcements.',f:['What is the announcement?','Date and place, if any','Contact (optional)']},
  classifieds:{t:'Quartzsite Classified Ads',l:'Two kinds of ads: Help Wanted and For Sale.',kinds:['Help Wanted','For Sale'],f:['What is it?','Price or pay','Contact information'],photo:1},
  volunteer:{t:'Volunteer Board: Needing Help and Offering Help',l:'If you need a hand, post what you need. If you can help, post what you can do.',kinds:['Needing Help','Offering Help'],f:['What help?','When and where','Contact']},
- activities:{t:'Activities',l:'Groups are run by the volunteers who post them. To start a group, post it here.',kinds:['Hiking','Yoga','Mahjong and Card Games','Rockhounding and Gem Hunting','Off-Road and ATV Rides','Pickleball','Potlucks and Campfire Nights','Stargazing','Metal Detecting','Arts, Crafts and Jewelry Making','Other'],f:['What are you trying to do?','What day, time and place?','Do you want help setting it up?','Contact']},
+ activities:{t:'Activities and Groups',groups:1,l:'Groups are run by the volunteers who post them. To start a group, post it here.',kinds:['Hiking','Yoga','Mahjong and Card Games','Rockhounding and Gem Hunting','Off-Road and ATV Rides','Pickleball','Potlucks and Campfire Nights','Stargazing','Metal Detecting','Arts, Crafts and Jewelry Making','Other'],f:['What are you trying to do?','What day, time and place?','Do you want help setting it up?','Contact']},
  musicians:{t:'Musicians Board',l:'Musicians in Quartzsite this winter: list what you play and the gear you brought.',f:['Name to show','Instrument','Gear you brought','How to reach you']},
  'music-night':{t:"Doug's Music Night",l:'A music night is coming. Date and place have not been set. Musicians can list themselves on the Musicians Board.',soon:1,link:'musicians'},
  jams:{t:'Jam Sessions and Music Nights',l:'Post a jam session or music night.',f:['What and who can join','Day, time and place','Contact']},
@@ -130,7 +138,7 @@ function nav(cur){var top=cur;['newcomers'].concat(HUBS.camping.rows).forEach(fu
  if(HUBS.intown.rows.indexOf(cur)>-1)top='intown';if(HUBS.services.rows.indexOf(cur)>-1&&!(cur in HUBS))top=top==='camping'?top:'services';if(BOARDS[cur])top='community';if(cur.indexOf('story/')===0)top='news';
  document.getElementById('nav').innerHTML=NAV.map(function(n){return'<a class="nb27" href="#'+n[0]+'"'+(n[0]===top?' aria-current="page"':'')+'>'+esc(n[1])+'</a>'}).join('')}
 function side(){document.getElementById('side').innerHTML=SIDE.map(function(s){return s.length===1?'<h3>'+esc(s[0])+'</h3>':'<a class="sbox" href="#'+s[0]+'">'+esc(s[1])+'</a>'}).join('')}
-function title(k){if(PAGES[k])return PAGES[k].t;if(HUBS[k])return HUBS[k].t;if(BOARDS[k])return BOARDS[k].t;var m={gov:'Local Government Announcements',calendar:'Event Calendar',concerts:'Concerts and Live Performances in Quartzsite',shows:'Big Show Guide: RV, Gem and Mineral Shows',faith:'Religious Services and Spiritual Observances',news:'Quartzsite News',map:'Interactive Map',distances:'Distances',directory:'Business Directory'};return m[k]||k}
+function title(k){if(PAGES[k])return PAGES[k].t;if(HUBS[k])return HUBS[k].t;if(BOARDS[k])return BOARDS[k].t;var m={fun:'Things to Do',gov:'Local Government Announcements',calendar:'Event Calendar',concerts:'Concerts and Live Performances in Quartzsite',shows:'Big Show Guide: RV, Gem and Mineral Shows',faith:'Religious Services and Spiritual Observances',news:'Quartzsite News',map:'Interactive Map',distances:'Distances',directory:'Business Directory'};return m[k]||k}
 
 /* ---------- row renderers ---------- */
 function itemRow(x){
@@ -159,10 +167,11 @@ function render(){
  nav(k);window.scrollTo(0,0);
  if(k==='front'){
   var st=storiesSorted();
-  h='<h1 class="room">Quartzsite, Arizona</h1><p class="lede">'+fd(today())+'</p>'+wxPanel()
+  h='<h1 class="sr">Quartzsite, Arizona</h1><p class="lede">'+fd(today())+'</p>'+wxPanel()
+   +'<section class="panel"><h2>Coming Up in Quartzsite</h2><ul class="rows">'+upcoming((D.cal&&D.cal.events||[]).concat(D.concerts&&D.concerts.events||[])).slice(0,8).map(evRow).join('')+'</ul><p><a class="btn btn2" href="#calendar">Full event calendar</a></p></section>'
+   +'<section class="panel"><h2>Join In</h2>'+navRows(['activities','hippies','chat','photos','music-night','musicians','personals','classifieds'])+'</section>'
    +'<section class="panel"><h2>Latest Quartzsite News</h2><ul class="rows">'+st.slice(0,6).map(storyRow).join('')+'</ul><p><a class="btn btn2" href="#news">All Quartzsite news</a></p></section>'
-   +'<section class="panel"><h2>Local Government Announcements</h2>'+govRows(6)+'<p><a class="btn btn2" href="#gov">All announcements</a></p></section>'
-   +'<section class="panel"><h2>Coming Up in Quartzsite</h2><ul class="rows">'+upcoming(D.cal&&D.cal.events).slice(0,6).map(evRow).join('')+'</ul><p><a class="btn btn2" href="#calendar">Full event calendar</a></p></section>'
+   +'<section class="panel"><h2>Local Government Announcements</h2>'+govRows(4)+'<p><a class="btn btn2" href="#gov">All announcements</a></p></section>'
    +factOfDay();
  }else if(k==='news'){
   h='<h1 class="room">Quartzsite News</h1><section class="panel"><ul class="rows">'+storiesSorted().map(storyRow).join('')+'</ul></section>'
@@ -200,6 +209,8 @@ function render(){
 
 function boardPage(k){var b=BOARDS[k];var h='<h1 class="room">'+esc(b.t)+'</h1>'+(b.l?'<p class="lede">'+esc(b.l)+'</p>':'');
  if(b.soon)return h+(b.link?navRows([b.link]):'');
+ if(b.groups){h+='<section class="panel"><h2>Groups</h2><p class="d" style="font-size:19px">Start a group with one tap, then others can add their names.</p><p><button class="btn" type="button" id="gform"'+(window.QZB&&QZB.ready?'':' disabled')+'>Form a Group</button></p><div id="gbox"></div><div id="glist">'+(window.QZB&&QZB.ready?'':'<p class="soon">Groups open when posting opens.</p>')+'</div></section>';
+  h+='<section class="panel"><h2>What Campers Do in Quartzsite</h2>'+list(D.acts&&D.acts.items)+'</section>'}
  h+='<section class="panel" id="bform"><p><button class="btn" type="button" id="bopen"'+(window.QZB&&QZB.ready?'':' disabled')+'>'+(b.chat?'Join the chat':(b.post||'Write a post'))+'</button></p>'+(b.note?'<p class="d" style="font-size:19px">'+esc(b.note)+'</p>':'')+(window.QZB&&QZB.ready?'':'<p class="soon">Posting opens soon.</p>')+'</section>';
  if(b.kinds)h+='<section class="panel"><h2>Choose a section</h2><div class="kinds">'+b.kinds.map(function(x,i){return'<button type="button" class="btn btn2 kind" data-kind="'+esc(x)+'" aria-pressed="'+(i===0)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
  h+='<section class="panel"><h2>'+(b.chat?'Messages':'Posts')+'</h2><div id="bposts"><p class="soon">No posts yet.</p></div></section>';
@@ -235,8 +246,8 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 /* ---------- visit counter, shown only to the publisher (?mh) ---------- */
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
-var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=1').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks'};
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=2').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });

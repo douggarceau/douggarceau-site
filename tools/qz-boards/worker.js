@@ -3,7 +3,7 @@
 // Readers can report a post; a post with 3 reports is hidden until the webmaster reviews it.
 // The webmaster removes or restores posts with the ADMIN_KEY secret.
 const ORIGINS = ['https://douggarceau.com', 'https://www.douggarceau.com'];
-const BOARDS = ['announcements','classifieds','volunteer','activities','musicians','jams','chat','photos','hometowns','lostfound','rides','pets-board','checkin','swap','critters','cleanup','hippies','hippies-chat','personals','lost-pets','roommates'];
+const BOARDS = ['announcements','classifieds','volunteer','activities','musicians','jams','chat','photos','hometowns','lostfound','rides','pets-board','checkin','swap','critters','cleanup','hippies','hippies-chat','personals','lost-pets','roommates','groups','group-names'];
 const LIMITS = { text: 2000, field: 300, photo: 600000 };
 
 function cors(req) {
@@ -65,7 +65,7 @@ export class Boards {
       if (!BOARDS.includes(b.board)) return j({ error: 'Unknown board' }, 400);
       if (b.website) return j({ ok: true }); // hidden field filled in by spam robots
       const now = Date.now();
-      const isChat = /chat$/.test(b.board);
+      const isChat = /chat$|group-names/.test(b.board);
       const last = this.sql.exec(`SELECT at FROM posts WHERE who = ? ORDER BY at DESC LIMIT 1`, who).toArray()[0];
       if (last && now - last.at < (isChat ? 4000 : 60000)) return j({ error: 'Please wait a minute before posting again.' }, 429);
       const day = this.sql.exec(`SELECT COUNT(*) AS n FROM posts WHERE who = ? AND at > ?`, who, now - 864e5).toArray()[0].n;

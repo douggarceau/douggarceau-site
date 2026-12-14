@@ -13,6 +13,7 @@ function load(k){clearInterval(timer);cur=k;
  var b=window.QZ.BOARDS[k];kind=b.kinds?b.kinds[0]:'';sex='';photo='';
  document.querySelectorAll('.kinds .kind').forEach(function(el){el.onclick=function(){kind=el.getAttribute('data-kind');document.querySelectorAll('.kinds .kind').forEach(function(x){x.setAttribute('aria-pressed',x===el)});list(k)}});
  var open=document.getElementById('bopen');if(open&&QZB.ready)open.onclick=function(){form(k)};
+ if(b.groups&&QZB.ready)groups();
  list(k);if(b.chat)timer=setInterval(function(){if(cur===k)list(k)},6000);
 }
 function form(k){var b=window.QZ.BOARDS[k],box=document.getElementById('bform');
@@ -35,6 +36,18 @@ function form(k){var b=window.QZ.BOARDS[k],box=document.getElementById('bform');
   fetch(API+'/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j.error){msg.textContent=j.error;return}
    if(b.chat){e.target.querySelector('textarea').value='';msg.textContent=''}else{box.innerHTML='<p class="d" style="font-size:19px">Your post is up. Thank you.</p>'}photo='';list(k)}).catch(function(){msg.textContent='The post did not go through. Please try again.'})};
 }
+function post(body){return fetch(API+'/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function groups(){var gb=document.getElementById('gbox'),gl=document.getElementById('glist'),bt=document.getElementById('gform');
+ if(bt)bt.onclick=function(){gb.innerHTML='<form class="qzform" id="gf"><label>Group name<input name="g" maxlength="80" required></label><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p><button class="btn" type="submit">Start the group</button></p><p class="m" id="gmsg" role="status"></p></form>';
+  document.getElementById('gf').onsubmit=function(e){e.preventDefault();var fd=new FormData(e.target);post({board:'groups',name:'Group',fields:[fd.get('g')],website:fd.get('website')}).then(function(j){if(j.error){document.getElementById('gmsg').textContent=j.error;return}gb.innerHTML='';draw()})}};
+ function draw(){Promise.all([fetch(API+'/posts?board=groups').then(function(r){return r.json()}),fetch(API+'/posts?board=group-names').then(function(r){return r.json()})]).then(function(a){var gs=a[0].posts||[],ns=a[1].posts||[];
+  gl.innerHTML=gs.length?'<ul class="rows">'+gs.map(function(g){var names=ns.filter(function(n){return n.kind===String(g.id)}).reverse();
+   return'<li class="grp"><span class="t">'+esc(g.fields[0])+'</span><span class="d">'+(names.length?names.length+' signed up: '+names.map(function(n){return esc(n.fields[0])}).join(', '):'No names yet.')+'</span><span><button class="btn btn2" type="button" data-add="'+g.id+'">Add My Name</button> <button type="button" class="rep" data-gr="'+g.id+'">Report this group</button></span><span class="addf"></span></li>'}).join('')+'</ul>':'<p class="soon">No groups yet. Tap Form a Group to start one.</p>';
+  gl.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var slot=b.parentNode.nextElementSibling;slot.innerHTML='<form class="qzform"><label>Your name or nickname<input name="n" maxlength="40" required></label><button class="btn" type="submit">Add</button></form>';
+   slot.querySelector('form').onsubmit=function(e){e.preventDefault();post({board:'group-names',kind:b.getAttribute('data-add'),name:'Member',fields:[new FormData(e.target).get('n')]}).then(function(j){if(j.error){slot.textContent=j.error;return}draw()})}}});
+  gl.querySelectorAll('[data-gr]').forEach(function(b){b.onclick=function(){fetch(API+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+b.getAttribute('data-gr')})}).then(function(){b.textContent='Reported. Thank you.';b.disabled=true})}});
+ }).catch(function(){})}
+ draw()}
 function shrink(file,cb){if(!file)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var s=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>550000&&q>.3){q-=.15;d=c.toDataURL('image/jpeg',q)}cb(d)};img.src=r.result};r.readAsDataURL(file)}
 function list(k){var el=document.getElementById('bposts');if(!el||!QZB.ready)return;var b=window.QZ.BOARDS[k];
  fetch(API+'/posts?board='+encodeURIComponent(k)).then(function(r){return r.json()}).then(function(j){if(cur!==k)return;var p=(j.posts||[]).filter(function(x){return!b.kinds||!kind||x.kind===kind});
