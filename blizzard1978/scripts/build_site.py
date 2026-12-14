@@ -66,6 +66,7 @@ def nav(active):
 
 def page(title, desc, body_attrs, main_html, active="", canonical=""):
     social_image = "book/anniversary-cover.webp" if active == "book" else "files/nara-117700241-woonsocket-snow-dump.jpg"
+    social_w, social_h = (820, 1230) if active == "book" else (1344, 1034)
     image_note = " The anniversary cover is an illustration." if active == "book" else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -77,7 +78,14 @@ def page(title, desc, body_attrs, main_html, active="", canonical=""):
 <link rel="canonical" href="https://douggarceau.com{canonical}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Blizzard of ’78 in Rhode Island">
+<meta property="og:url" content="https://douggarceau.com{canonical}">
 <meta property="og:image" content="https://douggarceau.com{BASE}{social_image}">
+<meta property="og:image:width" content="{social_w}">
+<meta property="og:image:height" content="{social_h}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://douggarceau.com{BASE}{social_image}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}assets/style.css">
