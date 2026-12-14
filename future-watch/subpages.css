@@ -88,3 +88,7 @@ input::placeholder{color:var(--lt)}
   .fw-print-copy a[href^="https://"]::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
   .fw-print-copy th,.fw-print-copy td{border:1px solid #777;padding:.3em}
 }
+
+/* Every Future Watch page carries the same masthead; the page title sits under it */
+.fw-page{margin:18px 0 10px;text-align:center;font:900 clamp(26px,3.4vw,40px)/1.1 var(--hd);color:var(--yel)}
+main>.fw-mast,main>header>.fw-mast{margin:12px 0 0}
