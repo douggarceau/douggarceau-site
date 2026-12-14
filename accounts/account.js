@@ -11,16 +11,22 @@
   var sb = null, session = null, dlg, mode = 'login', link, after = null;
   var recovering = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search); // read before any client clears the link
   var css = '.acct-link{font:inherit;font-size:12px;background:none;border:0;padding:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}' +
-    '.acct-box{border:1px solid #2a4468;background:#0b1a2e;color:#f3ead7;padding:22px;max-width:320px;width:90%;font:inherit}.acct-box::backdrop{background:rgba(0,0,0,.6)}' +
+    '.acct-box{border:1px solid var(--acct-fg);background:var(--acct-bg);color:var(--acct-fg);padding:22px;max-width:320px;width:90%;font-family:inherit;font-size:15px}.acct-box::backdrop{background:rgba(0,0,0,.6)}' +
     '.acct-box h2{font-size:18px;margin:0 0 12px}.acct-box label{display:block;font-size:13px;margin:10px 0 4px}' +
-    '.acct-box input:not(.acct-hp){width:100%;box-sizing:border-box;padding:8px;background:#fff;color:#111;border:1px solid #2a4468;font-size:15px}' +
-    '.acct-box button{font:inherit;font-size:14px;cursor:pointer}.acct-go{margin-top:14px;width:100%;padding:9px;background:#1d3d6b;color:#f3ead7;border:1px solid #f3ead7}' +
-    '.acct-alt,.acct-x{background:none;border:0;color:#f3ead7;text-decoration:underline;padding:0;margin-top:12px}.acct-x{float:right;margin:0;text-decoration:none;font-size:18px}' +
-    '.acct-note{font-size:13px;margin:0 0 6px}.acct-err{color:#ffb4a8;font-size:13px;min-height:1em;margin-top:8px}.acct-hp{position:absolute;left:-9999px}' +
+    '.acct-box input:not(.acct-hp){width:100%;box-sizing:border-box;padding:8px;background:#fff;color:#111;border:1px solid #888;font-size:16px}' +
+    '.acct-box button{font:inherit;font-size:14px;cursor:pointer}.acct-go{margin-top:14px;width:100%;padding:9px;background:var(--acct-fg);color:var(--acct-bg);border:1px solid var(--acct-fg);font-weight:700}' +
+    '.acct-alt,.acct-x{background:none;border:0;color:var(--acct-fg);text-decoration:underline;padding:0;margin-top:12px}.acct-x{float:right;margin:0;text-decoration:none;font-size:18px}' +
+    '.acct-note{font-size:13px;margin:0 0 6px}.acct-err{color:var(--acct-fg);font-weight:700;font-size:13px;min-height:1em;margin-top:8px}.acct-hp{position:absolute;left:-9999px}' +
     '.acct-fgl{font:inherit;font-size:12px;background:none;border:0;padding:0;margin-top:6px;color:inherit;opacity:.85;text-decoration:underline;cursor:pointer}';
   function q(s) { return dlg.querySelector(s); }
+  function vis(el, on) { el.style.setProperty('display', on ? '' : 'none', 'important'); } // site styles can override the hidden attribute
   function build() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    // take the page's own colors so the box matches each site
+    var cs = getComputedStyle(document.body), bg = cs.backgroundColor, fg = cs.color;
+    if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) bg = getComputedStyle(document.documentElement).backgroundColor;
+    if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { bg = '#0b1a2e'; fg = '#f3ead7'; }
+    document.documentElement.style.setProperty('--acct-bg', bg); document.documentElement.style.setProperty('--acct-fg', fg || '#f3ead7');
     dlg = document.createElement('dialog'); dlg.className = 'acct-box';
     dlg.innerHTML = '<button type="button" class="acct-x" aria-label="Close">&times;</button><h2></h2><p class="acct-note"></p><form>' +
       '<label for="acct-email">Email</label><input id="acct-email" type="email" autocomplete="email">' +
@@ -40,11 +46,11 @@
   function setMode(m) {
     mode = m;
     var rows = { login: ['email', 'pw'], register: ['email', 'user', 'pw'], forgot: ['email'], reset: ['pw'] }[m];
-    ['email', 'user', 'pw'].forEach(function (k) { var on = rows.indexOf(k) > -1; q('label[for=acct-' + k + ']').hidden = q('#acct-' + k).hidden = !on; q('#acct-' + k).required = on; });
+    ['email', 'user', 'pw'].forEach(function (k) { var on = rows.indexOf(k) > -1; vis(q('label[for=acct-' + k + ']'), on); vis(q('#acct-' + k), on); q('#acct-' + k).required = on; });
     q('h2').textContent = { login: 'Sign in', register: 'Create an account', forgot: 'Reset your password', reset: 'Choose a new password' }[m];
     q('.acct-go').textContent = { login: 'Sign in', register: 'Create account', forgot: 'Email me a reset link', reset: 'Save new password' }[m];
     q('.acct-sw').textContent = m === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in';
-    q('.acct-sw').hidden = m === 'reset'; q('.acct-fg').hidden = m !== 'login';
+    vis(q('.acct-sw'), m !== 'reset'); vis(q('.acct-fg'), m === 'login');
     q('label[for=acct-pw]').textContent = m === 'reset' ? 'New password' : 'Password';
     q('#acct-pw').autocomplete = m === 'login' ? 'current-password' : 'new-password';
     q('.acct-err').textContent = '';
@@ -93,7 +99,7 @@
     var box = document.getElementById('subBox');
     if (box) { // the news sites' own Subscribe / Log in box stays; add the reset link under it
       if (!box.querySelector('.acct-fgl')) { var b = document.createElement('button'); b.type = 'button'; b.className = 'acct-fgl'; b.textContent = 'Forgot your password?'; b.onclick = function () { open('forgot'); }; box.appendChild(b); }
-      box.querySelector('.acct-fgl').hidden = !!session; return;
+      vis(box.querySelector('.acct-fgl'), !session); return;
     }
     if (!link) {
       link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link';
