@@ -28,7 +28,8 @@ var css='@media(min-width:1280px){main .layout.has-xp{display:grid;grid-template
 '.ad27 .s{display:block;font:13px/1.3 "PT Serif",Georgia,serif;opacity:.85;margin-bottom:6px}'+
 '.ad27 .d{display:block;font:700 12px/1.2 "Libre Franklin",system-ui,sans-serif;color:#fff;overflow-wrap:anywhere}.ad27>span{min-width:0}'+
 '.ad27:hover{border-color:rgba(243,233,210,.7)}'+
-'.ads27m{max-width:560px;margin:14px auto}';
+'.ads27m{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:14px 0;padding:0 0 8px;scrollbar-width:thin}'+
+'.ads27m .ad27{flex:0 0 min(84%,340px);scroll-snap-align:start;margin:0}';
 function card(a){var e=document.createElement('a');e.className='ad27 '+a.shape;e.dataset.ad=a.id;e.href=a.url;
  if(/^https?:/.test(a.url)){e.target='_blank';e.rel='noopener'}
  e.innerHTML='<img src="'+a.img+'" alt="'+a.alt+'" loading="lazy" width="74" height="74"><span><span class="k">'+a.k+'</span><b>'+a.title+'</b><span class="s">'+a.sub+'</span><span class="d">'+a.d+'</span></span>';return e}
