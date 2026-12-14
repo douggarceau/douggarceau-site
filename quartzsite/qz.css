@@ -1,0 +1,96 @@
+/* Quartzsite, Arizona edition. Same 2027 template as the other news sites; only --a (the accent) differs. */
+:root[data-t27]{--a:#1F5BFF;--cream:#F3E9D2}
+html{font-size:19px}
+body{margin:0;line-height:1.55}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px 40px}
+a{color:#fff}
+.clsbar.top{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:8px 18px;font-size:14px;position:sticky;top:0;z-index:90}
+.clsbar .twb{text-decoration:none;white-space:nowrap}
+.clsbar .nhm{display:flex;gap:18px;overflow:hidden;white-space:nowrap;flex:1;opacity:.75}
+.clsbar .rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-right:8px;box-shadow:0 0 10px var(--a)}
+@media(max-width:760px){.clsbar .nhm,.clsbar .rec{display:none}}
+/* cream masthead lettering */
+:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6) .wm27 .n.qzn{background:none!important;-webkit-text-fill-color:var(--cream)!important;color:var(--cream)!important;font-size:clamp(44px,8.5vw,112px)!important;text-align:center}
+header.mast h1.logo{margin:0;text-align:center}
+.wm27{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+/* menu */
+#nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;margin:14px auto 18px;border-radius:14px;background:rgba(14,16,20,.85);border:1px solid rgba(255,255,255,.12);position:sticky;top:40px;z-index:80}
+#nav a{display:inline-block;padding:11px 15px;border-radius:10px;color:#fff;text-decoration:none;font:600 17px/1.1 "Geist",system-ui,sans-serif;border:1px solid transparent}
+#nav a:hover{background:rgba(255,255,255,.08)}
+#nav a[aria-current]{background:var(--a);color:#fff}
+@media(max-width:760px){#nav{position:static}#nav a{font-size:16px;padding:10px 12px}}
+/* ticker */
+.ticker{display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;margin:0 0 18px;overflow:hidden;background:#0C0E12;font-size:15px}
+.ticker .tlab{color:var(--a);font-weight:800;white-space:nowrap;letter-spacing:.08em}
+.ticker .run{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker .run a{text-decoration:none;margin-right:28px}
+/* layout: side panel of link boxes + main view */
+.qzlay{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.qzlay{grid-template-columns:1fr}.qzside{order:2}}
+.qzside{display:flex;flex-direction:column;gap:10px;position:sticky;top:110px}
+@media(max-width:900px){.qzside{position:static;display:grid;grid-template-columns:1fr 1fr}}
+.qzside h3{margin:6px 0 2px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#D9D9D9}
+@media(max-width:900px){.qzside h3{grid-column:1/-1}}
+.sbox{display:block;padding:14px 16px;border-radius:10px;background:#13161C;border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--a);color:#fff;text-decoration:none;font:700 17px/1.25 "Geist",system-ui,sans-serif}
+.sbox:hover,.sbox:focus{background:#1B2030}
+/* rooms and rows */
+#view{min-width:0}
+.room{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:4px 0 6px;color:#fff}
+.lede{color:#D9D9D9;margin:0 0 16px;font-size:18px}
+.panel{background:#0C0E12;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+.panel>h2{margin:0 0 10px;font-size:24px;color:#fff}
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{border-top:1px solid rgba(255,255,255,.1);padding:14px 2px}
+.rows>li:first-child{border-top:0}
+.rows .t{font-weight:700;font-size:20px;color:#fff;display:block}
+.rows .t a{text-decoration:none}
+.rows .t a:hover{text-decoration:underline}
+.rows .m{color:#D9D9D9;font-size:17px;display:block;margin-top:3px}
+.rows .d{color:#fff;font-size:17px;display:block;margin-top:4px}
+.rows .s{font-size:15px;margin-top:6px;display:block}
+.rows .s a{color:#9DB8FF}
+.date{color:#9DB8FF;font-weight:700;font-size:15px;letter-spacing:.04em}
+.navrows>li>a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:700;font-size:20px;padding:4px 0}
+.navrows>li>a::after{content:"›";font-size:28px;color:var(--a)}
+.new{display:inline-block;background:#E8000B;color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:4px;margin-right:8px;vertical-align:3px}
+.soon{color:#D9D9D9;font-style:normal;padding:10px 0}
+.story p{font-size:19px;line-height:1.65;color:#fff;max-width:760px}
+.story .dek{font-size:21px;color:#D9D9D9}
+.btn{display:inline-block;background:var(--a);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:700 19px/1 "Geist",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn2{background:#13161C;border:1px solid rgba(255,255,255,.2)}
+/* weather */
+.wx{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+.wx .big{font-size:56px;font-weight:800;line-height:1;color:#fff}
+.wx .now{font-size:19px;color:#fff}
+.wxd{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:12px}
+.wxd div{background:#13161C;border-radius:8px;padding:10px;font-size:16px;color:#fff}
+.wxd b{display:block;font-size:15px;color:#D9D9D9}
+.alert{background:#3A0A0C;border:1px solid #E8000B;border-radius:8px;padding:10px 12px;margin-top:12px;color:#fff;font-size:17px}
+.alert a{color:#fff;font-weight:700}
+/* forms */
+.qzform{display:grid;gap:12px;max-width:640px}
+.qzform label{font-weight:700;font-size:18px;color:#fff}
+.qzform input,.qzform textarea,.qzform select{font:400 19px/1.4 "Geist",system-ui,sans-serif;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:#13161C;color:#fff;width:100%;box-sizing:border-box}
+.qzform textarea{min-height:120px}
+.post{border-top:1px solid rgba(255,255,255,.1);padding:14px 0}
+.post .by{color:#D9D9D9;font-size:15px}
+.post img{max-width:100%;max-height:420px;border-radius:8px;display:block;margin-top:8px}
+.rep{background:none;border:0;color:#9DB8FF;font-size:15px;cursor:pointer;padding:6px 0;text-decoration:underline}
+#map{height:620px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+@media(max-width:760px){#map{height:480px}}
+.mapctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.mapctl label{background:#13161C;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 12px;font-size:17px;cursor:pointer}
+.mapctl input{width:20px;height:20px;vertical-align:-3px;margin-right:6px}
+/* footer */
+footer.site-footer{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);text-align:center}
+.qznote{font-size:17px;color:#fff;margin:8px auto;max-width:760px}
+.qznote a{color:#9DB8FF}
+.jtemg{font-size:16px;color:#D9D9D9}
+.inmlogo{display:block;width:max-content;margin:16px auto 0;text-decoration:none;color:#fff;opacity:.85}
+.inm1{display:block;font:400 26px/1 EpAbril,Georgia,serif}
+.inm2{display:block;margin-top:5px;font:700 8.5px/1 Georgia,serif;letter-spacing:.42em}
+.legal{font-size:12px;color:#8E9196;margin:10px 0 0}
+@font-face{font-family:EpAbril;src:url(fonts/ep-abril.woff) format("woff");font-display:swap}
+
+.kinds{display:flex;flex-wrap:wrap;gap:10px}.kinds .kind{min-height:56px;font-size:18px}.kinds .kind[aria-pressed=true]{background:var(--a);color:#fff;border-color:var(--a)}
