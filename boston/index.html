@@ -195,7 +195,7 @@ html body #view .scbtn{font:800 12px/1 var(--lb)!important;letter-spacing:.12em!
 html body #view .dayh,html body #view .ch2 b,html body #view .dayh *{font:800 13px/1.2 var(--lb)!important;letter-spacing:.14em!important;text-transform:uppercase!important}
 html body #view .vb i{font:800 10px/1.2 var(--lb)!important;letter-spacing:.1em!important}
 </style>
-<style id="edtweak">.clsbar.top{background:linear-gradient(180deg,#f4f5f6 0%,#c9cdd2 38%,#9da3aa 62%,#d2d5d9 100%)!important;color:#15181b!important;border-bottom:1px solid #6d737a!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important}.clsbar.top *{color:#15181b!important}.clsbar.top .rec i{background:#c40d00!important;box-shadow:none!important}.mast .lgimg{margin:4px auto 6px!important;max-width:520px!important}.lgimg img{width:min(100%,520px)!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))!important;animation:none!important}.wrap>.navbar{margin:8px auto 6px}#vstrip{margin-left:14px;opacity:.9}</style><style id="noSignIn">/* Reading never needs an account: the Log in box shows only when someone presses Post a comment */html body #subBox:not(.ask),html body #subBox:not(.open){display:none!important}html body #nbSub,html body #nav #nbSub{display:none!important}.cmjoin{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cmjoin .go{display:inline-flex}</style>
+<style id="edtweak">.clsbar.top{background:linear-gradient(180deg,#f4f5f6 0%,#c9cdd2 38%,#9da3aa 62%,#d2d5d9 100%)!important;color:#15181b!important;border-bottom:1px solid #6d737a!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important}.clsbar.top *{color:#15181b!important}.clsbar.top .rec i{background:#c40d00!important;box-shadow:none!important}.mast .lgimg{margin:4px auto 6px!important;max-width:520px!important}.lgimg img{width:min(100%,520px)!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))!important;animation:none!important}.wrap>.navbar{margin:8px auto 6px}#vstrip{margin-left:14px;opacity:.9}</style><style id="noSignIn">/* Reading never needs an account: the Log in box shows only when someone presses Post a comment */html body #subBox:not(.ask),html body #subBox:not(.open){display:none!important}html body #nbSub,html body #nav #nbSub{display:none!important}.cmjoin{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cmjoin .go{display:inline-flex}html body .cmban,html body p.cmban{margin:6px 0 10px!important;font:400 12px/1.4 var(--tx,Georgia,serif)!important;opacity:.85;color:inherit}</style>
 </head>
 <body>
 <title>The Boston Rambler</title>
@@ -1606,30 +1606,7 @@ function wireAd(){const f=$('#adF');if(!f)return;f.onsubmit=async ev=>{ev.preven
   try{await DB.collection('ideas').add({kind:'ad',venue,pkg:$('#aP').value,cat:STATE.adcat||'',name:$('#aN').value.trim(),email:contact,text:'AD REQUEST · '+venue+' · '+$('#aP').value+(STATE.adcat?' · '+STATE.adcat:'')+'\n'+$('#aM').value.trim(),t:Date.now()});say('#aMsg','ok','Request sent. The editor will be in touch.');f.reset()}
   catch(e){say('#aMsg','err',NOT_OPEN)}finally{$('#aGo').disabled=false}}}
 function vSubmit(){
-  return `<h2 class="room">Submit to the Report</h2>
-  <div class="intro"><b>The paper is yours too</b><p>Pitch a story, rat out a scandal, or send a photo of the city after dark. The best ones may run online and in print. You don't need to give your name.</p></div>
-  <div class="two">
-    <section class="box" style="--c:#e3170a"><div class="bh"><b>Story idea or tip</b><span>anonymous is fine</span></div>
-      <form class="form" id="ideaF" novalidate>
-        <div class="fld"><label for="iT">Your idea</label><textarea id="iT" maxlength="4000" placeholder="What's going on, where, and why should Boston care?" required></textarea></div>
-        <div class="fld"><label for="iH">Neighborhood (optional)</label><input type="text" id="iH" maxlength="80" placeholder="Dorchester, Southie, JP…"></div>
-        <div class="fld"><label for="iN">Name or alias (optional)</label><input type="text" id="iN" maxlength="80" placeholder="Leave blank to stay anonymous"></div>
-        <div class="fld"><label for="iE">Email (optional, only if you want a reply)</label><input type="email" id="iE" maxlength="120" placeholder="you@example.com"></div>
-        <button class="go" type="submit" id="iGo">Send the tip</button>
-        <div id="iMsg" aria-live="polite"></div>
-      </form></section>
-    <section class="box" style="--c:#d9a400"><div class="bh"><b>Photo for possible print</b><span>JPG or PNG · up to 20 MB</span></div>
-      <form class="form" id="photoF" novalidate>
-        <label class="drop" id="drop" for="pF"><b>Choose a photo</b><span>or drop it here</span><img id="pPrev" class="prev" alt="" hidden></label>
-        <input type="file" id="pF" accept="image/jpeg,image/png,image/webp" hidden>
-        <div class="fld"><label for="pC">Caption: what, where, when</label><input type="text" id="pC" maxlength="300" placeholder="Show at the Crocodile, Oct 2026…"></div>
-        <div class="fld"><label for="pN">Photo credit</label><input type="text" id="pN" maxlength="80" placeholder="How you want to be credited"></div>
-        <label class="check"><input type="checkbox" id="pOk"> I took this photo, and The Boston Rambler may publish it online and in print with credit.</label>
-        <button class="go" type="submit" id="pGo">Send the photo</button>
-        <div id="pMsg" aria-live="polite"></div>
-      </form></section>
-  </div>
-  <p class="note">Submissions go straight to the editor's inbox. Nothing you send is shown on the site unless the editor picks it.</p>`;
+  return `<h2 class="room"><a href="mailto:publisher@islandnewsmedia.com">Contact the Publisher</a></h2>`;
 }
 function vInbox(){
   return `<h2 class="room">Editor's inbox</h2>
@@ -1679,15 +1656,15 @@ function cmtsHTML(slug){
   const canPost=!!(DB&&CM.me);
   return `<div class="ch2"><b>The argument<i>${L.length}</i></b>
       <div class="sortc" role="group" aria-label="Sort comments">${[['top','Top'],['hot','Hottest'],['new','Newest'],['old','Oldest']].map(([k,l])=>`<button data-csort="${k}" aria-pressed="${CM.sort===k}">${l}</button>`).join('')}</div></div>
-    <p class="rules">House rules: argue the idea, not the person. No threats, no doxxing, no hate. The editor deletes what crosses the line.</p>
     ${canPost?`<form class="compose" id="cmF" novalidate>
         <div class="row"><label class="sr" for="cmH">Your handle</label><input type="text" id="cmH" maxlength="40" placeholder="Your handle" value="${esc(hk())}" autocomplete="off"></div>
         <label class="sr" for="cmT">Your comment</label><textarea id="cmT" maxlength="3000" placeholder="Say it. Back it up."></textarea>
         <div class="row"><button class="go" type="submit">Post comment</button><span id="cmMsg" class="note" aria-live="polite"></span></div>
       </form>`:`<div class="cmjoin"><button type="button" class="go" data-join="comment">Post a comment</button>${CM.ready?'':'<span class="note">Loading comments…</span>'}</div>`}
+    <p class="cmban">All hate speech, racism, antisemitism, degeneracy, harassment or cruelty of any kind results in an instant permanent ban.</p>
     <div class="cl">${sorted.map(c=>one(c,false)+kids(c.id).map(k=>one(k,true)).join('')).join('')||'<div class="empty" style="padding:6px 0">No one has said anything yet. Start the fight.</div>'}</div>`;
 }
-function replyBox(id){return `<form class="rbox" data-rform="${id}" novalidate><label class="sr" for="rT">Your reply</label><textarea id="rT" maxlength="2000" placeholder="Fire back…" style="min-height:70px"></textarea><div class="row" style="display:flex;gap:8px"><button class="go" type="submit" style="padding:9px 14px">Reply</button><button type="button" class="nb" data-reply="">Cancel</button></div></form>`}
+function replyBox(id){return `<form class="rbox" data-rform="${id}" novalidate><label class="sr" for="rT">Your reply</label><textarea id="rT" maxlength="2000" placeholder="Fire back…" style="min-height:70px"></textarea><div class="row" style="display:flex;gap:8px"><button class="go" type="submit" style="padding:9px 14px">Reply</button><button type="button" class="nb" data-reply="">Cancel</button></div></form><p class="cmban">All hate speech, racism, antisemitism, degeneracy, harassment or cruelty of any kind results in an instant permanent ban.</p>`}
 function paintCmts(){const el=document.getElementById('cmts');if(!el)return;const keep=document.activeElement&&document.activeElement.id;const val=keep?document.activeElement.value:null;el.innerHTML=cmtsHTML(el.dataset.slug);if(keep&&val!=null){const n=document.getElementById(keep);if(n){n.value=val;n.focus()}}}
 function watchCmts(slug){
   if(CM.slug===slug&&CM.unsub)return;
@@ -1764,6 +1741,7 @@ function say(id,cls,txt){try{cls==='ok'?SFX.play('answer',.9):cls==='err'&&SFX.p
 const NOT_OPEN='Could not send that right now. Your text is still here, so try again in a minute.';
 let PHOTO=null;
 function wireSubmit(){
+  if(!$('#ideaF'))return; // tips and photos are not accepted
   $('#ideaF').onsubmit=async ev=>{ev.preventDefault();
     const text=$('#iT').value.trim(); if(text.length<10){say('#iMsg','err','Write at least a sentence about your idea.');return}
     if(!DB){say('#iMsg','err',NOT_OPEN);return}

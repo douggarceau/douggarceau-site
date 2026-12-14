@@ -6,6 +6,9 @@ var QZB={ready:false,load:load};window.QZB=QZB;
 var hdr=function(){var h={'Content-Type':'application/json'},a=window.SiteAccount?window.SiteAccount.header():{};for(var k in a)h[k]=a[k];return h};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var timer=null,cur=null,kind='',sex='',photo='';
+/* conduct lines (owner's rule): under every posting and chat box; the family line also on every personal ad */
+var HATE='All hate speech, racism, antisemitism, degeneracy, harassment or cruelty of any kind results in an instant permanent ban.',FAM='This is a family friendly site - any harassment, sexual language or swearing will result in a permanent ban from the site on the first offense.';
+var rules=function(k,b){return(b.chat||k==='personals'?'<p class="qzban">'+FAM+'</p>':'')+'<p class="qzban">'+HATE+'</p>'};
 /* Boards and chat rooms are stored in the sites' shared Supabase database (table comments, slug "qz-<board>").
    Reading is open to everyone. Posting asks for a sign-in with the same account used on the other sites. */
 QZB.ready=true;
@@ -51,12 +54,12 @@ function load(k){if(!window.QZ){setTimeout(function(){load(k)},0);return}clearIn
 }
 function form(k){var b=window.QZ.BOARDS[k],box=document.getElementById('bform');
  var f=b.chat?['Message']:b.f||['Your post'];
- var h='<form class="qzform" id="pf"><label>Name to show<input name="name" maxlength="40" autocomplete="nickname"></label>';
+ var h='<form class="qzform" id="pf" data-no-account><label>Name to show<input name="name" maxlength="40" autocomplete="nickname"></label>';
  if(b.kinds)h+='<p class="m">Section: <b id="pkind">'+esc(kind)+'</b></p>';
  if(b.sex)h+='<div id="psex" hidden><p class="m">You are:</p><div class="kinds"><button type="button" class="btn btn2 kind" data-sex="Male" aria-pressed="false">Male</button><button type="button" class="btn btn2 kind" data-sex="Female" aria-pressed="false">Female</button></div></div>';
  f.forEach(function(x,i){h+='<label>'+esc(x)+(i===0||b.chat?'<textarea name="f'+i+'" rows="'+(b.chat?2:4)+'" maxlength="2000"></textarea>':'<input name="f'+i+'" maxlength="300">')+'</label>'});
  if(b.photo)h+='<label class="btn btn2" style="display:block;text-align:center">Add a photo<input type="file" accept="image/*" id="pph" hidden></label><img id="pprev" alt="" hidden style="max-width:100%;margin-top:10px;border-radius:8px">';
- h+='<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p><button class="btn" type="submit">'+(b.chat?'Send':'Post it')+'</button></p><p class="m" id="pmsg" role="status"></p></form>';
+ h+='<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p><button class="btn" type="submit">'+(b.chat?'Send':'Post it')+'</button></p><p class="m" id="pmsg" role="status"></p></form>'+rules(k,b);
  box.innerHTML=h;
  var ps=document.getElementById('psex');function showSex(){if(ps)ps.hidden=b.sex.indexOf(kind)<0}showSex();
  document.querySelectorAll('.kinds .kind[data-kind]').forEach(function(el){el.addEventListener('click',function(){var pk=document.getElementById('pkind');if(pk)pk.textContent=kind;showSex()})});
@@ -71,12 +74,12 @@ function form(k){var b=window.QZ.BOARDS[k],box=document.getElementById('bform');
 }
 function post(body){return wr(body)}
 function groups(){var gb=document.getElementById('gbox'),gl=document.getElementById('glist'),bt=document.getElementById('gform');
- if(bt)bt.onclick=function(){gb.innerHTML='<form class="qzform" id="gf"><label>Group name<input name="g" maxlength="80" required></label><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p><button class="btn" type="submit">Start the group</button></p><p class="m" id="gmsg" role="status"></p></form>';
+ if(bt)bt.onclick=function(){gb.innerHTML='<form class="qzform" id="gf" data-no-account><label>Group name<input name="g" maxlength="80" required></label><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p><button class="btn" type="submit">Start the group</button></p><p class="m" id="gmsg" role="status"></p></form>'+rules('groups',{});
   document.getElementById('gf').onsubmit=function(e){e.preventDefault();var fd=new FormData(e.target);post({board:'groups',name:'Group',fields:[fd.get('g')],website:fd.get('website')}).then(function(j){if(j.error){document.getElementById('gmsg').textContent=j.error;return}gb.innerHTML='';draw()})}};
  function draw(){Promise.all([rd('groups'),rd('group-names')]).then(function(a){var gs=a[0].posts||[],ns=a[1].posts||[];
   gl.innerHTML=gs.length?'<ul class="rows">'+gs.map(function(g){var names=ns.filter(function(n){return n.kind===String(g.id)}).reverse();
    return'<li class="grp"><span class="t">'+esc(g.fields[0])+'</span><span class="d">'+(names.length?names.length+' signed up: '+names.map(function(n){return esc(n.fields[0])}).join(', '):'No names yet.')+'</span><span><button class="btn btn2" type="button" data-add="'+g.id+'">Add My Name</button> <button type="button" class="rep" data-gr="'+g.id+'">Report this group</button></span><span class="addf"></span></li>'}).join('')+'</ul>':'<p class="soon">No groups yet. Tap Form a Group to start one.</p>';
-  gl.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var slot=b.parentNode.nextElementSibling;slot.innerHTML='<form class="qzform"><label>Your name or nickname<input name="n" maxlength="40" required></label><button class="btn" type="submit">Add</button></form>';
+  gl.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var slot=b.parentNode.nextElementSibling;slot.innerHTML='<form class="qzform" data-no-account><label>Your name or nickname<input name="n" maxlength="40" required></label><button class="btn" type="submit">Add</button></form>';
    slot.querySelector('form').onsubmit=function(e){e.preventDefault();post({board:'group-names',kind:b.getAttribute('data-add'),name:'Member',fields:[new FormData(e.target).get('n')]}).then(function(j){if(j.error){slot.textContent=j.error;return}draw()})}}});
   gl.querySelectorAll('[data-gr]').forEach(function(b){b.onclick=function(){rep(b.getAttribute('data-gr')).then(function(){b.textContent='Reported. Thank you.';b.disabled=true})}});
  }).catch(function(){})}
@@ -87,7 +90,7 @@ function list(k){var el=document.getElementById('bposts');if(!el||!QZB.ready)ret
   el.innerHTML=p.length?'<ul class="rows">'+p.map(function(x){var f=b.chat?['Message']:b.f||['Your post'];
    return'<li class="post"><span class="date">'+esc(x.name)+(x.sex?' · '+esc(x.sex):'')+' · '+when(x.at)+'</span>'+(x.photo?'<img src="'+esc(x.photo)+'" alt="Photo posted by '+esc(x.name)+'" loading="lazy" style="max-width:100%;border-radius:8px;margin:8px 0">':'')
     +x.fields.map(function(v,i){return v?'<span class="d">'+(f.length>1&&i>0?'<b>'+esc(f[i])+':</b> ':'')+esc(v)+'</span>':''}).join('')
-    +'<button type="button" class="rep" data-id="'+x.id+'">Report this post</button>'+(sessionStorage.getItem('qzk')?' <button type="button" class="rep" data-rm="'+x.id+'">Remove (webmaster)</button>':'')+'</li>'}).join('')+'</ul>':'<p class="soon">No posts yet.</p>';
+    +(k==='personals'?'<span class="qzban">'+FAM+'</span>':'')+'<button type="button" class="rep" data-id="'+x.id+'">Report this post</button>'+(sessionStorage.getItem('qzk')?' <button type="button" class="rep" data-rm="'+x.id+'">Remove (webmaster)</button>':'')+'</li>'}).join('')+'</ul>':'<p class="soon">No posts yet.</p>';
   el.querySelectorAll('[data-rm]').forEach(function(bt){bt.onclick=function(){fetch(API+'/admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':sessionStorage.getItem('qzk')},body:JSON.stringify({action:'remove',id:+bt.getAttribute('data-rm')})}).then(function(){list(k)})}});
   el.querySelectorAll('.rep[data-id]').forEach(function(bt){bt.onclick=function(){rep(bt.getAttribute('data-id')).then(function(){bt.textContent='Reported. Thank you.';bt.disabled=true})}});
  }).catch(function(){})}
