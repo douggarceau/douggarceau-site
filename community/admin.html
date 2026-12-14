@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News Chat Rooms and Bulletin Boards · Webmaster</title><meta name="robots" content="noindex">
+<style>body{margin:0;background:#0b1f3a;color:#f6f1e4;font:16px/1.5 "Libre Franklin",system-ui,sans-serif;padding:24px}main{max-width:900px;margin:0 auto}
+h1,h2{font-family:"Playfair Display",Georgia,serif}ul{list-style:none;padding:0}li{border-top:1px solid rgba(255,255,255,.18);padding:10px 0}.m{font-size:12px;opacity:.75;display:block}
+button{font:inherit;cursor:pointer;background:#f6f1e4;color:#0b1f3a;border:0;border-radius:6px;padding:6px 12px;margin-top:4px}input,select{font:inherit;padding:8px;border-radius:6px;border:1px solid #888}.soon{opacity:.8;font-style:italic}</style></head>
+<body><main><h1>News chat rooms and bulletin boards</h1><p>Reported posts and every post on Jamestown Island News, Rhode Island Hurricane, The Boston Rambler, New York City Scream and The Guitar Doug Report. A post with 3 reports is hidden until you restore it.</p><div id="adm"></div></main>
+<script>
+(function(){var API='https://news-boards.douggarceau.workers.dev',el=document.getElementById('adm');
+var SITES={jamestown:'Jamestown Island News',hurricane:'Rhode Island Hurricane',boston:'The Boston Rambler',nyc:'New York City Scream',seattle:'The Guitar Doug Report'};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var where=function(b){var p=String(b).split('-');return(SITES[p[0]]||p[0])+(p[1]==='chat'?' · Chat Room':' · Bulletin Board')};
+var when=function(t){return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+function txt(f){try{f=typeof f==='string'?JSON.parse(f):f}catch(e){}return Array.isArray(f)?f.filter(Boolean).reverse().join(' — '):String(f||'')}
+function go(){var key=sessionStorage.getItem('nbk')||'';
+ if(!key){el.innerHTML='<form id="k"><label>Webmaster key <input type="password" name="k"></label> <button>Open</button></form>';document.getElementById('k').onsubmit=function(e){e.preventDefault();sessionStorage.setItem('nbk',new FormData(e.target).get('k'));go()};return}
+ var call=function(b){return fetch(API+'/admin',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify(b)}).then(function(r){return r.json()})};
+ el.innerHTML='<p class="soon">Loading…</p>';
+ Promise.all([call({action:'reported'}),call({action:'activity'})]).then(function(a){var r=a[0],act=a[1];
+  if(r.error){sessionStorage.removeItem('nbk');el.innerHTML='<p class="soon">That key did not work.</p><button onclick="location.reload()">Try again</button>';return}
+  var row=function(x,btn){return'<li><span class="m">'+esc(where(x.board))+' · '+esc(x.name||'')+' · '+when(x.at)+(x.reports?' · '+x.reports+' reports':'')+(x.removed?' · removed':'')+(x.type?' · '+esc(x.type):'')+'</span>'+esc(txt(x.fields).slice(0,400))+(btn&&x.id?'<br><button data-a="'+(x.removed?'restore':'remove')+'" data-id="'+x.id+'">'+(x.removed?'Restore':'Remove')+'</button>':'')+'</li>'};
+  el.innerHTML='<h2>Reported posts</h2>'+((r.posts||[]).length?'<ul>'+r.posts.map(function(x){return row(x,1)}).join('')+'</ul>':'<p class="soon">No reported posts.</p>')
+   +'<h2>All activity, last 30 days</h2>'+((act.items||[]).length?'<ul>'+act.items.map(function(x){return row({board:x.board,name:x.name,at:x.at,fields:x.fields,type:x.type,id:x.post,removed:x.removed},x.type==='New post')}).join('')+'</ul>':'<p class="soon">No activity yet.</p>');
+  el.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=function(){call({action:b.getAttribute('data-a'),id:+b.getAttribute('data-id')}).then(go)}})
+ }).catch(function(){el.innerHTML='<p class="soon">The boards service is not answering yet.</p>'})}
+go()})();
+</script></body></html>

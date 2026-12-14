@@ -1,8 +1,8 @@
-name: Quartzsite boards and site accounts workers
+name: Quartzsite boards, news boards and site accounts workers
 on:
   push:
     branches: [main]
-    paths: ['tools/qz-boards/**', 'tools/site-accounts/**']
+    paths: ['tools/qz-boards/**', 'tools/news-boards/**', 'tools/site-accounts/**']
   workflow_dispatch:
 jobs:
   deploy:
@@ -30,4 +30,12 @@ jobs:
       - name: Set the webmaster removal key
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.QZ_ADMIN_KEY != '' }}
         working-directory: tools/qz-boards
+        run: printf '%s' "$QZ_ADMIN_KEY" | npx --yes wrangler@3 secret put ADMIN_KEY
+      - name: Deploy the news sites chat rooms and bulletin boards worker
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        working-directory: tools/news-boards
+        run: npx --yes wrangler@3 deploy
+      - name: Set the news boards webmaster removal key
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.QZ_ADMIN_KEY != '' }}
+        working-directory: tools/news-boards
         run: printf '%s' "$QZ_ADMIN_KEY" | npx --yes wrangler@3 secret put ADMIN_KEY

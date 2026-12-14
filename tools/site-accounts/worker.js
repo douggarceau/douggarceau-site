@@ -2,7 +2,7 @@
 // One account (email and password) signs in on every site.
 // Passwords are kept only as salted PBKDF2-SHA256 hashes. Sessions are random tokens kept as SHA-256 hashes.
 // Sites are on different domains, so each site keeps its own sign-in token in the browser (no third-party cookies).
-const HOSTS = ['douggarceau.com','jamestownislandnews.com','rhodeislandhurricane.com','thebostonrambler.com','newyorkcityscream.com','seattlesinner.com','amadeusschoolofdrums.com','islandnewsmedia.com'];
+const HOSTS = ['douggarceau.com','jamestownislandnews.com','rhodeislandhurricane.com','thebostonrambler.com','newyorkcityscream.com','seattlesinner.com','theguitardougreport.com','amadeusschoolofdrums.com','islandnewsmedia.com'];
 const ORIGINS = HOSTS.flatMap(h => ['https://' + h, 'https://www.' + h]);
 const ITER = 100000; // highest PBKDF2 count Workers allows
 const SESSION_DAYS = 90;
