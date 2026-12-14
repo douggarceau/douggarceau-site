@@ -20,9 +20,10 @@
     var n = document.createElement('p'); n.id = 'dgSupport';
     n.innerHTML = (fam ? 'Help the research continue for all of the families. ' : 'Help the research continue. ') +
       '<a href="' + PAY + '" target="_blank" rel="noopener">Click here</a>';
-    if (fam && !document.getElementById('dgSupportTop')) {
+    if (!document.getElementById('dgSupportTop')) {
       var t = document.createElement('p'); t.id = 'dgSupportTop';
-      t.innerHTML = 'Help yourself to your family members\u2019 documents, but also <a href="' + PAY + '" target="_blank" rel="noopener">help with the research expenses</a>.';
+      var contact = '<a href="mailto:publisher@islandnewsmedia.com?subject=Research">Contact the research</a>';
+      t.innerHTML = fam ? 'Help yourself to your family members\u2019 documents, but also <a href="' + PAY + '" target="_blank" rel="noopener">help with the research expenses</a>. <span aria-hidden="true">\u00b7</span> ' + contact : contact;
       var nav = document.getElementById('dgNav'), b0 = document.body;
       if (nav && nav.parentNode === b0) b0.insertBefore(t, nav.nextSibling); else b0.insertBefore(t, b0.firstChild);
     }
