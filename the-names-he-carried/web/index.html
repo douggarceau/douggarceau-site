@@ -57,7 +57,16 @@ header{top:58px}#panel{top:150px}.legend{top:190px}
 #tnhc-backnav a{background:#13294A!important;border-color:rgba(212,236,245,.35)!important;font-family:"Libre Franklin",system-ui,sans-serif!important}
 #tnhc-search form{border-color:#13294A!important}#tnhc-search button{background:#13294A!important;color:#fff!important}
 @media(max-width:700px){header{top:52px}.ctrl{width:auto;right:8px}}
-</style><link rel="stylesheet" href="/the-names-he-carried/design/nautical-share.css?v=navy-brown-1"><script defer src="/the-names-he-carried/design/share.js?v=navy-brown-1"></script><link rel="stylesheet" href="/the-names-he-carried/design/edition.css?v=1"><script defer src="/the-names-he-carried/search/search.js?v=edition1"></script></head><body data-edition-book><div id="edition-banner" role="banner"><div id="edition-title"><a href="/the-names-he-carried/">The Names He Carried</a><span>The Laurence Brown Douglas Story</span></div><div id="edition-tools"><a href="/">DougGarceau.com</a><a href="/the-names-he-carried/#contents">Contents</a><a href="/the-names-he-carried/archive/">Research guide</a><a href="mailto:publisher@islandnewsmedia.com?subject=The%20Names%20He%20Carried">Contact the author</a><button data-book-share hidden type="button" aria-haspopup="dialog">Share</button></div></div>
+</style><link rel="stylesheet" href="/the-names-he-carried/design/nautical-share.css?v=navy-brown-1"><script defer src="/the-names-he-carried/design/share.js?v=navy-brown-1"></script><link rel="stylesheet" href="/the-names-he-carried/design/edition.css?v=1"><script defer src="/the-names-he-carried/search/search.js?v=edition1"></script><style>
+body[data-edition-book]:has(#legend) header{flex-wrap:wrap;gap:6px;padding:6px 12px}
+body[data-edition-book] header nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+body[data-edition-book] header nav a{white-space:nowrap;margin:0;line-height:1.8}
+body[data-edition-book] #graph{top:var(--graph-start,280px);height:max(70px,calc(100dvh - var(--graph-start,280px) - var(--graph-end,100px)));overflow:hidden}
+body[data-edition-book]:has(#legend) #panel{top:var(--graph-start,280px);max-height:calc(100dvh - var(--graph-start,280px) - 12px);bottom:auto}
+body[data-edition-book] #legend{top:calc(var(--graph-start,280px) + 6px)}
+@media(max-width:1000px){body[data-edition-book] .ctrl{bottom:8px;gap:6px;right:8px;left:8px}body[data-edition-book] .ctrl input[type=search]{min-width:0;flex:1 1 110px}}
+@media(max-height:560px){body[data-edition-book] header .sub{display:none}body[data-edition-book] header h1{font-size:17px}}
+</style></head><body data-edition-book><div id="edition-banner" role="banner"><div id="edition-title"><a href="/the-names-he-carried/">The Names He Carried</a><span>The Laurence Brown Douglas Story</span></div><div id="edition-tools"><a href="/">DougGarceau.com</a><a href="/the-names-he-carried/#contents">Contents</a><a href="/the-names-he-carried/archive/">Research guide</a><a href="mailto:publisher@islandnewsmedia.com?subject=The%20Names%20He%20Carried">Contact the author</a><button data-book-share hidden type="button" aria-haspopup="dialog">Share</button></div></div>
 
 <div class="band cloth-band" aria-hidden="true"></div>
 <header><div><h1>The Web of Names</h1><p class="sub">Every person in the story and how they were joined: blood, marriage, the households that raised Laurence, the Shieldhill estate, and the two Dunlop candidates. Drag, zoom, click anyone. Slide through the years to see who was alive.</p></div>
@@ -110,13 +119,21 @@ fetch('../people.json').then(r=>r.json()).then(d=>{
  document.getElementById('all').onclick=()=>{all=true;yo.textContent='All';paint()};
  let timer=null;document.getElementById('play').onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='Play the years';return}all=false;year=1830;e.target.textContent='Pause';timer=setInterval(()=>{year+=1;ys.value=year;yo.textContent=year;paint();if(year>=1961){clearInterval(timer);timer=null;e.target.textContent='Play the years'}},90)};
  document.getElementById('q').oninput=e=>{const q=e.target.value.toLowerCase().trim();if(!q){paint();return}const hit=nodes.find(n=>n.p.name.toLowerCase().includes(q));if(hit)show(hit.id)};
- addEventListener('resize',()=>{sim.force('center',d3.forceCenter(W()/2,H()/2));sim.alpha(.3).restart()});
+ new ResizeObserver(()=>{sim.force('center',d3.forceCenter(W()/2,H()/2));sim.alpha(.3).restart()}).observe(svg.node());
  paint();if(innerWidth>700)setTimeout(()=>show('laurence-brown-douglas'),1200);
 });
 </script>
 <script>
 const banner=document.getElementById('edition-banner');
-const measureBanner=()=>document.body.style.setProperty('--mast-bottom',banner.offsetHeight+'px');
+const controls=document.querySelector('.ctrl'),intro=document.querySelector('body>header')||document.querySelector('header');
+const measureBanner=()=>{
+ const vars=document.body.style;
+ vars.setProperty('--mast-bottom',banner.offsetHeight+'px');
+ vars.setProperty('--graph-start',Math.ceil(intro.getBoundingClientRect().bottom+6)+'px');
+ vars.setProperty('--graph-end',Math.ceil(innerHeight-controls.getBoundingClientRect().top+6)+'px');
+};
 measureBanner();
-new ResizeObserver(measureBanner).observe(banner);
+const fitMap=new ResizeObserver(measureBanner);
+[banner,intro,controls].forEach(el=>fitMap.observe(el));
+addEventListener('resize',measureBanner);
 </script></body></html>

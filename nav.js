@@ -18,7 +18,20 @@
     n.innerHTML = h;
     var b = document.body, cs = getComputedStyle(b), hs = getComputedStyle(document.documentElement);
     if (cs.overflow === 'hidden' || hs.overflow === 'hidden' || cs.position === 'fixed') n.className = 'fx';
-    b.insertBefore(n, b.firstChild);
+    var projectBar=document.querySelector('nav.site a.home[href="/"]');
+    if (projectBar && seg==='case-studies') {
+      var site=projectBar.closest('nav'), first=site.querySelector('span');
+      if(first && site.querySelector('a[href$="index.html#cases"]') && first.contains(projectBar)) first.replaceChildren(projectBar);
+      site.querySelectorAll('a').forEach(function(a){a.style.whiteSpace='nowrap'});
+      site.querySelectorAll('span').forEach(function(x){x.style.display='flex';x.style.flexWrap='wrap';x.style.gap='8px 14px'});
+      site.style.flexWrap='wrap';
+      return;
+    }
+    if(seg==='davinci' && document.querySelector('.top a[href="/"]'))return;
+    if(seg==='ai-sentry'&&!atSecHome){
+      var homeLink=n.querySelector('a');if(homeLink){homeLink.href='https://douggarceau.github.io/ai-sentry/';homeLink.textContent='AI Sentry';}
+    }
+    b.insertBefore(n,b.firstChild);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
