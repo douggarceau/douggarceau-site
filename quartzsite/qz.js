@@ -100,7 +100,7 @@ var PAGES={
  'festivals':{t:'Major Music and Festival Events Within 50 Miles',soon:1},
  'facts':{t:'Quartzsite Facts',sec:'facts'},
  'funlinks':{t:'10 Fun Links',get:function(){return(D.fun&&D.fun.items)||[]}},
- 'news-sources':{t:'Other Quartzsite News Sources',soon:1}
+ 'news-sources':{t:'Other Quartzsite News Sources',l:'Other places that report Quartzsite news and events. Each link was opened and checked on Dec. 14, 2026.',get:function(){return(D.fun&&D.fun.sources)||[]}}
 };
 var HUBS={
  fun:{t:'Things to Do',l:'Shows, music, dances, groups and gatherings in and around Quartzsite.',rows:['calendar','concerts','shows','rockgem','festivals','activities','funlinks','music-night','jams','musicians','hippies','hippies-chat','photos','chat','sights','critters','hometowns']},
@@ -265,7 +265,7 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=6').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=7').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });
