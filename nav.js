@@ -36,6 +36,6 @@
 
 /* Small support lines on the research pages (never inside a book); the file decides which pages. */
 (function () {
-  if (!/^\/(constance|agnes-brown|david-and-mary-robb|jane-robb-henderson|davinci|blizzard1978)\//.test(location.pathname)) return;
-  var s = document.createElement('script'); s.src = '/research-support.js?v=4'; s.defer = true; document.head.appendChild(s);
+  if (!/^\/(the-names-he-carried|constance|agnes-brown|david-and-mary-robb|jane-robb-henderson|davinci|blizzard1978)\//.test(location.pathname)) return;
+  var s = document.createElement('script'); s.src = '/research-support.js?v=5'; s.defer = true; document.head.appendChild(s);
 })();

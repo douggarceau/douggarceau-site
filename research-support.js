@@ -3,7 +3,25 @@
 (function(){
   if (window.__dgSupport) return; window.__dgSupport = 1;
   var p = location.pathname;
-  /* Never inside a book: the Laurence book site, the Constance book reader, the Blizzard book. */
+  /* Inside the Laurence book site: only a small "Contact the author" link at the top of each page (owner's request, Dec 14, 2026). */
+  if (/^\/the-names-he-carried(\/|$)/.test(p)) {
+    var addAuthor = function(){
+      if (document.getElementById('dgAuthor')) return;
+      var st = document.createElement('style');
+      st.textContent = '#dgAuthor{margin:6px auto;padding:0 12px;max-width:1100px;text-align:center;font:500 12px/1.45 "Libre Franklin",system-ui,-apple-system,sans-serif;letter-spacing:.02em;color:inherit;opacity:.8}#dgAuthor a{color:inherit;text-decoration:underline;text-underline-offset:2px}#dgAuthor a:hover{opacity:1}' +
+        '#dgAuthor.fx{position:fixed;top:8px;right:10px;margin:0;padding:4px 10px;background:#0a1428;color:#F3E9D2;border:1px solid rgba(243,233,210,.35);border-radius:999px;opacity:.92;z-index:2147482000}@media print{#dgAuthor{display:none}}';
+      document.head.appendChild(st);
+      var a = document.createElement('p'); a.id = 'dgAuthor';
+      a.innerHTML = '<a href="mailto:publisher@islandnewsmedia.com?subject=The%20Names%20He%20Carried">Contact the author</a>';
+      var b = document.body, cs = getComputedStyle(b), hs = getComputedStyle(document.documentElement);
+      if (cs.overflow === 'hidden' || cs.overflowY === 'hidden' || hs.overflow === 'hidden' || hs.overflowY === 'hidden') { a.className = 'fx'; b.appendChild(a); return; }
+      var nav = document.getElementById('dgNav');
+      if (nav && nav.parentNode === b) b.insertBefore(a, nav.nextSibling); else b.insertBefore(a, b.firstChild);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addAuthor); else addAuthor();
+    return;
+  }
+  /* No support lines inside a book: the Laurence book site, the Constance book reader, the Blizzard book. */
   if (/^\/the-names-he-carried(\/|$)/.test(p) || /^\/constance\/(index\.html)?$/.test(p) || /^\/blizzard1978\/book\//.test(p)) return;
   var fam = /^\/(constance|agnes-brown|david-and-mary-robb|jane-robb-henderson)\//.test(p);
   var other = /^\/(davinci|blizzard1978)\//.test(p);
