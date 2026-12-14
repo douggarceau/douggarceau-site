@@ -22,7 +22,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
     const url = new URL(req.url);
     if (url.pathname === '/health') return json(req, { ok: true });
-    if (req.method === 'POST' && url.pathname === '/posts' && env.ACCOUNTS && !(await signedIn(req, env))) return json(req, { error: 'Please sign in or create an account to post.' }, 401);
+    if (req.method === 'POST' && url.pathname === '/posts' && !(await signedIn(req))) return json(req, { error: 'Please sign in or create an account to post.' }, 401);
     const id = env.BOARDS.idFromName('quartzsite');
     const stub = env.BOARDS.get(id);
     const ip = req.headers.get('CF-Connecting-IP') || '';
@@ -36,13 +36,16 @@ export default {
   },
 };
 
-// Posting needs a site account (tools/site-accounts). If the account service cannot be reached, posting stays open as before.
-async function signedIn(req, env) {
+// Posting needs a sign-in with the news sites' shared reader accounts (Supabase). If Supabase cannot be reached, posting stays open as before.
+const SB_URL = 'https://zldqymhtmhqyypzolxwq.supabase.co', SB_KEY = 'sb_publishable_rve_mz40jFF8Af0DJQZL3g_2u994LyG';
+async function signedIn(req) {
   const auth = req.headers.get('Authorization') || '';
+  if (!/^Bearer \S+/.test(auth)) return false;
   try {
-    const r = await env.ACCOUNTS.fetch('https://site-accounts/me', { headers: { Authorization: auth } });
+    const r = await fetch(SB_URL + '/auth/v1/user', { headers: { apikey: SB_KEY, Authorization: auth } });
+    if (r.status === 401 || r.status === 403) return false;
     if (!r.ok) return true;
-    return !!(await r.json()).user;
+    return !!(await r.json()).id;
   } catch { return true; }
 }
 

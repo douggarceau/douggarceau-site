@@ -11,8 +11,4 @@ class_name = "Boards"
 tag = "v1"
 new_sqlite_classes = ["Boards"]
 
-[[services]]
-binding = "ACCOUNTS"
-service = "site-accounts"
-
 # Set the removal key once with: npx wrangler secret put ADMIN_KEY

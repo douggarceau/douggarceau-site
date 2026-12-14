@@ -1,4 +1,4 @@
-/* Quartzsite boards and chat rooms: posting, reading, reporting. Posting asks for a site account sign-in once the account service is running (accounts/account.js). */
+/* Quartzsite boards and chat rooms: posting, reading, reporting. Posting asks for a sign-in with the news sites' shared reader accounts (accounts/account.js). */
 (function(){
 'use strict';
 var API='https://quartzsite-boards.douggarceau.workers.dev';

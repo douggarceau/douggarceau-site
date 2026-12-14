@@ -1,8 +1,8 @@
-name: Quartzsite boards and site accounts workers
+name: Quartzsite boards worker
 on:
   push:
     branches: [main]
-    paths: ['tools/qz-boards/**', 'tools/site-accounts/**']
+    paths: ['tools/qz-boards/**']
   workflow_dispatch:
 jobs:
   deploy:
@@ -11,18 +11,8 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       QZ_ADMIN_KEY: ${{ secrets.QZ_ADMIN_KEY }}
-      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-      # The accounts worker goes first: the boards worker checks sign-ins through it.
-      - name: Deploy the site accounts worker
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
-        working-directory: tools/site-accounts
-        run: npx --yes wrangler@3 deploy
-      - name: Set the password reset email key
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.RESEND_API_KEY != '' }}
-        working-directory: tools/site-accounts
-        run: printf '%s' "$RESEND_API_KEY" | npx --yes wrangler@3 secret put RESEND_API_KEY
       - name: Deploy the Quartzsite boards worker
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         working-directory: tools/qz-boards
