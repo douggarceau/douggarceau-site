@@ -164,7 +164,7 @@ function govRows(n){var g=((D.gov&&D.gov.items)||[]).slice().sort(function(a,b){
 function factOfDay(){var f=PI('facts');if(!f.length)return'';var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=f[n%f.length];
  return'<section class="panel"><h2>Quartzsite Fact of the Day</h2><p class="d" style="font-size:19px;margin:0">'+esc(x.about||x.name)+'</p><p class="s" style="font-size:15px;margin:8px 0 0">Source: '+ext(x.url,hostOf(x.url))+'</p></section>'}
 function todayList(){var T=(D.tonight&&D.tonight.items)||[];var az=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Phoenix'})),dw=az.getDay(),mo=az.getMonth()+1,nth=Math.ceil(az.getDate()/7);
- return T.filter(function(t){if(t.days.indexOf(dw)<0||t.months.indexOf(mo)<0)return false;if(t.nth==null)return true;return[].concat(t.nth).indexOf(nth)>-1})}
+ var ymd=az.getFullYear()+'-'+('0'+mo).slice(-2)+'-'+('0'+az.getDate()).slice(-2);return T.filter(function(t){if(t.until&&ymd>t.until)return false;if(t.days.indexOf(dw)<0||t.months.indexOf(mo)<0)return false;if(t.nth==null)return true;return[].concat(t.nth).indexOf(nth)>-1})}
 function todayStrip(){var L=todayList();if(!L.length)return'';return'<section class="panel today"><h2>What\'s On Today</h2><ul class="rows">'+L.map(function(t){return'<li><span class="t">'+ext(t.url,t.name)+'</span><span class="m">'+esc(t.where)+'</span></li>'}).join('')+'</ul><p class="s" style="font-size:15px;margin:8px 0 0">'+esc(D.tonight.note)+' <a href="#activities">More things to do</a></p></section>'}
 function dirLink(a){return'<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Quartzsite%2C%20AZ&amp;destination='+encodeURIComponent(a)+'" target="_blank" rel="noopener">Directions</a>'}
 function wxPanel(){return'<section class="panel" id="wxp"><h2>Quartzsite Weather</h2><div id="wxb"><p class="soon">Loading the forecast…</p></div><p class="s" style="font-size:15px;margin:10px 0 0">Forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>; alerts from the <a href="https://forecast.weather.gov/MapClick.php?lat=33.6639&amp;lon=-114.2299" target="_blank" rel="noopener">National Weather Service</a>.</p></section>'}
@@ -220,7 +220,7 @@ function render(){
 }
 
 function actRow(x){var L=[['What',x.w],['Where',x.p],['When',x.d&&x.t?x.d+', '+x.t.charAt(0).toLowerCase()+x.t.slice(1):(x.d||x.t)],['Season',x.s],["Who's welcome",x.o],['Cost',x.c],['Running since',x.y],['Contact',x.k]];
- return'<li><span class="t">'+esc(x.n)+'</span>'+L.filter(function(r){return r[1]}).map(function(r){return'<span class="d"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</span>'}).join('')+(x.u?'<span class="s">Source: '+ext(x.u,/squarespace\.com/.test(x.u)?'Quartzsite Chamber of Commerce events page':hostOf(x.u))+'</span>':'')+'</li>'}
+ var ST={c:'Confirmed for 2026-27',h:'Venue hours',n:'Not yet confirmed for 2026-27'};return'<li><span class="t">'+esc(x.n)+'</span>'+(ST[x.st]?'<span class="d"><b>Status:</b> '+ST[x.st]+'</span>':'')+L.filter(function(r){return r[1]}).map(function(r){return'<span class="d"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</span>'}).join('')+(x.u?'<span class="s">Source: '+ext(x.u,/squarespace\.com/.test(x.u)?'Quartzsite Chamber of Commerce events page':/calendarwiz/.test(x.u)?'Desert Messenger community calendar':hostOf(x.u))+'</span>':'')+'</li>'}
 function allActs(){var A=D.actfull;if(!A||!A.groups)return'<section class="panel"><h2>What Campers Do in Quartzsite</h2>'+list(D.acts&&D.acts.items)+'</section>';
  var n=0;A.groups.forEach(function(g){n+=g.items.length});
  return'<section class="panel"><h2>Things to Do in and Around Quartzsite</h2><p class="d" style="font-size:19px">'+n+' activities, gatherings, shows and clubs. '+esc(A.note)+'</p><ul class="rows navrows">'+A.groups.map(function(g,i){return'<li><a href="#activities" data-jump="ag'+i+'">'+esc(g.t)+' ('+g.items.length+')</a></li>'}).join('')+'</ul></section>'
@@ -265,7 +265,7 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=4').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=5').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });
