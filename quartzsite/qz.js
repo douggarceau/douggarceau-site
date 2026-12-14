@@ -128,7 +128,7 @@ var BOARDS={
 
 function nav(cur){var top=cur;['newcomers'].concat(HUBS.camping.rows).forEach(function(k){if(cur===k)top='camping'});
  if(HUBS.intown.rows.indexOf(cur)>-1)top='intown';if(HUBS.services.rows.indexOf(cur)>-1&&!(cur in HUBS))top=top==='camping'?top:'services';if(BOARDS[cur])top='community';if(cur.indexOf('story/')===0)top='news';
- document.getElementById('nav').innerHTML=NAV.map(function(n){return'<a href="#'+n[0]+'"'+(n[0]===top?' aria-current="page"':'')+'>'+esc(n[1])+'</a>'}).join('')}
+ document.getElementById('nav').innerHTML=NAV.map(function(n){return'<a class="nb27" href="#'+n[0]+'"'+(n[0]===top?' aria-current="page"':'')+'>'+esc(n[1])+'</a>'}).join('')}
 function side(){document.getElementById('side').innerHTML=SIDE.map(function(s){return s.length===1?'<h3>'+esc(s[0])+'</h3>':'<a class="sbox" href="#'+s[0]+'">'+esc(s[1])+'</a>'}).join('')}
 function title(k){if(PAGES[k])return PAGES[k].t;if(HUBS[k])return HUBS[k].t;if(BOARDS[k])return BOARDS[k].t;var m={gov:'Local Government Announcements',calendar:'Event Calendar',concerts:'Concerts and Live Performances in Quartzsite',shows:'Big Show Guide: RV, Gem and Mineral Shows',faith:'Religious Services and Spiritual Observances',news:'Quartzsite News',map:'Interactive Map',distances:'Distances',directory:'Business Directory'};return m[k]||k}
 
