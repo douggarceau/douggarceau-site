@@ -44,7 +44,7 @@
   const storageKey = 'enclave.public.briefing.v1';
   let data, report, list, topic = 'all', mode = 'all', limit = 15, page = 'feed';
   let persistent = true, saved = new Set(), resetTimer;
-  const name = id => id === 'all' ? 'All pediatric oncology' : report.topics.get(id).label;
+  const name = id => id === 'all' ? 'All cancer types' : report.topics.get(id).label;
   const isTopic = (r,k) => k==='all' || r.topics.includes(k);
   const isTrial = () => ['trials','recruiting','results'].includes(mode);
   const baselineKey='enclave.public.review.v1';
