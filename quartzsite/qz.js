@@ -97,7 +97,7 @@ var PAGES={
  'pets':{t:'Pet Corner: Veterinarians and Pet Care',sec:'pets',board:'pets'},
  'town':{t:'Town Government and Public Services',get:function(){return V('government').concat(DIR('Community and public services'))}},
  'open-season':{t:"What's Open This Season",l:'Many Quartzsite businesses keep seasonal hours that change during the winter. Confirmed seasonal hours will be listed here as each business posts them; until then, check the In Town listings and call ahead.',soon:1},
- 'festivals':{t:'Major Music and Festival Events Within 50 Miles',soon:1},
+ 'festivals':{t:'Major Music and Festival Events Within 50 Miles'},
  'facts':{t:'Quartzsite Facts',sec:'facts'},
  'funlinks':{t:'10 Fun Links',get:function(){return(D.fun&&D.fun.items)||[]}},
  'news-sources':{t:'Other Quartzsite News Sources',l:'Other places that report Quartzsite news and events. Each link was opened and checked on Dec. 14, 2026.',get:function(){return(D.fun&&D.fun.sources)||[]}}
@@ -158,7 +158,7 @@ function list(items){return items&&items.length?'<ul class="rows">'+items.map(it
 /* ---------- pages ---------- */
 function storiesSorted(){return((D.stories)||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))})}
 function storyRow(s){return'<li><span class="date">'+(isNew(s.date)?'<span class="new">NEW</span>':'')+fd(s.date)+'</span><span class="t"><a href="#story/'+esc(s.slug)+'">'+esc(s.title)+'</a></span><span class="d">'+esc(s.dek)+'</span></li>'}
-function upcoming(ev){var t=today();return(ev||[]).filter(function(e){return(e.end||e.date)>=t}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))})}
+function upcoming(ev){var t=today(),seen={};return(ev||[]).filter(function(e){var k=e.date+'|'+(e.url||e.artists);if(seen[k])return false;seen[k]=1;return(e.end||e.date)>=t}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))})}
 function govRows(n){var g=((D.gov&&D.gov.items)||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});if(n)g=g.slice(0,n);
  return'<ul class="rows">'+g.map(function(x){return'<li><span class="date">'+fd(x.date)+' · '+esc(x.agency)+'</span><span class="t">'+ext(x.url,x.title)+'</span><span class="d">'+esc(x.sum)+'</span></li>'}).join('')+'</ul>'}
 function factOfDay(){var f=PI('facts');if(!f.length)return'';var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=f[n%f.length];
@@ -201,6 +201,8 @@ function render(){
   var cats=(D.dir&&D.dir.cats)||[];h='<h1 class="room">Business Directory</h1><p class="lede">Businesses and services in Quartzsite. Confirm hours before you go.</p>'+cats.map(function(c){var it=DIR(c);return it.length?'<section class="panel"><h2>'+esc(c)+'</h2>'+list(it)+'</section>':''}).join('');
  }else if(k==='gas'){var fs=DIR('Fuel and propane').filter(function(x){return!/Supercharger/.test(x.n)});
   h='<h1 class="room">Gas and Propane Prices</h1><p class="lede">Fuel prices in Quartzsite change often. Current prices for each station are on <a href="https://www.gasbuddy.com/gasprices/arizona/quartzsite" target="_blank" rel="noopener">GasBuddy\'s Quartzsite page</a>, which shows when each price was last reported.</p><section class="panel"><h2>Fuel Stations in Quartzsite</h2><ul class="rows">'+fs.map(function(x){return'<li><span class="t">'+esc(x.n)+'</span><span class="m">'+esc(x.a)+'</span>'+(x.b?'<span class="d">'+esc(x.b)+'</span>':'')+'<span class="s">'+dirLink(x.a)+'</span></li>'}).join('')+'</ul></section>'+navRows(['fuel','distances']);
+ }else if(k==='festivals'){var FP=['Arise Alliance Church gospel','Tyson Wells Rock','Desert Gardens International','Parker 400','Quartzsite Sports','Content Creators','QuartzFest','QIA Pow Wow','BlueWater headline','Quartzsite Quilt','Quartzsite Gold Show','Colorado River Fair','Buck Connors'];var AL=D.actfull?[].concat.apply([],D.actfull.groups.map(function(g){return g.items})):[];
+  h='<h1 class="room">Major Music and Festival Events Within 50 Miles</h1><p class="lede">The big shows, festivals and concerts of the 2026-27 season in Quartzsite, Parker and Blythe, in date order. Each one is confirmed for this season by its source.</p><section class="panel"><ul class="rows">'+FP.map(function(n){return AL.filter(function(x){return x.n.indexOf(n)===0&&x.st==='c'})[0]}).filter(Boolean).map(actRow).join('')+'</ul></section>'+navRows(['calendar','concerts','shows','activities']);
  }else if(k==='rockgem'){var rh=((D.acts&&D.acts.items)||[]).filter(function(x){return/rockhound/i.test(x.name)});
   h='<h1 class="room">Rock and Gem Corner</h1><p class="lede">Gem and mineral shows in Quartzsite, where to look for rocks, and readers\' best finds.</p><section class="panel"><h2>Show Dates</h2><ul class="rows">'+upcoming(D.cal&&D.cal.events).filter(function(e){return/gem|rock|mineral|prospect|treasure/i.test(e.artists)}).map(evRow).join('')+'</ul></section><section class="panel"><h2>Show Grounds and Venues</h2>'+list(V('gems'))+'</section><section class="panel"><h2>Where to Look for Rocks</h2>'+list(rh)+(D.actfull?'<ul class="rows">'+[].concat.apply([],D.actfull.groups.map(function(g){return g.items})).filter(function(x){return/Gem & Mineral Club|Metal Detecting|Crystal Hill/.test(x.n)}).map(actRow).join('')+'</ul>':'')+'<p class="d" style="font-size:16px">Collecting rules differ on Bureau of Land Management land, state trust land and the Kofa National Wildlife Refuge. Check with the managing agency before you collect.</p></section>'+navRows(['finds','shows','rockshops']);
  }else if(k==='map'){h=mapPage()}
@@ -265,7 +267,7 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=10').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=11').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });
