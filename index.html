@@ -137,6 +137,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;w
 .compact-feature h2{margin:0;font:900 clamp(26px,3.5vw,38px)/1.12 var(--hd)}.compact-feature p{margin:4px 0 0}.compact-actions{display:flex;flex-wrap:wrap;gap:8px}.compact-actions .btn,.project-grid .btn{font-size:14px;padding:8px 13px}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.project-grid>section{min-width:0;margin:0}.project-grid>section>.box{height:100%;padding:18px}.project-grid .feat{display:flex;flex-direction:column;align-items:stretch;gap:12px}.project-grid h2,.project-grid h3{font:800 clamp(20px,2.8vw,26px)/1.14 var(--hd);margin:4px 0 8px}.project-grid p,.project-grid li{font-size:16px;line-height:1.45}.project-grid .acts{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:8px}.project-grid .acts .btn{margin:0}.project-grid .shot{order:-1}.project-grid .ss img+img{display:none}.project-grid .shot img,.project-grid .pmlive,.project-grid #defender .live-frame{height:auto;aspect-ratio:3}.project-grid .ss img{animation:none;opacity:1}.shot.irn{position:relative;isolation:isolate}.shot.irn::before{content:"";position:absolute;inset:-24px;background:url(/irina/media/card.jpg) center/cover;filter:blur(22px) brightness(.4);z-index:-1}.project-grid .shot.irn img{position:relative;object-fit:contain;object-position:center}.project-grid .shot.gwg{background:#0A1322}.project-grid .shot.gwg img{object-fit:contain;object-position:center}.project-grid #government,.project-grid #ai-archaeology{grid-column:1/-1}
 @media(max-width:680px){.layout{width:calc(100% - 28px)}.home-nav{display:none}.mobile-menu{display:block;margin:8px 0 12px;font:700 .9rem var(--lb)}.mobile-menu summary{cursor:pointer;width:max-content;border:1px solid var(--line);border-radius:6px;padding:7px 10px}.mobile-menu nav{justify-content:flex-start;margin-top:6px;gap:8px 14px}.project-grid{grid-template-columns:1fr}.bookf{padding:16px;gap:12px}.bookf h2{font-size:clamp(24px,6vw,32px);margin:6px 0 8px}.bookf .shot{max-width:180px}}
+.ge-art{display:block;position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#13294A,#0A1428);color:#F3E9D2;text-decoration:none}.ge-brand{position:absolute;top:22px;left:24px;display:flex;align-items:center;gap:14px}.ge-ico{width:clamp(54px,7vw,84px);height:auto;flex:none}.ge-brand strong{display:block;font:700 clamp(26px,3.4vw,44px)/1.05 var(--hd);color:#F3E9D2}.ge-brand small{display:block;font:600 clamp(14px,1.5vw,19px)/1.3 var(--lb);color:#F3E9D2;margin-top:4px}
 </style><style id="name-color">html body :is(.feat h2,.feat h3,.feat h2 a,.feat h3 a,.card h3,.card h3 a,.row h3,.row h3 a,.logo .ln b){color:#F3E9D2!important;-webkit-text-fill-color:#F3E9D2!important}.dsolo a{color:inherit;text-decoration:none}.dsolo .dsl li{padding:0}.dsolo .dsl a{display:flex;justify-content:space-between;padding:5px 10px}.dsolo .dsl a span{font-size:10px;opacity:.7}.dsolo .dsl li:hover{border-left-color:var(--ink)}.dsolo .dsl a:hover span{opacity:1}</style><style id="govGlow">
 @keyframes govGlow{0%,100%{box-shadow:0 0 0 1px rgba(243,233,210,.25),0 0 10px rgba(243,233,210,.10)}50%{box-shadow:0 0 0 1px rgba(243,233,210,.85),0 0 34px rgba(243,233,210,.45),0 0 70px rgba(120,160,255,.18)}}
 #government .box.gs{animation:govGlow 2.8s ease-in-out infinite;border-color:rgba(243,233,210,.5)}
@@ -218,6 +219,15 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 <div class="acts"><a class="btn pri" href="/enclave/">Open Enclave →</a><a class="btn sec" href="/enclave/?topic=brain&amp;view=trials">Neuro-oncology trials →</a></div>
 </div>
 <a class="shot" href="/enclave/" aria-label="Open Enclave"><img width="1440" height="1000" src="/showcase/img/enclave-pediatric-20261212.png" alt="Enclave pediatric oncology feed with cancer categories and the worldwide facility directory" loading="eager" fetchpriority="high"></a>
+</article>
+</section>
+<section id="global-enclave" aria-labelledby="hge">
+<article class="box feat flip">
+<div>
+<h2 id="hge">Global Enclave, Cancer News and Community</h2>
+<div class="acts"><a class="btn pri" href="https://newspace.douggarceau.workers.dev/">Open Global Enclave →</a><a class="btn cs" href="/case-studies/cases/newspace.html">Technical Breakdown →</a></div>
+</div>
+<a class="shot ge-art" href="https://newspace.douggarceau.workers.dev/" aria-label="Open Global Enclave"><span class="ge-brand"><svg class="ge-ico" viewBox="0 0 54 42" aria-hidden="true"><circle cx="8" cy="17" r="5" fill="currentColor"/><path d="M1 37V28a7 7 0 0 1 14 0v9" fill="currentColor"/><circle cx="25" cy="12" r="6" fill="currentColor"/><path d="M17 37V25a8 8 0 0 1 16 0v12" fill="currentColor"/><circle cx="44" cy="7" r="7" fill="currentColor"/><path d="M35 37V22a9 9 0 0 1 18 0v15" fill="currentColor"/></svg><span><strong>Global Enclave</strong><small>Cancer news and community</small></span></span></a>
 </article>
 </section>
 <section id="book" aria-labelledby="hb">
@@ -361,17 +371,6 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}
 <div class="status"><i class="dot d-live"></i>Live</div><h2 id="hdf">Defender</h2><p>An arcade game built by Doug Garceau. A recreation of the 1981 classic that works with arcade controls, and the preview plays itself.</p><div class="acts"><a class="btn pri" href="/defender/">Play Defender</a><a class="btn cs" href="/case-studies/cases/defender.html">Technical Breakdown →</a></div>
 </div>
 <div class="shot"><div class="live-frame arcade"><iframe src="/defender/?preview" loading="lazy" tabindex="-1" aria-hidden="true" title="Defender playing itself"></iframe></div></div>
-</article>
-</section>
-<section id="newspace" aria-labelledby="hns">
-<article class="box feat flip">
-<div>
-<div class="status"><i class="dot d-live"></i>Live · Private beta</div>
-<h2 id="hns">Newspace</h2>
-<p>A social media site built by Doug Garceau. Profiles, friends, blogs, messages, music, groups and events, in a private beta with labeled sample profiles.</p>
-<div class="acts"><a class="btn pri" href="https://newspace.douggarceau.workers.dev/">Open Newspace →</a><a class="btn cs" href="/case-studies/cases/newspace.html">Technical Breakdown →</a></div>
-</div>
-<a class="shot ss ss10" href="https://newspace.douggarceau.workers.dev/" aria-label="Open Newspace"><img width="1280" height="800" src="/showcase/img/newspace-home.webp" alt="Newspace home page" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-browse.webp" alt="Newspace browse members" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-dating.webp" alt="Newspace dating search" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-groups.webp" alt="Newspace groups" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-events.webp" alt="Newspace events" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-music.webp" alt="Newspace music" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-news.webp" alt="Newspace news" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-join.webp" alt="Newspace join page" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-signin.webp" alt="Newspace sign-in page" loading="lazy"><img width="1280" height="800" src="/showcase/img/newspace-rules.webp" alt="Newspace community rules" loading="lazy"></a>
 </article>
 </section>
 <section id="more" aria-labelledby="hm">
