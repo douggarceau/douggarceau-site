@@ -265,7 +265,7 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=9').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=10').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });
