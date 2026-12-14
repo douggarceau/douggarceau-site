@@ -3,6 +3,7 @@
 :root[data-t27]{--a:#1466D6;--cream:#F3E9D2;--lb27:"Libre Franklin",system-ui,sans-serif}
 html{font-size:19px}
 body{margin:0;line-height:1.55}
+:root[data-t27][data-skin27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6) body{background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,#0A1428!important}
 .wrap{max-width:1280px;margin:0 auto;padding:0 18px 40px}
 a{color:#fff}
 .clsbar.top{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:8px 18px;font-size:14px;position:sticky;top:0;z-index:90}
