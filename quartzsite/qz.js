@@ -9,7 +9,8 @@ var ext=function(u,t){u=safeUrl(u);return u?'<a href="'+esc(u)+'"'+(/^https?:/i.
 var MON=['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
 var DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function fd(s){if(!s)return'';var p=String(s).slice(0,10).split('-');if(p.length<3)return esc(s);var d=new Date(+p[0],+p[1]-1,+p[2]);return DAY[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
-function today(){var d=new Date();var az=new Date(d.toLocaleString('en-US',{timeZone:'America/Phoenix'}));return az.getFullYear()+'-'+String(az.getMonth()+1).padStart(2,'0')+'-'+String(az.getDate()).padStart(2,'0')}
+function azDate(){var y,m,d;try{new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(p){if(p.type==='year')y=+p.value;else if(p.type==='month')m=+p.value;else if(p.type==='day')d=+p.value})}catch(e){}if(!(y&&m&&d)){var u=new Date(Date.now()-7*36e5);y=u.getUTCFullYear();m=u.getUTCMonth()+1;d=u.getUTCDate()}return new Date(y,m-1,d)}
+function today(){var az=azDate();return az.getFullYear()+'-'+String(az.getMonth()+1).padStart(2,'0')+'-'+String(az.getDate()).padStart(2,'0')}
 function isNew(s){if(!s)return false;var t=Date.parse(String(s).slice(0,10)+'T12:00:00-07:00');return Date.now()-t<36e5*24}
 
 /* ---------- top menu ---------- */
@@ -173,7 +174,7 @@ function govRows(n){var g=((D.gov&&D.gov.items)||[]).slice().sort(function(a,b){
  return'<ul class="rows">'+g.map(function(x){return'<li><span class="date">'+fd(x.date)+' · '+esc(x.agency)+'</span><span class="t">'+ext(x.url,x.title)+'</span><span class="d">'+esc(x.sum)+'</span></li>'}).join('')+'</ul>'}
 function factOfDay(){var f=PI('facts');if(!f.length)return'';var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=f[n%f.length];
  return'<section class="panel"><h2>Quartzsite Fact of the Day</h2><p class="d" style="font-size:19px;margin:0">'+esc(x.about||x.name)+'</p><p class="s" style="font-size:15px;margin:8px 0 0">Source: '+ext(x.url,hostOf(x.url))+'</p></section>'}
-function todayList(){var T=(D.tonight&&D.tonight.items)||[];var az=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Phoenix'})),dw=az.getDay(),mo=az.getMonth()+1,nth=Math.ceil(az.getDate()/7);
+function todayList(){var T=(D.tonight&&D.tonight.items)||[];var az=azDate(),dw=az.getDay(),mo=az.getMonth()+1,nth=Math.ceil(az.getDate()/7);
  var ymd=az.getFullYear()+'-'+('0'+mo).slice(-2)+'-'+('0'+az.getDate()).slice(-2);return T.filter(function(t){if(t.until&&ymd>t.until)return false;if(t.days.indexOf(dw)<0||t.months.indexOf(mo)<0)return false;if(t.nth==null)return true;return[].concat(t.nth).indexOf(nth)>-1})}
 function todayStrip(){var L=todayList();if(!L.length)return'';return'<section class="panel today"><h2>What\'s On Today</h2><ul class="rows">'+L.map(function(t){return'<li><span class="t">'+ext(t.url,t.name)+'</span><span class="m">'+esc(t.where)+'</span></li>'}).join('')+'</ul><p class="s" style="font-size:15px;margin:8px 0 0">'+esc(D.tonight.note)+' <a href="#activities">More things to do</a></p></section>'}
 function dirLink(a){return'<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Quartzsite%2C%20AZ&amp;destination='+encodeURIComponent(a)+'" target="_blank" rel="noopener">Directions</a>'}
