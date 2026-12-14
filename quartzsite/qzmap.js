@@ -1,7 +1,7 @@
 /* Interactive map: Leaflet with OpenStreetMap tiles. Pins come from data/places.json and data/distances.json. */
 (function(){
 'use strict';
-var COL={'Food and Drink':'#E63946','Shows, Sights and Shops':'#1F5BFF','Groceries and Supplies':'#FFFFFF','Camping, RV and Fuel':'#FF7A00','Services':'#00A3E0','Religious Services':'#8E44AD','Places to Drive To':'#9DA3AE'};
+var COL={'Food and Drink':'#E63946','Shows, Sights and Shops':'#1466D6','Groceries and Supplies':'#FFFFFF','Camping, RV and Fuel':'#FF7A00','Services':'#00A3E0','Religious Services':'#111111','Places to Drive To':'#9DA3AE'};
 var map=null,layers={},on={};
 function esc(s){return window.QZ.esc(s)}
 function page(){

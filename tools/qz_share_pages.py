@@ -10,7 +10,7 @@ import html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://douggarceau.com'
 NAME = 'Quartzsite, Arizona Community Website'
-IMG = SITE + '/og/quartzsite.png'
+IMG = SITE + '/og/quartzsite.png?v=2'
 e = lambda t: html.escape(str(t or ''), quote=True)
 
 def page(x):
