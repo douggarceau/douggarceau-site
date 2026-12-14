@@ -170,13 +170,15 @@ function list(items){return items&&items.length?'<ul class="rows">'+items.map(it
 function storiesSorted(){return((D.stories)||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))})}
 function storyRow(s){return'<li><span class="date">'+(isNew(s.date)?'<span class="new">NEW</span>':'')+fd(s.date)+'</span><span class="t"><a href="#story/'+esc(s.slug)+'">'+esc(s.title)+'</a></span><span class="d">'+esc(s.dek)+'</span></li>'}
 function upcoming(ev){var t=today(),seen={};return(ev||[]).filter(function(e){var k=e.date+'|'+(e.url||e.artists);if(seen[k])return false;seen[k]=1;return(e.end||e.date)>=t}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))})}
-function govRows(n){var g=((D.gov&&D.gov.items)||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});if(n)g=g.slice(0,n);
+function govRows(n,front){var g=((D.gov&&D.gov.items)||[]).filter(function(x){return!front||noSr(x)}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});if(n)g=g.slice(0,n);
  return'<ul class="rows">'+g.map(function(x){return'<li><span class="date">'+fd(x.date)+' · '+esc(x.agency)+'</span><span class="t">'+ext(x.url,x.title)+'</span><span class="d">'+esc(x.sum)+'</span></li>'}).join('')+'</ul>'}
-function factOfDay(){var f=PI('facts');if(!f.length)return'';var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=f[n%f.length];
+function factOfDay(){var f=PI('facts').filter(noSr);if(!f.length)return'';var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=f[n%f.length];
  return'<section class="panel"><h2>Quartzsite Fact of the Day</h2><p class="d" style="font-size:19px;margin:0">'+esc(x.about||x.name)+'</p><p class="s" style="font-size:15px;margin:8px 0 0">Source: '+ext(x.url,hostOf(x.url))+'</p></section>'}
+var SENIOR=/\b(senior|seniors|retiree|retirees|retired|retirement|elderly|medicare|aarp|55\+|over 55)\b/i;
+function noSr(x){if(!x)return true;return!['name','title','h','dek','where','venue','artists','sum','about','agency','genre'].some(function(k){return typeof x[k]==='string'&&SENIOR.test(x[k])})}
 function todayList(){var T=(D.tonight&&D.tonight.items)||[];var az=azDate(),dw=az.getDay(),mo=az.getMonth()+1,nth=Math.ceil(az.getDate()/7);
  var ymd=az.getFullYear()+'-'+('0'+mo).slice(-2)+'-'+('0'+az.getDate()).slice(-2);return T.filter(function(t){if(t.until&&ymd>t.until)return false;if(t.days.indexOf(dw)<0||t.months.indexOf(mo)<0)return false;if(t.nth==null)return true;return[].concat(t.nth).indexOf(nth)>-1})}
-function todayStrip(){var L=todayList();if(!L.length)return'';return'<section class="panel today"><h2>What\'s On Today</h2><ul class="rows">'+L.map(function(t){return'<li><span class="t">'+ext(t.url,t.name)+'</span><span class="m">'+esc(t.where)+'</span></li>'}).join('')+'</ul><p class="s" style="font-size:15px;margin:8px 0 0">'+esc(D.tonight.note)+' <a href="#activities">More things to do</a></p></section>'}
+function todayStrip(){var L=todayList().filter(noSr);if(!L.length)return'';return'<section class="panel today"><h2>What\'s On Today</h2><ul class="rows">'+L.map(function(t){return'<li><span class="t">'+ext(t.url,t.name)+'</span><span class="m">'+esc(t.where)+'</span></li>'}).join('')+'</ul><p class="s" style="font-size:15px;margin:8px 0 0">'+esc(D.tonight.note)+' <a href="#activities">More things to do</a></p></section>'}
 function dirLink(a){return'<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Quartzsite%2C%20AZ&amp;destination='+encodeURIComponent(a)+'" target="_blank" rel="noopener">Directions</a>'}
 function wxPanel(){return'<section class="panel" id="wxp"><h2>Quartzsite Weather</h2><div id="wxb"><p class="soon">Loading the forecast…</p></div><p class="s" style="font-size:15px;margin:10px 0 0">Forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>; alerts from the <a href="https://forecast.weather.gov/MapClick.php?lat=33.6639&amp;lon=-114.2299" target="_blank" rel="noopener">National Weather Service</a>.</p></section>'}
 
@@ -186,10 +188,10 @@ function render(){
  if(k==='front'){
   var st=storiesSorted();
   h='<h1 class="sr">Quartzsite, Arizona Community Website</h1><p class="lede">'+fd(today())+'</p><p class="qzdonate"><a href="#donate">Community supported. Please donate.</a></p><p class="qzdonate"><a href="#advertise">Local businesses, please support by advertising. We&#x27;ll even build the ad.</a></p>'+todayStrip()+wxPanel()
-   +'<section class="panel"><h2>Coming Up in Quartzsite</h2><ul class="rows">'+upcoming((D.cal&&D.cal.events||[]).concat(D.concerts&&D.concerts.events||[])).slice(0,8).map(evRow).join('')+'</ul><p><a class="btn btn2" href="#calendar">Full event calendar</a></p></section>'
+   +'<section class="panel"><h2>Coming Up in Quartzsite</h2><ul class="rows">'+upcoming((D.cal&&D.cal.events||[]).concat(D.concerts&&D.concerts.events||[])).filter(noSr).slice(0,8).map(evRow).join('')+'</ul><p><a class="btn btn2" href="#calendar">Full event calendar</a></p></section>'
    +'<section class="panel"><h2>Join In</h2>'+navRows(['activities','hippies','chat','photos','music-night','musicians','personals','classifieds'])+'</section>'
-   +'<section class="panel"><h2>Latest Quartzsite News</h2><ul class="rows">'+st.slice(0,6).map(storyRow).join('')+'</ul><p><a class="btn btn2" href="#news">All Quartzsite news</a></p></section>'
-   +'<section class="panel"><h2>Local Government Announcements</h2>'+govRows(4)+'<p><a class="btn btn2" href="#gov">All announcements</a></p></section>'
+   +'<section class="panel"><h2>Latest Quartzsite News</h2><ul class="rows">'+st.filter(noSr).slice(0,6).map(storyRow).join('')+'</ul><p><a class="btn btn2" href="#news">All Quartzsite news</a></p></section>'
+   +'<section class="panel"><h2>Local Government Announcements</h2>'+govRows(4,1)+'<p><a class="btn btn2" href="#gov">All announcements</a></p></section>'
    +factOfDay();
  }else if(k==='news'){
   h='<h1 class="room">Quartzsite News</h1><section class="panel"><ul class="rows">'+storiesSorted().map(storyRow).join('')+'</ul></section>'
@@ -274,7 +276,7 @@ function alerts(){fetch('https://api.weather.gov/alerts/active?point='+LAT+','+L
  el.innerHTML=f.length?f.map(function(x){var p=x.properties;return'<div class="alert"><b>'+esc(p.event)+'</b>: '+esc(p.headline||'')+' <a href="https://alerts.weather.gov/search?area=AZ" target="_blank" rel="noopener">Details</a></div>'}).join(''):'<p class="d" style="margin:10px 0 0">No active weather alerts for Quartzsite.</p>'}).catch(function(){})}
 function topbar(){var t=document.getElementById('twTime');function tick(){t.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Phoenix'})}tick();setInterval(tick,3e4);
  getWx().then(function(w){document.getElementById('twTemp').textContent=Math.round(w.current.temperature_2m)+'°F';document.getElementById('twCond').textContent=WXC[w.current.weather_code]||''}).catch(function(){})}
-function ticker(){var it=((D.hl&&D.hl.items)||[]).slice(0,10);document.getElementById('tick').innerHTML=it.map(function(x){return ext(x.url,x.h)}).join('')}
+function ticker(){var it=((D.hl&&D.hl.items)||[]).filter(noSr).slice(0,10);document.getElementById('tick').innerHTML=it.map(function(x){return ext(x.url,x.h)}).join('')}
 
 /* ---------- map and distances (filled by qzmap.js when present) ---------- */
 function mapPage(){return window.QZMAP?window.QZMAP.page():'<h1 class="room">Interactive Map</h1><p class="soon">The map is being built.</p>'}
