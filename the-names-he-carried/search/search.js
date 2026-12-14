@@ -7,8 +7,8 @@
  if(!base){var s=document.querySelector('script[src*="search/search.js"]');base=s?s.src.replace(/search\/search\.js.*$/,''):'';}
  var IDX=null,loading=null;
  function load(){if(IDX)return Promise.resolve(IDX);if(loading)return loading;
-  loading=fetch(base+'search/search-index.json').then(function(r){return r.json()}).then(function(d){
-   d.forEach(function(e){e.lt=e.t.toLowerCase();e.lx=e.x.toLowerCase()});IDX=d;return d});return loading}
+  loading=fetch(base+'search/search-index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('Index unavailable');return r.json()}).then(function(d){
+   d.forEach(function(e){e.lt=e.t.toLowerCase();e.lx=e.x.toLowerCase()});IDX=d;return d}).catch(function(err){loading=null;throw err});return loading}
  var css='#tnhc-search{position:fixed;right:14px;bottom:14px;z-index:10000;font:500 18px/1.3 "Libre Franklin",system-ui,sans-serif}'+
  '#tnhc-search form{display:flex;align-items:center;gap:0;background:#0F1F36;border:3px solid #6688AE;border-radius:999px;box-shadow:0 4px 16px #0006;overflow:hidden}'+
  '#tnhc-search input{border:0;outline:0;font:500 20px/1.2 "Libre Franklin",system-ui,sans-serif;padding:12px 6px 12px 18px;width:230px;color:#F4F6F9;background:#0F1F36}'+
@@ -47,22 +47,23 @@
    box.querySelector('button').addEventListener('click',function(ev){if(innerWidth<=760&&!box.classList.contains('open')){ev.preventDefault();box.classList.add('open');box.querySelector('input').focus()}});
    document.addEventListener('click',function(ev){if(box.classList.contains('open')&&!box.contains(ev.target)&&!res.contains(ev.target)&&!box.querySelector('input').value.trim()){box.classList.remove('open')}})}
   var bn=document.getElementById('tnhc-backnav');
-  var inp=box.querySelector('input'),t=null;
-  function show(){var q=inp.value.trim();if(q.length<2){res.hidden=true;return}
-   load().then(function(){var L=find(q),words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  var inp=box.querySelector('input'),t=null,seq=0;
+  function closeResults(){seq++;clearTimeout(t);res.hidden=true}
+  function show(){clearTimeout(t);var id=++seq,q=inp.value.trim();if(q.length<2){res.hidden=true;return}
+   load().then(function(){if(id!==seq||q!==inp.value.trim())return;var L=find(q),words=q.toLowerCase().split(/\s+/).filter(Boolean);
     var h='<div class="hd"><span>'+(L.length?L.length+(L.length===40?'+':'')+' results for “'+esc(q)+'”':'Search')+'</span><button class="x" type="button">Close</button></div>';
     h+=L.length?L.map(function(e){return '<a href="'+esc(base+e.u)+'" data-q="'+esc(q)+'"><i class="sec">'+esc(e.s)+'</i><b class="t">'+esc(e.t)+'</b><span class="sn">'+snip(e.x,words)+'</span></a>'}).join(''):'<div class="none">Nothing found for “'+esc(q)+'”. Try a name, a place or a year.</div>';
-    res.innerHTML=h;if(TOP)res.style.top=(Math.max(0,box.getBoundingClientRect().bottom)+8)+'px';res.hidden=false;res.querySelector('.x').onclick=function(){res.hidden=true;inp.focus()}})
-   .catch(function(){res.innerHTML='<div class="none">Search is not available right now.</div>';res.hidden=false})}
-  inp.addEventListener('focus',load);
-  inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(show,180)});
+    res.innerHTML=h;if(TOP)res.style.top=(Math.max(0,box.getBoundingClientRect().bottom)+8)+'px';res.hidden=false;res.querySelector('.x').onclick=function(){closeResults();inp.focus()}})
+   .catch(function(){if(id!==seq)return;res.innerHTML='<div class="none">Search is not available right now.</div>';res.hidden=false})}
+  inp.addEventListener('focus',function(){load().catch(function(){})});
+  inp.addEventListener('input',function(){closeResults();t=setTimeout(show,180)});
   box.querySelector('form').addEventListener('submit',function(e){e.preventDefault();show()});
   res.addEventListener('click',function(e){var a=e.target.closest('a[data-q]');if(!a)return;try{sessionStorage.setItem('tnhc-q',a.dataset.q)}catch(_){}
    res.hidden=true;
    var here=location.pathname.replace(/index\.html$/,''),there=new URL(a.href,location.href);
    if(there.pathname.replace(/index\.html$/,'')===here&&there.hash){e.preventDefault();if(location.hash===there.hash)hit();else{location.hash=there.hash;setTimeout(hit,900)}}});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!res.hidden){res.hidden=true}});
-  document.addEventListener('click',function(e){if(!res.hidden&&!res.contains(e.target)&&!box.contains(e.target))res.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeResults()});
+  document.addEventListener('click',function(e){if(!res.contains(e.target)&&!box.contains(e.target))closeResults()});
   function lift(){box.style.visibility='hidden';res.style.visibility='hidden';var off=0;
    [[innerWidth-60,innerHeight-4],[innerWidth-250,innerHeight-4],[innerWidth/2,innerHeight-4]].forEach(function(pt){var el=document.elementFromPoint(pt[0],pt[1]);
     while(el&&el!==document.body&&el!==document.documentElement){var cs=getComputedStyle(el);if(cs.position==='fixed'||cs.position==='sticky'){if(el.id!=='tnhc-backnav'||innerWidth<=760){var r=el.getBoundingClientRect();if(r.top>innerHeight/2)off=Math.max(off,innerHeight-r.top)}break}el=el.parentElement}});
