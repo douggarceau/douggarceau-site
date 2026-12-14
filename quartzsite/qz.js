@@ -212,7 +212,7 @@ function render(){
  else if(k==='distances'){h=distPage()}
  else if(HUBS[k]){h='<h1 class="room">'+esc(HUBS[k].t)+'</h1>'+(HUBS[k].l?'<p class="lede">'+esc(HUBS[k].l)+'</p>':'')+'<section class="panel">'+navRows(HUBS[k].rows)+'</section>'+(k==='community'?'<p class="qznote">This site is run by a volunteer as a public service. The webmaster does not organize and is not responsible for any events, groups or posts listed here.</p>':'')}
  else if(BOARDS[k]){h=boardPage(k)}
- else if(k==='admin'){h='<h1 class="room">Webmaster: Reported Posts</h1><section class="panel" id="adm"></section>'}
+ else if(k==='admin'){h='<h1 class="room">Webmaster: Site Activity and Reported Posts</h1><section class="panel" id="adm"></section>'}
  else if(PAGES[k]){var p=PAGES[k],items=p.get?p.get():(p.sec?PI(p.sec):[]);if(p.plus)items=items.concat(p.plus());var sec=p.sec?P(p.sec):null;
   h='<h1 class="room">'+esc(p.t)+'</h1>'+(p.l?'<p class="lede">'+esc(p.l)+'</p>':'')+(p.wx?wxPanel():'')+(sec&&sec.intro?'<section class="panel"><p class="d" style="margin:0;font-size:19px">'+esc(sec.intro)+'</p></section>':'')+'<section class="panel">'+(p.soon&&!items.length?'<p class="soon">Listings coming soon.</p>':list(items))+'</section>'+(p.board?navRows(['pets-board']):'');}
  else h='<p class="soon">Page not found. <a href="#front">Front page</a></p>';

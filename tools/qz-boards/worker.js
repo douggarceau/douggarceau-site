@@ -42,8 +42,10 @@ async function hash(s) {
 const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 
 export class Boards {
-  constructor(state) {
+  constructor(state, env) {
+    this.env = env || {};
     this.sql = state.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT, board TEXT, post INTEGER, at INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY AUTOINCREMENT, board TEXT, kind TEXT, sex TEXT, name TEXT, fields TEXT, photo TEXT, who TEXT, at INTEGER, reports INTEGER DEFAULT 0, removed INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS pb ON posts(board, at)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS reports (post INTEGER, who TEXT, PRIMARY KEY(post, who))`);
@@ -75,12 +77,16 @@ export class Boards {
       let photo = '';
       if (b.photo) { photo = String(b.photo); if (!/^data:image\/(jpeg|png|webp);base64,/.test(photo) || photo.length > LIMITS.photo) return j({ error: 'That photo could not be used. Please try a smaller JPEG.' }, 400); }
       this.sql.exec(`INSERT INTO posts (board, kind, sex, name, fields, photo, who, at) VALUES (?,?,?,?,?,?,?,?)`, b.board, clip(b.kind, 60), clip(b.sex, 10), clip(b.name, 40) || 'Anonymous', JSON.stringify(fields), photo, who, now);
+      const pid = this.sql.exec(`SELECT last_insert_rowid() AS id`).toArray()[0].id;
+      this.logActivity('New post', b.board, pid, now);
       return j({ ok: true });
     }
     if (req.method === 'POST' && url.pathname === '/report') {
       const b = await req.json().catch(() => ({}));
       this.sql.exec(`INSERT OR IGNORE INTO reports (post, who) VALUES (?, ?)`, +b.id, who);
       this.sql.exec(`UPDATE posts SET reports = (SELECT COUNT(*) FROM reports WHERE post = ?) WHERE id = ?`, +b.id, +b.id);
+      const rp = this.sql.exec(`SELECT board FROM posts WHERE id = ?`, +b.id).toArray()[0];
+      if (rp) this.logActivity('Report', rp.board, +b.id, Date.now());
       return j({ ok: true });
     }
     if (req.method === 'POST' && url.pathname === '/admin') {
@@ -88,9 +94,20 @@ export class Boards {
       const b = await req.json().catch(() => ({}));
       if (b.action === 'remove') this.sql.exec(`UPDATE posts SET removed = 1 WHERE id = ?`, +b.id);
       if (b.action === 'restore') { this.sql.exec(`UPDATE posts SET removed = 0, reports = 0 WHERE id = ?`, +b.id); this.sql.exec(`DELETE FROM reports WHERE post = ?`, +b.id); }
+      if (b.action === 'activity') return j({ items: this.sql.exec(`SELECT a.type, a.board, a.post, a.at, p.name, p.fields FROM activity a LEFT JOIN posts p ON p.id = a.post ORDER BY a.at DESC LIMIT 200`).toArray() });
       if (b.action === 'reported') return j({ posts: this.sql.exec(`SELECT id, board, name, fields, at, reports, removed FROM posts WHERE reports > 0 ORDER BY at DESC LIMIT 200`).toArray() });
       return j({ ok: true });
     }
     return j({ error: 'Not found' }, 404);
   }
+  // Every new post (board posts, chat, classifieds, photos, groups, personals) and every
+  // report lands here, so the webmaster sees all site activity at /quartzsite/#admin.
+  logActivity(type, board, post, at) {
+    this.sql.exec(`INSERT INTO activity (type, board, post, at) VALUES (?,?,?,?)`, type, board, post, at);
+    this.sql.exec(`DELETE FROM activity WHERE at < ?`, at - 30 * 864e5);
+    this.alert({ type, board, post, at });
+  }
+  // Alert delivery to the webmaster (email or phone app) is added here once he picks one.
+  // Until then nothing leaves the Worker.
+  alert(evt) { return evt; }
 }
