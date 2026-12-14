@@ -10,12 +10,12 @@ var timer=null,cur=null,kind='',sex='',photo='';
    Reading is open to everyone. Posting asks for a sign-in with the same account used on the other sites. */
 QZB.ready=true;
 var SB_URL='https://zldqymhtmhqyypzolxwq.supabase.co',SB_KEY='sb_publishable_rve_mz40jFF8Af0DJQZL3g_2u994LyG';
-var SBH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+var SBH={apikey:SB_KEY,'Content-Type':'application/json'};
 var sbP=null;
 var imp=function(u){return new Function('u','return import(u)')(u)};
 function lib(){if(!sbP)sbP=imp('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').catch(function(){return imp('https://esm.sh/@supabase/supabase-js@2')}).then(function(m){return m.createClient(SB_URL,SB_KEY)});sbP.catch(function(){sbP=null});return sbP}
 function unpack(r){var o={};try{o=JSON.parse(r.text)}catch(e){o={f:[r.text]}}return{id:r.id,name:r.handle||'',kind:o.k||'',sex:o.s||'',fields:o.f||[],photo:'',pp:o.p||'',at:r.t}}
-function rd(board){return fetch(SB_URL+'/rest/v1/comments?select=id,handle,text,t&slug=eq.qz-'+encodeURIComponent(board)+'&order=t.desc&limit=300',{headers:SBH}).then(function(r){if(!r.ok)throw new Error('read');return r.json()}).then(function(rows){var p=rows.map(unpack),ph=p.filter(function(x){return x.pp});
+function rd(board){return fetch(SB_URL+'/rest/v1/comments?select=id,handle,text,t&slug=eq.qz-'+encodeURIComponent(board)+'&order=t.desc&limit=300&apikey='+SB_KEY).then(function(r){if(!r.ok)throw new Error('read');return r.json()}).then(function(rows){var p=rows.map(unpack),ph=p.filter(function(x){return x.pp});
  if(!ph.length)return{posts:p};return lib().then(function(sb){return sb.storage.from('photos').createSignedUrls(ph.map(function(x){return x.pp}),3600)}).then(function(u){((u&&u.data)||[]).forEach(function(x,i){if(x&&x.signedUrl)ph[i].photo=x.signedUrl})},function(){}).then(function(){return{posts:p}})})}
 function signIn(){return new Promise(function(res,rej){var o=document.createElement('div');o.className='qzsi';
  o.innerHTML='<form class="qzform"><h2>Sign in to post</h2><p class="m">Reading stays open to everyone. Use the same account as the other sites.</p><label>Email<input type="email" name="e" autocomplete="email" required></label><label>Password<input type="password" name="pw" autocomplete="current-password" minlength="6" required></label><p><button class="btn" type="submit" data-m="in">Sign in</button> <button class="btn btn2" type="submit" data-m="up">Create account</button> <button class="btn btn2" type="button" data-x>Cancel</button></p><p class="m" role="status"></p></form>';
