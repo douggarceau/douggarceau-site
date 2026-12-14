@@ -61,3 +61,6 @@
     }
   }).catch(function () {});
 })();
+
+/* Small support line at the bottom of the page (shared with the other research pages). */
+(function () { var s = document.createElement('script'); s.src = '/research-support.js?v=1'; s.defer = true; document.head.appendChild(s); })();

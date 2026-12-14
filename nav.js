@@ -33,3 +33,9 @@
   script.src = base + 'project-tools.js';
   document.head.appendChild(script);
 })();
+
+/* Small support line at the bottom of the research pages; the file decides which pages. */
+(function () {
+  if (!/^\/(the-names-he-carried|constance|agnes-brown|david-and-mary-robb|jane-robb-henderson|davinci|blizzard1978)\//.test(location.pathname)) return;
+  var s = document.createElement('script'); s.src = '/research-support.js?v=1'; s.defer = true; document.head.appendChild(s);
+})();
