@@ -48,6 +48,7 @@ var SIDE=[
  ['personals','Personals'],
  ['lost-pets','Lost Pets'],
  ['roommates','Roommate, RV Mate, or Tent and Campsite Mate Wanted'],
+ ['media','Local Media'],
  ['news-sources','Other Quartzsite News Sources'],
  ['newcomers',"Newcomer's Guide"],
  ['emergency','Emergency Information'],
@@ -99,6 +100,7 @@ var PAGES={
  'open-season':{t:"What's Open This Season",l:'Many Quartzsite businesses keep seasonal hours that change during the winter. Confirmed seasonal hours will be listed here as each business posts them; until then, check the In Town listings and call ahead.',soon:1},
  'festivals':{t:'Major Music and Festival Events Within 50 Miles'},
  'donate':{t:'Support This Site'},
+ 'media':{t:'Local Media'},
  'facts':{t:'Quartzsite Facts',sec:'facts'},
  'funlinks':{t:'10 Fun Links',get:function(){return(D.fun&&D.fun.items)||[]}},
  'news-sources':{t:'Other Quartzsite News Sources',l:'Other places that report Quartzsite news and events. Each link was opened and checked on Dec. 14, 2026.',get:function(){return(D.fun&&D.fun.sources)||[]}}
@@ -202,7 +204,9 @@ function render(){
   var cats=(D.dir&&D.dir.cats)||[];h='<h1 class="room">Business Directory</h1><p class="lede">Businesses and services in Quartzsite. Confirm hours before you go.</p>'+cats.map(function(c){var it=DIR(c);return it.length?'<section class="panel"><h2>'+esc(c)+'</h2>'+list(it)+'</section>':''}).join('');
  }else if(k==='gas'){var fs=DIR('Fuel and propane').filter(function(x){return!/Supercharger/.test(x.n)});
   h='<h1 class="room">Gas and Propane Prices</h1><p class="lede">Fuel prices in Quartzsite change often. Current prices for each station are on <a href="https://www.gasbuddy.com/gasprices/arizona/quartzsite" target="_blank" rel="noopener">GasBuddy\'s Quartzsite page</a>, which shows when each price was last reported.</p><section class="panel"><h2>Fuel Stations in Quartzsite</h2><ul class="rows">'+fs.map(function(x){return'<li><span class="t">'+esc(x.n)+'</span><span class="m">'+esc(x.a)+'</span>'+(x.b?'<span class="d">'+esc(x.b)+'</span>':'')+'<span class="s">'+dirLink(x.a)+'</span></li>'}).join('')+'</ul></section>'+navRows(['fuel','distances']);
-}else if(k==='donate'){
+}else if(k==='media'){
+  h='<h1 class="room">Local Media</h1><p class="lede">Radio, newspapers and scanner feeds for the Quartzsite area, plus jam band radio.</p>'+((D.fun&&D.fun.media)||[]).map(function(g){return'<section class="panel"><h2>'+esc(g.h)+'</h2><ul class="rows">'+g.items.map(function(x){var r=itemRow(x);return x.live?r.replace(/<\/li>$/,'<a class="qzlive" href="'+esc(x.live)+'" target="_blank" rel="noopener">Listen Live</a></li>'):r}).join('')+'</ul></section>'}).join('');
+ }else if(k==='donate'){
   h='<h1 class="room">Support This Site</h1><section class="panel qzdon"><p>Researching and maintaining these sites come with real costs, and your support keeps them online and the research going. If you&#x27;ve used the listings, the stories or the research, please send what you believe is fair. Thank you.</p><p><a class="btn qzpay" href="https://donate.stripe.com/eVq28s4nr6fn32K0i42cg00" target="_blank" rel="noopener">Donate by credit or debit card</a></p><p class="qzcards" aria-label="Cards accepted"><span class="qzcard">VISA</span><span class="qzcard">Mastercard</span><span class="qzcard">AMEX</span><span class="qzcard">Discover</span><span class="qzcard">Apple Pay</span><span class="qzcard">Google Pay</span></p><p class="qzsmall">Card payments are processed securely by Stripe.</p><div class="btcbox"><p class="btch">Donate with Bitcoin</p><p class="qzsmall">Send on the Bitcoin network only (not Bitcoin Cash or other networks).</p><code>32vkMa1Lixt3zBsStWmqNRubpotAPVkdWf</code><button type="button" onclick="navigator.clipboard.writeText(\'32vkMa1Lixt3zBsStWmqNRubpotAPVkdWf\');this.textContent=\'Copied\'">Copy address</button> <a href="bitcoin:32vkMa1Lixt3zBsStWmqNRubpotAPVkdWf">Open in wallet app</a></div></section>';
  }else if(k==='festivals'){var FP=['Arise Alliance Church gospel','Tyson Wells Rock','Desert Gardens International','Parker 400','Quartzsite Sports','Content Creators','QuartzFest','QIA Pow Wow','BlueWater headline','Quartzsite Quilt','Quartzsite Gold Show','Colorado River Fair','Buck Connors'];var AL=D.actfull?[].concat.apply([],D.actfull.groups.map(function(g){return g.items})):[];
   h='<h1 class="room">Major Music and Festival Events Within 50 Miles</h1><p class="lede">The big shows, festivals and concerts of the 2026-27 season in Quartzsite, Parker and Blythe, in date order. Each one is confirmed for this season by its source.</p><section class="panel"><ul class="rows">'+FP.map(function(n){return AL.filter(function(x){return x.n.indexOf(n)===0&&x.st==='c'})[0]}).filter(Boolean).map(actRow).join('')+'</ul></section>'+navRows(['calendar','concerts','shows','activities']);
@@ -270,7 +274,7 @@ function distPage(){var L=(D.dist&&D.dist.items)||[];return'<h1 class="room">Dis
 function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-visits/up').then(function(r){return r.json()}).then(function(j){if(/[?&]mh\b/.test(location.search)){var v=document.getElementById('visits');v.hidden=false;v.textContent='Page visits: '+j.count}}).catch(function(){})}
 
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
-Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=11').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
+Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json?v=12').then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
  side();ticker();topbar();render();visits();window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });
