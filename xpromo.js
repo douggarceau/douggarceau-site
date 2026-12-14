@@ -6,7 +6,7 @@
 (function(){
 var base='https://douggarceau.com';
 var HOMES=[
- ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Drum lessons','/news-layout/amadeus.png'],
+ ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums','/showcase/img/drums-white-kit.webp'],
  ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Jamestown'],
  ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Rhode Island'],
  ['scream','New York City Scream','https://newyorkcityscream.com/','New York'],
