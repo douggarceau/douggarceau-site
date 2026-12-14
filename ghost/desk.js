@@ -1,4 +1,4 @@
-/* Ghost Wealth Systems: Trading Desk at the top of the front page.
+/* Ghost Wealth Systems: Trading Desk at the after the front-page news.
    Quotes: TradingView's public scanner (no key). Charts: TradingView's embeddable chart.
    Watchlists, holdings, price alerts and the practice account are kept in this browser (localStorage).
    Practice orders use practice money only. Nothing here connects to a broker or a bank.
@@ -305,11 +305,11 @@ async function place(){const m=$('gdOMsg');m.className='gd-msg';const s=S.sel[S.
   m.textContent=o.status==='Filled'?`Practice order filled: ${o.side==='buy'?'bought':'sold'} ${qty(n)} ${short(s)} at $${px(o.fill)}.`:o.status==='Open'?`Practice limit order placed for ${qty(n)} ${short(s)} at $${px(lp)}.`:'Order not placed: '+o.note+'.';
   if(o.status!=='Rejected'){$('gdQty').value=''}renderData()}
 
-/* ---------- placement: top of the front page only ---------- */
+/* ---------- placement: after the front-page news only ---------- */
 function front(){try{return STATE.view==='front'}catch(_){return !new URLSearchParams(location.search).has('story')}}
 let lastH=0,booted=false;
 function placeDesk(){const w=document.querySelector('.wrap');if(!w)return;const tgt=document.getElementById('main27')||document.getElementById('view');
-  if(tgt&&tgt.parentNode===w&&root.nextElementSibling!==tgt)w.insertBefore(root,tgt);
+  if(tgt&&tgt.parentNode===w&&root.previousElementSibling!==tgt)tgt.after(root);
   const f=front();if(root.hidden===f){root.hidden=!f;if(f){if(!booted){booted=true;root.classList.add('boot');setTimeout(()=>root.classList.remove('boot'),2600)}renderAll();refresh()}}}
 /* tell the page's side columns when the desk's height changes, so they line up with the news below it */
 new ResizeObserver(()=>{const h=root.offsetHeight;if(Math.abs(h-lastH)<2)return;lastH=h;const w=root.parentNode;if(!w)return;const c=document.createComment('gd');w.appendChild(c);setTimeout(()=>c.remove(),0)}).observe(root);
