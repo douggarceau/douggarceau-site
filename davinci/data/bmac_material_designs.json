@@ -1,0 +1,58 @@
+{
+ "investigation": "INV-010",
+ "agenda": "Q-039",
+ "cycle": 19,
+ "source": "https://www.vorderas-archaeologie.uni-muenchen.de/personen/wiss_mitarbeiter/kaniuth/publikationen/kaniuth-shaydullaev2022sapalli.pdf",
+ "pages": "catalogue pp. 476-495 (design field)",
+ "metal_seals": 17,
+ "stone_seals": 16,
+ "entries": {
+  "metal": {
+   "chiral": [],
+   "cross": [
+    "Sap-2",
+    "Sap-3",
+    "Sap-8",
+    "Dza-5",
+    "Dza-15"
+   ]
+  },
+  "stone": {
+   "chiral": [
+    "Sap-14 (swastika?)",
+    "Dza-16 (spiral)"
+   ],
+   "cross": [
+    "Sap-10",
+    "Dza-10",
+    "Dza-11",
+    "Dza-12"
+   ]
+  }
+ },
+ "tests": [
+  {
+   "design": "chiral",
+   "metal": "0/17",
+   "stone": "2/16",
+   "fisher_two_sided_p": 0.2273,
+   "bonferroni_threshold": 0.0167
+  },
+  {
+   "design": "cross",
+   "metal": "5/17",
+   "stone": "4/16",
+   "fisher_two_sided_p": 1.0,
+   "bonferroni_threshold": 0.0167
+  },
+  {
+   "design": "chiral incl. stone bead Sap-32 (stone n=17)",
+   "metal": "0/17",
+   "stone": "3/17",
+   "fisher_two_sided_p": 0.2273,
+   "bonferroni_threshold": 0.0167
+  }
+ ],
+ "seals_per_material_needed_at_observed_rates": 44,
+ "verdict": "No significant difference: named whirls are absent on 17 metal seals and present on 2 of 16 stone seals, which chance alone produces often (Fisher p shown). Crosses appear at similar rates on both materials. Q-039's stone-vs-metal pattern is not supported by this corpus; it is underpowered, not refuted."
+}
