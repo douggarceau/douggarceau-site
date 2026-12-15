@@ -58,4 +58,4 @@ list.innerHTML=out.length?out.map(r=>'<li><span>'+(r.href?'<a href="'+esc(r.href
 function save(){const p=new URLSearchParams();if(q.value.trim())p.set('q',q.value.trim());if(cat.value)p.set('area',cat.value);if(mat.value)p.set('stage',mat.value);const s=p.toString();try{history.replaceState(null,'',s?'?'+s:location.pathname)}catch(e){}}
 [q,cat,mat].forEach(el=>el.addEventListener('input',()=>{save();draw()}));window.addEventListener('popstate',()=>{read();draw()});read();draw();
 }</script><footer>Doug Garceau · Published by Island News Media Productions LLC · Revision of December 3, 2026</footer><script src="/nav.js" defer></script>
-<script src="/imx.js?v=3" defer></script></body></html>
+<script src="/imx.js?v=93808a72" defer></script></body></html>
