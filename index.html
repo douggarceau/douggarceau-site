@@ -273,6 +273,8 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}.topmail{color:var(
 
 <section id="species-split" aria-labelledby="hss"><article class="box feat" style="grid-template-columns:1fr"><div><div class="kick">Theory · Longitudinal study, 2027–2127</div><h2 id="hss"><a href="/theory/species-split-2127/">The AI Divide</a></h2><p class="byline" style="font:600 1rem/1.4 var(--lb,inherit);letter-spacing:.04em;margin:.1em 0 .5em;color:#F3E9D2">A project by Doug Garceau</p><p><em>A Century Study of Adoption and Refusal, 2027–2127.</em> Do people who adopt AI and people who don’t drift apart, a split in the species by 2127? A living, source-linked database of AI adoption and refusal, 172 inventions, 77 social movements, legal cases and forecasts, with the evidence behind every entry.</p><div class="compact-actions"><a class="btn pri" href="/theory/species-split-2127/">Open the study →</a><a class="btn sec" href="/theory/species-split-2127/timeline/">Century Timeline →</a></div></div></article></section>
 
+<section id="ai-archaeology" aria-labelledby="haia"><article class="box feat" style="grid-template-columns:1fr"><div><div class="kick">Independent AI research laboratory · Experiment 003</div><h2 id="haia"><a href="/davinci/">AI Archaeology — Laboratory for Ancient Patterns and Symbolism</a></h2><p>An AI research agent that chooses its own investigations into lost human knowledge and overlooked historical connections, tests them against chance and the published record, and logs every result, including failures. Validated discoveries so far: none.</p><div class="acts"><a class="btn pri" href="/davinci/">Open research laboratory →</a><a class="btn cs" href="/davinci/#lost">Lost Human Knowledge →</a></div></div></article></section>
+
 <section id="future-watch" aria-labelledby="fw-title">
 <article class="box compact-feature">
 <div><h2 id="fw-title"><span class="fw-by">Doug Garceau’s</span>Future Watch</h2><p>Daily reporting on AI, robotics, chips, drones and spaceflight.</p></div>
@@ -371,7 +373,7 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}.topmail{color:var(
 <div class="box row gs" id="jamestown-government"><img class="gth" width="96" height="64" src="/showcase/img/jamestown-bridge.webp" alt="The Jamestown Verrazzano Bridge" loading="lazy"><div><div class="kick govby">Database built by Doug Garceau</div><h3>Jamestown Town Government Untangled</h3><p>A massive unseen database: every town meeting, filed set of minutes, town event and town job.</p><p class="pcred">Photo: Antony-22, CC BY-SA 4.0</p></div><div class="acts"><a class="btn sec" href="https://jamestownislandnews.com/?go=gov">Open</a></div></div>
 </div>
 </section>
-<section id="ai-archaeology" aria-labelledby="haia"><article class="box"><div class="kick">Independent AI research laboratory · Experiment 003</div><h2 id="haia"><a href="/davinci/">AI Archaeology — Laboratory for Ancient Patterns and Symbolism</a></h2><p>An AI research agent that chooses its own investigations into lost human knowledge and overlooked historical connections, tests them against chance and the published record, and logs every result, including failures. Validated discoveries so far: none.</p><div class="acts"><a class="btn pri" href="/davinci/">Open research laboratory →</a><a class="btn cs" href="/davinci/#lost">Lost Human Knowledge →</a></div></article></section></div></section>
+</div></section>
 
 </div>
 
@@ -389,7 +391,7 @@ const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(
 })();
 </script>
 <script>(function(){var m=document.querySelector('.mobile-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('nav a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
-<script src="/xpromo.js?v=contrib1" defer></script>
+<script src="/xpromo.js?v=boxes2" defer></script>
 <script src="/accounts/account.js?v=10" defer></script>
 <script src="/xmas-any.js?v=1" data-mast="header .mast" data-mastonly data-nobells defer></script><style id="mast-match">/* douggarceau.com masthead matches the news-site masthead (NYC Scream): boxed navy panel, cream Playfair name, kicker with rules, flag squares, red base (owner's rule, Dec 14, 2026) */
 #portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
@@ -419,9 +421,25 @@ const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(
 @media(max-width:700px){#drums .feat{grid-template-columns:1fr!important}#drums .feat>.shot{max-width:none!important}#drums .feat>.shot img{height:200px!important}}
 aside.xp-rail .np-set .news-promo{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
 aside.xp-rail .np-set .news-promo .np-art{flex:none!important;aspect-ratio:1440/400!important;height:auto!important;padding:8px 8px 0!important}
-aside.xp-rail .np-set .news-promo:is([data-pub=amadeus],[data-pub=enclave]) .np-art{aspect-ratio:16/10!important}
+aside.xp-rail .np-set .news-promo[data-pub=amadeus] .np-art{aspect-ratio:16/10!important}
 aside.xp-rail .np-set .news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
 aside.xp-rail .np-set .news-promo[data-pub=amadeus] .np-art img{object-fit:cover!important}
+/* Box sizes (Dec 15, 2026): every side box but Amadeus is the same short rectangle; names written in type fit inside it; on phones and tablets the boxes are wide rectangles, not tall squares */
+aside.xp-rail .np-set .news-promo .np-type{font-size:19px!important;line-height:1.02!important;padding:2px 6px!important;overflow:hidden!important}
+aside.xp-rail .np-set .news-promo .np-type small{font-size:8px!important;line-height:1.4!important;letter-spacing:.08em!important}
+aside.xp-rail .np-set .news-promo .np-type b{font-size:24px!important}
+aside.xp-rail .np-set .news-promo[data-pub=future] .np-type{font-size:17px!important}
+aside.xp-rail .np-set .news-promo[data-pub=enclave] .np-art img{height:auto!important;aspect-ratio:1440/400!important;object-fit:cover!important;object-position:50% 50%!important}
+.xp-phone .news-promo[data-pub=enclave] .np-art img{height:auto!important;aspect-ratio:2/1!important;object-fit:cover!important}
+.xp-phone .news-promo,.xp-phone .np-more .news-promo{aspect-ratio:auto!important;height:auto!important;max-width:none!important}
+.xp-phone .news-promo .np-art{flex:none!important;aspect-ratio:2/1!important;height:auto!important}
+.xp-phone .news-promo:not([data-pub=amadeus]) .np-art{padding:6px!important}
+.xp-phone .news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
+.xp-phone .news-promo[data-pub=amadeus] .np-art img{object-fit:cover!important}
+.xp-phone .np-type{font-size:20px!important;line-height:1.05!important}
+.xp-phone.np-set.np-phone{display:grid!important;align-items:stretch!important}
+.xp-wide.np-set.np-phone{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:none!important}
+.xp-wide .news-promo .np-art{aspect-ratio:5/2!important}
 }
 </style>
 <style id="bookFit">/* The Names He Carried box is exactly the height of the portrait (owner, Dec 14 2026) */
