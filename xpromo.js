@@ -7,14 +7,14 @@
 var base='https://douggarceau.com';
 var HOMES=[
  ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums','/showcase/img/drums-white-kit.webp'],
- ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Jamestown'],
- ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Rhode Island'],
- ['scream','New York City Scream','https://newyorkcityscream.com/','New York'],
- ['rambler','The Boston Rambler','https://thebostonrambler.com/','Boston'],
- ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/','Seattle'],
+ ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Local news'],
+ ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Local news'],
+ ['scream','New York City Scream','https://newyorkcityscream.com/','Local news'],
+ ['rambler','The Boston Rambler','https://thebostonrambler.com/','Local news'],
+ ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/','Local news'],
  ['enclave','Enclave · Global Cancer Resource Center','/enclave/','Cancer news','type'],
  ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community','type'],
- ['quartzsite','Quartzsite, Arizona','/quartzsite/','Arizona'],
+ ['quartzsite','Quartzsite, Arizona','/quartzsite/','Local news'],
  ['future','Future Watch','/future-watch/','Technology','type'],
  ['ghost','Ghost Wealth Systems','/ghost/','Markets','type'],
  ['dg','Doug Garceau','/','Books and projects','type']
