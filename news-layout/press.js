@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const edition=document.currentScript.dataset.edition;
- const city=['scream','rambler','hurricane','jamestown','guitardoug','ghost'].includes(edition);
+ const city=['scream','rambler','hurricane','jamestown','guitardoug','ghost','quartzsite'].includes(edition);
  const root=document.documentElement, $=s=>document.querySelector(s), by=id=>document.getElementById(id);
  const base='https://douggarceau.com', newsroom=base+'/enclave/', pediatric='https://douggarceau.github.io/irtc-site/';
  const asset=edition==='enclave'?'':base;
@@ -46,7 +46,7 @@
  function revenue(side){
   const a=element('a','np-revenue',side?'Advertise':'Support local media');if(side)a.title='Advertise your business here';
   const local=city&&edition!=='ghost';
-  const support=local?'/independent-media/':edition==='quartzsite'?'/quartzsite/independent-media/':base+'/independent-media/';
+  const support=edition==='quartzsite'?'/quartzsite/independent-media/':local?'/independent-media/':edition==='quartzsite'?'/quartzsite/independent-media/':base+'/independent-media/';
   const ads=city?'support.html#advertise':edition==='quartzsite'?'/quartzsite/#advertise':'https://islandnewsmedia.com/#advertise';
   a.href=side?ads:support;
   a.target='_blank';a.rel='noopener noreferrer';return a;
@@ -324,7 +324,7 @@
   if(!nav||!sup)return;
   box.append(sup,mark,nav);nav.classList.add('nd-nav');
   if(city&&by('pubs27'))nav.after(by('pubs27'));
-  if(qz){mark.querySelector('a.wm27').href='/quartzsite/#front'}
+  if(qz&&!city){const w=mark.querySelector('a.wm27');if(w)w.href='/quartzsite/#front'}
   if(city){
    // Opening a drawer must not retain a previously expanded directory item.
    by('dirQ')?.addEventListener('input',()=>{const open=$('#dirList .drow.open .dn');if(open)open.click()});

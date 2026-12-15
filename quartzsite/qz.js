@@ -182,9 +182,9 @@ function todayStrip(){var L=todayList().filter(noSr);if(!L.length)return'';retur
 function dirLink(a){return'<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Quartzsite%2C%20AZ&amp;destination='+encodeURIComponent(a)+'" target="_blank" rel="noopener">Directions</a>'}
 function wxPanel(){return'<section class="panel" id="wxp"><h2>Quartzsite Weather</h2><div id="wxb"><p class="soon">Loading the forecast…</p></div><p class="s" style="font-size:15px;margin:10px 0 0">Forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>; alerts from the <a href="https://forecast.weather.gov/MapClick.php?lat=33.6639&amp;lon=-114.2299" target="_blank" rel="noopener">National Weather Service</a>.</p></section>'}
 
-function render(){
- var k=decodeURIComponent((location.hash||'#front').slice(1))||'front',h='';
- nav(k);window.scrollTo(0,0);
+function render(key,el){
+ var k=(typeof key==='string'&&key)||decodeURIComponent((location.hash||'#front').slice(1))||'front',h='';
+ if(!el){nav(k);window.scrollTo(0,0);}
  if(k==='front'){
   var all=storiesSorted(),st=all.filter(function(s){return noSr(s)&&s.title&&s.slug&&(!s.until||s.until>=today())&&(!s.date||s.date<=today())});
   var first=st.shift();
@@ -237,11 +237,13 @@ function render(){
  else if(PAGES[k]){var p=PAGES[k],items=p.get?p.get():(p.sec?PI(p.sec):[]);if(p.plus)items=items.concat(p.plus());var sec=p.sec?P(p.sec):null;
   h='<h1 class="room">'+esc(p.t)+'</h1>'+(p.l?'<p class="lede">'+esc(p.l)+'</p>':'')+(p.wx?wxPanel():'')+(sec&&sec.intro?'<section class="panel"><p class="d" style="margin:0;font-size:19px">'+esc(sec.intro)+'</p></section>':'')+'<section class="panel">'+(p.soon&&!items.length?'<p class="soon">Listings coming soon.</p>':list(items))+'</section>'+(p.board?navRows(['pets-board']):'');}
  else h='<p class="soon">Page not found. <a href="#front">Front page</a></p>';
- document.getElementById('view').innerHTML=h;
+ if(el)h=h.replace(/<section class="panel([^"]*)">(?:\s*<h2>([\s\S]*?)<\/h2>)?/g,function(m,c,t){return'<section class="box qzp'+c+'">'+(t?'<div class="bh"><b>'+t+'</b></div>':'')+'<div class="qzin">'}).replace(/<\/section>/g,'</div></section>');
+ (el||document.getElementById('view')).innerHTML=h;
  if(document.getElementById('wxb'))weather();
  if(k==='map')mapInit();
  if(window.QZB&&(BOARDS[k]||k==='admin'))window.QZB.load(k);
  document.querySelectorAll('[data-jump]').forEach(function(l){l.onclick=function(e){e.preventDefault();var t=document.getElementById(l.getAttribute('data-jump'));if(t)t.scrollIntoView({behavior:'smooth'})}});
+ if(el)return;
  document.title=(k==='front'?'':title(k.indexOf('story/')===0?'news':k)+' · ')+'Quartzsite, Arizona Community Website';
  try{var hk=(location.hash||'').slice(1),wp=hk.indexOf('story/')===0?'/quartzsite/s/'+hk.slice(6)+'/':'/quartzsite/';if(location.pathname!==wp)history.replaceState(history.state,'',wp+location.search+location.hash)}catch(_){}
 }
@@ -294,6 +296,7 @@ function visits(){fetch('https://api.counterapi.dev/v1/douggarceau/quartzsite-vi
 var files={stories:'stories',hl:'headlines',cal:'cal',dir:'directory',visit:'visit',faith:'faith',concerts:'concerts',gov:'gov',pa:'practical-a',pb:'practical-b',dist:'distances',places:'places',acts:'activities',fun:'funlinks',tonight:'tonight',actfull:'activities-full'};
 Promise.all(Object.keys(files).map(function(k){return fetch('data/'+files[k]+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){D[k]=j}).catch(function(){D[k]=null})})).then(function(){
  if(D.stories&&!Array.isArray(D.stories))D.stories=D.stories.items||[];
+ if(window.QZ_EMBED){window.QZ={D:D,page:render,title:title,BOARDS:BOARDS,esc:esc};document.dispatchEvent(new Event('qz-ready'));return}
  side();ticker();topbar();render();visits();
  document.dispatchEvent(new CustomEvent('quartzsite-edition',{detail:(D.stories||[]).map(s=>s.date).concat([D.hl&&D.hl.items&&D.hl.items.length&&D.hl.asof,D.cal&&D.cal.events&&D.cal.events.length&&D.cal.asof])}));window.addEventListener('hashchange',render);window.QZ={D:D,render:render,BOARDS:BOARDS,esc:esc};
 });

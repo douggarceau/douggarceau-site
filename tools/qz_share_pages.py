@@ -2,7 +2,7 @@
 """Build one small share page per Quartzsite story so Facebook and search engines show the story itself.
 
 Writes quartzsite/s/<slug>/index.html with the story's headline, summary, search words, schema.org
-NewsArticle data and the story text. People who open it are sent to /quartzsite/#story/<slug>.
+NewsArticle data and the story text. People who open it are sent to /quartzsite/?story=<slug>.
 Also writes quartzsite/sitemap.xml, quartzsite/news-sitemap.xml (last two days) and quartzsite/feed.xml.
 Every story ever published is kept in quartzsite/data/story-archive.json, so pages and sitemap
 entries for stories that leave stories.json keep working.
@@ -132,7 +132,7 @@ def article_html(x):
 
 
 def page(x):
-    slug = x['slug']; url = f'{SITE}/quartzsite/s/{slug}/'; to = f'/quartzsite/#story/{slug}'
+    slug = x['slug']; url = f'{SITE}/quartzsite/s/{slug}/'; to = f'/quartzsite/?story={slug}'
     t, d, kw = e(x['title']), e(seo_desc(x)), seo_keywords(x)
     kwtag = f'<meta name="keywords" content="{e(kw)}">\n' if kw else ''
     pub = f'<meta property="article:published_time" content="{e(x.get("date"))}">\n' if x.get('date') else ''
@@ -193,13 +193,17 @@ def sitemaps(L):
 
 
 def main():
-    d = json.load(open(os.path.join(QZ, 'data', 'stories.json'), encoding='utf-8'))
-    if isinstance(d, dict): d = d.get('items') or []
+    # Stories live in the STORIES array of quartzsite/index.html (the same template as New York City Scream).
+    h = open(os.path.join(QZ, 'index.html'), encoding='utf-8').read()
+    i = h.find('const STORIES=')
+    d = json.JSONDecoder().raw_decode(h, i + len('const STORIES='))[0] if i > -1 else []
     ok = lambda x: isinstance(x, dict) and x.get('title') and re.fullmatch(r'[a-z0-9-]+', str(x.get('slug') or ''))
     cur = [x for x in d if ok(x)]
     ap = os.path.join(QZ, 'data', 'story-archive.json')
     try: arc = json.load(open(ap, encoding='utf-8'))
     except Exception: arc = []
+    try: arc += json.load(open(os.path.join(QZ, 'data', 'archive.json'), encoding='utf-8'))
+    except Exception: pass
     have = {x['slug'] for x in cur}
     L = cur + [x for x in arc if ok(x) and x['slug'] not in have]  # current stories win over older copies
     write_if_changed(ap, json.dumps(listed(L) + [x for x in L if x not in listed(L)], ensure_ascii=False, indent=1) + '\n')
