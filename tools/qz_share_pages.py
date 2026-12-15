@@ -160,6 +160,7 @@ def page(x):
 <meta name="twitter:image" content="{IMG}">
 <script type="application/ld+json">{article_data(x)}</script>
 <script>location.replace({json.dumps(to)})</script>
+<link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
 </head><body style="font-family:Georgia,serif;max-width:640px;margin:40px auto;padding:0 16px">
 <main>{article_html(x)}</main><p><a href="{to}">Read on the {NAME}</a></p><p><a href="/quartzsite/">{NAME}</a></p>
 </body></html>
