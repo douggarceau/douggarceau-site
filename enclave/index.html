@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>@layer tilefit;</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
@@ -275,5 +275,16 @@
     <p id="alertInfo" role="status"></p>
   </section>
 </dialog>
-<script src="/news-layout/footer.js?v=60ffd9cd0b" defer></script></body>
+<script src="/news-layout/footer.js?v=60ffd9cd0b" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
+@layer tilefit{
+a.news-promo,a.np-revenue,a.np-book{box-sizing:border-box!important;aspect-ratio:auto!important;height:120px!important;min-height:0!important;max-height:120px!important;overflow:hidden!important}
+a.news-promo .np-art{flex:1 1 auto!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:8px 8px 0!important}
+a.news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
+a.news-promo:is([data-pub=amadeus],[data-pub=enclave]) .np-art img{object-fit:cover!important}
+a.news-promo[data-pub=amadeus] .np-art::after{display:none!important}
+a.np-revenue{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:22px!important;line-height:1.15!important;padding:10px 14px!important}
+a.np-book{display:flex!important;align-items:center!important;gap:12px!important;padding:8px 12px!important}
+a.np-book img{height:100%!important;width:auto!important;max-width:72px!important;object-fit:cover!important}
+}</style>
+</body>
 </html>

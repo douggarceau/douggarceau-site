@@ -141,9 +141,11 @@ function strand(h){var W=h.offsetWidth,H=h.offsetHeight;if(W<200)return;
  var svg=el('svg',{width:W,height:D+18,viewBox:'0 0 '+W+' '+(D+18),focusable:'false'});o.appendChild(svg);h.appendChild(o);
  var g=el('g',{});svg.appendChild(g);var n=Math.max(3,Math.round(W/260)),x0=6,x1=W-6;
  lights(g,sample(function(t){var u=(t*n)%1;return[x0+t*(x1-x0),2+D*.55*Math.sin(Math.PI*u)]},3),W<560?20:26,R)}
+/* keep the decoration from widening the page on phones: clip it at the screen edge */
+function fitx(m){var o=m.querySelector(':scope>.xm-o');if(!o)return;var r=o.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(r.left<0||r.right>vw){var room=Math.max(0,Math.floor(Math.min(m.getBoundingClientRect().left,vw-m.getBoundingClientRect().right)));m.style.overflowX='clip';m.style.overflowClipMargin=room+'px'}else{m.style.overflowX='';m.style.overflowClipMargin=''}}
 function run(){
  if(!document.getElementById('xmcss')){var st=document.createElement('style');st.id='xmcss';st.textContent=css;document.head.appendChild(st)}
- var m=document.querySelector(MSEL);if(m){if(MODE==='strand')strand(m);else mast(m)}if(MONLY)return;
+ var m=document.querySelector(MSEL);if(m){if(MODE==='strand')strand(m);else mast(m);fitx(m)}if(MONLY)return;
  var h=document.getElementById('hero27');if(h)lead(h);
  var main=document.getElementById('main27')||document.querySelector('main');
  [].forEach.call(document.querySelectorAll('.xm-o[data-k=sprig]'),function(o){o.remove()});
