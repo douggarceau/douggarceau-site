@@ -1,3 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap");
+@media screen {
+html:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--mute:#D2D6DB;--muted:#D2D6DB;--rule:#6688AE;--line:#6688AE;--gold:#F3E9D2;--gold2:#fff;--head:"Playfair Display",Georgia,serif;--body:"PT Serif",Georgia,serif;--sans:"Libre Franklin",system-ui,sans-serif}
+html:root,html:root body{background-color:#0A1428!important;color:#F4F6F9!important}
+html:root body{font:400 19px/1.65 "PT Serif",Georgia,serif!important}
+html:root body :is(h1,h2,h3,h4):not(.sr-only){font:700 22px/1.18 "Playfair Display",Georgia,serif!important;color:#F4F6F9!important;letter-spacing:normal!important;overflow-wrap:anywhere;text-transform:none!important}
+html:root body h1:not(.sr-only){font-weight:900!important;font-size:clamp(28px,3.3vw,42px)!important}
+html:root body h2:not(.sr-only){font-size:clamp(23px,2.6vw,30px)!important}
+html:root body h4:not(.sr-only){font-size:18px!important}
+html:root body :is(p,dd,li,blockquote){font-family:"PT Serif",Georgia,serif!important}
+html:root body :is(main,.wrap,.w) p:not([class]){font-size:19px!important;line-height:1.65!important}
+html:root body :is(.src,.cap,.note,figcaption,.mute,.meta,small,.footnote,footer){font:400 16px/1.5 "PT Serif",Georgia,serif!important;color:#F4F6F9!important}
+html:root body :is(nav,button,input,select,summary,label,th){font-family:"Libre Franklin",system-ui,sans-serif!important}
+html:root body nav a{font:600 15px/1.45 "Libre Franklin",system-ui,sans-serif!important}
+html:root body a:any-link:not([class]),html:root body nav a:any-link{color:#F3E9D2!important}
+html:root body a:any-link:hover{color:white!important;text-decoration:underline}
+html:root body :focus-visible{outline:2px solid #F3E9D2;outline-offset:3px}
+html:root body input[type=search]{font-size:16px!important;background:#13294A!important;color:#F4F6F9!important;border:1px solid #6688AE!important;max-width:100%;box-sizing:border-box}
+html:root body input[type=search]::placeholder{color:#D2D6DB;opacity:1}
+}
 /* The Blizzard of '78 archive — douggarceau.com dark navy system, side tabs */
 :root{
   --bg:#0A1428; --bg2:#0F1F36; --panel:#13294A; --side:#060E1D; --card:#102340;
@@ -257,3 +277,8 @@ table.data tr:hover td{background:var(--bg2)}
 .brefs a{margin-right:4px}
 .bdir{font-size:15px!important}
 .pno{position:absolute;right:0;top:20px;font:600 11px var(--mono);color:var(--muted)}
+@media screen{
+html:root body main :is(.cards,.card,.filters,.filters label,.filters select,.filters input,.list li){max-width:100%;min-width:0;overflow-wrap:anywhere}
+html:root body main{overflow-wrap:anywhere}
+@media(max-width:700px){html:root body main .cards,html:root body main .filters{grid-template-columns:minmax(0,1fr)}}
+}

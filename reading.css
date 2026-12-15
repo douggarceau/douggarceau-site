@@ -1,0 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap");
+@media screen {
+html:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--mute:#D2D6DB;--muted:#D2D6DB;--rule:#6688AE;--line:#6688AE;--gold:#F3E9D2;--gold2:#fff;--head:"Playfair Display",Georgia,serif;--body:"PT Serif",Georgia,serif;--sans:"Libre Franklin",system-ui,sans-serif}
+html:root,html:root body{background-color:#0A1428!important;color:#F4F6F9!important}
+html:root body{font:400 19px/1.65 "PT Serif",Georgia,serif!important}
+html:root body :is(h1,h2,h3,h4):not(.sr-only){font:700 22px/1.18 "Playfair Display",Georgia,serif!important;color:#F4F6F9!important;letter-spacing:normal!important;overflow-wrap:anywhere;text-transform:none!important}
+html:root body h1:not(.sr-only){font-weight:900!important;font-size:clamp(28px,3.3vw,42px)!important}
+html:root body h2:not(.sr-only){font-size:clamp(23px,2.6vw,30px)!important}
+html:root body h4:not(.sr-only){font-size:18px!important}
+html:root body :is(p,dd,li,blockquote){font-family:"PT Serif",Georgia,serif!important}
+html:root body :is(main,.wrap,.w) p:not([class]){font-size:19px!important;line-height:1.65!important}
+html:root body :is(.src,.cap,.note,figcaption,.mute,.meta,small,.footnote,footer){font:400 16px/1.5 "PT Serif",Georgia,serif!important;color:#F4F6F9!important}
+html:root body :is(nav,button,input,select,summary,label,th){font-family:"Libre Franklin",system-ui,sans-serif!important}
+html:root body nav a{font:600 15px/1.45 "Libre Franklin",system-ui,sans-serif!important}
+html:root body a:any-link:not([class]),html:root body nav a:any-link{color:#F3E9D2!important}
+html:root body a:any-link:hover{color:white!important;text-decoration:underline}
+html:root body :focus-visible{outline:2px solid #F3E9D2;outline-offset:3px}
+html:root body input[type=search]{font-size:16px!important;background:#13294A!important;color:#F4F6F9!important;border:1px solid #6688AE!important;max-width:100%;box-sizing:border-box}
+html:root body input[type=search]::placeholder{color:#D2D6DB;opacity:1}
+}
+@media screen{
+html:root body :is(.w,.src,.cap,.b,.w a,.nv a,.w pre,.w tr,.w td,.w th,.w .ch,figure,figcaption,.ed,header p){color:#F4F6F9!important}
+html:root body :is(.w pre,.w tr,.w td,.w th,figure,figcaption,.nv,.nv a,.w .box,.w input,.w select,.w .card){background-color:#13294A!important}
+html:root body :is(.w a,.nv a,.b,.src a){color:#F3E9D2!important}
+html:root body .nv a{border:1px solid #6688ae;box-sizing:border-box}
+html:root body .w{font-size:19px}
+}
+@media screen{
+html:root body.book-room{--ink:#F4F6F9;--soft:#D2D6DB;--dim:#D2D6DB;--muted:#D2D6DB;--rule:#6688AE;--bg:#0A1428}
+html:root body.book-room :is(main,.top,.tabmenu,.tab,.tab.cta,.nv,.research-counts,.evidence-note,.launch,.wx,.estate-place,.conn,.linkonly,.scanbtn,.go,pre.tr,#publisher>summary,#publisher .cards span){background:#13294A!important;color:#F4F6F9!important}
+html:root body.book-room :is(.tab,.tab.cta,.go,.launch,.nv a,.scanbtn,main a:any-link){color:#F3E9D2!important}
+html:root body.book-room main :is(p,li,dd,.ctitle,.byline,small){color:#F4F6F9!important}
+}
