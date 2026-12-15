@@ -502,3 +502,49 @@ header nav[aria-label="Research"] .community-link{color:inherit;text-decoration:
 @layer frontpage{
 html:root body .nd-mark:is(.identity,.enclave-box,.fw-mast) h1,html:root body [class~="fw-mast"].nd-mark #fw-title{font:900 clamp(28px,5vw,58px)/1.08 "Playfair Display",Georgia,serif!important;letter-spacing:.01em!important;color:#F3E9D2!important;white-space:normal!important;overflow-wrap:anywhere;text-wrap:balance}
 }
+
+/* Research edition only. Keep primary controls near the lead and let titles wrap. */
+@layer frontpage {
+ :root[data-edition=enclave] .nd-cap{
+  --nd-nav-height:0px;--nd-nav-gap:19px;--nd-bottom:18px;
+  --nd-mark-height:clamp(145px,14vw,194px);
+  width:min(calc(100% - 32px),var(--nd-col))!important;
+  padding-top:9px!important
+ }
+ :root[data-edition=enclave] .nd-cap .nd-sup{margin-bottom:16px!important;font-size:14px!important}
+ :root[data-edition=enclave] .nd-cap .nd-mark.identity h1{font:900 clamp(32px,5vw,58px)/1.08 var(--nd-face)!important;color:#f3e9d2!important;letter-spacing:.01em!important}
+ :root[data-edition=enclave] .nd-cap .nd-nav{padding:7px!important;gap:4px 6px!important}
+ :root[data-edition=enclave] .nd-cap .nd-nav>:is(a,button){font-size:13px!important;min-height:36px!important;white-space:normal!important}
+ #workspace .nd-medside>.np-rail:last-child{order:1!important}
+ #workspace .nd-medside{grid-template-columns:minmax(0,1fr)!important}
+ #workspace .np-set .np-revenue{aspect-ratio:auto!important;min-height:52px!important;padding:10px 6px!important;font-size:clamp(17px,1.45vw,22px)!important;line-height:1.18!important}
+ #workspace .nd-report a.nd-hero{height:auto!important;min-height:0!important;gap:12px!important;padding:clamp(19px,2.4vw,32px)!important;margin-bottom:18px!important}
+ #workspace a.nd-hero .ht,#workspace a.nd-hero .hd,#workspace .nd-news .nd-headlines>a>span{
+  display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;overflow-wrap:anywhere!important;white-space:normal!important
+ }
+ #workspace a.nd-hero .ht{font-size:clamp(26px,3vw,42px)!important;line-height:1.1!important;text-wrap:pretty}
+ #workspace a.nd-hero .hd{font-size:16px!important;line-height:1.45!important}
+ #workspace .nd-news .nd-headlines{grid-auto-rows:auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #workspace .nd-news .nd-headlines>a{height:auto!important;padding:12px!important}
+ #workspace .nd-news .nd-headlines>a>span{font-size:17px!important;line-height:1.32!important}
+ #workspace .nd-native-tools .mast.wrap{min-height:0!important;gap:8px 12px!important}
+ #workspace .nd-native-tools nav[aria-label=Research]{flex-wrap:wrap!important;gap:5px 10px!important}
+ @media(max-width:1199px){#workspace .nd-news .nd-headlines{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ @media(max-width:899px){
+  :root[data-edition=enclave] .nd-cap{width:calc(100% - 32px)!important}
+  :root[data-edition=enclave] .nd-cap .nd-nav{width:100%!important;gap:4px!important}
+  :root[data-edition=enclave] .nd-cap .nd-nav>:is(a,button){font-size:12px!important;padding:7px 5px!important}
+  :root[data-edition=enclave] .nd-cap .nd-nav .nd-find{font-size:0!important;width:38px!important}
+  #workspace .nd-report{display:contents!important}
+  #workspace .nd-report>.nd-hero{order:-6!important;margin-bottom:2px!important}
+  #workspace .nd-report>.nd-news{order:-2!important;margin:0!important}
+  #workspace .nd-report>.np-phone{order:10!important;width:100%!important}
+  #workspace :is(.nd-native-tools,.heading,.resultline,.recordfoot,.filters,.channels,.panel,.nd-news){min-width:0;max-width:100%;overflow-wrap:anywhere}
+ }
+ @media(max-width:570px){
+  #workspace .nd-news .nd-headlines{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  #workspace .nd-report .nd-news{padding:12px!important}
+  #workspace :is(.heading,.resultline,.recordfoot){flex-wrap:wrap;gap:8px}
+  #workspace .nd-report .nd-headlines>a{padding:10px!important}
+ }
+}
