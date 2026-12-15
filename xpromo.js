@@ -6,40 +6,36 @@
 (function(){
 var base='https://douggarceau.com';
 var HOMES=[
- ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums','/showcase/img/drums-white-kit.webp'],
+ ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums'],
  ['jamestown','Jamestown Island News','https://jamestownislandnews.com/',''],
  ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/',''],
  ['scream','New York City Scream','https://newyorkcityscream.com/',''],
  ['rambler','The Boston Rambler','https://thebostonrambler.com/',''],
  ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/',''],
- ['enclave','Enclave · Global Cancer Resource Center','/enclave/','Cancer news','type'],
- ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community','type'],
+ ['enclave','Enclave · Global Cancer Resource Center','/enclave/','Cancer news'],
+ ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community'],
  ['quartzsite','Quartzsite, Arizona','/quartzsite/',''],
- ['future','Future Watch','/future-watch/','Technology','type'],
- ['ghost','Ghost Wealth Systems','/ghost/','Markets','type'],
- ['dg','Doug Garceau','/','Books and projects','type']
+ ['future','Future Watch','/future-watch/','Technology'],
+ ['ghost','Ghost Wealth Systems','/ghost/','Markets'],
+ ['dg','Doug Garceau','/','Books and projects']
 ];
 var css='@media(min-width:1280px){main .layout.has-xp{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:20px;align-items:start;width:min(1460px,calc(100% - 40px))}'+
  'main .layout.has-xp>.mid{grid-column:2;grid-row:1}main .layout.has-xp>.xp-l{grid-column:1;grid-row:1}main .layout.has-xp>.xp-r{grid-column:3;grid-row:1}}'+
  '.xp-rail{margin-top:10px;min-width:0;display:flex;flex-direction:column;gap:12px}'+
  '.xp-phone{margin:0 auto 22px}.xp-phone.np-set.np-phone{display:grid!important}';
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3],img=p[4];
+function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3];
  var a=el('a','news-promo');a.dataset.pub=id;a.href=url;if(/^https?:/.test(url)){a.target='_blank';a.rel='noopener noreferrer'}
  a.setAttribute('aria-label',title+(label?' — '+label:''));
- var frame=el('span','np-art'),name=el('span','np-type',title);
- if(img==='type'){
-  if(id==='ghost'){name.textContent='';name.appendChild(el('small','','Wealth Systems'));name.appendChild(el('b','','Ghost'))}
-  if(id==='future')name.insertBefore(el('small','','Doug Garceau’s'),name.firstChild);
-  if(id==='genclave')name.insertBefore(el('small','','Cancer news and community'),name.firstChild);
-  if(id==='enclave'){name.textContent='Enclave';name.insertBefore(el('small','','Global Cancer Resource Center'),name.firstChild)}
-  if(id==='dg'){var s2=el('small','','Publisher · Island News Media Productions LLC');s2.style.marginTop='3px';name.appendChild(s2)}
-  if(['enclave','genclave','dg'].indexOf(id)>=0){var st=function(e,k,v){e.style.setProperty(k,v,'important')};st(name,'font-size','clamp(16px,1.4vw,22px)');st(name,'line-height','1.05');st(name,'overflow-wrap','normal');[].forEach.call(name.querySelectorAll('small'),function(s){st(s,'font-size','8.5px');st(s,'line-height','1.3');st(s,'letter-spacing','.05em')})}
-  frame.appendChild(name);
- }else{var art=new Image();art.alt=title;art.decoding='async';if(compact||['amadeus','enclave'].indexOf(id)<0)art.loading='lazy';
-  art.onerror=function(){art.replaceWith(name)};art.src=img||'/showcase/img/mast/'+id+'-2027.webp?v=3';frame.appendChild(art)}
- var line=el('span','np-label',label);line.appendChild(el('span','','→'));a.appendChild(frame);a.appendChild(line);return a}
-function group(rows,kind){var g=el('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
+  const frame=el('span','np-art');
+  const art=new Image();
+  art.alt=title;art.decoding='async';art.referrerPolicy='no-referrer';
+  if(compact||!['amadeus','enclave'].includes(id))art.loading='lazy';
+  const mark=['enclave','genclave','ghost','future','dg'].includes(id);
+  art.src=id==='amadeus'?''+'/showcase/img/drums-white-kit.webp':''+'/showcase/img/mast/'+id+(mark?'-title.png':'-2027.webp?v=3');
+  frame.appendChild(art);a.appendChild(frame);return a;
+ }
+ function group(rows,kind){var g=el('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
  rows.forEach(function(p){g.appendChild(tile(p,kind==='np-more'))});return g}
 function revenue(side){var a=el('a','np-revenue',side?'Advertise your business here':'Support local media');
  a.href=side?'https://islandnewsmedia.com/#advertise':base+'/independent-media/';a.target='_blank';a.rel='noopener noreferrer';return a}

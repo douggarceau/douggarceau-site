@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://douggarceau.com'
 NAME = 'Quartzsite, Arizona Community Website'
-IMG = SITE + '/og/quartzsite.png?v=2'
+IMG = SITE + '/og/quartzsite.png?v=mast1'
 LABEL = {'events': 'Quartzsite events', 'government': 'Quartzsite town government', 'roads': 'Quartzsite roads', 'news': 'Quartzsite news'}
 REGION = ['quartzsite az', 'quartzsite arizona']
 QZ = os.path.join(ROOT, 'quartzsite')
