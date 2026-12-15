@@ -16,8 +16,7 @@ var HOMES=[
  ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community'],
  ['quartzsite','Quartzsite, Arizona','/quartzsite/',''],
  ['future','Future Watch','/future-watch/','Technology'],
- ['ghost','Ghost Wealth Systems','/ghost/','Markets'],
- ['dg','Doug Garceau','/','Books and projects']
+ ['ghost','Ghost Wealth Systems','/ghost/','Markets']
 ];
 var css='@media(min-width:1280px){main .layout.has-xp{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:20px;align-items:start;width:min(1460px,calc(100% - 40px))}'+
  'main .layout.has-xp>.mid{grid-column:2;grid-row:1}main .layout.has-xp>.xp-l{grid-column:1;grid-row:1}main .layout.has-xp>.xp-r{grid-column:3;grid-row:1}}'+
