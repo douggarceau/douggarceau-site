@@ -419,6 +419,10 @@
     const h = el('h3');
     h.append(link(r.title,r.url));
     a.append(meta,h);
+    const check = report.diagnostics.find(d=>d.key===r.key);
+    if(check && (!check.valid || check.state==='Over 24 hours old' || check.state==='Partial coverage')){
+      a.append(el('p','Source check · '+check.state+'. Open the original source to confirm updates.','markerLine'));
+    }
     if(r.delta.length)a.append(el('p',r.delta.join(' · '),'changeLine'));
     if(r.markers.length)a.append(el('p','Mentions · '+r.markers.join(' · '),'markerLine'));
     if(r.key==='pubs' && !r.note && r.studyGroup!=='article')a.append(el('p',r.types?.join(' · ')||designs[r.studyGroup],'markerLine'));
@@ -779,7 +783,7 @@
       const checks = document.createElement('details');
       const summary = document.createElement('summary');
       const list = document.createElement('ul');
-      summary.textContent = alert.length + (alert.length===1?' source needs review':' sources need review') + ' · Status details';
+      summary.textContent = alert.length + (alert.length===1?' source needs review':' sources need review') + ' · '+timestamp(report.updated)+' · Status details';
       summary.style.cursor = 'pointer';
       checks.open = alert.some(d=>!d.valid);
       for (const d of alert) {
