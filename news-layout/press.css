@@ -493,5 +493,5 @@ html:root body .nd-mark:is(.identity,.enclave-box,.fw-mast) h1,html:root body [c
 @layer frontpage {
   .np-set a.news-promo .np-art {display:grid!important;place-items:center!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;padding:0!important;box-sizing:border-box!important}
   .np-set a.news-promo .np-art>img {display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important}
-  .np-set a.news-promo[data-pub=amadeus] .np-art>img {object-fit:cover!important}
+  .np-set a.news-promo[data-pub=amadeus] .np-art>img {object-fit:contain!important;border:0!important;border-radius:4px!important}
 }

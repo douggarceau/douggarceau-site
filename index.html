@@ -425,7 +425,7 @@ const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(
 .xp-phone .news-promo .np-art{flex:none!important;aspect-ratio:2/1!important;height:auto!important}
 .xp-phone .news-promo:not([data-pub=amadeus]) .np-art{padding:6px!important}
 .xp-phone .news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
-.xp-phone .news-promo[data-pub=amadeus] .np-art img{object-fit:cover!important}
+.xp-phone .news-promo[data-pub=amadeus] .np-art img{object-fit:contain!important;border:0!important;border-radius:4px!important}
 .xp-phone .np-type{font-size:20px!important;line-height:1.05!important}
 .xp-phone.np-set.np-phone{display:grid!important;align-items:stretch!important}
 .xp-wide.np-set.np-phone{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:none!important}
@@ -510,7 +510,7 @@ const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(
 a.news-promo,a.np-revenue,a.np-book{box-sizing:border-box!important;aspect-ratio:auto!important;height:120px!important;min-height:0!important;max-height:120px!important;overflow:hidden!important}
 a.news-promo .np-art{flex:1 1 auto!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important}
 a.news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
-a.news-promo[data-pub=amadeus] .np-art img{object-fit:cover!important}
+a.news-promo[data-pub=amadeus] .np-art img{object-fit:contain!important;border:0!important;border-radius:4px!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important}a.news-promo[data-pub=amadeus] .np-art{position:relative!important}
 a.news-promo[data-pub=amadeus] .np-art::after{display:none!important}
 a.np-revenue{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:22px!important;line-height:1.15!important;padding:10px 14px!important}
 a.np-book{display:flex!important;align-items:center!important;gap:12px!important;padding:8px 12px!important}
