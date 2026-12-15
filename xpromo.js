@@ -41,7 +41,8 @@ function revenue(side){var a=el('a','np-revenue',side?'Advertise your business h
 function book(){var b=el('a','np-book');b.href='/blizzard1978/';var c=new Image();c.src='/blizzard-anniversary-cover.webp';c.alt='';c.loading='lazy';
  c.onerror=function(){c.remove()};b.appendChild(c);b.appendChild(el('span','','The Blizzard of ’78'));return b}
 function stack(side){var g=group(HOMES.filter(function(_,i){return i%2===side}),'np-rail');return g}
-function phone(){if(window.matchMedia('(min-width:900px)').matches)return group(HOMES,'np-phone xp-phone xp-wide');
+var tablet=window.matchMedia('(min-width:900px)');
+function phone(){if(tablet.matches)return group(HOMES,'np-phone xp-phone xp-wide');
  var g=group(HOMES.slice(0,2),'np-phone xp-phone');var more=el('details','np-details');
  more.appendChild(el('summary','','Other publications'));more.appendChild(group(HOMES.slice(2),'np-more'));g.appendChild(more);return g}
 var mq=window.matchMedia('(min-width:1280px)');
@@ -55,7 +56,7 @@ function place(){
  layout.classList.remove('has-xp');
  var lead=document.getElementById('book');if(lead)lead.parentNode.insertBefore(phone(),lead.nextSibling);
 }
-function go(){place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place)}
+function go(){place();[mq,tablet].forEach(function(query){if(query.addEventListener)query.addEventListener('change',place);else query.addListener(place)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 ;(function(){/* Side box text fills its box (owner's rule, Dec 15, 2026) */
