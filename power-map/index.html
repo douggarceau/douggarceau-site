@@ -69,7 +69,19 @@
 @media(max-height:700px){#boot .emblem.big,#boot .hud{display:none}#boot .in{gap:6px}}
 @media(max-height:560px){#boot .dgai,#boot .in>.sub:first-of-type,#boot .neo-bar{display:none}#boot .pwrwrap{width:110px;height:110px}}
 
-</style></head><body><a id="gdrBack" href="/showcase/" onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}" style="position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;font:800 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#1e90ff;border:1px solid #9fd0ff;border-radius:7px;padding:10px 14px;text-decoration:none;animation:gdrPulse 1.6s ease-in-out infinite">← Back to projects</a><style>@keyframes gdrPulse{0%,100%{box-shadow:0 0 8px rgba(30,144,255,.55);transform:scale(1)}50%{box-shadow:0 0 24px rgba(30,144,255,1),0 0 6px #cfe8ff;transform:scale(1.06)}}@media (prefers-reduced-motion:reduce){#gdrBack{animation:none!important}}</style>
+</style><style id="dg-archive-banner">
+/* Front page archive search banner */
+html body a.dg-archive-link{display:flex!important;position:relative;align-items:center;justify-content:space-between;gap:8px 16px;grid-column:1/-1;width:calc(100% - 24px)!important;max-width:1160px!important;margin:10px auto 14px!important;padding:10px clamp(12px,2vw,22px)!important;box-sizing:border-box!important;border:1px solid #6688ae!important;border-radius:12px;background:#13294a!important;color:#f3e9d2!important;text-decoration:none!important;white-space:normal!important;text-transform:none!important;letter-spacing:normal!important;text-align:left!important;min-width:0;flex-shrink:0}
+html body a.dg-archive-link:hover,html body a.dg-archive-link:focus-visible{border-color:#f3e9d2!important;background:#0f1f36!important}
+html body a.dg-archive-link:focus-visible{outline:3px solid #f3e9d2;outline-offset:2px}
+html body .dg-archive-link .dg-archive-copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;min-width:0}
+html body .dg-archive-link .dg-archive-credit{font:500 14px/1.35 "Libre Franklin",system-ui,sans-serif!important;color:#f4f6f9!important}
+html body .dg-archive-link .dg-archive-title{font:700 20px/1.2 "Playfair Display",Georgia,serif!important;color:#f3e9d2!important;text-wrap:balance;overflow-wrap:anywhere}
+html body .dg-archive-link .dg-archive-open{font:700 14px/1.3 "Libre Franklin",system-ui,sans-serif!important;white-space:nowrap!important;color:#f3e9d2!important}
+html body .mid>a.dg-archive-link{width:100%!important}
+@media(max-width:540px){html body a.dg-archive-link{gap:8px;padding:10px 12px!important}html body .dg-archive-link .dg-archive-title{font-size:18px!important}html body .dg-archive-link .dg-archive-credit{font-size:13px!important}}
+</style>
+</head><body><a id="gdrBack" href="/showcase/" onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}" style="position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;font:800 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#1e90ff;border:1px solid #9fd0ff;border-radius:7px;padding:10px 14px;text-decoration:none;animation:gdrPulse 1.6s ease-in-out infinite">← Back to projects</a><style>@keyframes gdrPulse{0%,100%{box-shadow:0 0 8px rgba(30,144,255,.55);transform:scale(1)}50%{box-shadow:0 0 24px rgba(30,144,255,1),0 0 6px #cfe8ff;transform:scale(1.06)}}@media (prefers-reduced-motion:reduce){#gdrBack{animation:none!important}}</style>
 
 <style>
 /* Layout: a Push-style controller up top (display, encoders, group buttons, 8-wide pad grid colored by sector), then radar + drop-down dossier; bottom button bar switches consoles. Deliberately single dark theme. */
@@ -1495,6 +1507,8 @@ body.manual .ovl-scan,body.manual .ovl-vig,body.manual .syspanel{display:none}
   </section>
 </div>
 
+
+<a class="dg-archive-link" href="https://douggarceau.com/archive-search/"><span class="dg-archive-copy"><span class="dg-archive-credit">Doug Garceau’s custom-built</span> <span class="dg-archive-title">Internet Archive Search Engine Software</span></span><span class="dg-archive-open">Open <span aria-hidden="true">→</span></span></a>
 <nav class="tabs" role="tablist" aria-label="Consoles">
   <button role="tab" data-c="manual" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/></svg>Manual</button>
   <button role="tab" data-c="home" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Terminal</button>
