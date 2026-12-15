@@ -34,7 +34,7 @@ function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3],img=p[4];
   if(id==='genclave')name.insertBefore(el('small','','Cancer news and community'),name.firstChild);
   frame.appendChild(name);
  }else{var art=new Image();art.alt=title;art.decoding='async';if(compact||['amadeus','enclave'].indexOf(id)<0)art.loading='lazy';
-  art.onerror=function(){art.replaceWith(name)};art.src=img||'/showcase/img/mast/'+id+'-2027.webp';frame.appendChild(art)}
+  art.onerror=function(){art.replaceWith(name)};art.src=img||'/showcase/img/mast/'+id+'-2027.webp?v=3';frame.appendChild(art)}
  var line=el('span','np-label',label);line.appendChild(el('span','','→'));a.appendChild(frame);a.appendChild(line);return a}
 function group(rows,kind){var g=el('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
  rows.forEach(function(p){g.appendChild(tile(p,kind==='np-more'))});return g}
