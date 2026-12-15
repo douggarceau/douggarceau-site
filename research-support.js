@@ -23,7 +23,8 @@
   }
   /* No support lines inside a book: the Laurence book site, the Constance book reader, the Blizzard book. */
   if (/^\/the-names-he-carried(\/|$)/.test(p) || /^\/constance\/(index\.html)?$/.test(p) || /^\/blizzard1978\/book\//.test(p)) return;
-  var fam = /^\/(constance|agnes-brown|david-and-mary-robb|jane-robb-henderson)\//.test(p);
+  /* Family research pages carry no support lines (owner's order, Dec 14, 2026). */
+  var fam = false;
   var other = /^\/(davinci|blizzard1978)\//.test(p);
   if (!fam && !other) return;
   var PAY = '/help-the-research/';
