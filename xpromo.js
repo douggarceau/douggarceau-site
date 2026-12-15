@@ -38,7 +38,7 @@ function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3],img=p[4];
  var line=el('span','np-label',label);line.appendChild(el('span','','→'));a.appendChild(frame);a.appendChild(line);return a}
 function group(rows,kind){var g=el('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
  rows.forEach(function(p){g.appendChild(tile(p,kind==='np-more'))});return g}
-function revenue(side){var a=el('a','np-revenue',side?'Advertise':'Support local media');
+function revenue(side){var a=el('a','np-revenue',side?'Advertise your business here':'Support local media');
  a.href=side?'https://islandnewsmedia.com/#advertise':base+'/independent-media/';a.target='_blank';a.rel='noopener noreferrer';return a}
 function book(){var b=el('a','np-book');b.href='/blizzard1978/';var c=new Image();c.src='/blizzard-anniversary-cover.webp';c.alt='';c.loading='lazy';
  c.onerror=function(){c.remove()};b.appendChild(c);b.appendChild(el('span','','The Blizzard of ’78'));return b}
