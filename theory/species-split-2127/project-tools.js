@@ -219,6 +219,22 @@
     const shortcuts = node('div');
     shortcuts.className = 'ai-shortcuts';
     shortcuts.append(...localSections.slice(0, 3).map(([label, id]) => link(label, '#' + id)));
+    if(route===''){
+      // Store only the public section identifier, never queries or document text.
+      const key='divide.section.v1';
+      try {
+        const last=localSections.find(([,id])=>id===localStorage.getItem(key));
+        if(last)shortcuts.prepend(link('Resume reading', '#'+last[1]));
+      } catch {}
+      const saveSection=()=>{
+        if(scrollY<300)return;
+        const current=localSections.map(([,id])=>document.getElementById(id)).filter(el=>el&&el.getBoundingClientRect().top<=innerHeight*.55).sort((a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().top)[0];
+        if(current)try{localStorage.setItem(key,current.id)}catch{}
+      };
+      window.addEventListener('pagehide',saveSection);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSection()});
+      jump.querySelector('summary').textContent='Contents';
+    }
     panel.append(shortcuts);
     const siteNav = document.getElementById('dgNav');
     if (siteNav) siteNav.after(panel);

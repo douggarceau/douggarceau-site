@@ -773,7 +773,23 @@
     $('snapshot').dateTime = report.updated;
     const alert = report.diagnostics.filter(d=>!d.valid || d.state==='Over 24 hours old' || d.state==='Partial coverage');
     $('message').hidden = !alert.length;
-    $('message').textContent = alert.map(d=>sources[d.key]+' · '+d.state).join(' / ');
+    const message = $('message');
+    message.replaceChildren();
+    if (alert.length) {
+      const checks = document.createElement('details');
+      const summary = document.createElement('summary');
+      const list = document.createElement('ul');
+      summary.textContent = alert.length + (alert.length===1?' source needs review':' sources need review') + ' · Status details';
+      summary.style.cursor = 'pointer';
+      checks.open = alert.some(d=>!d.valid);
+      for (const d of alert) {
+        const row = document.createElement('li');
+        row.textContent = sources[d.key]+' · '+d.state;
+        list.append(row);
+      }
+      checks.append(summary,list);
+      message.append(checks);
+    }
     for(const [k,v] of Object.entries(scopeNames)) $('population').add(new Option(v,k));
     restoreSaved(); updateSaved(); restoreRoute(); tree(); channels(); methods(); personalize(); researchers(); library();
     for (const id of ['query','period','phase','status','country','population']) $(id).oninput = ()=>{limit=15;draw();};

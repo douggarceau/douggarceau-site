@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --bg: #0c1013;
-  --panel: #12181d;
-  --inner: #0c1115;
-  --line: #303c44;
-  --text: #f2f5f2;
-  --mut: #acb8bc;
-  --green: #b1f969;
+  --bg: #0a1428;
+  --panel: #13294a;
+  --inner: #0f1f36;
+  --line: #6688ae;
+  --text: #f4f6f9;
+  --mut: #d2d6db;
+  --cream: #f3e9d2;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   font:
     16px/1.5 system-ui,
@@ -26,7 +26,7 @@
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse at 82% 3%, #19292677, transparent 38rem), var(--bg);
+    radial-gradient(ellipse at 82% 3%, #18376877, transparent 38rem), var(--bg);
   min-height: 100vh;
 }
 button,
@@ -54,7 +54,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--cream);
   outline-offset: 3px;
 }
 .sr {
@@ -66,7 +66,7 @@ summary:focus-visible {
 }
 header {
   border-bottom: 1px solid var(--line);
-  background: #0b1013;
+  background: #0a1428;
 }
 .bar,
 main,
@@ -95,7 +95,7 @@ nav {
   letter-spacing: -0.03em;
 }
 .brand b {
-  color: var(--green);
+  color: var(--cream);
 }
 .mark {
   display: inline-flex;
@@ -107,7 +107,7 @@ nav {
 .mark i {
   width: 4px;
   height: 8px;
-  background: var(--green);
+  background: var(--cream);
 }
 .mark i:nth-child(2) {
   height: 12px;
@@ -129,7 +129,7 @@ nav a {
 nav a:hover,
 .tools a:hover,
 .dateactions button:hover {
-  color: var(--green);
+  color: var(--cream);
 }
 .intro {
   padding: clamp(24px, 5vw, 52px) 0 20px;
@@ -142,7 +142,7 @@ nav a:hover,
 }
 .intro em {
   font-style: normal;
-  color: var(--green);
+  color: var(--cream);
 }
 .intro p {
   margin: 11px 0 0;
@@ -160,11 +160,11 @@ nav a:hover,
   gap: 14px;
   padding: 14px 18px;
   border-bottom: 1px solid var(--line);
-  background: #172025;
+  background: #13294a;
 }
 .magnify {
   position: relative;
-  border: 2px solid var(--green);
+  border: 2px solid var(--cream);
   width: 17px;
   height: 17px;
   border-radius: 50%;
@@ -173,7 +173,7 @@ nav a:hover,
 .magnify:after {
   content: "";
   position: absolute;
-  background: var(--green);
+  background: var(--cream);
   height: 2px;
   width: 7px;
   right: -5px;
@@ -194,8 +194,8 @@ nav a:hover,
 }
 .primary {
   border: 0;
-  background: var(--green);
-  color: #15200c;
+  background: var(--cream);
+  color: #0f1f36;
   font-weight: 700;
   border-radius: 6px;
   padding: 10px 19px;
@@ -293,7 +293,7 @@ summary {
 .calendar {
   border-left: 1px solid var(--line);
   padding: 15px 18px;
-  background: #10171a;
+  background: #0f1f36;
   align-content: start;
 }
 .calhead,
@@ -347,15 +347,15 @@ summary {
   border-color: var(--line);
 }
 .days button.between {
-  background: #283b2a;
+  background: #25466f;
 }
 .days button.edge,
 .calset button[aria-pressed="true"] {
-  color: #13200b;
-  background: var(--green);
+  color: #0a1428;
+  background: var(--cream);
 }
 .days button:hover {
-  border-color: var(--green);
+  border-color: var(--cream);
 }
 .calset {
   margin-top: 10px;
@@ -411,7 +411,7 @@ summary {
   padding: 10px 0;
 }
 .tools a {
-  color: var(--green);
+  color: var(--cream);
 }
 ol {
   list-style: none;
@@ -437,7 +437,7 @@ ol {
 }
 .result a:hover {
   text-decoration: underline;
-  color: var(--green);
+  color: var(--cream);
 }
 .result p {
   margin: 4px 0 0;
@@ -451,7 +451,7 @@ ol {
 }
 .item-meta time {
   display: block;
-  color: #d7e7dd;
+  color: #f4f6f9;
 }
 .pager {
   justify-content: space-between;
@@ -584,7 +584,7 @@ footer {
   color: var(--text);
 }
 .special button {
-  color: var(--green);
+  color: var(--cream);
 }
 .special input {
   min-width: 0;
@@ -670,8 +670,8 @@ footer {
   font-weight: 650;
 }
 .indexSwitch button[aria-pressed="true"] {
-  color: var(--green);
-  border-bottom-color: var(--green);
+  color: var(--cream);
+  border-bottom-color: var(--cream);
 }
 .indexSwitch span {
   font: 0.78rem var(--mono);
@@ -691,7 +691,7 @@ footer {
 .scan button,
 .issueTools button {
   font: inherit;
-  color: var(--green);
+  color: var(--cream);
   background: var(--inner);
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -733,7 +733,7 @@ footer {
 .scan a,
 .issueTools a {
   font-size: 0.85rem;
-  color: var(--green);
+  color: var(--cream);
 }
 .issueTools a {
   display: block;
@@ -746,28 +746,28 @@ footer {
   overflow-wrap: anywhere;
 }
 .excerpt mark {
-  background: #b1f96933;
-  color: #dcffc0;
+  background: #f3e9d233;
+  color: #fff5de;
 }
 .matched {
-  color: var(--green);
+  color: var(--cream);
 }
 .days .hasIssues {
-  box-shadow: inset 0 -3px var(--green);
+  box-shadow: inset 0 -3px var(--cream);
 }
 
 .search-guide {
   scroll-margin-block-start: min(14rem, 35vh);
   margin: 0 0 16px;
   padding: 0 14px;
-  border-inline-start: 2px solid var(--green);
+  border-inline-start: 2px solid var(--cream);
   color: var(--mut);
   font-size: 0.94rem;
   line-height: 1.5;
 }
 .search-guide h2 {
   margin: 0 0 6px;
-  color: var(--green);
+  color: var(--cream);
   font-size: 1rem;
 }
 .search-guide p {
@@ -779,9 +779,11 @@ footer {
 }
 
 .search-guide a {
-  color: var(--green);
+  color: var(--cream);
   text-decoration: underline;
 }
 #matches {
   scroll-margin-block-start: 1rem;
 }
+
+.bar,.intro h1{font-family:"Playfair Display",Georgia,serif;letter-spacing:normal}.bar nav{flex-wrap:wrap}
