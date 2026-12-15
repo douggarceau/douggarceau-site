@@ -8,10 +8,13 @@ Every story ever published is kept in quartzsite/data/story-archive.json, so pag
 entries for stories that leave stories.json keep working.
 Run from the repo root. Safe to run repeatedly.
 """
-import html, json, os, re
+import html, json, os, re, sys
 from email.utils import format_datetime
 from datetime import datetime, timezone, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import seo_links  # links between stories and the All Stories page
+LINKS = None  # set in main()
 SITE = 'https://douggarceau.com'
 NAME = 'Quartzsite, Arizona Community Website'
 IMG = SITE + '/og/quartzsite.png?v=mast1'
@@ -162,7 +165,7 @@ def page(x):
 <script>location.replace({json.dumps(to)})</script>
 <link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
 </head><body style="font-family:Georgia,serif;max-width:640px;margin:40px auto;padding:0 16px">
-<main>{article_html(x)}</main><p><a href="{to}">Read on the {NAME}</a></p><p><a href="/quartzsite/">{NAME}</a></p>
+<main>{article_html(x)}{LINKS.more(x['slug']) if LINKS else ''}</main><p><a href="{to}">Read on the {NAME}</a></p><p><a href="/quartzsite/">{NAME}</a></p>
 </body></html>
 '''
 
@@ -181,7 +184,9 @@ def sitemaps(L):
     S = listed(L)
     x_ = lambda v: html.escape(str(v or ''), quote=False)
     top = S[0]['date'] if S else '2026-12-01'
-    rows = [f'<url><loc>{SITE}/quartzsite/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>']
+    rows = [f'<url><loc>{SITE}/quartzsite/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
+            f'<url><loc>{SITE}/quartzsite/s/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>',
+            f'<url><loc>{SITE}/quartzsite/standards/</loc></url>']
     rows += [f'<url><loc>{SITE}/quartzsite/s/{x_(x["slug"])}/</loc><lastmod>{x["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' for x in S]
     write_if_changed(os.path.join(QZ, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
     cut = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
@@ -208,7 +213,11 @@ def main():
     have = {x['slug'] for x in cur}
     L = cur + [x for x in arc if ok(x) and x['slug'] not in have]  # current stories win over older copies
     write_if_changed(ap, json.dumps(listed(L) + [x for x in L if x not in listed(L)], ensure_ascii=False, indent=1) + '\n')
+    global LINKS
+    LINKS = seo_links.Links(QZ, SITE + '/quartzsite', NAME, '/quartzsite/')
+    LINKS.arrange(listed(L))
     n = sum(write_if_changed(os.path.join(QZ, 's', x['slug'], 'index.html'), page(x)) for x in L)
+    LINKS.index(IMG)
     sitemaps(L)
     print('share pages written:', n, 'stories:', len(L))
 
