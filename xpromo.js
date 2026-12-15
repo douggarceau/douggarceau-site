@@ -31,7 +31,7 @@ function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3];
   art.alt=title;art.decoding='async';art.referrerPolicy='no-referrer';
   if(compact||!['amadeus','enclave'].includes(id))art.loading='lazy';
   const mark=['enclave','genclave','ghost','future','dg'].includes(id);
-  art.src=id==='amadeus'?''+'/showcase/img/drums-white-kit.webp':''+'/showcase/img/mast/'+id+(mark?'-title.png':'-2027.webp?v=3');
+  art.src=id==='amadeus'?''+'/showcase/img/drums-white-kit.webp':''+'/showcase/img/mast/'+id+(mark?'-title.png?v=nc1':'-2027.webp?v=3');
   frame.appendChild(art);a.appendChild(frame);return a;
  }
  function group(rows,kind){var g=el('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
