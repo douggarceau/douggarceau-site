@@ -525,7 +525,7 @@ main .layout.has-xp{grid-template-columns:23% minmax(0,1fr) 23%!important;gap:18
 .xp-rail{position:sticky!important;top:12px!important;align-self:start!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;scrollbar-width:thin}
 .xp-rail .np-set.np-rail,.xp-rail a.news-promo,.xp-rail a.np-book{width:100%!important;max-width:none!important;margin-inline:0!important;padding:0!important}
 .xp-rail a.news-promo .np-art{width:100%!important}
-.xp-rail a.news-promo[data-pub=genclave] .np-art img{object-fit:contain!important}
+
 .xp-rail a.np-book{padding:8px 12px!important}
 .xp-rail a.np-book span{flex:1 1 0;min-width:0;font-size:30px;line-height:1.08}
 }
@@ -533,6 +533,10 @@ main .layout.has-xp{grid-template-columns:23% minmax(0,1fr) 23%!important;gap:18
 #top #global-enclave .ge-sub{white-space:normal}
 #top #book{padding-top:0!important;margin-top:0!important}
 #top .mid{min-width:0}
+#top .mid>:is(#drums,#defender,#species-split,#ai-archaeology,#future-watch,#blizzard1978){padding-top:12px!important}
+/* Keep tall logo images from expanding the implicit grid row past the frame. */
+#top .news-promo .np-art{position:relative!important;grid-template-rows:minmax(0,1fr)!important}
+#top .news-promo .np-art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:contain!important}
 #top .mid :is(section,div)>.box.box:not(.bookf){height:auto!important;max-height:none!important}
 #top .mid .box.box:not(.bookf)>div:not(.shot):not(.ss){max-height:none!important}
 #top .mid .box.box :is(h2,h3){display:block!important;overflow-wrap:anywhere}
