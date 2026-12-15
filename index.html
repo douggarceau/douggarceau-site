@@ -516,14 +516,49 @@ a.np-revenue{display:flex!important;align-items:center!important;justify-content
 a.np-book{display:flex!important;align-items:center!important;gap:12px!important;padding:8px 12px!important}
 a.np-book img{height:100%!important;width:auto!important;max-width:72px!important;object-fit:cover!important}
 }</style>
-<style id="fullwidth">/* Fill the whole window on wide screens (owner's rule, Dec 15, 2026) */
+<style id="portfolio-sizing">
+/* Keep the center readable and give the original publication artwork room. */
+@layer pagefit {
 @media(min-width:1280px){
-.wrap,.strip .wrap,main .layout.has-xp{width:calc(100% - 48px)!important;max-width:none!important}
-main .layout.has-xp{grid-template-columns:clamp(250px,15vw,340px) minmax(0,1fr) clamp(250px,15vw,340px)!important;gap:24px!important}
-.xp-rail{position:sticky!important;top:12px!important;align-self:start!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;scrollbar-width:none}
-.xp-rail::-webkit-scrollbar{display:none}
-.xp-rail .news-promo{max-width:none!important}
-}</style>
+.strip .wrap,footer .wrap,main .layout.has-xp{width:min(1320px,calc(100% - 48px))!important;margin-inline:auto!important}
+main .layout.has-xp{grid-template-columns:23% minmax(0,1fr) 23%!important;gap:18px!important}
+.xp-rail{position:sticky!important;top:12px!important;align-self:start!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;scrollbar-width:thin}
+.xp-rail .np-set.np-rail,.xp-rail a.news-promo,.xp-rail a.np-book{width:100%!important;max-width:none!important;margin-inline:0!important;padding:0!important}
+.xp-rail a.news-promo .np-art{width:100%!important}
+.xp-rail a.news-promo[data-pub=genclave] .np-art img{object-fit:contain!important}
+.xp-rail a.np-book{padding:8px 12px!important}
+.xp-rail a.np-book span{flex:1 1 0;min-width:0;font-size:30px;line-height:1.08}
+}
+#top #global-enclave .ge-bar{min-width:0}
+#top #global-enclave .ge-sub{white-space:normal}
+#top #book{padding-top:0!important;margin-top:0!important}
+#top .mid{min-width:0}
+#top .mid :is(section,div)>.box.box:not(.bookf){height:auto!important;max-height:none!important}
+#top .mid .box.box:not(.bookf)>div:not(.shot):not(.ss){max-height:none!important}
+#top .mid .box.box :is(h2,h3){display:block!important;overflow-wrap:anywhere}
+#top .mid .box.box .acts{flex-wrap:wrap!important;max-width:100%}
+#top .mid .box.box .acts .btn{white-space:normal!important;max-width:100%;overflow-wrap:anywhere;line-height:1.25!important}
+#top #government .rows>.box.row{grid-template-columns:148px minmax(0,1fr)!important;row-gap:8px!important}
+#top #government .rows>.box.row>img.gth{grid-row:1/3!important;width:100%!important;object-fit:contain!important}
+#top #government .rows>.box.row>.acts:last-child{display:flex!important;grid-column:2!important;grid-row:2!important;flex-direction:row!important;justify-content:flex-start!important}
+@media(max-width:640px){
+#top #government .rows>.box.row{grid-template-columns:90px minmax(0,1fr)!important}
+#top #government .rows>.box.row>img.gth{grid-row:1!important}
+#top #government .rows>.box.row>.acts:last-child{grid-column:1/-1!important}
+#top #book .bookf>div{padding-block:14px!important}
+#top #book .bookf .shot img{object-fit:contain!important}
+#top .xp-phone.np-set.np-phone,#top .xp-phone .np-more{grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:360px!important}
+#top .xp-phone a.news-promo{width:100%!important;max-width:none!important}
+}
+@media(max-width:420px){
+#portfolio-head>.mast .msub i{display:none!important}
+#portfolio-head>.mast .msub span{letter-spacing:.17em!important}
+#portfolio-head>.mast .mname{font-size:9vw!important}
+#top #book .bookf{grid-template-columns:minmax(0,1fr) 38%!important}
+#top .mid .box.box:not(.bookf) .acts .btn{padding:8px!important}
+}
+}
+</style>
 <style id="dfx">#defender .shot .dfx{display:block;width:100%;height:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line,#2a3b5c)}#defender .shot .dfx svg{display:block;width:100%;height:100%}</style>
 <style id="pmart">#power-map .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line,#2a3b5c);background:#000}#power-map .shot img.pmart{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:left top!important}</style>
 </body></html>
