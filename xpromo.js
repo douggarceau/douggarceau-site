@@ -31,7 +31,7 @@ function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3];
   art.alt=title;art.decoding='async';art.referrerPolicy='no-referrer';
   if(compact||!['amadeus','enclave'].includes(id))art.loading='lazy';
   const mark=['enclave','genclave','ghost','future','dg'].includes(id);
-  art.src=id==='amadeus'?''+'/showcase/img/drums-white-kit.webp':''+'/showcase/img/mast/'+id+(mark?'-title.png?v=nc1':'-2027.webp?v=3');
+  art.src=id==='amadeus'?''+'/showcase/img/drums-white-kit.webp':''+'/showcase/img/mast/'+id+'-fill.png?v=1';
   frame.appendChild(art);a.appendChild(frame);return a;
  }
  function group(rows,kind){var g=el('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
@@ -57,4 +57,8 @@ function place(){
 }
 function go(){place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+;(function(){/* Side box text fills its box (owner's rule, Dec 15, 2026) */
+function fit(){var L=document.querySelectorAll('a.np-revenue,a.news-promo .np-type,a.np-book>span');for(var i=0;i<L.length;i++){var e=L[i];if(!e.offsetWidth||!e.offsetHeight)continue;var cs=getComputedStyle(e),box=e.getBoundingClientRect(),W=box.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,H=box.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;if(e.tagName==='SPAN'&&e.parentNode.classList.contains('np-book')){var pb=e.parentNode.getBoundingClientRect();H=pb.height-16}var r=document.createRange();r.selectNodeContents(e);e.style.setProperty('white-space','normal','important');e.style.setProperty('overflow-wrap','normal','important');e.style.setProperty('word-break','normal','important');var lo=8,hi=90;while(hi-lo>1){var m=(lo+hi)>>1;e.style.setProperty('font-size',m+'px','important');e.style.setProperty('line-height','1.08','important');var rb=r.getBoundingClientRect();if(rb.width>W+.5||rb.height>H+.5||e.scrollWidth>e.clientWidth+1)hi=m;else lo=m}e.style.setProperty('font-size',lo+'px','important')}}
+var t;function q(){clearTimeout(t);t=setTimeout(fit,80)}addEventListener('resize',q);addEventListener('load',q);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(q);[300,1200,3000,6000].forEach(function(d){setTimeout(q,d)});
 })();
