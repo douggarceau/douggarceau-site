@@ -7,14 +7,14 @@
 var base='https://douggarceau.com';
 var HOMES=[
  ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums','/showcase/img/drums-white-kit.webp'],
- ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Local news'],
- ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Local news'],
- ['scream','New York City Scream','https://newyorkcityscream.com/','Local news'],
- ['rambler','The Boston Rambler','https://thebostonrambler.com/','Local news'],
- ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/','Local news'],
+ ['jamestown','Jamestown Island News','https://jamestownislandnews.com/',''],
+ ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/',''],
+ ['scream','New York City Scream','https://newyorkcityscream.com/',''],
+ ['rambler','The Boston Rambler','https://thebostonrambler.com/',''],
+ ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/',''],
  ['enclave','Enclave · Global Cancer Resource Center','/enclave/','Cancer news','type'],
  ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community','type'],
- ['quartzsite','Quartzsite, Arizona','/quartzsite/','Local news'],
+ ['quartzsite','Quartzsite, Arizona','/quartzsite/',''],
  ['future','Future Watch','/future-watch/','Technology','type'],
  ['ghost','Ghost Wealth Systems','/ghost/','Markets','type'],
  ['dg','Doug Garceau','/','Books and projects','type']
@@ -26,7 +26,7 @@ var css='@media(min-width:1280px){main .layout.has-xp{display:grid;grid-template
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
 function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3],img=p[4];
  var a=el('a','news-promo');a.dataset.pub=id;a.href=url;if(/^https?:/.test(url)){a.target='_blank';a.rel='noopener noreferrer'}
- a.setAttribute('aria-label',title+' — '+label);
+ a.setAttribute('aria-label',title+(label?' — '+label:''));
  var frame=el('span','np-art'),name=el('span','np-type',title);
  if(img==='type'){
   if(id==='ghost'){name.textContent='';name.appendChild(el('small','','Wealth Systems'));name.appendChild(el('b','','Ghost'))}
