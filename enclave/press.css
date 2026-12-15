@@ -576,3 +576,18 @@ html:root body .nd-mark:is(.identity,.enclave-box,.fw-mast) h1,html:root body [c
  #workspace a.nd-hero .ht{line-height:1.16!important;padding-bottom:3px}
  :root[data-edition=enclave] .nd-native-tools .mast nav[aria-label=Research]>[aria-current]{border-bottom:3px solid var(--nd-cream)!important}
 }
+
+/* Allow a saved category label to wrap without compressing its action. */
+@media screen and (max-width:780px){
+ #briefing #myTopics span{flex-wrap:wrap;gap:4px 10px;box-sizing:border-box}
+ #briefing #myTopics span>a{min-width:0;flex:1 1 8rem}
+ #briefing #myTopics span>button{flex:none;min-width:max-content;min-height:44px}
+ #briefing .recordfoot{flex-wrap:wrap}
+ #briefing .recordfoot>button{min-width:max-content}
+ #workspace .channels{gap:4px 8px}
+ #workspace .channels :is(button,select){font-size:14px;min-height:40px;min-width:36px;padding-inline:3px}
+ #workspace .filters select{font-size:16px;min-width:0}
+ #methods .table{max-width:100%;overflow-x:auto}
+ #methods .table table{table-layout:fixed;overflow-wrap:anywhere}
+ #methods .table :is(th,td){padding:8px 5px;font-size:13px}
+}
