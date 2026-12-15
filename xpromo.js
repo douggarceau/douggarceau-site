@@ -38,7 +38,29 @@ function tile(p,compact){var id=p[0],title=p[1],url=p[2],label=p[3];
  rows.forEach(function(p){g.appendChild(tile(p,kind==='np-more'))});return g}
 function book(){var b=el('a','np-book');b.href='/blizzard1978/';var c=new Image();c.src='/blizzard-anniversary-cover.webp';c.alt='';c.loading='lazy';
  c.onerror=function(){c.remove()};b.appendChild(c);b.appendChild(el('span','','The Blizzard of ’78'));return b}
-function stack(side){var g=group(HOMES.filter(function(_,i){return i%2===side}),'np-rail');return g}
+var holidayEnd=Date.parse('2027-01-02T00:00:00-05:00');
+function character(side){
+ var img=el('img','np-christmas');
+ img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;
+ img.style.cssText='display:block;width:100%!important;height:clamp(120px,15vw,192px)!important;max-width:210px!important;min-width:0;object-fit:contain!important;margin:0 auto!important;pointer-events:none;flex:none';
+ img.onerror=function(){img.remove()};
+ img.src=side?'/holiday-rudolph.webp':'/holiday-santa.webp';
+ return img;
+}
+function festiveMobile(g){
+ if(Date.now()<holidayEnd){
+  var pair=el('div','xp-holiday-pair');
+  pair.style.cssText='grid-column:1/-1;display:flex;justify-content:center;width:100%;max-width:420px;margin:0 auto';
+  [0,1].forEach(function(side){var img=character(side);img.style.setProperty('width','50%','important');pair.appendChild(img)});
+  g.insertBefore(pair,g.children[tablet.matches?3:2]||null);
+ }
+ return g;
+}
+var remaining=holidayEnd-Date.now();
+if(remaining>0&&remaining<2147483647)setTimeout(function(){
+ document.querySelectorAll('.xp-rail .np-christmas,.xp-holiday-pair').forEach(function(e){e.remove()});
+},remaining);
+function stack(side){var g=group(HOMES.filter(function(_,i){return i%2===side}),'np-rail');if(Date.now()<holidayEnd)g.firstElementChild.after(character(side));return g}
 var tablet=window.matchMedia('(min-width:900px)');
 function phone(){if(tablet.matches)return group(HOMES,'np-phone xp-phone xp-wide');
  var g=group(HOMES.slice(0,2),'np-phone xp-phone');var more=el('details','np-details');
@@ -52,7 +74,7 @@ function place(){
   [0,1].forEach(function(side){var r=el('aside','xp-rail '+(side?'xp-r':'xp-l'));r.setAttribute('aria-label','Other publications');
    r.appendChild(stack(side));if(side)r.appendChild(book());layout.appendChild(r)});return}
  layout.classList.remove('has-xp');
- var lead=document.getElementById('book');if(lead)lead.parentNode.insertBefore(phone(),lead.nextSibling);
+ var lead=document.getElementById('book');if(lead)lead.parentNode.insertBefore(festiveMobile(phone()),lead.nextSibling);
 }
 function go(){place();[mq,tablet].forEach(function(query){if(query.addEventListener)query.addEventListener('change',place);else query.addListener(place)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
