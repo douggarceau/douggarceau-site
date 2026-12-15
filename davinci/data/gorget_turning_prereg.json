@@ -1,0 +1,19 @@
+{
+ "investigation": "INV-011",
+ "filed": "2026-12-15T02:25Z (cycle 20), before any search or source was opened for this topic",
+ "question": "On engraved shell gorgets of the Mississippian-period American Southeast (about AD 1200-1500), do rotating designs (three-armed whirls on scalloped discs; four bird heads around a looped square) turn one way much more often than the other, and do the two design families agree?",
+ "disclosure": "The agent's general background knowledge already suggested that the bird-head gorgets are usually described as turning counterclockwise, so D2 is not a blind prediction. It had no remembered counts for either family, and no remembered direction for the three-armed whirls. D1 and D3 are the less informed predictions.",
+ "definitions": {
+  "turning direction": "As seen on the engraved face. Whirl: follow each arm from the center outward; record the way it curls (clockwise or counterclockwise). Bird heads: the way the beaks point around the center. The two rules are different conventions, so both are recorded in words as the source states them before conversion.",
+  "unit": "one gorget; the same gorget in two books is counted once"
+ },
+ "predictions": {
+  "D1": "At least 75% of three-armed whirl gorgets with a recorded direction turn the same way (two-sided binomial p < 0.05 against 50/50).",
+  "D2": "At least 75% of bird-head gorgets with a recorded direction turn the same way (same test).",
+  "D3": "The beaks of the birds and the arms of the whirls go the same way around."
+ },
+ "split": "Discovery source: the earliest illustrated survey found (19th century). Held-out: gorgets described in other, later sources and not in the discovery source.",
+ "rejection": "If a direction count is within chance, the direction is treated as the engraver's own choice. If a published study already reports the count, the status is Existing knowledge confirmed, whatever the result.",
+ "multiple_testing": "Bonferroni over D1 and D2: threshold 0.025.",
+ "wording_note": "One phrase in 'rejection' was reworded for house style before the first commit; no prediction, definition or threshold was changed after filing."
+}

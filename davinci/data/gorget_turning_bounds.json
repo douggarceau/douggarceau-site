@@ -1,0 +1,25 @@
+{
+ "investigation": "INV-011",
+ "cycle": 20,
+ "alpha_bonferroni": 0.025,
+ "note": "Bounds only. No source read publishes a count by direction; D1-D3 stay untested.",
+ "bounds": {
+  "triskele gorgets (Smith 2020 corpus)": {
+   "n": 104,
+   "largest_number_of_exceptions_that_still_passes": 26,
+   "p_at_that_split": 3.3e-07
+  },
+  "Cox Mound bird-head gorgets ('just over thirty'; 31 used)": {
+   "n": 31,
+   "largest_number_of_exceptions_that_still_passes": 7,
+   "p_at_that_split": 0.0033
+  }
+ },
+ "smallest_all_one_way_sample_that_passes": 7,
+ "same_arm_four_labels": {
+  "followed outward, engraved face": "counterclockwise",
+  "followed outward, mirrored view": "clockwise",
+  "followed inward, engraved face": "clockwise",
+  "followed inward, mirrored view": "counterclockwise"
+ }
+}
