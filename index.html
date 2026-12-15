@@ -222,14 +222,14 @@ header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}.topmail{color:var(
 <div>
 <div class="kick">A book and extensive research project by Doug Garceau</div>
 <h2 id="hb" class="bt"><a href="/the-names-he-carried/" style="text-decoration:none">The Names He Carried: The Laurence Brown Douglas Story</a></h2>
-<p class="lede">A biography and record archive built by Doug Garceau. The life of Laurence Brown Douglas, told with the original documents, a documentary film and an audiobook.</p>
-<div class="acts"><a class="btn pri" href="/the-names-he-carried/">Read the book →</a><a class="btn cs" href="/case-studies/cases/names-he-carried.html">Technical Breakdown →</a></div>
+<p class="lede">A biography and record archive built by Doug Garceau. The life of Laurence Brown Douglas, told with the original documents.</p>
+<div class="acts"><a class="btn pri" href="/the-names-he-carried/">Read the book →</a></div>
 </div>
 <a class="shot" href="/the-names-he-carried/" aria-label="Open The Names He Carried"><img width="1024" height="1536" src="/the-names-he-carried/img/cover-portrait.jpg" alt="Book cover: The Names He Carried, The Laurence Brown Douglas Story, by Doug Garceau"></a>
 </article>
 </section>
 
-<section id="blizzard1978" aria-labelledby="hblz"><article class="box feat bookf"><div><div class="kick">A book by Doug Garceau</div><h2 id="hblz"><a href="/blizzard1978/">The Blizzard of ’78: <span style="display:block;font-size:.63em;line-height:1.15;margin-top:.25em">The Definitive History of Rhode Island’s Greatest Snowstorm</span></a></h2><div style="padding:1.1rem 0 1.1rem 1rem;border-left:4px solid #F3E9D2;margin:1.2rem 0"><strong style="display:block;font-size:clamp(1.55rem,4.2vw,2.65rem);line-height:1.06">Coming <time datetime="2027-02-06">February 6, 2027</time></strong></div><a class="btn book-soon" href="/blizzard1978/">Coming Soon</a></div><a class="shot" href="/blizzard1978/" aria-label="View The Blizzard of ’78 announcement"><img width="820" height="1230" loading="lazy" src="/blizzard-anniversary-cover.webp" alt="Book cover: The Blizzard of ’78 by Doug Garceau, with a figure walking by flashlight through deep snow"></a></article></section>
+<section id="blizzard1978" aria-labelledby="hblz"><a class="box blzrow" href="/blizzard1978/" aria-label="The Blizzard of ’78, a book by Doug Garceau, coming February 6, 2027"><img width="820" height="1230" loading="lazy" src="/blizzard-anniversary-cover.webp" alt="Book cover: The Blizzard of ’78 by Doug Garceau"><span class="blzt"><span class="kick">A book by Doug Garceau</span><b id="hblz">The Blizzard of ’78: The Definitive History of Rhode Island’s Greatest Snowstorm</b><span class="blzd">Coming <time datetime="2027-02-06">February 6, 2027</time></span></span></a></section>
 <section id="drums" aria-labelledby="hd">
 <article class="box feat flip">
 <div>
@@ -423,5 +423,26 @@ aside.xp-rail .np-set .news-promo:is([data-pub=amadeus],[data-pub=enclave]) .np-
 aside.xp-rail .np-set .news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
 aside.xp-rail .np-set .news-promo[data-pub=amadeus] .np-art img{object-fit:cover!important}
 }
+</style>
+<style id="bookFit">/* The Names He Carried box is exactly the height of the portrait (owner, Dec 14 2026) */
+#book .bookf{display:grid!important;grid-template-columns:minmax(0,1fr) 278px!important;gap:0!important;padding:0!important;align-items:center!important;overflow:hidden}
+#book .bookf>div{padding:0 30px!important;min-width:0}
+#book .bookf .shot{display:block;max-width:none!important;width:100%;margin:0;justify-self:stretch;border-radius:0;box-shadow:none;align-self:stretch}
+#book .bookf .shot img{display:block;width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;border-radius:0}
+#book .bookf .kick{margin:0}
+#book .bookf h2{font-size:clamp(24px,2.2vw,32px)!important;line-height:1.1!important;margin:8px 0 10px!important}
+#book .bookf .lede{margin:0 0 16px!important;font-size:clamp(15px,1.15vw,17px);line-height:1.5}
+#book .bookf .acts{margin:0}
+@media(max-width:1180px){#book .bookf{grid-template-columns:minmax(0,1fr) 240px!important}#book .bookf>div{padding:0 22px!important}}
+@media(max-width:680px){#book .bookf{grid-template-columns:minmax(0,1fr) 132px!important}#book .bookf>div{padding:0 14px!important}#book .bookf .kick{font-size:10px}#book .bookf h2{font-size:19px!important;margin:5px 0 8px!important}#book .bookf .lede{display:none}#book .bookf .btn{padding:8px 14px;font-size:13px}}
+</style>
+<style id="blzRow">/* Blizzard of '78 promo: one slim row (owner, Dec 14 2026) */
+#blizzard1978 .blzrow{display:flex!important;align-items:center;gap:16px;padding:0 20px 0 0!important;height:auto!important;overflow:hidden;text-decoration:none;color:inherit}
+#blizzard1978 .blzrow img{display:block;flex:none;width:60px;height:90px;object-fit:cover}
+#blizzard1978 .blzt{display:flex;flex-direction:column;gap:3px;min-width:0}
+#blizzard1978 .blzt .kick{margin:0;font-size:10px}
+#blizzard1978 .blzt b{font:700 clamp(15px,1.35vw,19px)/1.2 var(--hd);color:#F3E9D2}
+#blizzard1978 .blzd{font:700 12px/1.3 var(--lb);letter-spacing:.04em;color:var(--ink)}
+#blizzard1978 .blzrow:hover b{text-decoration:underline}
 </style>
 </body></html>
