@@ -161,7 +161,7 @@ const Enclave = (() => {
           (key==='preprints')!==n.channels.includes('preprints') || (key==='grants')!==n.channels.includes('funding'))
         return 'Conflicting source labels';
       if (warning.test(n.title)) return 'Possible withdrawal or correction';
-      if (ambiguous(n.title)) return 'Child-Pugh without pediatric wording in title';
+      if (ambiguous(n.title)) return 'Child-Pugh liver score, not a childhood cancer study';
       if (key === 'trials' && !checkTrial(s,n,asOf)) return 'Conflicting trial fields';
       if (key === 'pubs' && (!strings(s.types) || (s.authors && !text(s.authors)))) return 'Invalid publication';
       if (key === 'grants' && !strings(s.pis)) return 'Invalid grant';

@@ -34,7 +34,7 @@
   const matches = (s,terms) => terms.every(t=>s.includes(t));
   const compact = matchMedia('(max-width: 780px)');
   const bundle = $('snapshotData');
-  const scopeNames = {pediatric:'Pediatric focus',mixed:'Mixed ages',aya:'Adolescent & young adult',preclinical:'Preclinical',survivorship:'Survivorship',announcement:'Announcement'};
+  const scopeNames = {pediatric:'Childhood cancer',mixed:'Mixed ages',aya:'Adolescent & young adult',preclinical:'Preclinical',survivorship:'Survivorship',announcement:'Announcement'};
   const modes = {
     all:'All',trials:'Trials',papers:'Articles',preprints:'Preprints',funding:'Grants',news:'News',
     recruiting:'Recruiting',results:'Results posted',guidance:'Guidelines & reviews',
@@ -687,7 +687,7 @@
         'cns-germ-cell':'CNS germ cell tumors',cranio:'Craniopharyngioma',all:'Acute lymphoblastic leukemia (ALL)',
         aml:'Acute myeloid leukemia (AML)',nhl:'Non-Hodgkin lymphoma',gist:'Gastrointestinal stromal tumor',
         'gi-neuroendocrine':'Gastrointestinal neuroendocrine tumors'})[short]||pretty(short.replaceAll('-',' '));
-      return {name,kind:'NCI PDQ',url,priority:short==='cns-atrt'?0:url.includes('/brain/')?1:3,info:'NCI pediatric index'};
+      return {name,kind:'NCI PDQ',url,priority:short==='cns-atrt'?0:url.includes('/brain/')?1:3,info:'NCI PDQ index'};
     });
     const links=guide.concat(main.filter(r=>safeURL(r.url)).map(r=>({...r,priority:2,
       info:r.cadence+' · '+(results.get(r.url)||'Unchecked')+'. '+r.note}))).sort((a,b)=>a.priority-b.priority);
@@ -715,7 +715,7 @@
     }));
     const dirSources = [data.centers,{items:report.locations}];
     const direct=(data.references?.care||[]).filter(d=>data.catalogue?.sources?.some(v=>v.url===d.url && v.status==='HTML returned'))
-      .map(d=>({...d,kind:'Provider page',source:'Pediatric care · '+data.references.date,topics:[]}));
+      .map(d=>({...d,kind:'Provider page',source:'Cancer care · '+data.references.date,topics:[]}));
     const records = [...direct,...dirSources.flatMap(d=>Array.isArray(d?.items)?d.items:[]),...grants];
     $('siteWarning').hidden = dirSources.every(d=>Array.isArray(d?.items)) && !!report.grants;
     for (const s of records) {
@@ -732,7 +732,7 @@
     }
     const sites = [...entries.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'));
     options('region',sites.map(s=>s.country));
-    const groups = {direct:['Provider page'],grant:['Grant recipient'],care:['Provider page','Treatment','Care & research'],program:['Pediatric program','Shared care'],
+    const groups = {direct:['Provider page'],grant:['Grant recipient'],care:['Provider page','Treatment','Care & research'],program:['Care program','Shared care'],
       trials:['Trial site'],research:['Trial network','Research lab','Care & research']};
     function drawSites() {
       const terms = tokens($('facility').value), country = $('region').value, group = $('category').value;
