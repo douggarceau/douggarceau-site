@@ -241,7 +241,7 @@ html body .mid>a.dg-archive-link{width:100%!important}
 <p class="lede">A biography and record archive built by Doug Garceau. The life of Laurence Brown Douglas, told with the original documents.</p>
 <div class="acts"><a class="btn pri" href="/the-names-he-carried/">Read the book →</a></div>
 </div>
-<a class="shot" href="/the-names-he-carried/" aria-label="Open The Names He Carried"><img width="1024" height="1536" src="/the-names-he-carried/img/cover-portrait.jpg" alt="Book cover: The Names He Carried, The Laurence Brown Douglas Story, by Doug Garceau"></a>
+<a class="shot" href="/the-names-he-carried/" aria-label="Open The Names He Carried"><img width="1024" height="1536" src="/the-names-he-carried/img/cover-portrait-color.jpg" alt="Book cover: The Names He Carried, The Laurence Brown Douglas Story, by Doug Garceau"></a>
 </article>
 </section>
 
@@ -457,17 +457,17 @@ const pj=document.querySelector('.pj');document.addEventListener('click',e=>{if(
 .xp-wide .news-promo .np-art{aspect-ratio:5/2!important}
 }
 </style>
-<style id="bookFit">/* The Names He Carried box is exactly the height of the portrait (owner, Dec 14 2026) */
-#book .bookf{display:grid!important;grid-template-columns:minmax(0,1fr) 278px!important;gap:0!important;padding:0!important;align-items:center!important;overflow:hidden}
-#book .bookf>div{padding:0 30px!important;min-width:0}
+<style id="bookFit">/* The Names He Carried box is exactly the height of the portrait (owner, Dec 14 2026); color cover, shown large so people can see him (owner, Dec 15 2026) */
+#book .bookf{display:grid!important;grid-template-columns:minmax(0,1fr) 400px!important;gap:0!important;padding:0!important;align-items:center!important;overflow:hidden}
+#book .bookf>div{padding:0 24px!important;min-width:0}
 #book .bookf .shot{display:block;max-width:none!important;width:100%;margin:0;justify-self:stretch;border-radius:0;box-shadow:none;align-self:stretch}
 #book .bookf .shot img{display:block;width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;border-radius:0}
 #book .bookf .kick{margin:0}
 #book .bookf h2{font-size:clamp(24px,2.2vw,32px)!important;line-height:1.1!important;margin:8px 0 10px!important}
 #book .bookf .lede{margin:0 0 16px!important;font-size:clamp(15px,1.15vw,17px);line-height:1.5}
 #book .bookf .acts{margin:0}
-@media(max-width:1180px){#book .bookf{grid-template-columns:minmax(0,1fr) 240px!important}#book .bookf>div{padding:0 22px!important}}
-@media(max-width:680px){#book .bookf{grid-template-columns:minmax(0,1fr) 132px!important}#book .bookf>div{padding:0 14px!important}#book .bookf .kick{font-size:10px}#book .bookf h2{font-size:19px!important;margin:5px 0 8px!important}#book .bookf .lede{display:none}#book .bookf .btn{padding:8px 14px;font-size:13px}}
+@media(max-width:1180px){#book .bookf{grid-template-columns:minmax(0,1fr) min(54%,440px)!important}#book .bookf>div{padding:0 22px!important}}
+@media(max-width:680px){#book .bookf{grid-template-columns:minmax(0,1fr)!important}#book .bookf .shot{order:-1}#book .bookf>div{padding:16px 18px 18px!important}#book .bookf h2{font-size:22px!important;margin:5px 0 10px!important}#book .bookf .lede{display:none}}
 </style>
 <style id="blzRow">/* Blizzard of '78 promo: one slim row (owner, Dec 14 2026) */
 #blizzard1978 .blzrow{display:flex!important;align-items:center;gap:16px;padding:0 20px 0 0!important;height:auto!important;overflow:hidden;text-decoration:none;color:inherit}
@@ -579,7 +579,6 @@ main .layout.has-xp{grid-template-columns:23% minmax(0,1fr) 23%!important;gap:18
 #top #government .rows>.box.row{grid-template-columns:90px minmax(0,1fr)!important}
 #top #government .rows>.box.row>img.gth{grid-row:1!important}
 #top #government .rows>.box.row>.acts:last-child{grid-column:1/-1!important}
-#top #book .bookf>div{padding-block:14px!important}
 #top #book .bookf .shot img{object-fit:contain!important}
 #top .xp-phone.np-set.np-phone,#top .xp-phone .np-more{grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:360px!important}
 #top .xp-phone a.news-promo{width:100%!important;max-width:none!important}
@@ -588,7 +587,6 @@ main .layout.has-xp{grid-template-columns:23% minmax(0,1fr) 23%!important;gap:18
 #portfolio-head>.mast .msub i{display:none!important}
 #portfolio-head>.mast .msub span{letter-spacing:.17em!important}
 #portfolio-head>.mast .mname{font-size:9vw!important}
-#top #book .bookf{grid-template-columns:minmax(0,1fr) 38%!important}
 #top .mid .box.box:not(.bookf) .acts .btn{padding:8px!important}
 }
 }
