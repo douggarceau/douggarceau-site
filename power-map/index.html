@@ -1156,7 +1156,7 @@ body.manual .ovl-scan,body.manual .ovl-vig,body.manual .syspanel{display:none}
     <div class="btick"><div class="btrun" id="btrun"></div></div>
   </div>
   <div class="in">
-    <div class="neo-halo"></div><svg class="emblem big" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="EMr" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#05070a" stroke="#c8d0d8" stroke-width="2"/><circle cx="100" cy="100" r="88" fill="none" stroke="#c8d0d8" stroke-width=".8"/><circle cx="100" cy="100" r="60" fill="none" stroke="#c8d0d8" stroke-width="1.2"/><text font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#c8d0d8"><textPath href="#EMr" startOffset="0">AI SIGNALS · TECHNOLOGY INTELLIGENCE · PUBLIC RECORD ·</textPath></text><g stroke="#c8d0d8" fill="none" stroke-width="1"><circle cx="100" cy="100" r="40" opacity=".5"/><circle cx="100" cy="100" r="22" opacity=".5"/><path d="M100 44v112M44 100h112" opacity=".35"/></g><path d="M58 100q42-34 84 0q-42 34-84 0z" fill="none" stroke="#e8edf2" stroke-width="2.2"/><circle cx="100" cy="100" r="13" fill="#e3170a"/><circle cx="100" cy="100" r="5" fill="#05070a"/><path d="M100 100L140 72" stroke="#e3170a" stroke-width="1.5" opacity=".9"/></svg><h1 class="neo-wrap"><span class="neo">Tech &amp; AI Power Map</span><span class="neo-sh" aria-hidden="true">Tech &amp; AI Power Map</span></h1><div class="neo-bar"></div>
+    <div class="neo-halo"></div><svg class="emblem big" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="EMr-boot" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#05070a" stroke="#c8d0d8" stroke-width="2"/><circle cx="100" cy="100" r="88" fill="none" stroke="#c8d0d8" stroke-width=".8"/><circle cx="100" cy="100" r="60" fill="none" stroke="#c8d0d8" stroke-width="1.2"/><text font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#c8d0d8"><textPath href="#EMr-boot" startOffset="0">AI SIGNALS · TECHNOLOGY INTELLIGENCE · PUBLIC RECORD ·</textPath></text><g stroke="#c8d0d8" fill="none" stroke-width="1"><circle cx="100" cy="100" r="40" opacity=".5"/><circle cx="100" cy="100" r="22" opacity=".5"/><path d="M100 44v112M44 100h112" opacity=".35"/></g><path d="M58 100q42-34 84 0q-42 34-84 0z" fill="none" stroke="#e8edf2" stroke-width="2.2"/><circle cx="100" cy="100" r="13" fill="#e3170a"/><circle cx="100" cy="100" r="5" fill="#05070a"/><path d="M100 100L140 72" stroke="#e3170a" stroke-width="1.5" opacity=".9"/></svg><h1 class="neo-wrap"><span class="neo">Tech &amp; AI Power Map</span><span class="neo-sh" aria-hidden="true">Tech &amp; AI Power Map</span></h1><div class="neo-bar"></div>
     <div class="dgai" style="font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:#c9d3dc;margin:10px 0 2px">A product of Doug Garceau AI Labs</div>
     <div class="sub">AI Signals</div><div style="font:400 10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:#7d858d;margin-top:6px">© 2026 Doug Garceau. All rights reserved.</div>
     <div class="feud" id="feud" aria-hidden="true"><div class="fd-h" id="fdh">Power rankings</div><div class="fd-g" id="fdg"></div></div>
@@ -1394,7 +1394,7 @@ body.manual .ovl-scan,body.manual .ovl-vig,body.manual .syspanel{display:none}
       <div class="pnl"><div class="ph"><h2>Leverage gap</h2><span class="lbl">Promises vs revenue</span></div><div class="ratio" id="gap"></div></div>
       <div class="pnl"><div class="ph"><h2>Single points of failure</h2><span class="lbl" id="chc"></span></div><div id="choke"></div></div>
       <div class="pnl"><div class="ph"><h2>One client pays the bills</h2><span class="lbl">Concentration</span></div><div class="ratio" id="conc"></div></div>
-      <div class="pnl wide"><div class="ph"><h2>Watchlist · 90 days</h2><span class="lbl" id="wlc"></span></div><div id="watch" class="wgrid"></div></div>
+      <div class="pnl wide"><div class="ph"><h2>Watchlist · 90 days</h2><span class="lbl" id="watch-count"></span></div><div id="watch" class="wgrid"></div></div>
       <div class="pnl wide"><div class="ph"><h2>Signal feed</h2><span class="lbl">Latest across the map</span></div><div id="sigfeed"></div></div>
     </div>
   </section>
@@ -2201,7 +2201,7 @@ const WATCH=[
  ["Ongoing","Stargate site status at Oracle","More force majeure notices would hit Oracle’s $664B backlog.","red"],
  ["Jan 10, 2027","U.S.–China trade truce expires","Chip export rules and H200 licenses could be reopened.","red"]
 ];
-document.getElementById("wlc").textContent=WATCH.length;
+document.getElementById("watch-count").textContent=WATCH.length;
 document.getElementById("watch").innerHTML=WATCH.map(([d,t,w,c])=>`<div class="item ${c}"><div class="meta"><span>${esc(d)}</span></div><b style="font-weight:600">${esc(t)}</b><span class="note">${esc(w)}</span></div>`).join("");
 /* stress test */
 const ko=document.getElementById("ko");
