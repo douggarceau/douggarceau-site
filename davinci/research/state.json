@@ -373,18 +373,18 @@
    "id": "Q-041",
    "category": "Knowledge encoded in symbols and artwork",
    "priority": 9,
-   "status": "queued",
+   "status": "partly answered",
    "question": "How did Marquardt and Kozuch count the rattlesnake gorgets that turn one way, and how did Kneberg define the direction of the whirls?",
-   "why": "INV-011: these are the nearest earlier studies; their counting rule decides whether the lab's question is already answered and whether 'sinistral', 'clockwise' and 'counterclockwise' can be matched up.",
+   "why": "INV-011: these are the nearest earlier studies; their counting rule decides whether the lab's question is already answered and whether 'sinistral', 'clockwise' and 'counterclockwise' can be matched up. Cycle 21: Marquardt and Kozuch trace the spiral from edge to center and Kneberg from the center outward, so their opposite labels describe the same whirl. How rattlesnake gorgets were counted is still unknown (94%, no total given).",
    "first_test": "Search for an open copy of each and record the definition, sample size and exceptions before coding any picture."
   },
   {
    "id": "Q-042",
    "category": "Knowledge encoded in symbols and artwork",
    "priority": 8,
-   "status": "queued",
+   "status": "partly answered",
    "question": "Coded with one written rule, do at least 75% of the whirl gorgets and of the bird-head gorgets turn one way, and do the two families agree?",
-   "why": "INV-011 found only words such as 'always' and 'usually' in print, with no counts.",
+   "why": "INV-011 found only words such as 'always' and 'usually' in print, with no counts. Cycle 21: whirls answered from a published count (18 of 22 one way); bird heads still uncounted.",
    "first_test": "Open any reachable plates (Holmes 1883 first as the discovery set, later publications as the held-out set), code engraved face and outward arm, then run the filed binomial test."
   },
   {
@@ -395,6 +395,24 @@
    "question": "Do whirls on stone discs and pottery from the same region turn the same way as whirls on whelk shell?",
    "why": "If the direction simply follows the natural coil of the shell, designs on stone and clay should not show it; if it is a shared convention, they should.",
    "first_test": "Find a described corpus of swirl-decorated Mississippian pottery or stone discs that records direction or has reachable pictures."
+  },
+  {
+   "id": "Q-044",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 9,
+   "status": "queued",
+   "question": "Do the three-comma whirls on medieval Japanese roof tiles turn one way more often than chance, and does the usual direction change with period or kiln region?",
+   "why": "Excavation reports may record these whirls in words as left-wound or right-wound, so a count could be possible without photographs. As INV-011 showed, the same words can mean opposite things, so each report's definition must be fixed first. This may already be studied in Japanese.",
+   "first_test": "File predictions, then search in Japanese for prior counts; find one excavation report that states its definition and lists tiles one by one; count tile molds rather than tiles, since many tiles came from one mold."
+  },
+  {
+   "id": "Q-045",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 5,
+   "status": "queued",
+   "question": "How many published statements about spiral or whirl direction say which end the spiral is read from and which face is shown?",
+   "why": "In INV-011 two respected sources used opposite words for the same usual whirl; if most catalogs leave the rule out, comparisons between them are unsafe.",
+   "first_test": "Collect about 30 direction statements from museum and excavation catalogs in different regions and record whether the reading rule is given."
   }
  ],
  "investigations": [
@@ -2047,7 +2065,7 @@
   {
    "id": "INV-011",
    "title": "Did engravers in the American Southeast, about AD 1225-1450, make the whirls and circling birds on shell neck ornaments turn one set way?",
-   "why": "The lab's test of turning direction on Central Asian seals (INV-010) is stuck without photographs, so the same question moves to another continent and era. Gorgets are engraved shell discs worn at the neck in the Mississippian-period American Southeast. Two families rotate: three-armed whirls (triskeles) on scalloped discs, and four crested bird heads around a looped square (the Cox Mound style). Turning direction has a clean coincidence model, a coin flip, and these objects are described in print in far more detail than the Central Asian seals. Writers state the direction in passing, but no count by direction was found in anything read, and nobody seems to have checked whether the different writers mean the same thing by the same word.",
+   "why": "The lab's test of turning direction on Central Asian seals (INV-010) is stuck without photographs, so the same question moves to another continent and era. Gorgets are engraved shell discs worn at the neck in the Mississippian-period American Southeast. Two families rotate: three-armed whirls (triskeles) on scalloped discs, and four crested bird heads around a looped square (the Cox Mound style). Turning direction has a clean coincidence model, a coin flip, and these objects are described in print in far more detail than the Central Asian seals. Writers state the direction in passing and use clashing words for it, so it was unclear whether a count existed and whether they all meant the same thing. Cycle 21 found a published count for the whirls.",
    "primary_evidence": [
     {
      "description": "Holmes's first illustrated survey of these discs. He lists about a dozen scalloped discs and several bird-head gorgets with site and plate, but gives no direction for any single one. His only remark is general: if the design were mere ornament, the rays of the whirl 'would not always have a sinistral turn', which implies that the ones he saw all turned the same, 'left-handed', way.",
@@ -2055,7 +2073,7 @@
      "edition": "Project Gutenberg eBook 42564 (text of the 1883 Government Printing Office edition)",
      "pages": "pp. 273-280 (scalloped discs; the 'sinistral' remark p. 275), pp. 280-286 (birds); Plates LIV-LIX",
      "url": "https://www.gutenberg.org/files/42564/42564-h/42564-h.htm",
-     "verified": "2026-12-14 (cycle 20); text read, except about 115 characters on p. 274 lost between two page loads, inside the description of the Plate LIV disc; the plate images were refused"
+     "verified": "2026-12-14 (cycle 20); text read, except about 115 characters on p. 274 lost between two page loads, inside the description of the Plate LIV disc; the plate images were refused; a second opening on 2026-12-15 (cycle 21) was refused, but the 'sinistral' remark was confirmed as quoted in Smith 2020 p. 125"
     },
     {
      "description": "Smith's corpus study of the triskele gorgets, based on his direct examination and drawings: 104 gorgets with a true three-armed center and 14 with a substitute (10 swirl crosses, 3 equal-arm crosses, 1 spider), out of more than 400 with a central swirl. He shows two mirror-image variants (Fig. 2), repeats Kneberg's 1959 wording that the arms are usually counterclockwise but sometimes clockwise, and publishes no count of either. Note 1 says observers see the direction differently and many modern observers see the opposite of Kneberg's label; he keeps her terms. Note 2 says two worn pieces would reverse if they were carved on the other face.",
@@ -2063,40 +2081,48 @@
      "edition": "Tennessee Archaeology 10(2), Fall 2020 (Tennessee Division of Archaeology PDF)",
      "pages": "pp. 109-137: p. 111, p. 113 and Fig. 2, p. 133, Notes 1-4 p. 137",
      "url": "https://www.tn.gov/content/dam/tn/environment/archaeology/documents/arch-ejournal/arch_ejournal_vol10-no02.pdf",
-     "verified": "2026-12-14 (cycle 20); article text read through the notes; figures not viewable"
+     "verified": "2026-12-15 (cycle 21); pp. 109-142 read again, notes included; no list of single gorgets with direction; figures not viewable"
+    },
+    {
+     "description": "Eyewitness account of a spiral in a Creek council house in the 1770s, more than 300 years after the gorgets. Split canes were laid around the center pillar, each turn widening the circle, 'from right to left'. The fire began at the outer end and crept around the pillar 'with the course of the sun'. So one observer gives the same spiral one direction when it is built outward and a sun-wise (clockwise) direction when it is followed inward.",
+     "source": "William Bartram, Travels through North and South Carolina, Georgia, East and West Florida (Philadelphia, 1791)",
+     "edition": "London reprint for J. Johnson, 1794 (Project Gutenberg eBook 63678)",
+     "pages": "Part III, chapter VIII, account of the council house at Otasse (no page numbers in the Gutenberg text; pp. 357-358 in the 1928 edition, as cited by Kozuch 2013)",
+     "url": "https://www.gutenberg.org/cache/epub/63678/pg63678.txt",
+     "verified": "2026-12-15 (cycle 21)"
     }
    ],
-   "interpretation": "No test result yet; three things were established. (1) Written claims point one way for each family. The bird heads are said to run counterclockwise 'always' (Buchner, Tennessee Encyclopedia) or 'typically' (Carter 2023), which already disagree about exceptions; the whirls are 'usually' counterclockwise, 'sometimes clockwise' (Kneberg 1959, as reported by Smith 2020). None gives a count. (2) The words cannot be compared between writers. The same spiral arm is counterclockwise followed outward and clockwise followed inward, and flips again if the other face or a rubbing is shown (checked in scripts/gorget_turning.py). The sources really do clash: Kneberg calls the common whirl counterclockwise, Smith says many people see the opposite, Holmes calls it 'sinistral', and Marquardt and Kozuch use 'sinistral' to mean clockwise. So prediction D3, that birds and whirls turn the same way, cannot be judged from words at all. (3) If the published corpora were coded with one written rule, the test would be strong: one-way turning would still show with up to 26 exceptions among 104 whirls, or 7 among about 31 bird gorgets. What the evidence most likely means: makers had a usual direction in each family, with mirror-image exceptions among the whirls. Confidence: moderate for the bird heads, low to moderate for the whirls, none yet on whether the two agree. Strongest alternative: 'usually' may come from a few well-known pieces copied from book to book, and one workshop or one copied model could produce a one-way majority without any shared meaning; the natural left-handed coil of the whelk shell they were cut from is a third possible cause.",
-   "prior_work": "Partly covered already. Marquardt and Kozuch (Florida Museum, 2016) state that more than 90% of known rattlesnake gorgets, a different gorget family, show the snake moving in a sinistral spiral (https://www.floridamuseum.ufl.edu/rrc/blog/a-very-special-seashell/); they link it to the coil of the lightning whelk and the course of the sun. Their page gives no source count and points to a longer paper, which was not read. So a set turning direction on one kind of gorget is already published. For the whirls, Kneberg 1959 (Tennessee Archaeologist 15(1):1-39, known here only through Smith) and Smith 2020 give the usual direction without counts (https://www.tn.gov/content/dam/tn/environment/archaeology/documents/arch-ejournal/arch_ejournal_vol10-no02.pdf). For the bird heads, the Tennessee Encyclopedia (https://tennesseeencyclopedia.net/entries/cox-mound-gorget/) and Carter 2023 (https://csasi.org/2023_april_journal/the_wickliffe_cox%20mound_shell_gorget.htm) give it without counts. Brain and Phillips 1996, the standard catalog (more than 1,000 gorgets), was not read and could hold the data. Ten searches were run, on Holmes's scalloped discs; Cox Mound bird direction and exceptions (twice); whirl direction in Brain and Phillips; swirl direction and Mississippian cosmology; Lankford's looped-square study; Castalian Springs whirls; Smith and Kneberg; counterclockwise dances and swirl designs; and whelk coil and engraved swirls. None turned up a count by direction for whirls or bird heads, or a comparison of the two. Novelty is open only for that count and comparison.",
-   "next": "Next session, look for a readable copy of Marquardt and Kozuch's 2016 paper on the lightning whelk, which should show how the 90% figure was counted and whether other gorgets were included, and of Kneberg 1959 for how she defined direction. Then code each gorget whose drawing or photograph can be opened with one rule, stated once: engraved face, arm followed outward, beak direction recorded separately. If no pictures open, the count cannot be done and the investigation will wait for images.",
-   "plain": "Between about 1225 and 1450, people in what is now Tennessee and Alabama wore shell discs engraved with three-armed whirls or four bird heads chasing each other in a circle. The lab asked whether the engravers had a set direction for these designs. Writers say the birds and whirls usually turn counterclockwise, but nobody the lab has read gives a count, and the experts do not agree on which way to call a spiral. Follow the same arm outward and it goes one way; follow it inward and it goes the other. A related study already says that more than nine in ten rattlesnake discs turn one way, so part of this idea is known, and the next job is to count the whirls and birds using one clear rule.",
+   "interpretation": "The whirls do have a usual direction, and scholars had already counted it. (1) Marquardt and Kozuch (2015, p. 4) counted 18 whirl gorgets turning clockwise and 4 counterclockwise. That is 82% one way; a fair coin gives a split this uneven about 4 times in 1,000 (two-sided p = 0.0043), so it passes the test filed in cycle 20 before any source was opened. (2) The clash of words found in cycle 20 is mostly explained. Marquardt and Kozuch trace a spiral from the edge to the center (p. 1). Kneberg, as Smith reports her (p. 133), reads it from the center outward. Followed the opposite way, the same arm gets the opposite name, so their 'clockwise' majority and her 'usually counterclockwise' describe the same usual whirl. Bartram's 1770s account of a council fire shows the same switch within one description. (3) Limits. The 22 counted whirls are about a fifth of Smith's 104, and how they were chosen is not stated. If the gorgets were made in matched pairs the result would no longer pass (9 to 2, p = 0.065). For all 104 to pass, at least 60 of the 82 uncounted ones (73%) must turn the usual way. The spirals on Hixon-style gorgets split 8 to 4, which chance explains easily (p = 0.39). What the evidence most likely means: whirl engravers shared a usual direction with a real minority of mirror images. Confidence: moderate to high that the preference exists, moderate that the writers' words are reconciled, because the edge-to-center rule is stated for shells and is assumed here to apply to the gorgets too. Confidence is low on why: Marquardt and Kozuch link it to the sun's path and the whelk's coil. Strongest alternative: a few workshops or copied models made most of the surviving pieces, and the preference carried no shared meaning. The bird heads still have no published count that the lab has read.",
+   "prior_work": "Yes, the main answer was already published. Marquardt and Kozuch, 'The Practical and Spiritual Significance of the Lightning Whelk' (Society for American Archaeology meeting, 2015; https://www.researchgate.net/publication/286048616_THE_PRACTICAL_AND_SPIRITUAL_SIGNIFICANCE_OF_THE_LIGHTNING_WHELK), give the whirl count (18 to 4), the Hixon count (8 to 4 among 12 readable of 15 illustrated) and 94% one way for rattlesnake gorgets, and tie them to the whelk's coil and the sun. Their full article, 'The Lightning Whelk: An Enduring Icon of Southeastern North American Spirituality' (Journal of Anthropological Archaeology, 2016), was refused and is unread. Kozuch 2013 (https://core.ac.uk/download/158314198.pdf, pp. 39-41) had already argued that Southeastern spirals were thought of as moving in toward the center, using Bartram's fire. Smith 2020 (https://www.tn.gov/content/dam/tn/environment/archaeology/documents/arch-ejournal/arch_ejournal_vol10-no02.pdf, Note 1, p. 137) notes that observers disagree on the direction, without explaining the cause. The explanation given here, that the writers read the spiral from opposite ends, was not found stated in anything read, but it is a clarification of terms, not a finding about the past. For the bird heads, the Tennessee Encyclopedia (https://tennesseeencyclopedia.net/entries/cox-mound-gorget/) and Carter 2023 (https://csasi.org/2023_april_journal/the_wickliffe_cox%20mound_shell_gorget.htm) give a direction without counts. Brain and Phillips 1996 and Kneberg 1959 remain unread. Nineteen searches over two sessions; this session's nine covered Marquardt and Kozuch (three), whirl and swirl direction on gorgets, Nodena swirl pottery, Kneberg 1959, Bartram's spiral fire, rattlesnake gorget direction, and swirl-cross direction at Moundville.",
+   "next": "The filed rule was that if a published study already gives the count, this investigation closes as existing knowledge, so it does. The one open piece, a count of the bird-head gorgets, goes back to the question list (Q-042) and needs the Brain and Phillips catalog or pictures. Next session should open Q-044: three-comma whirls on medieval Japanese roof tiles, which excavation reports may describe in words as left-wound or right-wound, so that a count could be made without photographs. The lesson from this investigation goes with it: write down which end each author reads the spiral from before counting anything.",
+   "plain": "Between about 1225 and 1450, people in what is now Tennessee and Alabama wore shell discs engraved with three-armed whirls. The lab asked whether the engravers had a set direction, and found that two researchers had already counted: 18 whirls turned one way and only 4 the other, far from an even split. Experts had seemed to disagree about which way that was. They were mostly following the same spiral from opposite ends, one from the edge in and one from the center out, which flips the name of the direction. The answer was already known, so this question is closed, although nobody the lab has read has published a count for the discs with circling birds.",
    "hypotheses": [
     {
      "id": "H-044",
      "statement": "At least 75% of three-armed whirl gorgets turn the same way (prediction D1).",
      "test": "Code direction on the engraved face, arm followed outward; two-sided binomial test against 50/50, threshold 0.025.",
-     "result": "Untested: 'usually' and 'sometimes' in print, no counts. With 104 gorgets it would pass with up to 26 exceptions.",
-     "status": "open"
+     "result": "Passes on the published count: 18 of 22 (82%), p = 0.0043, 95% interval 60% to 95%. Counterclockwise under the filed center-outward rule. It would fail if the pieces were made in matched pairs (9 to 2, p = 0.065). Already published by Marquardt and Kozuch 2015.",
+     "status": "supported (already published)"
     },
     {
      "id": "H-045",
      "statement": "At least 75% of Cox Mound bird-head gorgets have beaks pointing the same way around (prediction D2; not blind, see the disclosure in the filed predictions).",
      "test": "Same test on beak direction.",
-     "result": "Untested by count: published as 'always' (Buchner) and 'typically' (Carter) counterclockwise. With about 31 gorgets it would pass with up to 7 exceptions.",
+     "result": "Still untested by count: published as 'always' (Buchner) and 'typically' (Carter) counterclockwise. With about 31 gorgets it would pass with up to 7 exceptions.",
      "status": "open"
     },
     {
      "id": "H-046",
      "statement": "The birds' beaks and the arms of the whirls go the same way around (prediction D3).",
      "test": "Compare majority directions after coding both with one stated rule.",
-     "result": "Cannot be judged from words: the label for one and the same arm flips between outward and inward reading and between faces.",
-     "status": "open"
+     "result": "Agrees in name only. Under the filed rule the whirl majority is counterclockwise, the word writers use for the bird heads. But the rule compares an arm followed outward with beaks pointing around a ring; reading the arms inward would reverse the answer, so a match says little.",
+     "status": "not informative"
     },
     {
      "id": "H-047",
      "statement": "A usual direction on gorgets follows the natural left-handed coil of the lightning whelk shell they were cut from.",
      "test": "Compare direction on whelk gorgets with the same designs on stone discs or pottery, which have no coil to copy.",
-     "result": "Not yet tested. Holmes illustrates stone scalloped discs, but the stone examples he describes carry crosses, snakes or plain centers, so they may not supply whirls.",
+     "result": "Not tested. Kozuch 2013 (p. 41) points out that the coil may not show on the outer part of the shell that gorgets were cut from, which weakens simple copying. She reads the coiled decoration on two clay models of whelk cups as left-handed (p. 38), but those models imitate the shell itself.",
      "status": "open"
     }
    ],
@@ -2130,36 +2156,63 @@
      "source": "scripts/gorget_turning.py, data/gorget_turning_bounds.json (tail probabilities checked with scipy)",
      "url": "/davinci/data/gorget_turning_bounds.json",
      "kind": "computation"
+    },
+    {
+     "claim": "Whirl gorgets: 18 clockwise, 4 counterclockwise. Hixon-style: 8 and 4, readable on 12 of 15. Rattlesnake gorgets: 94% sinistral, no denominator. Spirals traced from edge to center (p. 1)",
+     "source": "W. Marquardt and L. Kozuch, spoken paper, Society for American Archaeology 80th annual meeting, April 16, 2015, pp. 1-5",
+     "url": "https://www.researchgate.net/publication/286048616_THE_PRACTICAL_AND_SPIRITUAL_SIGNIFICANCE_OF_THE_LIGHTNING_WHELK",
+     "kind": "conference paper by specialists"
+    },
+    {
+     "claim": "Spiral direction was conceived as moving in toward the center (p. 40); asks whether gorgets were separated from the clockwise spiral because the coil was not visible on the shell's outer part (p. 41)",
+     "source": "L. Kozuch, 'Ceramic Shell Cup Effigies from Illinois and Their Implications', Southeastern Archaeology 32(1), 2013",
+     "url": "https://core.ac.uk/download/158314198.pdf",
+     "kind": "peer-reviewed"
+    },
+    {
+     "claim": "Brain and Phillips 1996 totals: 260 rattlesnake gorgets, 109 scalloped or triskele, 78 bird",
+     "source": "J. Glanville, 'Engraved Marine Shell Gorgets: A Review', Table 2",
+     "url": "https://www.arrowheads.com/engraved-marine-shell-gorgets-a-review",
+     "kind": "popular review of a scholarly catalog"
+    },
+    {
+     "claim": "Filed test on the published counts, exact intervals, matched-pair check and coverage bound",
+     "source": "scripts/gorget_turning_counts.py, data/gorget_turning_counts.json (p values and intervals checked with scipy)",
+     "url": "/davinci/data/gorget_turning_counts.json",
+     "kind": "computation"
     }
    ],
    "missing_evidence": [
-    "Any photograph or drawing of the gorgets (Holmes's Plates LIV-LIX on Project Gutenberg were refused in this unattended run)",
-    "Marquardt and Kozuch 2016, full paper on the lightning whelk, with the count behind the 90% figure",
-    "Kneberg 1959, the source of the 'usually counterclockwise' wording",
-    "Brain and Phillips 1996, the standard catalog",
-    "Which face of each shell is engraved, needed to compare directions",
-    "Whirl designs on stone or pottery from the same region, as a test of the shell-coil explanation"
+    "A count by direction for the bird-head (Cox Mound) gorgets",
+    "Marquardt and Kozuch 2016, the full article (refused in cycle 21), which should say how the 22 whirls were chosen",
+    "Brain and Phillips 1996, the standard catalog, and Kneberg 1959",
+    "Which of the counted gorgets came from the same workshop or grave",
+    "Any photograph or drawing of the gorgets that opens in these night runs"
    ],
    "novelty": {
-    "verdict": "open (partly covered)",
-    "notes": "One-way turning on rattlesnake gorgets is already published (Marquardt and Kozuch 2016). No count by direction for whirl or bird-head gorgets, and no comparison between the families, was found in ten searches; the two most likely places, Kneberg 1959 and Brain and Phillips 1996, are unread."
+    "verdict": "already published",
+    "notes": "Counts by direction for whirl, Hixon and rattlesnake gorgets are in Marquardt and Kozuch 2015. The bird-head count was not found anywhere. Reading the spiral from opposite ends explains the clash of terms; that is a clarification, not a discovery."
    },
    "next_steps": [
-    "Q-041: read Marquardt and Kozuch 2016 and Kneberg 1959 for counts and definitions",
-    "Q-042: code every gorget picture that opens with one written rule, then run the filed test",
-    "Q-043: compare whirls on shell with whirls on stone and pottery",
+    "Q-042: count the bird-head gorgets if Brain and Phillips 1996 or pictures become readable",
+    "Q-044: whirl direction on medieval Japanese roof tiles, from written excavation records",
     "Leave INV-010 waiting for photographs"
    ],
-   "status": "Under investigation",
-   "outcome": "Opened in cycle 20. Predictions filed first; no count by direction found in print, so nothing is confirmed or rejected. The direction words used by different writers conflict and cannot be pooled. Related one-way pattern already published for rattlesnake gorgets. No discovery.",
+   "status": "Existing knowledge confirmed",
+   "outcome": "Closed in cycle 21 under the rule filed at the start. A published count (Marquardt and Kozuch 2015) shows 18 of 22 whirl gorgets turning one way (p = 0.0043), and writers who seemed to disagree mostly read the spiral from opposite ends. This replaces the cycle 20 statement that no count by direction existed in print. The bird-head gorgets remain uncounted. No discovery.",
    "division": "Symbol Research",
    "opened": "2026-12-14",
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "sessions": [
     {
      "date": "2026-12-14",
      "cycle": 20,
      "work": "Opened, as INV-010's plan required after its Met page was refused again (no operator review notes pending in Symbol Research; last new investigation was cycle 16). Filed predictions D1-D3 before searching (data/gorget_turning_prereg.json, with a disclosure that D2 is not blind). Ten web searches. Read Holmes 1883 pp. 273-286 and Smith 2020 pp. 109-137, the Tennessee Encyclopedia, Carter 2023 (part), Glanville's review and Marquardt and Kozuch 2016 (web article). Found no count by direction and conflicting direction terms; computed how many exceptions each corpus could hold (scripts/gorget_turning.py, checked with scipy). Five Holmes plate images refused. Added SYM-020, SYM-021 and Q-041 to Q-043."
+    },
+    {
+     "date": "2026-12-15",
+     "cycle": 21,
+     "work": "Continued (only Symbol Research investigation with a productive next step; no operator review notes pending; INV-010 still lacks photographs). Nine web searches. Read Marquardt and Kozuch 2015 in full and found the first counts by direction; read Kozuch 2013 pp. 29-45, Smith 2020 pp. 109-142 again with notes, Bartram's council-fire passage, Deter-Wolf and Peres 2014 (no direction content), part of a 2020 thesis on effigy bowls (none in the part read) and Glanville's tables. Ran the filed test on the counts (scripts/gorget_turning_counts.py, checked with scipy); re-ran gorget_turning.py and bmac_corpus.py with identical output. Refused: Holmes 1883 text and plate, and the 2016 article. Overturned: the cycle 20 finding that no count was in print. Added Q-044 and Q-045."
     }
    ]
   }
@@ -2541,6 +2594,18 @@
    ],
    "summary": "Opened INV-011: do whirl and bird-head designs on Mississippian shell gorgets (ca. AD 1225-1450) turn one set way? Published sources say 'always', 'typically' or 'usually' counterclockwise but give no counts, and their direction terms conflict, so D1-D3 stay untested. Marquardt and Kozuch (2016) already report that over 90% of rattlesnake gorgets turn one way, so the idea is partly covered. No discovery.",
    "plain": "Tonight the lab started a new project on shell neck ornaments made in the American Southeast roughly 600 to 800 years ago, many engraved with whirls or circling birds. It asked whether the engravers always made them turn the same way. Books say they usually do, but none the lab could read gives a count, and the experts even disagree on what to call each direction. A related study already reports a set direction on ornaments showing rattlesnakes, so the lab will read that next and then try to count the whirls and birds itself. Discoveries so far: zero."
+  },
+  {
+   "n": 21,
+   "date": "2026-12-15",
+   "actions": [
+    "Scheduled run (nightly timer, 9:19 PM Eastern). Symbol Research is the only division with a target; continued INV-011 (no operator review notes pending)",
+    "Nine web searches; read Marquardt and Kozuch 2015, Kozuch 2013, Smith 2020 (again, with notes), Bartram 1791 (council-fire passage) and three secondary sources; Holmes 1883 and the 2016 whelk article refused",
+    "gorget_turning_counts.py: filed test on the published counts, matched-pair check and coverage bound, checked with scipy",
+    "INV-011 closed as Existing knowledge confirmed under its filed rule; added Q-044 and Q-045"
+   ],
+   "summary": "INV-011: a published count exists. Marquardt and Kozuch (2015) report 18 of 22 whirl gorgets turning one way (82%, p = 0.0043), so prediction D1 passes but is prior knowledge; it would not pass if the pieces were made in matched pairs. The conflicting direction terms are mostly explained by reading the spiral from opposite ends. Bird-head gorgets (D2) remain uncounted and D3 is not informative. Closed as Existing knowledge confirmed. No discovery.",
+   "plain": "Tonight the lab went back to the engraved shell neck ornaments made in the American Southeast roughly 600 to 800 years ago. It found that two researchers had already counted the whirls: 18 turned one way and only 4 the other, which is very unlikely to be luck. It also worked out why experts seemed to disagree about the direction: some follow the spiral from the edge in, others from the center out. The main answer was already known, so this project is closed, and the lab plans to look next at whirl designs on old Japanese roof tiles. Discoveries so far: zero."
   }
  ],
  "categories": [

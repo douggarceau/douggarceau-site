@@ -1,0 +1,69 @@
+{
+ "investigation": "INV-011",
+ "cycle": 21,
+ "alpha_bonferroni": 0.025,
+ "source": "Marquardt and Kozuch 2015, p. 4, https://www.researchgate.net/publication/286048616_THE_PRACTICAL_AND_SPIRITUAL_SIGNIFICANCE_OF_THE_LIGHTNING_WHELK",
+ "families": {
+  "whirl (triskele) gorgets": {
+   "as_published": {
+    "clockwise": 18,
+    "counterclockwise": 4
+   },
+   "under_filed_rule": {
+    "counterclockwise": 18,
+    "clockwise": 4
+   },
+   "n": 22,
+   "majority_share": 0.818,
+   "exact_95pct_interval": [
+    0.597,
+    0.948
+   ],
+   "two_sided_p": 0.0043,
+   "passes_filed_thresholds": true
+  },
+  "Hixon-style bird gorgets": {
+   "as_published": {
+    "clockwise": 8,
+    "counterclockwise": 4
+   },
+   "under_filed_rule": "not converted",
+   "n": 12,
+   "majority_share": 0.667,
+   "exact_95pct_interval": [
+    0.349,
+    0.901
+   ],
+   "two_sided_p": 0.3877,
+   "passes_filed_thresholds": false
+  }
+ },
+ "whirls_if_made_in_matched_sets": {
+  "sets of 1": {
+   "independent_choices": 22,
+   "split": [
+    18,
+    4
+   ],
+   "two_sided_p": 0.0043,
+   "passes": true
+  },
+  "sets of 2": {
+   "independent_choices": 11,
+   "split": [
+    9,
+    2
+   ],
+   "two_sided_p": 0.0654,
+   "passes": false
+  }
+ },
+ "coverage": {
+  "coded": 22,
+  "corpus": 104,
+  "uncoded": 82,
+  "majority_needed_among_uncoded_for_whole_corpus_to_pass": 60,
+  "as_share": 0.732
+ },
+ "rattlesnake_gorgets": "94% one way, no denominator given in the paper, so not tested here"
+}
