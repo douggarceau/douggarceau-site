@@ -90,7 +90,8 @@ const FILES={
  dir:{live:'data/directory.json',local:'data/directory.json'},
  heads:{live:'data/headlines.json',local:'data/headlines.json'},
  inv:{local:'data/database-inventory.json'},
- barsg:{local:'data/bars-nightclubs.json'}
+ barsg:{local:'data/bars-nightclubs.json'},
+ vg:{local:'data/venues-gmaps.json'}
 };
 
 /* ---------- helpers ---------- */
@@ -178,7 +179,20 @@ function buildVenues(){
     t:norm([v.n,v.c,v.h,v.a,'bar nightclub'].join(' ')),
     b:()=>row('Type',esc(v.c))+row('Address',esc(v.a)+(v.h?', '+esc(v.h):''))+row('Rating',v.r?esc(v.r)+' ('+esc(v.rc)+' reviews)':'')+(v.tc?row('Status','Temporarily closed'):'')+row('Links','<span class="links">'+[A(v.w,'website'),A(v.u,'Google Maps')].filter(Boolean).join('')+'</span>')}));
   const byG={};G.forEach(i=>(byG[i.town]=byG[i.town]||[]).push(i));
-  return {items:roomItems.concat(rosterItems,G),groups:[
+  /* owners and bookers, matched by venue name */
+  const PEO=(D.people&&D.people.people)||[];
+  const staff=name=>{const k=key(name);return PEO.filter(p=>{const v=key(p.venue);return v===k||v.includes(k)||k.includes(v.split(' and ')[0])&&k.length>4});};
+  const V=((D.vg&&D.vg.places)||[]).map(v=>({name:v.n,town:v.h||'Neighborhood not listed',s:`<b>${esc(v.n)}</b>`,sub:esc(v.c||''),
+    t:norm([v.n,v.c,v.h,v.a,v.e,'venue',staff(v.n).map(p=>p.name).join(' ')].join(' ')),
+    b:()=>{const st=staff(v.n);
+      return row('Type',esc(v.c))+row('Address',esc(v.a)+(v.h?', '+esc(v.h):'')+(v.z?' '+esc(v.z):''))+row('Phone',esc(v.p))+
+      row('Email',v.e?`<a href="mailto:${esc(v.e)}">${esc(v.e)}</a>`:'<span class="k">Email search running</span>')+
+      row('Owner and bookers',st.length?st.map(p=>`<b>${esc(p.name)}</b> <span class="k">${esc(p.role)} · ${esc(p.source)}</span>`).join('<br>'):'<span class="k">Not on file yet</span>')+
+      row('Rating',v.r?esc(v.r)+' ('+esc(v.rc)+' reviews)':'')+(v.tc?row('Status','Temporarily closed'):'')+
+      row('Links','<span class="links">'+[A(v.w,'website'),A(v.u,'Google Maps')].filter(Boolean).join('')+'</span>');}}));
+  const byV={};V.forEach(i=>(byV[i.town]=byV[i.town]||[]).push(i));
+  return {items:V.concat(roomItems,rosterItems,G),groups:[
+    {title:'Concert venues, theaters and auditoriums (Google Maps list, Dec 17), by neighborhood',groups:Object.keys(byV).sort().map(t=>({title:t,items:sortN(byV[t])}))},
     {title:'Bars and nightclubs (Google Maps list, Dec 17), by neighborhood',groups:Object.keys(byG).sort().map(t=>({title:t,items:sortN(byG[t])}))},
     {title:'Rooms bands played, by neighborhood',groups:Object.keys(byTown).sort().map(t=>({title:t,items:sortN(byTown[t])}))},
     {title:'Event venue roster, by neighborhood or town',groups:Object.keys(byLoc).sort().map(t=>({title:t,items:sortN(byLoc[t])}))}]};
@@ -270,7 +284,7 @@ function buildInventory(){
 const SECTIONS=[
  {id:'inv',title:"What's in this database",build:buildInventory,open:true},
  {id:'bands',title:'Bands',build:buildBands},
- {id:'venues',title:'Venues and rooms',build:buildVenues},
+ {id:'venues',title:'Venues',build:buildVenues},
  {id:'shows',title:'Upcoming shows and story queue',build:buildShows},
  {id:'people',title:'People: owners, bookers, photographers, creative leads',build:buildPeople},
  {id:'lists',title:'Band network, KEXP and venue survey',build:buildLists},
