@@ -128,8 +128,8 @@ function buildBands(){
     const mates={};
     shows.forEach(s=>(bills[s.date+'|'+s.room]||[]).forEach(o=>{if(o!==b.band)(mates[o]=mates[o]||[]).push(s);}));
     const links=bandLinks(b.band);
-    const where=b.local===true?'Seattle band':b.local===false?'Touring band, not from Seattle':'Hometown not confirmed';
-    return {name:b.band,local:b.local,
+    const where=b.local===true?'Seattle band':b.local===false?'Touring band, not from Seattle':b.nights>=2?'Plays Seattle regularly ('+b.nights+' nights on record); hometown not confirmed':'Hometown not confirmed';
+    return {name:b.band,local:b.local,nights:b.nights,
       s:`<b>${esc(b.band)}</b>`,
       sub:last.date?`Last show ${fd(last.date)} · ${last.room}`:'',
       t:norm([b.band,b.tag,where,shows.map(s=>s.room+' '+s.town+' '+fd(s.date)).join(' '),Object.keys(mates).join(' '),links.map(l=>l.label).join(' ')].join(' ')),
@@ -148,11 +148,13 @@ function buildBands(){
           dd('Last show',lastH,true)+dd('Where they played',whereH)+dd('Who they played with',withH)+dd('Listen and contact',linkH,true);
       }};
   }).sort((x,y)=>key(x.name).localeCompare(key(y.name)));
-  const conf=items.filter(i=>i.local===true),tour=items.filter(i=>i.local===false),unk=items.filter(i=>i.local!==true&&i.local!==false);
+  /* Owner, Dec 17, 2026: a band from the area (Everett, Tacoma and so on) that plays Seattle regularly counts as a Seattle band. */
+  const reg=i=>i.local===true||(i.local!==false&&i.nights>=2);
+  const conf=items.filter(reg),tour=items.filter(i=>i.local===false),unk=items.filter(i=>!reg(i)&&i.local!==false);
   const letters={};unk.forEach(i=>{let L=key(i.name).charAt(0).toUpperCase();if(!/[A-Z]/.test(L))L='0 to 9';(letters[L]=letters[L]||[]).push(i);});
   return {items,groups:[
-    {title:'Seattle bands (hometown confirmed)',items:conf},
-    {title:'Hometown not confirmed, A to Z',groups:Object.keys(letters).sort().map(L=>({title:L,items:letters[L]}))},
+    {title:'Seattle bands (local, or playing Seattle regularly)',items:conf},
+    {title:'Played Seattle once, hometown not confirmed, A to Z',groups:Object.keys(letters).sort().map(L=>({title:L,items:letters[L]}))},
     {title:'Touring bands (not from Seattle)',items:tour}]};
 }
 function buildVenues(){
