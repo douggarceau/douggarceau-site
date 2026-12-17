@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MM</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#27242d;background:#fff;--accent:#552783;--border:#ddd7e5}*{box-sizing:border-box}body{margin:0}header{background:#f7f4fa;border-bottom:1px solid var(--border)}.top,.page{max-width:1260px;margin:auto;padding:16px 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{color:var(--accent);font-weight:800;font-size:1.45rem;letter-spacing:.02em}.badge{color:#583672;background:#ebe0f4;border-radius:5px;padding:5px 10px;font-size:.78rem;font-weight:700}.layout{display:grid;grid-template-columns:minmax(260px, .8fr) minmax(350px,1.35fr);gap:28px;margin-top:23px}.input{background:#f7f5f9;border:1px solid var(--border);border-radius:12px;padding:20px;align-self:start}.case{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0 18px}h1,h2,h3,p{margin:0 0 10px}h1{color:#392252;font-size:clamp(1.6rem,3vw,2.25rem)}h2{font-size:1.1rem}.muted,footer{color:#5f5868}ul{padding-left:20px;margin:8px 0}button{font:inherit;cursor:pointer;border:1px solid var(--border);border-radius:7px;padding:8px 13px;background:#fff;color:var(--accent);font-weight:650}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #976ee0;outline-offset:3px}.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}.card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 2px 5px #3d1d5820}.card h3{color:var(--accent);font-size:1.02rem}.pill{display:inline-block;font-size:.77rem;color:#393044;background:#eeeaf2;border-radius:999px;padding:3px 9px;margin:0 4px 9px 0}.status{padding:8px 10px;background:#fff5df;border-radius:6px;color:#654717;font-size:.9rem;margin:7px 0}.status.neutral{background:#eeeaf5;color:#4a355d}details{margin-top:10px}summary{cursor:pointer;color:var(--accent);font-weight:650}details p{margin:7px 0 0}.state{min-height:1.6rem;font-size:.85rem;margin-top:10px;color:#5f5868}footer{border-top:1px solid var(--border);padding-top:14px;margin-top:25px;font-size:.85rem}footer a{color:var(--accent)}@media(max-width:700px){.layout{grid-template-columns:1fr;gap:20px}.page,.top{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">MM</div><div class="badge">Independent interface study</div></div></header>
+<main class="page">
+<h1>Trial Search</h1><p class="muted">A visual walkthrough of a clinical trial search screen. Fictional examples only.</p>
+<div class="layout">
+<aside class="input" aria-labelledby="case-title">
+<h2 id="case-title">Case summary</h2>
+<div class="case"><p><strong>Fictional case 01</strong></p><ul><li>Example diagnosis: pediatric low-grade glioma</li><li>Prior procedure recorded in demo</li><li>Recent imaging details not supplied</li><li>Key eligibility information still missing</li></ul></div>
+<button type="button" class="primary" id="load">Show sample matches</button>
+<div id="notice" class="state" role="status"></div>
+<p class="muted">No data entry, connection to a hospital, or live search. This page does not assess eligibility or suggest care.</p>
+</aside>
+<section aria-labelledby="trial-title" id="b">
+<div class="bar"><h2 id="trial-title">Suggested trials</h2><span class="badge">2 fictional candidates</span></div>
+<article class="card"><h3>Example A · Imaging follow-up study</h3><span class="pill">Observational</span><span class="pill">Illustrative study</span><p>A fictional research study used to show how a candidate appears in the results list.</p><div class="status">Review needed · Relevant imaging details are unknown.</div><details><summary>Why shown?</summary><p>The example disease category overlaps. That is not enough to establish eligibility. In a real workflow, a reviewer would check the current protocol and call the study team if needed.</p></details></article>
+<article class="card"><h3>Example B · Outcomes registry</h3><span class="pill">Registry</span><span class="pill">Illustrative study</span><p>A fictional registry used to illustrate how sites and study details might be presented.</p><div class="status neutral">Unverified · Site availability and enrollment are unknown.</div><details><summary>Why shown?</summary><p>The broad research topic overlaps with the fictional case. This page has no trial registry connection.</p></details></article>
+</section>
+</div>
+<footer>Layout study based on a <a href="https://matchminer.org/matchminer-ai.html" target="_blank" rel="noopener noreferrer">public product screenshot</a>. Not affiliated with the original product or its maker. This is a mockup, not AI or clinical software.</footer>
+</main>
+<script>
+document.getElementById('load').addEventListener('click',function(){document.getElementById('notice').textContent='Two fictional candidates shown. No live search was run.';var d=document.querySelector('#b details');d.open=true;if(matchMedia('(max-width:700px)').matches)document.getElementById('b').scrollIntoView({block:'start'});});
+</script>
+</body>
+</html>
