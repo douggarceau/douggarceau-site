@@ -49,6 +49,8 @@ details>summary:hover{background:rgba(255,255,255,.04)}
 .more{background:none;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:6px 12px;margin:8px 0 4px 18px;cursor:pointer;font:500 13px "Libre Franklin",sans-serif}
 .status{padding:20px 4px;color:var(--muted);font:italic 15px "PT Serif",serif}
 mark{background:rgba(243,233,210,.25);color:var(--hi);border-radius:2px}
+.smp{margin:4px 0 10px}.smp img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}.smp iframe{display:block;width:100%;max-width:540px;aspect-ratio:4/5;border:1px solid var(--line);border-radius:4px;background:var(--navy2)}
+.smp-l{margin:2px 0 8px;font-weight:600}
 table.cats{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0 10px}
 table.cats td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 table.cats td.n{white-space:nowrap;color:var(--muted)}
@@ -193,12 +195,18 @@ function buildShows(){
     {title:'Story queue (dated hooks)',items:Q},
     ...Object.keys(byMonth).sort().map(m=>({title:MON[+m.slice(5)-1]+' '+m.slice(0,4),groups:byMonth[m].map(d=>({title:fd(d),items:byDate[d]}))}))]};
 }
+/* One publicly promoted work sample per photographer (owner, Dec 17, 2026): an official embed of their own public post, or an image they licensed for sharing, credited; otherwise a link to their portfolio. */
+function sampleH(x,who){if(!x||!x.url)return '';
+  const cr=`<div class="k">${esc(x.credit||who)}${x.license?' · '+esc(x.license):''}${x.page?' · '+A(x.page,'their site'):''}</div>`;
+  if(x.type==='image')return `<figure class="smp"><img src="${esc(x.url)}" alt="Work sample by ${esc(x.credit||who)}" loading="lazy">${cr}</figure>`;
+  if(x.type==='embed')return `<figure class="smp"><iframe src="${esc(x.url)}" title="Work sample by ${esc(x.credit||who)}" loading="lazy" allowfullscreen></iframe>${cr}</figure>`;
+  return `<p class="smp-l">${A(x.url,'See their work →')}</p>`;}
 function buildPeople(){
   const CATS=D.cats||{};
   const P=((D.people&&D.people.people)||[]).map(p=>({name:p.name,s:`<b>${esc(p.name)}</b>`,sub:esc(p.role.split(';')[0])+' · '+esc(p.venue),t:norm([p.name,p.role,p.venue,p.area].join(' ')),
     b:()=>row('Role',esc(p.role))+row('Venue',esc(p.venue)+', '+esc(p.area))+row('Source',esc(p.source))+row('Booking page',A(p.page))}));
   const PH=((D.photogs&&D.photogs.records)||[]).map(r=>({name:r.public_professional_name,s:`<b>${esc(r.public_professional_name)}</b>`,sub:esc(r.actual_city_state||''),t:norm([r.public_professional_name,(r.specialties||[]).join(' '),r.actual_city_state,'photographer'].join(' ')),
-    b:()=>row('Work',esc((r.specialties||[]).join(', ')))+row('Base',esc(r.actual_city_state))+row('Status',esc(r.status))+row('Links','<span class="links">'+(r.official_urls||[]).map(u=>A(u)).join('')+'</span>')}));
+    b:()=>sampleH(r.sample,r.public_professional_name)+row('Work',esc((r.specialties||[]).join(', ')))+row('Base',esc(r.actual_city_state))+row('Status',esc(r.status))+row('Links','<span class="links">'+(r.official_urls||[]).map(u=>A(u)).join('')+'</span>')}));
   const leads=(D.leads&&D.leads.leads)||[];
   const L=leads.map(r=>({name:r.name,rej:r.status==='rejected',cats:r.category_ids||[],s:`<b>${esc(r.name)}</b>`,sub:esc((r.status||'').replace(/_/g,' ')),
     t:norm([r.name,r.reason,r.hook,r.instagram,r.site,r.url,(r.category_ids||[]).map(c=>CATS[c]).join(' '),r.status].join(' ')),
