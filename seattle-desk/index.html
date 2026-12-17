@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seattle Desk</title>
+<meta name="description" content="Working desk for The Guitar Doug Report: bands, leads, story queue, calendar, rosters and directory in one searchable place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=PT+Serif:ital@0;1&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1428;--navy2:#12284A;--navy3:#1B3460;--cream:#F3E9D2;--ink:#F3E9D2;--muted:#B9B0A0;--line:#2A4470;--hi:#FFFFFF;--pill:#24406B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--ink);font:15px/1.45 "Libre Franklin",system-ui,sans-serif}
+a{color:var(--hi);text-decoration:none;border-bottom:1px solid var(--line)}a:hover{border-color:var(--hi)}
+header{padding:18px 16px 10px;border-bottom:1px solid var(--line)}
+header h1{font:700 30px/1.1 "Playfair Display",serif;margin:0;letter-spacing:.2px}
+header h1 small{display:block;font:italic 15px "PT Serif",serif;color:var(--muted);margin-top:4px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+input[type=search],select{background:var(--navy2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font:inherit;min-width:0}
+input[type=search]{flex:1 1 260px}
+select{flex:0 1 auto}
+.src{font-size:12px;color:var(--muted);margin-left:auto}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;background:var(--navy2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 13px "Libre Franklin",sans-serif;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+nav.tabs button b{font-weight:600;opacity:.75;margin-left:6px}
+main{padding:12px 16px 60px}
+.note{font:italic 14px "PT Serif",serif;color:var(--muted);margin:4px 0 12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{position:sticky;top:0;background:var(--navy3);font:600 12px "Libre Franklin",sans-serif;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;white-space:nowrap;user-select:none}
+th.on::after{content:" ▾";color:var(--hi)}th.on.asc::after{content:" ▴"}
+tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+tbody tr:hover{background:rgba(255,255,255,.06)}
+td.n{white-space:nowrap}
+.pill{display:inline-block;background:var(--pill);border-radius:999px;padding:2px 9px;font-size:12px;margin:1px 3px 1px 0;white-space:nowrap}
+.pill.ok{background:var(--cream);color:var(--navy)}
+.pill.dim{opacity:.55}
+.k{color:var(--muted);font-size:12px}
+.glow{text-shadow:0 0 8px rgba(255,255,255,.55)}
+.count{font-size:13px;color:var(--muted);margin:0 0 8px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-style:italic;font-family:"PT Serif",serif}
+details.row{margin:0}details.row summary{cursor:pointer;color:var(--muted);font-size:12px}
+@media (max-width:640px){header h1{font-size:24px}th,td{padding:7px 8px;font-size:13px}table{min-width:640px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seattle Desk <small>Everything scraped and verified for The Guitar Doug Report, in one place. Click a column to sort; type to search inside the open tab.</small></h1>
+  <div class="top">
+    <input type="search" id="q" placeholder="Search this tab" autocomplete="off">
+    <span class="src" id="src">loading</span>
+  </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<main>
+  <p class="note" id="note"></p>
+  <div class="filters" id="filters"></div>
+  <p class="count" id="count"></p>
+  <div class="wrap"><table id="t"><thead></thead><tbody></tbody></table></div>
+</main>
+<script>
+const LIVE='https://theguitardougreport.com/';
+const CATS_URL='data/categories.json';
+const link=(u,txt)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(txt||u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').slice(0,48))}</a>`:'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pills=(arr,cls)=>(arr||[]).map(x=>`<span class="pill ${cls||''}">${esc(x)}</span>`).join('');
+let CATS={};
+
+const TABS=[
+ {id:'bands',label:'Bands',live:'research/band-activity.json',local:'data/band-activity.json',rows:d=>d.bands,
+  note:d=>`Bands by show nights in the site's rooms, ${d.window?d.window.first+' to '+d.window.last:''} (setlist.fm). Ranking only: past shows are never stories. "Check first" is the local, on-beat list.`,
+  filters:[{id:'loc',label:'Local',opts:[['','all'],['yes','confirmed local'],['unk','hometown unconfirmed'],['no','not local']],fn:(r,v)=>!v||(v==='yes'?r.local===true:v==='no'?r.local===false:r.local===null)},
+           {id:'beat',label:'Beat',opts:[['','all'],['on','on beat only']],fn:(r,v)=>!v||!r.off_beat},
+           {id:'room',label:'Room',opts:'rooms',fn:(r,v)=>!v||r.rooms[v]}],
+  cols:[['band','Band',r=>`<b>${esc(r.band)}</b>${r.in_network?' <span class="pill ok">network</span>':''}${r.in_kexp_local?' <span class="pill">KEXP local</span>':''}${r.off_beat?' <span class="pill dim">off beat</span>':''}<div class="k">${esc(r.tag)}</div>`],
+        ['local','Local',r=>r.local===true?'<span class="glow">yes</span>':r.local===false?'no':'<span class="k">unconfirmed</span>',r=>r.local===true?2:r.local===null?1:0],
+        ['small_room_nights','Small rooms',r=>r.small_room_nights],
+        ['nights','Nights',r=>r.nights],
+        ['rooms','Rooms',r=>Object.entries(r.rooms).map(([k,v])=>`<span class="pill">${esc(k)}${v>1?' ×'+v:''}</span>`).join(''),r=>Object.keys(r.rooms).length],
+        ['last','Last played',r=>r.last],
+        ['survey_rank','Survey rank',r=>r.survey_rank??'',r=>r.survey_rank??999],
+        ['setlistfm','Links',r=>link(r.setlistfm,'setlist.fm')]],
+  text:r=>[r.band,r.tag,Object.keys(r.rooms).join(' ')].join(' ')},
+ {id:'leads',label:'Leads',live:'research/leads.json',local:'data/leads.json',rows:d=>d.leads,
+  note:d=>`Every scraped lead, deduplicated. Status: unverified, check, verified, awaiting photo, published, rejected (with the rule). Rejected: ${Object.entries(d.audit.rejected_by_reason).map(([k,v])=>v+' '+k).join('; ')}.`,
+  filters:[{id:'cat',label:'Category',opts:'cats',fn:(r,v)=>!v||r.category_ids.includes(+v)},
+           {id:'st',label:'Status',opts:[['','all'],['unverified','unverified'],['check','check'],['verified','verified'],['awaiting_photo','awaiting photo'],['published','published'],['rejected','rejected']],fn:(r,v)=>!v||r.status===v},
+           {id:'pr',label:'Priority',opts:[['','all'],['normal','normal'],['low','low']],fn:(r,v)=>!v||r.priority===v}],
+  cols:[['name','Name',r=>`<b>${esc(r.name)}</b>`],
+        ['category_ids','Category',r=>pills(r.category_ids.map(c=>CATS[c]||c)),r=>r.category_ids[0]],
+        ['status','Status',r=>`<span class="pill ${r.status==='verified'||r.status==='published'?'ok':r.status==='rejected'?'dim':''}">${esc(r.status.replace('_',' '))}</span>${r.priority==='low'?' <span class="pill dim">low</span>':''}<div class="k">${esc(r.reason)}</div>`],
+        ['instagram','Instagram',r=>link(r.instagram,r.instagram?'@'+r.instagram.split('/').pop():'')],
+        ['site','Site / source',r=>[link(r.site),link(r.url)].filter(Boolean).join('<br>')],
+        ['hook','Hook',r=>esc(r.hook)],
+        ['sources','Scrape',r=>r.sources.map(s=>s.split('/').pop().replace('.csv','')).join(', ')]],
+  text:r=>[r.name,r.reason,r.hook,r.instagram,r.site,r.url,(r.category_ids||[]).map(c=>CATS[c]).join(' '),r.status].join(' ')},
+ {id:'queue',label:'Story queue',live:'research/story-queue.json',local:'data/story-queue.json',rows:d=>d.items.map(x=>({...x,_check:(d.check_next&&d.check_next.bands||[]).join(', ')})),
+  note:d=>`Dated hooks for the next two weeks. Check next for upcoming dates: ${(d.check_next&&d.check_next.bands||[]).join(', ')}.`,
+  cols:[['date','Date',r=>r.date],['subject','Subject',r=>`<b>${esc(r.subject)}</b>`],['room','Room',r=>`${esc(r.room)}<div class="k">${esc(r.town)}</div>`],
+        ['status','Status',r=>`<span class="pill ${r.status==='published'?'ok':''}">${esc(r.status.replace('_',' '))}</span>`],
+        ['notes','Notes',r=>esc(r.notes)],['confirmed_on','Confirmed on',r=>[link(r.confirmed_on,'venue page'),link(r.band_site,'band site')].filter(Boolean).join('<br>')]],
+  text:r=>[r.subject,r.room,r.notes,r.status].join(' ')},
+ {id:'cal',label:'Calendar',live:'data/cal.json',local:'data/cal.json',rows:d=>d.events,
+  note:d=>`Upcoming listings from the site calendar (as of ${d.asof}).`,
+  filters:[{id:'genre',label:'Genre',opts:'genre',fn:(r,v)=>!v||r.genre===v},{id:'venue',label:'Room',opts:'venue',fn:(r,v)=>!v||r.venue===v}],
+  cols:[['date','Date',r=>`${r.date}<div class="k">${esc(r.time)}</div>`],['artists','Who',r=>`<b>${esc(r.artists)}</b>${r.blurb?'<div class="k">'+esc(r.blurb)+'</div>':''}`],
+        ['venue','Room',r=>`${esc(r.venue)}<div class="k">${esc(r.hood)}</div>`],['genre','Genre',r=>esc(r.genre)],['price','Price',r=>esc(r.price)],['ages','Ages',r=>esc(r.ages)],
+        ['url','Link',r=>link(r.url,'listing')]],
+  text:r=>[r.artists,r.venue,r.hood,r.genre,r.blurb].join(' ')},
+ {id:'network',label:'Band network',live:'data/network.json',local:'data/network.json',rows:d=>d.bands,
+  note:d=>'Seattle band network: the bands the coverage is built around and the bands they share bills with.',
+  cols:[['name','Band',r=>`<b>${esc(r.name)}</b>${r.priority?' <span class="pill ok">priority</span>':''}`],['circle','Circle',r=>esc(r.circle)],['genre','Genre',r=>esc(r.genre)],['survey_rank','Survey rank',r=>r.survey_rank??'',r=>r.survey_rank??999],
+        ['link','Official',r=>link(r.link||r.url||r.site)]],
+  text:r=>[r.name,r.circle,r.genre].join(' ')},
+ {id:'survey',label:'Venue survey',live:'data/venue_survey.json',local:'data/venue_survey.json',rows:d=>d.acts,
+  note:d=>`Who played the listed rooms most, Dec 2025 to booked 2027 dates (${d.shows} shows counted).`,
+  cols:[['rank','Rank',r=>r.rank],['name','Act',r=>`<b>${esc(r.name)}</b>`],['count','Shows',r=>r.count],['rooms','Rooms',r=>Object.entries(r.venues||{}).map(([k,v])=>`<span class="pill">${esc(k)}${v>1?' ×'+v:''}</span>`).join(''),r=>r.rooms]],
+  text:r=>[r.name,Object.keys(r.venues||{}).join(' ')].join(' ')},
+ {id:'kexp',label:'KEXP local',live:'data/kexp_sonic_reducer.json',local:'data/kexp_sonic_reducer.json',rows:d=>d.local,
+  note:d=>'Local and Pacific Northwest artists played on KEXP Sonic Reducer, Jan 2025 to Nov 2026, with play counts.',
+  cols:[['artist','Artist',r=>`<b>${esc(r.artist)}</b>`],['plays','Plays',r=>r.plays],['shows','Shows',r=>r.shows],['home','Home',r=>esc(r.home||r.city||r.origin||'')],['source','Source',r=>link(r.source||r.url)]],
+  text:r=>[r.artist,r.home,r.city,r.origin].join(' ')},
+ {id:'photogs',label:'Photographers',live:'research/photographer-source-roster.json',local:'data/photographer-source-roster.json',rows:d=>d.records,
+  note:d=>'Verified photographer roster (category 1).',
+  cols:[['public_professional_name','Name',r=>`<b>${esc(r.public_professional_name)}</b>`],['specialties','Work',r=>pills(r.specialties)],['actual_city_state','Base',r=>esc(r.actual_city_state)],['status','Status',r=>esc(r.status)],
+        ['official_urls','Links',r=>(r.official_urls||[]).map(u=>link(u)).join('<br>')]],
+  text:r=>[r.public_professional_name,(r.specialties||[]).join(' '),r.actual_city_state].join(' ')},
+ {id:'sources',label:'Source registry',live:'research/rollout-source-registry.json',local:'data/rollout-source-registry.json',rows:d=>d.sources,
+  note:d=>'Every source page checked in the 68-category rollout, with category and status.',
+  filters:[{id:'cat2',label:'Category',opts:'cats2',fn:(r,v)=>!v||(r.category_ids||[]).includes(+v)}],
+  cols:[['url','Page',r=>link(r.url)],['subjects','Category',r=>pills(r.subjects)],['status','Status',r=>esc(r.status)],['last_checked','Checked',r=>esc(r.last_checked)],
+        ['evidence','Evidence',r=>`<details class="row"><summary>show</summary>${esc((r.evidence||'').slice(0,600))}</details>`]],
+  text:r=>[r.url,(r.subjects||[]).join(' '),r.status,r.evidence].join(' ')},
+ {id:'venues',label:'Venue roster',live:'research/venue-event-source-roster.json',local:'data/venue-event-source-roster.json',rows:d=>d.records,
+  note:d=>'Event-active venues and organizers with their schedule source.',
+  cols:[['name','Venue',r=>`<b>${esc(r.name)}</b><div class="k">${esc(r.locality)}</div>`],['event','Latest event',r=>esc(r.event)],['when','When',r=>esc(r.when)],['source_type','Source type',r=>esc(r.source_type)],['source','Source',r=>link(r.source)]],
+  text:r=>[r.name,r.locality,r.event,r.source_type].join(' ')},
+ {id:'dir',label:'Directory',live:'data/directory.json',local:'data/directory.json',rows:d=>d.items,
+  note:d=>'Seattle directory: every listed business and organization.',
+  filters:[{id:'dc',label:'Category',opts:'c',fn:(r,v)=>!v||r.c===v}],
+  cols:[['n','Name',r=>`<b>${esc(r.n)}</b><div class="k">${esc(r.b||'')}</div>`],['c','Category',r=>esc(r.c)],['a','Address',r=>esc(r.a)],['w','Links',r=>[link(r.w,r.wl||'site'),link(r.e)].filter(Boolean).join('<br>')]],
+  text:r=>[r.n,r.c,r.a,r.b].join(' ')},
+ {id:'heads',label:'Headlines',live:'data/headlines.json',local:'data/headlines.json',rows:d=>d.items,
+  note:d=>`Headline feed as of ${d.asof}.`,
+  cols:[['date','Date',r=>r.date],['h','Headline',r=>`<b>${esc(r.h)}</b><div class="k">${esc(r.sum)}</div>`],['outlet','Outlet',r=>esc(r.outlet)],['town','Town',r=>esc(r.town)],['url','Link',r=>link(r.url.startsWith('?')?LIVE+r.url:r.url,'open')]],
+  text:r=>[r.h,r.sum,r.outlet,r.town].join(' ')},
+];
+
+const cache={};
+async function load(t){
+  if(cache[t.id])return cache[t.id];
+  let d,src;
+  try{const r=await fetch(LIVE+t.live,{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();src='live';}
+  catch(e){const r=await fetch(t.local,{cache:'no-store'});d=await r.json();src='local copy';}
+  cache[t.id]={data:d,rows:t.rows(d),src};return cache[t.id];
+}
+let cur=null,sortKey=null,sortAsc=false,fvals={};
+const $=s=>document.querySelector(s);
+function optList(rows,key,t){
+  if(key==='cats'){return [['','all']].concat(Object.entries(CATS).filter(([id])=>rows.some(r=>r.category_ids.includes(+id))).map(([id,n])=>[id,id+' '+n]));}
+  if(key==='cats2'){return [['','all']].concat(Object.entries(CATS).filter(([id])=>rows.some(r=>(r.category_ids||[]).includes(+id))).map(([id,n])=>[id,id+' '+n]));}
+  if(key==='rooms'){const c={};rows.forEach(r=>Object.keys(r.rooms).forEach(k=>c[k]=(c[k]||0)+1));return [['','all']].concat(Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,k+' ('+v+')']));}
+  const c={};rows.forEach(r=>{const v=r[key];if(v)c[v]=(c[v]||0)+1});return [['','all']].concat(Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,k+' ('+v+')']));
+}
+async function show(t){
+  cur=t;sortKey=null;fvals={};
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===t.id));
+  $('#note').textContent='loading';$('#filters').innerHTML='';$('#t tbody').innerHTML='';
+  const {data,rows,src}=await load(t);
+  $('#src').textContent=src==='live'?'live from theguitardougreport.com':'local copy (live fetch failed)';
+  $('#note').textContent=t.note?t.note(data):'';
+  const f=$('#filters');
+  (t.filters||[]).forEach(fl=>{
+    const opts=Array.isArray(fl.opts)?fl.opts:optList(rows,fl.opts,t);
+    const s=document.createElement('select');s.innerHTML=opts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+    s.onchange=()=>{fvals[fl.id]=s.value;render()};
+    const lab=document.createElement('label');lab.textContent=fl.label;lab.appendChild(s);f.appendChild(lab);
+  });
+  $('#t thead').innerHTML='<tr>'+t.cols.map(c=>`<th data-k="${c[0]}">${c[1]}</th>`).join('')+'</tr>';
+  document.querySelectorAll('#t th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortKey===k)sortAsc=!sortAsc;else{sortKey=k;sortAsc=false}render()});
+  location.hash=t.id;render();
+}
+function render(){
+  const t=cur,{rows}=cache[t.id];const q=$('#q').value.trim().toLowerCase();
+  let out=rows.filter(r=>(t.filters||[]).every(fl=>fl.fn(r,fvals[fl.id]||''))).filter(r=>!q||t.text(r).toLowerCase().includes(q));
+  if(sortKey){const c=t.cols.find(c=>c[0]===sortKey);const key=c[3]||(r=>r[sortKey]);
+    out=out.slice().sort((a,b)=>{let x=key(a),y=key(b);if(typeof x==='string')x=x.toLowerCase();if(typeof y==='string')y=y.toLowerCase();if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*(sortAsc?1:-1)});}
+  document.querySelectorAll('#t th').forEach(th=>{th.classList.toggle('on',th.dataset.k===sortKey);th.classList.toggle('asc',th.dataset.k===sortKey&&sortAsc)});
+  $('#count').textContent=out.length+' of '+rows.length;
+  $('#t tbody').innerHTML=out.length?out.map(r=>'<tr>'+t.cols.map(c=>`<td class="${c[0]==='date'||c[0]==='last'?'n':''}">${c[2](r)}</td>`).join('')+'</tr>').join(''):'';
+  if(!out.length)$('#t tbody').innerHTML=`<tr><td colspan="${t.cols.length}" class="empty">Nothing matches.</td></tr>`;
+}
+(async()=>{
+  try{CATS=await (await fetch(CATS_URL)).json();}catch(e){}
+  const nav=$('#tabs');
+  TABS.forEach(t=>{const b=document.createElement('button');b.role='tab';b.dataset.id=t.id;b.textContent=t.label;b.onclick=()=>show(t);nav.appendChild(b)});
+  $('#q').addEventListener('input',()=>cur&&render());
+  const want=location.hash.slice(1);show(TABS.find(t=>t.id===want)||TABS[0]);
+})();
+</script>
+</body>
+</html>
