@@ -1,0 +1,25 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-17T02:20Z (cycle 22), after two searches on this topic that returned only links with no page text, and before any source was opened",
+ "question": "Do the three-comma whirls (mitsudomoe) on round eave tiles from medieval and early modern Japan turn one way more often than chance, and does the usual direction change with period or place?",
+ "disclosure": "General background knowledge suggested that both directions occur and that the mix may shift between medieval and early modern tiles. No counts were remembered. T2 is therefore not fully blind.",
+ "definitions": {
+  "turning direction": "Recorded in the report's own words (left-wound, right-wound, clockwise, counterclockwise) together with its stated reading rule. Converted only if the rule is stated: comma followed from round head to thin tail, on the tile face.",
+  "unit": "One mold (same-mold tiles count once). If a report gives only tile types, one type is one unit. Counts of single tiles are reported separately and are not used for the test, because many tiles came from one mold.",
+  "period": "Medieval: before about 1580. Early modern: about 1580 to 1868. The report's own dating is used."
+ },
+ "predictions": {
+  "T1": "In a corpus with at least 12 units, at least 75% of units turn the same way (two-sided binomial p < 0.025 against 50/50).",
+  "T2": "The share turning one way differs between medieval and early modern units (two-sided Fisher exact p < 0.025).",
+  "T3": "A second corpus from another place, opened after the first is counted, has the same majority direction as the first in the same period."
+ },
+ "split": "Discovery: the first report found that lists direction unit by unit. Held-out: the next report from a different place.",
+ "rejection": "If T1 fails, direction is treated as the mold carver's own choice. If a published study already reports the pattern, the status becomes Existing knowledge confirmed whatever the result.",
+ "multiple_testing": "Bonferroni over T1 and T2: threshold 0.025.",
+ "assignment_before_opening": {
+  "time": "2026-12-17T02:20Z, chosen from search-result titles only",
+  "discovery": "Izumo region (Matsue Castle and earlier tiles): Norioka and Hanatani papers, Shimane University repository",
+  "held_out": "Nagasaki (Ito 2017)",
+  "further_if_readable": "Kiyosu Castle gilded tiles; Hiroshima City castle report"
+ }
+}

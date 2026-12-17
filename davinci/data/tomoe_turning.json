@@ -1,0 +1,215 @@
+{
+ "tests": {
+  "matsue_molds": {
+   "left": 20,
+   "right": 6,
+   "n": 26,
+   "left_share": 0.769,
+   "p": 0.0094,
+   "passes_T1": true
+  },
+  "matsue_types_only": {
+   "left": 6,
+   "right": 2,
+   "n": 8,
+   "left_share": 0.75,
+   "p": 0.2891,
+   "passes_T1": false
+  },
+  "matsue_if_B2_is_left": {
+   "left": 24,
+   "right": 2,
+   "n": 26,
+   "left_share": 0.923,
+   "p": 0.0,
+   "passes_T1": true
+  },
+  "toda_molds": {
+   "left": 6,
+   "right": 0,
+   "n": 6,
+   "left_share": 1.0,
+   "p": 0.0312,
+   "passes_T1": false
+  },
+  "izumo_castles_molds": {
+   "left": 26,
+   "right": 6,
+   "n": 32,
+   "left_share": 0.812,
+   "p": 0.0005,
+   "passes_T1": true
+  },
+  "norioka_matsue_types": {
+   "left": 3,
+   "right": 6,
+   "n": 9,
+   "left_share": 0.333,
+   "p": 0.5078,
+   "passes_T1": false
+  },
+  "kiyosu_types": {
+   "left": 15,
+   "right": 4,
+   "n": 19,
+   "left_share": 0.789,
+   "p": 0.0192,
+   "passes_T1": true
+  },
+  "hara_types": {
+   "left": 5,
+   "right": 3,
+   "n": 8,
+   "left_share": 0.625,
+   "p": 0.7266,
+   "passes_T1": false
+  },
+  "nagasaki_types": {
+   "left": 8,
+   "right": 3,
+   "n": 11,
+   "left_share": 0.727,
+   "p": 0.2266,
+   "passes_T1": false
+  },
+  "wakabayashi_types": {
+   "left": 3,
+   "right": 0,
+   "n": 3,
+   "left_share": 1.0,
+   "p": 0.25,
+   "passes_T1": false
+  },
+  "numata_types_converted": {
+   "left": 7,
+   "right": 1,
+   "n": 8,
+   "left_share": 0.875,
+   "p": 0.0703,
+   "passes_T1": false
+  },
+  "stated_rule_corpora": {
+   "left": 33,
+   "right": 7,
+   "n": 40,
+   "left_share": 0.825,
+   "p": 0.0,
+   "passes_T1": true
+  }
+ },
+ "T2": {
+  "early_sites": [
+   3,
+   3
+  ],
+  "castles": [
+   26,
+   6
+  ],
+  "p": 0.1311,
+  "p_with_doubtful_tile": 0.0569
+ },
+ "label_check": {
+  "hanatani_types": [
+   6,
+   2
+  ],
+  "norioka_types": [
+   3,
+   6
+  ],
+  "apparent_difference_p": 0.1534,
+  "after_converting_norioka": [
+   6,
+   3
+  ],
+  "p_after": 1.0
+ },
+ "pooled_by_reading_rule": {
+  "note": "share turning counterclockwise, head to tail",
+  "scenarios": [
+   {
+    "flipped": [
+     0,
+     0,
+     0
+    ],
+    "share": 0.808,
+    "n": 73,
+    "p": 0.0
+   },
+   {
+    "flipped": [
+     0,
+     0,
+     1
+    ],
+    "share": 0.767,
+    "n": 73,
+    "p": 0.0
+   },
+   {
+    "flipped": [
+     0,
+     1,
+     0
+    ],
+    "share": 0.74,
+    "n": 73,
+    "p": 0.0001
+   },
+   {
+    "flipped": [
+     0,
+     1,
+     1
+    ],
+    "share": 0.699,
+    "n": 73,
+    "p": 0.0009
+   },
+   {
+    "flipped": [
+     1,
+     0,
+     0
+    ],
+    "share": 0.658,
+    "n": 73,
+    "p": 0.0095
+   },
+   {
+    "flipped": [
+     1,
+     0,
+     1
+    ],
+    "share": 0.616,
+    "n": 73,
+    "p": 0.0604
+   },
+   {
+    "flipped": [
+     1,
+     1,
+     0
+    ],
+    "share": 0.589,
+    "n": 73,
+    "p": 0.1597
+   },
+   {
+    "flipped": [
+     1,
+     1,
+     1
+    ],
+    "share": 0.548,
+    "n": 73,
+    "p": 0.4828
+   }
+  ],
+  "lowest": 0.548,
+  "highest": 0.808
+ }
+}
