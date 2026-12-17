@@ -176,21 +176,21 @@ function buildVenues(){
   const byLoc={};rosterItems.forEach(i=>(byLoc[i.town]=byLoc[i.town]||[]).push(i));
   const sortN=a=>a.sort((x,y)=>key(x.name).localeCompare(key(y.name)));
   const G=((D.barsg&&D.barsg.places)||[]).map(v=>({name:v.n,town:v.h||'Neighborhood not listed',s:`<b>${esc(v.n)}</b>`,sub:esc(v.c||''),
-    t:norm([v.n,v.c,v.h,v.a,'bar nightclub'].join(' ')),
-    b:()=>row('Type',esc(v.c))+row('Address',esc(v.a)+(v.h?', '+esc(v.h):''))+row('Rating',v.r?esc(v.r)+' ('+esc(v.rc)+' reviews)':'')+(v.tc?row('Status','Temporarily closed'):'')+row('Links','<span class="links">'+[A(v.w,'website'),A(v.u,'Google Maps')].filter(Boolean).join('')+'</span>')}));
+    t:norm([v.n,v.c,v.h,v.a,(v.e||[]).join(' '),'bar nightclub'].join(' ')),
+    b:()=>row('Type',esc(v.c))+row('Address',esc(v.a)+(v.h?', '+esc(v.h):''))+row('Email',(v.e&&v.e.length)?v.e.map(x=>`<a href="mailto:${esc(x)}">${esc(x)}</a>`).join('<br>'):'<span class="k">None found on their website</span>')+row('Rating',v.r?esc(v.r)+' ('+esc(v.rc)+' reviews)':'')+(v.tc?row('Status','Temporarily closed'):'')+row('Links','<span class="links">'+[A(v.w,'website'),A(v.ig,'Instagram'),A(v.fb,'Facebook'),A(v.u,'Google Maps')].filter(Boolean).join('')+'</span>')}));
   const byG={};G.forEach(i=>(byG[i.town]=byG[i.town]||[]).push(i));
   /* owners and bookers, matched by venue name */
   const PEO=(D.people&&D.people.people)||[];
   const has=(a,b)=>(' '+a+' ').includes(' '+b+' ');
   const staff=name=>{const k=key(name);return PEO.filter(p=>{const v=key(p.venue);return v===k||has(v,k)||(has(k,v.split(' and ')[0])&&k.length>4)});};
   const V=((D.vg&&D.vg.places)||[]).map(v=>({name:v.n,town:v.h||'Neighborhood not listed',s:`<b>${esc(v.n)}</b>`,sub:esc(v.c||''),
-    t:norm([v.n,v.c,v.h,v.a,v.e,'venue',staff(v.n).map(p=>p.name).join(' ')].join(' ')),
+    t:norm([v.n,v.c,v.h,v.a,(v.e||[]).join(' '),'venue',staff(v.n).map(p=>p.name).join(' ')].join(' ')),
     b:()=>{const st=staff(v.n);
       return row('Type',esc(v.c))+row('Address',esc(v.a)+(v.h?', '+esc(v.h):'')+(v.z?' '+esc(v.z):''))+row('Phone',esc(v.p))+
-      row('Email',v.e?`<a href="mailto:${esc(v.e)}">${esc(v.e)}</a>`:'<span class="k">Email search running</span>')+
+      row('Email',(v.e&&v.e.length)?v.e.map(x=>`<a href="mailto:${esc(x)}">${esc(x)}</a>`).join('<br>'):'<span class="k">None found on their website</span>')+
       row('Owner and bookers',st.length?st.map(p=>`<b>${esc(p.name)}</b> <span class="k">${esc(p.role)} · ${esc(p.source)}</span>`).join('<br>'):'<span class="k">Not on file yet</span>')+
       row('Rating',v.r?esc(v.r)+' ('+esc(v.rc)+' reviews)':'')+(v.tc?row('Status','Temporarily closed'):'')+
-      row('Links','<span class="links">'+[A(v.w,'website'),A(v.u,'Google Maps')].filter(Boolean).join('')+'</span>');}}));
+      row('Links','<span class="links">'+[A(v.w,'website'),A(v.ig,'Instagram'),A(v.fb,'Facebook'),A(v.u,'Google Maps')].filter(Boolean).join('')+'</span>');}}));
   const byV={};V.forEach(i=>(byV[i.town]=byV[i.town]||[]).push(i));
   return {items:V.concat(roomItems,rosterItems,G),groups:[
     {title:'Concert venues, theaters and auditoriums (Google Maps list, Dec 17), by neighborhood',groups:Object.keys(byV).sort().map(t=>({title:t,items:sortN(byV[t])}))},
