@@ -50,7 +50,7 @@ details.row{margin:0}details.row summary{cursor:pointer;color:var(--muted);font-
 </head>
 <body>
 <header>
-  <h1>Seattle Desk <small>Everything scraped and verified for The Guitar Doug Report, in one place. Click a column to sort; type to search inside the open tab.</small></h1>
+  <h1>Seattle Desk <small>Working source data, historical records and verified editorial material for The Guitar Doug Report. Click a column to sort; type to search inside the open tab.</small></h1>
   <div class="top">
     <input type="search" id="q" placeholder="Search this tab" autocomplete="off">
     <span class="src" id="src">loading</span>
@@ -72,6 +72,12 @@ const pills=(arr,cls)=>(arr||[]).map(x=>`<span class="pill ${cls||''}">${esc(x)}
 let CATS={};
 
 const TABS=[
+ {id:'inventory',label:'Database inventory',local:'data/database-inventory.json',rows:d=>d.items,
+  note:d=>'Complete dataset register as of '+d.asof+'. Raw files are in the authenticated private GitHub archive; no raw contacts or private lead rows are copied to this public page. Counts are file records, not verified entities; separate exports overlap.',
+  filters:[{id:'database',label:'Database',opts:'database',fn:(r,v)=>!v||r.database===v}],
+  cols:[['database','Database',r=>esc(r.database)],['category','Category',r=>'<b>'+esc(r.category)+'</b>'],['file','File',r=>esc(r.file)],['records','Records',r=>r.records??'—'],['state','Status',r=>esc(r.state)],['source','Source',r=>link(r.source,r.source.includes('island-news-core')?'Private archive · sign in':'Open source')]],
+  text:r=>[r.database,r.category,r.file,r.state].join(' ')},
+
  {id:'bands',label:'Bands',live:'research/band-activity.json',local:'data/band-activity.json',rows:d=>d.bands,
   note:d=>`Every act in the setlist.fm scrape, ${d.window?d.window.first+' to '+d.window.last:''}: ${d.counts.bands} bands, ${d.counts.club_room_bands} of them at the club rooms the site covers. Ranking only: past shows are never stories.`,
   filters:[{id:'loc',label:'Local',opts:[['','all'],['yes','confirmed local'],['unk','hometown unconfirmed'],['no','not local']],fn:(r,v)=>!v||(v==='yes'?r.local===true:v==='no'?r.local===false:r.local===null)},
@@ -89,7 +95,7 @@ const TABS=[
         ['setlistfm','Links',r=>link(r.setlistfm,'setlist.fm')]],
   text:r=>[r.band,r.tag,r.room_type,Object.keys(r.rooms).join(' '),r.shows.map(s=>s.town).join(' ')].join(' ')},
  {id:'leads',label:'Leads',live:'research/leads.json',local:'data/leads.json',rows:d=>d.leads,
-  note:d=>`Every scraped lead, deduplicated. Status: unverified, check, verified, awaiting photo, published, rejected (with the rule). Rejected: ${Object.entries(d.audit.rejected_by_reason).map(([k,v])=>v+' '+k).join('; ')}.`,
+  note:d=>`Existing creative-lead snapshot, not the complete source archive. See Database inventory for all datasets. Status: unverified, check, verified, awaiting photo, published, rejected (with the rule). Rejected: ${Object.entries(d.audit.rejected_by_reason).map(([k,v])=>v+' '+k).join('; ')}.`,
   filters:[{id:'cat',label:'Category',opts:'cats',fn:(r,v)=>!v||r.category_ids.includes(+v)},
            {id:'st',label:'Status',opts:[['','all'],['unverified','unverified'],['check','check'],['verified','verified'],['awaiting_photo','awaiting photo'],['published','published'],['rejected','rejected']],fn:(r,v)=>!v||r.status===v},
            {id:'pr',label:'Priority',opts:[['','all'],['normal','normal'],['low','low']],fn:(r,v)=>!v||r.priority===v}],
@@ -157,8 +163,8 @@ const cache={};
 async function load(t){
   if(cache[t.id])return cache[t.id];
   let d,src;
-  try{const r=await fetch(LIVE+t.live,{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();src='live';}
-  catch(e){const r=await fetch(t.local,{cache:'no-store'});d=await r.json();src='local copy';}
+  try{if(!t.live)throw 0;const r=await fetch(LIVE+t.live,{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();src='live';}
+  catch(e){const r=await fetch(t.local,{cache:'no-store'});d=await r.json();src=t.live?'local copy':'inventory';}
   cache[t.id]={data:d,rows:t.rows(d),src};return cache[t.id];
 }
 let cur=null,sortKey=null,sortAsc=false,fvals={};
@@ -174,7 +180,7 @@ async function show(t){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===t.id));
   $('#note').textContent='loading';$('#filters').innerHTML='';$('#t tbody').innerHTML='';
   const {data,rows,src}=await load(t);
-  $('#src').textContent=src==='live'?'live from theguitardougreport.com':'local copy (live fetch failed)';
+  $('#src').textContent=src==='live'?'live from theguitardougreport.com':src==='inventory'?'source inventory · 2026-12-16':'local copy (live fetch failed)';
   $('#note').textContent=t.note?t.note(data):'';
   const f=$('#filters');
   (t.filters||[]).forEach(fl=>{
