@@ -1,0 +1,47 @@
+{
+  "run_date": "2026-12-17",
+  "edition": "Quartzsite",
+  "rules_version": "2026-12-16.7",
+  "matrix": {
+    "categories_loaded": 68,
+    "starting_phrases_loaded": 572,
+    "local_specialties": [
+      "RV shows",
+      "gem/mineral/crystal shows",
+      "arts and crafts",
+      "music",
+      "seasonal community events"
+    ],
+    "geography": "50-mile hub radius"
+  },
+  "roster": {
+    "starting_records": 4,
+    "new_verified_individuals": 24,
+    "new_verified_collectives": 12,
+    "total_records": 40,
+    "verified_individuals": 24,
+    "verified_collectives": 13,
+    "candidates": 3,
+    "target_individuals": 500
+  },
+  "primary_sources_checked": [
+    "https://www.quartzsitervshow.com/",
+    "https://www.quartzsitervshow.com/meet-the-creators",
+    "https://www.quartzsitervshow.com/service-page/2027-exhibitor-seminars",
+    "https://www.qiaarizona.org/2027PowWow.html",
+    "https://www.qiaarizona.org/"
+  ],
+  "editorial": {
+    "new_stories": 0,
+    "new_events": 0,
+    "reason": "Current RV Show and Pow Wow events already exist in site editorial/calendar data; no duplicate publication."
+  },
+  "costs": {
+    "apify": false,
+    "incremental_expenditure_usd": 0
+  },
+  "limitations": [
+    "Official 2027 creator page does not provide surnames for every scheduled creator; public professional display names were preserved exactly and residences were not inferred.",
+    "The 500-individual target remains an incremental growth goal, not a claim of completion."
+  ]
+}
