@@ -332,6 +332,7 @@ $('#clear').onclick=()=>{$('#q').value='';runSearch();$('#q').focus();};
 
 ready.then(()=>{
   $('#hint').textContent='Type a band, a person, a venue, a neighborhood, a category or a date.';
+  const h=location.hash.slice(1);const sec=h&&document.getElementById('s-'+(h==='leads'?'people':h));if(sec){sec.open=true;sec.scrollIntoView();}
   const p=new URLSearchParams(location.search).get('q');if(p){$('#q').value=p;runSearch();}
   else if($('#q').value)runSearch();
 });
