@@ -87,7 +87,8 @@ const FILES={
  venues:{live:'research/venue-event-source-roster.json',local:'data/venue-event-source-roster.json'},
  dir:{live:'data/directory.json',local:'data/directory.json'},
  heads:{live:'data/headlines.json',local:'data/headlines.json'},
- inv:{local:'data/database-inventory.json'}
+ inv:{local:'data/database-inventory.json'},
+ barsg:{local:'data/bars-nightclubs.json'}
 };
 
 /* ---------- helpers ---------- */
@@ -171,7 +172,12 @@ function buildVenues(){
     b:()=>row('Latest event',esc(v.event))+row('When',fd(v.when))+row('Calendar',A(v.official_event_calendar,'venue calendar'))+row('Source',A(v.source))}));
   const byLoc={};rosterItems.forEach(i=>(byLoc[i.town]=byLoc[i.town]||[]).push(i));
   const sortN=a=>a.sort((x,y)=>key(x.name).localeCompare(key(y.name)));
-  return {items:roomItems.concat(rosterItems),groups:[
+  const G=((D.barsg&&D.barsg.places)||[]).map(v=>({name:v.n,town:v.h||'Neighborhood not listed',s:`<b>${esc(v.n)}</b>`,sub:esc(v.c||''),
+    t:norm([v.n,v.c,v.h,v.a,'bar nightclub'].join(' ')),
+    b:()=>row('Type',esc(v.c))+row('Address',esc(v.a)+(v.h?', '+esc(v.h):''))+row('Rating',v.r?esc(v.r)+' ('+esc(v.rc)+' reviews)':'')+(v.tc?row('Status','Temporarily closed'):'')+row('Links','<span class="links">'+[A(v.w,'website'),A(v.u,'Google Maps')].filter(Boolean).join('')+'</span>')}));
+  const byG={};G.forEach(i=>(byG[i.town]=byG[i.town]||[]).push(i));
+  return {items:roomItems.concat(rosterItems,G),groups:[
+    {title:'Bars and nightclubs (Google Maps list, Dec 17), by neighborhood',groups:Object.keys(byG).sort().map(t=>({title:t,items:sortN(byG[t])}))},
     {title:'Rooms bands played, by neighborhood',groups:Object.keys(byTown).sort().map(t=>({title:t,items:sortN(byTown[t])}))},
     {title:'Event venue roster, by neighborhood or town',groups:Object.keys(byLoc).sort().map(t=>({title:t,items:sortN(byLoc[t])}))}]};
 }
@@ -212,7 +218,7 @@ function buildLists(){
   const N=((D.network&&D.network.bands)||[]).map(r=>({name:r.name,circle:r.circle||'Other',s:`<b>${esc(r.name)}</b>`,sub:esc(r.genre||''),t:norm([r.name,r.circle,r.genre,'network'].join(' ')),
     b:()=>row('Circle',esc(r.circle))+row('Genre',esc(r.genre))+row('Survey rank',esc(r.survey_rank??''))+row('Official',A(r.url||r.link||r.site))}));
   const byCircle={};N.forEach(i=>(byCircle[i.circle]=byCircle[i.circle]||[]).push(i));
-  const S=((D.survey&&D.survey.acts)||[]).map(r=>({name:r.name,s:`<b>${r.rank}. ${esc(r.name)}</b>`,sub:r.count+' shows',t:norm(r.name+' '+Object.keys(r.venues||{}).join(' ')),
+  const S=((D.survey&&D.survey.acts)||[]).map(r=>({name:r.name,s:`<b>${r.rank?r.rank+'. ':''}${esc(r.name)}</b>`,sub:r.count+' shows',t:norm(r.name+' '+Object.keys(r.venues||{}).join(' ')),
     b:()=>'<ul>'+Object.entries(r.venues||{}).map(([v,n])=>`<li>${esc(v)}${n>1?' ('+n+')':''}</li>`).join('')+'</ul>'}));
   return {items:K.concat(N,S),groups:[
     {title:'Band network, by circle',groups:Object.keys(byCircle).sort().map(c=>({title:c,items:byCircle[c]}))},
