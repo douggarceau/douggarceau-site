@@ -1,34 +1,484 @@
 {
- "asof": "2026-12-16",
+ "asof": "2026-12-17",
  "note": "Club owners and talent buyers named in public sources, copied from the Venue owners and bookers list in the Seattle site's rules. Recheck before using in a story; owners and bookers change.",
  "people": [
-  {"name": "Celeste Lucas", "role": "Owner", "venue": "Slim's Last Chance", "area": "Georgetown", "source": "White Center Blog and Westside Seattle, Feb 1, 2026"},
-  {"name": "Michael Lucas", "role": "Owner", "venue": "Slim's Last Chance", "area": "Georgetown", "source": "White Center Blog and Westside Seattle, Feb 1, 2026"},
-  {"name": "Mason Reed", "role": "Runs day to day since Feb 16, 2026 (Together In Music); also Tim's Tavern", "venue": "Slim's Last Chance", "area": "Georgetown", "source": "White Center Blog and Westside Seattle, Feb 1, 2026"},
-  {"name": "Dana Sims", "role": "Owner and talent buyer", "venue": "El Corazón and The Funhouse", "area": "Eastlake", "source": "KOMO, The Stranger; venue booking page", "page": "https://www.elcorazonseattle.com/booking-specs"},
-  {"name": "Kevin (last name not published)", "role": "Booking", "venue": "El Corazón", "area": "Eastlake", "source": "Venue booking page", "page": "https://www.elcorazonseattle.com/booking-specs"},
-  {"name": "Guy Curtis", "role": "Has run the club since 1990; co-owner of the building since 2022", "venue": "Central Saloon", "area": "Pioneer Square", "source": "HistoryLink"},
-  {"name": "Eric Manegold", "role": "Co-owner of the building since 2022", "venue": "Central Saloon", "area": "Pioneer Square", "source": "HistoryLink"},
-  {"name": "Jodi Ecklund", "role": "Co-owner and talent buyer", "venue": "Clock-Out Lounge", "area": "Beacon Hill", "source": "South Seattle Emerald, 2018; The Stranger, Nov 2022 (recheck)"},
-  {"name": "Denise Burnside", "role": "Co-owner", "venue": "Clock-Out Lounge", "area": "Beacon Hill", "source": "South Seattle Emerald, 2018 (recheck)"},
-  {"name": "Matt Larson", "role": "Owner", "venue": "Skylark Cafe and Club", "area": "West Seattle", "source": "Westside Seattle, 2024 (recheck)"},
-  {"name": "Mackenzie Mercer", "role": "Talent buyer (likely out of date)", "venue": "Skylark Cafe and Club", "area": "West Seattle", "source": "West Seattle Blog, 2013"},
-  {"name": "Shaina Foley", "role": "General manager", "venue": "The Crocodile", "area": "Belltown", "source": "The Crocodile, June 2026"},
-  {"name": "Hunter Motto", "role": "Talent buyer (unconfirmed since the June 2026 ownership change)", "venue": "The Crocodile", "area": "Belltown", "source": "The Stranger, 2012 and 2022"},
-  {"name": "Jeff Rogness", "role": "Talent buyer since 2019", "venue": "Tractor Tavern", "area": "Ballard", "source": "Seattle Refined, Feb 2024; venue What We Book page"},
-  {"name": "Adam Prairie", "role": "Talent buyer", "venue": "Sunset Tavern", "area": "Ballard", "source": "The Stranger, Nov 2022", "page": "https://www.sunsettavern.com/booking/"},
-  {"name": "Ella Hicks", "role": "Booking Fellow", "venue": "The Vera Project", "area": "Seattle Center", "source": "Vera Project staff page"},
-  {"name": "Jed Smithson", "role": "Founder", "venue": "Nectar Lounge", "area": "Fremont", "source": "KNKX, Apr 2025"},
-  {"name": "Ken Stubblefield", "role": "General manager", "venue": "Nectar Lounge", "area": "Fremont", "source": "KNKX, Apr 2025"},
-  {"name": "Mario Abata", "role": "Talent buyer", "venue": "Nectar Lounge", "area": "Fremont", "source": "KNKX, Apr 2025"},
-  {"name": "Andy Palmer", "role": "Talent buyer", "venue": "Nectar Lounge", "area": "Fremont", "source": "KNKX, Apr 2025"},
-  {"name": "Linda Derschang", "role": "Co-owner", "venue": "Linda's Tavern", "area": "Capitol Hill", "source": "Capitol Hill Seattle Blog, Feb 2025"},
-  {"name": "Mike Leifur", "role": "Managing partner", "venue": "Linda's Tavern", "area": "Capitol Hill", "source": "Capitol Hill Seattle Blog, Feb 2025"},
-  {"name": "Jonah Bergman", "role": "Managing partner", "venue": "Linda's Tavern", "area": "Capitol Hill", "source": "Capitol Hill Seattle Blog, Feb 2025"},
-  {"name": "Michele Young", "role": "Manager", "venue": "Mecca Cafe", "area": "Lower Queen Anne", "source": "Venue site"},
-  {"name": "Jorge Sosa", "role": "Kitchen head", "venue": "Mecca Cafe", "area": "Lower Queen Anne", "source": "Venue site"},
-  {"name": "Joel Stedman", "role": "Owner", "venue": "Targy's Tavern", "area": "Upper Queen Anne", "source": "Queen Anne Historical Society"},
-  {"name": "Margo Stedman", "role": "Owner", "venue": "Targy's Tavern", "area": "Upper Queen Anne", "source": "Queen Anne Historical Society"},
-  {"name": "Dan Rankin", "role": "Co-owner and promoter (recheck)", "venue": "Airport Tavern Music Hall", "area": "Tacoma", "source": "whatnow.com, 2023"}
+  {
+   "name": "Celeste Lucas",
+   "role": "Owner",
+   "venue": "Slim's Last Chance",
+   "area": "Georgetown",
+   "source": "White Center Blog and Westside Seattle, Feb 1, 2026"
+  },
+  {
+   "name": "Michael Lucas",
+   "role": "Owner",
+   "venue": "Slim's Last Chance",
+   "area": "Georgetown",
+   "source": "White Center Blog and Westside Seattle, Feb 1, 2026"
+  },
+  {
+   "name": "Mason Reed",
+   "role": "Runs day to day since Feb 16, 2026 (Together In Music); also Tim's Tavern",
+   "venue": "Slim's Last Chance",
+   "area": "Georgetown",
+   "source": "White Center Blog and Westside Seattle, Feb 1, 2026"
+  },
+  {
+   "name": "Dana Sims",
+   "role": "Owner and talent buyer",
+   "venue": "El Corazón and The Funhouse",
+   "area": "Eastlake",
+   "source": "KOMO, The Stranger; venue booking page",
+   "page": "https://www.elcorazonseattle.com/booking-specs"
+  },
+  {
+   "name": "Kevin (last name not published)",
+   "role": "Booking",
+   "venue": "El Corazón",
+   "area": "Eastlake",
+   "source": "Venue booking page",
+   "page": "https://www.elcorazonseattle.com/booking-specs"
+  },
+  {
+   "name": "Guy Curtis",
+   "role": "Has run the club since 1990; co-owner of the building since 2022",
+   "venue": "Central Saloon",
+   "area": "Pioneer Square",
+   "source": "HistoryLink"
+  },
+  {
+   "name": "Eric Manegold",
+   "role": "Co-owner of the building since 2022",
+   "venue": "Central Saloon",
+   "area": "Pioneer Square",
+   "source": "HistoryLink"
+  },
+  {
+   "name": "Jodi Ecklund",
+   "role": "Co-owner and talent buyer",
+   "venue": "Clock-Out Lounge",
+   "area": "Beacon Hill",
+   "source": "South Seattle Emerald, 2018; The Stranger, Nov 2022 (recheck)"
+  },
+  {
+   "name": "Denise Burnside",
+   "role": "Co-owner",
+   "venue": "Clock-Out Lounge",
+   "area": "Beacon Hill",
+   "source": "South Seattle Emerald, 2018 (recheck)"
+  },
+  {
+   "name": "Matt Larson",
+   "role": "Owner",
+   "venue": "Skylark Cafe and Club",
+   "area": "West Seattle",
+   "source": "Westside Seattle, 2024 (recheck)"
+  },
+  {
+   "name": "Mackenzie Mercer",
+   "role": "Talent buyer (likely out of date)",
+   "venue": "Skylark Cafe and Club",
+   "area": "West Seattle",
+   "source": "West Seattle Blog, 2013"
+  },
+  {
+   "name": "Shaina Foley",
+   "role": "General manager",
+   "venue": "The Crocodile",
+   "area": "Belltown",
+   "source": "The Crocodile, June 2026"
+  },
+  {
+   "name": "Hunter Motto",
+   "role": "Talent buyer (unconfirmed since the June 2026 ownership change)",
+   "venue": "The Crocodile",
+   "area": "Belltown",
+   "source": "The Stranger, 2012 and 2022"
+  },
+  {
+   "name": "Jeff Rogness",
+   "role": "Talent buyer since 2019",
+   "venue": "Tractor Tavern",
+   "area": "Ballard",
+   "source": "Seattle Refined, Feb 2024; venue What We Book page"
+  },
+  {
+   "name": "Adam Prairie",
+   "role": "Talent buyer",
+   "venue": "Sunset Tavern",
+   "area": "Ballard",
+   "source": "The Stranger, Nov 2022",
+   "page": "https://www.sunsettavern.com/booking/"
+  },
+  {
+   "name": "Ella Hicks",
+   "role": "Booking Fellow",
+   "venue": "The Vera Project",
+   "area": "Seattle Center",
+   "source": "Vera Project staff page"
+  },
+  {
+   "name": "Jed Smithson",
+   "role": "Founder",
+   "venue": "Nectar Lounge",
+   "area": "Fremont",
+   "source": "KNKX, Apr 2025"
+  },
+  {
+   "name": "Ken Stubblefield",
+   "role": "General manager",
+   "venue": "Nectar Lounge",
+   "area": "Fremont",
+   "source": "KNKX, Apr 2025"
+  },
+  {
+   "name": "Mario Abata",
+   "role": "Talent buyer",
+   "venue": "Nectar Lounge",
+   "area": "Fremont",
+   "source": "KNKX, Apr 2025"
+  },
+  {
+   "name": "Andy Palmer",
+   "role": "Talent buyer",
+   "venue": "Nectar Lounge",
+   "area": "Fremont",
+   "source": "KNKX, Apr 2025"
+  },
+  {
+   "name": "Linda Derschang",
+   "role": "Co-owner",
+   "venue": "Linda's Tavern",
+   "area": "Capitol Hill",
+   "source": "Capitol Hill Seattle Blog, Feb 2025"
+  },
+  {
+   "name": "Mike Leifur",
+   "role": "Managing partner",
+   "venue": "Linda's Tavern",
+   "area": "Capitol Hill",
+   "source": "Capitol Hill Seattle Blog, Feb 2025"
+  },
+  {
+   "name": "Jonah Bergman",
+   "role": "Managing partner",
+   "venue": "Linda's Tavern",
+   "area": "Capitol Hill",
+   "source": "Capitol Hill Seattle Blog, Feb 2025"
+  },
+  {
+   "name": "Michele Young",
+   "role": "Manager",
+   "venue": "Mecca Cafe",
+   "area": "Lower Queen Anne",
+   "source": "Venue site"
+  },
+  {
+   "name": "Jorge Sosa",
+   "role": "Kitchen head",
+   "venue": "Mecca Cafe",
+   "area": "Lower Queen Anne",
+   "source": "Venue site"
+  },
+  {
+   "name": "Joel Stedman",
+   "role": "Owner",
+   "venue": "Targy's Tavern",
+   "area": "Upper Queen Anne",
+   "source": "Queen Anne Historical Society"
+  },
+  {
+   "name": "Margo Stedman",
+   "role": "Owner",
+   "venue": "Targy's Tavern",
+   "area": "Upper Queen Anne",
+   "source": "Queen Anne Historical Society"
+  },
+  {
+   "name": "Dan Rankin",
+   "role": "Co-owner and promoter (recheck)",
+   "venue": "Airport Tavern Music Hall",
+   "area": "Tacoma",
+   "source": "whatnow.com, 2023"
+  },
+  {
+   "name": "Jerry Everard",
+   "role": "Co-owner",
+   "venue": "Neumos",
+   "area": "Capitol Hill",
+   "source": "Capitol Hill Seattle Blog, Feb 2024"
+  },
+  {
+   "name": "Jason Lajeunesse",
+   "role": "Co-owner (hired as Neumos talent buyer in 2004)",
+   "venue": "Neumos",
+   "area": "Capitol Hill",
+   "source": "Capitol Hill Seattle Blog, Feb 2024"
+  },
+  {
+   "name": "Neumos ownership (Jerry Everard and Jason Lajeunesse)",
+   "role": "Owner group of Barboza, the room beneath Neumos",
+   "venue": "Barboza",
+   "area": "Capitol Hill",
+   "source": "Capitol Hill Seattle Blog, Feb 2024 (Barboza named as a Neumos-ownership room; recheck)"
+  },
+  {
+   "name": "The Comedy Tent (chairman Jimmy Miller)",
+   "role": "Owner since June 2026 (group behind Upright Citizens Brigade, Abso Lutely Productions, Bottlerocket Social Hall)",
+   "venue": "The Crocodile",
+   "area": "Belltown",
+   "source": "KOMO, June 8, 2026"
+  },
+  {
+   "name": "AEG Presents (formerly AEG Live)",
+   "role": "Owner and operator of the Showbox business since Dec 2007; books both rooms",
+   "venue": "The Showbox and Showbox SoDo",
+   "area": "Pike Place / SoDo",
+   "source": "The Stranger, Dec 13, 2007 (recheck)",
+   "page": "https://www.showboxpresents.com/"
+  },
+  {
+   "name": "Seattle Theatre Group (Josh LaBelle, CEO)",
+   "role": "Nonprofit operator",
+   "venue": "Paramount Theatre",
+   "area": "Downtown",
+   "source": "STG leadership page, Dec 2026",
+   "page": "https://www.stgpresents.org/about/leadership/"
+  },
+  {
+   "name": "Adam Zacks",
+   "role": "Chief Programming Officer, Seattle Theatre Group (programs the theatres)",
+   "venue": "Paramount Theatre",
+   "area": "Downtown",
+   "source": "STG leadership page, Dec 2026"
+  },
+  {
+   "name": "Seattle Theatre Group (Josh LaBelle, CEO)",
+   "role": "Nonprofit operator",
+   "venue": "Moore Theatre",
+   "area": "Downtown",
+   "source": "STG leadership page, Dec 2026",
+   "page": "https://www.stgpresents.org/about/leadership/"
+  },
+  {
+   "name": "Adam Zacks",
+   "role": "Chief Programming Officer, Seattle Theatre Group (programs the theatres)",
+   "venue": "Moore Theatre",
+   "area": "Downtown",
+   "source": "STG leadership page, Dec 2026"
+  },
+  {
+   "name": "Seattle Theatre Group (Josh LaBelle, CEO)",
+   "role": "Nonprofit operator",
+   "venue": "Neptune Theatre",
+   "area": "University District",
+   "source": "STG leadership page, Dec 2026",
+   "page": "https://www.stgpresents.org/about/leadership/"
+  },
+  {
+   "name": "Adam Zacks",
+   "role": "Chief Programming Officer, Seattle Theatre Group (programs the theatres)",
+   "venue": "Neptune Theatre",
+   "area": "University District",
+   "source": "STG leadership page, Dec 2026"
+  },
+  {
+   "name": "Seattle Theatre Group (Josh LaBelle, CEO)",
+   "role": "Leaseholder and operator since 2025",
+   "venue": "The 5th Avenue Theatre",
+   "area": "Downtown",
+   "source": "BroadwayWorld, Mar 28, 2025; STG leadership page"
+  },
+  {
+   "name": "John Dimitriou",
+   "role": "Owner (opened 1980); books the music",
+   "venue": "Dimitriou's Jazz Alley",
+   "area": "Denny Triangle",
+   "source": "KOMO / Seattle Refined, Dec 8, 2026"
+  },
+  {
+   "name": "Carla Dimitriou",
+   "role": "Owner",
+   "venue": "Dimitriou's Jazz Alley",
+   "area": "Denny Triangle",
+   "source": "KOMO / Seattle Refined, Dec 8, 2026"
+  },
+  {
+   "name": "Ari Dimitriou",
+   "role": "Public relations and marketing",
+   "venue": "Dimitriou's Jazz Alley",
+   "area": "Denny Triangle",
+   "source": "KOMO / Seattle Refined, Dec 8, 2026"
+  },
+  {
+   "name": "Rick Yoder",
+   "role": "Owner (bought the building in 1999)",
+   "venue": "The Triple Door",
+   "area": "Downtown",
+   "source": "Wikipedia (recheck)"
+  },
+  {
+   "name": "Ann Yoder",
+   "role": "Owner (bought the building in 1999)",
+   "venue": "The Triple Door",
+   "area": "Downtown",
+   "source": "Wikipedia (recheck)"
+  },
+  {
+   "name": "Reese Tanimura",
+   "role": "Owner since 2025 (bought from founders Tia Matthies, Steve Freeborn and Wayne Horvitz)",
+   "venue": "The Royal Room",
+   "area": "Columbia City",
+   "source": "KNKX, Dec 19, 2024"
+  },
+  {
+   "name": "Rainier Avenue Radio (Tony Benton, founder and station manager)",
+   "role": "Co-owner; occupies and programs the theater",
+   "venue": "Columbia City Theater",
+   "area": "Columbia City",
+   "source": "City of Seattle Daily Plan-It, May 20, 2022"
+  },
+  {
+   "name": "Cultural Space Agency (Matthew Richter)",
+   "role": "Co-owner of the property",
+   "venue": "Columbia City Theater",
+   "area": "Columbia City",
+   "source": "City of Seattle Daily Plan-It, May 20, 2022"
+  },
+  {
+   "name": "Ken Wallace",
+   "role": "Co-owner",
+   "venue": "Substation",
+   "area": "Fremont / Ballard",
+   "source": "The Stranger, undated (recheck)"
+  },
+  {
+   "name": "Dave West",
+   "role": "Co-owner",
+   "venue": "Substation",
+   "area": "Fremont / Ballard",
+   "source": "The Stranger, undated (recheck)"
+  },
+  {
+   "name": "Jeremy Rudo",
+   "role": "Co-owner",
+   "venue": "Substation",
+   "area": "Fremont / Ballard",
+   "source": "The Stranger, undated (recheck)"
+  },
+  {
+   "name": "Tim Basaraba (TBASA)",
+   "role": "Talent buyer",
+   "venue": "Substation",
+   "area": "Fremont / Ballard",
+   "source": "The Stranger, undated (recheck)"
+  },
+  {
+   "name": "Brianna Rettig",
+   "role": "Co-owner",
+   "venue": "Chop Suey",
+   "area": "Capitol Hill",
+   "source": "The Stranger, April 2016 (recheck)"
+  },
+  {
+   "name": "Nathan Chambers",
+   "role": "Talent buyer (recheck)",
+   "venue": "Chop Suey",
+   "area": "Capitol Hill",
+   "source": "The Stranger, April 2016 (recheck)"
+  },
+  {
+   "name": "Jason Lajeunesse",
+   "role": "Co-owner since 2013 (recheck)",
+   "venue": "Comet Tavern",
+   "area": "Capitol Hill",
+   "source": "Capitol Hill Seattle Blog, Nov 7, 2013 (recheck)"
+  },
+  {
+   "name": "Timothy Dooley",
+   "role": "Owner since 2022",
+   "venue": "Blue Moon Tavern",
+   "area": "University District",
+   "source": "Seattle Refined, Apr 19, 2024"
+  },
+  {
+   "name": "Kate Nagle-Caraluzzo",
+   "role": "Executive Director since June 2024",
+   "venue": "Town Hall Seattle",
+   "area": "First Hill",
+   "source": "Town Hall Seattle, June 3, 2024"
+  },
+  {
+   "name": "Nathan Marion",
+   "role": "Co-founder and Executive Director, Abbey Arts",
+   "venue": "Fremont Abbey Arts Center",
+   "area": "Fremont",
+   "source": "Fremont Abbey About page, Dec 2026"
+  },
+  {
+   "name": "Conor Byrne Pub Cooperative",
+   "role": "Member-owned cooperative (owner)",
+   "venue": "Conor Byrne Pub",
+   "area": "Ballard",
+   "source": "Conor Byrne Pub Cooperative team page, Dec 2026",
+   "page": "https://conorbyrnepub.squarespace.com/coop/team"
+  },
+  {
+   "name": "Adria Dukich",
+   "role": "Board president, Conor Byrne Pub Cooperative",
+   "venue": "Conor Byrne Pub",
+   "area": "Ballard",
+   "source": "Conor Byrne Pub Cooperative team page, Dec 2026"
+  },
+  {
+   "name": "Leigh Bezezekoff",
+   "role": "Marketing and ticketing manager (also Tractor Tavern)",
+   "venue": "Conor Byrne Pub",
+   "area": "Ballard",
+   "source": "Conor Byrne Pub Cooperative team page, Dec 2026"
+  },
+  {
+   "name": "Dan Cowan",
+   "role": "Founder (opened it in 1994); current owner not named",
+   "venue": "Tractor Tavern",
+   "area": "Ballard",
+   "source": "Seattle Refined, Feb 7, 2024"
+  },
+  {
+   "name": "Semon Tesfai",
+   "role": "Owner (one of the venue's two 'Caretakers')",
+   "venue": "The Rendezvous",
+   "area": "Belltown",
+   "source": "The Rendezvous website, Dec 2026"
+  },
+  {
+   "name": "Jamie Lee",
+   "role": "Owner (one of the venue's two 'Caretakers')",
+   "venue": "The Rendezvous",
+   "area": "Belltown",
+   "source": "The Rendezvous website, Dec 2026"
+  },
+  {
+   "name": "One Roof Sports and Entertainment (Seattle Kraken ownership group, led by Samantha Holloway)",
+   "role": "Majority owner since March 2026",
+   "venue": "Climate Pledge Arena",
+   "area": "Seattle Center",
+   "source": "FOX Sports, Mar 23, 2026"
+  },
+  {
+   "name": "Oak View Group",
+   "role": "Operator and minority owner",
+   "venue": "Climate Pledge Arena",
+   "area": "Seattle Center",
+   "source": "FOX Sports, Mar 23, 2026"
+  },
+  {
+   "name": "First & Goal LLC",
+   "role": "Operator; books event space through its booking page",
+   "venue": "Lumen Field, Lumen Field Event Center and WAMU Theater",
+   "area": "Pioneer Square / SoDo",
+   "source": "Lumen Field event booking page, Dec 2026",
+   "page": "https://www.lumenfield.com/event-booking"
+  }
  ]
 }

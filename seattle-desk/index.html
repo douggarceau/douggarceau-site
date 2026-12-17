@@ -181,7 +181,8 @@ function buildVenues(){
   const byG={};G.forEach(i=>(byG[i.town]=byG[i.town]||[]).push(i));
   /* owners and bookers, matched by venue name */
   const PEO=(D.people&&D.people.people)||[];
-  const staff=name=>{const k=key(name);return PEO.filter(p=>{const v=key(p.venue);return v===k||v.includes(k)||k.includes(v.split(' and ')[0])&&k.length>4});};
+  const has=(a,b)=>(' '+a+' ').includes(' '+b+' ');
+  const staff=name=>{const k=key(name);return PEO.filter(p=>{const v=key(p.venue);return v===k||has(v,k)||(has(k,v.split(' and ')[0])&&k.length>4)});};
   const V=((D.vg&&D.vg.places)||[]).map(v=>({name:v.n,town:v.h||'Neighborhood not listed',s:`<b>${esc(v.n)}</b>`,sub:esc(v.c||''),
     t:norm([v.n,v.c,v.h,v.a,v.e,'venue',staff(v.n).map(p=>p.name).join(' ')].join(' ')),
     b:()=>{const st=staff(v.n);
