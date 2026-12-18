@@ -1,0 +1,99 @@
+{
+ "T4": {
+  "eligible_reports": [],
+  "eligible_types": 0,
+  "required": 10,
+  "result": "untestable (fewer than 10 eligible types)",
+  "tottori_if_rule_means_head_pointing": {
+   "ccw_head_to_tail": 15,
+   "cw": 4,
+   "share": 0.789,
+   "p": 0.0192
+  },
+  "tottori_if_rule_means_head_to_tail": {
+   "ccw_head_to_tail": 4,
+   "cw": 15,
+   "share": 0.211,
+   "p": 0.0192
+  }
+ },
+ "yokosuka": {
+  "types": [
+   4,
+   1
+  ],
+  "molds": [
+   3,
+   1
+  ],
+  "p_types": 0.375
+ },
+ "within_castle_uniformity": {
+  "note": "exploratory, chosen after reading; direction-blind; types within a castle are copies of each other, so p values are optimistic",
+  "castles": {
+   "izumo_molds": {
+    "split": [
+     26,
+     6
+    ],
+    "majority_share": 0.812,
+    "p": 0.0005
+   },
+   "numata": {
+    "split": [
+     1,
+     7
+    ],
+    "majority_share": 0.875,
+    "p": 0.0703
+   },
+   "kiyosu": {
+    "split": [
+     15,
+     4
+    ],
+    "majority_share": 0.789,
+    "p": 0.0192
+   },
+   "nagasaki_area": {
+    "split": [
+     8,
+     3
+    ],
+    "majority_share": 0.727,
+    "p": 0.2266
+   },
+   "wakabayashi": {
+    "split": [
+     3,
+     0
+    ],
+    "majority_share": 1.0,
+    "p": 0.25
+   },
+   "tottori": {
+    "split": [
+     15,
+     4
+    ],
+    "majority_share": 0.789,
+    "p": 0.0192
+   },
+   "yokosuka": {
+    "split": [
+     4,
+     1
+    ],
+    "majority_share": 0.8,
+    "p": 0.375
+   }
+  },
+  "fisher_X": 43.889,
+  "df": 14,
+  "combined_p": 6.17e-05,
+  "combined_p_izumo_by_type": 0.000616,
+  "units": 97,
+  "units_on_local_majority": 78,
+  "share_on_local_majority": 0.804
+ }
+}

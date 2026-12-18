@@ -1,0 +1,17 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-18T02:20Z (cycle 23), before any web search or source was opened in this session",
+ "question": "Outside Izumo (Matsue, Toda) and Numata, do three-comma whirls on early modern castle eave tiles still turn mostly counterclockwise from round head to thin tail, when only reports that state their reading rule are counted?",
+ "disclosure": "Cycle 22 already saw Kiyosu (15 of 19 'left'), Nagasaki (8 of 11 'left') and Wakabayashi (3 of 3 'left') without rules. If any of those reports is later found to state a rule elsewhere in its text, it is reported separately and not used for T4, because its counts were seen before this filing.",
+ "definitions": {
+  "direction": "Converted to one rule only when the report states its own: follow the comma from the round head to the thin tail on the tile face; counterclockwise (CCW) or clockwise (CW). A report that names direction by the way the head faces is converted (head facing clockwise = tail running CCW). A report that only shows drawings is used only if the drawing direction is described in its text.",
+  "unit": "One type (design) per report. Molds and single tiles are listed but not used for the test.",
+  "eligible": "Early modern castle sites (about 1580-1868) outside Shimane Prefecture and outside Numata, with direction stated type by type and a stated reading rule."
+ },
+ "predictions": {
+  "T4": "Pooled over eligible reports, at least 70% of types run CCW head to tail, and a two-sided binomial test against 50/50 gives p < 0.05. Requires at least 10 eligible types; with fewer, T4 is recorded as untestable, not as failed.",
+  "T5": "Fukushima and Sukigara 1992 (Osaka Castle) or Kashiwagi 1996 (Kofu Castle), if readable, already report a count by direction. If so, INV-012's count is prior knowledge for that castle."
+ },
+ "rejection": "If T4 fails (share under 70% or p >= 0.05 with at least 10 types), the Izumo majority is treated as a regional or workshop habit, not a national one.",
+ "multiple_testing": "Only T4 is a significance test this session."
+}

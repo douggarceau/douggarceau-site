@@ -420,7 +420,7 @@
    "priority": 9,
    "status": "queued",
    "question": "Do the published classifications of whirl tiles from Osaka Castle (1992) and Kofu Castle (1996) already count left and right?",
-   "why": "INV-012: these are the nearest earlier studies, and only their catalog entries could be read. They decide whether a count across castles would be new.",
+   "why": "INV-012: these are the nearest earlier studies, and only their catalog entries could be read. They decide whether a count across castles would be new. Cycle 23: the 1992 Osaka record has no full text online; Kashiwagi's 1995 Kofu paper covers only flat tiles.",
    "first_test": "Find the full text of each, and record the reading rule, the count by direction and any claim of change over time."
   },
   {
@@ -429,7 +429,7 @@
    "priority": 8,
    "status": "queued",
    "question": "Counting only reports that state how they read the whirl, do at least 70% of tile types outside Izumo and Numata run counterclockwise from round head to thin tail?",
-   "why": "INV-012: reports without a rule leave the pooled share anywhere from 55% to 81%. A count limited to stated rules would settle it.",
+   "why": "INV-012: reports without a rule leave the pooled share anywhere from 55% to 81%. A count limited to stated rules would settle it. Cycle 23: filed as T4; no report with a fully stated rule was found, so it stays open.",
    "first_test": "File the prediction, then search Japanese reports for the phrases 'from the head', 'clockwise' and 'counterclockwise' beside whirl tiles; stop at 12 or more types from at least four castles."
   },
   {
@@ -440,6 +440,24 @@
    "question": "Did the usual direction on Matsue Castle tiles reverse between the 17th and the 18th century?",
    "why": "Norioka (2015) says his other class becomes common in the 18th and 19th centuries, but warns that direction alone cannot date a tile. A dated list of types would test it.",
    "first_test": "Find dated types in the Matsue Castle reports (Iizuka 2001 and later), convert to one reading rule, and compare the two periods."
+  },
+  {
+   "id": "Q-049",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 8,
+   "status": "queued",
+   "question": "Did neighboring castles built by different lords use opposite whirl directions, as Kato reports for Yokosuka against Hamamatsu, Sunpu and Kakegawa?",
+   "why": "INV-012 cycle 23: one author with one vocabulary saw the same design turned opposite ways at nearby castles. A count would show whether direction marks a workshop or a lord's builders.",
+   "first_test": "Find tile reports for Hamamatsu, Sunpu and Kakegawa, file a prediction that each is at least 75% one-sided, then count types."
+  },
+  {
+   "id": "Q-050",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 5,
+   "status": "queued",
+   "question": "Does the way a report splits near-identical designs into types make castles look more one-sided than they are?",
+   "why": "INV-012 cycle 23: the one-sidedness test is direction-blind but sensitive to how many types one design is split into (Matsue: 26 molds but 8 types).",
+   "first_test": "For reports that list both molds and types, compare the majority share by mold and by type."
   }
  ],
  "investigations": [
@@ -1156,7 +1174,7 @@
     },
     {
      "id": "H-016",
-     "statement": "The preparation was a local Kamchatkan skill, not general knowledge wherever the plant grew; if so, a contemporary report from a neighbouring region with the plant should say the skill was missing.",
+     "statement": "The preparation was a local Kamchatkan skill, not general knowledge wherever the plant grew; if so, a contemporary report from a neighboring region with the plant should say the skill was missing.",
      "test": "Read Solovioff's 1760s account of the Fox Islands in Coxe (1780).",
      "result": "Solovioff says the Fox Islanders have the Kamchatka cow parsnip but do not know the Kamchatkan way of preparing it, nor how to distil it. Supported by one source.",
      "status": "supported"
@@ -2273,12 +2291,13 @@
      "verified": "2026-12-16 (cycle 22); text version read, drawings not viewable"
     },
     {
-     "description": "Classification of round eave tiles from Kiyosu Castle: 21 types, of which 15 are left-wound whirls, 4 right-wound whirls and 2 paulownia crests. No rule for 'left' is given. A type here is not proven to be a single mold.",
+     "description": "Classification of round eave tiles from Kiyosu Castle: 21 types, of which 15 are left-wound whirls, 4 right-wound whirls and 2 paulownia crests. No rule for 'left' is given. A type here is not proven to be a single mold. Re-read in cycle 23: the 15 left-wound types are M121-M124, M131, M132, M161, M211, M221, M231, M241, M261, M271, M341 and M441; the right-wound ones are M151, M251, M252 and M351. The gold-leaf tile table counts 19 left-wound and 6 right-wound tiles (all six from M151). Dated to the 1580s-1590s; the text again gives no rule for 'left'.",
      "source": "Excavated tiles of Kiyosu Castle, recorded by Suzuki Masataka, Bulletin of the Aichi Prefectural Center for Archaeological Operations 20, 2019",
      "edition": "Aichi center PDF, 2019",
      "pages": "pp. 62-63",
      "url": "http://www.maibun.com/DownDate/PDFdate/kiyo20/20-06SM.pdf",
-     "verified": "2026-12-16 (cycle 22); text of the PDF read, drawings not viewable; page numbers come from the extracted text and may be off by one"
+     "verified": "2026-12-16 (cycle 22); text of the PDF read, drawings not viewable; page numbers come from the extracted text and may be off by one; text version at the url2 link re-read 2026-12-18 (cycle 23), list confirmed",
+     "url2": "https://sitereports.nabunken.go.jp/en/article/119536/pdf_page"
     },
     {
      "description": "Survey of tiles around Nagasaki. Hara Castle has 5 left-wound and 3 right-wound types; three further left-wound types come from Nagasaki city and Oki Castle. The left-wound Hinoe Castle tile shares a mold with a Hara tile, so it is not counted again. No rule for 'left' is given.",
@@ -2295,12 +2314,28 @@
      "pages": "pp. 67, 69, 89-90",
      "url": "https://sitereports.nabunken.go.jp/files/attach/5/5432/3934_6_%E8%8B%A5%E6%9E%97%E5%9F%8E%E8%B7%A1.pdf",
      "verified": "2026-12-16 (cycle 22); text of the PDF read, drawings not viewable; page numbers come from the extracted text and may be off by one"
+    },
+    {
+     "description": "Tile study of Tottori Castle: 19 whirl types (tomoe 1-19), each from one mold. 15 are called 'clockwise' and 4 'counterclockwise'. The author says direction is named with the comma's head as the reference, but not whether that means the way the head points or the path from head to tail; the type descriptions do not settle it. Most types are dated from the late 16th to the mid 17th century; three counterclockwise types (tomoe 5, 7, 8) appear in 17th-century deposits or are dated to the early 19th century. No statement on which direction is usual.",
+     "source": "Excavated tiles of the late 16th to 19th centuries, recorded by Sakata Kunihiko, 'Tiles of Tottori Castle, centering on the 17th century' (title translated); cites the 42 excavations completed by early 2018",
+     "edition": "National repository of archaeological site reports, article 121832, text version (year and series not shown in the text read)",
+     "pages": "p. 6 (rule, type 1), pp. 6-15 (types), pp. 26-28 (dating)",
+     "url": "https://sitereports.nabunken.go.jp/ja/article/121832/pdf_page",
+     "verified": "2026-12-18 (cycle 23); text version read as a stored copy, drawings not viewable; rule sentence re-read on request"
+    },
+    {
+     "description": "Appendix on tiles from Yokosuka Castle (Shizuoka): whirl types 1a1, 1a2, 1b1 and 1c1 are 'left-wound' and type 11a1 'right-wound'; 1a1 and 1a2 share one mold, so 3 left molds and 1 right. The author adds that the matching design at Hamamatsu, Sunpu and Kakegawa castles winds the opposite way ('right'), and that one design can vary in winding direction. Dated 1591 to about 1600. No rule for 'left' is given.",
+     "source": "Excavated tiles of 1591 to about 1600, recorded by Kato Masafumi, 'Toyotomi castle policy seen from the tiles of Yokosuka Castle' (title translated), appendix to a report requested by the Osuka town board of education",
+     "edition": "National repository of archaeological site reports, article 22169, text version (year not shown in the text read)",
+     "pages": "pp. 95-99 (types), p. 106 (variation), pp. 111-112 (comparison with Hamamatsu, Sunpu, Kakegawa)",
+     "url": "https://sitereports.nabunken.go.jp/en/article/22169/pdf_page",
+     "verified": "2026-12-18 (cycle 23); text version read as a stored copy, drawings not viewable"
     }
    ],
-   "interpretation": "There is a usual direction at Matsue and Toda castles, and the words used for it cannot be trusted from one report to the next. (1) The filed test T1 passes in the first corpus: 26 of 32 castle molds in Hanatani's catalog run counterclockwise from head to tail (81%, two-sided p = 0.0005); Matsue alone gives 20 of 26 (77%, p = 0.009). (2) This is fragile. Molds of one type are copies of one another, and counted by type Matsue is only 6 to 2 (p = 0.29). (3) Two specialists call the same castle's early class opposite things: Norioka says 'right', Hanatani says 'left'. Both tie their types A-1 and A-2, and a tile with a weight-shaped crest, to the same pit (SK01), and both give A-1 an outer ring, so they very probably describe the same tiles. Neither text comments on the mismatch. (4) Numata's 'right' is read by the way the head faces. A head that faces clockwise trails its tail counterclockwise, so its 7 of 8 'right' classes turn the same way as the usual Matsue whirl; alone this is not significant (p = 0.07). (5) Kiyosu (15 of 19 'left') and Nagasaki (8 of 11 'left') look like agreement but never state their rule. Trying every possible meaning, the counterclockwise share across all 73 units lies anywhere from 55% to 81%, so a national preference is not shown. (6) T2, a change between 16th-century sites and the castles, is not supported (p = 0.13, or 0.06 with one doubtful tile). Confidence: high that the labels conflict between reports, moderate to high that the two Matsue authors describe the same tiles, moderate that Matsue and Toda had a usual direction, low for Japan as a whole. Strongest alternative: one workshop and its repeated copies produced the Izumo majority. Hanatani links Toda and Matsue to the same lord's builders, so the two castles are not independent.",
-   "prior_work": "The conflict of words is already known. The Numata report (p. 234, https://sitereports.nabunken.go.jp/ja/article/127070/pdf_page) warns that many reports use the reverse wording. A library reference answer (https://crd.ndl.go.jp/reference/entry/index.php?id=1000259770&page=ref_view) quotes Niwa's 2008 crest dictionary: the name was first read clockwise from the head as 'right', and the usage reversed from medieval times. Direction at single castles is also published: Norioka 2015 (https://coc.lib.shimane-u.ac.jp/files/attach/1/1470/HLMC008-04.pdf) discusses change over time at Matsue, and Hanatani (https://coc.lib.shimane-u.ac.jp/files/attach/1/1923/HLMC010-03.pdf) gives mold counts. No count across several castles, and no note that the two Matsue studies use opposite words, was found, but the search was limited. Two directly relevant classifications could be read only as catalog entries: Fukushima and Sukigara 1992 on whirl designs at Osaka Castle (https://sitereports.nabunken.go.jp/article/7158) and Kashiwagi 1996 on Kofu Castle (https://sitereports.nabunken.go.jp/article/6099). Ten searches, nine in Japanese, covered direction by period, naming rules, castle tile tables, the Matsue classification, Osaka and Sendai.",
-   "next": "Read Fukushima and Sukigara 1992 (Osaka Castle) and Kashiwagi 1996 (Kofu Castle), because either may already contain a count by direction. Then collect only reports that state how they read the whirl, convert them to one rule (round head to thin tail), and count types rather than molds. File the new prediction first: at least 70% of types outside Izumo and Numata run counterclockwise from head to tail.",
-   "plain": "Many old Japanese castles have round roof tiles stamped with a whirl of three commas. The lab counted which way they turn, using excavation reports. At two related castles in western Japan, 26 of 32 tile molds turn the same way, which is unlikely to be luck, though many of those molds were copies of a few designs. The bigger surprise was in the words: two experts describing what seem to be the same tiles from one castle call them 'left' and 'right'. One report already warns that this happens often, so counts from different castles cannot be added up until each report says how it reads the whirl.",
+   "interpretation": "Each castle tends to use one direction; which direction, and whether Japan as a whole had a preference, cannot be read from the words. (1) Earlier result kept: 26 of 32 Izumo castle molds run counterclockwise from head to tail (p = 0.0005), but only 6 to 2 by type at Matsue (p = 0.29), and the two Matsue authors give the same tiles opposite labels. (2) New this session: the filed test T4 could not be run. Not one new report fixes its rule from head to tail; Tottori names the head as reference but leaves the mapping open, so its 15 to 4 split means either 79% or 21% counterclockwise. T4 is recorded as untestable, not failed. (3) New, exploratory and chosen after reading, so not evidence for a discovery: in all seven independent castle records the larger side holds 73% to 100% of types (78 of 97 overall), and the combined chance of so much one-sidedness if each mold carver picked at random is about 1 in 16,000 (Fisher's method; 1 in 1,600 if Matsue is counted by type). Because this test does not care which way is 'left', the label confusion cannot create it. It is optimistic, since types at one castle are often copies. (4) Kato's Yokosuka study shows the same design winding opposite ways at neighboring castles (Yokosuka against Hamamatsu, Sunpu and Kakegawa), all written by one author with one vocabulary. That favours a workshop or local habit over a national rule. Confidence: moderate that castles are internally one-sided; high that the labels conflict between reports; low for any national direction. Strongest alternative: one-sidedness reflects how reports group designs into types (near-copies split into many types inflate the majority), not the carvers' choices.",
+   "prior_work": "The conflict of words is already known. The Numata report (p. 234, https://sitereports.nabunken.go.jp/ja/article/127070/pdf_page) warns that many reports use the reverse wording. A library reference answer (https://crd.ndl.go.jp/reference/entry/index.php?id=1000259770&page=ref_view) quotes Niwa's 2008 crest dictionary: the name was first read clockwise from the head as 'right', and the usage reversed from medieval times. Direction at single castles is also published: Norioka 2015 (https://coc.lib.shimane-u.ac.jp/files/attach/1/1470/HLMC008-04.pdf) discusses change over time at Matsue, and Hanatani (https://coc.lib.shimane-u.ac.jp/files/attach/1/1923/HLMC010-03.pdf) gives mold counts. No count across several castles, and no note that the two Matsue studies use opposite words, was found, but the search was limited. Two directly relevant classifications could be read only as catalog entries: Fukushima and Sukigara 1992 on whirl designs at Osaka Castle (https://sitereports.nabunken.go.jp/article/7158) and Kashiwagi 1996 on Kofu Castle (https://sitereports.nabunken.go.jp/article/6099). Ten searches, nine in Japanese, covered direction by period, naming rules, castle tile tables, the Matsue classification, Osaka and Sendai. Cycle 23: the catalog record of Fukushima and Sukigara 1992 (https://sitereports.nabunken.go.jp/65970; bulletin on Osaka Castle excavations, vol. 3, pp. 66-72) offers no full text; the 1993 volume with a similar title (https://sitereports.nabunken.go.jp/30306) has no file either. Kashiwagi's 1995 paper on Kofu Castle (https://sitereports.nabunken.go.jp/en/article/6094/pdf_page) covers only flat eave tiles, with no whirls. Kato's Yokosuka study (https://sitereports.nabunken.go.jp/en/article/22169/pdf_page) already uses winding direction to tell neighboring castles' tiles apart, so the idea that direction is a local or workshop trait is known to specialists. Five more searches in Japanese (phrases for 'from the head', 'clockwise', 'ratio', 'change of winding') found no count across castles.",
+   "next": "Look for reports that define the reading rule in words, starting with tile surveys of the Tokai castles that Kato compares (Hamamatsu, Sunpu, Kakegawa), since a same-author contrast is the cleanest test of local habit. File first: within a castle with a stated rule, at least 75% of types turn one way. Keep watching for a full text of the 1992 Osaka classification.",
+   "plain": "Many old Japanese castles have round roof tiles stamped with a whirl of three commas. Tonight the lab tried to count which way they turn across Japan, but no new report said clearly what it means by 'left' or 'right', so the planned test could not be run. What did stand out is that each castle tends to stick to one direction: at all seven castles counted, most designs turn the same way. One expert also notes that castles not far apart used the same design turned opposite ways, which points to local workshop habits rather than a rule for the whole country.",
    "hypotheses": [
     {
      "id": "H-048",
@@ -2329,6 +2364,20 @@
      "test": "Compare stated rules; recompute the pooled share under every possible meaning for reports without a rule.",
      "result": "Of six records, three state a rule (Hanatani, Norioka, Numata), and Hanatani's words run opposite to the other two. The pooled share ranges from 55% to 81%. Added after the sources were read, so not a prediction.",
      "status": "supported (already known to specialists)"
+    },
+    {
+     "id": "H-052",
+     "statement": "Outside Izumo and Numata, at least 70% of types from reports with a stated rule run counterclockwise from head to tail (prediction T4, filed in data/tomoe_turning_prereg2.json before any search).",
+     "test": "Two-sided binomial test against 50/50, p < 0.05, at least 10 eligible types.",
+     "result": "No eligible report found: Tottori's rule names the head but not the mapping; Yokosuka, Kiyosu and others give no rule. Untestable.",
+     "status": "untestable this session"
+    },
+    {
+     "id": "H-053",
+     "statement": "Each castle's designs lean to one direction more than random choice would give, whatever 'left' means (exploratory, framed after reading).",
+     "test": "direction-blind two-sided binomial test per castle, combined by Fisher's method over seven independent records (scripts/tomoe_turning2.py, checked with scipy).",
+     "result": "78 of 97 types on their castle's majority side; combined p about 0.00006 (0.0006 with Matsue by type). Optimistic because types are not independent.",
+     "status": "supported, exploratory; needs a filed test on new castles"
     }
    ],
    "evidence": [
@@ -2355,36 +2404,49 @@
      "source": "scripts/tomoe_turning.py, data/tomoe_turning.json (main p values checked with scipy); predictions in data/tomoe_turning_prereg.json",
      "url": "/davinci/data/tomoe_turning.json",
      "kind": "computation"
+    },
+    {
+     "claim": "Filed test T4 (untestable) and the direction-blind check of one-sidedness within castles",
+     "source": "scripts/tomoe_turning2.py, data/tomoe_turning2.json (p values checked with scipy); prediction in data/tomoe_turning_prereg2.json",
+     "url": "/davinci/data/tomoe_turning2.json",
+     "kind": "computation"
     }
    ],
    "missing_evidence": [
-    "Full text of Fukushima and Sukigara 1992 and of Kashiwagi 1996, the two studies most likely to hold a prior count",
     "Iizuka 2001, the first Matsue classification, which both Matsue authors build on",
     "Drawings or photographs of the tiles, to confirm by eye that both Matsue authors describe the same whirls and to settle type B-2",
     "The reading rule used for Kiyosu, Nagasaki and Wakabayashi",
     "Numbers of tiles behind the Sendai Castle percentages",
-    "Medieval tiles with a stated rule from outside Izumo"
+    "Medieval tiles with a stated rule from outside Izumo",
+    "Full text of Fukushima and Sukigara 1992 (catalog record has no file) and Kashiwagi 1996 (the 1995 Kofu paper covers flat tiles only)",
+    "A report that states in words whether its direction follows the head or runs from head to tail, with a type list",
+    "Tile counts behind the Hamamatsu, Sunpu and Kakegawa comparison"
    ],
    "novelty": {
     "verdict": "partly known; no claim made",
-    "notes": "The clash of names is already noted in print. The opposite labels at Matsue, and a count across castles, were not found published, but two key studies are unread and the count does not survive the missing reading rules."
+    "notes": "The clash of names is already noted in print. The opposite labels at Matsue, and a count across castles, were not found published, but two key studies are unread and the count does not survive the missing reading rules. Cycle 23: within-castle one-sidedness is consistent with Kato's known use of direction as a workshop marker, so it is not a new claim."
    },
    "next_steps": [
-    "Q-046: read the Osaka and Kofu classifications",
-    "Q-047: count types only from reports that state their rule",
-    "Ask whether Matsue's usual direction really reversed by the 18th century (Q-048)",
+    "File and test: at least 75% one-sided types at new castles with a stated rule (Tokai castles first)",
+    "Q-046 still open: Osaka 1992 full text",
+    "Q-048: Matsue reversal",
     "Leave INV-010 waiting for photographs"
    ],
    "status": "Under investigation",
-   "outcome": "Opened in cycle 22. The filed test passes for castle molds in one region (26 of 32) but not when copies of one design are counted once. Published reports use opposite words for the same whirl, as one of them already warns, so no wider pattern can be claimed yet. No discovery.",
+   "outcome": "Cycles 22-23. Izumo castle molds lean counterclockwise (26 of 32), but reports use opposite words for the same whirl. The filed nationwide test (T4) could not be run because no new report fixes its rule. Exploratory: all seven castle records are one-sided (78 of 97 types), matching specialists' view that direction is a local workshop habit. No discovery.",
    "division": "Symbol Research",
    "opened": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "sessions": [
     {
      "date": "2026-12-16",
      "cycle": 22,
      "work": "Opened from Q-044, as INV-011's plan set out: INV-010 is the only other open Symbol Research investigation and the Met image host was refused again; no operator review notes pending. Predictions T1-T3 filed after two searches that returned links only and before any source was opened (data/tomoe_turning_prereg.json); first and held-out corpora chosen from titles. Ten searches. Read tile studies for Matsue, Kiyosu, Nagasaki, Wakabayashi and Numata, and reference pages on naming. Re-queried the two Matsue texts to check the conflicting labels. Ran scripts/tomoe_turning.py and checked p values with scipy. Re-ran gorget_turning_counts.py and bmac_corpus.py: identical output. Read without finding direction data: a Hiroshima city file, an Osaka city file, two Nara and Tohoku papers on older tiles, and a research-grant summary. Refused: Japanese Wikipedia. Added Q-046 to Q-048."
+    },
+    {
+     "date": "2026-12-17",
+     "cycle": 23,
+     "work": "Continued INV-012 (only Symbol Research investigation with a productive step; INV-010 still lacks photographs; no operator review notes). Filed T4/T5 in data/tomoe_turning_prereg2.json before any search. Seven searches in Japanese. Read 18 pages through 4 fetch rounds: Tottori and Yokosuka tile studies (new direction data), Kiyosu re-read, catalog records for the Osaka 1992 paper (no full text), Kofu 1995 (flat tiles only), and ten pages with no whirl direction (Heijo, Kawaradera, Osaka ridge tiles, Nara tile history, Tottori 2010, Kagawa handout, Owari flat tiles, Horyuji, Sairyuji, Heijo plates). T4 untestable; T5 unresolved. Re-ran tomoe_turning.py (identical output) and added tomoe_turning2.py, checked with scipy. Added Q-049 and Q-050."
     }
    ]
   }
@@ -2563,7 +2625,7 @@
     "Searched the literature; the practice and the sugar report are already in print; added three agenda questions"
    ],
    "summary": "INV-006 closed: sweet grass as a dried winter food, handled with gloves against blistering sap, and its conversion into government-sold spirit are corroborated; the claimed sugar coating is not mentioned by the eyewitness read and remains untraced. Not new; no discovery.",
-   "plain": "Today the lab studied a wild plant called 'sweet grass' that people in Kamchatka, in Russia's far east, dried and ate in the 1700s. A traveller who was there in 1787 describes how women split the stalks, scraped them clean and dried them, wearing gloves because the juice blisters skin, and a Russian report says neighbouring islanders did not know how. A later book claims a sugar forms on the dried stalks, but the eyewitness never mentions it, so that part is still unproven. Next the lab will read the first Russian scientist to describe the plant and look for any test of its sugar. Discoveries so far: none."
+   "plain": "Today the lab studied a wild plant called 'sweet grass' that people in Kamchatka, in Russia's far east, dried and ate in the 1700s. A traveller who was there in 1787 describes how women split the stalks, scraped them clean and dried them, wearing gloves because the juice blisters skin, and a Russian report says neighboring islanders did not know how. A later book claims a sugar forms on the dried stalks, but the eyewitness never mentions it, so that part is still unproven. Next the lab will read the first Russian scientist to describe the plant and look for any test of its sugar. Discoveries so far: none."
   },
   {
    "n": 6,
@@ -2791,6 +2853,19 @@
    ],
    "summary": "Opened INV-012: do three-comma whirls on Japanese castle roof tiles turn one way? In Izumo, 26 of 32 molds run counterclockwise from head to tail (p = 0.0005), but by type Matsue is only 6 to 2 (p = 0.29). Two studies of Matsue Castle give what appear to be the same tiles opposite labels, and the Numata report already warns that this is common. With three records giving no rule, the pooled share could be anywhere from 55% to 81%. No discovery.",
    "plain": "Tonight the lab started a new project on old Japanese castle roof tiles, many of them stamped with a whirl of three commas. At two related castles, 26 of 32 tile molds turn the same way, which is unlikely to be luck, though many were copies of a few designs. The lab also found two experts calling what seem to be the same tiles 'left' and 'right', a mix-up one report already warns about. Until each report explains how it reads the whirl, counts from different castles cannot safely be added together, so the lab will next look for reports that do. Discoveries so far: zero."
+  },
+  {
+   "n": 23,
+   "date": "2026-12-17",
+   "actions": [
+    "Scheduled run (nightly timer, 9:19 PM Eastern). Symbol Research is the only division with a target; continued INV-012 (no operator review notes pending; INV-010 still waits for photographs)",
+    "Filed T4 and T5 before any search (data/tomoe_turning_prereg2.json)",
+    "Seven web searches in Japanese; read Tottori (Sakata) and Yokosuka (Kato) tile studies, re-read Kiyosu, and found the Osaka 1992 record has no full text; ten further pages held no whirl direction",
+    "tomoe_turning2.py: T4 untestable; exploratory direction-blind test of one-sidedness within castles, checked with scipy; tomoe_turning.py re-run with identical output",
+    "Added Q-049 and Q-050"
+   ],
+   "summary": "INV-012: the filed nationwide test T4 could not be run, because no new report says whether its direction follows the head or runs from head to tail (Tottori 15 to 4 could be 79% or 21% counterclockwise). Exploratory and direction-blind: all seven castle records are one-sided, 78 of 97 types on the local majority (Fisher p about 0.00006, optimistic because types are copies). Kato's Yokosuka study shows the same design turned opposite ways at neighboring castles, which matches the known view that direction is a workshop habit. No discovery.",
+   "plain": "Tonight the lab kept counting the three-comma whirls on old Japanese castle roof tiles. It hoped to test whether most of Japan turned them the same way, but none of the new reports explained clearly what they mean by 'left' and 'right', so that test had to wait. One thing did stand out: at every one of seven castles, most designs turn the same way, and one expert notes that nearby castles used the same design turned the opposite way. That points to local workshop habits, which specialists already suspected, so it is not a new finding. Discoveries so far: zero."
   }
  ],
  "categories": [
