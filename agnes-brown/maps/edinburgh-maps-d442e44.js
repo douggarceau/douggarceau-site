@@ -5,13 +5,13 @@
   if (!section || typeof HTMLDialogElement === 'undefined') return;
   const original = section.querySelector('img');
   const base = new URL('.', original.src);
-  const booklet = section.querySelector('a[href$=".pdf"]').href;
+  const booklet = section.querySelector('a[href*=".pdf"]').href;
   const views = [
     ['main', 'Main map · All seven places', original.src, 2226, 2880, original.alt],
     ['birth', 'Laurence’s birthplace', 'edinburgh-birthplace-c209c70.png', 2420, 1870,
       'Tollcross, 1907–1911. Agnes stayed at 118 Lauriston Place before Laurence’s birth at 79 Lauriston Place. He lived at 16 Lochrin Place in the 1911 census.'],
-    ['church', 'Church and school', 'edinburgh-church-school-6382a61.png', 2420, 1870,
-      'The Douglas home, Bruntsfield United Free Church at 68–70 Leamington Terrace and Bruntsfield Primary School at 12 Montpelier. Family attendance is unconfirmed.'],
+    ['church', 'Church and school', 'edinburgh-church-school-6382a61.png?v=e359182', 2420, 1870,
+      'The Douglas home, Bruntsfield United Free Church at 68–70 Leamington Terrace and Bruntsfield Primary School at 12 Montpelier. Church attendance is unconfirmed.'],
     ['agnes', 'Agnes’s addresses', 'edinburgh-agnes-9d85710.png', 2420, 1870,
       'Agnes at Lauriston Home in June 1907, West House in August 1911 and 9 Stewart Terrace in May 1912. These records identify individual dates.'],
     ['drive', 'Driving route', 'edinburgh-drive-105742f.svg', 1440, 1120,
@@ -92,7 +92,7 @@
           <a class="go" target="_blank" rel="noopener">Open route in Google Maps ↗</a>
           <ol></ol>
           <p class="note">This suggested drive follows modern streets. Google Maps estimates for each leg and the full trip are rounded separately. Traffic and access can change.</p>
-          <p class="note">The family’s attendance at the church and school is unconfirmed.</p>
+          <p class="note">The family’s attendance at the church is unconfirmed.</p>
           <p class="note"><a href="https://era.ed.ac.uk/server/api/core/bitstreams/998a9d3e-67bb-4e9b-a173-df32b2b22d41/content#page=157" target="_blank" rel="noopener">Lauriston Home and the hospital in 1907</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Street data</a></p>
         </aside>
       </div>
