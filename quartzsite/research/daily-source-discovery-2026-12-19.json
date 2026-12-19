@@ -1,0 +1,92 @@
+{
+  "run_date": "2026-12-19",
+  "hub": "quartzsite",
+  "timezone": "America/Phoenix",
+  "canonical_rules": {
+    "repository": "douggarceau/islandnewsmedia",
+    "path": "research/local-source-discovery.json",
+    "blob_sha": "144b88f978e3ddf746fc9c7099e7ea6336e1fa7d",
+    "version": "2026-12-16.7",
+    "local_copy_match": true,
+    "categories_loaded": 68,
+    "starting_phrases_loaded": 572
+  },
+  "execution": {
+    "paid_scraping": false,
+    "apify": false,
+    "private_accounts": false,
+    "geography": "50 miles from Quartzsite",
+    "rotation_note": "Applied the full matrix as the governing taxonomy; this incremental pass concentrated searches on undercovered live-music, church/concert, RV, gem/mineral, craft-market and community-event combinations rather than issuing all 572 phrases individually."
+  },
+  "primary_sources_checked": [
+    {
+      "name": "TWOFEW official event",
+      "url": "https://www.twofewmusic.com/event-details/twofew-rocks-the-yacht-club-for-davids-birthday-bash",
+      "state": "verified_new"
+    },
+    {
+      "name": "TWOFEW official biography",
+      "url": "https://www.twofewmusic.com/meet-twofew",
+      "state": "verified_new"
+    },
+    {
+      "name": "Quartzsite Improvement Association",
+      "url": "https://qiaarizona.org/pow-wow/",
+      "state": "checked_existing"
+    },
+    {
+      "name": "Quartzsite Chamber / town-wide calendar",
+      "url": "https://www.qzcoc.org/",
+      "state": "checked_existing"
+    },
+    {
+      "name": "Quartzsite Sports, Vacation & RV Show",
+      "url": "https://www.quartzsitervshow.com/attendee-info",
+      "state": "checked_existing"
+    },
+    {
+      "name": "Presence Music official tour",
+      "url": "https://www.presencemusicband.com/tour",
+      "state": "checked_no_upcoming_dates"
+    },
+    {
+      "name": "Liberty Quartet official events",
+      "url": "https://www.libertyquartet.com/events",
+      "state": "checked_no_quartzsite_entry"
+    }
+  ],
+  "new_verified": {
+    "individuals": [
+      "Michael Lazar",
+      "Danielle Lazar",
+      "David Lazar",
+      "Kyle Norwood"
+    ],
+    "collectives": [
+      "TWOFEW"
+    ],
+    "candidates": []
+  },
+  "roster_after": {
+    "verified_individuals": 28,
+    "verified_collectives": 14,
+    "candidates": 3,
+    "total_records": 45,
+    "target_individuals": 500,
+    "individual_shortfall": 472
+  },
+  "publishing": {
+    "calendar_events_added": 1,
+    "stories_added": 1,
+    "category_links_added": 1,
+    "events_updated": 0,
+    "events_cancelled": 0,
+    "deduplicated_existing": 0,
+    "story_slug": "twofew-quartzsite-yacht-club-jan-23-2027"
+  },
+  "unresolved": [
+    "Presence Music's official tour page currently lists no upcoming dates, so secondary-platform Quartzsite listings were not promoted.",
+    "Liberty Quartet's official events page did not corroborate a Quartzsite date, so secondary discovery remained unpublished.",
+    "Three pre-existing roster candidates remain unverified and are not counted as verified individuals."
+  ]
+}
