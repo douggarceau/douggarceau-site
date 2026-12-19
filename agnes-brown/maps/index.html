@@ -11,27 +11,11 @@
 <link rel="stylesheet" href="/agnes-brown/paper.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-.local-map{height:540px!important;background:#e8e9e5;z-index:1}
-.local-map-key{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem}
-#map-edinburgh-neighbourhood .leaflet-control-zoom{border:2px solid #10243a!important;border-radius:7px!important;box-shadow:0 1px 5px #0006!important}
-#map-edinburgh-neighbourhood .leaflet-control-zoom a{width:42px!important;height:42px!important;line-height:42px!important;font-size:28px!important;font-weight:800!important;text-decoration:none!important;background:#fff!important;color:#0a2339!important;border-color:#0a2339!important}
-#map-edinburgh-neighbourhood .leaflet-control-zoom a:hover{background:#dce9f4!important}
-#map-edinburgh-neighbourhood .leaflet-control-zoom a.leaflet-disabled{color:#6b7280!important;background:#f3f4f6!important}
-#map-edinburgh-neighbourhood.map-expanded{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#e8e9e5!important}
-#map-edinburgh-neighbourhood .map-expand-control{border:2px solid #10243a!important;border-radius:6px!important;background:#fff!important;color:#0a2339!important;font:700 13px/1.2 system-ui,sans-serif!important;padding:0!important;box-shadow:0 1px 5px #0005!important}
-#map-edinburgh-neighbourhood .map-expand-control button{background:#fff!important;color:#0a2339!important;border:0!important;font:700 13px/1.2 system-ui,sans-serif!important;min-height:44px!important;min-width:44px!important;padding:8px 11px!important;cursor:pointer}
-#map-edinburgh-neighbourhood.map-expanded .map-expand-control button{font-size:29px!important;line-height:1!important}
-#map-edinburgh-neighbourhood .map-distance-key{background:#fff!important;color:#10243a!important;border:1px solid #10243a!important;border-radius:5px!important;padding:5px 7px!important;font:600 11px/1.25 system-ui,sans-serif!important;max-width:calc(100vw - 25px);box-shadow:0 1px 5px #0004}
-#map-edinburgh-neighbourhood .map-distance-key summary{font-weight:800!important;cursor:pointer;min-height:24px;display:list-item}
-#map-edinburgh-neighbourhood .map-distance-key table{margin:3px 0 0!important;width:auto!important;border-collapse:collapse!important;background:#fff!important;color:#10243a!important;font:600 11px/1.2 system-ui,sans-serif!important}
-#map-edinburgh-neighbourhood .map-distance-key td,#map-edinburgh-neighbourhood .map-distance-key th{font:inherit!important;color:#10243a!important;background:#fff!important;padding:3px 5px!important;border:0!important;border-bottom:1px solid #d9dfe4!important;text-align:right;white-space:nowrap}
-#map-edinburgh-neighbourhood .map-distance-key th:first-child,#map-edinburgh-neighbourhood .map-distance-key td:first-child{text-align:left}
-#map-edinburgh-neighbourhood .map-distance-key small{display:block;font:500 10px/1.2 system-ui,sans-serif!important;color:#344454!important;padding-top:3px}
-
-.local-map-labels{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden}
-.local-map .map-word{position:absolute;display:block;white-space:nowrap;font:700 11px/1.15 system-ui,sans-serif!important;color:#17202a!important;paint-order:stroke fill;-webkit-text-stroke:2.5px #fff;text-shadow:0 0 2px #fff,0 0 2px #fff;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
-.local-map .map-leader{position:absolute;height:1px;background:#384151;box-shadow:0 0 1px white;transform-origin:left center}
-@media(max-width:550px){.local-map{height:510px!important}.local-map .map-word{font-size:10px!important}}
+#edinburgh-neighbourhood{scroll-margin-top:6rem}
+#map-edinburgh-neighbourhood{margin:1rem auto;width:100%}
+#map-edinburgh-neighbourhood img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;filter:none!important;cursor:zoom-in}
+#map-edinburgh-neighbourhood .edinburgh-links{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:.65rem 0}
+@media print{#map-edinburgh-neighbourhood{break-inside:avoid}#map-edinburgh-neighbourhood .edinburgh-links{display:none!important}}
 .map{height:440px;border:1px solid rgba(212,236,245,.22);margin:1rem 0}
 .period{margin:1rem 0}.period img{display:block;width:100%;height:auto;border:1px solid rgba(212,236,245,.22)}.period figcaption{font-size:.9rem}
 .key{font-size:.95rem}
@@ -80,9 +64,13 @@ td:nth-child(1){white-space:nowrap}
 
 <section id="edinburgh-neighbourhood">
 <h2>Edinburgh Neighborhood of the McKenzie Family and the Douglas Family</h2>
-<div class="map local-map" id="map-edinburgh-neighbourhood" role="region" aria-label="Close-up labelled map of Laurence, Agnes and Thomas’s Edinburgh addresses, maternity hospital and church"></div>
-<p class="key">Tap a pin for details. The school is <a href="https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CLB27238">Bruntsfield Primary School (1894)</a>, a local school; Laurence’s attendance is not established.</p>
-
+<div id="map-edinburgh-neighbourhood" class="edinburgh-seven">
+  <a class="edinburgh-open" href="/agnes-brown/maps/edinburgh-seven-places-271fd74.png" aria-label="Enlarge the seven-place Edinburgh street map and distance table">
+    <img src="/agnes-brown/maps/edinburgh-seven-places-271fd74.png" width="2226" height="2880" fetchpriority="high" alt="Edinburgh, 1907–1912. What stands out — approximate straight-line distances from the Douglas home at 16 Lochrin Place. Agnes’s Lauriston Home and the Royal Maternity Hospital were each 0.2 miles away, Bruntsfield United Free Church 0.3 miles, Bruntsfield Primary School 0.4 miles, and West House and the McKenzie address at 9 Stewart Terrace each 1.2 miles. Church and school attendance are unconfirmed.">
+  </a>
+  <div class="edinburgh-links"><a class="edinburgh-open" href="/agnes-brown/maps/edinburgh-seven-places-271fd74.png">Enlarge map</a><a href="/agnes-brown/maps/edinburgh-seven-places-271fd74.pdf" target="_blank" rel="noopener">Printable PDF</a></div>
+</div>
+<script defer src="/agnes-brown/maps/edinburgh-seven-places-271fd74.js"></script>
 </section>
 
 <section id="binnend">
@@ -201,98 +189,7 @@ td:nth-child(1){white-space:nowrap}
     });
     m.fitBounds(b,{padding:[30,30]});
   }
-  (function(){
-    var m=L.map('map-edinburgh-neighbourhood',{scrollWheelZoom:true,touchZoom:true,doubleClickZoom:true,zoomControl:true,zoomSnap:0.25,zoomDelta:0.5});
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
-    var points=[
-      [55.9425,-3.2049,'Douglas','16 Lochrin Place (1911 census)','#154f89','left'],
-      [55.9447,-3.2011,'Lauriston Home','118 Lauriston Place (1907 maternity register)','#a40000','top'],
-      [55.9444,-3.2009,'Maternity Hospital','79 Lauriston Place (Laurence born 14 June 1907)','#a40000','bottom'],
-      [55.9382,-3.2073,'Church','Bruntsfield United Free Church, 68–70 Leamington Terrace (research lead)','#806016','right'],
-      [55.9271,-3.2159,'Asylum','West House (Agnes and Thomas’s 1911 marriage address)','#a40000','top'],
-      [55.9367,-3.2344,'McKenzie','9 Stewart Terrace (Mary’s 1912 birth record)','#a40000','right'],
-      [55.9374,-3.2105,'School','Bruntsfield Primary School, 12 Montpelier, built 1894; local school, attendance not established.','#2b6c4a','left']
-    ];
-    var overlay=L.DomUtil.create('div','local-map-labels',m.getContainer());
-    var labels=points.map(function(p){
-      L.circleMarker([p[0],p[1]],{radius:5,color:'#fff',weight:1.5,fillColor:p[4],fillOpacity:1,bubblingMouseEvents:false}).addTo(m)
-        .bindPopup('<strong>'+p[2]+'</strong><br>'+p[3]);
-      var line=L.DomUtil.create('div','map-leader',overlay);
-      var label=L.DomUtil.create('span','map-word',overlay);label.textContent=p[2];
-      return {el:label,line:line};
-    });
-    function overlaps(a,b){return a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;}
-    function layout(){
-      var size=m.getSize(),pos=points.map(function(p){return m.latLngToContainerPoint([p[0],p[1]])});
-      var occupied=[{x:0,y:0,w:58,h:110},{x:0,y:size.y-30,w:size.x,h:30}]; if(expandButton)occupied.push({x:size.x-125,y:0,w:125,h:65});if(key){var kr=key.getBoundingClientRect(),mr=m.getContainer().getBoundingClientRect();occupied.push({x:kr.left-mr.left-4,y:kr.top-mr.top-4,w:kr.width+8,h:kr.height+8});}
-      pos.forEach(function(p){occupied.push({x:p.x-6,y:p.y-6,w:12,h:12});});
-      points.forEach(function(p,i){
-        var el=labels[i].el,line=labels[i].line,pt=pos[i];el.style.display='block';
-        if(pt.x<0||pt.x>size.x||pt.y<0||pt.y>size.y){el.style.display='none';line.style.display='none';return}
-        var w=el.offsetWidth,h=el.offsetHeight,choices=[];
-        var dirs=[p[5],'right','left','top','bottom','ne','nw','se','sw'];
-        [9,16,25,36,48,65,85].forEach(function(d){
-          dirs.forEach(function(dir){
-            var x=pt.x-w/2,y=pt.y-h/2;
-            if(dir==='right'||dir==='ne'||dir==='se')x=pt.x+d;
-            if(dir==='left'||dir==='nw'||dir==='sw')x=pt.x-w-d;
-            if(dir==='top'||dir==='ne'||dir==='nw')y=pt.y-h-d;
-            if(dir==='bottom'||dir==='se'||dir==='sw')y=pt.y+d;
-            choices.push({x:x,y:y,w:w,h:h});
-          });
-        });
-        var r=choices.find(function(c){return c.x>=4&&c.y>=4&&c.x+c.w<=size.x-4&&c.y+c.h<=size.y-4&&!occupied.some(function(o){return overlaps(c,o)})});
-        if(!r){for(var y=5;y<size.y-h-30&&!r;y+=h+4){for(var x=5;x<size.x-w-5&&!r;x+=12){var c={x:x,y:y,w:w,h:h};if(!occupied.some(function(o){return overlaps(c,o)}))r=c;}}}
-        if(!r){el.style.display='none';line.style.display='none';return}
-        occupied.push(r);el.style.left=r.x+'px';el.style.top=r.y+'px';
-        var ex=Math.max(r.x,Math.min(pt.x,r.x+w)),ey=Math.max(r.y,Math.min(pt.y,r.y+h)),dx=ex-pt.x,dy=ey-pt.y,len=Math.hypot(dx,dy);
-        line.style.display=len>12?'block':'none';line.style.left=pt.x+'px';line.style.top=pt.y+'px';line.style.width=len+'px';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
-      });
-    }
-    var scheduled=false;function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(function(){scheduled=false;layout()})}}
-    m.on('move zoom resize zoomend',schedule);
-    m.fitBounds(points.map(function(p){return [p[0],p[1]]}),{paddingTopLeft:[26,45],paddingBottomRight:[26,52],maxZoom:17});
-    L.control.scale({imperial:true,metric:false}).addTo(m);
-    var expanded=false,holder=null,oldOverflow='',oldScroll=0,previousView=null;
-    var expandControl=L.control({position:'topright'}),expandButton;
-    expandControl.onAdd=function(){
-      var box=L.DomUtil.create('div','map-expand-control');
-      expandButton=L.DomUtil.create('button','',box);expandButton.type='button';expandButton.textContent='⛶ Enlarge';expandButton.setAttribute('aria-label','Enlarge map to full page');
-      L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
-      expandButton.addEventListener('click',function(){setExpanded(!expanded)});
-      return box;
-    };expandControl.addTo(m);
-    var distanceControl=L.control({position:'bottomright'}),key;
-    distanceControl.onAdd=function(){
-      key=L.DomUtil.create('details','map-distance-key');
-      key.innerHTML='<summary>Homes: 1.21 miles apart</summary><table aria-label="Straight-line distances from the two houses in miles"><thead><tr><th>To</th><th>Douglas<br>House</th><th>McKenzie<br>House</th></tr></thead><tbody><tr><td>Church</td><td>0.31</td><td>1.05</td></tr><tr><td>Asylum</td><td>1.15</td><td>0.98</td></tr><tr><td>Maternity hospital</td><td>0.20</td><td>1.40</td></tr><tr><td>School (local)</td><td>0.41</td><td>0.93</td></tr><tr><td>Lauriston Home</td><td>0.21</td><td>1.40</td></tr></tbody></table><small>Approximate straight-line miles</small>';
-      key.open=m.getSize().x>740;
-      L.DomEvent.disableClickPropagation(key);L.DomEvent.disableScrollPropagation(key);key.addEventListener('toggle',schedule);
-      return key;
-    };distanceControl.addTo(m);
-    function setExpanded(value){
-      if(value===expanded)return;
-      var el=m.getContainer();expanded=value;
-      if(value){
-        oldScroll=window.scrollY;oldOverflow=document.body.style.overflow;previousView={center:m.getCenter(),zoom:m.getZoom()};
-        holder=document.createElement('div');holder.style.height=el.offsetHeight+'px';el.parentNode.insertBefore(holder,el);
-        document.body.appendChild(el);el.classList.add('map-expanded');document.body.style.overflow='hidden';
-        expandButton.textContent='×';expandButton.setAttribute('aria-label','Close full-page map');key.open=window.innerWidth>740;
-        requestAnimationFrame(function(){m.invalidateSize({pan:false});m.setView(previousView.center,previousView.zoom,{animate:false});schedule()});
-      }else{
-        el.classList.remove('map-expanded');holder.parentNode.replaceChild(el,holder);holder=null;document.body.style.overflow=oldOverflow;
-        expandButton.textContent='⛶ Enlarge';expandButton.setAttribute('aria-label','Enlarge map to full page');
-        key.open=m.getSize().x>740;
-        requestAnimationFrame(function(){m.invalidateSize({pan:false});m.setView(previousView.center,previousView.zoom,{animate:false});window.scrollTo(0,oldScroll);schedule();expandButton.focus({preventScroll:true})});
-        var url=new URL(window.location.href);if(url.searchParams.get('map')==='full'){url.searchParams.delete('map');history.replaceState(null,'',url.toString())}
-      }
-    }
-    m.on('click',function(){if(!expanded)setExpanded(true)});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&expanded)setExpanded(false)});
-    if(new URLSearchParams(window.location.search).get('map')==='full'){requestAnimationFrame(function(){setExpanded(true)})}
-
-    schedule();
-  })();  make('map-agnes',[
+  make('map-agnes',[
     [55.6412,-3.2373,'Edston, parish of Lyne','1885: birth','Pin at the farm locality'],
     [55.6411,-3.5967,'Castle Row and Lime Tree Cottage, Quothquan','1891 and 1901 censuses','Pin at the village'],
     [55.6404,-3.5975,'Gean Cottage, Shieldhill','1907','Pin at Shieldhill'],
