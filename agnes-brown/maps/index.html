@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="/agnes-brown/paper.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+.local-map{height:540px!important;background:#e8e9e5;z-index:1}
+.local-map-key{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem}
+.local-map .leaflet-tooltip.family-map-label{font:700 12px/1.15 system-ui,sans-serif;color:#17202a;background:#fff;border:1px solid #374151;border-radius:4px;padding:5px 7px;white-space:normal;text-align:center;max-width:125px;box-shadow:0 1px 4px #0004}
+@media(max-width:550px){.local-map{height:510px!important}.local-map-key{grid-template-columns:1fr}.local-map .leaflet-tooltip.family-map-label{font-size:11px;max-width:100px;padding:4px 5px}}
 .map{height:440px;border:1px solid rgba(212,236,245,.22);margin:1rem 0}
 .period{margin:1rem 0}.period img{display:block;width:100%;height:auto;border:1px solid rgba(212,236,245,.22)}.period figcaption{font-size:.9rem}
 .key{font-size:.95rem}
@@ -47,6 +51,7 @@ td:nth-child(1){white-space:nowrap}
   <h2 id="abs">About this page</h2>
   <p>Every pin is an address taken from a record on this site. Where a pin marks a street or an estate rather than the house itself, the pin’s note says so. House numbers are placed at today’s numbering; whether any street was renumbered since the record was not checked.</p>
   <ul>
+    <li><a href="#edinburgh-neighbourhood">Edinburgh neighbourhood, 1907–1912 (labelled close-up)</a></li>
     <li><a href="#binnend">Binnend (High Binn), Ordnance Survey 25-inch map</a></li>
     <li><a href="#fife">Burntisland, Kinghorn and Kilrie, Ordnance Survey 25-inch map</a></li>
     <li><a href="#dunfermline">Dunfermline, Ordnance Survey 25-inch map</a></li>
@@ -54,6 +59,20 @@ td:nth-child(1){white-space:nowrap}
     <li><a href="#laurence-map">Laurence’s homes, 1911–1961</a></li>
     <li><a href="#travel">Between the Fife homes, 1920–1927</a></li>
   </ul>
+</section>
+
+<section id="edinburgh-neighbourhood">
+<h2>Edinburgh neighbourhood, 1907–1912</h2>
+<div class="map local-map" id="map-edinburgh-neighbourhood" role="region" aria-label="Close-up labelled map of Laurence, Agnes and Thomas’s Edinburgh addresses, maternity hospital and church"></div>
+<p class="key">The pins mark the recorded addresses and the church research lead. Laurence’s first documented school was in Dunfermline in 1912; no Edinburgh school has been identified.</p>
+<ul class="local-map-key">
+<li><b>Douglas home:</b> <a href="/the-names-he-carried/docs/census-1911-lochrin-place.html">16 Lochrin Place</a> (1911)</li>
+<li><b>Lauriston Home:</b> <a href="/agnes-brown/documents/#west-lauriston">118 Lauriston Place</a> (1907)</li>
+<li><b>Maternity hospital:</b> <a href="/agnes-brown/documents/#d3">79 Lauriston Place</a> (Laurence’s birth, 1907)</li>
+<li><b>Bruntsfield United Free Church:</b> 68–70 Leamington Terrace (<a href="/agnes-brown/churches/">church research</a>)</li>
+<li><b>Royal Edinburgh Asylum, West House:</b> <a href="/agnes-brown/documents/#d5">Tipperlinn Road</a> (1911 marriage addresses)</li>
+<li><b>McKenzie home:</b> <a href="/agnes-brown/documents/#d6">9 Stewart Terrace</a> (1912)</li>
+</ul>
 </section>
 
 <section id="binnend">
@@ -172,6 +191,26 @@ td:nth-child(1){white-space:nowrap}
     });
     m.fitBounds(b,{padding:[30,30]});
   }
+  (function(){
+    var m=L.map('map-edinburgh-neighbourhood',{scrollWheelZoom:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
+    var points=[
+      [55.9425,-3.2049,'Douglas home<br>16 Lochrin Place','1911 census','bottom','#154f89'],
+      [55.9447,-3.2011,'Lauriston Home<br>118 Lauriston Place','1907 maternity register','top','#a40000'],
+      [55.9444,-3.2009,'Maternity hospital<br>79 Lauriston Place','Laurence born 14 June 1907','bottom','#a40000'],
+      [55.9382,-3.2073,'Bruntsfield<br>Free Church','68–70 Leamington Terrace; research lead','bottom','#806016'],
+      [55.9271,-3.2159,'Asylum<br>West House','Agnes and Thomas’s 1911 marriage address','top','#a40000'],
+      [55.9367,-3.2344,'McKenzie home<br>9 Stewart Terrace','Mary’s 1912 birth record','right','#a40000']
+    ];
+    points.forEach(function(p){
+      var offset=p[4]==='top'?[0,-9]:p[4]==='bottom'?[0,9]:[9,0];
+      L.circleMarker([p[0],p[1]],{radius:6,color:'#fff',weight:2,fillColor:p[5],fillOpacity:1}).addTo(m)
+       .bindTooltip(p[2],{permanent:true,direction:p[4],offset:offset,className:'family-map-label',opacity:1})
+       .bindPopup('<strong>'+p[2]+'</strong><br>'+p[3]);
+    });
+    m.fitBounds(points.map(function(p){return [p[0],p[1]]}),{paddingTopLeft:[36,72],paddingBottomRight:[42,76],maxZoom:16});
+    L.control.scale({imperial:true,metric:false}).addTo(m);
+  })();
   make('map-agnes',[
     [55.6412,-3.2373,'Edston, parish of Lyne','1885: birth','Pin at the farm locality'],
     [55.6411,-3.5967,'Castle Row and Lime Tree Cottage, Quothquan','1891 and 1901 censuses','Pin at the village'],
