@@ -13,8 +13,10 @@
 <style>
 .local-map{height:540px!important;background:#e8e9e5;z-index:1}
 .local-map-key{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem}
-.local-map .leaflet-tooltip.family-map-label{font:700 12px/1.15 system-ui,sans-serif;color:#17202a;background:#fff;border:1px solid #374151;border-radius:4px;padding:5px 7px;white-space:normal;text-align:center;max-width:125px;box-shadow:0 1px 4px #0004}
-@media(max-width:550px){.local-map{height:510px!important}.local-map-key{grid-template-columns:1fr}.local-map .leaflet-tooltip.family-map-label{font-size:11px;max-width:100px;padding:4px 5px}}
+.local-map-labels{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden}
+.local-map .map-word{position:absolute;display:block;white-space:nowrap;font:700 11px/1.15 system-ui,sans-serif!important;color:#17202a!important;paint-order:stroke fill;-webkit-text-stroke:2.5px #fff;text-shadow:0 0 2px #fff,0 0 2px #fff;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+.local-map .map-leader{position:absolute;height:1px;background:#384151;box-shadow:0 0 1px white;transform-origin:left center}
+@media(max-width:550px){.local-map{height:510px!important}.local-map .map-word{font-size:10px!important}}
 .map{height:440px;border:1px solid rgba(212,236,245,.22);margin:1rem 0}
 .period{margin:1rem 0}.period img{display:block;width:100%;height:auto;border:1px solid rgba(212,236,245,.22)}.period figcaption{font-size:.9rem}
 .key{font-size:.95rem}
@@ -64,15 +66,8 @@ td:nth-child(1){white-space:nowrap}
 <section id="edinburgh-neighbourhood">
 <h2>Edinburgh Neighborhood of the McKenzie Family and the Douglas Family</h2>
 <div class="map local-map" id="map-edinburgh-neighbourhood" role="region" aria-label="Close-up labelled map of Laurence, Agnes and Thomas’s Edinburgh addresses, maternity hospital and church"></div>
-<p class="key">The pins mark the recorded addresses and the church research lead. Laurence’s first documented school was in Dunfermline in 1912; no Edinburgh school has been identified.</p>
-<ul class="local-map-key">
-<li><b>Douglas home:</b> <a href="/the-names-he-carried/docs/census-1911-lochrin-place.html">16 Lochrin Place</a> (1911)</li>
-<li><b>Lauriston Home:</b> <a href="/agnes-brown/documents/#west-lauriston">118 Lauriston Place</a> (1907)</li>
-<li><b>Maternity hospital:</b> <a href="/agnes-brown/documents/#d3">79 Lauriston Place</a> (Laurence’s birth, 1907)</li>
-<li><b>Bruntsfield United Free Church:</b> 68–70 Leamington Terrace (<a href="/agnes-brown/churches/">church research</a>)</li>
-<li><b>Royal Edinburgh Asylum, West House:</b> <a href="/agnes-brown/documents/#d5">Tipperlinn Road</a> (1911 marriage addresses)</li>
-<li><b>McKenzie home:</b> <a href="/agnes-brown/documents/#d6">9 Stewart Terrace</a> (1912)</li>
-</ul>
+<p class="key">Tap a pin for details. The school is <a href="https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CLB27238">Bruntsfield Primary School (1894)</a>, a local school; Laurence’s attendance is not established.</p>
+
 </section>
 
 <section id="binnend">
@@ -192,26 +187,58 @@ td:nth-child(1){white-space:nowrap}
     m.fitBounds(b,{padding:[30,30]});
   }
   (function(){
-    var m=L.map('map-edinburgh-neighbourhood',{scrollWheelZoom:false});
+    var m=L.map('map-edinburgh-neighbourhood',{scrollWheelZoom:true,touchZoom:true,doubleClickZoom:true,zoomControl:true,zoomSnap:0.25,zoomDelta:0.5});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
     var points=[
-      [55.9425,-3.2049,'Douglas home<br>16 Lochrin Place','1911 census','bottom','#154f89'],
-      [55.9447,-3.2011,'Lauriston Home<br>118 Lauriston Place','1907 maternity register','top','#a40000'],
-      [55.9444,-3.2009,'Maternity hospital<br>79 Lauriston Place','Laurence born 14 June 1907','bottom','#a40000'],
-      [55.9382,-3.2073,'Bruntsfield<br>Free Church','68–70 Leamington Terrace; research lead','bottom','#806016'],
-      [55.9271,-3.2159,'Asylum<br>West House','Agnes and Thomas’s 1911 marriage address','top','#a40000'],
-      [55.9367,-3.2344,'McKenzie home<br>9 Stewart Terrace','Mary’s 1912 birth record','right','#a40000']
+      [55.9425,-3.2049,'Douglas','16 Lochrin Place (1911 census)','#154f89','left'],
+      [55.9447,-3.2011,'Lauriston Home','118 Lauriston Place (1907 maternity register)','#a40000','top'],
+      [55.9444,-3.2009,'Maternity Hospital','79 Lauriston Place (Laurence born 14 June 1907)','#a40000','bottom'],
+      [55.9382,-3.2073,'Church','Bruntsfield United Free Church, 68–70 Leamington Terrace (research lead)','#806016','right'],
+      [55.9271,-3.2159,'Asylum','West House (Agnes and Thomas’s 1911 marriage address)','#a40000','top'],
+      [55.9367,-3.2344,'McKenzie','9 Stewart Terrace (Mary’s 1912 birth record)','#a40000','right'],
+      [55.9374,-3.2105,'School','Bruntsfield Primary School, 12 Montpelier, built 1894; local school, attendance not established.','#2b6c4a','left']
     ];
-    points.forEach(function(p){
-      var offset=p[4]==='top'?[0,-9]:p[4]==='bottom'?[0,9]:[9,0];
-      L.circleMarker([p[0],p[1]],{radius:6,color:'#fff',weight:2,fillColor:p[5],fillOpacity:1}).addTo(m)
-       .bindTooltip(p[2],{permanent:true,direction:p[4],offset:offset,className:'family-map-label',opacity:1})
-       .bindPopup('<strong>'+p[2]+'</strong><br>'+p[3]);
+    var overlay=L.DomUtil.create('div','local-map-labels',m.getContainer());
+    var labels=points.map(function(p){
+      L.circleMarker([p[0],p[1]],{radius:5,color:'#fff',weight:1.5,fillColor:p[4],fillOpacity:1}).addTo(m)
+        .bindPopup('<strong>'+p[2]+'</strong><br>'+p[3]);
+      var line=L.DomUtil.create('div','map-leader',overlay);
+      var label=L.DomUtil.create('span','map-word',overlay);label.textContent=p[2];
+      return {el:label,line:line};
     });
-    m.fitBounds(points.map(function(p){return [p[0],p[1]]}),{paddingTopLeft:[36,72],paddingBottomRight:[42,76],maxZoom:16});
-    L.control.scale({imperial:true,metric:false}).addTo(m);
-  })();
-  make('map-agnes',[
+    function overlaps(a,b){return a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;}
+    function layout(){
+      var size=m.getSize(),pos=points.map(function(p){return m.latLngToContainerPoint([p[0],p[1]])});
+      var occupied=[{x:0,y:0,w:39,h:85},{x:0,y:size.y-30,w:size.x,h:30}];
+      pos.forEach(function(p){occupied.push({x:p.x-6,y:p.y-6,w:12,h:12});});
+      points.forEach(function(p,i){
+        var el=labels[i].el,line=labels[i].line,pt=pos[i];el.style.display='block';
+        if(pt.x<0||pt.x>size.x||pt.y<0||pt.y>size.y){el.style.display='none';line.style.display='none';return}
+        var w=el.offsetWidth,h=el.offsetHeight,choices=[];
+        var dirs=[p[5],'right','left','top','bottom','ne','nw','se','sw'];
+        [9,16,25,36,48,65,85].forEach(function(d){
+          dirs.forEach(function(dir){
+            var x=pt.x-w/2,y=pt.y-h/2;
+            if(dir==='right'||dir==='ne'||dir==='se')x=pt.x+d;
+            if(dir==='left'||dir==='nw'||dir==='sw')x=pt.x-w-d;
+            if(dir==='top'||dir==='ne'||dir==='nw')y=pt.y-h-d;
+            if(dir==='bottom'||dir==='se'||dir==='sw')y=pt.y+d;
+            choices.push({x:x,y:y,w:w,h:h});
+          });
+        });
+        var r=choices.find(function(c){return c.x>=4&&c.y>=4&&c.x+c.w<=size.x-4&&c.y+c.h<=size.y-4&&!occupied.some(function(o){return overlaps(c,o)})});
+        if(!r){for(var y=5;y<size.y-h-30&&!r;y+=h+4){for(var x=5;x<size.x-w-5&&!r;x+=12){var c={x:x,y:y,w:w,h:h};if(!occupied.some(function(o){return overlaps(c,o)}))r=c;}}}
+        if(!r){el.style.display='none';line.style.display='none';return}
+        occupied.push(r);el.style.left=r.x+'px';el.style.top=r.y+'px';
+        var ex=Math.max(r.x,Math.min(pt.x,r.x+w)),ey=Math.max(r.y,Math.min(pt.y,r.y+h)),dx=ex-pt.x,dy=ey-pt.y,len=Math.hypot(dx,dy);
+        line.style.display=len>12?'block':'none';line.style.left=pt.x+'px';line.style.top=pt.y+'px';line.style.width=len+'px';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+      });
+    }
+    var scheduled=false;function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(function(){scheduled=false;layout()})}}
+    m.on('move zoom resize zoomend',schedule);
+    m.fitBounds(points.map(function(p){return [p[0],p[1]]}),{paddingTopLeft:[26,45],paddingBottomRight:[26,52],maxZoom:17});
+    L.control.scale({imperial:true,metric:false}).addTo(m);schedule();
+  })();  make('map-agnes',[
     [55.6412,-3.2373,'Edston, parish of Lyne','1885: birth','Pin at the farm locality'],
     [55.6411,-3.5967,'Castle Row and Lime Tree Cottage, Quothquan','1891 and 1901 censuses','Pin at the village'],
     [55.6404,-3.5975,'Gean Cottage, Shieldhill','1907','Pin at Shieldhill'],
