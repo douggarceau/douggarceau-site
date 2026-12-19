@@ -1,0 +1,17 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-19T02:20Z (cycle 24), before any web search or source was opened in this session",
+ "question": "Is the within-castle one-sidedness found exploratorily in cycle 23 (78 of 97 types on the local majority side across seven castle records) repeated at castles not yet counted?",
+ "disclosure": "Cycle 23 framed the one-sidedness test after reading seven records (Izumo, Numata, Kiyosu, Nagasaki area, Wakabayashi, Tottori, Yokosuka). Those seven are excluded here. Kato (Yokosuka) says Hamamatsu, Sunpu and Kakegawa use the opposite direction for one shared design, so those castles are expected to lean one way for that design; this is why they are searched first, and it is disclosed as a known lean.",
+ "definitions": {
+  "direction": "Direction-blind: only whether two types at one castle turn the same way or opposite ways matters, as written in one report with one vocabulary. No reading rule is needed.",
+  "unit": "One whirl type (design) per castle report; if a report lists molds and types, types are used for the test and molds reported alongside (Q-050).",
+  "eligible": "Early modern castle sites (about 1580-1868) not among the seven above, with at least 4 whirl types whose direction is stated type by type in one report."
+ },
+ "predictions": {
+  "T6": "Over all eligible new castles, at least 75% of types lie on their own castle's majority side, AND the direction-blind tests combined by Fisher's method give p < 0.05. Requires at least 2 eligible castles and at least 12 types in total; with less, T6 is recorded as untestable, not failed.",
+  "T7": "Null model check, computed before reading: under random choice by each carver (50/50 per type), the expected share on the local majority side for castles of the sizes found is calculated exactly, and T6's observed share must exceed it."
+ },
+ "rejection": "If T6 fails with enough data (share under 75% or combined p >= 0.05), the cycle 23 one-sidedness is treated as an artefact of the seven records chosen.",
+ "multiple_testing": "Only T6 is a significance test this session."
+}

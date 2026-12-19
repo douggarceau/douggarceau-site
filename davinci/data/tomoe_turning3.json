@@ -1,0 +1,43 @@
+{
+ "T6": {
+  "eligible_castles": [],
+  "required": "at least 2 castles and 12 types",
+  "result": "untestable (no eligible castle found)"
+ },
+ "T7_null_expected_majority_share_by_castle_size": {
+  "4": 0.688,
+  "5": 0.688,
+  "8": 0.637,
+  "12": 0.613,
+  "19": 0.593,
+  "20": 0.588
+ },
+ "arioka": {
+  "note": "medieval (15th-16th c.), outside the filed era; exploratory",
+  "types": [
+   7,
+   1
+  ],
+  "majority_share": 0.875,
+  "p": 0.0703,
+  "null_expected_majority_share": 0.637,
+  "tiles_by_catalogue_number": [
+   22,
+   6
+  ]
+ },
+ "cycle23_recheck": {
+  "fisher_X": 43.889,
+  "combined_p": 6.17e-05
+ },
+ "with_arioka": {
+  "fisher_X": 49.198,
+  "df": 16,
+  "combined_p": 3.07e-05,
+  "units": 105,
+  "on_local_majority": 85,
+  "share": 0.81,
+  "null_expected_on_majority": 63.5,
+  "null_expected_share": 0.605
+ }
+}
