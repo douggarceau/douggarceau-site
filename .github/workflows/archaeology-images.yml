@@ -26,4 +26,4 @@ jobs:
           git config user.name "archaeology-bot"
           git config user.email "archaeology-bot@users.noreply.github.com"
           git add davinci/data/objects.json davinci/data/search_index.json
-          git diff --cached --quiet || (git commit -m "Cache museum photos and catalog details" && for try in 1 2 3 4 5; do git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; git rebase --abort 2>/dev/null; sleep $((try * 7)); done; exit 1)
+          git diff --cached --quiet || (git commit -m "Cache museum photos and catalog details" && for try in 1 2 3 4 5; do git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((try * 7)); done; exit 1)
