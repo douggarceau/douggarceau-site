@@ -13,6 +13,21 @@
 <style>
 .local-map{height:540px!important;background:#e8e9e5;z-index:1}
 .local-map-key{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem}
+#map-edinburgh-neighbourhood .leaflet-control-zoom{border:2px solid #10243a!important;border-radius:7px!important;box-shadow:0 1px 5px #0006!important}
+#map-edinburgh-neighbourhood .leaflet-control-zoom a{width:42px!important;height:42px!important;line-height:42px!important;font-size:28px!important;font-weight:800!important;text-decoration:none!important;background:#fff!important;color:#0a2339!important;border-color:#0a2339!important}
+#map-edinburgh-neighbourhood .leaflet-control-zoom a:hover{background:#dce9f4!important}
+#map-edinburgh-neighbourhood .leaflet-control-zoom a.leaflet-disabled{color:#6b7280!important;background:#f3f4f6!important}
+#map-edinburgh-neighbourhood.map-expanded{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#e8e9e5!important}
+#map-edinburgh-neighbourhood .map-expand-control{border:2px solid #10243a!important;border-radius:6px!important;background:#fff!important;color:#0a2339!important;font:700 13px/1.2 system-ui,sans-serif!important;padding:0!important;box-shadow:0 1px 5px #0005!important}
+#map-edinburgh-neighbourhood .map-expand-control button{background:#fff!important;color:#0a2339!important;border:0!important;font:700 13px/1.2 system-ui,sans-serif!important;min-height:44px!important;min-width:44px!important;padding:8px 11px!important;cursor:pointer}
+#map-edinburgh-neighbourhood.map-expanded .map-expand-control button{font-size:29px!important;line-height:1!important}
+#map-edinburgh-neighbourhood .map-distance-key{background:#fff!important;color:#10243a!important;border:1px solid #10243a!important;border-radius:5px!important;padding:5px 7px!important;font:600 11px/1.25 system-ui,sans-serif!important;max-width:calc(100vw - 25px);box-shadow:0 1px 5px #0004}
+#map-edinburgh-neighbourhood .map-distance-key summary{font-weight:800!important;cursor:pointer;min-height:24px;display:list-item}
+#map-edinburgh-neighbourhood .map-distance-key table{margin:3px 0 0!important;width:auto!important;border-collapse:collapse!important;background:#fff!important;color:#10243a!important;font:600 11px/1.2 system-ui,sans-serif!important}
+#map-edinburgh-neighbourhood .map-distance-key td,#map-edinburgh-neighbourhood .map-distance-key th{font:inherit!important;color:#10243a!important;background:#fff!important;padding:3px 5px!important;border:0!important;border-bottom:1px solid #d9dfe4!important;text-align:right;white-space:nowrap}
+#map-edinburgh-neighbourhood .map-distance-key th:first-child,#map-edinburgh-neighbourhood .map-distance-key td:first-child{text-align:left}
+#map-edinburgh-neighbourhood .map-distance-key small{display:block;font:500 10px/1.2 system-ui,sans-serif!important;color:#344454!important;padding-top:3px}
+
 .local-map-labels{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden}
 .local-map .map-word{position:absolute;display:block;white-space:nowrap;font:700 11px/1.15 system-ui,sans-serif!important;color:#17202a!important;paint-order:stroke fill;-webkit-text-stroke:2.5px #fff;text-shadow:0 0 2px #fff,0 0 2px #fff;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 .local-map .map-leader{position:absolute;height:1px;background:#384151;box-shadow:0 0 1px white;transform-origin:left center}
@@ -200,7 +215,7 @@ td:nth-child(1){white-space:nowrap}
     ];
     var overlay=L.DomUtil.create('div','local-map-labels',m.getContainer());
     var labels=points.map(function(p){
-      L.circleMarker([p[0],p[1]],{radius:5,color:'#fff',weight:1.5,fillColor:p[4],fillOpacity:1}).addTo(m)
+      L.circleMarker([p[0],p[1]],{radius:5,color:'#fff',weight:1.5,fillColor:p[4],fillOpacity:1,bubblingMouseEvents:false}).addTo(m)
         .bindPopup('<strong>'+p[2]+'</strong><br>'+p[3]);
       var line=L.DomUtil.create('div','map-leader',overlay);
       var label=L.DomUtil.create('span','map-word',overlay);label.textContent=p[2];
@@ -209,7 +224,7 @@ td:nth-child(1){white-space:nowrap}
     function overlaps(a,b){return a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;}
     function layout(){
       var size=m.getSize(),pos=points.map(function(p){return m.latLngToContainerPoint([p[0],p[1]])});
-      var occupied=[{x:0,y:0,w:39,h:85},{x:0,y:size.y-30,w:size.x,h:30}];
+      var occupied=[{x:0,y:0,w:58,h:110},{x:0,y:size.y-30,w:size.x,h:30}]; if(expandButton)occupied.push({x:size.x-125,y:0,w:125,h:65});if(key){var kr=key.getBoundingClientRect(),mr=m.getContainer().getBoundingClientRect();occupied.push({x:kr.left-mr.left-4,y:kr.top-mr.top-4,w:kr.width+8,h:kr.height+8});}
       pos.forEach(function(p){occupied.push({x:p.x-6,y:p.y-6,w:12,h:12});});
       points.forEach(function(p,i){
         var el=labels[i].el,line=labels[i].line,pt=pos[i];el.style.display='block';
@@ -237,7 +252,46 @@ td:nth-child(1){white-space:nowrap}
     var scheduled=false;function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(function(){scheduled=false;layout()})}}
     m.on('move zoom resize zoomend',schedule);
     m.fitBounds(points.map(function(p){return [p[0],p[1]]}),{paddingTopLeft:[26,45],paddingBottomRight:[26,52],maxZoom:17});
-    L.control.scale({imperial:true,metric:false}).addTo(m);schedule();
+    L.control.scale({imperial:true,metric:false}).addTo(m);
+    var expanded=false,holder=null,oldOverflow='',oldScroll=0,previousView=null;
+    var expandControl=L.control({position:'topright'}),expandButton;
+    expandControl.onAdd=function(){
+      var box=L.DomUtil.create('div','map-expand-control');
+      expandButton=L.DomUtil.create('button','',box);expandButton.type='button';expandButton.textContent='⛶ Enlarge';expandButton.setAttribute('aria-label','Enlarge map to full page');
+      L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
+      expandButton.addEventListener('click',function(){setExpanded(!expanded)});
+      return box;
+    };expandControl.addTo(m);
+    var distanceControl=L.control({position:'bottomright'}),key;
+    distanceControl.onAdd=function(){
+      key=L.DomUtil.create('details','map-distance-key');
+      key.innerHTML='<summary>Homes: 1.21 miles apart</summary><table aria-label="Straight-line distances from the two houses in miles"><thead><tr><th>To</th><th>Douglas<br>House</th><th>McKenzie<br>House</th></tr></thead><tbody><tr><td>Church</td><td>0.31</td><td>1.05</td></tr><tr><td>Asylum</td><td>1.15</td><td>0.98</td></tr><tr><td>Maternity hospital</td><td>0.20</td><td>1.40</td></tr><tr><td>School (local)</td><td>0.41</td><td>0.93</td></tr><tr><td>Lauriston Home</td><td>0.21</td><td>1.40</td></tr></tbody></table><small>Approximate straight-line miles</small>';
+      key.open=m.getSize().x>740;
+      L.DomEvent.disableClickPropagation(key);L.DomEvent.disableScrollPropagation(key);key.addEventListener('toggle',schedule);
+      return key;
+    };distanceControl.addTo(m);
+    function setExpanded(value){
+      if(value===expanded)return;
+      var el=m.getContainer();expanded=value;
+      if(value){
+        oldScroll=window.scrollY;oldOverflow=document.body.style.overflow;previousView={center:m.getCenter(),zoom:m.getZoom()};
+        holder=document.createElement('div');holder.style.height=el.offsetHeight+'px';el.parentNode.insertBefore(holder,el);
+        document.body.appendChild(el);el.classList.add('map-expanded');document.body.style.overflow='hidden';
+        expandButton.textContent='×';expandButton.setAttribute('aria-label','Close full-page map');key.open=window.innerWidth>740;
+        requestAnimationFrame(function(){m.invalidateSize({pan:false});m.setView(previousView.center,previousView.zoom,{animate:false});schedule()});
+      }else{
+        el.classList.remove('map-expanded');holder.parentNode.replaceChild(el,holder);holder=null;document.body.style.overflow=oldOverflow;
+        expandButton.textContent='⛶ Enlarge';expandButton.setAttribute('aria-label','Enlarge map to full page');
+        key.open=m.getSize().x>740;
+        requestAnimationFrame(function(){m.invalidateSize({pan:false});m.setView(previousView.center,previousView.zoom,{animate:false});window.scrollTo(0,oldScroll);schedule();expandButton.focus({preventScroll:true})});
+        var url=new URL(window.location.href);if(url.searchParams.get('map')==='full'){url.searchParams.delete('map');history.replaceState(null,'',url.toString())}
+      }
+    }
+    m.on('click',function(){if(!expanded)setExpanded(true)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&expanded)setExpanded(false)});
+    if(new URLSearchParams(window.location.search).get('map')==='full'){requestAnimationFrame(function(){setExpanded(true)})}
+
+    schedule();
   })();  make('map-agnes',[
     [55.6412,-3.2373,'Edston, parish of Lyne','1885: birth','Pin at the farm locality'],
     [55.6411,-3.5967,'Castle Row and Lime Tree Cottage, Quothquan','1891 and 1901 censuses','Pin at the village'],
