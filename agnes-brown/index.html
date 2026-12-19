@@ -42,7 +42,7 @@ html body .dg-archive-link .dg-archive-open{font:700 14px/1.3 "Libre Franklin",s
 html body .mid>a.dg-archive-link{width:100%!important}
 @media(max-width:540px){html body a.dg-archive-link{gap:8px;padding:10px 12px!important}html body .dg-archive-link .dg-archive-title{font-size:18px!important}html body .dg-archive-link .dg-archive-credit{font-size:13px!important}}
 </style>
-</head>
+<style id="newflag-css">.newflag{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:1rem 0;padding:.7rem 1rem;background:#B5123A;color:#F3E9D2!important;border:1px solid #8E0E2D;border-radius:6px;text-decoration:none!important;font:600 1rem/1.4 "Libre Franklin",system-ui,sans-serif}.newflag:hover{filter:brightness(1.1)}.newflag .newtag,.newtag{display:inline-block;background:#F3E9D2;color:#B5123A;padding:.12rem .5rem;border-radius:3px;font:800 .78rem/1.3 "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;vertical-align:middle}html:root body a.newflag span.newtag,html:root body span.newtag{color:#B5123A!important;-webkit-text-fill-color:#B5123A}html:root body a.newflag span:not(.newtag){color:#F3E9D2!important}.newflag .go{margin-left:auto;white-space:nowrap}</style></head>
 <body data-edition-book><div id="edition-banner" role="banner"><div id="edition-title"><a href="/the-names-he-carried/">The Names He Carried</a><span>The Laurence Brown Douglas Story</span></div><div id="edition-tools"><a href="/">DougGarceau.com</a><a href="/the-names-he-carried/#contents">Contents</a><a href="/the-names-he-carried/archive/">Research guide</a><a href="mailto:publisher@islandnewsmedia.com?subject=The%20Names%20He%20Carried">Contact the author</a><button data-book-share hidden type="button" aria-haspopup="dialog">Share</button></div></div>
 
 <div class="wrap">
@@ -59,6 +59,7 @@ html body .mid>a.dg-archive-link{width:100%!important}
 </header>
 <a class="dg-archive-link" href="https://douggarceau.com/archive-search/"><span class="dg-archive-copy"><span class="dg-archive-credit">Doug Garceau’s custom-built</span> <span class="dg-archive-title">Internet Archive Search Engine Software</span></span><span class="dg-archive-open">Open <span aria-hidden="true">→</span></span></a>
 
+<a class="newflag" href="/agnes-brown/documents/#d22" data-new-until="2027-01-18"><span class="newtag" style="color:#B5123A!important;-webkit-text-fill-color:#B5123A!important">NEW</span><span>Agnes McGarth Brown in the Royal Edinburgh Asylum pay book: nurse at West House, December 1910 to September 1911</span><span class="go">See the record →</span></a>
 
 <div class="hubhead">
   <figure><img src="/the-names-he-carried/img/agnes-portrait.jpg" alt="Portrait photograph of Agnes McGarth Brown" loading="eager"><figcaption><b>Figure 1.</b> Agnes McGarth Brown. Family photograph, undated, from an Ancestry member gallery. Identity confirmed by the family.</figcaption></figure>
@@ -99,5 +100,6 @@ html body .mid>a.dg-archive-link{width:100%!important}
 </div>
 <script src="/agnes-brown/section.js" defer></script>
 <script defer src="/research-support.js?v=5"></script>
+<script>document.querySelectorAll("[data-new-until]").forEach(function(e){if(new Date()>new Date(e.getAttribute("data-new-until")+"T23:59:59"))e.hidden=true})</script>
 </body>
 </html>

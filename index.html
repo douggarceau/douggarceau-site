@@ -216,7 +216,7 @@ html body .dg-archive-link .dg-archive-open{font:700 14px/1.3 "Libre Franklin",s
 html body .mid>a.dg-archive-link{width:100%!important}
 @media(max-width:540px){html body a.dg-archive-link{gap:8px;padding:10px 12px!important}html body .dg-archive-link .dg-archive-title{font-size:18px!important}html body .dg-archive-link .dg-archive-credit{font-size:13px!important}}
 </style>
-</head>
+<style id="newflag-css">.newflag{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:1rem 0;padding:.7rem 1rem;background:#B5123A;color:#F3E9D2!important;border:1px solid #8E0E2D;border-radius:6px;text-decoration:none!important;font:600 1rem/1.4 "Libre Franklin",system-ui,sans-serif}.newflag:hover{filter:brightness(1.1)}.newflag .newtag,.newtag{display:inline-block;background:#F3E9D2;color:#B5123A;padding:.12rem .5rem;border-radius:3px;font:800 .78rem/1.3 "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;vertical-align:middle}html:root body a.newflag span.newtag,html:root body span.newtag{color:#B5123A!important;-webkit-text-fill-color:#B5123A}html:root body a.newflag span:not(.newtag){color:#F3E9D2!important}.newflag .go{margin-left:auto;white-space:nowrap}</style></head>
 <body>
 <a class="skip" href="#seattle-desk">Skip to the work</a>
 <div class="strip"><div class="wrap sbar"><span id="today"></span><a class="topmail" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher: Island News Media</a><div class="share"><button type="button" class="sbtn" id="copyLink" aria-label="Copy link to this page">Copy link</button><span class="sr" id="copyStatus" role="status" aria-live="polite"></span><a class="sbtn fb" href="https://www.facebook.com/sharer/sharer.php?u=https://douggarceau.com/" target="_blank" rel="noopener" aria-label="Share on Facebook">Share on Facebook</a></div></div></div>
@@ -305,6 +305,7 @@ html body .mid>a.dg-archive-link{width:100%!important}
   <li><span class="date">Date private</span> <span class="kin">Mother</span> <span class="person"><a href="/agnes-brown/children/#constance">Constance Anderson Douglas</a></span></li>
   <li><span class="date">Today</span> <span class="kin">Site owner and researcher</span> <span class="person"><a href="/agnes-brown/children/#great-grandchildren">Doug Garceau</a></span></li>
 </ol>
+<a class="newflag" href="/agnes-brown/documents/#d22" data-new-until="2027-01-18"><span class="newtag" style="color:#B5123A!important;-webkit-text-fill-color:#B5123A!important">NEW</span><span>Agnes McGarth Brown in the Royal Edinburgh Asylum pay book: nurse at West House, December 1910 to September 1911</span><span class="go">See the record →</span></a>
 <p class="record-links"><a href="/the-names-he-carried/bloodline-report/#peebles-1871">1871 · George Brown at eight</a> · <a href="/the-names-he-carried/bloodline-report/#boghall">3 April 1881 · A likely match for George and Christina at Boghall</a> · <a href="/the-names-he-carried/bloodline-report/#households-1881">Other family households that night</a></p>
 <p class="record-links">Family records &nbsp; <a href="/the-names-he-carried/family-records/#goldie">1790–1813 · Goldie children</a> · <a href="/the-names-he-carried/family-records/#mcgarth">The Beild household</a> · <a href="/the-names-he-carried/family-records/#brown">Brown births</a> · <a href="/the-names-he-carried/family-records/#agnes-mcwhay">1895 · William Brown’s parents</a></p>
 <p class="record-links">Earlier records under review &nbsp; <a href="/the-names-he-carried/bloodline-report/#earlier-research">1762 · Kirkmichael and 1768 · Mouswald</a></p>
@@ -602,4 +603,5 @@ main .layout.has-xp{grid-template-columns:23% minmax(0,1fr) 23%!important;gap:18
 </style>
 <style id="dfx">#defender .shot .dfx{display:block;width:100%;height:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line,#2a3b5c)}#defender .shot .dfx svg{display:block;width:100%;height:100%}</style>
 <style id="pmart">#power-map .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line,#2a3b5c);background:#000}#power-map .shot img.pmart{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:left top!important}</style>
+<script>document.querySelectorAll("[data-new-until]").forEach(function(e){if(new Date()>new Date(e.getAttribute("data-new-until")+"T23:59:59"))e.hidden=true})</script>
 </body></html>
