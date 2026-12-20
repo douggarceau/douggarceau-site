@@ -41,5 +41,9 @@ for f in sorted(R.rglob('*.html')):
     sec = rel.split('/')[0]
     sec = {'cold-case-file': 'Cold Case File', 'research': 'Research File', 'docs': 'Documents', 'archive': 'Archive'}.get(sec, 'Explore')
     out.append({'t': t, 's': sec, 'u': rel, 'x': x[:60000]})
+feature = R.parent / 'agnes-brown' / 'robina-fell' / 'index.html'
+if feature.exists():
+    story = feature.read_text(encoding='utf-8')
+    out.append({'t':'Did Robina Fell introduce Agnes Brown to Thomas McKenzie?', 's':'Family history', 'u':'/agnes-brown/robina-fell/', 'x':text(story)})
 json.dump(out, open(R/'search'/'search-index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'entries', os.path.getsize(R/'search'/'search-index.json')//1024, 'KB')
