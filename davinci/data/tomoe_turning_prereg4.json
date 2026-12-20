@@ -1,0 +1,18 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-20T02:20Z (cycle 25), before any web search or source was opened in this session",
+ "question": "Q-050: is the within-castle one-sidedness (cycles 23-24, counted by type) an artefact of reports splitting near-copies of one design into several types?",
+ "disclosure": "The type-level counts for eight records are already known (85 of 105 on the local majority). Matsue's mold counts (20 left, 6 right of 26 molds; 6 to 2 by type) and Yokosuka's (3 left molds, 1 right) are already known, so they are not held out; the coarse-level grouping (design families) has not been computed for any record.",
+ "definitions": {
+  "direction": "Direction-blind, as in T6: only same or opposite within one report with one vocabulary.",
+  "coarse_unit": "A design family: the coarsest grouping a report itself makes above its whirl types (for example a series letter or the leading digits of a type code that the report explains as a series, or types the report says are variants or re-cuts of one design). Families containing both directions count once on each side they contain. Groupings must come from the report's own words, not from the lab.",
+  "fine_unit": "A mold (or, when the report gives only tiles, a catalogue tile, reported but not tested because tiles from one mold are not independent).",
+  "eligible": "Any of the eight counted records (or a new one) whose open text states a family grouping above types, with at least 4 families."
+ },
+ "predictions": {
+  "T8": "At the coarse (family) level, the pooled share of families on their record's majority side exceeds the exact null expectation for those record sizes, and the direction-blind tests combined by Fisher's method give p < 0.05. Requires at least 2 eligible records and 10 families; otherwise untestable.",
+  "T9": "Where a report gives both molds and types, the majority share by mold is within 10 percentage points of the share by type (splitting does not change the picture)."
+ },
+ "rejection": "If T8 fails with enough data, the one-sidedness is treated as mostly produced by type-splitting, and H-053 is downgraded.",
+ "multiple_testing": "T8 is the only significance test this session; T9 is descriptive."
+}

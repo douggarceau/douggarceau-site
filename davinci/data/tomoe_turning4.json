@@ -1,0 +1,136 @@
+{
+ "T8": {
+  "eligible": {
+   "yokosuka_design_letters": [
+    3,
+    1
+   ]
+  },
+  "families": 4,
+  "required": "at least 2 records and 10 families",
+  "result": "untestable (1 eligible record, 4 families)"
+ },
+ "T9": {
+  "records": {
+   "matsue": {
+    "types": [
+     6,
+     2
+    ],
+    "molds": [
+     20,
+     6
+    ],
+    "type_share": 0.75,
+    "mold_share": 0.769,
+    "difference_points": 1.9
+   },
+   "toda": {
+    "types": [
+     5,
+     0
+    ],
+    "molds": [
+     6,
+     0
+    ],
+    "type_share": 1.0,
+    "mold_share": 1.0,
+    "difference_points": 0.0
+   },
+   "numata": {
+    "types": [
+     7,
+     1
+    ],
+    "molds": [
+     7,
+     1
+    ],
+    "type_share": 0.875,
+    "mold_share": 0.875,
+    "difference_points": 0.0
+   },
+   "tottori": {
+    "types": [
+     15,
+     4
+    ],
+    "molds": [
+     15,
+     4
+    ],
+    "type_share": 0.789,
+    "mold_share": 0.789,
+    "difference_points": 0.0
+   }
+  },
+  "holds": true
+ },
+ "H048_correction": {
+  "old": [
+   26,
+   6
+  ],
+  "old_p": 0.00054,
+  "unique_molds": [
+   23,
+   6
+  ],
+  "unique_p": 0.00232,
+  "unique_share": 0.793
+ },
+ "exploratory_bead_families": {
+  "note": "framed after reading; not the filed test",
+  "counts": {
+   "matsue": [
+    5,
+    2
+   ],
+   "toda": [
+    4,
+    0
+   ],
+   "tottori": [
+    7,
+    3
+   ],
+   "yokosuka": [
+    3,
+    1
+   ]
+  },
+  "fisher_X": 8.818,
+  "combined_p": 0.358,
+  "units": 25,
+  "on_majority": 19,
+  "share": 0.76,
+  "null_expected_share": 0.653
+ },
+ "same_records_by_type": {
+  "counts": {
+   "matsue": [
+    6,
+    2
+   ],
+   "toda": [
+    5,
+    0
+   ],
+   "tottori": [
+    15,
+    4
+   ],
+   "yokosuka": [
+    4,
+    1
+   ]
+  },
+  "fisher_X": 17.894,
+  "combined_p": 0.022,
+  "units": 37,
+  "on_majority": 30,
+  "share": 0.811,
+  "null_expected_share": 0.628
+ }
+}
