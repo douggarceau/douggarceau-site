@@ -45,5 +45,15 @@ feature = R.parent / 'agnes-brown' / 'robina-fell' / 'index.html'
 if feature.exists():
     story = feature.read_text(encoding='utf-8')
     out.append({'t':'Did Robina Fell introduce Agnes Brown to Thomas McKenzie?', 's':'Family history', 'u':'/agnes-brown/robina-fell/', 'x':text(story)})
+# The West House exhibit lives outside this directory. Index its full text by fragment.
+for page, anchor, label, title in [
+    (R.parent / 'agnes-brown' / 'documents' / 'index.html', 'd22', 'Family history · Document 22', 'Agnes Brown’s nine months in the West House pay book'),
+    (R / 'news' / 'index.html', 'agnes-west-house-salaries-1910-1911', 'Family news', 'Agnes Brown’s name in the West House pay book')
+]:
+    if not page.exists(): continue
+    article = re.search(r'(?s)<article[^>]* id="' + re.escape(anchor) + r'"[^>]*>(.*?)</article>', page.read_text(encoding='utf-8'))
+    if article:
+        url = '/agnes-brown/documents/#d22' if anchor == 'd22' else 'news/index.html#' + anchor
+        out.append({'t':title, 's':label, 'u':url, 'x':text(article.group(1))})
 json.dump(out, open(R/'search'/'search-index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'entries', os.path.getsize(R/'search'/'search-index.json')//1024, 'KB')
