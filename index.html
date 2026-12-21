@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en"><head><link rel="stylesheet" href="/network-type.css?v=20261214a">
-<style>@layer pagefit;</style><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <script>(function(){var h=location.hash.slice(1);if(/^(chapter-\d+|person-[\w-]+|tree|listen|records|people|sources|contents|researcher|timeline|places)$/.test(h))location.replace("/the-names-he-carried/"+location.hash)})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Doug Garceau · Island News Media Productions LLC</title>
@@ -13,427 +12,63 @@
 <meta property="og:url" content="https://douggarceau.com/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta property="og:image:secure_url" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Doug Garceau, Island News Media Productions LLC"><meta name="twitter:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Abril+Fatface&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0A1428;--p1:#13294A;--p2:#0F1F36;--ink:#F4F6F9;--lt:#D2D6DB;--red:#B5123A;--yel:#F3E9D2;--navy:#0F4C9A;--line:rgba(212,236,245,.16);--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(120% 60% at 50% 0,#12305C 0,#0A1428 55%) fixed,#0A1428;color:var(--ink);font:19px/1.65 var(--tx);-webkit-font-smoothing:antialiased}
-a{color:inherit}img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
-header{padding-bottom:6px}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
-.brand{font:900 24px var(--hd);text-decoration:none;white-space:nowrap}.brand span{color:var(--lt);font-weight:700}
-nav{display:flex;gap:20px;font:600 14px var(--lb);letter-spacing:.06em;text-transform:uppercase}nav a{text-decoration:none;color:var(--lt);padding:6px 0;border-bottom:2px solid transparent}
-nav a:hover{color:#fff}nav a[aria-current="true"]{color:#fff;border-color:var(--red)}
-.flags{display:flex;gap:6px;margin:14px 0 0}.flags i{width:26px;height:12px;border-radius:2px}
-.kick{font:800 13px var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--lt)}
-.box{background:linear-gradient(var(--p1),var(--p2));border:1px solid var(--line);border-radius:16px}
-section{padding:44px 0 8px}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:26px}
-.sh h2{margin:0;font:900 clamp(28px,3.2vw,38px)/1.1 var(--hd)}.sh p{margin:0;color:var(--lt);font-size:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font:800 16px var(--lb);text-decoration:none;border:2px solid var(--lt);color:#fff}
-.btn.pri{background:var(--red);border-color:var(--red)}.btn.pri:hover{filter:brightness(1.12)}
-.btn.sec:hover{background:rgba(212,236,245,.1)}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.status{font:800 12px var(--lb);letter-spacing:.12em;text-transform:uppercase;color:var(--lt)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.d-live{background:#E0101E}.d-dev{background:var(--yel)}.d-demo{background:var(--lt)}
-/* features */
-.feat{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;padding:34px}
-.feat.flip .shot{order:-1}
-.feat h2,.feat h3{font:900 clamp(30px,3.6vw,48px)/1.08 var(--hd);margin:10px 0 14px}
-.feat p{margin:0 0 18px;color:var(--ink)}
-.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
-.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.top{margin-top:10px}.top h1{font:900 clamp(34px,4.6vw,60px)/1.05 var(--hd);margin:10px 0 16px}
-.top .lede{font-size:21px}
-.caps{margin:0 0 20px;padding:0;list-style:none}.caps li{padding-left:22px;position:relative;margin-bottom:8px;font-size:18px}
-.caps li:before{content:"";position:absolute;left:0;top:.62em;width:11px;height:3px;background:var(--red)}
-.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
-.tech summary{cursor:pointer;font:600 14px var(--lb);color:var(--lt);list-style:none}.tech summary::-webkit-details-marker{display:none}
-.tech summary:before{content:"+ ";color:var(--yel)}.tech[open] summary:before{content:"– "}
-.tech ul{margin:12px 0 0;padding-left:18px;color:var(--lt);font-size:16px}.tech li{margin-bottom:7px}
-/* news logos */
-.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.logo{display:block;text-decoration:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--p2);transition:transform .2s,box-shadow .2s}
-.logo.new{position:relative}.logo .ribbon{position:absolute;top:22px;right:-44px;z-index:2;width:170px;padding:7px 0;transform:rotate(45deg);background:#D0102C;color:#fff;font:800 14px/1 var(--lb);letter-spacing:.2em;text-transform:uppercase;text-align:center;box-shadow:0 4px 12px -4px rgba(0,0,0,.7);pointer-events:none}
-.logo:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
-.logo img{width:100%;height:auto;aspect-ratio:1440/400;object-fit:contain;box-sizing:border-box;display:block}
-.logo .ln{padding:12px 18px 16px;font-size:17px;color:var(--lt);border-top:1px solid var(--line)}
-.logo .ln b{display:block;color:var(--ink);font:700 20px var(--hd)}
-/* Island News Media masthead, scaled to the width of its container. */
-.inm{width:100%;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:1440/400;background:linear-gradient(#1B3460,#12284A);color:var(--yel);border-bottom:4px solid var(--red)}
-.inm .mk{margin:0;font:900 clamp(27px,5vw,58px)/.95 var(--hd);font-size:10.6cqi;letter-spacing:.01em}
-.inm .sb{margin:1.9cqi 0 0;padding-left:.24em;font:700 14px/1.1 var(--hd);font-size:2.85cqi;letter-spacing:.24em}
-.inm .rule{display:flex;align-items:center;width:70%;gap:2cqi;margin:1.8cqi 0 0}
-.inm .rule i{flex:1;height:1px;background:currentColor;opacity:.8}
-.inm .rule svg{display:block;width:4.4cqi;height:4.4cqi}
-.plate{aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(135deg,#13294A,#0F4C9A);font:900 34px var(--hd);color:var(--ink);text-align:center;padding:0 12px}
-.live-frame{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
-.live-frame iframe{position:absolute;inset:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
-.live-frame.arcade{aspect-ratio:304/248}
-/* more */
-.cards{display:grid;gap:22px}
-.card{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start;padding:24px}
-.card>a,.card>.plate,.card>.live-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.card h3{margin:6px 0 6px;font:700 25px var(--hd)}.card p{margin:0 0 14px;font-size:18px}
-.card .plate{font-size:24px}
-.rows{display:grid;gap:14px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 22px}
-.row h3{margin:0;font:700 22px var(--hd)}.row p{margin:2px 0 0;color:var(--lt);font-size:17px}
-.soon{margin:26px 0 0;padding:16px 22px;border:2px dashed var(--line);border-radius:14px;font-size:18px;color:var(--lt)}
-.soon b{color:var(--ink)}.soon .k{font:800 12px var(--lb);letter-spacing:.14em;color:var(--yel);margin-right:12px}
-footer{margin-top:60px;border-top:3px solid var(--red);padding:28px 0 40px;color:var(--lt);font-size:16px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.share{display:flex;gap:8px;flex:none}
-.sbtn{font:600 13px var(--lb);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
-.sbtn:hover{border-color:var(--lt)}.sbtn.fb{background:#1466D6;border-color:#1466D6;color:#fff}.sbtn.ok{border-color:#3FD17A;color:#3FD17A}
-@media(max-width:980px){nav{display:none}}
-@media(max-width:900px){.feat,.card{grid-template-columns:1fr}.feat.flip .shot{order:0}.logos{grid-template-columns:1fr}.feat{padding:22px}}
-@media(max-width:640px){.hbar{flex-wrap:wrap;padding:8px 0;row-gap:8px}.row{grid-template-columns:1fr}.brand{font-size:20px}body{font-size:18px}.wrap{width:calc(100% - 28px)}.sbtn{padding:6px 9px;font-size:12px}.sbtn.fb{font-size:0}.sbtn.fb:after{content:"Facebook";font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-.strip{border-bottom:1px solid var(--line);font:600 13px var(--lb);color:var(--lt)}
-.sbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px}
-.mast{margin:22px 0 0;padding:clamp(22px,4vw,44px) 16px clamp(18px,3vw,30px);text-align:center;border-radius:18px;background:linear-gradient(#1B3460,#12284A);border:1px solid var(--line);border-bottom:4px solid var(--red);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.mname{margin:0;font:900 clamp(46px,10.5vw,132px)/.95 var(--hd);color:var(--ink);letter-spacing:.01em;white-space:nowrap}
-.msub{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px auto 0;max-width:760px}
-.msub i{flex:1;min-width:24px;height:1px;background:#F3E9D2;opacity:.8}
-.msub span{font:700 clamp(11px,1.5vw,16px) var(--hd);letter-spacing:.24em;padding-left:.24em;color:#F3E9D2;white-space:nowrap}
-.chips{display:flex;justify-content:center;gap:clamp(6px,1.2vw,12px);margin-top:18px}.chips b{width:clamp(20px,3vw,34px);height:clamp(10px,1.4vw,15px);border-radius:2px}
-nav{justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:12px 24px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;background:rgba(10,20,40,.6)}
-.bt{font:900 clamp(32px,4.2vw,56px)/1.06 var(--hd);margin:10px 0 16px}
-@media(max-width:980px){nav{display:flex;border-radius:16px;gap:10px 16px}}
-@media(max-width:640px){.mname{white-space:normal}.sbar{flex-wrap:wrap;padding:6px 0}.msub{gap:8px}.msub span{white-space:normal;letter-spacing:.12em;padding-left:.12em;text-align:center;line-height:1.5}.msub i{min-width:10px}}
-@media(max-width:400px){.msub i{display:none}.mname{font-size:40px}}
-.madeby{margin:14px 0 0;text-align:center;font:italic 15px var(--tx);color:var(--lt);opacity:.85}
-
-.layout{width:min(1680px,calc(100% - 40px));display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:26px;align-items:start}
-.mid{min-width:0;container-type:inline-size}
-.layout>.mid{grid-column:2;grid-row:1}.layout>.side-v{grid-column:1;grid-row:1}.layout>.side-p{grid-column:3;grid-row:1}
-/* lay features out by the width of the middle column, not the window */
-@container (max-width:1000px){.feat{grid-template-columns:1fr}.feat.flip .shot{order:0}}
-@container (max-width:620px){.card{grid-template-columns:1fr}}
-.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px;border-radius:999px;text-decoration:none}.skip:focus{top:10px}
+:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--red:#B5123A;--line:#3b5678;--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1428;color:var(--ink);font:18px/1.5 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px}.skip:focus{top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.side{margin-top:10px;display:grid;gap:22px}
-.pocket{padding:16px}
-.pk{font:800 12px var(--lb);letter-spacing:.14em;text-transform:uppercase;color:var(--lt);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
-.pi{margin-bottom:18px}.pi:last-child{margin-bottom:0}
-.pi img,.pi video{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#000}
-.pi b{display:block;font:700 17px/1.25 var(--hd);margin:10px 0 2px}
-.pi span{display:block;font-size:14px;color:var(--lt)}
-@media(max-width:1500px){.layout{grid-template-columns:minmax(0,1fr);width:min(1200px,calc(100% - 40px))}.layout>.mid,.layout>.side-v,.layout>.side-p{grid-column:auto;grid-row:auto}.layout>.mid{order:-1}.side{position:static}.pocket{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.pocket .pk{grid-column:1/-1;margin-bottom:0}.pi{margin:0}}
-@media(max-width:640px){.layout{width:calc(100% - 28px)}}
-.lk .pk{margin-bottom:4px}.lk details{border-top:1px solid var(--line)}.lk .pk+details{border-top:0}.lk summary{cursor:pointer;list-style:none;font:600 14px var(--lb);color:var(--ink);padding:9px 0}.lk summary::-webkit-details-marker{display:none}.lk summary:before{content:"+ ";color:var(--yel)}.lk details[open] summary:before{content:"– "}.lk ul{list-style:none;margin:0 0 8px;padding:0}.lk li a{display:block;padding:4px 0 4px 14px;font:14px/1.35 var(--lb);color:var(--lt);text-decoration:none}.lk li a:hover{color:#fff;text-decoration:underline}
-@media(max-width:1500px){.lk{row-gap:0}}
-.bookf{grid-template-columns:1fr minmax(200px,280px)}.bookf .shot{border-radius:4px;box-shadow:0 22px 44px -18px rgba(0,0,0,.9);justify-self:center;width:100%;max-width:280px}.bookf .shot img{display:block;height:auto;aspect-ratio:2/3;object-fit:cover}@media(max-width:900px){.bookf{grid-template-columns:1fr}.bookf .shot{max-width:240px}}
-.ss{position:relative;display:block}.ss img{display:block;height:auto;aspect-ratio:16/10;animation:ssf 15s infinite}.ss img+img{position:absolute;top:0;left:0;height:100%;opacity:0}.ss img:nth-child(2){animation-delay:-10s}.ss img:nth-child(3){animation-delay:-5s}@keyframes ssf{0%{opacity:1}30%{opacity:1}36%{opacity:0}94%{opacity:0}100%{opacity:1}}
-.pmlive{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#000}.pmlive iframe{position:absolute;top:0;left:0;width:300%;height:300%;border:0;transform:scale(.3334);transform-origin:0 0;pointer-events:none}.ss.ss10 img{animation:ssn 40s infinite}.ss10 img:nth-child(2){animation-delay:-36s}.ss10 img:nth-child(3){animation-delay:-32s}.ss10 img:nth-child(4){animation-delay:-28s}.ss10 img:nth-child(5){animation-delay:-24s}.ss10 img:nth-child(6){animation-delay:-20s}.ss10 img:nth-child(7){animation-delay:-16s}.ss10 img:nth-child(8){animation-delay:-12s}.ss10 img:nth-child(9){animation-delay:-8s}.ss10 img:nth-child(10){animation-delay:-4s}@keyframes ssn{0%{opacity:1}10%{opacity:1}11.5%{opacity:0}98.5%{opacity:0}100%{opacity:1}}.ss.ss7 img{animation:ss7 28s infinite}.ss7 img:nth-child(2){animation-delay:-24s}.ss7 img:nth-child(3){animation-delay:-20s}.ss7 img:nth-child(4){animation-delay:-16s}.ss7 img:nth-child(5){animation-delay:-12s}.ss7 img:nth-child(6){animation-delay:-8s}.ss7 img:nth-child(7){animation-delay:-4s}@keyframes ss7{0%{opacity:1}14.3%{opacity:1}15.8%{opacity:0}98.5%{opacity:0}100%{opacity:1}}@media(min-width:901px){.feat{gap:30px;padding:26px}.feat h2,.feat h3{font-size:clamp(26px,2.6vw,34px)}}@container (min-width:1001px){.feat:not(.bookf){grid-template-columns:1fr 1fr}}.drm{display:block;text-decoration:none;color:inherit}.drm .pk{display:block}.drg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.drg img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block;background:#000}.drl{display:block;margin-top:10px;font:600 13px var(--lb);color:var(--lt)}.drm:hover .drl{color:var(--ink)}@media(max-width:1500px){.drm{display:block;max-width:420px}.drg{grid-template-columns:repeat(3,1fr)}}.drimg{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block;background:#000}#defender .live-frame{border:1px solid var(--line);border-radius:10px;aspect-ratio:304/272}.ss.ss6 img{animation:ss6 24s infinite}.ss6 img:nth-child(2){animation-delay:-20s}.ss6 img:nth-child(3){animation-delay:-16s}.ss6 img:nth-child(4){animation-delay:-12s}.ss6 img:nth-child(5){animation-delay:-8s}.ss6 img:nth-child(6){animation-delay:-4s}@keyframes ss6{0%{opacity:1}16.7%{opacity:1}18.5%{opacity:0}98.2%{opacity:0}100%{opacity:1}}.mxss{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#F7F3E6}.mxss img{width:100%}.mast .mname,h1.mname{color:#F3E9D2}.dsl{list-style:none;margin:8px 0 10px;padding:0;display:grid;gap:6px}.dsl li{padding:7px 10px;border:1px solid var(--line);border-left:3px solid var(--yel);border-radius:6px;font-weight:600;font-size:15px}.dsolo{background:linear-gradient(rgba(8,14,30,.62),rgba(8,14,30,.78)),url(/showcase/img/peter-criss.webp) center/cover}.dsolo .dsl li{background:rgba(8,14,30,.55);padding:5px 10px;font-size:14px;color:#F4F6F9}.dsolo .dsl{gap:5px}.dsolo .drl,.dsolo .pk{text-shadow:0 1px 3px #000}.shot img.ctr{object-position:center;aspect-ratio:3/2}.pcred{font-size:11px;opacity:.6;margin:10px 0 0}.gov{margin-top:26px;gap:10px}.row.gs{grid-template-columns:96px minmax(0,1fr) auto;padding:10px 16px;gap:14px}.gth{width:96px;height:64px;object-fit:cover;border-radius:8px;display:block}.gs h3{font-size:18px}.gs p{font-size:15px}.gs .pcred{font-size:10px;margin:2px 0 0}@media(max-width:600px){.row.gs{grid-template-columns:72px minmax(0,1fr)}.gth{width:72px;height:48px}.gs .acts{grid-column:2}}.btn.cs{background:rgba(10,20,40,.55);color:#D2D6DB;border:1px solid rgba(212,236,245,.38);border-radius:4px;padding:8px 14px;font:500 13px/1.2 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;gap:9px;transition:border-color .15s,color .15s,box-shadow .15s}.btn.cs::before{content:"</>";color:var(--yel);font-weight:700;letter-spacing:-.04em}.btn.cs:hover{background:rgba(10,20,40,.75);color:#fff;border-color:rgba(243,233,210,.75);box-shadow:inset 0 -1px 0 rgba(243,233,210,.75)}.btn.cs:focus-visible{outline:2px solid var(--yel);outline-offset:2px}.acts .btn+.btn{margin-left:10px}@media(max-width:600px){.acts .btn+.btn{margin-left:0;margin-top:10px}}.csacts{margin:18px 0 6px}.acts:has(>.btn.cs){flex-direction:column;align-items:flex-start;gap:0}.acts>.btn.cs{margin-top:22px}.acts>.btn.cs:first-child{margin-top:0}.cslinks{font-size:15px;margin:6px 0 14px}.cslinks a{color:#fff;text-decoration:underline}
-.btn.book-soon{margin-top:.25rem;border-color:#fff;background:#fff;color:#0A1428;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 22px rgba(255,255,255,.6)}
-.btn.book-soon:hover,.btn.book-soon:focus-visible{background:#fff;border-color:#fff;box-shadow:0 0 32px rgba(255,255,255,.85)}
-.ngl{display:inline-block;padding:6px 14px;border:1px solid var(--yel);border-radius:4px;color:#fff;background:rgba(243,233,210,.12);letter-spacing:.14em;text-shadow:0 0 8px rgba(243,233,210,.9);box-shadow:0 0 14px rgba(243,233,210,.55),inset 0 0 10px rgba(243,233,210,.25);animation:ngl 2.6s ease-in-out infinite}@keyframes ngl{50%{box-shadow:0 0 26px rgba(243,233,210,.85),inset 0 0 14px rgba(243,233,210,.4)}}@media(prefers-reduced-motion:reduce){.ngl{animation:none}}.layout{display:block;width:min(1120px,calc(100% - 40px))}.mast{padding:12px 0 8px}.mname{font-size:clamp(28px,5vw,58px)}.msub{margin:4px 0}.home-nav{margin:10px auto 18px;gap:8px 24px;padding:9px 14px}.mobile-menu{display:none}
-.compact-feature{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 22px;padding:clamp(16px,3vw,24px)}#future-watch .compact-feature h2{color:var(--yel)}
-.compact-feature h2 .fw-by{display:block;margin:0 0 .3em;font:700 12px/1 var(--hd);letter-spacing:.18em;text-transform:uppercase;opacity:.8}
-.compact-feature h2{margin:0;font:900 clamp(26px,3.5vw,38px)/1.12 var(--hd)}.compact-feature p{margin:4px 0 0}.compact-actions{display:flex;flex-wrap:wrap;gap:8px}.compact-actions .btn,.project-grid .btn{font-size:14px;padding:8px 13px}
-.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.project-grid>section{min-width:0;margin:0}.project-grid>section>.box{height:100%;padding:18px}.project-grid .feat{display:flex;flex-direction:column;align-items:stretch;gap:12px}.project-grid h2,.project-grid h3{font:800 clamp(20px,2.8vw,26px)/1.14 var(--hd);margin:4px 0 8px}.project-grid p,.project-grid li{font-size:16px;line-height:1.45}.project-grid .acts{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:8px}.project-grid .acts .btn{margin:0}.project-grid .shot{order:-1}.project-grid .ss img+img{display:none}.project-grid .shot img,.project-grid .pmlive,.project-grid #defender .live-frame{height:auto;aspect-ratio:3}.project-grid .ss img{animation:none;opacity:1}.shot.irn{position:relative;isolation:isolate}.shot.irn::before{content:"";position:absolute;inset:-24px;background:url(/irina/media/card.jpg) center/cover;filter:blur(22px) brightness(.4);z-index:-1}.project-grid .shot.irn img{position:relative;object-fit:contain;object-position:center}.project-grid .shot.gwg{background:#0A1322}.project-grid .shot.gwg img{object-fit:contain;object-position:center}.project-grid #government,.project-grid #ai-archaeology{grid-column:1/-1}
-@media(max-width:680px){.layout{width:calc(100% - 28px)}.home-nav{display:none}.mobile-menu{display:block;margin:8px 0 12px;font:700 .9rem var(--lb)}.mobile-menu summary{cursor:pointer;width:max-content;border:1px solid var(--line);border-radius:6px;padding:7px 10px}.mobile-menu nav{justify-content:flex-start;margin-top:6px;gap:8px 14px}.project-grid{grid-template-columns:1fr}.bookf{padding:16px;gap:12px}.bookf h2{font-size:clamp(24px,6vw,32px);margin:6px 0 8px}.bookf .shot{max-width:180px}}
-.ge-art{display:block;position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#13294A,#0A1428);color:#F3E9D2;text-decoration:none}.ge-brand{position:absolute;top:22px;left:24px;display:flex;align-items:center;gap:14px}.ge-ico{width:clamp(54px,7vw,84px);height:auto;flex:none}.ge-brand strong{display:block;font:700 clamp(26px,3.4vw,44px)/1.05 var(--hd);color:#F3E9D2}.ge-brand small{display:block;font:600 clamp(14px,1.5vw,19px)/1.3 var(--lb);color:#F3E9D2;margin-top:4px}
-.sup27 a{color:inherit;text-decoration:underline;text-decoration-color:rgba(243,233,210,.45);text-underline-offset:3px}.sup27 a:hover{color:#fff}.sup27{margin:10px auto 0;padding:0 10px;text-align:center;font:500 12px/1.45 "Libre Franklin",system-ui,sans-serif;letter-spacing:.06em;color:rgba(243,233,210,.82)}
-</style><style id="name-color">html body :is(.feat h2,.feat h3,.feat h2 a,.feat h3 a,.card h3,.card h3 a,.row h3,.row h3 a,.logo .ln b){color:#F3E9D2!important;-webkit-text-fill-color:#F3E9D2!important}.dsolo a{color:inherit;text-decoration:none}.dsolo .dsl li{padding:0}.dsolo .dsl a{display:flex;justify-content:space-between;padding:5px 10px}.dsolo .dsl a span{font-size:10px;opacity:.7}.dsolo .dsl li:hover{border-left-color:var(--ink)}.dsolo .dsl a:hover span{opacity:1}</style><style id="govGlow">
-@keyframes govGlow{0%,100%{box-shadow:0 0 0 1px rgba(243,233,210,.25),0 0 10px rgba(243,233,210,.10)}50%{box-shadow:0 0 0 1px rgba(243,233,210,.85),0 0 34px rgba(243,233,210,.45),0 0 70px rgba(120,160,255,.18)}}
-#government .box.gs{animation:govGlow 2.8s ease-in-out infinite;border-color:rgba(243,233,210,.5)}
-#government .box.gs h3{animation:govTxt 2.8s ease-in-out infinite}
-@keyframes govTxt{0%,100%{text-shadow:none}50%{text-shadow:0 0 14px rgba(243,233,210,.7)}}
-#government .govby{color:#F3E9D2;margin-bottom:.2rem}
-@media (prefers-reduced-motion:reduce){#government .box.gs,#government .box.gs h3{animation:none;box-shadow:0 0 0 1px rgba(243,233,210,.7),0 0 24px rgba(243,233,210,.3)}}
-</style>
-<style id="mast-inset">.logo img[src*="jamestown-2027"],.logo img[src*="hurricane-2027"]{padding:0 5%;background:linear-gradient(#18366a,#13294d 97.9%,#e8070f 97.9% 99.4%,#130d18 99.4%)}</style>
-<style id="layout-repair">
-/* Stacked action groups: no sideways offset on the second button */
-.acts:has(>.btn.cs)>.btn+.btn{margin-left:0}
-.family-purpose{font:17px/1.55 var(--tx);margin:1.2rem 0 .65rem;color:var(--ink)}
-.family-purpose a{color:var(--yel);text-underline-offset:.16em}
-.acts.family-links{margin-top:0}
-#family-history{scroll-margin-top:1rem;padding:0}
-#family-history .family-heading{font:900 clamp(1.7rem,3vw,2.25rem)/1.18 var(--hd);margin:1.15rem 0 .32rem;text-transform:none;letter-spacing:0}
-#family-history .family-purpose{margin:.3rem 0 .85rem}
-#family-history .family-links{gap:.55rem}
-#family-history .family-links .btn{padding:.64rem .93rem;font-size:.93rem}
-#family-history .family-links .directory{background:var(--yel);border-color:var(--yel);color:var(--bg)}
-#family-history .family-links a:hover{border-color:white;box-shadow:0 0 0 1px white}
-#family-history .record-links{font:600 .95rem/1.6 var(--lb);margin:.7rem 0;color:var(--lt)}
-#family-history .record-links a{color:var(--yel);text-underline-offset:.18em}
-#family-history .family-other{margin-top:.4rem}
-.home-nav{flex-wrap:wrap}
-@media(max-width:680px){.mobile-menu nav{flex-wrap:wrap}}
-.ancestry-title{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin:1.4rem 0 .6rem}
-.ancestry-title h3{font:700 1.32rem/1.25 var(--hd);margin:0}
-.ancestry-title a,.family-other{font:600 .94rem/1.55 var(--lb);color:var(--yel);text-underline-offset:.2em}
-.family-other{margin:.65rem 0 1.5rem}
-@media(min-width:761px){#family-history .descent li{padding:.38rem .5rem}}
-.acts.family-links .btn + .btn{margin:0}
-@media(max-width:600px){.family-links .btn{width:100%;justify-content:center;text-align:center}}
-/* Feature titles read as headings, matching the other cards */
-#blizzard1978 h2 a,#ai-archaeology h2 a,#species-split h2 a{text-decoration:none}
-#blizzard1978 h2 a:hover,#ai-archaeology h2 a:hover,#species-split h2 a:hover{text-decoration:underline}
-/* Project grid: even spacing between cards; More Software spans the full row */
-.project-grid{gap:22px}
-.project-grid>section{padding:0;scroll-margin-top:16px}
-.project-grid>#more{grid-column:1/-1;padding-top:26px}
-#enclave .shot img{display:block;height:auto;aspect-ratio:1440/1000}
-#enclave .acts{flex-direction:row;align-items:center;gap:10px}
-#enclave .acts .btn{margin:0;font-size:15px;padding:12px 16px}
-@media(max-width:680px){#enclave.top{padding-top:8px}#enclave .feat{padding:16px;gap:16px}#enclave .caps li{font-size:16px}}
-/* Government rows on phones: thumbnail above the text instead of squeezing it */
-@media(max-width:600px){.row.gs{grid-template-columns:1fr;gap:10px}.gs .acts{grid-column:auto}}
-
-/* Masthead: centre the subtitle under the name, keep its rules off the box edge, and line the header up with the content column */
-.mast{padding:12px 16px 10px}
-.msub{margin:6px auto 0}
-header.wrap,.strip .wrap{width:min(1120px,calc(100% - 40px))}.topmail{color:var(--lt);text-decoration:none;font:600 13px var(--lb)}.topmail:hover{color:var(--ink);text-decoration:underline}
-@media(max-width:680px){header.wrap,.strip .wrap{width:calc(100% - 28px)}}
-.project-grid #power-map .pmlive{aspect-ratio:4/3!important}
-.project-grid #defender .shot{flex:1;display:flex;flex-direction:column}.project-grid #defender .live-frame{flex:1;aspect-ratio:auto!important;min-height:380px}
-</style>
-<link rel="stylesheet" href="/agnes-brown/family-line.css">
-<link rel="stylesheet" href="/news-layout/press.css?v=mastonly1">
-<link rel="stylesheet" href="/the-names-he-carried/design/edition.css?v=1"><style>
-#ghost-game .feat{display:block}
-.home-nav a,.mobile-menu a{white-space:nowrap}
-.home-nav{row-gap:6px}
-@media(max-width:680px){.mobile-menu[open] nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:4px}.mobile-menu nav a{padding:9px 4px}.mid>#seattle-desk{padding-top:12px}#seattle-desk .acts{gap:8px}}
-</style><style id="dg-archive-banner">
-/* Front page archive search banner */
-html body a.dg-archive-link{display:flex!important;position:relative;align-items:center;justify-content:space-between;gap:8px 16px;grid-column:1/-1;width:calc(100% - 24px)!important;max-width:1160px!important;margin:10px auto 14px!important;padding:10px clamp(12px,2vw,22px)!important;box-sizing:border-box!important;border:1px solid #6688ae!important;border-radius:12px;background:#13294a!important;color:#f3e9d2!important;text-decoration:none!important;white-space:normal!important;text-transform:none!important;letter-spacing:normal!important;text-align:left!important;min-width:0;flex-shrink:0}
-html body a.dg-archive-link:hover,html body a.dg-archive-link:focus-visible{border-color:#f3e9d2!important;background:#0f1f36!important}
-html body a.dg-archive-link:focus-visible{outline:3px solid #f3e9d2;outline-offset:2px}
-html body .dg-archive-link .dg-archive-copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;min-width:0}
-html body .dg-archive-link .dg-archive-credit{font:500 14px/1.35 "Libre Franklin",system-ui,sans-serif!important;color:#f4f6f9!important}
-html body .dg-archive-link .dg-archive-title{font:700 20px/1.2 "Playfair Display",Georgia,serif!important;color:#f3e9d2!important;text-wrap:balance;overflow-wrap:anywhere}
-html body .dg-archive-link .dg-archive-open{font:700 14px/1.3 "Libre Franklin",system-ui,sans-serif!important;white-space:nowrap!important;color:#f3e9d2!important}
-html body .mid>a.dg-archive-link{width:100%!important}
-@media(max-width:540px){html body a.dg-archive-link{gap:8px;padding:10px 12px!important}html body .dg-archive-link .dg-archive-title{font-size:18px!important}html body .dg-archive-link .dg-archive-credit{font-size:13px!important}}
-</style>
-<style id="newflag-css">.newflag{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:1rem 0;padding:.7rem 1rem;background:#B5123A;color:#F3E9D2!important;border:1px solid #8E0E2D;border-radius:6px;text-decoration:none!important;font:600 1rem/1.4 "Libre Franklin",system-ui,sans-serif}.newflag:hover{filter:brightness(1.1)}.newflag .newtag,.newtag{display:inline-block;background:#F3E9D2;color:#B5123A;padding:.12rem .5rem;border-radius:3px;font:800 .78rem/1.3 "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;vertical-align:middle}html:root body a.newflag span.newtag,html:root body span.newtag{color:#B5123A!important;-webkit-text-fill-color:#B5123A}html:root body a.newflag span:not(.newtag){color:#F3E9D2!important}.newflag .go{margin-left:auto;white-space:nowrap}</style></head>
-<body>
-<a class="skip" href="#seattle-desk">Skip to the work</a>
-<div class="strip"><div class="wrap sbar"><span id="today"></span><a class="topmail" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher: Island News Media</a><div class="share"><button type="button" class="sbtn" id="copyLink" aria-label="Copy link to this page">Copy link</button><span class="sr" id="copyStatus" role="status" aria-live="polite"></span><a class="sbtn fb" href="https://www.facebook.com/sharer/sharer.php?u=https://douggarceau.com/" target="_blank" rel="noopener" aria-label="Share on Facebook">Share on Facebook</a></div></div></div>
-<header class="wrap" id="portfolio-head"><div class="mast">
-<h1 class="mname" id="name">DOUG GARCEAU</h1>
-<div class="msub"><i></i><span>ISLAND NEWS MEDIA PRODUCTIONS LLC</span><i></i></div>
-<span class="mflags" aria-hidden="true"></span>
-</div><p class="madeby">Engineered and built by Doug Garceau.</p>
-<nav class="home-nav" aria-label="Sections"><a href="#book">Books</a><a href="#future-watch">Future Watch</a><a href="#seattle-desk">Seattle Desk</a><a href="#family-history">Family history</a><a href="#drums">Amadeus</a><a href="#species-split">The AI Divide</a><a href="#news">News sites</a><a href="#software">Software</a><a href="#contact">Contact</a></nav><details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile sections"><a href="#book">Books</a><a href="#future-watch">Future Watch</a><a href="#seattle-desk">Seattle Desk</a><a href="#family-history">Family history</a><a href="#drums">Amadeus</a><a href="#species-split">The AI Divide</a><a href="#news">News sites</a><a href="#software">Software</a><a href="#contact">Contact</a></nav></details>
-</header>
-<main id="top"><div class="wrap layout">
-<div class="mid">
-<section id="book" aria-labelledby="hb">
-<article class="box feat bookf">
-<div>
-<div class="kick">A book and extensive research project by Doug Garceau</div>
-<h2 id="hb" class="bt"><a href="/the-names-he-carried/" style="text-decoration:none">The Names He Carried: The Laurence Brown Douglas Story</a></h2>
-<p class="lede">A biography and record archive built by Doug Garceau. The life of Laurence Brown Douglas, told with the original documents.</p>
-<div class="acts"><a class="btn pri" href="/the-names-he-carried/">Read the book →</a></div>
-</div>
-<a class="shot" href="/the-names-he-carried/" aria-label="Open The Names He Carried"><img width="1024" height="1536" src="/the-names-he-carried/img/cover-portrait-color.jpg" alt="Book cover: The Names He Carried, The Laurence Brown Douglas Story, by Doug Garceau"></a>
-</article>
-<nav class="book-research" aria-label="Book research">
-  <a href="/agnes-brown/robina-fell/">Did Robina Fell introduce Agnes Brown to Thomas McKenzie?</a>
-  <a href="/the-names-he-carried/research/important-recent-discoveries-part-one.html">Important Recent Discoveries</a>
-  <a href="/the-names-he-carried/research/important-recent-discoveries-part-one.html?map=full&amp;v=fdedfc1#edinburgh-neighbourhood">Open Edinburgh neighborhood map</a>
-</nav>
-</section>
-<section id="blizzard1978" aria-labelledby="hblz"><a class="box blzrow" href="/blizzard1978/" aria-label="The Blizzard of ’78, a book by Doug Garceau, coming February 6, 2027"><img width="820" height="1230" loading="lazy" src="/blizzard-anniversary-cover.webp" alt="Book cover: The Blizzard of ’78 by Doug Garceau"><span class="blzt"><span class="kick">A book by Doug Garceau</span><b id="hblz">The Blizzard of ’78: The Definitive History of Rhode Island’s Greatest Snowstorm</b><span class="blzd">Coming <time datetime="2027-02-06">February 6, 2027</time></span></span></a></section>
-<section id="future-watch" aria-labelledby="fw-title">
-<article class="box compact-feature">
-<div><h2 id="fw-title"><span class="fw-by">Doug Garceau’s</span>Future Watch</h2><p>Daily reporting on AI, robotics, chips, drones and spaceflight.</p></div>
-<div class="compact-actions"><a class="btn pri" href="/future-watch/">Open Future Watch →</a><a class="btn sec" href="/future-watch/research/">Deep Research →</a></div>
-</article>
-</section>
-<section id="seattle-desk" class="ge-tab" aria-label="Seattle Desk"><a class="ge-bar" href="/seattle-desk/"><b>Seattle Desk</b><span class="ge-sub">Seattle database: bands, venues, shows, owners and bookers, leads and the directory</span><span class="ge-go">Open →</span></a><a class="ge-alt" href="/seattle-desk/#bands">Bands →</a></section>
-
-<a class="dg-archive-link" href="https://douggarceau.com/archive-search/"><span class="dg-archive-copy"><span class="dg-archive-credit">Doug Garceau’s custom-built</span> <span class="dg-archive-title">Internet Archive Search Engine Software</span></span><span class="dg-archive-open">Open <span aria-hidden="true">→</span></span></a>
-
-<section id="enclave-cancer" aria-labelledby="henclave">
-<article class="box" style="padding:18px 24px">
-<div class="kick">A cancer information website built by Doug Garceau</div>
-<h2 id="henclave" style="margin:6px 0"><a href="https://enclavecancer.com/" style="text-decoration:none">Enclave Cancer Resources</a></h2>
-<p style="margin:6px 0 12px">Plain-language information, clinical trials, daily research, grants and conferences for 151 cancer types and blood disorders, updated every day.</p>
-<div class="acts"><a class="btn pri" href="https://enclavecancer.com/">Open Enclave →</a></div>
-</article>
-</section>
-
-<section id="security-console" aria-labelledby="hsecurity">
-<article class="box" style="padding:18px 24px">
-<div class="kick">Cybersecurity software · Development preview</div>
-<h2 id="hsecurity" style="margin:6px 0"><a href="/security-preview/" style="text-decoration:none">Website Security Command Center</a></h2>
-<p style="margin:6px 0 12px">Enterprise security dashboard with 22 planned protection modules and 10 operations views. Public design preview; live monitoring is not connected.</p>
-<div class="acts"><a class="btn pri" href="/security-preview/">Open security dashboard →</a></div>
-</article>
-</section>
-
-<section id="drums" aria-labelledby="hd">
-<article class="box feat flip">
-<div>
-<div class="kick">A massive drum course, book and percussion sound library built and curated by Doug Garceau</div>
-<h2 id="hd"><a href="https://amadeusschoolofdrums.com" style="text-decoration:none">Amadeus School of Drums</a></h2>
-<p>Lessons in the browser with 600+ recorded drum sounds, MIDI drum input and notation that follows the sound.</p>
-<div class="acts"><a class="btn pri" href="https://amadeusschoolofdrums.com">Open the drum school →</a><a class="btn sec keep-mobile" href="/drum-resources/">Drum resources →</a><a class="btn cs" href="/case-studies/cases/amadeus-school-of-drums.html">Technical Breakdown →</a></div>
-</div>
-<a class="shot" href="https://amadeusschoolofdrums.com" aria-label="Open Amadeus School of Drums"><img width="800" height="500" src="/showcase/img/drums-white-kit.webp" alt="White pearl drum set, Amadeus School of Drums" loading="lazy" style="object-position:center"></a>
-</article>
-</section>
-<section id="defender" aria-labelledby="hdf">
-<article class="box feat flip">
-<div>
-<div class="status"><i class="dot d-live"></i>Live</div><h2 id="hdf">Defender</h2><p>An arcade game built by Doug Garceau. A recreation of the 1981 classic that works with arcade controls, and the preview plays itself.</p><div class="acts"><a class="btn pri" href="/defender/">Play Defender</a><a class="btn cs" href="/case-studies/cases/defender.html">Technical Breakdown →</a></div>
-</div>
-<div class="shot"><a class="dfx" href="/defender/" aria-label="Play Defender"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dfxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#7cf3ff"/><stop offset="1" stop-color="#1a7cff"/></linearGradient><pattern id="dfxs" width="1" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1.2" fill="#000" fill-opacity=".35"/></pattern></defs><rect width="100" height="100" fill="#03040a"/><text x="50" y="91" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="Libre Franklin,Arial Black,sans-serif" font-weight="900" font-size="112" fill="#ff2fd0" transform="translate(1.6 1.6) scale(1 1)" opacity=".85">DEFENDER</text><text x="50" y="91" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="Libre Franklin,Arial Black,sans-serif" font-weight="900" font-size="112" fill="url(#dfxg)">DEFENDER</text><rect width="100" height="100" fill="url(#dfxs)"/></svg></a></div>
-</article>
-</section>
-
-<section id="family-history" aria-label="Doug Garceau’s Scottish family">
-<h2 class="family-heading">Doug Garceau’s Scottish family</h2>
-<p class="family-purpose">I built and maintain this site to trace my family back to my fifth-great-grandparents, Alexander Goldie and Agnes Mundell, recorded together in <a href="/the-names-he-carried/bloodline-report/#goldie-records">1790</a>.</p>
-<p class="acts family-links">
-  <a class="btn directory" href="/the-names-he-carried/family-records/">Search 76 family record entries</a>
-  <a class="btn" href="/the-names-he-carried/bloodline-report/">Alexander Goldie and Agnes Mundell</a>
-  <a class="btn" href="/agnes-brown/">Agnes Brown</a>
-  <a class="btn" href="/jane-robb-henderson/">Jane Robb Henderson</a>
-  <a class="btn" href="/david-and-mary-robb/">David Robb and Mary Robb</a>
-</p>
-
-<div class="ancestry-title"><h3>Direct line through George Brown</h3><a href="/the-names-he-carried/bloodline-report/">Parish records and sources</a></div>
-<ol class="descent" role="list" aria-label="George Brown’s branch of Doug Garceau’s family">
-  <li class="keyrow" aria-hidden="true" role="presentation"><span>Date and event</span><span>Relationship to Doug Garceau</span><span>Name</span></li>
-  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#goldie-records">10 October 1790</a> <span class="event">· Baptism of their son James</span></span> <span class="kin">Fifth-great-grandparents</span> <span class="person"><a href="/the-names-he-carried/#person-alexander-goldie">Alexander Goldie and Agnes Mundell</a></span></li>
-  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#goldie-records">21 November 1808</a> <span class="event">· Birth</span></span> <span class="kin">Fourth-great-grandmother</span> <span class="person"><a href="/the-names-he-carried/#person-jean-goldie">Jean Goldie McGarth</a></span></li>
-  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#mcgarth-records">20 January 1840</a> <span class="event">· Birth</span></span> <span class="kin">Third-great-grandmother</span> <span class="person"><a href="/the-names-he-carried/#person-agnes-mcgarth">Agnes McGarth</a></span></li>
-  <li><span class="date"><a href="/the-names-he-carried/family-records/#george-brown">1862</a> <span class="event">· Birth registered</span></span> <span class="kin">Great-great-grandfather</span> <span class="person"><a href="/the-names-he-carried/#person-george-brown">George Brown</a></span></li>
-  <li><span class="date"><a href="/agnes-brown/documents/#d1">18 December 1885</a> <span class="event">· Birth</span></span> <span class="kin">Great-grandmother</span> <span class="person"><a href="/agnes-brown/">Agnes McGarth Brown</a></span></li>
-  <li><span class="date"><a href="/agnes-brown/documents/#d3">14 June 1907</a> <span class="event">· Birth</span></span> <span class="kin">Maternal grandfather</span> <span class="person"><a href="/the-names-he-carried/">Laurence Brown Douglas</a></span></li>
-  <li><span class="date">Date private</span> <span class="kin">Mother</span> <span class="person"><a href="/agnes-brown/children/#constance">Constance Anderson Douglas</a></span></li>
-  <li><span class="date">Today</span> <span class="kin">Site owner and researcher</span> <span class="person"><a href="/agnes-brown/children/#great-grandchildren">Doug Garceau</a></span></li>
-</ol>
-<a class="newflag" href="/agnes-brown/documents/#d22" data-new-until="2027-01-18"><span class="newtag" style="color:#B5123A!important;-webkit-text-fill-color:#B5123A!important">NEW</span><span>Agnes McGarth Brown in the Royal Edinburgh Asylum pay book: nurse at West House, December 1910 to September 1911</span><span class="go">See the record →</span></a>
-<p class="record-links"><a href="/the-names-he-carried/bloodline-report/#peebles-1871">1871 · George Brown at eight</a> · <a href="/the-names-he-carried/bloodline-report/#boghall">3 April 1881 · A likely match for George and Christina at Boghall</a> · <a href="/the-names-he-carried/bloodline-report/#households-1881">Other family households that night</a></p>
-<p class="record-links">Family records &nbsp; <a href="/the-names-he-carried/family-records/#goldie">1790–1813 · Goldie children</a> · <a href="/the-names-he-carried/family-records/#mcgarth">The Beild household</a> · <a href="/the-names-he-carried/family-records/#brown">Brown births</a> · <a href="/the-names-he-carried/family-records/#agnes-mcwhay">1895 · William Brown’s parents</a></p>
-<p class="record-links">Earlier records under review &nbsp; <a href="/the-names-he-carried/bloodline-report/#earlier-research">1762 · Kirkmichael and 1768 · Mouswald</a></p>
-<p class="family-other"><a href="/david-and-mary-robb/#family-line">Robb line through George’s wife, Christina Henderson</a> · <a href="/david-and-mary-robb/#banns">1831 marriage banns</a> · <a href="/agnes-brown/documents/#d1">1 June 1883 · George and Christina’s marriage</a></p>
-</section>
-
-<section id="species-split" aria-labelledby="hss"><article class="box feat" style="grid-template-columns:1fr"><div><div class="kick">Theory · Longitudinal study, 2027–2127</div><h2 id="hss"><a href="/theory/species-split-2127/">The AI Divide</a></h2><p class="byline" style="font:600 1rem/1.4 var(--lb,inherit);letter-spacing:.04em;margin:.1em 0 .5em;color:#F3E9D2">A project by Doug Garceau</p><p><em>A Century Study of Adoption and Refusal, 2027–2127.</em> Do people who adopt AI and people who don’t drift apart, a split in the species by 2127? A living, source-linked database of AI adoption and refusal, 172 inventions, 77 social movements, legal cases and forecasts, with the evidence behind every entry.</p><div class="compact-actions"><a class="btn pri" href="/theory/species-split-2127/">Open the study →</a><a class="btn sec" href="/theory/species-split-2127/timeline/">Century Timeline →</a></div></div></article></section>
-
-
-
-<section id="news" aria-labelledby="hn" data-publication-promos>
-<div class="sh"><h2 id="hn">News Sites</h2><p>The most comprehensive news, arts and entertainment coverage on the internet, for Jamestown, Rhode Island, New York City, Boston, Seattle and Quartzsite. Built by Doug Garceau.</p></div>
-<div class="logos">
-<a class="logo" href="https://jamestownislandnews.com"><img src="/showcase/img/mast/jamestown-2027.webp?v=3" alt="Jamestown Island News" width="1440" height="400" loading="lazy"><div class="ln"><b>Jamestown Island News</b>News and the events calendar</div></a>
-<a class="logo" href="https://rhodeislandhurricane.com"><img src="/showcase/img/mast/hurricane-2027.webp?v=3" alt="Rhode Island Hurricane" width="1440" height="400" loading="lazy"><div class="ln"><b>Rhode Island Hurricane</b>Music, the arts and events across all 39 cities and towns</div></a>
-<a class="logo" href="https://newyorkcityscream.com"><img src="/showcase/img/mast/scream-2027.webp?v=3" alt="New York City Scream" width="1440" height="400" loading="lazy"><div class="ln"><b>New York City Scream</b>News, music, clubs and events</div></a>
-<a class="logo" href="https://thebostonrambler.com"><img src="/showcase/img/mast/rambler-2027.webp?v=3" alt="The Boston Rambler" width="1440" height="400" loading="lazy"><div class="ln"><b>The Boston Rambler</b>News, music, clubs and events</div></a>
-<a class="logo" href="https://theguitardougreport.com" rel="noreferrer nofollow"><img src="/showcase/img/mast/guitardoug-2027.webp?v=3" alt="The Guitar Doug Report" width="1440" height="400" loading="lazy"><div class="ln"><b>The Guitar Doug Report</b>News, rock and punk shows, clubs and events</div></a>
-<a class="logo new" href="/quartzsite/"><span class="ribbon" aria-hidden="true">New</span><img src="/showcase/img/mast/quartzsite-2027.webp?v=3" alt="Quartzsite, Arizona Community Website" width="1440" height="400" loading="lazy"><div class="ln"><b>Quartzsite, Arizona Community Website</b>News, events, stores and camping</div></a>
-<a class="logo" href="https://islandnewsmedia.com"><div class="inm" role="img" aria-label="Island News Media Productions LLC"><div class="mk">ISLAND NEWS</div><div class="sb">MEDIA PRODUCTIONS</div><div class="rule" aria-hidden="true"><i></i><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="12" r="5"/><path d="M32 17v36M21 25h22M12 38c2 11 11 16 20 16s18-5 20-16M12 38l-3 5M12 38l5 2M52 38l3 5M52 38l-5 2"/></svg><i></i></div></div><div class="ln"><b>Island News Media Productions LLC</b>A media company built by Doug Garceau.</div></a>
-</div>
-<div class="acts csacts"><a class="btn cs" href="/case-studies/cases/news-network.html">How the four East Coast newsrooms publish →</a></div><p class="cslinks">Technical breakdown for each publication: <a href="/case-studies/cases/jamestown-island-news.html">Jamestown Island News</a> · <a href="/case-studies/cases/rhode-island-hurricane.html">Rhode Island Hurricane</a> · <a href="/case-studies/cases/new-york-city-scream.html">New York City Scream</a> · <a href="/case-studies/cases/guitar-doug-report.html">The Guitar Doug Report</a> · <a href="/case-studies/cases/shared-news-code.html">Shared publishing code</a> · <a href="/case-studies/">All technical breakdowns</a></p>
-</section>
-
-<section id="software" aria-labelledby="software-title"><div class="sh"><h2 id="software-title">Software and projects</h2></div><div class="project-grid"><section id="ai-sentry" aria-labelledby="has" style="scroll-margin-top:16px">
-<article class="box feat">
-<div>
-<div class="kick">Flagship security software built by Doug Garceau</div>
-<h2 id="has"><a href="https://douggarceau.github.io/ai-sentry/" style="text-decoration:none">AI Sentry</a></h2>
-<p>An AI exposure scanner for Mac. It finds the AI apps, agents, browser extensions, exposed AI keys and hidden prompt-injection traps on a computer, scores the risk, and explains each fix in plain language. Read-only, and nothing leaves the machine.</p>
-<div class="acts"><a class="btn pri" href="https://douggarceau.github.io/ai-sentry/">Open AI Sentry →</a><a class="btn sec keep-mobile" href="/ai-sentry/sample-report.html">View the sample report</a><a class="btn cs" href="/case-studies/cases/ai-sentry.html">Technical Breakdown →</a></div>
-</div>
-<a class="shot" href="https://douggarceau.github.io/ai-sentry/" aria-label="Open AI Sentry"><img width="1280" height="800" src="/showcase/img/ai-sentry-command.webp" alt="AI Sentry command center: terminal scan, radar sweep and status keys" loading="lazy" style="object-position:50% 100%"></a>
-</article>
-</section>
-<section id="irina" aria-labelledby="hir">
-<article class="box feat flip">
-<div>
-<div class="kick">AI humanoid currently being built by Doug Garceau</div>
-<h2 id="hir"><a href="/irina/" style="text-decoration:none">Irina</a></h2>
-<p>Talk face to face with a live talking AI humanoid of the model Irina, a poised, sharply intelligent executive assistant. Press Talk, allow your microphone, and she answers out loud in real time, from business and technology to history, music, culture and today's weather. Switch on your camera and she can take a look too.</p>
-<div class="acts"><a class="btn pri" href="/irina/">Talk to Irina →</a></div>
-<p style="font-size:11px;opacity:.65;margin:.6em 0 0">Voice is AI-generated, not Irina's real voice.</p>
-</div>
-<a class="shot irn" href="/irina/" aria-label="Talk to the model Irina"><img width="600" height="600" src="/irina/media/card.jpg" alt="The model Irina, live talking AI humanoid" loading="lazy"></a>
-</article>
-</section>
-<section id="ghost" aria-labelledby="hgh">
-<article class="box feat">
-<div>
-<div class="status"><i class="dot d-live"></i>Live</div>
-<h2 id="hgh">Ghost Wealth Systems</h2>
-<p>A markets news site on the same template as the news sites: the Fed, the economy, AI stocks, crypto and the earnings calendar, with live Bitcoin and Nvidia prices and sources linked on every story.</p>
-<div class="acts"><a class="btn pri" href="/ghost/">Open Ghost Wealth Systems →</a><a class="btn cs" href="/case-studies/cases/ghost-wealth-systems.html">Technical Breakdown →</a></div>
-</div>
-<a class="shot ss ss6" href="/ghost/" aria-label="Open Ghost Wealth Systems"><img width="1280" height="800" src="/showcase/img/ghost-navy-now.webp" alt="Ghost Wealth Systems front page" loading="lazy"><img width="1280" height="800" src="/showcase/img/ghost-navy-news.webp" alt="Ghost news, newest first" loading="lazy"><img width="1280" height="800" src="/showcase/img/ghost-navy-ai.webp" alt="Ghost AI Stocks section" loading="lazy"><img width="1280" height="800" src="/showcase/img/ghost-navy-crypto.webp" alt="Ghost Crypto section" loading="lazy"><img width="1280" height="800" src="/showcase/img/ghost-navy-now2.webp" alt="Ghost front page news grid and market calendar" loading="lazy"><img width="1280" height="800" src="/showcase/img/ghost-navy-cal.webp" alt="Ghost market calendar" loading="lazy"></a>
-</article>
-</section>
-<section id="ghost-game" aria-labelledby="hgg">
-<article class="box feat">
-<div>
-<div class="status"><span class="ngl">Coming in early 2027</span></div>
-<h2 id="hgg">Doug Garceau's Ghost Wealth: The Investing Game</h2>
-<p>Start with $100,000 in virtual cash. Trade stocks and cryptocurrency with AI research, play alone or challenge your friends, and climb the ranks of the Order of the Ledger, a secret society that tests every member with sealed theses and twist cards.</p>
-
-</div>
-
-</article>
-</section>
-<section id="power-map" aria-labelledby="hpm">
-<article class="box feat">
-<div>
-<div class="status"><i class="dot d-live"></i>Live</div>
-<h2 id="hpm">Who Controls Tech: the Tech &amp; AI Power Map</h2>
-<p>An intelligence terminal like nothing ever built, created by Doug Garceau. The most in-depth map anywhere of who really controls AI and Big Tech: the money, the ownership, the government contracts and the defense ties, all in one place.</p>
-<ul class="caps"><li>About 140 companies, funds and governments and 420 money and power links</li><li>Power rankings and a dossier on every company</li><li>Built from filings, official announcements and news reporting</li></ul>
-<div class="acts"><a class="btn pri" href="/power-map/">Launch the Power Map →</a><a class="btn cs" href="/case-studies/cases/power-map.html">Technical Breakdown →</a></div>
-</div>
-<a class="shot" href="/power-map/" aria-label="Open the Tech and AI Power Map"><img class="pmart" src="/showcase/img/powermap-terminal.webp" alt="Tech and AI Power Map terminal" width="1280" height="800" loading="lazy"></a>
-</article>
-</section>
-<section id="more" aria-labelledby="hm">
-<div class="sh"><h2 id="hm">More Software</h2><p>Apps, data tools and games</p></div>
-
-<div class="cards">
-<article class="box card"><a class="ss ss6 mxss" href="/the-names-he-carried/web/" aria-label="Open the Genealogy Matrix"><img width="1200" height="750" src="/showcase/img/matrix/laurence.webp" alt="Genealogy Matrix: Laurence Douglas selected, with his family" loading="lazy"><img width="1200" height="750" src="/showcase/img/matrix/mother.webp" alt="Genealogy Matrix: His mother Agnes McGarth Brown selected, with her family" loading="lazy"><img width="1200" height="750" src="/showcase/img/matrix/shieldhill.webp" alt="Genealogy Matrix: The Shieldhill estate selected, with the people who lived and worked there" loading="lazy"><img width="1200" height="750" src="/showcase/img/matrix/dunlop.webp" alt="Genealogy Matrix: one person selected, with links drawn across the network" loading="lazy"><img width="1200" height="750" src="/showcase/img/matrix/raised.webp" alt="Genealogy Matrix: Robert Douglas selected with his household" loading="lazy"><img width="1200" height="750" src="/showcase/img/matrix/wife.webp" alt="Genealogy Matrix: His wife Constance Darcy selected in 1938, with her family" loading="lazy"></a><div><div class="status"><i class="dot d-live"></i>Live</div><h3>Genealogy Matrix</h3><p>A research map built by Doug Garceau. It shows the people in the book <a href="/the-names-he-carried/"><i>The Names He Carried: The Laurence Brown Douglas Story</i></a> and how they were connected, with unproven links drawn dashed.</p><div class="acts"><a class="btn pri" href="/the-names-he-carried/web/">Open the matrix</a><a class="btn cs" href="/case-studies/cases/genealogy-matrix.html">Technical Breakdown →</a></div></div></article>
-</div>
-</section>
-<section id="government" aria-label="Government databases">
-<div class="rows gov">
-<div class="box row gs" id="ri-government"><img class="gth" width="96" height="64" src="/showcase/img/ri-state-house.webp" alt="The Rhode Island State House" loading="lazy"><div><div class="kick govby">Database built by Doug Garceau</div><h3>Rhode Island State Government Untangled</h3><p>A massive unseen database: every branch, board, court and town, with who runs it, what it costs and who works there.</p><p class="pcred">Photo: Frank Schulenburg, CC BY-SA 4.0</p></div><div class="acts"><a class="btn sec" href="https://rhodeislandhurricane.com/?go=gov">Open</a><a class="btn cs" href="/case-studies/cases/ri-government-data.html">Technical Breakdown →</a></div></div>
-<div class="box row gs" id="jamestown-government"><img class="gth" width="96" height="64" src="/showcase/img/jamestown-bridge.webp" alt="The Jamestown Verrazzano Bridge" loading="lazy"><div><div class="kick govby">Database built by Doug Garceau</div><h3>Jamestown Town Government Untangled</h3><p>A massive unseen database: every town meeting, filed set of minutes, town event and town job.</p><p class="pcred">Photo: Antony-22, CC BY-SA 4.0</p></div><div class="acts"><a class="btn sec" href="https://jamestownislandnews.com/?go=gov">Open</a></div></div>
-</div>
-</section>
-</div></section>
-
-<section id="ai-archaeology" aria-labelledby="haia"><article class="box feat" style="grid-template-columns:1fr"><div><div class="kick">Independent AI research laboratory · Experiment 003</div><h2 id="haia"><a href="/davinci/">AI Archaeology — Laboratory for Ancient Patterns and Symbolism</a></h2><p>An AI research agent that chooses its own investigations into lost human knowledge and overlooked historical connections, tests them against chance and the published record, and logs every result, including failures. Validated discoveries so far: none.</p><div class="acts"><a class="btn pri" href="/davinci/">Open research laboratory →</a><a class="btn cs" href="/davinci/#lost">Lost Human Knowledge →</a></div></div></article></section>
-</div>
-
-
-</div></main>
-<footer id="contact"><div class="wrap"><span>© 2026 Doug Garceau AI Labs · Site built by Doug Garceau · <a href="/quartzsite/">Quartzsite, Arizona Community Website</a></span><a href="mailto:doug@islandnewsmedia.com">doug@islandnewsmedia.com</a></div></footer>
-<script>
-(function(){
-document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-const cb=document.getElementById('copyLink'),cs=document.getElementById('copyStatus');cb.addEventListener('click',async()=>{const u=location.origin+location.pathname;let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){ok=false}t.remove()}cb.textContent=ok?'Copied ✓':'Copy failed';cb.classList.toggle('ok',ok);cs.textContent=ok?'Link copied':'Could not copy the link. The address is '+u;setTimeout(()=>{cb.textContent='Copy link';cb.classList.remove('ok')},2400)});
-const links=[...document.querySelectorAll('nav a[href^="#"]')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links.forEach((a,i)=>{if(secs[i]===e.target)a.setAttribute('aria-current','true')})}})},{rootMargin:'-40% 0px -55% 0px'});
-secs.forEach(s=>s&&io.observe(s));
-})();
-</script>
-<script>(function(){var m=document.querySelector('.mobile-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('nav a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
-<script src="/xpromo.js?v=portfolio-layout" defer></script>
-<script src="/accounts/account.js?v=10" defer></script>
-<script src="/xmas-any.js?v=1" data-mast="header .mast" data-mastonly data-nobells defer></script>
-<script defer src="/sleigh-bell.js?v=20261216a"></script><style id="mast-match">/* douggarceau.com masthead matches the news-site masthead (NYC Scream): boxed navy panel, cream Playfair name, kicker with rules, flag squares, red base (owner's rule, Dec 14, 2026) */
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.strip{border-bottom:1px solid var(--line);font:600 13px var(--lb);color:var(--lt)}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;min-height:46px;flex-wrap:wrap}
+.topmail{text-decoration:none}.topmail:hover{color:#fff;text-decoration:underline}
+.share{display:flex;gap:8px}.sbtn{font:600 13px var(--lb);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}.sbtn:hover{border-color:var(--lt)}.sbtn.fb{background:#1466D6;border-color:#1466D6;color:#fff}
+.madeby{font:italic 15px var(--tx);color:var(--lt)}
+#portfolio-head{position:relative}.hol{display:none}
+@media(min-width:1180px){.hol{display:block;position:absolute;top:34px;width:118px;height:190px;object-fit:contain;pointer-events:none}.hol.l{left:0}.hol.r{right:0}}
+main{padding:20px 0 0}
+.box{background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;scroll-margin-top:14px}
+.book{display:grid;grid-template-columns:264px minmax(0,1fr);gap:28px;align-items:start;margin-bottom:20px}
+.cover img{width:100%;height:auto;border-radius:6px}
+h2{font:700 24px/1.2 var(--hd);color:var(--yel)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+.book h2{font-size:clamp(25px,3.1vw,36px);margin:2px 0 10px;text-wrap:balance}.bk>p{margin-bottom:16px}
+.read{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:700 17px/1 var(--lb);padding:14px 24px;border-radius:8px;margin-bottom:8px}.read:hover{filter:brightness(1.15)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.col{display:grid;gap:20px;min-width:0}
+.top{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;min-height:96px;margin-bottom:6px}
+.top img{width:132px;height:88px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.top p{font-size:16px;line-height:1.4;color:var(--lt);margin-top:4px}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0A1428}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font:600 16px/1.3 var(--lb);color:var(--ink);border-radius:8px}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1B3460}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--yel);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details[open]>summary{background:#1B3460;border-radius:8px 8px 0 0}
+.in{padding:4px 16px 14px}
+.in h3{font:700 19px/1.3 var(--hd);color:var(--yel);margin:16px 0 2px}
+.rows,.plain{list-style:none;padding:0}
+.rows>li{padding:14px 0;border-bottom:1px solid #24405f;scroll-margin-top:14px}.rows>li:last-child{border:0;padding-bottom:2px}
+.rows>li.pic{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start}.rows>li.pic img{width:100%;height:auto;border-radius:4px}
+h4{font:700 18px/1.3 var(--hd);color:var(--ink)}h4 a{text-decoration:none}h4 a:hover{text-decoration:underline}
+.rows p{font-size:16px;line-height:1.42;color:var(--lt);margin-top:3px}.rows p.fine{font-size:13px;margin-top:8px}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lk a{font:600 14px/1.2 var(--lb);text-decoration:none;border:1px solid #6688AE;border-radius:6px;padding:9px 13px;color:var(--ink)}.lk a:hover{border-color:var(--yel);background:#1B3460}
+.lk a.go{background:var(--yel);border-color:var(--yel);color:#0A1428}.lk a.go:hover{background:#fff}
+.plain li{border-bottom:1px solid #24405f}.plain li:last-child{border:0}.plain a{display:block;padding:9px 0;font-size:16px;line-height:1.35;text-decoration:none}.plain a:hover{text-decoration:underline;color:var(--yel)}
+.newtag{display:inline-block;background:var(--red);color:#fff;font:700 12px/1.3 var(--lb);padding:2px 7px;border-radius:4px}summary .newtag{margin-left:10px}
+.newrow{padding:12px 0;border-bottom:1px solid #24405f;font-size:16px}
+.descent{list-style:none;margin:4px 0 0;padding:0}.descent .keyrow{display:none}
+.descent li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-bottom:1px solid #24405f;font-size:16px}
+.descent .person{grid-column:1/-1;order:-1;font-weight:700;font-size:17px}.descent a{text-underline-offset:3px;text-decoration-color:#6688AE}
+.descent .kin,.descent .event{font:500 14px/1.45 var(--lb);color:var(--lt)}.descent .kin{text-align:right}
+footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:var(--lt);font-size:15px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.cats{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.sbar{padding:8px 0}.box{padding:14px}.book{grid-template-columns:104px minmax(0,1fr);gap:14px}.bk{display:contents}.bk h2{font-size:21px;align-self:center;margin:0}.bk>:not(h2){grid-column:1/-1;margin:0}.read{text-align:center}.top{grid-template-columns:96px minmax(0,1fr);gap:12px;min-height:80px}.top img{width:96px;height:64px}h2{font-size:21px}.rows>li.pic{grid-template-columns:96px minmax(0,1fr)}.in{padding:4px 12px 12px}.descent li{display:block}.descent .person,.descent .kin{display:block;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Masthead matches the news-site masthead (owner, Dec 14, 2026) */
 #portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
 #portfolio-head>.mast{box-sizing:border-box!important;width:100%!important;max-width:838px!important;min-height:232px!important;margin:16px auto 0!important;padding:20px 12px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important;background:linear-gradient(165deg,#223C65,#172C4A)!important;border:0!important;border-bottom:4px solid #D41C1C!important;border-radius:0!important;box-shadow:0 14px 30px rgba(4,13,32,.35)!important}
 #portfolio-head>.mast::before,#portfolio-head>.mast::after{display:none!important}
@@ -444,188 +79,52 @@ secs.forEach(s=>s&&io.observe(s));
 #portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
 #portfolio-head>.madeby{text-align:center!important;margin:30px auto 0!important}
 @media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}}
-</style>
-<style id="page-one-fit">/* Page one proportions (owner's request, Dec 14, 2026): top link is one thin horizontal tab; Amadeus sits beside its photo like the book boxes; side boxes are short rectangles, not tall squares */
-@layer pagefit{
-#seattle-desk.ge-tab{display:flex!important;align-items:stretch;gap:8px;margin:0 0 22px!important;padding:0!important}
-#seattle-desk .ge-bar{flex:1;display:flex;align-items:center;gap:14px;min-height:48px;padding:10px 18px;box-sizing:border-box;border:1px solid rgba(243,233,210,.28);border-radius:12px;background:linear-gradient(#1B3460,#12284A);color:#F3E9D2;text-decoration:none}
-#seattle-desk .ge-bar b{font:800 19px/1.1 "Playfair Display",Georgia,serif;white-space:nowrap}
-#seattle-desk .ge-sub{flex:1;min-width:0;font:500 14px/1.3 "Libre Franklin",system-ui,sans-serif;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#seattle-desk .ge-go{font:700 13px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}
-#seattle-desk .ge-alt{display:flex;align-items:center;padding:0 16px;border:1px solid rgba(243,233,210,.28);border-radius:12px;background:linear-gradient(#1B3460,#12284A);color:#F3E9D2;font:700 13px/1 "Libre Franklin",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-#seattle-desk .ge-bar:hover,#seattle-desk .ge-alt:hover{border-color:rgba(243,233,210,.7)}
-@media(max-width:640px){#seattle-desk.ge-tab{flex-direction:column}#seattle-desk .ge-sub{display:none}#seattle-desk .ge-alt{min-height:40px;justify-content:center}}
-#drums .feat{display:grid!important;grid-template-columns:minmax(0,1fr) 300px!important;align-items:center!important;gap:24px!important}
-#drums .feat>div{order:1!important}#drums .feat>.shot{order:2!important;width:100%!important;max-width:300px!important}
-#drums .feat>.shot img{display:block!important;width:100%!important;height:240px!important;object-fit:cover!important;border-radius:10px!important}
-@media(max-width:700px){#drums .feat{grid-template-columns:1fr!important}#drums .feat>.shot{max-width:none!important}#drums .feat>.shot img{height:200px!important}}
-/* Box sizes (Dec 15, 2026): every side box but Amadeus is the same short rectangle; names written in type fit inside it; on phones and tablets the boxes are wide rectangles, not tall squares */
-
-.xp-phone .news-promo,.xp-phone .np-more .news-promo{aspect-ratio:auto!important;height:auto!important;max-width:none!important}
-.xp-phone .news-promo .np-art{flex:none!important;aspect-ratio:2/1!important;height:auto!important}
-.xp-phone .news-promo:not([data-pub=amadeus]) .np-art{padding:6px!important}
-.xp-phone .news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
-.xp-phone .news-promo[data-pub=amadeus] .np-art img{object-fit:contain!important;border:0!important;border-radius:4px!important}
-.xp-phone .np-type{font-size:20px!important;line-height:1.05!important}
-.xp-phone.np-set.np-phone{display:grid!important;align-items:stretch!important}
-.xp-wide.np-set.np-phone{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:none!important}
-.xp-wide .news-promo .np-art{aspect-ratio:5/2!important}
-}
-</style>
-<style id="bookFit">/* The Names He Carried box is exactly the height of the portrait (owner, Dec 14 2026); color cover, shown large so people can see him (owner, Dec 15 2026) */
-#book .bookf{display:grid!important;grid-template-columns:minmax(0,1fr) 400px!important;gap:0!important;padding:0!important;align-items:center!important;overflow:hidden}
-#book .bookf>div{padding:0 24px!important;min-width:0}
-#book .bookf .shot{display:block;max-width:none!important;width:100%;margin:0;justify-self:stretch;border-radius:0;box-shadow:none;align-self:stretch}
-#book .bookf .shot img{display:block;width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;border-radius:0}
-#book .bookf .kick{margin:0}
-#book .bookf h2{font-size:clamp(24px,2.2vw,32px)!important;line-height:1.1!important;margin:8px 0 10px!important}
-#book .bookf .lede{margin:0 0 16px!important;font-size:clamp(15px,1.15vw,17px);line-height:1.5}
-#book .bookf .acts{margin:0}
-@media(max-width:1180px){#book .bookf{grid-template-columns:minmax(0,1fr) min(54%,440px)!important}#book .bookf>div{padding:0 22px!important}}
-@media(max-width:680px){
-  #book .bookf{grid-template-columns:minmax(0,1fr) clamp(66px,22vw,118px)!important;gap:12px!important;padding:14px!important}
-  #book .bookf>div{padding:0!important}
-  #book .bookf .shot{align-self:center}
-  #book .bookf .shot img{height:auto}
-  #book .bookf h2{font-size:clamp(19px,5.2vw,24px)!important}
-  #book .bookf .lede{font-size:14px}
-}
-.book-research{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 2px 0;font:600 .85rem/1.5 var(--lb)}
-.book-research a{color:var(--yel);text-underline-offset:.18em;padding-block:4px}
-</style>
-<style id="blzRow">/* Blizzard of '78 promo: one slim row (owner, Dec 14 2026) */
-#blizzard1978 .blzrow{display:flex!important;align-items:center;gap:16px;padding:0 20px 0 0!important;height:auto!important;overflow:hidden;text-decoration:none;color:inherit}
-#blizzard1978 .blzrow img{display:block;flex:none;width:60px;height:90px;object-fit:cover}
-#blizzard1978 .blzt{display:flex;flex-direction:column;gap:3px;min-width:0}
-#blizzard1978 .blzt .kick{margin:0;font-size:10px}
-#blizzard1978 .blzt b{font:700 clamp(15px,1.35vw,19px)/1.2 var(--hd);color:#F3E9D2}
-#blizzard1978 .blzd{font:700 12px/1.3 var(--lb);letter-spacing:.04em;color:var(--ink)}
-#blizzard1978 .blzrow:hover b{text-decoration:underline}
-</style>
-<style id="links-uniform">/* Every project link box on page one is the same size: one row, picture on the left, title, two lines of text, small buttons (owner's rule, Dec 14, 2026) */
-@layer pagefit{
-#software .project-grid{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
-#software .project-grid>section{margin:0!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box){box-sizing:border-box!important;display:grid!important;grid-template-columns:200px minmax(0,1fr)!important;grid-auto-rows:auto!important;align-items:center!important;gap:20px!important;min-height:170px!important;padding:14px 18px!important;margin:0 0 14px!important;overflow:hidden!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box):not(:has(>.shot,>.ss,>img,>picture)){grid-template-columns:minmax(0,1fr)!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:is(.shot,.ss,img,picture){order:0!important;grid-column:1!important;grid-row:1!important;display:block!important;position:relative!important;width:200px!important;max-width:200px!important;height:140px!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;border-radius:10px!important;overflow:hidden!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:is(.shot,.ss) :is(img,iframe,canvas,video){width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;aspect-ratio:auto!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:is(.shot,.ss) iframe{pointer-events:none!important;border:0!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:not(.shot):not(.ss):not(img):not(picture){order:1!important;min-width:0!important;overflow:hidden!important;margin:0!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(h2,h3){margin:0 0 4px!important;font-size:21px!important;line-height:1.15!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(h2,h3) :is(span,small){display:inline!important;font-size:inherit!important;margin:0!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) p:not(.acts){margin:0 0 8px!important;font-size:15px!important;line-height:1.4!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(.kick,.status){margin:0 0 3px!important;font-size:11px!important;line-height:1.2!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(ul,ol,.caps,.byline,.cslinks,blockquote){display:none!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(.acts,.compact-actions){display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important;overflow:hidden!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(.acts,.compact-actions) .btn{margin:0!important;padding:7px 12px!important;font-size:13px!important;line-height:1.1!important;white-space:nowrap!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) p.acts{display:flex!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>div>div[style*="border-left"]{padding:0!important;margin:0 0 6px!important;border:0!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>div>div[style*="border-left"] strong{font-size:16px!important}
-@media(max-width:640px){
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box){grid-template-columns:104px minmax(0,1fr)!important;gap:12px!important;min-height:150px!important;padding:12px!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:is(.shot,.ss,img,picture){width:104px!important;max-width:104px!important;height:124px!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:not(.shot):not(.ss):not(img):not(picture){}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(h2,h3){font-size:17px!important}:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) p:not(.acts){font-size:13.5px!important;-webkit-line-clamp:2!important}
-}
-
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:not(.shot):not(.ss):not(img):not(picture){display:flex!important;flex-direction:column!important;justify-content:center!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) p.byline{display:none!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(.acts,.compact-actions){flex-direction:row!important;flex-shrink:0!important;align-items:center!important;margin-top:2px!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(h2,h3) .fw-by{display:block!important;font:700 11px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;margin:0 0 3px!important;opacity:.85}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(p:not(.acts),.kick,.status,h2,h3){flex-shrink:0!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>article,:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>section{display:contents!important}
-
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:not(.shot):not(.ss):not(img):not(picture){justify-content:safe center!important}
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:is(.compact-actions,.acts){flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;align-self:start!important}
-#future-watch>article.box{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;align-content:center!important;row-gap:10px!important}
-#irina>article.box p:not(.acts){-webkit-line-clamp:1!important}
-#government .rows>.box{grid-template-columns:200px minmax(0,1fr) auto!important}
-#government .rows>.box>:last-child:not(:has(h2,h3)){grid-column:3!important;grid-row:1!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:8px!important}
-@media(max-width:640px){#government .rows>.box{grid-template-columns:104px minmax(0,1fr)!important}#government .rows>.box>:last-child:not(:has(h2,h3)){display:none!important}}
-
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box)>:is(.compact-actions,.acts):not(.shot):not(.ss):not(img):not(picture){flex-direction:row!important;justify-content:flex-start!important;align-items:center!important}
-#irina>article.box.box.box p:not(.acts){-webkit-line-clamp:1!important}
-#irina>article.box.box.box p:not(.acts):last-child{font-size:12px!important;margin:4px 0 0!important;opacity:.8}
-
-:is(:is(#drums,#species-split,#future-watch,#ai-archaeology,#ai-sentry,#irina,#ghost,#ghost-game,#power-map,#defender)>article.box,#more .cards>.box,#government .rows>.box) :is(.kick,.status){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
-#portfolio-head>.mast .msub{order:-1!important}
-}
-</style>
-<style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
-@layer pagefit{
-a.news-promo,a.np-revenue,a.np-book{box-sizing:border-box!important;aspect-ratio:auto!important;height:120px!important;min-height:0!important;max-height:120px!important;overflow:hidden!important}
-a.news-promo .np-art{flex:1 1 auto!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important}
-a.news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
-a.news-promo[data-pub=amadeus] .np-art img{object-fit:contain!important;border:0!important;border-radius:4px!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important}a.news-promo[data-pub=amadeus] .np-art{position:relative!important}
-a.news-promo[data-pub=amadeus] .np-art::after{display:none!important}
-a.np-revenue{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:22px!important;line-height:1.15!important;padding:10px 14px!important}
-a.np-book{display:flex!important;align-items:center!important;gap:12px!important;padding:8px 12px!important}
-a.np-book img{height:100%!important;width:auto!important;max-width:72px!important;object-fit:cover!important}
-}</style>
-<style id="portfolio-sizing">
-/* Keep the center readable and give the original publication artwork room. */
-@layer pagefit {
-@media(min-width:1280px){
-.strip .wrap,footer .wrap,main .layout.has-xp{width:min(1320px,calc(100% - 48px))!important;margin-inline:auto!important}
-main .layout.has-xp{grid-template-columns:minmax(0,19%) minmax(0,1fr) minmax(0,19%)!important;gap:18px!important}
-.xp-rail{align-self:start}
-.xp-rail .np-christmas{height:96px!important}
-.xp-rail .np-set.np-rail,.xp-rail a.news-promo,.xp-rail a.np-book{width:100%!important;max-width:none!important;margin-inline:0!important;padding:0!important}
-.xp-rail a.news-promo .np-art{width:100%!important}
-
-.xp-rail a.np-book{padding:8px 12px!important}
-.xp-rail a.np-book span{flex:1 1 0;min-width:0;font-size:30px;line-height:1.08}
-}
-#top #seattle-desk .ge-bar{min-width:0}
-#top #seattle-desk .ge-sub{white-space:normal}
-#top #book{padding-top:0!important;margin-top:0!important}
-#top .mid{min-width:0}
-#top .mid>:is(#drums,#defender,#species-split,#ai-archaeology,#future-watch,#blizzard1978){padding-top:12px!important}
-/* Keep tall logo images from expanding the implicit grid row past the frame. */
-#top .news-promo .np-art{position:relative!important;grid-template-rows:minmax(0,1fr)!important}
-#top .news-promo .np-art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:contain!important}
-#top .mid :is(section,div)>.box.box:not(.bookf){height:auto!important;max-height:none!important}
-#top .mid .box.box:not(.bookf)>div:not(.shot):not(.ss){max-height:none!important}
-#top .mid .box.box :is(h2,h3){display:block!important;overflow-wrap:anywhere}
-#top .mid .box.box .acts{flex-wrap:wrap!important;max-width:100%}
-#top .mid .box.box .acts .btn{white-space:normal!important;max-width:100%;overflow-wrap:anywhere;line-height:1.25!important}
-#top #government .rows>.box.row{grid-template-columns:148px minmax(0,1fr)!important;row-gap:8px!important}
-#top #government .rows>.box.row>img.gth{grid-row:1/3!important;width:100%!important;object-fit:contain!important}
-#top #government .rows>.box.row>.acts:last-child{display:flex!important;grid-column:2!important;grid-row:2!important;flex-direction:row!important;justify-content:flex-start!important}
-#top .xp-phone .news-promo .np-art{aspect-ratio:auto!important;height:100%!important;min-height:0!important;padding:0!important}
-#top .xp-phone .news-promo{height:clamp(90px,30vw,120px)!important}
-@media(min-width:900px) and (max-width:1279px){
-#top .xp-phone.xp-wide{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-}
-@media(max-width:640px){
-#top #government .rows>.box.row{grid-template-columns:90px minmax(0,1fr)!important}
-#top #government .rows>.box.row>img.gth{grid-row:1!important}
-#top #government .rows>.box.row>.acts:last-child{grid-column:1/-1!important}
-#top #book .bookf .shot img{object-fit:contain!important}
-#top .xp-phone.np-set.np-phone,#top .xp-phone .np-more{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:none!important;gap:8px!important}
-#top .xp-phone .np-details{grid-column:1/-1}
-#top .xp-phone .xp-holiday-pair img{height:82px!important}
-#top .xp-phone .news-promo{height:76px!important}
-#news .logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#news .logo{display:flex;flex-direction:column;justify-content:center;min-height:56px}
-#news .logo .ln{padding:8px;font-size:0;text-align:center}
-#news .logo .ln b{font-size:14px;overflow-wrap:anywhere}
-#news .logo .ribbon{display:none}
-#top .xp-phone a.news-promo{width:100%!important;max-width:none!important}
-}
-@media(max-width:340px){
-#news .logos{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:420px){
-#portfolio-head>.mast .msub i{display:none!important}
-#portfolio-head>.mast .msub span{letter-spacing:.17em!important}
-#portfolio-head>.mast .mname{font-size:9vw!important}
-#top .mid .box.box:not(.bookf) .acts .btn{padding:8px!important}
-}
-}
-</style>
-<style id="dfx">#defender .shot .dfx{display:block;width:100%;height:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line,#2a3b5c)}#defender .shot .dfx svg{display:block;width:100%;height:100%}</style>
-<style id="pmart">#power-map .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line,#2a3b5c);background:#000}#power-map .shot img.pmart{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:left top!important}</style>
-<script>document.querySelectorAll("[data-new-until]").forEach(function(e){if(new Date()>new Date(e.getAttribute("data-new-until")+"T23:59:59"))e.hidden=true})</script>
+#portfolio-head>.madeby{margin-top:26px!important}</style></head>
+<body>
+<!-- Home page layout (owner, Dec 21, 2026): the book first, then six same-size boxes, each with two dropdowns.
+     Add a new project as one row inside the dropdown it belongs to. No loose rows, side columns or extra sections. -->
+<a class="skip" href="#top">Skip to the work</a>
+<div class="strip"><div class="wrap sbar"><span id="today"></span><a class="topmail" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher: Island News Media</a><div class="share"><button type="button" class="sbtn" id="copyLink" aria-label="Copy link to this page">Copy link</button><span class="sr" id="copyStatus" role="status" aria-live="polite"></span><a class="sbtn fb" href="https://www.facebook.com/sharer/sharer.php?u=https://douggarceau.com/" target="_blank" rel="noopener" aria-label="Share on Facebook">Share on Facebook</a></div></div></div>
+<header class="wrap" id="portfolio-head"><img class="hol l" src="/holiday-santa.webp" alt="" data-new-until="2027-01-01"><img class="hol r" src="/holiday-rudolph.webp" alt="" data-new-until="2027-01-01"><div class="mast">
+<h1 class="mname" id="name">DOUG GARCEAU</h1>
+<div class="msub"><i></i><span>ISLAND NEWS MEDIA PRODUCTIONS LLC</span><i></i></div>
+<span class="mflags" aria-hidden="true"></span>
+</div><p class="madeby">Engineered and built by Doug Garceau.</p></header>
+<main id="top" class="wrap">
+<section class="box book" id="book" aria-labelledby="hb"><a class="cover" href="/the-names-he-carried/" aria-label="Open The Names He Carried"><img src="/the-names-he-carried/img/cover-portrait-color.jpg" width="1024" height="1536" alt="Book cover: The Names He Carried, The Laurence Brown Douglas Story, by Doug Garceau"></a>
+<div class="bk"><h2 id="hb"><a href="/the-names-he-carried/">The Names He Carried: The Laurence Brown Douglas Story</a></h2><p>The life of Laurence Brown Douglas, told with the original documents. A biography and record archive by Doug Garceau.</p><a class="read" href="/the-names-he-carried/">Read the book</a><details><summary><span>Book research</span></summary><div class="in"><ul class="plain"><li><a href="/the-names-he-carried/research/important-recent-discoveries-part-one.html">Important Recent Discoveries</a></li><li><a href="/agnes-brown/robina-fell/">Did Robina Fell introduce Agnes Brown to Thomas McKenzie?</a></li><li><a href="/the-names-he-carried/research/important-recent-discoveries-part-one.html?map=full&amp;v=fdedfc1#edinburgh-neighbourhood">Edinburgh neighborhood map</a></li><li><a href="/case-studies/cases/names-he-carried.html">Technical Breakdown</a></li></ul></div></details><details id="blizzard1978"><summary><span>Next book: The Blizzard of ’78</span></summary><div class="in"><ul class="rows"><li class=pic><img src="/blizzard-anniversary-cover.webp" alt="" width="820" height="1230" loading="lazy"><div><h4><a href="/blizzard1978/">The Blizzard of ’78: The Definitive History of Rhode Island’s Greatest Snowstorm</a></h4><p>A book by Doug Garceau. Coming <time datetime="2027-02-06">February 6, 2027</time>.</p><div class="lk"><a class="go" href="/blizzard1978/">Open</a></div></div></li></ul></div></details></div></section>
+<div class="cats"><div class="col">
+<section class="box cat o1" id="drums" aria-labelledby="h-drums"><div class="top"><img src="/showcase/img/home/drums.webp" alt="White pearl drum set" width="300" height="200"><div><h2 id="h-drums">Amadeus School of Drums</h2><p>A drum course, book and percussion sound library.</p></div></div><details><summary><span>Drum school</span></summary><div class="in"><ul class="rows"><li><div><h4><a href="https://amadeusschoolofdrums.com">Amadeus School of Drums</a></h4><p>Lessons in the browser with 600+ recorded drum sounds, MIDI drum input and notation that follows the sound.</p><div class="lk"><a class="go" href="https://amadeusschoolofdrums.com">Open the drum school</a><a class="ln" href="/case-studies/cases/amadeus-school-of-drums.html">Technical Breakdown</a></div></div></li></ul></div></details><details><summary><span>Drum resources</span></summary><div class="in"><ul class="rows"><li><div><h4><a href="/drum-resources/">Drum resources</a></h4><p>Reference material for drummers.</p><div class="lk"><a class="go" href="/drum-resources/">Open drum resources</a></div></div></li></ul></div></details></section>
+<section class="box cat o3" id="news" aria-labelledby="h-news"><div class="top"><img src="/showcase/img/home/news.webp" alt="Jamestown Island News" width="300" height="200"><div><h2 id="h-news">News Sites</h2><p>Local news, arts, entertainment and events.</p></div></div><details><summary><span>All news sites</span></summary><div class="in"><ul class="rows"><li class=pic><img src="/showcase/img/mast/jamestown-2027.webp" alt="" width="1440" height="400" loading="lazy"><div><h4><a href="https://jamestownislandnews.com">Jamestown Island News</a></h4><p>News and the events calendar.</p><div class="lk"><a class="go" href="https://jamestownislandnews.com">Open</a><a class="ln" href="/case-studies/cases/jamestown-island-news.html">Technical Breakdown</a></div></div></li><li class=pic><img src="/showcase/img/mast/hurricane-2027.webp" alt="" width="1440" height="400" loading="lazy"><div><h4><a href="https://rhodeislandhurricane.com">Rhode Island Hurricane</a></h4><p>Music, the arts and events across all 39 cities and towns.</p><div class="lk"><a class="go" href="https://rhodeislandhurricane.com">Open</a><a class="ln" href="/case-studies/cases/rhode-island-hurricane.html">Technical Breakdown</a></div></div></li><li class=pic><img src="/showcase/img/mast/scream-2027.webp" alt="" width="1440" height="400" loading="lazy"><div><h4><a href="https://newyorkcityscream.com">New York City Scream</a></h4><p>News, music, clubs and events.</p><div class="lk"><a class="go" href="https://newyorkcityscream.com">Open</a><a class="ln" href="/case-studies/cases/new-york-city-scream.html">Technical Breakdown</a></div></div></li><li class=pic><img src="/showcase/img/mast/rambler-2027.webp" alt="" width="1440" height="400" loading="lazy"><div><h4><a href="https://thebostonrambler.com">The Boston Rambler</a></h4><p>News, music, clubs and events.</p><div class="lk"><a class="go" href="https://thebostonrambler.com">Open</a></div></div></li><li class=pic><img src="/showcase/img/mast/guitardoug-2027.webp" alt="" width="1440" height="400" loading="lazy"><div><h4><a href="https://theguitardougreport.com" rel="noreferrer nofollow">The Guitar Doug Report</a></h4><p>News, rock and punk shows, clubs and events.</p><div class="lk"><a class="go" href="https://theguitardougreport.com" rel="noreferrer nofollow">Open</a><a class="ln" href="/case-studies/cases/guitar-doug-report.html">Technical Breakdown</a></div></div></li><li class=pic><img src="/showcase/img/mast/quartzsite-2027.webp" alt="" width="1440" height="400" loading="lazy"><div><h4><a href="/quartzsite/">Quartzsite, Arizona Community Website</a></h4><p>News, events, stores and camping.</p><div class="lk"><a class="go" href="/quartzsite/">Open</a></div></div></li><li id="future-watch"><div><h4><a href="/future-watch/">Future Watch</a></h4><p>Daily reporting on AI, robotics, chips, drones and spaceflight.</p><div class="lk"><a class="go" href="/future-watch/">Open</a><a class="ln" href="/future-watch/research/">Deep Research</a></div></div></li><li id="ghost"><div><h4><a href="/ghost/">Ghost Wealth Systems</a></h4><p>Markets news: the Fed, the economy, AI stocks, crypto and the earnings calendar, with sources linked on every story.</p><div class="lk"><a class="go" href="/ghost/">Open</a><a class="ln" href="/case-studies/cases/ghost-wealth-systems.html">Technical Breakdown</a></div></div></li><li><div><h4><a href="https://islandnewsmedia.com">Island News Media Productions LLC</a></h4><p>A media company built by Doug Garceau.</p><div class="lk"><a class="go" href="https://islandnewsmedia.com">Open</a></div></div></li></ul></div></details><details><summary><span>Technical breakdowns</span></summary><div class="in"><ul class="rows"><li><div><h4><a href="/case-studies/cases/news-network.html">How the four East Coast newsrooms publish</a></h4><div class="lk"><a class="go" href="/case-studies/cases/news-network.html">Technical Breakdown</a></div></div></li><li><div><h4><a href="/case-studies/cases/shared-news-code.html">Shared publishing code</a></h4><div class="lk"><a class="go" href="/case-studies/cases/shared-news-code.html">Technical Breakdown</a></div></div></li><li><div><h4><a href="/case-studies/">All technical breakdowns</a></h4><div class="lk"><a class="go" href="/case-studies/">Open the full list</a></div></div></li></ul></div></details></section>
+<section class="box cat o5" id="software" aria-labelledby="h-software"><div class="top"><img src="/showcase/img/home/software.webp" alt="Tech and AI Power Map terminal" width="300" height="200"><div><h2 id="h-software">Software and Games</h2><p>Security tools, AI and arcade games.</p></div></div><details><summary><span>Software</span></summary><div class="in"><ul class="rows"><li id="ai-sentry"><div><h4><a href="https://douggarceau.github.io/ai-sentry/">AI Sentry</a></h4><p>An AI exposure scanner for Mac. Finds AI apps, agents, browser extensions, exposed AI keys and hidden prompt-injection traps, scores the risk and explains each fix. Read-only.</p><div class="lk"><a class="go" href="https://douggarceau.github.io/ai-sentry/">Open</a><a class="ln" href="/ai-sentry/sample-report.html">Sample report</a><a class="ln" href="/case-studies/cases/ai-sentry.html">Technical Breakdown</a></div></div></li><li id="power-map"><div><h4><a href="/power-map/">Who Controls Tech: the Tech &amp; AI Power Map</a></h4><p>Who controls AI and Big Tech: the money, the ownership, the government contracts and the defense ties, with a dossier on every company.</p><div class="lk"><a class="go" href="/power-map/">Open</a><a class="ln" href="/case-studies/cases/power-map.html">Technical Breakdown</a></div></div></li><li id="security-console"><div><h4><a href="/security-preview/">Website Security Command Center</a></h4><p>Security dashboard with 22 planned protection modules. Public design preview; live monitoring is not connected.</p><div class="lk"><a class="go" href="/security-preview/">Open</a></div></div></li><li id="irina"><div><h4><a href="/irina/">Irina</a></h4><p>A live talking AI humanoid of the model Irina. Press Talk, allow your microphone, and she answers out loud in real time.</p><div class="lk"><a class="go" href="/irina/">Talk to Irina</a></div><p class="fine">Voice is AI-generated, not Irina’s real voice.</p></div></li></ul></div></details><details><summary><span>Games</span></summary><div class="in"><ul class="rows"><li id="defender"><div><h4><a href="/defender/">Defender</a></h4><p>A recreation of the 1981 arcade classic that works with arcade controls.</p><div class="lk"><a class="go" href="/defender/">Play</a><a class="ln" href="/case-studies/cases/defender.html">Technical Breakdown</a></div></div></li><li id="ghost-game"><div><h4>Ghost Wealth: The Investing Game</h4><p>Start with $100,000 in virtual cash, trade stocks and cryptocurrency, and play alone or against friends. Coming in early 2027.</p></div></li></ul></div></details></section>
+</div><div class="col">
+<section class="box cat o2" id="family-history" aria-labelledby="h-family-history"><div class="top"><img src="/showcase/img/home/family.webp" alt="Agnes McGarth Brown" width="300" height="200"><div><h2 id="h-family-history">Family History</h2><p>Doug Garceau’s Scottish family, traced to 1790.</p></div></div><details><summary><span>Family line and people</span></summary><div class="in"><h3>Direct line through George Brown</h3><ol class="descent" role="list" aria-label="George Brown’s branch of Doug Garceau’s family">
+  <li class="keyrow" aria-hidden="true" role="presentation"><span>Date and event</span><span>Relationship to Doug Garceau</span><span>Name</span></li>
+  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#goldie-records">10 October 1790</a> <span class="event">· Baptism of their son James</span></span> <span class="kin">Fifth-great-grandparents</span> <span class="person"><a href="/the-names-he-carried/#person-alexander-goldie">Alexander Goldie and Agnes Mundell</a></span></li>
+  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#goldie-records">21 November 1808</a> <span class="event">· Birth</span></span> <span class="kin">Fourth-great-grandmother</span> <span class="person"><a href="/the-names-he-carried/#person-jean-goldie">Jean Goldie McGarth</a></span></li>
+  <li><span class="date"><a href="/the-names-he-carried/bloodline-report/#mcgarth-records">20 January 1840</a> <span class="event">· Birth</span></span> <span class="kin">Third-great-grandmother</span> <span class="person"><a href="/the-names-he-carried/#person-agnes-mcgarth">Agnes McGarth</a></span></li>
+  <li><span class="date"><a href="/the-names-he-carried/family-records/#george-brown">1862</a> <span class="event">· Birth registered</span></span> <span class="kin">Great-great-grandfather</span> <span class="person"><a href="/the-names-he-carried/#person-george-brown">George Brown</a></span></li>
+  <li><span class="date"><a href="/agnes-brown/documents/#d1">18 December 1885</a> <span class="event">· Birth</span></span> <span class="kin">Great-grandmother</span> <span class="person"><a href="/agnes-brown/">Agnes McGarth Brown</a></span></li>
+  <li><span class="date"><a href="/agnes-brown/documents/#d3">14 June 1907</a> <span class="event">· Birth</span></span> <span class="kin">Maternal grandfather</span> <span class="person"><a href="/the-names-he-carried/">Laurence Brown Douglas</a></span></li>
+  <li><span class="date">Date private</span> <span class="kin">Mother</span> <span class="person"><a href="/agnes-brown/children/#constance">Constance Anderson Douglas</a></span></li>
+  <li><span class="date">Today</span> <span class="kin">Site owner and researcher</span> <span class="person"><a href="/agnes-brown/children/#great-grandchildren">Doug Garceau</a></span></li>
+</ol><div class="lk"><a class="ln" href="/the-names-he-carried/bloodline-report/">Parish records and sources</a></div><h3>People</h3><ul class="plain"><li><a href="/the-names-he-carried/bloodline-report/">Alexander Goldie and Agnes Mundell</a></li><li><a href="/agnes-brown/">Agnes Brown</a></li><li><a href="/jane-robb-henderson/">Jane Robb Henderson</a></li><li><a href="/david-and-mary-robb/">David Robb and Mary Robb</a></li><li><a href="/david-and-mary-robb/#family-line">Robb line through George’s wife, Christina Henderson</a></li></ul></div></details><details><summary><span>Records and research tools<span class="newtag" data-new-until="2027-01-18">New</span></span></summary><div class="in"><p class="newrow" data-new-until="2027-01-18"><span class="newtag">New</span> <a href="/agnes-brown/documents/#d22">Agnes McGarth Brown in the Royal Edinburgh Asylum pay book: nurse at West House, December 1910 to September 1911</a></p><ul class="rows"><li><div><h4><a href="/the-names-he-carried/family-records/">Family record search</a></h4><p>76 family record entries.</p><div class="lk"><a class="go" href="/the-names-he-carried/family-records/">Search the records</a></div></div></li><li id="matrix"><div><h4><a href="/the-names-he-carried/web/">Genealogy Matrix</a></h4><p>The people in <i>The Names He Carried</i> and how they were connected, with unproven links drawn dashed.</p><div class="lk"><a class="go" href="/the-names-he-carried/web/">Open the matrix</a><a class="ln" href="/case-studies/cases/genealogy-matrix.html">Technical Breakdown</a></div></div></li></ul><h3>Family records</h3><ul class="plain"><li><a href="/the-names-he-carried/family-records/#goldie">1790–1813 · Goldie children</a></li><li><a href="/david-and-mary-robb/#banns">1831 · Marriage banns</a></li><li><a href="/the-names-he-carried/family-records/#mcgarth">The Beild household</a></li><li><a href="/the-names-he-carried/family-records/#brown">Brown births</a></li><li><a href="/the-names-he-carried/bloodline-report/#peebles-1871">1871 · George Brown at eight</a></li><li><a href="/the-names-he-carried/bloodline-report/#boghall">3 April 1881 · A likely match for George and Christina at Boghall</a></li><li><a href="/the-names-he-carried/bloodline-report/#households-1881">3 April 1881 · Other family households that night</a></li><li><a href="/agnes-brown/documents/#d1">1 June 1883 · George and Christina’s marriage</a></li><li><a href="/the-names-he-carried/family-records/#agnes-mcwhay">1895 · William Brown’s parents</a></li></ul><h3>Earlier records under review</h3><ul class="plain"><li><a href="/the-names-he-carried/bloodline-report/#earlier-research">1762 · Kirkmichael and 1768 · Mouswald</a></li></ul></div></details></section>
+<section class="box cat o4" id="research" aria-labelledby="h-research"><div class="top"><img src="/showcase/img/home/research.webp" alt="The Rhode Island State House" width="300" height="200"><div><h2 id="h-research">Databases and Research</h2><p>Government, music and archive databases, and long-term studies.</p></div></div><details id="government"><summary><span>Databases and search tools</span></summary><div class="in"><ul class="rows"><li id="ri-government"><div><h4><a href="https://rhodeislandhurricane.com/?go=gov">Rhode Island State Government Untangled</a></h4><p>Every branch, board, court and town, with who runs it, what it costs and who works there.</p><div class="lk"><a class="go" href="https://rhodeislandhurricane.com/?go=gov">Open</a><a class="ln" href="/case-studies/cases/ri-government-data.html">Technical Breakdown</a></div><p class="fine">State House photo: Frank Schulenburg, CC BY-SA 4.0</p></div></li><li id="jamestown-government"><div><h4><a href="https://jamestownislandnews.com/?go=gov">Jamestown Town Government Untangled</a></h4><p>Every town meeting, filed set of minutes, town event and town job.</p><div class="lk"><a class="go" href="https://jamestownislandnews.com/?go=gov">Open</a></div></div></li><li id="seattle-desk"><div><h4><a href="/seattle-desk/">Seattle Desk</a></h4><p>Seattle database: bands, venues, shows, owners and bookers, leads and the directory.</p><div class="lk"><a class="go" href="/seattle-desk/">Open</a><a class="ln" href="/seattle-desk/#bands">Bands</a></div></div></li><li id="archive-search"><div><h4><a href="/archive-search/">Internet Archive Search Engine Software</a></h4><p>Doug Garceau’s custom-built search for the Internet Archive.</p><div class="lk"><a class="go" href="/archive-search/">Open</a><a class="ln" href="/case-studies/cases/archive-search.html">Technical Breakdown</a></div></div></li></ul></div></details><details><summary><span>Research projects</span></summary><div class="in"><ul class="rows"><li id="species-split"><div><h4><a href="/theory/species-split-2127/">The AI Divide</a></h4><p>A Century Study of Adoption and Refusal, 2027–2127. A source-linked database of AI adoption and refusal, inventions, social movements, legal cases and forecasts.</p><div class="lk"><a class="go" href="/theory/species-split-2127/">Open the study</a><a class="ln" href="/theory/species-split-2127/timeline/">Century Timeline</a></div></div></li><li id="ai-archaeology"><div><h4><a href="/davinci/">AI Archaeology: Laboratory for Ancient Patterns and Symbolism</a></h4><p>An AI research agent that investigates lost human knowledge, tests its findings against chance and the published record, and logs every result. Validated discoveries so far: none.</p><div class="lk"><a class="go" href="/davinci/">Open the laboratory</a><a class="ln" href="/davinci/#lost">Lost Human Knowledge</a></div></div></li></ul></div></details></section>
+<section class="box cat o6" id="enclave-cancer" aria-labelledby="h-enclave-cancer"><div class="top"><img src="/showcase/img/home/cancer.webp" alt="Enclave" width="300" height="200"><div><h2 id="h-enclave-cancer">Cancer Resources</h2><p>Information, clinical trials, daily research and community.</p></div></div><details><summary><span>Cancer information and research</span></summary><div class="in"><ul class="rows"><li><div><h4><a href="https://enclavecancer.com/">Enclave Cancer Resources</a></h4><p>Plain-language information, clinical trials, daily research, grants and conferences for 151 cancer types and blood disorders, updated every day.</p><div class="lk"><a class="go" href="https://enclavecancer.com/">Open</a></div></div></li><li id="enclave"><div><h4><a href="/enclave/">Enclave: Global Cancer Resource Center</a></h4><p>Search cancer research, clinical trials, publications and facilities by cancer type.</p><div class="lk"><a class="go" href="/enclave/">Open</a><a class="ln" href="/case-studies/cases/enclave.html">Technical Breakdown</a></div></div></li></ul></div></details><details><summary><span>Cancer community</span></summary><div class="in"><ul class="rows"><li><div><h4><a href="https://newspace.douggarceau.workers.dev/">Global Enclave</a></h4><p>An online cancer community.</p><div class="lk"><a class="go" href="https://newspace.douggarceau.workers.dev/">Open</a></div></div></li></ul></div></details></section>
+</div></div>
+</main>
+<footer id="contact"><div class="wrap"><span>© 2026 Doug Garceau AI Labs · Site built by Doug Garceau</span><a href="mailto:doug@islandnewsmedia.com">doug@islandnewsmedia.com</a></div></footer>
+<script>
+(function(){
+document.querySelectorAll("[data-new-until]").forEach(function(e){if(new Date()>new Date(e.getAttribute("data-new-until")+"T23:59:59"))e.hidden=true});
+/* A link to a project (for example /#defender) opens the dropdown it is in. */
+function openHash(){var id=location.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;var d=t.closest("details");if(d)d.open=true;t.scrollIntoView()}
+addEventListener("hashchange",openHash);openHash();
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+const cb=document.getElementById('copyLink'),cs=document.getElementById('copyStatus');cb.addEventListener('click',async()=>{const u=location.origin+location.pathname;let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){ok=false}t.remove()}cb.textContent=ok?'Copied ✓':'Copy failed';cb.classList.toggle('ok',ok);cs.textContent=ok?'Link copied':'Could not copy the link. The address is '+u;setTimeout(()=>{cb.textContent='Copy link';cb.classList.remove('ok')},2400)});
+})();
+</script>
+<script src="/accounts/account.js?v=10" defer></script>
+<script src="/xmas-any.js?v=1" data-mast="header .mast" data-mastonly data-nobells defer></script>
+<script defer src="/sleigh-bell.js?v=20261216a"></script>
 </body></html>
