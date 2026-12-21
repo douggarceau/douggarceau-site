@@ -465,9 +465,9 @@
    "id": "Q-051",
    "category": "Knowledge encoded in symbols and artwork",
    "priority": 6,
-   "status": "queued",
+   "status": "partly answered",
    "question": "Was whirl direction already a fixed local habit in medieval tile workshops, before the castle-building boom of the 1580s?",
-   "why": "INV-012 cycle 24: the medieval Arioka/Itami tiles are 7 of 8 types one way, like the early modern castles.",
+   "why": "INV-012 cycle 24: the medieval Arioka/Itami tiles are 7 of 8 types one way, like the early modern castles. Cycle 26: filed test T10 untestable (one eligible site); exploratory count at three Kyoto temples shows no habit (12 of 18, as chance predicts), with low power.",
    "first_test": "Find medieval temple or castle tile reports that list whirl types with direction, file a one-sidedness prediction, then count."
   },
   {
@@ -478,6 +478,15 @@
    "question": "Do castles that share tile molds also share whirl direction across all their designs, as shared tile workers would predict?",
    "why": "INV-012 cycle 25: Hanatani (p. 50) lists three Matsue molds shared with Toda Castle, all left-wound, and both castles lean left; if direction travels with workers, castles linked by shared molds should agree more often than unlinked neighbors.",
    "first_test": "List castle pairs with published shared molds (Matsue-Toda and others), file a prediction that linked pairs share their majority direction more often than unlinked pairs from the same reports, then count."
+  },
+  {
+   "id": "Q-053",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 9,
+   "status": "queued",
+   "question": "Do whirl tiles found in the same deposit or building phase turn the same way more often than tiles from different deposits at the same site?",
+   "why": "INV-012 cycle 26: at Kamigyo, four types in one pit all turn right and two tiles in another deposit both turn left, while temples with centuries of repairs mix both. If direction follows the batch, one-sided castles need no lasting local rule.",
+   "first_test": "File a within-deposit against between-deposit prediction with a permutation test, exclude Kamigyo, then code Kyoto City reports that list whirl tiles by deposit, counting same-mold tiles once."
   }
  ],
  "investigations": [
@@ -2366,12 +2375,60 @@
      "pages": "pp. 19-20, 25, 29, 36-37",
      "url": "https://sitereports.nabunken.go.jp/files/attach/35/35374/70015_1_%E6%B5%9C%E6%9D%BE%E5%9F%8E%E8%B7%A1.pdf",
      "verified": "2026-12-19 (cycle 24); full text read; no whirl directions"
+    },
+    {
+     "description": "Six whirl round eave tiles from the To-ji temple precinct, each with a stated direction. Kamakura period: tiles 4 and 8 'left-wound', 5 and 6 'right-wound'. Muromachi period: tile 9 'right-wound'. Tile 10, 'right-wound', is early modern or later and is left out of the medieval count. Tile 8 has 33 beads. No rule for 'left' is given, and the report catalogs tiles, not types.",
+     "source": "Excavated tiles of the 13th century and later, To-ji (Kyo-o-gokoku-ji) precinct, Kyoto",
+     "edition": "Kyoto City Archaeological Research Institute, excavation report 2016-9, issued March 2017",
+     "pages": "p. 21",
+     "url": "https://www.kyoto-arc.or.jp/news/chousahoukoku/2016-09.pdf",
+     "verified": "2026-12-21 (cycle 26); text of the PDF read, drawings not viewable; full text returned, all six directions quoted verbatim"
+    },
+    {
+     "description": "Whirl round eave tiles from the Silver Pavilion temple precinct: tile 35 (late Heian) and 39 (Kamakura) are 'left-wound', 37 and 38 (Kamakura) 'right-wound'. Tile 38 shares a mold with a tile from Daikaku-ji. No rule for 'left' is given.",
+     "source": "Excavated tiles of the 12th to 14th centuries, Jisho-ji (Ginkaku-ji) former precinct, Kyoto",
+     "edition": "Kyoto City Archaeological Research Institute, summary report 2003-1, July 2003",
+     "pages": "p. 18",
+     "url": "https://www.kyoto-arc.or.jp/News/chousahoukoku/2003-01honbun.pdf",
+     "verified": "2026-12-21 (cycle 26); text of the PDF read, drawings not viewable; full text read, all four directions quoted verbatim"
+    },
+    {
+     "description": "Numbered tile designs from the former precinct of Rinsen-ji. Of nine whirl round eave tile types, seven coil 'to the left' (T01-T06, T08) and two 'to the right' (T09, T10). Left out: four related tiles of another form (T14-T17, all left), a pantile end (T19, right) and a ridge tile (T20, right). The part read gives no date type by type; it says only that whirls make up more than 98% of the Muromachi round eave tiles. T01 shares a mold with a tile from another Kyoto site.",
+     "source": "Excavated tiles, mostly medieval, former precinct of Rinsen-ji, Kyoto",
+     "edition": "Kyoto City Archaeological Research Institute, research report 4, December 1978",
+     "pages": "p. 27 (type system), pp. 28-31 (types)",
+     "url": "https://www.kyoto-arc.or.jp/news/houkokusyo/4_rinsen_honbun.pdf",
+     "verified": "2026-12-21 (cycle 26); text of the PDF read, drawings not viewable; catalog entries T01-T20 read verbatim; the text after about p. 33 was cut off, including a note said to explain the coiling words"
+    },
+    {
+     "description": "Eave tiles from the Kamigyo site. All round eave tiles in pit 44 are 'right-wound' and fall into four types (18, 22, 15 and 14 beads). The two from another deposit on the same surface are both 'left-wound'. The author calls most of the tiles early modern, so they do not count as medieval. The split between deposits is not discussed in the text read.",
+     "source": "Excavated tiles of about the late 16th to early 17th century, Kamigyo site, Kyoto",
+     "edition": "Kyoto City Archaeological Research Institute, excavation report 2018-3, October 2018",
+     "pages": "p. 10 (pit 44), pp. 15-16 (tiles)",
+     "url": "https://www.kyoto-arc.or.jp/news/chousahoukoku/2018-03.pdf",
+     "verified": "2026-12-21 (cycle 26); text of the PDF read, drawings not viewable; tile table not readable; page numbers come from the extracted text"
+    },
+    {
+     "description": "Temple site at Arashiyama: 35 round eave tiles carry the same whirl, coiling 'to the left', and are probably all from one mold. The report concludes the building burned before the middle of the 15th century.",
+     "source": "Excavated tiles of the 15th century or earlier, Arashiyama historic site, Kyoto",
+     "edition": "Kyoto City Archaeological Research Institute, excavation report 2012-7, October 2012",
+     "pages": "p. 18",
+     "url": "https://www.kyoto-arc.or.jp/news/chousahoukoku/2012-07.pdf",
+     "verified": "2026-12-21 (cycle 26); text of the PDF read, drawings not viewable; passage quoted verbatim"
+    },
+    {
+     "description": "Lecture handout on Kyoto tiles. The whirl eave tiles of the Kameyama-dono palace (begun 1255) are all described as 'right-wound'; the deposit is dated to about the late 13th to early 14th century.",
+     "source": "Excavated tiles of the 13th to 14th centuries, Kameyama-dono, Kyoto, described by Suzuki Hisashi",
+     "edition": "Kyoto City Archaeological Museum lecture 324, handout, March 5, 2022",
+     "pages": "handout p. 2, figure 5 nos. 21-24",
+     "url": "https://www.kyoto-arc.or.jp/News/s-kouza/kouza324.pdf",
+     "verified": "2026-12-21 (cycle 26); text of the PDF read, drawings not viewable; no count of types is given"
     }
    ],
-   "interpretation": "Each castle tends to use one direction, but less strongly than type counts suggest. (1) Corrected this session: Hanatani (p. 50) shows three Matsue left-wound molds are shared with Toda Castle, so the Izumo count earlier double-counted them; counting each mold once gives 23 of 29 (p = 0.002, checked with scipy), still one-sided but less extreme than 26 of 32 (p = 0.0005). (2) Kept: reports use opposite words for the same whirl, so no national direction can be read. (3) Kept, exploratory: eight records, 85 of 105 types on the local majority against about 61% expected by chance. (4) New, filed test T9 (descriptive): where molds and types are both listed (Matsue, Toda, Numata, Tottori), the majority share by mold is within 2 points of the share by type, so splitting types into molds does not change the picture. (5) New: filed test T8, merging near-copies into the design families a report itself states, was untestable: only Yokosuka states such families (3 to 1). (6) New, exploratory and important: merging types that share a bead count (a feature every report records) in four records drops the one-sidedness to 19 of 25 families against 65% expected by chance, combined p = 0.36, while the same four records by type give p = 0.02. So much of the apparent one-sidedness may come from counting near-copies of a few designs separately. Confidence: low to moderate that castles are internally one-sided beyond what copying of a few designs explains; high that labels conflict between reports; low for any national direction. Strongest alternative, now strengthened: each castle used a handful of designs, copied into many molds and types, so its 'habit' is just its few original designs; bead-count grouping is a crude proxy for design family and could also merge unrelated designs.",
-   "prior_work": "The conflict of words is already known. The Numata report (p. 234, https://sitereports.nabunken.go.jp/ja/article/127070/pdf_page) warns that many reports use the reverse wording. A library reference answer (https://crd.ndl.go.jp/reference/entry/index.php?id=1000259770&page=ref_view) quotes Niwa's 2008 crest dictionary: the name was first read clockwise from the head as 'right', and the usage reversed from medieval times. Direction at single castles is also published: Norioka 2015 (https://coc.lib.shimane-u.ac.jp/files/attach/1/1470/HLMC008-04.pdf) discusses change over time at Matsue, and Hanatani (https://coc.lib.shimane-u.ac.jp/files/attach/1/1923/HLMC010-03.pdf) gives mold counts. No count across several castles, and no note that the two Matsue studies use opposite words, was found, but the search was limited. Two directly relevant classifications could be read only as catalog entries: Fukushima and Sukigara 1992 on whirl designs at Osaka Castle (https://sitereports.nabunken.go.jp/article/7158) and Kashiwagi 1996 on Kofu Castle (https://sitereports.nabunken.go.jp/article/6099). Ten searches, nine in Japanese, covered direction by period, naming rules, castle tile tables, the Matsue classification, Osaka and Sendai. Cycle 23: the catalog record of Fukushima and Sukigara 1992 (https://sitereports.nabunken.go.jp/65970; bulletin on Osaka Castle excavations, vol. 3, pp. 66-72) offers no full text; the 1993 volume with a similar title (https://sitereports.nabunken.go.jp/30306) has no file either. Kashiwagi's 1995 paper on Kofu Castle (https://sitereports.nabunken.go.jp/en/article/6094/pdf_page) covers only flat eave tiles, with no whirls. Kato's Yokosuka study (https://sitereports.nabunken.go.jp/en/article/22169/pdf_page) already uses winding direction to tell neighboring castles' tiles apart, so the idea that direction is a local or workshop trait is known to specialists. Five more searches in Japanese (phrases for 'from the head', 'clockwise', 'ratio', 'change of winding') found no count across castles. Cycle 24: five searches aimed at Hamamatsu, Sunpu and Kakegawa found a 1996 Hamamatsu record and a 2021 Sunpu symposium handout, neither with whirl directions; Kakegawa reports appear only as catalog records. Five general searches (phrases for left- and right-wound whirls, 'winding direction', type tables, Kanazawa, Okayama, Hiroshima) led to the Arioka report and to a 1986 note on Kanazawa Castle round tiles (catalog record only, https://sitereports.nabunken.go.jp/en/article/80229) and a 1999 paper on crest tiles in early modern castles (https://sitereports.nabunken.go.jp/en/article/37, record only). No count of whirl direction across castles was found. Cycle 25: three searches (Kiyosu classification, Matsue molds, Yokosuka and Hamamatsu/Sunpu) re-found the known reports and two 2023 Kakegawa city handouts by Kato (https://www.city.kakegawa.shizuoka.jp/fs/4/7/5/5/2/7/_/__________.pdf and https://www.city.kakegawa.shizuoka.jp/fs/4/7/5/5/2/4/_/__________.pdf), both on siege history with no tile data. Hanatani (p. 50) already uses shared molds between Matsue and Toda as evidence of shared tile workers. No study testing whether direction one-sidedness survives grouping of near-copies was found.",
-   "next": "Q-050 is answered in part: molds do not change the picture, but design families may. Next, find reports that state design lineages for whirl tiles (copies, re-cuts, shared woodblocks) at castles or temples, file a family-level prediction, and count; and test Q-052, whether castles that share molds (Matsue and Toda) share direction because they shared tile workers. Keep watching for the Kiyosu code key and open Kakegawa tile texts.",
-   "plain": "Many old Japanese castle roof tiles carry a whirl of three commas, and earlier the lab saw that each castle's designs mostly turn the same way. Tonight it checked whether that is only because reports count near-copies of one design as separate types. Counting carved molds instead of types changed nothing. But when designs with the same number of little beads were grouped together, the one-way habit became weak enough to be chance, and the lab also corrected an earlier count that had counted three shared molds twice. So the pattern may mostly reflect a few designs copied many times, not a lasting rule.",
+   "interpretation": "Cycle 26. The best reading is now that whirl direction belongs to a batch of tiles, not to a place. (1) Filed test T10, whether medieval sites were already one-sided, could not be run: only one new site, To-ji, met the rules written beforehand. (2) New, exploratory: at three Kyoto temples with tiles from several centuries, 12 of 18 whirl tiles fall on the local majority side (To-ji 3-2, Ginkaku-ji 2-2, Rinsen-ji 7-2). Chance alone gives 66%, so they show no habit (combined p = 0.75). The sample is small: a real 80% habit would be caught only 29% of the time. (3) New, noticed after reading: at Kamigyo all four types in one pit are right-wound and both tiles in another deposit are left-wound (p = 0.067). A temple repaired many times would collect batches turning both ways, while a castle roofed in one campaign would look one-sided. That would also explain the castle counts, and it fits cycle 25, where grouping near-copies removed most of the effect. Kept from earlier cycles: eight castle and town records have 85 of 105 types on the local majority against about 61% by chance; molds and types give the same shares; Izumo stands at 23 of 29 unique molds (p = 0.002); reports use opposite words for the same whirl, so no national direction can be read. Confidence: high that these three temples mix directions; low that batches are the cause. Strongest alternative: the temples are too few to show a habit that is really there, and single tiles are being compared with full type lists. ",
+   "prior_work": "The conflict of words is already known. The Numata report (p. 234, https://sitereports.nabunken.go.jp/ja/article/127070/pdf_page) warns that many reports use the reverse wording. A library reference answer (https://crd.ndl.go.jp/reference/entry/index.php?id=1000259770&page=ref_view) quotes Niwa's 2008 crest dictionary: the name was first read clockwise from the head as 'right', and the usage reversed from medieval times. Direction at single castles is also published: Norioka 2015 (https://coc.lib.shimane-u.ac.jp/files/attach/1/1470/HLMC008-04.pdf) discusses change over time at Matsue, and Hanatani (https://coc.lib.shimane-u.ac.jp/files/attach/1/1923/HLMC010-03.pdf) gives mold counts. No count across several castles, and no note that the two Matsue studies use opposite words, was found, but the search was limited. Two directly relevant classifications could be read only as catalog entries: Fukushima and Sukigara 1992 on whirl designs at Osaka Castle (https://sitereports.nabunken.go.jp/article/7158) and Kashiwagi 1996 on Kofu Castle (https://sitereports.nabunken.go.jp/article/6099). Ten searches, nine in Japanese, covered direction by period, naming rules, castle tile tables, the Matsue classification, Osaka and Sendai. Cycle 23: the catalog record of Fukushima and Sukigara 1992 (https://sitereports.nabunken.go.jp/65970; bulletin on Osaka Castle excavations, vol. 3, pp. 66-72) offers no full text; the 1993 volume with a similar title (https://sitereports.nabunken.go.jp/30306) has no file either. Kashiwagi's 1995 paper on Kofu Castle (https://sitereports.nabunken.go.jp/en/article/6094/pdf_page) covers only flat eave tiles, with no whirls. Kato's Yokosuka study (https://sitereports.nabunken.go.jp/en/article/22169/pdf_page) already uses winding direction to tell neighboring castles' tiles apart, so the idea that direction is a local or workshop trait is known to specialists. Five more searches in Japanese (phrases for 'from the head', 'clockwise', 'ratio', 'change of winding') found no count across castles. Cycle 24: five searches aimed at Hamamatsu, Sunpu and Kakegawa found a 1996 Hamamatsu record and a 2021 Sunpu symposium handout, neither with whirl directions; Kakegawa reports appear only as catalog records. Five general searches (phrases for left- and right-wound whirls, 'winding direction', type tables, Kanazawa, Okayama, Hiroshima) led to the Arioka report and to a 1986 note on Kanazawa Castle round tiles (catalog record only, https://sitereports.nabunken.go.jp/en/article/80229) and a 1999 paper on crest tiles in early modern castles (https://sitereports.nabunken.go.jp/en/article/37, record only). No count of whirl direction across castles was found. Cycle 25: three searches (Kiyosu classification, Matsue molds, Yokosuka and Hamamatsu/Sunpu) re-found the known reports and two 2023 Kakegawa city handouts by Kato (https://www.city.kakegawa.shizuoka.jp/fs/4/7/5/5/2/7/_/__________.pdf and https://www.city.kakegawa.shizuoka.jp/fs/4/7/5/5/2/4/_/__________.pdf), both on siege history with no tile data. Hanatani (p. 50) already uses shared molds between Matsue and Toda as evidence of shared tile workers. No study testing whether direction one-sidedness survives grouping of near-copies was found. Cycle 26: eleven searches on medieval temple and town tiles, Kyoto reports and direction over time. Individual Kyoto reports state direction tile by tile (for example https://www.kyoto-arc.or.jp/news/chousahoukoku/2016-09.pdf and https://www.kyoto-arc.or.jp/news/houkokusyo/4_rinsen_honbun.pdf), but no count by site, date or deposit was found. Kobayashi's Mangan-ji study (https://sitereports.nabunken.go.jp/en/article/120559/pdf_page), Nagai's 2014 survey of medieval tiles in Aichi (https://sitereports.nabunken.go.jp/ja/article/22540/pdf_page) and the JAANUS dictionary entry (https://projects.mcah.columbia.edu/jaanus/node/620) were read: the first two give no whirl directions, and the third says only that left and right depend on which way the pattern curves. Yamasaki Shinji's research on medieval tiles is the likeliest place for an earlier treatment and has not been read, so novelty stays open.",
+   "next": "Test Q-053 with a prediction filed first: at sites where a report lists whirl tiles by deposit or building phase, do tiles within one deposit agree in direction more often than tiles from different deposits? Kyoto City reports are the place to look, because they open in night runs and state direction tile by tile. Also read the rest of the Rinsen-ji report for its dates and its note on the coiling words.",
+   "plain": "Many old Japanese roof tiles carry a whirl of three commas. The lab had seen that at castles most designs turn the same way, and tonight it asked whether older temples did the same. The check it planned could not be run, because only one new temple met the rules it had set beforehand. A looser look at three Kyoto temples found left and right whirls mixed about as chance would mix them. One site hints at a reason: all four designs in one pit turn right and both tiles from another spot turn left, so direction may simply go with each batch of tiles.",
    "hypotheses": [
     {
      "id": "H-048",
@@ -2435,6 +2492,20 @@
      "test": "Compare shares for every record listing both.",
      "result": "Matsue 76.9% by mold against 75.0% by type; Toda, Numata and Tottori identical (one mold per type or class). Holds.",
      "status": "supported"
+    },
+    {
+     "id": "H-057",
+     "statement": "Medieval sites (about 1180-1580) were already one-sided: the share of types on each site's majority side exceeds chance and the combined direction-blind test gives p < 0.05 (prediction T10, filed in data/tomoe_turning_prereg5.json before any search).",
+     "test": "Direction-blind two-sided binomial per site, combined by Fisher's method; at least 2 sites and 12 types. Arioka and the early Izumo sites excluded.",
+     "result": "Only To-ji met the filed rules (3 and 2), so untestable. Exploratory: To-ji 3-2, Ginkaku-ji 2-2 and Rinsen-ji 7-2 put 12 of 18 on the local majority, against 66% expected by chance; combined p = 0.75. A real 80% habit would be detected only 29% of the time with so few tiles.",
+     "status": "untestable as filed; exploratory result shows no habit"
+    },
+    {
+     "id": "H-058",
+     "statement": "Whirl direction follows the batch of tiles made for one building job, rather than a lasting habit of the place.",
+     "test": "Compare direction between deposits or building phases at one site. Framed after reading, so exploratory; the filed test is left for Q-053.",
+     "result": "Kamigyo: pit 44 has 4 types all right-wound, another deposit 2 tiles both left-wound (two-sided Fisher exact p = 0.067). The Arashiyama and Kameyama-dono tiles also each turn one way, but the first are probably one mold and the second are not counted by type. Suggestive only.",
+     "status": "open"
     }
    ],
    "evidence": [
@@ -2479,6 +2550,12 @@
      "source": "scripts/tomoe_turning4.py, data/tomoe_turning4.json (checked with scipy); predictions in data/tomoe_turning_prereg4.json",
      "url": "/davinci/data/tomoe_turning4.json",
      "kind": "computation"
+    },
+    {
+     "claim": "Filed test T10 (untestable), exploratory counts at three Kyoto temples, power estimate, and the split between two Kamigyo deposits",
+     "source": "scripts/tomoe_turning5.py, data/tomoe_turning5.json (checked with scipy and a 100,000-run simulation); prediction in data/tomoe_turning_prereg5.json",
+     "url": "/davinci/data/tomoe_turning5.json",
+     "kind": "computation"
     }
    ],
    "missing_evidence": [
@@ -2493,13 +2570,20 @@
     "Open full texts of Kakegawa Castle tile studies and the 1986 Kanazawa Castle round-tile note",
     "Reading rule for the Arioka report",
     "Any report that states design lineages (copies, re-cuts, shared woodblocks) for whirl tiles, so families need not be guessed from bead counts",
-    "Key to the Kiyosu type codes (M121 and so on)"
+    "Key to the Kiyosu type codes (M121 and so on)",
+    "Dates by type and the wording note in the Rinsen-ji report (text after about p. 33 was cut off)",
+    "Tile section of the 1990 Ninna-ji report",
+    "Yamasaki Shinji's study of medieval roof tiles",
+    "More medieval sites: about 18 tiles from three temples give little power"
    ],
    "novelty": {
     "verdict": "partly known; no claim made",
-    "notes": "The clash of names is already noted in print. The opposite labels at Matsue, and a count across castles, were not found published, but two key studies are unread and the count does not survive the missing reading rules. Cycle 23: within-castle one-sidedness is consistent with Kato's known use of direction as a workshop marker, so it is not a new claim. Cycle 24: no new prior work found; the claim remains unmade. Cycle 25: no new prior work; the exploratory result points toward a negative finding (one-sidedness may be an effect of copying), and no claim is made."
+    "notes": "The clash of names is already noted in print. The opposite labels at Matsue, and a count across castles, were not found published, but two key studies are unread and the count does not survive the missing reading rules. Cycle 23: within-castle one-sidedness is consistent with Kato's known use of direction as a workshop marker, so it is not a new claim. Cycle 24: no new prior work found; the claim remains unmade. Cycle 25: no new prior work; the exploratory result points toward a negative finding (one-sidedness may be an effect of copying), and no claim is made. Cycle 26: no published count by site or deposit found in eleven searches, but Yamasaki's work on medieval tiles is unread; the batch idea is exploratory and no claim is made."
    },
    "next_steps": [
+    "Q-053: file a within-deposit against between-deposit prediction, then count in Kyoto City reports not yet read (Kamigyo excluded, since it suggested the idea)",
+    "Read the Rinsen-ji report after p. 33 for dates and the note on 'coiling'",
+    "Read the tile section of the 1990 Ninna-ji report (pp. 39-50), cut off this session",
     "Find reports that state design lineages for whirl tiles and file a family-level prediction (Q-050 follow-up)",
     "Q-052: do castles that share molds share direction?",
     "Q-049 stays open: Kakegawa tile text unread (two 2023 handouts have no tiles)",
@@ -2508,10 +2592,10 @@
     "Leave INV-010 waiting for photographs"
    ],
    "status": "Under investigation",
-   "outcome": "Cycles 22-25. Izumo castle molds lean counterclockwise (23 of 29 unique molds after a cycle 25 correction), but reports use opposite words for the same whirl. Filed tests T4, T6 and T8 could not be run for lack of eligible reports; T9 showed molds and types give the same shares. Exploratory: by type, eight records are one-sided (85 of 105), but grouping near-copies by bead count in four records leaves no significant one-sidedness (p = 0.36). No discovery.",
+   "outcome": "Cycles 22-26. Filed tests T4, T6, T8 and T10 could not be run for lack of eligible reports; T9 showed molds and types give the same shares. Exploratory: castle and town records are one-sided by type (85 of 105), but grouping near-copies removes most of this, and three Kyoto temples show no one-sidedness (12 of 18, the share chance predicts). A new idea, that direction follows the batch of tiles, waits for a filed test. No discovery.",
    "division": "Symbol Research",
    "opened": "2026-12-16",
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "sessions": [
     {
      "date": "2026-12-16",
@@ -2532,6 +2616,11 @@
      "date": "2026-12-20",
      "cycle": 25,
      "work": "Continued INV-012 on Q-050 (only Symbol Research investigation with a productive step; no operator review notes; INV-010 still lacks photographs). Filed T8/T9 in data/tomoe_turning_prereg4.json before any search. First four fetches of stored URLs were refused for lack of a search provenance; three searches re-found them. Re-read Hanatani (Matsue, Toda), Numata, Tottori and Kato (Yokosuka) and two 2023 Kakegawa handouts (no tiles); a second Kiyosu fetch was blocked and not retried. T8 untestable (one record states families); T9 holds. Corrected the Izumo mold count for three molds shared with Toda (23 of 29, p = 0.002). Exploratory bead-count families: p = 0.36. Re-ran tomoe_turning3.py (identical output); added tomoe_turning4.py, checked with scipy. Added Q-052."
+    },
+    {
+     "date": "2026-12-21",
+     "cycle": 26,
+     "work": "Continued INV-012 on Q-051 (only Symbol Research investigation with a productive step; no operator review notes; the Met image host was refused again, so INV-010 still waits). Filed T10/T11 in data/tomoe_turning_prereg5.json before any search. Eleven searches (two extended) and 25 page fetches. Useful: six Kyoto reports or handouts. Read without whirl directions: Mangan-ji (two), Aichi survey, Horyu-ji, Sairyu-ji, Kibi Pond temple, Heijo, Toba leaflet, Kyoto ridge tiles, a Kyoto University chapter and a garbled 1997 article; two dictionary entries gave no reading rule. Not readable: three Kyoto University PDFs, one Nara PDF, one Tsurumi University PDF, and the tile section of the Ninna-ji report. T10 untestable; T11 not run, as bead counts are missing. Re-ran tomoe_turning4.py (identical output); added tomoe_turning5.py, checked with scipy and a simulation. Added Q-053."
     }
    ]
   }
@@ -2977,6 +3066,19 @@
    ],
    "summary": "INV-012 / Q-050: counting molds instead of types leaves each castle's majority share unchanged (Matsue 77% against 75%; others identical). The filed family-level test T8 could not be run, since only Yokosuka states design families. Exploratory: grouping types by bead count in four records gives 19 of 25 on the majority against 65% by chance (combined p = 0.36), against p = 0.02 by type, so near-copies may drive much of the one-sidedness. Correction: three Matsue molds are shared with Toda, so Izumo is 23 of 29 unique molds (p = 0.002), not 26 of 32. No discovery.",
    "plain": "Tonight the lab checked whether its earlier finding about Japanese castle roof tiles, that each castle's whirl designs mostly turn one way, was just a counting habit. Counting the carved molds instead of the listed designs gave the same answer. But when look-alike designs with the same number of beads were grouped together, the one-way habit became too weak to rule out luck. The lab also fixed an earlier count that had counted three shared molds twice. Discoveries so far: zero."
+  },
+  {
+   "n": 26,
+   "date": "2026-12-21",
+   "actions": [
+    "Scheduled run (nightly timer, 9:19 PM Eastern). Symbol Research is the only division with a target; continued INV-012 on Q-051 (no operator review notes; INV-010 still waits for photographs)",
+    "Filed T10 and T11 before any search (data/tomoe_turning_prereg5.json)",
+    "Eleven web searches; 25 page fetches; new whirl directions from To-ji, Ginkaku-ji, Rinsen-ji, Kamigyo, Arashiyama and Kameyama-dono in Kyoto",
+    "tomoe_turning5.py: T10 untestable; exploratory temple count, power estimate and deposit split, checked with scipy; tomoe_turning4.py re-run with identical output",
+    "Added Q-053"
+   ],
+   "summary": "INV-012 / Q-051: the filed test of whether medieval sites were already one-sided could not be run, since only To-ji met the rules. Exploratory: three Kyoto temples have 12 of 18 whirl tiles on the local majority, the share chance predicts (66%; combined p = 0.75), though so small a sample would usually miss a real habit. At Kamigyo, direction splits cleanly between two deposits (4 right, 2 left; p = 0.067), which suggests that direction follows the batch of tiles rather than the place. No discovery.",
+   "plain": "Tonight the lab looked at older temple roof tiles in Kyoto to see whether their three-comma whirls mostly turn one way, as they do at many castles. Its planned check could not be run, because only one new temple met the rules set beforehand. A looser count at three temples found left and right mixed about as chance would mix them, though the numbers are small. At another site, one pit held only right-turning designs and another spot only left-turning ones, so direction may go with each batch of tiles. The lab will test that idea next. Discoveries so far: zero."
   }
  ],
  "categories": [

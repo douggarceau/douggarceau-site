@@ -1,0 +1,90 @@
+{
+ "T10": {
+  "eligible": {
+   "toji": [
+    2,
+    3
+   ]
+  },
+  "required": "at least 2 sites and 12 types",
+  "result": "untestable (1 eligible site, 5 tiles)",
+  "not_eligible": {
+   "ginkakuji": "only 3 whirl tiles dated inside the filed period; the fourth is late Heian",
+   "rinsenji": "no date per type in the part read",
+   "kamigyo": "tiles described as mostly early modern"
+  }
+ },
+ "T11": "not run: bead counts are missing for most tiles at To-ji and Ginkaku-ji",
+ "exploratory_three_kyoto_temples": {
+  "sites_left_right": {
+   "toji": [
+    2,
+    3
+   ],
+   "ginkakuji": [
+    2,
+    2
+   ],
+   "rinsenji": [
+    7,
+    2
+   ]
+  },
+  "units": 18,
+  "on_local_majority": 12,
+  "share": 0.667,
+  "null_expected_share": 0.662,
+  "site_p": {
+   "toji": 1.0,
+   "ginkakuji": 1.0,
+   "rinsenji": 0.18
+  },
+  "fisher_combined_p": 0.753,
+  "exact_p_majority_total": 0.596
+ },
+ "exploratory_with_arioka": {
+  "sites_left_right": {
+   "toji": [
+    2,
+    3
+   ],
+   "ginkakuji": [
+    2,
+    2
+   ],
+   "rinsenji": [
+    7,
+    2
+   ],
+   "arioka": [
+    7,
+    1
+   ]
+  },
+  "units": 26,
+  "on_local_majority": 19,
+  "share": 0.731,
+  "null_expected_share": 0.654,
+  "site_p": {
+   "toji": 1.0,
+   "ginkakuji": 1.0,
+   "rinsenji": 0.18,
+   "arioka": 0.07
+  },
+  "fisher_combined_p": 0.364,
+  "exact_p_majority_total": 0.164
+ },
+ "power_if_true_share_is_80_percent": 0.29,
+ "kamigyo_early_modern": {
+  "pit44": [
+   0,
+   4
+  ],
+  "north_deposit": [
+   2,
+   0
+  ],
+  "p_two_deposits_split_perfectly": 0.0667,
+  "note": "two-sided Fisher exact test of direction by deposit; noticed after reading"
+ }
+}

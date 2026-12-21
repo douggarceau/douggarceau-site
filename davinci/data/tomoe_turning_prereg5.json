@@ -1,0 +1,18 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-21T02:20Z (cycle 26), before any web search or source was opened in this session",
+ "question": "Q-051: were whirl tiles at medieval sites (temples, shrines, castles, towns; about 1180-1580) already one-sided within each site, before the castle-building boom of the 1580s?",
+ "disclosure": "The medieval Arioka/Itami record (7 of 8 types one way, read in cycle 24) prompted this question and is excluded from the test. The early Izumo sites (3 and 3, cycle 22) were also read before filing and are excluded. Reported alongside only.",
+ "definitions": {
+  "direction": "Direction-blind: only whether types at one site turn the same way or opposite ways, as written in one report with one vocabulary.",
+  "unit": "One whirl type (design) of round eave tile per site report. Molds reported alongside if given. Eave flat tiles with whirls are not counted.",
+  "eligible": "Medieval sites (about 1180-1580) not read before, with at least 4 round-tile whirl types whose direction is stated type by type in one report. If a report also lists later types, only the types it dates to the medieval period count; if it gives no dates by type, it is not eligible.",
+  "family": "Types sharing the same number of beads in the outer ring and the same direction-blind design description are one family; families with both directions count as one unit for each direction."
+ },
+ "predictions": {
+  "T10": "Over all eligible sites, the observed share of types on their own site's majority side exceeds the exact chance expectation for sites of those sizes, AND the direction-blind binomial tests combined by Fisher's method give p < 0.05. Requires at least 2 sites and 12 types in total; with less, untestable.",
+  "T11": "Descriptive robustness check, no significance claim: the same calculation after merging types into families, wherever bead counts are given."
+ },
+ "rejection": "If T10 has enough data and p >= 0.05, medieval sites are treated as showing no local direction habit, and Arioka as an ordinary chance result.",
+ "multiple_testing": "Only T10 is a significance test this session."
+}
