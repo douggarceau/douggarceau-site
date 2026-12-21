@@ -74,7 +74,8 @@ function place(){
   [0,1].forEach(function(side){var r=el('aside','xp-rail '+(side?'xp-r':'xp-l'));r.setAttribute('aria-label','Other publications');
    r.appendChild(stack(side));if(side)r.appendChild(book());layout.appendChild(r)});return}
  layout.classList.remove('has-xp');
- var lead=document.getElementById('book');if(lead)lead.parentNode.insertBefore(festiveMobile(phone()),lead.nextSibling);
+ var anchor=layout.querySelector('[data-publication-promos]')||document.getElementById('book');
+ if(anchor)anchor.after(festiveMobile(phone()));
 }
 function go(){place();[mq,tablet].forEach(function(query){if(query.addEventListener)query.addEventListener('change',place);else query.addListener(place)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
