@@ -34,4 +34,4 @@ jobs:
           git config user.name "blizzard1978-bot"
           git config user.email "blizzard1978-bot@users.noreply.github.com"
           git add blizzard1978/data blizzard1978/files blizzard1978/img blizzard1978/item blizzard1978/index.html blizzard1978/*/index.html blizzard1978/cities-and-towns
-          git diff --cached --quiet || (git commit -m "Blizzard of 1978: daily harvest and catalog rebuild" && for try in 1 2 3 4 5; do git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; git rebase --abort 2>/dev/null; sleep $((try * 7)); done; exit 1)
+          git diff --cached --quiet || (git commit -m "Blizzard of 1978: daily harvest and catalog rebuild" && bash .github/save-generated-data.sh)
