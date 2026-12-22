@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamestown Town Government, Untangled · Doug Garceau</title>
+<meta name="description" content="Where your Jamestown property tax goes, what stage every town project is at, who to call, and a search of this year’s meeting papers.">
+<link rel="canonical" href="https://douggarceau.com/ri-government/jamestown/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="Jamestown Town Government, Untangled"><meta property="og:description" content="Where your property tax goes, what stage every town project is at, and who to call."><meta property="og:url" content="https://douggarceau.com/ri-government/jamestown/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:wght@400;700&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../gov.css?v=1"></head>
+<body>
+<nav class="top" aria-label="Site"><div class="wrap"><a href="/">douggarceau.com</a><a href="/ri-government/">Rhode Island</a><a href="/ri-government/jamestown/" aria-current="page">Jamestown</a></div></nav>
+<main class="wrap">
+<section class="first"><h1>Jamestown Town Government, Untangled</h1>
+<div class="two"><div><h2>Where your property tax goes</h2><p class="lead">Slide to what the town says your home is worth.</p>
+<div style="margin-top:22px"><label for="val">Assessed value: <span id="valout"></span></label><input type="range" id="val" min="200000" max="5000000" step="25000" value="1000000"></div>
+<p style="margin-top:14px">Your tax for the year is about</p><p class="big" id="bill"></p><p class="fine" id="taxnote"></p></div>
+<ol class="bars" id="split"></ol></div></section>
+<section id="call"><h2>Who to call at Town Hall</h2><div style="max-width:640px;margin-top:18px"><label for="jq">What do you need?</label><input type="search" id="jq" placeholder="mooring, water bill, dog license" autocomplete="off"></div><ul class="ans" id="calls" aria-live="polite"></ul></section>
+<section id="projects"><h2>What the town is working on</h2><p class="lead" id="projlead"></p><div class="chips" id="topics"></div><div class="board" id="board"></div></section>
+<section id="papers"><h2>Find the meeting papers</h2><p class="lead" id="paperlead"></p>
+<div class="two"><div><label for="pq">Search the titles</label><input type="search" id="pq" placeholder="Fort Getty, council minutes" autocomplete="off"></div><div><label for="body">Board</label><select id="body"><option value="">Every board</option></select></div></div>
+<div style="margin-top:24px"><div class="cols" id="months" style="height:110px"></div><div class="colx" id="monx"></div></div><p class="read" id="pcount" aria-live="polite"></p><ul class="docs" id="docs"></ul><p style="margin-top:14px"><button class="btn" id="pmore" type="button">Show more</button></p></section>
+</main>
+<footer><div class="wrap"><p id="src"></p><p style="margin-top:8px">The full town guide is at <a href="https://jamestownislandnews.com/?go=gov">Jamestown Island News</a>. Independent, not a town website. Corrections: <a href="mailto:publisher@islandnewsmedia.com">publisher@islandnewsmedia.com</a></p></div></footer>
+<script src="../common.js?v=1"></script><script src="jamestown.js?v=1"></script></body></html>

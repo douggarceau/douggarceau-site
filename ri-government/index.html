@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhode Island Government, Untangled · Doug Garceau</title>
+<meta name="description" content="Say what you need and get the right phone number. Pick your town, see your legislators, split your state tax into a receipt, and find the empty seats on state boards.">
+<link rel="canonical" href="https://douggarceau.com/ri-government/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="Rhode Island Government, Untangled"><meta property="og:description" content="Say what you need and get the right phone number. Pick your town and see who answers to you."><meta property="og:url" content="https://douggarceau.com/ri-government/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:wght@400;700&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gov.css?v=1"></head>
+<body>
+<nav class="top" aria-label="Site"><div class="wrap"><a href="/">douggarceau.com</a><a href="/ri-government/" aria-current="page">Rhode Island</a><a href="/ri-government/jamestown/">Jamestown</a></div></nav>
+<main class="wrap">
+<section class="first"><h1>Rhode Island Government, Untangled</h1><p class="lead">You shouldn’t need to know which department does what. Say what’s wrong, and this finds who to call.</p>
+<div class="two"><div>
+<label for="q">What do you need?</label><input type="search" id="q" placeholder="pothole, lost my job, dog license" autocomplete="off">
+<div class="chips" id="chips"></div><div id="answers" aria-live="polite"></div>
+</div><div>
+<label for="pick">Where do you live?</label><select id="pick"><option value="">Pick your city or town, or tap the map</option></select>
+<p class="mapname" id="mapname" aria-hidden="true"></p><svg id="map" role="img" aria-label="Map of Rhode Island’s 39 cities and towns. The menu above picks the same towns."></svg>
+</div></div>
+<div class="card" id="town" hidden aria-live="polite"></div>
+</section>
+<section id="receipt"><h2>Your state taxes, as a receipt</h2><p class="lead">Type what you paid Rhode Island this year in income and sales tax. A guess is fine.</p>
+<div class="two"><div><label for="paid">State taxes paid, in dollars</label><input type="text" inputmode="numeric" id="paid" value="3,000">
+<div style="margin-top:34px"><p>Rhode Island has spent about</p><p class="big" id="clock">$0</p><p id="clockline">since midnight.</p></div>
+<p class="fine" id="budgetnote"></p></div><div class="rc" id="rc"></div></div></section>
+<section id="overtime"><h2>What the overtime could hire</h2><p class="lead" id="otlead"></p>
+<div class="two"><ol class="bars" id="otjobs"></ol><div><h3>State overtime each year</h3><p class="read" id="otread" aria-live="polite"></p><div class="cols" id="otyears"></div><div class="colx" id="otx"></div>
+<p class="fine" id="otnote"></p></div></div></section>
+<section id="boards"><h2 id="seathead"></h2><p class="lead">Few people know these boards, but they set electric rates, license nurses and decide what gets built on the coast. Every dot is one seat.</p>
+<div class="key" id="seatkey"></div><canvas id="seats" role="img"></canvas><p class="fine" id="seatnote"></p>
+<h3 style="margin-top:34px">Look up a board</h3><p class="lead" style="margin:4px 0 12px">The 100 with the most power, busiest first.</p><label for="bq" class="fine" style="margin:0 0 6px">Search by name or by what it decides</label><input type="search" id="bq" placeholder="electric, nurses, coast" autocomplete="off"><ul class="list" id="boardlist"></ul><button class="btn" id="more" type="button">Show all 100</button></section>
+<section><h2>Live in Jamestown?</h2><p class="lead">The town has its own page: where your property tax goes, what stage every town project is at, and a search of this year’s meeting papers.</p><p style="margin-top:18px"><a class="tel" href="/ri-government/jamestown/">Open Jamestown</a></p></section>
+</main>
+<footer><div class="wrap"><p id="src"></p><p style="margin-top:8px">The full directory is at <a href="https://rhodeislandhurricane.com/?go=gov">Rhode Island Hurricane</a>. <a href="/case-studies/cases/ri-government-data.html">How it was built</a>. Corrections: <a href="mailto:publisher@islandnewsmedia.com">publisher@islandnewsmedia.com</a></p></div></footer>
+<script src="common.js?v=1"></script><script src="state.js?v=1"></script></body></html>
