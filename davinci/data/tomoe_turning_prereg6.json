@@ -1,0 +1,20 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-22T02:20Z (cycle 27), before any web search or source was opened in this session",
+ "question": "Q-053: do whirl round eave tiles found in the same deposit (pit, well, layer, building phase) turn the same way more often than tiles from different deposits at the same site?",
+ "disclosure": "The Kamigyo report (Kyoto City Archaeological Research Institute 2018-3), which suggested the idea in cycle 26, is excluded. Reports read in earlier cycles are eligible only if their deposit-by-deposit listing was not used before; none was.",
+ "definitions": {
+  "direction": "Direction-blind: each report's own words 'left' or 'right'; only agreement or disagreement inside one report is used.",
+  "unit": "One whirl type or tile of round eave tile with a stated direction and a stated find context, per report. Tiles stated to share a mold within one deposit count once.",
+  "deposit": "The smallest find context the report names (a numbered pit, well, ditch, layer or building phase).",
+  "eligible": "A site report not read before this session (Kamigyo 2018-3 excluded) that names at least 2 deposits holding whirl tiles with stated direction, with at least 3 units in all and at least one deposit holding 2 or more units."
+ },
+ "statistic": "Across all eligible sites, the number of unit pairs in the same deposit that share a direction (S).",
+ "null_model": "Directions shuffled at random among a site's units, keeping each site's counts of left and right and each deposit's size (exact enumeration or 100000 permutations). Shuffling stays inside each site, so local habits cannot create the effect.",
+ "predictions": {
+  "T12": "S exceeds its permutation expectation and the one-sided permutation p < 0.05. Requires at least 3 eligible sites and 12 units in total; with less, untestable.",
+  "T13": "Descriptive only: the share of deposits holding 2 or more units that are all one direction, against the share expected by the same shuffle."
+ },
+ "rejection": "If T12 has enough data and p >= 0.05, the batch idea is treated as unsupported, and the Kamigyo split as a chance result.",
+ "multiple_testing": "Only T12 is a significance test this session."
+}

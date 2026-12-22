@@ -1,0 +1,46 @@
+{
+ "T12": {
+  "eligible_sites": 3,
+  "units": 33,
+  "required": "at least 3 sites and 12 units",
+  "observed_same_pairs": 22,
+  "expected_same_pairs": 22.849,
+  "exact_one_sided_p": 0.6223,
+  "shuffle_check_p": 0.6218,
+  "result": "not supported"
+ },
+ "per_site": {
+  "hachijo_3bo_4_5cho_2009_7": {
+   "units": 14,
+   "left": 4,
+   "right": 10,
+   "deposits": 6,
+   "observed_same_pairs": 13,
+   "expected_same_pairs": 12.89,
+   "one_sided_p": 0.3846
+  },
+  "tokiwa_2010_15": {
+   "units": 8,
+   "left": 1,
+   "right": 7,
+   "deposits": 4,
+   "observed_same_pairs": 6,
+   "expected_same_pairs": 5.25,
+   "one_sided_p": 0.5
+  },
+  "muromachidono_2020_11": {
+   "units": 11,
+   "left": 2,
+   "right": 9,
+   "deposits": 7,
+   "observed_same_pairs": 3,
+   "expected_same_pairs": 4.709,
+   "one_sided_p": 1.0
+  }
+ },
+ "T13": {
+  "deposits_with_2_or_more": 7,
+  "all_one_direction_observed": 4,
+  "all_one_direction_expected": 3.46
+ }
+}
