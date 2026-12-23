@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "hub": "quartzsite",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "matrix_version": "2026-12-16.7",
   "target_individuals": 500,
   "notes": "Initial source records only. Confirm ongoing professional activity and public profiles before counting an individual as actively monitored. A collective counts once separately, not as five people. Candidate records are not verified active subjects.",
   "verified_source_individuals": 75,
-  "verified_source_collectives": 44,
+  "verified_source_collectives": 46,
   "candidates": 3,
   "records": [
     {
@@ -377,8 +377,9 @@
       ],
       "evidence": "Scheduled creator meet-and-greet at the 2027 Quartzsite RV Show.",
       "verified_at": "2026-12-17",
-      "last_checked_at": "2026-12-17",
-      "status": "verified_source"
+      "last_checked_at": "2026-12-23",
+      "status": "verified_source",
+      "last_check_state": "verified_primary_current_event_schedule"
     },
     {
       "canonical_id": "kaila-debuhr",
@@ -393,8 +394,9 @@
       ],
       "evidence": "Scheduled creator meet-and-greet at the 2027 Quartzsite RV Show.",
       "verified_at": "2026-12-17",
-      "last_checked_at": "2026-12-17",
-      "status": "verified_source"
+      "last_checked_at": "2026-12-23",
+      "status": "verified_source",
+      "last_check_state": "verified_primary_current_event_schedule"
     },
     {
       "canonical_id": "rhea-wandering-rocks-family",
@@ -797,7 +799,7 @@
       ],
       "evidence": "Official organizer page identifies Kyle Shore as one of the creators behind The Wandering Shores and documents a scheduled 2027 Quartzsite appearance.",
       "verified_at": "2026-12-20",
-      "last_checked_at": "2026-12-20",
+      "last_checked_at": "2026-12-23",
       "last_check_state": "verified_primary_current_event_schedule",
       "status": "verified_source"
     },
@@ -814,7 +816,7 @@
       ],
       "evidence": "Official organizer page identifies Michelle Shore as one of the creators behind The Wandering Shores and documents a scheduled 2027 Quartzsite appearance.",
       "verified_at": "2026-12-20",
-      "last_checked_at": "2026-12-20",
+      "last_checked_at": "2026-12-23",
       "last_check_state": "verified_primary_current_event_schedule",
       "status": "verified_source"
     },
@@ -2124,6 +2126,40 @@
       "last_checked_at": "2026-12-22",
       "last_check_state": "verified_primary_current_event_schedule",
       "status": "verified_source"
+    },
+    {
+      "canonical_id": "off-grid-dreamers",
+      "public_professional_name": "Off Grid Dreamers",
+      "subject_type": "collective",
+      "categories": [
+        66
+      ],
+      "public_location": "Scheduled public professional appearance at the 2027 Quartzsite Sports, Vacation and RV Show, Quartzsite, AZ",
+      "public_source_urls": [
+        "https://www.quartzsitervshow.com/meet-the-creators"
+      ],
+      "evidence": "Official organizer page identifies Thad and Kaila DeBuhr as the creators behind Off Grid Dreamers and schedules the collective for a Jan. 17, 2027 Quartzsite meet-and-greet.",
+      "verified_at": "2026-12-23",
+      "last_checked_at": "2026-12-23",
+      "status": "verified_source",
+      "last_check_state": "verified_primary_current_event_schedule"
+    },
+    {
+      "canonical_id": "the-wandering-shores",
+      "public_professional_name": "The Wandering Shores",
+      "subject_type": "collective",
+      "categories": [
+        66
+      ],
+      "public_location": "Scheduled public professional appearance at the 2027 Quartzsite Sports, Vacation and RV Show, Quartzsite, AZ",
+      "public_source_urls": [
+        "https://www.quartzsitervshow.com/meet-the-creators"
+      ],
+      "evidence": "Official organizer page identifies Kyle and Michelle Shore as The Wandering Shores and schedules the collective for a Jan. 17, 2027 Quartzsite meet-and-greet.",
+      "verified_at": "2026-12-23",
+      "last_checked_at": "2026-12-23",
+      "status": "verified_source",
+      "last_check_state": "verified_primary_current_event_schedule"
     }
   ]
 }
