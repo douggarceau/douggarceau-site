@@ -1,0 +1,33 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-23T02:22Z (cycle 28), before any web search or source was opened in this session",
+ "question": "Q-054: do Kyoto City Archaeological Research Institute reports call most whirl round eave tiles 'right-wound' (migi-maki), site by site?",
+ "discovery_set": {
+  "note": "Reports read in cycles 26-27 (kyoto-arc.or.jp). They suggested the idea and are excluded from the test.",
+  "sites": {
+   "To-ji 2016-09": "3 right, 2 left (tile 10 left out as early modern)",
+   "Ginkaku-ji 2003-01": "2 right, 2 left (tie)",
+   "Rinsen-ji houkokusyo 4": "2 right, 7 left",
+   "Kamigyo 2018-03": "4 right types, 2 left tiles",
+   "Arashiyama 2012-07": "1 left type (35 tiles, one mold)",
+   "Kameyama-dono kouza 324": "all right, no count",
+   "Hachijo 2009-7": "10 right, 4 left",
+   "Tokiwa 2010-15": "7 right, 1 left",
+   "Muromachi-dono 2020-11": "9 right, 2 left"
+  },
+  "summary": "Of 6 discovery sites with at least 3 units and no tie, 5 are majority 'right' (83%)."
+ },
+ "definitions": {
+  "direction": "The report's own word: migi-maki / migi-mawari / right = R; hidari-maki / hidari-mawari / left = L. Clockwise / counterclockwise words are recorded but not converted unless the report states the rule.",
+  "unit": "One whirl type, or one tile when no types are given, of three-comma (or two-comma) round eave tile with a stated direction. Tiles said to share a mold count once.",
+  "eligible": "A Kyoto City Archaeological Research Institute report (or a report the institute wrote, hosted elsewhere) not in the discovery set, with at least 3 units with stated direction. Early modern and later tiles are kept but flagged.",
+  "site_majority": "R if more R units than L, L if more L, tie otherwise; ties are dropped from the test."
+ },
+ "predictions": {
+  "T14": "More than 70% of eligible non-tied sites are majority R, and a one-sided binomial test against 50% gives p < 0.05. Requires at least 6 eligible non-tied sites; with fewer, untestable.",
+  "T15": "Descriptive only: share of R units at temple-precinct sites against other sites (Fisher exact test reported but not used as a test)."
+ },
+ "rejection": "If T14 has enough data and either the share is 70% or less or p >= 0.05, the idea of one Kyoto City 'right' habit is treated as unsupported.",
+ "caution": "Even if T14 holds, it shows only a habit in the institute's words. Without a stated reading rule it cannot say which physical direction is meant.",
+ "multiple_testing": "Only T14 is a significance test this session."
+}

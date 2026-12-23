@@ -1,0 +1,114 @@
+{
+ "filed": "data/tomoe_turning_prereg7.json",
+ "T14": {
+  "eligible_non_tied_sites": 6,
+  "majority_right": 6,
+  "share": 1.0,
+  "one_sided_binomial_p": 0.0156,
+  "required_sites": 6,
+  "result": "supported"
+ },
+ "T15": {
+  "temple_right": 5,
+  "temple_left": 3,
+  "other_right": 32,
+  "other_left": 3,
+  "fisher_two_sided_p": 0.0673,
+  "note": "descriptive, not a test"
+ },
+ "per_site": {
+  "2019-11": {
+   "site": "Kyoto Shinjo / Kugemachi",
+   "kind": "castle",
+   "right": 4,
+   "left": 0,
+   "majority": "R",
+   "eligible": true
+  },
+  "2006-10": {
+   "site": "Sakyo 4-jo 1-bo 13-cho",
+   "kind": "city",
+   "right": 5,
+   "left": 2,
+   "majority": "R",
+   "eligible": true
+  },
+  "2014-07": {
+   "site": "Rinsen-ji area, Arashiyama",
+   "kind": "temple",
+   "right": 1,
+   "left": 1,
+   "majority": "tie",
+   "eligible": false
+  },
+  "2015-09": {
+   "site": "Rokuon-ji (Kinkaku-ji) garden, 12th dig",
+   "kind": "temple",
+   "right": 4,
+   "left": 1,
+   "majority": "R",
+   "eligible": true
+  },
+  "2019-14": {
+   "site": "Hojuji-dono",
+   "kind": "palace",
+   "right": 1,
+   "left": 0,
+   "majority": "R",
+   "eligible": false
+  },
+  "2012-22": {
+   "site": "Tenryu-ji area, Arashiyama",
+   "kind": "temple",
+   "right": 0,
+   "left": 1,
+   "majority": "L",
+   "eligible": false
+  },
+  "2012-17": {
+   "site": "Fushimi Castle outer works",
+   "kind": "castle",
+   "right": 3,
+   "left": 0,
+   "majority": "R",
+   "eligible": true
+  },
+  "2007-10": {
+   "site": "Fushimi Castle, Satake residence",
+   "kind": "castle",
+   "right": 5,
+   "left": 1,
+   "majority": "R",
+   "eligible": true
+  },
+  "2017-14": {
+   "site": "Yodo Castle second bailey",
+   "kind": "castle",
+   "right": 14,
+   "left": 0,
+   "majority": "R",
+   "eligible": true
+  }
+ },
+ "exploratory_after_test": {
+  "medieval_units_only": {
+   "sites": 2,
+   "majority_right": 2,
+   "p": 0.25
+  },
+  "non_castle_sites_only": {
+   "sites": 2,
+   "majority_right": 2,
+   "p": 0.25
+  },
+  "medieval_unit_totals": {
+   "right": 9,
+   "left": 4
+  },
+  "early_modern_unit_totals": {
+   "right": 28,
+   "left": 2
+  },
+  "medieval_vs_early_modern_fisher_p": 0.0576
+ }
+}
