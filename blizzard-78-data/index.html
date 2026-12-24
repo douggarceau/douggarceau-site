@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blizzard of ’78 Data · Rhode Island, February 1978</title>
+<meta name="description" content="A searchable database of the Blizzard of ’78: photographs, film and television, newspapers, government records, snowfall and wind figures, and an hour-by-hour timeline, each entry linked to its source.">
+<link rel="canonical" href="https://douggarceau.com/blizzard-78-data/">
+<meta property="og:type" content="website"><meta property="og:title" content="Blizzard of ’78 Data"><meta property="og:description" content="Photographs, film, newspapers, records, weather figures and a timeline of the February 1978 storm, each entry linked to its source."><meta property="og:url" content="https://douggarceau.com/blizzard-78-data/"><meta property="og:image" content="https://douggarceau.com/blizzard1978/files/nara-117700241-woonsocket-snow-dump.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Same colors, fonts and masthead as the home page. The lists come from data.json, written by build_page.py in the Blizzard data folder. */
+:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--red:#B5123A;--line:#3b5678;--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1428;color:var(--ink);font:18px/1.5 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px}.skip:focus{top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.box{background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;scroll-margin-top:14px}
+h2{font:700 24px/1.2 var(--hd);color:var(--yel)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0A1428}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font:600 16px/1.3 var(--lb);color:var(--ink);border-radius:8px}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1B3460}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--yel);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details[open]>summary{background:#1B3460;border-radius:8px 8px 0 0}
+.in{padding:4px 16px 14px}
+h4{font:700 18px/1.3 var(--hd);color:var(--ink)}h4 a{text-decoration:none}h4 a:hover{text-decoration:underline}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lk a{font:600 14px/1.2 var(--lb);text-decoration:none;border:1px solid #6688AE;border-radius:6px;padding:9px 13px;color:var(--ink)}.lk a:hover{border-color:var(--yel);background:#1B3460}
+footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:var(--lt);font-size:15px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#portfolio-head>.mast{box-sizing:border-box!important;width:100%!important;max-width:838px!important;min-height:232px!important;margin:16px auto 0!important;padding:20px 12px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important;background:linear-gradient(165deg,#223C65,#172C4A)!important;border:0!important;border-bottom:4px solid #D41C1C!important;border-radius:0!important;box-shadow:0 14px 30px rgba(4,13,32,.35)!important}
+#portfolio-head>.mast::before,#portfolio-head>.mast::after{display:none!important}
+#portfolio-head>.mast .mname{margin:0!important;padding:0!important;font:900 clamp(38px,9.2vw,92px)/1 "Playfair Display",Georgia,serif!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#F3E9D2!important;text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.45)!important;white-space:nowrap!important}
+#portfolio-head>.mast .msub{order:-1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important}
+#portfolio-head>.mast .msub i{display:block!important;flex:0 1 90px!important;min-width:18px;height:2px!important;background:#FFFFFF!important;border:0!important;opacity:1!important}
+#portfolio-head>.mast .msub span{font:700 clamp(9px,1.55vw,15px)/1.2 "Playfair Display",Georgia,serif!important;letter-spacing:.3em!important;text-transform:uppercase!important;color:#FFFFFF!important;padding-left:.3em!important;white-space:nowrap!important}
+#portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
+@media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}}
+#portfolio-head>.mast .mname{font-size:clamp(28px,6.6vw,66px)!important;white-space:normal!important}
+main{padding:20px 0 0}.box{margin-bottom:20px}
+.lead{font-size:17px;line-height:1.45;color:var(--lt);margin-top:6px}
+.find{display:flex;gap:10px;margin-top:14px}.find input{flex:1;min-width:0;min-height:48px;padding:10px 14px;font:500 17px var(--lb);color:var(--ink);background:#0A1428;border:1px solid #6688AE;border-radius:6px}.find input::placeholder{color:#A9B6C6}
+.find button,.more{min-height:48px;padding:10px 20px;font:700 16px var(--lb);background:var(--yel);color:#0A1428;border:0;border-radius:6px;cursor:pointer}.more{margin-top:14px}.find button:hover,.more:hover{background:#fff}
+.has{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:40px}.has li{padding:7px 0;border-bottom:1px solid #24405f;font-size:16px;line-height:1.38;break-inside:avoid}.has a{text-underline-offset:3px;text-decoration-color:#6688AE}.has small{display:block;font:500 14px/1.4 var(--lb);color:var(--lt)}
+.has a:hover,.r a:hover{color:var(--yel)}h3{font:700 19px/1.3 var(--hd);color:var(--ink);margin:18px 0 0}
+.r{list-style:none;margin:0;padding:0}.r li{padding:11px 0;border-bottom:1px solid #24405f;overflow-wrap:anywhere}.r li:last-child{border:0}
+.r .t{font:700 17px/1.35 var(--tx);text-underline-offset:3px;text-decoration-color:#6688AE}.r .m{font:500 14px/1.45 var(--lb);color:var(--lt);margin-top:3px}.r .x{font-size:16px;line-height:1.42;color:var(--lt);margin-top:3px}
+.in details{background:none;border-color:#24405f}.in details>summary{min-height:44px;font-size:15px}
+.fg{width:100%;border-collapse:collapse;font-size:16px}.fg th{font:600 14px var(--lb);color:var(--lt);text-align:left}.fg td,.fg th{padding:8px 10px 8px 0;border-bottom:1px solid #24405f;vertical-align:top}.fg a{text-underline-offset:3px;text-decoration-color:#6688AE}.fg .n{white-space:nowrap;font-weight:700}
+#foundCount{font:600 15px var(--lb);color:var(--lt);margin-top:12px}.upd{font:500 14px var(--lb);color:var(--lt);margin-top:12px}
+@media(max-width:860px){.has{columns:1}}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.box{padding:14px}.in{padding:4px 12px 12px}.fg .q{display:none}}
+</style></head>
+<body><a class="skip" href="#top">Skip to the data</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname">Blizzard of ’78 Data</h1><div class="msub"><i></i><span>RHODE ISLAND, FEBRUARY 1978</span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<section class="box" aria-labelledby="hs"><h2 id="hs">Search Everything</h2>
+<p class="lead">This database lists photographs, film, newspapers, records and weather figures from the storm of February 5 to 8, 1978. Rhode Island comes first, then the rest of the storm area. Every entry names its source and links to it.</p>
+<form class="find" id="f" role="search"><label class="sr" for="q">Search the Blizzard of ’78 data</label><input id="q" name="q" type="search" autocomplete="off" placeholder="Town, street, name, date or source"><button>Search</button></form>
+<p id="foundCount" role="status" aria-live="polite"></p><div id="found"></div>
+<p class="upd" id="upd"></p></section>
+<section class="box" aria-labelledby="hw"><h2 id="hw">What Is Here</h2><ul class="has" id="has"></ul><h3>What Is Missing</h3><ul class="has" id="miss"></ul></section>
+<section class="box" aria-labelledby="hl"><h2 id="hl">All Entries by Category</h2><div id="cats"><p class="lead">Loading the data.</p></div>
+<h3>Download the Data</h3><div class="lk"><a href="records.csv" download>All records</a><a href="timeline.csv" download>Timeline</a><a href="weather-figures.csv" download>Weather figures</a><a href="not-yet-collected.csv" download>Not yet collected</a></div></section>
+</main>
+<footer><div class="wrap"><span>Photographs, film and articles belong to the holders named in each entry.</span><a href="/#next-book">The Blizzard of ’78 on the home page</a></div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},M="January February March April May June July August September October November December".split(" ");
+function h(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function day(d){var m=/^(\d{4})(?:-(\d\d))?(?:-(\d\d))?(?:T(\d\d):(\d\d))?$/.exec(d||"");if(!m)return d||"";var t=m[2]?M[m[2]-1]+(m[3]?" "+(+m[3])+",":"")+" "+m[1]:m[1];if(m[4]){var H=+m[4];t+=", "+(H%12||12)+(m[5]!=="00"?":"+m[5]:"")+(H<12?" AM":" PM")}return t}
+function link(u,t,c){return /^https?:\/\//.test(u)?'<a class="'+(c||"")+'" href="'+h(u)+'" target="_blank" rel="noopener">'+h(t)+'</a>':'<span class="'+(c||"")+'">'+h(t)+'</span>'}
+function rec(x){return'<li>'+link(x.u,x.t,"t")+'<div class="m">'+[day(x.d),x.p,x.s,x.c&&x.c!==x.s?x.c:""].filter(Boolean).map(h).join(" · ")+'</div>'+(x.x?'<div class="x">'+h(x.x)+'</div>':"")+(x.r?'<div class="m">Rights: '+h(x.r)+'</div>':"")+'</li>'}
+function evt(x){return'<li><div class="m">'+(x.a&&x.d.length>10?"About ":"")+h(day(x.d))+(x.p?" · "+h(x.p):"")+'</div><div class="x">'+h(x.t)+'</div><div class="m">Source: '+link(x.u,x.s)+'</div></li>'}
+function lead(x){return'<li>'+link(x.u,x.t,"t")+'<div class="m">Held by '+h(x.s)+'</div></li>'}
+var U={"in":" inches",ft:" feet",mph:" mph",inHg:" inches of mercury"};
+function val(x){return x.v+(U[x.n]||" "+x.n)}
+function fig(L){return'<table class="fg"><thead><tr><th>Place</th><th>Figure</th><th>When</th><th class="q">Source</th></tr></thead><tbody>'+L.map(function(x){return'<tr><td>'+h(x.p)+'</td><td class="n">'+link(x.u,val(x))+'</td><td>'+h(x.d.replace(/\d{4}-\d\d(-\d\d)?/g,day))+'</td><td class="q">'+h(x.s)+'</td></tr>'}).join("")+'</tbody></table>'}
+function figRow(x){return'<li>'+link(x.u,x.p+": "+val(x)+", "+x.m,"t")+'<div class="m">'+h(x.d.replace(/\d{4}-\d\d(-\d\d)?/g,day))+' · '+h(x.s)+'</div></li>'}
+function newest(a,b){return(b.d||"").localeCompare(a.d||"")||a.t.localeCompare(b.t)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+/* A dropdown fills in the first time it is opened, 60 entries at a time. */
+function drop(id,t,fill){var d=document.createElement("details");if(id)d.id=id;d.innerHTML='<summary><span>'+h(t)+'</span></summary><div class="in"></div>';d.addEventListener("toggle",function(){if(d.open&&!d.dataset.f){d.dataset.f=1;fill(d.lastChild)}});return d}
+function list(L,f){return function(el){var ul=document.createElement("ul"),n=0,b=document.createElement("button");ul.className="r";b.className="more";b.type="button";b.textContent="Show more";function add(){ul.insertAdjacentHTML("beforeend",L.slice(n,n+60).map(f).join(""));n+=60;b.hidden=n>=L.length}b.onclick=add;el.appendChild(ul);el.appendChild(b);add()}}
+function groups(L,k,f,order){return function(el){var G={};L.forEach(function(x){(G[k(x)]=G[k(x)]||[]).push(x)});var K=Object.keys(G).sort(order||function(a,b){var r=function(s){return/^Rhode Island/.test(s)?0:1};return r(a)-r(b)||a.localeCompare(b)});if(K.length<2){list(L,f)(el);return}K.forEach(function(g){el.appendChild(drop("",g,list(G[g],f)))})}}
+fetch("data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){
+$("upd").textContent="Updated "+day(D.updated)+". New entries are added every day.";
+D.records.sort(newest);var box=$("cats"),here=[];box.textContent="";
+function put(id,t,note,fill){box.appendChild(drop(id,t,fill));here.push('<li><a href="#'+id+'">'+h(t)+'</a><small>'+h(note)+'</small></li>')}
+var W={r:D.records.filter(function(x){return x.w}),e:D.events.filter(function(x){return x.w}),f:D.figures.filter(function(x){return x.w}),l:D.leads.filter(function(x){return x.w})};
+put("warwick","Warwick, Rhode Island","Everything on the city, from every category",function(el){
+if(W.e.length)el.appendChild(drop("","Timeline",list(W.e,evt)));
+if(W.f.length)el.appendChild(drop("","Snow, wind and pressure at T.F. Green Airport and in the city",function(e){e.innerHTML=fig(W.f)}));
+D.cats.forEach(function(c){var L=W.r.filter(function(x){return x.g===c.id});if(L.length)el.appendChild(drop("",c.t,list(L,rec)))});
+if(W.l.length)el.appendChild(drop("","Known to exist, not yet collected",list(W.l,lead)))});
+put("timeline","Timeline of the Storm","Hour by hour, in time order",groups(D.events,function(x){return x.d.slice(0,10)},evt,function(a,b){return a.localeCompare(b)}));
+put("figures","Snow, Wind, Tide and Pressure Figures","As each source prints them",function(el){var G={};D.figures.forEach(function(x){(G[x.m]=G[x.m]||[]).push(x)});Object.keys(G).sort().forEach(function(g){el.appendChild(drop("",cap(g),function(e){e.innerHTML=fig(G[g].slice().sort(function(a,b){return b.v-a.v}))}))})});
+var N={photos:"By place and collection",film:"Best picture quality first within each area",papers:"By paper",audio:"Interviews and recordings",people:"Oral histories, memories and look-backs",docs:"Weather service, state, federal and town records",books:"With library locations where known"};
+D.cats.forEach(function(c){if(c.id==="warwick")return;var L=D.records.filter(function(x){return x.g===c.id});if(!L.length)return;
+var ord=c.id==="film"?function(a,b){var o=["film and","station and network","station and inst","later"],k=function(s){return(/^Rhode/.test(s)?0:10)+o.findIndex(function(p){return s.split(": ")[1].indexOf(p)===0})};return k(a)-k(b)}:null;
+put(c.id,c.t,N[c.id]||"",groups(L,function(x){return x.b},rec,ord))});
+put("leads","Known to Exist, Not Yet Collected","Material located but not yet in this database",list(D.leads,lead));
+document.querySelectorAll("#timeline").forEach(function(d){d.addEventListener("toggle",function(){d.querySelectorAll(".in>details>summary>span").forEach(function(s){s.textContent=day(s.textContent)||s.textContent})})});
+$("has").innerHTML=here.join("");
+$("miss").innerHTML=D.missing.map(function(x){return'<li>'+h(x.title)+'<small>'+h(x.where)+'</small></li>'}).join("");
+/* Search covers every field of every list. All words must match. */
+function norm(s){return(" "+String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\bt\.\s?f\.?\s?/g,"tf ").replace(/\b(interstate|route|rte\.?|i)[ -]?(\d+)/g,"rt$2 ").replace(/[’‘'`]/g,"").replace(/[^a-z0-9.]+/g," ").replace(/\.(?!\d)/g," ")+" ").replace(/ +/g," ")}
+var A=[];function ix(L,f,c){L.forEach(function(x){A.push({x:x,f:f,c:c||"",d:x.d||"",k:norm([x.t,x.x,x.p,x.s,x.c,x.r,x.d,day(x.d),x.b,x.m,x.o,x.v,c,(D.cats.find(function(q){return q.id===x.g})||{}).t,x.w?"warwick":"",x.u].filter(Boolean).join(" "))})})}
+ix(D.events,evt,"timeline");ix(D.figures,figRow,"weather figures");ix(D.records,rec);ix(D.leads,lead,"not yet collected");
+function run(v){var w=norm(v).trim().split(" ").filter(Boolean).map(function(q){return" "+q}),el=$("found");el.textContent="";if(!w.length){$("foundCount").textContent="";return}
+var R=A.filter(function(a){return w.every(function(q){return a.k.indexOf(q)>=0})});
+var ti=function(a){var t=norm(a.x.t||a.x.p||"");return w.every(function(q){return t.indexOf(q)>=0})?0:1};
+R.sort(function(a,b){return ti(a)-ti(b)||(/^\d/.test(b.d)?b.d:"").localeCompare(/^\d/.test(a.d)?a.d:"")});
+$("foundCount").textContent=R.length?R.length+(R.length===1?" entry matches":" entries match")+" “"+v.trim()+"”.":"No entry matches “"+v.trim()+"”.";
+if(R.length)list(R,function(a){return a.f(a.x)})(el)}
+var q=$("q"),tm;q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){run(q.value)},180)});
+$("f").addEventListener("submit",function(e){e.preventDefault();clearTimeout(tm);run(q.value);history.replaceState(null,"",q.value.trim()?"?q="+encodeURIComponent(q.value.trim()):location.pathname)});
+var s=new URLSearchParams(location.search).get("q");if(s){q.value=s;run(s)}
+function open(){var d=$(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}addEventListener("hashchange",open);open();
+}).catch(function(){$("cats").innerHTML='<p class="lead">The data did not load. Reload the page, or use the downloads below.</p>'});
+})();
+</script><script src="/nav.js" defer></script></body></html>
