@@ -322,7 +322,7 @@
   R.item = async () => {
     const [cat, tl, files] = await Promise.all([get('data/catalog'), get('data/timeline'), get('data/files')]);
     const id = new URLSearchParams(location.search).get('id');
-    const it = cat.items.find(i => i.id === id);
+    const it = cat.items.find(i => i.id === id || (i.alternate_sources || []).some(source => source.id === id));
     if (!it) { view.innerHTML = `<h1>Record not found</h1><p>No archive item has the identifier ${esc(id)}. <a href="${BASE}archive/">Search the archive</a>.</p>`; return; }
     document.title = `${it.title} (${it.id}) · The Blizzard of ’78 in Rhode Island`;
     const th = thumbOf(it);
@@ -344,7 +344,7 @@
         ${evs.length ? `<h3>Timeline events supported by this record</h3>${evs.map(evRow).join('')}` : ''}</div>
       <div><table class="meta">
         ${row('Persistent ID', it.id)}${row('Date created', fmtDate(it.date))}${row('Creator', esc(it.creator))}${row('Holding institution', esc(it.institution))}${row('Collection', esc(it.collection))}${row('Catalog identifier', esc(it.catalog_id))}
-        ${row('Original source', `<a href="${esc(it.url)}" rel="noopener">${esc(it.url)}</a>`)}${row('Media type', esc(MT[it.media_type] || it.media_type))}${row('Duration', esc(it.duration))}
+        ${row('Original source', `<a href="${esc(it.url)}" rel="noopener">${esc(it.url)}</a>`)}${row('Alternate copies', (it.alternate_sources || []).map(source => `<a href="${esc(source.url)}" rel="noopener">${esc(source.title)}</a>`).join('<br>'))}${row('Media type', esc(MT[it.media_type] || it.media_type))}${row('Duration', esc(it.duration))}
         ${row('Places', (it.towns || []).map(t => `<a href="${BASE}cities-and-towns/${townSlug(t)}/">${esc(t)}</a>`).join(', ') || (it.scope === 'ri' ? 'Rhode Island (municipality not stated)' : 'Outside Rhode Island or not stated'))}
         ${row('Scope', it.scope === 'ri' ? 'Documents Rhode Island' : 'Regional context (same storm elsewhere in New England)')}${row('Period', it.contemporary === 'contemporary' ? 'Contemporary (1978)' : 'Retrospective (later account or history)')}
         ${row('Access', esc((ACCESS[it.access] || [it.access])[0]))}${row('Rights', esc(it.rights))}${row('License', it.license_url ? `<a href="${esc(it.license_url)}">${esc(it.license_url)}</a>` : '')}${row('Credit', esc(it.credit))}

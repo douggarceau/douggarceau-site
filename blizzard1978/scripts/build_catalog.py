@@ -167,6 +167,9 @@ def main():
         it.update(m)
         it["id"] = assign(k)
         it["media_type"] = norm_media(it.get("media_type"))
+        for alternate in it.get("alternate_sources", []):
+            dups.append({"key": alternate["key"], "duplicate_of": k,
+                         "title": alternate["title"], "url": alternate["url"]})
         items.append(it)
 
     files = load(DATA / "files.json", {"files": {}})["files"]
