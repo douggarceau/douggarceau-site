@@ -44,29 +44,75 @@ list.addEventListener("click", event => {
   button.textContent = enlarged ? "Make it smaller" : "Make it bigger";
   button.setAttribute("aria-pressed", String(enlarged));
 });
-const item = document.getElementById(location.hash.slice(1));
-const row = item?.querySelector(":scope > details");
-if (rows.includes(row)) openRow(row);
+/* A link inside the page opens whatever it points to, and every dropdown around it. */
+function show(id) {
+  const target = id && document.getElementById(id);
+  if (!target || !list.contains(target)) return false;
+  const row = target.querySelector(":scope > details");
+  if (rows.includes(row)) {
+    if (target.hidden) { box.value = ""; if (warwick && !target.hasAttribute("data-w")) setWarwick(false); search(); }
+    openRow(row);
+    return true;
+  }
+  for (let up = target.parentElement; up && up !== list; up = up.parentElement) if (up.tagName === "DETAILS") up.open = true;
+  if (row) row.open = true;
+  target.scrollIntoView({ block: "start" });
+  return true;
+}
+list.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !show(link.hash.slice(1))) return;
+  event.preventDefault();
+  if (link.hash !== location.hash) history.pushState(null, "", link.hash);
+});
+addEventListener("popstate", () => show(location.hash.slice(1)));
 /* Search and date order. */
 const box = document.getElementById("q"), note = document.getElementById("foundCount");
 const plain = text => text.toLowerCase().replace(/[\u2018\u2019]/g, "'");
 rows.forEach(row => { row.parentNode._text = plain(row.textContent); });
+/* Warwick only: one press hides everything that is not Warwick, in the lists, the map and the day by day. */
+let warwick = false;
+const button = document.getElementById("ww");
+function setWarwick(on) {
+  warwick = on;
+  list.classList.toggle("w-only", on);
+  button.setAttribute("aria-pressed", String(on));
+  button.textContent = on ? "Show everything" : "Warwick only";
+}
+button.addEventListener("click", () => { setWarwick(!warwick); search(); });
+const happened = Array.from(list.querySelectorAll('.days li[id^="EVT-"]'));
+happened.forEach(li => { li._text = plain(li.textContent); });
 function search() {
   const words = plain(box.value).split(/\s+/).filter(Boolean);
-  let found = 0;
+  let found = 0, events = 0;
   rows.forEach(row => {
-    const hit = words.every(word => row.parentNode._text.includes(word));
-    row.parentNode.hidden = !hit;
+    const li = row.parentNode, hit = words.every(word => li._text.includes(word)) && (!warwick || li.hasAttribute("data-w"));
+    li.hidden = !hit;
     if (hit) found++; else row.open = false;
   });
-  list.querySelectorAll(".set").forEach(set => { set.hidden = !set.querySelector(".tb > li:not([hidden])"); });
-  note.hidden = !words.length;
-  note.textContent = !words.length ? "" : found ? found + " found. Clear the search box to see everything again." : "Nothing found. Clear the search box to see everything again.";
+  happened.forEach(li => {
+    li.hidden = !words.every(word => li._text.includes(word));
+    if (!li.hidden && (!warwick || li.hasAttribute("data-w"))) events++;
+  });
+  list.querySelectorAll(".days .hr").forEach(hour => { hour.hidden = words.length > 0 && !hour.querySelector('li[id^="EVT-"]:not([hidden])'); });
+  list.querySelectorAll(".days > li").forEach(day => { day.hidden = words.length > 0 && !day.querySelector(".hr:not([hidden])"); });
+  list.querySelectorAll(".set").forEach(set => {
+    const some = !!set.querySelector(".tb > li:not([hidden])");
+    set.hidden = !some && !(warwick && !words.length);
+    set.querySelector(".nw").hidden = some;
+  });
+  const clear = warwick ? "Press Show everything to see the rest." : "Clear the search box to see everything again.";
+  note.hidden = !words.length && !warwick;
+  const parts = [];
+  if (found) parts.push(found + (words.length ? " found in the lists." : " Warwick " + (found === 1 ? "item" : "items") + " to open below."));
+  if (events) parts.push(events + (words.length ? " more" : "") + " in Day by day.");
+  note.textContent = note.hidden ? "" : (parts.join(" ") || "Nothing found.") + " " + clear;
 }
 let wait;
 box.addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(search, 250); });
 document.getElementById("f").addEventListener("submit", event => { event.preventDefault(); clearTimeout(wait); search(); });
 list.querySelectorAll(".kinds a").forEach(link => link.addEventListener("click", () => { if (box.value) { box.value = ""; search(); } }));
+show(location.hash.slice(1));
 document.getElementById("vo").addEventListener("change", event => {
   const turn = event.target.value === "z" ? -1 : 1;
   list.querySelectorAll(".tb").forEach(ul => {
