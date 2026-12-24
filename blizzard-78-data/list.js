@@ -12,6 +12,11 @@ function step(row, offset) {
 rows.forEach(row => {
   const video = row.querySelector("video");
   const steps = row.querySelector(".ln");
+  const info = steps.querySelector(".info");
+  info.addEventListener("toggle", () => {
+    const box = steps.getBoundingClientRect();
+    if (info.open && (box.top < 0 || box.top > innerHeight * 0.6)) steps.scrollIntoView({ block: "start" });
+  });
   const buttons = [["← Previous", -1], ["Next →", 1]].map(([text, offset]) => {
     const button = document.createElement("button");
     button.type = "button";
