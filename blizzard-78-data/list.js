@@ -40,8 +40,8 @@ function drop(t,L,f,c){var d=document.createElement("details"),n=0;d.innerHTML='
 function notes(){if(!D)return;var el=$("cats"),f=function(L){return words.length?L.filter(function(x){return hit(Object.keys(x).map(function(k){return k==="u"?"":x[k]}).join(" "))}):L},n=0;el.textContent="";
   function put(t,L,g,c){L=f(L);n+=L.length;if(L.length)el.appendChild(drop(t,L,g,c))}
   put("Storm timeline",D.events,evt,"r");put("Snow, wind and tide figures",D.figures,fig,"r");
-  put("Warwick, Rhode Island",D.records.filter(function(x){return x.w}),rec,"tb nt");
-  D.cats.forEach(function(c){if(c.id!=="warwick")put(c.t,D.records.filter(function(x){return x.g===c.id&&!x.w}),rec,"tb nt")});
+  put("Warwick, Rhode Island",D.records.filter(function(x){return x.w&&x.g!=="papers"}),rec,"tb nt");
+  D.cats.forEach(function(c){if(c.id!=="warwick"&&c.id!=="papers")put(c.t,D.records.filter(function(x){return x.g===c.id&&!x.w}),rec,"tb nt")});
   put("Known to exist, not yet collected",D.leads,lead,"r");
   if(!n)el.innerHTML='<p class="lead">Nothing found in the written records.</p>';
   $("notes").querySelector("summary span").textContent=words.length?"Written records that match your search: "+n:"Written records only, with nothing to open yet"}

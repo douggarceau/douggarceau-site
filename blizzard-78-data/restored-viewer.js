@@ -87,13 +87,7 @@
         item.append(transcription);
       }
     }
-    if (current.u) {
-      const source = element("a", "Source record");
-      source.href = current.u;
-      const credit = element("p");
-      credit.append(source);
-      item.append(credit);
-    }
+    if (current.q?.[8]) item.append(element("p", current.q[8]));
   }
   function browse(selection) {
     kind = selection;
