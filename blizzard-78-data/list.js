@@ -23,7 +23,7 @@ var wait;$("q").addEventListener("input",function(){clearTimeout(wait);wait=setT
 $("f").addEventListener("submit",function(e){e.preventDefault();clearTimeout(wait);look()});
 $("vo").addEventListener("change",function(){var z=this.value==="z";sets.forEach(function(s){var ul=s.querySelector("ul");all(":scope>li",ul).sort(function(a,b){var d=a.dataset.d.localeCompare(b.dataset.d);return(z?-d:d)||a.dataset.n-b.dataset.n}).forEach(function(li){ul.appendChild(li)})})});
 document.addEventListener("toggle",function(e){var d=e.target;if(!d.matches||!d.matches(".tb>li>details"))return;var v=d.querySelector("video");
-  if(d.open){all("video").forEach(function(o){if(o!==v)o.pause()});if(v){var p=v.play();if(p)p.catch(function(){})}}else if(v)v.pause()},true);
+  if(d.open){d.parentNode.scrollIntoView({block:"start"});all("video").forEach(function(o){if(o!==v)o.pause()});if(v){var p=v.play();if(p)p.catch(function(){})}}else if(v)v.pause()},true);
 document.addEventListener("click",function(e){var b=e.target.closest(".zoom");if(!b)return;var o=b.closest(".op"),on=o.classList.toggle("big");b.textContent=on?"Make it smaller":"Make it bigger"});
 /* Written records: loaded only when the line is opened or a search is made. No row leaves this page. */
 var D=null,P=null,K=["ID","Title","Date","Creator","Place","Format","Extent","Description","Repository","Rights","Added"];
