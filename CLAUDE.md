@@ -42,6 +42,7 @@ On Quartzsite and Ghost, no page shows how many events there are: no front-page 
   - `fit`, 10: audio, video, music, writing, website and app design work 7 to 10; other work 4 to 6.
 
 ## Home page: AI Career Training (owner, Dec 24, 2026)
+- The Blizzard of ’78 box (`#next-book`) is last on the home page (owner, Dec 24, 2026: "I want put down onto the bottom").
 - The section `#ai-training` is first on the home page, then Companies Hiring for AI Work, then The Names He Carried (owner, Dec 24, 2026: the book "gets bumped down to spot number 2, and this goes up to spot number 1"), then Skills. The section is open to everyone: no sign-up on lessons, tests or apply links until the owner says what to lock. Edit `ai-training/course.json` only, then run `python3 ai-training/build.py`, which rewrites the part of index.html between the `training:start` and `training:end` markers.
 - Format, in the owner's words: "it's not a bunch of talk. It goes right away. Skill one, you must know." Each skill opens with "You must know:", then practice tasks and a test, with every answer in its own dropdown.
 - Every skill has a permanent address, `#training-<id>`: prompting, rubrics, hallucination, rewriting, red-teaming, annotation, context, spreadsheets, apis, model-basics. Job listings link to these, so never rename an id.
