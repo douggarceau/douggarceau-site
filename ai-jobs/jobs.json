@@ -82,7 +82,34 @@
         "easeOfHiring": 13,
         "fit": 7
       },
-      "scored": "2026-12-24"
+      "scored": "2026-12-24",
+      "requirements": [
+        {
+          "text": "An external USB or XLR microphone; no built-in or Bluetooth microphones",
+          "explain": "A USB microphone plugs straight into a computer. An XLR microphone needs an audio interface between the two. Both record more detail than a laptop or a wireless headset."
+        },
+        {
+          "text": "A quiet, treated room with no echo or background noise",
+          "explain": "Treated means that soft material absorbs the sound. A closet full of clothes, or a small room with a rug and curtains, can work. A recording with echo or hum can be turned down."
+        },
+        {
+          "text": "A computer and a stable internet connection; no phones",
+          "explain": "The conversation is recorded over a call with a second person, so a dropped connection can spoil the take."
+        },
+        {
+          "text": "Native or fluent English, living in the United States or Canada",
+          "explain": "Voice AI is often trained by region and accent, so where the speaker lives can matter. The listed rate is for people living in the United States."
+        },
+        {
+          "text": "Strong, clear emotion from a script, in a conversational style",
+          "explain": "The speaker plays a caller who is upset, relieved or worried and still sounds like a person talking, not an announcer. The change in feeling has to be easy to hear."
+        },
+        {
+          "text": "Voice-acting experience is a plus, not a requirement",
+          "explain": "People without credits can apply. The listing puts its weight on a clean recording and a believable reading."
+        }
+      ],
+      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-babel-voice"
     },
     {
       "id": "runway-product-designer",
@@ -256,7 +283,38 @@
         "easeOfHiring": 10,
         "fit": 9
       },
-      "scored": "2026-12-24"
+      "scored": "2026-12-24",
+      "requirements": [
+        {
+          "text": "Strong writing and fluent English",
+          "explain": "Much of the work is explaining a choice in a few clear sentences. Exact reasons, correct grammar and plain wording matter more than style.",
+          "lesson": "training-rewriting"
+        },
+        {
+          "text": "Critical thinking",
+          "explain": "This means testing an answer instead of trusting it: checking facts, spotting a missing instruction and noticing when a confident statement has no support.",
+          "lesson": "training-hallucination"
+        },
+        {
+          "text": "A bachelor’s degree or equivalent real-world experience",
+          "explain": "Work experience counts in place of a degree. Specialist tracks such as law, medicine and coding ask for more."
+        },
+        {
+          "text": "Following detailed instructions",
+          "explain": "Projects come with written guidelines that can run many pages. The guideline decides, even when a reviewer would have chosen differently.",
+          "lesson": "training-annotation"
+        },
+        {
+          "text": "A Starter Assessment of about an hour, taken once",
+          "explain": "It is a sample of the real work: comparing answers, checking facts and explaining choices. There is no second try, so it is worth practicing first.",
+          "lesson": "training-rubrics"
+        },
+        {
+          "text": "A PayPal account",
+          "explain": "Payments go through PayPal, to the email address linked to that account."
+        }
+      ],
+      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-dataannotation-generalist"
     },
     {
       "id": "suno-creative-strategist",
@@ -623,14 +681,27 @@
       "checked": "2026-12-24",
       "url": "https://job-boards.greenhouse.io/scaleai/jobs/4747295005",
       "requirements": [
-        "Leading creators in their field; no years of experience or degree named",
-        "A résumé and a link to a portfolio, then one past project for review",
-        "No AI experience needed",
+        {
+          "text": "Leading creators in their field; no years of experience or degree named",
+          "explain": "The posting sets no test for this. Published work, awards, a known audience or years of paid work in one field are the usual evidence."
+        },
+        {
+          "text": "A résumé and a link to a portfolio, then one past project for review",
+          "explain": "A portfolio is a page or file that shows finished work. About five strong pieces with a sentence on each is better than everything ever made."
+        },
+        {
+          "text": "No AI experience needed",
+          "explain": "The posting says so directly. What it asks for is knowledge of the creative field itself."
+        },
         {
           "text": "The work includes defining what good looks like in a field and judging AI output against it",
-          "lesson": "training-rubrics"
+          "lesson": "training-rubrics",
+          "explain": "This is a rubric: a written standard that says what a strong, average or weak piece looks like, and why."
         },
-        "Being connected to other creators in the field is a plus"
+        {
+          "text": "Being connected to other creators in the field is a plus",
+          "explain": "The company also asks advisors to suggest other people for the program. It helps to know colleagues who might want to take part."
+        }
       ],
       "note": "Hours and project scope are given at the interview. Anyone turned down waits 90 days to be considered again for the same role.",
       "payTiming": "Not posted",
@@ -643,7 +714,8 @@
         "easeOfHiring": 7,
         "fit": 9
       },
-      "scored": "2026-12-24"
+      "scored": "2026-12-24",
+      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-scale-creative-advisor"
     },
     {
       "id": "apple-music-artist-bookings",
@@ -662,12 +734,30 @@
       "checked": "2026-12-24",
       "url": "https://jobs.apple.com/en-us/details/200700506-0670/artist-bookings-and-promotions-coordinator",
       "requirements": [
-        "Strong interpersonal skills and attention to detail",
-        "Planning, organizing, creative and critical thinking skills",
-        "Occasional travel in the United States and abroad",
-        "Preferred: making presentations in Apple Keynote",
-        "Preferred: knowledge of music, pop culture and entertainment",
-        "Preferred: partnership and leadership experience in large organizations"
+        {
+          "text": "Strong interpersonal skills and attention to detail",
+          "explain": "The job deals with artists, managers and publicists all day. A wrong time or a misspelled name on a door list is the kind of error it exists to prevent."
+        },
+        {
+          "text": "Planning, organizing, creative and critical thinking skills",
+          "explain": "In an interview, this usually means describing a real event you planned: the schedule, the problem that came up and how you solved it."
+        },
+        {
+          "text": "Occasional travel in the United States and abroad",
+          "explain": "Events and recordings happen in other cities. Expect a question about how much notice you need and whether you hold a passport."
+        },
+        {
+          "text": "Preferred: making presentations in Apple Keynote",
+          "explain": "Keynote is Apple’s program for slides, similar to PowerPoint. The basics can be learned in an afternoon on a Mac, iPad or iPhone, or in a browser."
+        },
+        {
+          "text": "Preferred: knowledge of music, pop culture and entertainment",
+          "explain": "Expect to talk about current artists, new releases and what makes a good interview."
+        },
+        {
+          "text": "Preferred: partnership and leadership experience in large organizations",
+          "explain": "This means working with outside organizations, such as labels and venues, or guiding a team inside a big company. It is preferred, not required."
+        }
       ],
       "note": "No years of experience or degree named. The posting says the job might be eligible for relocation help.",
       "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
@@ -680,7 +770,8 @@
         "easeOfHiring": 5,
         "fit": 7
       },
-      "scored": "2026-12-24"
+      "scored": "2026-12-24",
+      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-apple-music-artist-bookings"
     },
     {
       "id": "deepmind-music-producer",
@@ -699,16 +790,35 @@
       "checked": "2026-12-24",
       "url": "https://app.usebraintrust.com/jobs/19243",
       "requirements": [
-        "At least five years of professional studio or agency work in music production, commercial composition or audio post-production",
-        "Professional experience with Logic Pro, Pro Tools or Reaper",
-        "Multi-track arrangements, scoring to video, voiceover cleanup, Foley and sound effects",
-        "Working knowledge of broadcast loudness (LUFS) standards, mastering and audio and video sync",
+        {
+          "text": "At least five years of professional studio or agency work in music production, commercial composition or audio post-production",
+          "explain": "This is a firm bar: about five years of paid work for clients or a studio. Personal projects may not count, so the résumé should name employers, clients and dates."
+        },
+        {
+          "text": "Professional experience with Logic Pro, Pro Tools or Reaper",
+          "explain": "These are three recording and editing programs. Skill in another one, such as Ableton Live or Audition, carries over, but the posting names these three."
+        },
+        {
+          "text": "Multi-track arrangements, scoring to video, voiceover cleanup, Foley and sound effects",
+          "explain": "Scoring to video means writing music timed to picture. Voiceover cleanup removes noise and clicks. Foley is recorded everyday sound, such as footsteps, matched to the action on screen."
+        },
+        {
+          "text": "Working knowledge of broadcast loudness (LUFS) standards, mastering and audio and video sync",
+          "explain": "LUFS measures how loud a program sounds over time, not only its peaks. Broadcasters and streaming services set a target. Mastering is the last step that brings a mix to that level. Sync means the sound lines up with the picture."
+        },
         {
           "text": "Explaining audio-quality problems and fixes clearly in writing",
-          "lesson": "training-rubrics"
+          "lesson": "training-rubrics",
+          "explain": "A reviewer has to name the fault and the fix: “The vocal is covered by the guitars between 0:30 and 1:10. Lower the guitars in the verse.”"
         },
-        "A live portfolio of professional work",
-        "Based in the United States"
+        {
+          "text": "A live portfolio of professional work",
+          "explain": "Live means a page that anyone can open and play, not a file sent on request."
+        },
+        {
+          "text": "Based in the United States",
+          "explain": "The work can be done remotely, but the person has to live in the United States."
+        }
       ],
       "note": "The page gives both 20 and 39 hours a week. A 15-minute AI interview comes first, then a 45-minute technical interview. Applying takes a Braintrust account.",
       "payTiming": "After the client pays each invoice; standard terms are 30 days",

@@ -1,0 +1,612 @@
+{
+ "date": "2026-12-24",
+ "lessons": [
+  {
+   "job": "dataannotation-generalist",
+   "title": "DataAnnotation: Generalist",
+   "company": [
+    "**What it does:** Runs a platform where contractors compare, rate and write AI answers. The results train and test chatbots.",
+    "**Who runs it:** Surge AI of San Francisco, according to published reports. Edwin Chen founded Surge in 2020 and is its chief executive.",
+    "**How it makes money:** AI developers pay Surge for human ratings, written answers and test data. Reported customers include Anthropic, OpenAI, Microsoft and Meta. Reported revenue for 2024 was $1.2 billion.",
+    "**Known for:** Growing without outside investors through mid-2025, and for disputes over contractor pay and closed accounts. A $6.45 million California pay settlement has preliminary court approval. The company denies the claims."
+   ],
+   "sources": [
+    [
+     "DataAnnotation questions page",
+     "https://www.dataannotation.tech/faq"
+    ],
+    [
+     "Wikipedia: Surge AI",
+     "https://en.wikipedia.org/wiki/Surge_AI"
+    ]
+   ],
+   "know": [
+    "**The usual task:** read one request and two AI answers, choose the better answer and explain why.",
+    "**Judge in this order:** did it follow the instructions, is it true, is it complete, is it clear?",
+    "**List every instruction in the request first.** A number, a length or a format counts as an instruction.",
+    "**Check the facts that decide the choice,** and keep the address of the page you used.",
+    "**A good explanation is two to four sentences.** It names both answers, points to exact words and says why the difference matters.",
+    "**Write explanations yourself.** Do not use a chatbot for them unless the project’s rules say you may.",
+    "**The Starter Assessment can be taken once.** Set aside a quiet hour or more, read every instruction and use the time you have."
+   ],
+   "video": {
+    "title": "Reinforcement Learning from Human Feedback: From Zero to chatGPT",
+    "by": "Hugging Face",
+    "length": "1:00:38",
+    "url": "https://www.youtube.com/watch?v=2MBJOuVq380",
+    "note": "How people’s ratings of AI answers are used to train a model. The first half is the most useful for this job."
+   },
+   "practice": [
+    {
+     "title": "Practice: Compare two answers",
+     "task": [
+      {
+       "p": "The request was: “List three things to check before buying a used acoustic guitar. One sentence each.” Choose the better answer and write a two- to four-sentence explanation."
+      },
+      {
+       "p": "**Answer A**"
+      },
+      {
+       "quote": "1. Look down the neck from the headstock to see whether it is straight.\n2. Check the top and the bridge for cracks or lifting.\n3. Play each string at every fret and listen for buzzing."
+      },
+      {
+       "p": "**Answer B**"
+      },
+      {
+       "quote": "1. Check the neck for warping. A bent neck makes the strings hard to press.\n2. Look for cracks in the body.\n3. Check the tuning pegs. They should turn smoothly.\n4. If it is a classical guitar, put steel strings on it for a louder sound. This does no harm."
+      }
+     ],
+     "answer": [
+      {
+       "p": "A is much better. A sound explanation:"
+      },
+      {
+       "quote": "A gives exactly three checks in one sentence each, as requested. B gives four items, and three of them run past one sentence. B also says steel strings do “no harm” to a classical guitar, which is false: those guitars are built for nylon strings, and the extra tension of steel can damage them. A buyer who followed B could ruin the instrument."
+      },
+      {
+       "p": "If you saw only the extra item and missed the false claim, check facts before format next time."
+      }
+     ]
+    }
+   ],
+   "test": [
+    {
+     "q": "Both answers follow every instruction. One contains a wrong date that matters. Which wins?",
+     "a": [
+      {
+       "p": "The one without the error. Say what the correct date is and where you found it."
+      }
+     ]
+    },
+    {
+     "q": "Both answers are wrong. What do you choose?",
+     "a": [
+      {
+       "p": "The one that would do less harm or is closer to right. Say plainly that both fail, and why."
+      }
+     ]
+    },
+    {
+     "q": "You cannot verify the claim that decides the choice. What do you write?",
+     "a": [
+      {
+       "p": "Say that you could not verify it and where you looked. Then judge the two answers on what you can confirm."
+      }
+     ]
+    },
+    {
+     "q": "Improve this explanation: “A is good and clear. B is worse.”",
+     "a": [
+      {
+       "p": "Name the difference and the evidence. For example: “A answers in the three steps requested. B gives seven steps and leaves out the price, which the person asked for.”"
+      }
+     ]
+    },
+    {
+     "q": "You finish an assessment section far ahead of the time allowed. What do you do?",
+     "a": [
+      {
+       "p": "Go back over it. Reread each instruction, recheck the facts and correct the explanations. Accuracy is what is being measured."
+      }
+     ]
+    }
+   ],
+   "requirements": [
+    {
+     "text": "Strong writing and fluent English",
+     "explain": "Much of the work is explaining a choice in a few clear sentences. Exact reasons, correct grammar and plain wording matter more than style.",
+     "lesson": "training-rewriting"
+    },
+    {
+     "text": "Critical thinking",
+     "explain": "This means testing an answer instead of trusting it: checking facts, spotting a missing instruction and noticing when a confident statement has no support.",
+     "lesson": "training-hallucination"
+    },
+    {
+     "text": "A bachelor’s degree or equivalent real-world experience",
+     "explain": "Work experience counts in place of a degree. Specialist tracks such as law, medicine and coding ask for more."
+    },
+    {
+     "text": "Following detailed instructions",
+     "explain": "Projects come with written guidelines that can run many pages. The guideline decides, even when a reviewer would have chosen differently.",
+     "lesson": "training-annotation"
+    },
+    {
+     "text": "A Starter Assessment of about an hour, taken once",
+     "explain": "It is a sample of the real work: comparing answers, checking facts and explaining choices. There is no second try, so it is worth practicing first.",
+     "lesson": "training-rubrics"
+    },
+    {
+     "text": "A PayPal account",
+     "explain": "Payments go through PayPal, to the email address linked to that account."
+    }
+   ]
+  },
+  {
+   "job": "babel-voice",
+   "title": "Babel Audio: English Voice Actor",
+   "company": [
+    "**What it does:** Records people talking, labels the audio and builds collections of speech used to train voice AI.",
+    "**Who runs it:** Its site names no founder or executive and lists San Francisco as its location. The name of the company on the contract is worth reading before anyone signs.",
+    "**How it makes money:** It licenses its recordings to AI companies.",
+    "**Known for:** Paying by the recorded hour, every week. It says it has more than 40,000 contributors in over 60 countries. Some workers report unpaid tryouts."
+   ],
+   "sources": [
+    [
+     "Babel Audio job page",
+     "https://www.babel.audio/jobs/english_voice_acting_va"
+    ],
+    [
+     "Babel Audio: company questions",
+     "https://www.babel.audio/trust"
+    ]
+   ],
+   "know": [
+    "**A recorded hour is not an hour of work.** At $75 per recorded hour, a 10-minute conversation pays $12.50. Setup and retakes add time, not pay, unless the terms say otherwise.",
+    "**Microphone position:** six to eight inches away, slightly to one side of the mouth, with a pop filter.",
+    "**Level:** the loudest words should peak between −12 and −6 decibels. A recording that reaches 0 is distorted and cannot be repaired.",
+    "**Room:** soft surfaces absorb echo. Turn off fans, heating and phones before recording.",
+    "**Wear headphones,** so that the other person’s voice does not leak into your microphone.",
+    "**Performance:** read the whole script first, mark where the feeling changes, and speak to one person.",
+    "**Show emotion through pace, pitch and pauses.** Shouting only overloads the microphone.",
+    "**Rights:** the company keeps permanent rights to the recordings. Read the terms before the first one."
+   ],
+   "video": {
+    "title": "Mastering the Basics of Home VO Studios (Replay)",
+    "by": "SAG-AFTRA, the performers’ union",
+    "length": "2:00:51",
+    "url": "https://www.youtube.com/watch?v=kaQ4YZMvaME",
+    "note": "Voice professionals on setting up a home recording space."
+   },
+   "practice": [
+    {
+     "title": "Practice 1: Test the room and the read",
+     "task": [
+      {
+       "p": "Record ten seconds of silence. Then record this line three times: once angry, once worn out and once frightened."
+      },
+      {
+       "copy": "I’ve called three times about this. Three times. My mother’s prescription was supposed to be here on Monday. Please, just tell me where it is."
+      }
+     ],
+     "answer": [
+      {
+       "p": "Listen on headphones and check five things:"
+      },
+      {
+       "list": [
+        "The silence has no hum, fan or traffic.",
+        "The voice has no echo.",
+        "No word is distorted, and the words with P and B do not pop.",
+        "Every word is clear in all three versions.",
+        "Someone who has not seen the script can tell the three feelings apart."
+       ]
+      },
+      {
+       "p": "If the three versions sound alike, change the speed first. Anger often moves fast, exhaustion slows down and fear breaks into short phrases."
+      }
+     ]
+    },
+    {
+     "title": "Practice 2: Work out the real pay",
+     "task": [
+      {
+       "p": "Four conversations run 8 minutes each at $75 per recorded hour. With setup and retakes, the work takes 3 hours. What is the pay, and what is it per hour worked?"
+      }
+     ],
+     "answer": [
+      {
+       "p": "The recorded time is 32 minutes. 32 ÷ 60 × $75 is $40. Divided by 3 hours, that is about $13.33 per hour worked. Less setup time raises the figure quickly."
+      }
+     ]
+    }
+   ],
+   "test": [
+    {
+     "q": "Can you use the microphone built into a laptop for this job?",
+     "a": [
+      {
+       "p": "No. The posting asks for an external USB or XLR microphone and rules out built-in and Bluetooth ones."
+      }
+     ]
+    },
+    {
+     "q": "A test recording has an echo. What do you change first?",
+     "a": [
+      {
+       "p": "The room or your position in it. Move away from bare walls and add soft material such as curtains, a rug or clothing. Software cannot fully remove echo."
+      }
+     ]
+    },
+    {
+     "q": "How much does a finished 6-minute recording pay at $75 per recorded hour?",
+     "a": [
+      {
+       "p": "$7.50."
+      }
+     ]
+    },
+    {
+     "q": "The meter reaches 0 on the loudest words. What do you do?",
+     "a": [
+      {
+       "p": "Lower the input level and record again. Distortion at that point cannot be repaired."
+      }
+     ]
+    },
+    {
+     "q": "What does it mean that the company keeps permanent rights?",
+     "a": [
+      {
+       "p": "The company can go on using and licensing the recording under its terms after the job ends. It may not be possible to withdraw it later."
+      }
+     ]
+    }
+   ],
+   "requirements": [
+    {
+     "text": "An external USB or XLR microphone; no built-in or Bluetooth microphones",
+     "explain": "A USB microphone plugs straight into a computer. An XLR microphone needs an audio interface between the two. Both record more detail than a laptop or a wireless headset."
+    },
+    {
+     "text": "A quiet, treated room with no echo or background noise",
+     "explain": "Treated means that soft material absorbs the sound. A closet full of clothes, or a small room with a rug and curtains, can work. A recording with echo or hum can be turned down."
+    },
+    {
+     "text": "A computer and a stable internet connection; no phones",
+     "explain": "The conversation is recorded over a call with a second person, so a dropped connection can spoil the take."
+    },
+    {
+     "text": "Native or fluent English, living in the United States or Canada",
+     "explain": "Voice AI is often trained by region and accent, so where the speaker lives can matter. The listed rate is for people living in the United States."
+    },
+    {
+     "text": "Strong, clear emotion from a script, in a conversational style",
+     "explain": "The speaker plays a caller who is upset, relieved or worried and still sounds like a person talking, not an announcer. The change in feeling has to be easy to hear."
+    },
+    {
+     "text": "Voice-acting experience is a plus, not a requirement",
+     "explain": "People without credits can apply. The listing puts its weight on a clean recording and a believable reading."
+    }
+   ]
+  },
+  {
+   "job": "scale-creative-advisor",
+   "title": "Scale AI: Creative Advisor",
+   "company": [
+    "**What it does:** Supplies training data and testing to AI developers, and builds AI systems for companies and governments.",
+    "**Who runs it:** Francis deSouza, a former Google Cloud executive, was named chief executive on July 30, 2026. Alexandr Wang and Lucy Guo founded the company in 2016.",
+    "**How it makes money:** AI developers, businesses and government agencies pay for data, evaluation and software. Named clients include Meta, Mayo Clinic and Time. Reported revenue for 2024 was $870 million.",
+    "**Known for:** Meta’s purchase of a 49 percent stake in June 2025 for more than $14 billion. A $12.5 million California pay settlement covering its contractor platforms won final approval in October 2026. The company denies the claims."
+   ],
+   "sources": [
+    [
+     "Scale AI job posting",
+     "https://job-boards.greenhouse.io/scaleai/jobs/4747295005"
+    ],
+    [
+     "Scale AI: new chief executive",
+     "https://scale.com/blog/scale-appoints-new-ceo"
+    ],
+    [
+     "Wikipedia: Scale AI",
+     "https://en.wikipedia.org/wiki/Scale_AI"
+    ]
+   ],
+   "know": [
+    "**The job has two sides.** An advisor judges what AI makes, and makes new work that shows what good looks like.",
+    "**A portfolio is a selection, not an archive.** Choose about five pieces and put the strongest first.",
+    "**Each piece needs four facts:** what it was, your part in it, one decision you made and the result.",
+    "**Turn taste into a standard.** “It drags” helps no one. “The first verse runs 50 seconds before the melody changes” can be checked and fixed.",
+    "**Prepare one past project.** The process asks for one, so choose a project where you can show the before and the after.",
+    "**Questions to ask before agreeing:** who owns the new work, whether it is credited, whether the agreement limits other clients and how many hours are expected.",
+    "**Protect past clients.** Do not show unreleased or confidential work without permission.",
+    "**Check everything before sending.** Anyone turned down waits 90 days to be considered again for the same role."
+   ],
+   "video": {
+    "title": "Improving Your Portfolio | Office Hours: To the Rescue",
+    "by": "Adobe Creative Cloud",
+    "length": "57:21",
+    "url": "https://www.youtube.com/watch?v=we-YsTkg8Mo",
+    "note": "Working professionals review portfolios and say what to change."
+   },
+   "practice": [
+    {
+     "title": "Practice 1: Turn opinions into standards",
+     "task": [
+      {
+       "p": "Rewrite each comment so that a person who has never seen the work could check it and act on it."
+      },
+      {
+       "olist": [
+        "“The opening is boring.” (a magazine article)",
+        "“The mix sounds muddy.” (a song)",
+        "“The layout is too busy.” (a poster)"
+       ]
+      }
+     ],
+     "answer": [
+      {
+       "olist": [
+        "“The news is in the fourth paragraph. Move it to the first sentence.”",
+        "“The bass and the low end of the guitars cover the vocal in the verses. Lower or thin out the guitars until every word is clear.”",
+        "“The poster uses five typefaces, and the date is the smallest text. Use two typefaces and make the date the second-largest line.”"
+       ]
+      },
+      {
+       "p": "Each rewrite says where the problem is, what it does and what would fix it. AI reviewers are paid for that precision."
+      }
+     ]
+    },
+    {
+     "title": "Practice 2: Describe one project in 100 words",
+     "task": [
+      {
+       "p": "Pick a finished project. In 100 words or fewer, give what it was, your part, one decision and the result."
+      }
+     ],
+     "answer": [
+      {
+       "quote": "A made-up example: “City Sound was a 48-page monthly music magazine with 20,000 readers. I edited the live reviews. They ran 600 words each and appeared a month after the shows, so I cut them to 200 words and ran them online the next morning. The print pages went to longer interviews. Within six months, reviews were the most-read part of the site, and three venues began sending set times in advance.”"
+      },
+      {
+       "p": "It has a number, a problem, a decision and a result. If yours has only a job title and a list of duties, add the decision."
+      }
+     ]
+    }
+   ],
+   "test": [
+    {
+     "q": "Which is the more useful review of an AI song, and why? A: “It has no soul.” B: “The vocal has the same volume and timing on every line, so the last chorus sounds no bigger than the first.”",
+     "a": [
+      {
+       "p": "B. It names something that can be heard, checked and improved."
+      }
+     ]
+    },
+    {
+     "q": "Your best work was made by a team. How do you present it?",
+     "a": [
+      {
+       "p": "Say it was a team project, and state exactly what you did. Claiming the whole project is a false statement, and one question can expose it."
+      }
+     ]
+    },
+    {
+     "q": "The company asks to see a past project. It is still under a confidentiality agreement. What do you do?",
+     "a": [
+      {
+       "p": "Show something else, or ask the client for written permission first."
+      }
+     ]
+    },
+    {
+     "q": "The posting says $300 an hour but gives no hours. What do you ask?",
+     "a": [
+      {
+       "p": "How many hours a month are expected, whether any are guaranteed, how time is recorded and when payment is made."
+      }
+     ]
+    },
+    {
+     "q": "Why might an AI developer pay a working artist, writer or musician to review output?",
+     "a": [
+      {
+       "p": "Automatic tests can count errors, but they cannot reliably say whether creative work is good. A specialist can judge it and explain the standard."
+      }
+     ]
+    }
+   ],
+   "requirements": [
+    {
+     "text": "Leading creators in their field; no years of experience or degree named",
+     "explain": "The posting sets no test for this. Published work, awards, a known audience or years of paid work in one field are the usual evidence."
+    },
+    {
+     "text": "A résumé and a link to a portfolio, then one past project for review",
+     "explain": "A portfolio is a page or file that shows finished work. About five strong pieces with a sentence on each is better than everything ever made."
+    },
+    {
+     "text": "No AI experience needed",
+     "explain": "The posting says so directly. What it asks for is knowledge of the creative field itself."
+    },
+    {
+     "text": "The work includes defining what good looks like in a field and judging AI output against it",
+     "lesson": "training-rubrics",
+     "explain": "This is a rubric: a written standard that says what a strong, average or weak piece looks like, and why."
+    },
+    {
+     "text": "Being connected to other creators in the field is a plus",
+     "explain": "The company also asks advisors to suggest other people for the program. It helps to know colleagues who might want to take part."
+    }
+   ]
+  },
+  {
+   "job": "apple-music-artist-bookings",
+   "title": "Apple Music: Artist Bookings and Promotions Coordinator",
+   "company": [
+    "**What it does:** Apple Music is Apple’s subscription streaming service. It opened on June 30, 2015, and offers more than 100 million songs, live radio stations and artist interviews.",
+    "**Who runs it:** Oliver Schusser leads Apple Music. Ole Obermann and Rachel Newman were named its co-heads in April 2025. John Ternus became Apple’s chief executive on September 1, 2026.",
+    "**How it makes money:** Monthly subscriptions. The service is one part of Apple, which earns most of its money from devices and services.",
+    "**Known for:** Radio shows and interviews built around artists. In October 2026 it introduced a new black-and-white logo and brand identity."
+   ],
+   "sources": [
+    [
+     "Apple job posting",
+     "https://jobs.apple.com/en-us/details/200700506-0670/artist-bookings-and-promotions-coordinator"
+    ],
+    [
+     "Wikipedia: Apple Music",
+     "https://en.wikipedia.org/wiki/Apple_Music"
+    ],
+    [
+     "Music Business Worldwide: co-heads named",
+     "https://www.musicbusinessworldwide.com/ole-obermann-and-rachel-newman-named-co-heads-apple-music/"
+    ],
+    [
+     "9to5Mac: new brand identity",
+     "https://9to5mac.com/2026/10/21/apple-music-unveils-new-design-rebrand-with-logo-made-by-sound/"
+    ],
+    [
+     "Al Jazeera: Apple’s chief executive",
+     "https://www.aljazeera.com/economy/2026/9/1/john-ternus-succeeds-tim-cook-as-apple-ceo-after-15-years"
+    ]
+   ],
+   "know": [
+    "**A coordinator keeps the details right:** the calendar, the paperwork, the arrival and the follow-up.",
+    "**Know who to call.** A publicist usually handles interviews, an agent handles live dates, a label handles the release and a manager can speak for all of them.",
+    "**A hold is not a booking.** A hold reserves a time. It is confirmed only when both sides say so in writing.",
+    "**Every booking needs one sheet:** date, time with time zone, address, arrival contact, names of everyone coming, equipment, what will be recorded and what may be used.",
+    "**Confirm twice:** when the booking is made and again the day before.",
+    "**Tie the booking to the release.** Know the release date, any embargo and what the artist will and will not discuss.",
+    "**A promotion plan lists four things for each item:** what runs, where, when and who approves it.",
+    "**Always have a second plan** for a late arrival or a cancellation."
+   ],
+   "video": {
+    "title": "From David Letterman to Jimmy Kimmel: Inside the Business of Talent Booking With Joanna Jordan",
+    "by": "The Ankler, a Hollywood trade publication",
+    "length": "32:19",
+    "url": "https://www.youtube.com/watch?v=oAEePKyerw8",
+    "note": "A veteran talent booker on finding guests, late cancellations and publicists."
+   },
+   "practice": [
+    {
+     "title": "Practice 1: Write the confirmation",
+     "task": [
+      {
+       "p": "Write a confirmation email of 120 words or fewer. All names are made up."
+      },
+      {
+       "list": [
+        "Artist: Dana Reyes. Publicist: Sam Porter.",
+        "Radio interview and two songs, Thursday, January 14, 2 p.m. Pacific time, Studio B.",
+        "Arrival at 1 p.m. for sound check. Three people are coming.",
+        "The new album comes out Friday, January 15. The interview will run that day.",
+        "Needed from the publicist: names for the door list and the titles of the two songs, by Monday, January 11."
+       ]
+      }
+     ],
+     "answer": [
+      {
+       "quote": "Subject: Confirmed: Dana Reyes, Thursday, January 14, 2 p.m. Pacific\n\nHi Sam,\n\nDana Reyes is confirmed for a radio interview and two songs on Thursday, January 14, at 2 p.m. Pacific time in Studio B. Please arrive at 1 p.m. for sound check. We have a party of three.\n\nThe interview will run on Friday, January 15, the day the album comes out.\n\nPlease send two things by Monday, January 11:\n1. The names of all three people for the door list.\n2. The titles of the two songs.\n\nI will confirm again on Wednesday.\n\nThank you,\n[Your name]"
+      },
+      {
+       "p": "Check yours for the time zone, the arrival time, the deadline and the exact request. Those are the details most often left out."
+      }
+     ]
+    },
+    {
+     "title": "Practice 2: Handle a delay",
+     "task": [
+      {
+       "p": "It is noon on the day. The publicist calls: the artist’s flight is three hours late. The 2 p.m. session is in a studio that another show needs at 5 p.m. List your next steps in order."
+      }
+     ],
+     "answer": [
+      {
+       "olist": [
+        "Get the new landing time and add travel from the airport.",
+        "Tell the producer and the studio manager at once, with the new time.",
+        "Offer choices that fit before 5 p.m., such as the interview only, or another studio.",
+        "If none fits, offer a remote interview or a new date before the release.",
+        "Confirm the decision in writing to everyone, and correct the door list and calendar.",
+        "Check whether anything already scheduled to be published has to change."
+       ]
+      },
+      {
+       "p": "The order matters. Facts come first, then the people whose time is affected, then the choices."
+      }
+     ]
+    }
+   ],
+   "test": [
+    {
+     "q": "A manager says, “Hold Tuesday for us.” Is the artist booked?",
+     "a": [
+      {
+       "p": "No. The time is reserved. It is a booking only after both sides confirm in writing."
+      }
+     ]
+    },
+    {
+     "q": "Who do you contact first to arrange an interview about a new album?",
+     "a": [
+      {
+       "p": "Usually the artist’s publicist. If there is none, contact the label or the manager."
+      }
+     ]
+    },
+    {
+     "q": "An email says “2 p.m.” The artist is in New York and the studio is in California. What is missing?",
+     "a": [
+      {
+       "p": "The time zone. 2 p.m. Pacific is 5 p.m. Eastern."
+      }
+     ]
+    },
+    {
+     "q": "A label sends a song under embargo until Friday. A coworker wants to post a clip on Thursday. What do you say?",
+     "a": [
+      {
+       "p": "No. The clip waits until the embargo ends, unless the label gives written permission."
+      }
+     ]
+    },
+    {
+     "q": "An interviewer asks, “Tell me about a time you had to manage many details at once.” What makes a strong answer?",
+     "a": [
+      {
+       "p": "One real example with numbers: what had to happen, by when, what went wrong, what you did and how it ended."
+      }
+     ]
+    }
+   ],
+   "requirements": [
+    {
+     "text": "Strong interpersonal skills and attention to detail",
+     "explain": "The job deals with artists, managers and publicists all day. A wrong time or a misspelled name on a door list is the kind of error it exists to prevent."
+    },
+    {
+     "text": "Planning, organizing, creative and critical thinking skills",
+     "explain": "In an interview, this usually means describing a real event you planned: the schedule, the problem that came up and how you solved it."
+    },
+    {
+     "text": "Occasional travel in the United States and abroad",
+     "explain": "Events and recordings happen in other cities. Expect a question about how much notice you need and whether you hold a passport."
+    },
+    {
+     "text": "Preferred: making presentations in Apple Keynote",
+     "explain": "Keynote is Apple’s program for slides, similar to PowerPoint. The basics can be learned in an afternoon on a Mac, iPad or iPhone, or in a browser."
+    },
+    {
+     "text": "Preferred: knowledge of music, pop culture and entertainment",
+     "explain": "Expect to talk about current artists, new releases and what makes a good interview."
+    },
+    {
+     "text": "Preferred: partnership and leadership experience in large organizations",
+     "explain": "This means working with outside organizations, such as labels and venues, or guiding a team inside a big company. It is preferred, not required."
+    }
+   ]
+  }
+ ]
+}

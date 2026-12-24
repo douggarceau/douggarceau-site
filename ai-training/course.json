@@ -1,8 +1,8 @@
 {
  "title": "AI Career Training",
  "lead": [
-  "Ten skills that AI training and evaluation jobs commonly test. Each has a list of what you must know, two practice tasks and a test. Allow about half an hour for each one.",
-  "Write down your answers before you open the ones here. If you miss two or more questions on a test, go through that skill again."
+  "Ten skills that AI training and evaluation jobs commonly test, and a lesson for each day’s featured jobs. Every lesson has a list of what you must know, a professional video, practice and a test.",
+  "Allow about half an hour for each lesson, not counting the video. Write down your answers before you open the ones here. If you miss two or more questions on a test, go through that lesson again."
  ],
  "lesson": "Lesson 1: Ten Things You Must Know Before You Apply",
  "fine": "This course is independent. No employer endorses it, and finishing it does not guarantee work. Each project’s own rules come before anything here.",
@@ -115,7 +115,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "AI prompt engineering: A deep dive",
+    "by": "Anthropic",
+    "length": "1:16:43",
+    "url": "https://www.youtube.com/watch?v=T9aRN5JkmL8",
+    "note": "Anthropic’s own staff on what makes a prompt work and how they refine one."
+   }
   },
   {
    "id": "rubrics",
@@ -239,7 +246,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "LLM-as-a-Judge: How to Grade AI Agents",
+    "by": "Stanford Online",
+    "length": "1:20:02",
+    "url": "https://www.youtube.com/watch?v=J61-q-mk9y0",
+    "note": "A Stanford lecture. The parts on human graders and on rubrics compared with side-by-side choices apply directly."
+   }
   },
   {
    "id": "hallucination",
@@ -348,7 +362,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "GNI Verification Workshops: Confirm or debunk?",
+    "by": "Google News Initiative",
+    "length": "1:02:40",
+    "url": "https://www.youtube.com/watch?v=eLA75OXwczI",
+    "note": "Google’s verification training for journalists and fact-checkers."
+   }
   },
   {
    "id": "rewriting",
@@ -461,7 +482,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "The Craft of Writing Effectively",
+    "by": "University of Chicago Social Sciences",
+    "length": "1:21:52",
+    "url": "https://www.youtube.com/watch?v=vtIzMaLkCaM",
+    "note": "A university writing class on making text useful to its reader."
+   }
   },
   {
    "id": "red-teaming",
@@ -570,7 +598,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "A Year in Review: Lessons Learnt from Red Teaming Gen AI",
+    "by": "BruCON Security Conference",
+    "length": "55:04",
+    "url": "https://www.youtube.com/watch?v=PjQDxwtWyGo",
+    "note": "Peter Bryan on nearly 100 tests of AI systems by Microsoft’s AI Red Team."
+   }
   },
   {
    "id": "annotation",
@@ -704,7 +739,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "CME295, Autumn 2026, Lecture 7: LLM Evaluation",
+    "by": "Stanford Online",
+    "length": "About 1:45:00",
+    "url": "https://www.youtube.com/watch?v=uoSynlTDyMs",
+    "note": "The opening covers human ratings and Cohen’s kappa. Later parts are more technical."
+   }
   },
   {
    "id": "context",
@@ -816,7 +858,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "How I use LLMs",
+    "by": "Andrej Karpathy, a founding member of OpenAI",
+    "length": "2:11:12",
+    "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+    "note": "The opening shows what happens to tokens and the context window during a chat."
+   }
   },
   {
    "id": "spreadsheets",
@@ -978,7 +1027,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "Learn Google Sheets: Full Course for Beginners",
+    "by": "freeCodeCamp.org",
+    "length": "1:35:15",
+    "url": "https://www.youtube.com/watch?v=cWGQncQxaHI",
+    "note": "Covers formulas, filters, data cleanup and charts."
+   }
   },
   {
    "id": "apis",
@@ -1097,7 +1153,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "APIs for Beginners: How to use an API",
+    "by": "freeCodeCamp.org",
+    "length": "3:07:07",
+    "url": "https://www.youtube.com/watch?v=WXsD0ZgxjRw",
+    "note": "The first half covers how requests work and includes curl. The second half is for programmers."
+   }
   },
   {
    "id": "model-basics",
@@ -1208,7 +1271,14 @@
       }
      ]
     }
-   ]
+   ],
+   "video": {
+    "title": "Intro to Large Language Models",
+    "by": "Andrej Karpathy, a founding member of OpenAI",
+    "length": "59:48",
+    "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+    "note": "A one-hour talk for a general audience on training, fine-tuning and RLHF."
+   }
   }
  ]
 }
