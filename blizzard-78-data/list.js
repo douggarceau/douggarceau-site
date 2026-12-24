@@ -11,17 +11,15 @@ function step(row, offset) {
 }
 rows.forEach(row => {
   const video = row.querySelector("video");
-  const steps = document.createElement("div");
-  steps.className = "item-step";
+  const steps = row.querySelector(".ln");
   const buttons = [["← Previous", -1], ["Next →", 1]].map(([text, offset]) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = text;
     button.addEventListener("click", () => { const target = step(row, offset); if (target) openRow(target); });
-    steps.append(button);
+    steps.insertBefore(button, steps.querySelector(".zoom, .info"));
     return button;
   });
-  row.querySelector(".op").append(steps);
   row.addEventListener("toggle", () => {
     if (row.open) {
       rows.forEach(other => { if (other !== row && other.open) other.open = false; });
