@@ -40,3 +40,11 @@ On Quartzsite and Ghost, no page shows how many events there are: no front-page 
   - `paySpeed`, 20: several times a week 20; weekly 13 to 17; every two weeks 9; monthly 4 to 6; not posted 5. A salaried job with no pay schedule posted is scored as ordinary payroll, 9, and `payTiming` says so.
   - `easeOfHiring`, 15: short or no test, no degree or experience bar, no wait list, open in Rhode Island 12 to 15; a test or some experience asked 8 to 11; degree or several years asked 5 to 7; senior jobs with several interviews, or weeks of screening, 3 to 4.
   - `fit`, 10: audio, video, music, writing, website and app design work 7 to 10; other work 4 to 6.
+
+## Home page: AI Career Training (owner, Dec 24, 2026)
+- The section `#ai-training` sits just above Companies Hiring for AI Work. Edit `ai-training/course.json` only, then run `python3 ai-training/build.py`, which rewrites the part of index.html between the `training:start` and `training:end` markers.
+- Format, in the owner's words: "it's not a bunch of talk. It goes right away. Skill one, you must know." Each skill opens with "You must know:", then practice tasks and a test, with every answer in its own dropdown.
+- Every skill has a permanent address, `#training-<id>`: prompting, rubrics, hallucination, rewriting, red-teaming, annotation, context, spreadsheets, apis, model-basics. Job listings link to these, so never rename an id.
+- A later lesson goes inside the skill it belongs to, in teaching order, in that skill's `"lessons"` list: `{"id", "title", "know": [], "practice": [{"title", "task": [], "answer": []}], "test": [{"q", "a": []}]}`. Hold a lesson that depends on one not yet written. Blocks are `{"p"}`, `{"list"}`, `{"olist"}`, `{"quote"}` or `{"copy"}` (text to paste, with a Copy button).
+- Written for any reader. Nothing about the owner, his skills or a job search, and no claim that an employer endorses it. All text is original. Never use the word "free".
+- Check every test answer before publishing. The spreadsheet answers come from `ai-training/practice-ratings.csv`; if that file changes, recompute them.
