@@ -1,0 +1,140 @@
+{
+ "filed": "data/tomoe_turning_prereg8.json",
+ "T16": {
+  "early_modern_right": 7,
+  "early_modern_left": 1,
+  "medieval_right": 3,
+  "medieval_left": 1,
+  "required_per_era": 8,
+  "result": "untestable",
+  "early_modern_share_right": 0.875,
+  "medieval_share_right": 0.75
+ },
+ "T17": {
+  "castle_right": 2,
+  "castle_left": 0,
+  "other_right": 5,
+  "other_left": 1,
+  "note": "descriptive, not a test"
+ },
+ "units": [
+  [
+   "2015-14",
+   "Hokoji / Rokuhara",
+   "32",
+   "R",
+   "early modern",
+   "tile: Azuchi-Momoyama"
+  ],
+  [
+   "2015-14",
+   "Hokoji / Rokuhara",
+   "33",
+   "R",
+   "early modern",
+   "tile: Azuchi-Momoyama"
+  ],
+  [
+   "2015-14",
+   "Hokoji / Rokuhara",
+   "34",
+   "R",
+   "early modern",
+   "tile: Edo"
+  ],
+  [
+   "2015-14",
+   "Hokoji / Rokuhara",
+   "35",
+   "R",
+   "early modern",
+   "group: Edo to Meiji"
+  ],
+  [
+   "2005-6",
+   "Ukyo 7-jo 2-bo 4-cho (West Market)",
+   "5",
+   "L",
+   "early modern",
+   "feature: mid-late Edo"
+  ],
+  [
+   "2005-6",
+   "Ukyo 7-jo 2-bo 4-cho (West Market)",
+   "6",
+   "R",
+   "early modern",
+   "feature: mid-late Edo"
+  ],
+  [
+   "2021-12",
+   "Nijo Castle",
+   "2",
+   "R",
+   "early modern",
+   "tile: mid Edo or earlier"
+  ],
+  [
+   "2021-12",
+   "Nijo Castle",
+   "3",
+   "R",
+   "early modern",
+   "tile: Edo"
+  ],
+  [
+   "2006-9",
+   "Arashiyama",
+   "30",
+   "L",
+   "medieval",
+   "feature: late Muromachi"
+  ],
+  [
+   "2013-9",
+   "Rokuharamitsu-ji / Rokuhara",
+   "1",
+   "R",
+   "medieval",
+   "tile: Muromachi"
+  ],
+  [
+   "2015-6",
+   "Heian palace / Jurakudai",
+   "32",
+   "R",
+   "medieval",
+   "tile: late Heian"
+  ],
+  [
+   "2016-12",
+   "Shirakawa",
+   "144",
+   "R",
+   "medieval",
+   "feature: 14th-15th c."
+  ]
+ ],
+ "excluded": {
+  "2007-18 Honganji / East Market": "8 whirl tiles called 'clockwise' (tokei-mawari), feature-dated late Momoyama to Edo; clockwise words are not converted without a stated rule",
+  "2009-2 Nanzen-ji": "1 tile whose head 'winds toward the right' (not the filed word), tentatively Kamakura",
+  "Toba palace Kongoshin-in (houkokusyo 20)": "21 whirl types with directions (16 R, 5 L; one is four-comma) but no date given to any tile or feature",
+  "2022-5, 2024-4, 2016-19, 2014-6, 2015-4, 2007-4, 2009-13": "no whirl tile with a stated direction",
+  "2012-25": "not readable (fetch refused)"
+ },
+ "exploratory_pooled_with_cycle28": {
+  "early_modern_right": 35,
+  "early_modern_left": 3,
+  "medieval_right": 12,
+  "medieval_left": 5,
+  "one_sided_fisher_p": 0.0506,
+  "note": "exploratory: cycle 28 counts were the discovery set for T16, so this is not a test"
+ },
+ "exploratory_toba_types": {
+  "right": 16,
+  "left": 5,
+  "three_comma_only_right": 15,
+  "three_comma_only_left": 5,
+  "note": "exploratory; the report dates some pond-14 pottery to the later 12th century, but gives the tiles no date"
+ }
+}

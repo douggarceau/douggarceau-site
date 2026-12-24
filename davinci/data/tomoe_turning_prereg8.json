@@ -1,0 +1,22 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-24T02:20Z (cycle 29), before any web search or source was opened in this session",
+ "question": "Q-055: in Kyoto City Archaeological Research Institute reports, are medieval whirl round eave tiles mixed in direction while early modern ones are nearly all 'right-wound'?",
+ "discovery_set": {
+  "note": "Every Kyoto report read in cycles 26-28 (listed in INV-012 primary_evidence and sessions, including the unread sections of 2007-10 and 2015-9). They suggested the idea and are excluded from the test.",
+  "summary": "Cycle 28 held-out set: early modern units 28 R to 2 L (93%), medieval units 9 R to 4 L (69%); Fisher two-sided p = 0.058."
+ },
+ "definitions": {
+  "direction": "The report's own word: migi-maki / migi-mawari = R; hidari-maki / hidari-mawari = L. Clockwise words recorded but not converted unless the report states a rule.",
+  "unit": "One whirl design (type or mold) when the report gives types, otherwise one tile; tiles said to share a mold or type count once.",
+  "era": "Early modern = dated by the report to Momoyama (about 1573) or later, including Fushimi Castle and Toyotomi-era contexts. Medieval = dated to late Heian, Kamakura or Muromachi (before about 1573). Units the report leaves undated, or dates across the boundary, are left out.",
+  "eligible_report": "A Kyoto City Archaeological Research Institute report (or a report the institute wrote, hosted elsewhere) not in the discovery set, with at least one dated unit with a stated direction."
+ },
+ "predictions": {
+  "T16": "Pooled over eligible reports: early modern units are at least 85% R, medieval units are under 75% R, and a one-sided Fisher exact test (early modern share of R greater than medieval) gives p < 0.05. Requires at least 8 dated units in each era; with fewer, untestable.",
+  "T17": "Descriptive only: within early modern units, share of R at castle sites against non-castle sites."
+ },
+ "rejection": "If T16 has enough data and any of its three conditions fails, the era split is treated as unsupported for Kyoto City reports.",
+ "caution": "Even if T16 holds, it shows only an era difference in one institute's words, not which physical way 'right' means, and castle tiles may come from few molds.",
+ "multiple_testing": "Only T16 is a significance test this session."
+}
