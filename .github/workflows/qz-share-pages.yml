@@ -23,9 +23,10 @@ jobs:
       - name: Commit new share pages
         run: |
           git add quartzsite/s quartzsite/sitemap.xml quartzsite/news-sitemap.xml quartzsite/feed.xml quartzsite/data/story-archive.json
+          git add -u -- 'quartzsite/*.html' 'quartzsite/**/*.html'
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Quartzsite: share pages, sitemaps and feed for new stories"
-          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i*5)); done
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; sleep $((i*5)); done
           exit 1
