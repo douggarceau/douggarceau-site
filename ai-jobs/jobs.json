@@ -1,861 +1,1520 @@
 {
-  "updated": "2026-12-24",
-  "scoreWeights": {
-    "pay": 25,
-    "legitimacy": 25,
-    "paySpeed": 15,
-    "easeOfHiring": 10,
-    "fit": 10,
-    "growth": 15
+ "updated": "2026-12-25",
+ "scoreWeights": {
+  "pay": 25,
+  "legitimacy": 25,
+  "paySpeed": 15,
+  "easeOfHiring": 10,
+  "fit": 10,
+  "growth": 15
+ },
+ "groups": [
+  {
+   "id": "models",
+   "title": "Companies that build AI models"
   },
-  "groups": [
+  {
+   "id": "vendors",
+   "title": "Established companies that supply AI training data"
+  },
+  {
+   "id": "platforms",
+   "title": "Platforms that do not name the client"
+  },
+  {
+   "id": "skills",
+   "title": "Audio, video, website and app design work"
+  }
+ ],
+ "listings": [
+  {
+   "id": "openai-safety-editor",
+   "group": "models",
+   "company": "OpenAI",
+   "role": "Safety Transparency Editor",
+   "field": null,
+   "work": "Write and edit the public documents that explain how OpenAI tests its models for safety, what protections it builds and what remains uncertain. Build AI-assisted editing workflows.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "San Francisco",
+   "pay": "$220,000 to $245,000 a year, plus equity",
+   "paySource": "the job page",
+   "posted": null,
+   "url": "https://openai.com/careers/safety-transparency-editor-safety-systems-san-francisco/",
+   "note": "Asks for exceptional writing and editing, editorial judgment, clear explanation of technical subjects and daily use of AI tools. No degree or years of experience named; relocation support for eligible employees.",
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "The company was criticized in 2023 for low pay at an outside firm that labeled data in Kenya.",
+   "score": {
+    "total": 78,
+    "pay": 25,
+    "legitimacy": 21,
+    "paySpeed": 7,
+    "easeOfHiring": 2,
+    "fit": 8,
+    "growth": 15
+   },
+   "requirements": [
     {
-      "id": "models",
-      "title": "Companies that build AI models"
+     "text": "Exceptional writing and editing on technical subjects",
+     "explain": "The reader may be a journalist or a lawmaker. The text has to be easy to follow and still exactly right.",
+     "lesson": "training-rewriting"
     },
     {
-      "id": "vendors",
-      "title": "Established companies that supply AI training data"
+     "text": "Strong editorial judgment",
+     "explain": "Deciding what matters, what context a reader needs and what can be cut."
     },
     {
-      "id": "platforms",
-      "title": "Platforms that do not name the client"
+     "text": "Explaining uncertainty responsibly",
+     "explain": "Saying plainly what a test did not cover or could not show.",
+     "lesson": "training-hallucination"
     },
     {
-      "id": "skills",
-      "title": "Audio, video, website and app design work"
+     "text": "Owning complex projects from start to finish",
+     "explain": "One editor carries a document through every review to publication."
+    },
+    {
+     "text": "Turning many sources into one finished document",
+     "explain": "Researchers, lawyers and policy staff all supply material, and it rarely agrees at first."
+    },
+    {
+     "text": "Using AI deeply in daily work",
+     "explain": "The posting wants someone who builds repeatable steps for drafting, checking and consistency.",
+     "lesson": "training-prompting"
+    },
+    {
+     "text": "Learning unfamiliar technical subjects quickly",
+     "explain": "The basics of how AI models work and fail are the place to begin.",
+     "lesson": "training-model-basics"
+    },
+    {
+     "text": "Earning the trust of technical experts",
+     "explain": "Accuracy does this: check the wording with the person who did the work."
     }
-  ],
-  "listings": [
+   ],
+   "added": "2026-12-25",
+   "checked": "2026-12-25",
+   "scored": "2026-12-25",
+   "jobLesson": "/ai-training/lessons/2026-12-25/#training-job-openai-safety-editor"
+  },
+  {
+   "id": "runway-product-designer",
+   "group": "models",
+   "company": "Runway",
+   "role": "Senior or Staff Product Designer",
+   "field": "App design",
+   "work": "Designs the video-generation product for a company that builds AI video models.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote",
+   "pay": "$220,000 to $290,000 a year",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.ashbyhq.com/runway-ml/b283e7c0-944a-4d4e-be69-49875008c738",
+   "note": null,
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 76,
+    "pay": 25,
+    "legitimacy": 22,
+    "paySpeed": 7,
+    "easeOfHiring": 2,
+    "fit": 6,
+    "growth": 14
+   },
+   "scored": "2026-12-25",
+   "requirements": [
     {
-      "id": "workada-video",
-      "group": "platforms",
-      "company": "Workada",
-      "role": "Video Specialist",
-      "field": "Video",
-      "work": "Record your screen while doing about an hour of ordinary editing in Premiere Pro, After Effects, Vidyard or Shotcut. The recordings train AI models to use the software.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote in the United States",
-      "pay": "Up to $50 an hour for Premiere Pro and After Effects, up to $25 for Vidyard and Shotcut",
-      "paySource": "the job page",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://workada.com/opportunities/217d6e03-6e51-472f-a4db-2247c6b82ede",
-      "note": "Asks for 2 years of professional editing, a reel and your own copy of the program. An identity check comes after you are accepted.",
-      "payTiming": "Three times a week",
-      "record": "Some workers report being removed without warning.",
-      "score": {
-        "total": 67,
-        "pay": 14,
-        "legitimacy": 17,
-        "paySpeed": 15,
-        "easeOfHiring": 8,
-        "fit": 8,
-        "growth": 5
-      },
-      "scored": "2026-12-24"
+     "text": "Experience designing flows, prototypes and finished interfaces for web products",
+     "explain": "A flow is the path a person takes through a product. A prototype is a working model of it."
     },
     {
-      "id": "babel-voice",
-      "group": "platforms",
-      "company": "Babel Audio",
-      "role": "English Voice Actor, United States and Canada",
-      "field": "Audio",
-      "work": "Record spoken English for speech and voice AI.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote in the United States or Canada",
-      "pay": "$75 per recorded hour",
-      "paySource": "the job page",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://www.babel.audio/jobs/english_voice_acting_va",
-      "note": "The company keeps permanent rights to the recordings.",
-      "payTiming": "Every Tuesday for the week before",
-      "record": "Some workers report unpaid tryouts.",
-      "score": {
-        "total": 66,
-        "pay": 18,
-        "legitimacy": 15,
-        "paySpeed": 12,
-        "easeOfHiring": 9,
-        "fit": 7,
-        "growth": 5
-      },
-      "scored": "2026-12-24",
-      "requirements": [
-        {
-          "text": "An external USB or XLR microphone; no built-in or Bluetooth microphones",
-          "explain": "A USB microphone plugs straight into a computer. An XLR microphone needs an audio interface between the two. Both record more detail than a laptop or a wireless headset."
-        },
-        {
-          "text": "A quiet, treated room with no echo or background noise",
-          "explain": "Treated means that soft material absorbs the sound. A closet full of clothes, or a small room with a rug and curtains, can work. A recording with echo or hum can be turned down."
-        },
-        {
-          "text": "A computer and a stable internet connection; no phones",
-          "explain": "The conversation is recorded over a call with a second person, so a dropped connection can spoil the take."
-        },
-        {
-          "text": "Native or fluent English, living in the United States or Canada",
-          "explain": "Voice AI is often trained by region and accent, so where the speaker lives can matter. The listed rate is for people living in the United States."
-        },
-        {
-          "text": "Strong, clear emotion from a script, in a conversational style",
-          "explain": "The speaker plays a caller who is upset, relieved or worried and still sounds like a person talking, not an announcer. The change in feeling has to be easy to hear."
-        },
-        {
-          "text": "Voice-acting experience is a plus, not a requirement",
-          "explain": "People without credits can apply. The listing puts its weight on a clean recording and a believable reading."
-        }
-      ],
-      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-babel-voice"
+     "text": "Strong visual design skills",
+     "explain": "Judged from a portfolio: type, spacing, color and layout."
     },
     {
-      "id": "runway-product-designer",
-      "group": "models",
-      "company": "Runway",
-      "role": "Senior or Staff Product Designer",
-      "field": "App design",
-      "work": "Designs the video-generation product for a company that builds AI video models.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote",
-      "pay": "$220,000 to $290,000 a year",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.ashbyhq.com/runway-ml/b283e7c0-944a-4d4e-be69-49875008c738",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 76,
-        "pay": 25,
-        "legitimacy": 22,
-        "paySpeed": 7,
-        "easeOfHiring": 2,
-        "fit": 6,
-        "growth": 14
-      },
-      "scored": "2026-12-24"
+     "text": "An understanding of modern web technology and usability standards",
+     "explain": "A designer needs to know what a browser can do and what people find easy to use."
     },
     {
-      "id": "perplexity-motion-designer",
-      "group": "models",
-      "company": "Perplexity",
-      "role": "Motion Designer",
-      "field": "Video",
-      "work": "Makes motion graphics and video for the company's social channels.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote in the United States, New York or San Francisco",
-      "pay": "$180,000 to $210,000 a year",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.ashbyhq.com/perplexity/39d520eb-6b81-4b61-8b23-5efcdac4cad9",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 74,
-        "pay": 24,
-        "legitimacy": 21,
-        "paySpeed": 7,
-        "easeOfHiring": 2,
-        "fit": 7,
-        "growth": 13
-      },
-      "scored": "2026-12-24"
+     "text": "Experience delivering and revising quickly with engineering, product and data teams",
+     "explain": "The work moves in short rounds, with changes after each one."
     },
     {
-      "id": "turquoise-design-engineer",
-      "group": "skills",
-      "company": "Turquoise Health",
-      "role": "Senior Design Engineer",
-      "field": "Websites",
-      "work": "Builds the website interface and design system for health-care pricing software.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote in the United States",
-      "pay": "$172,000 to $220,000 a year",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.ashbyhq.com/turquoise-health/806f5f93-6eb6-4aea-9483-f8f7458e6730",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 68,
-        "pay": 24,
-        "legitimacy": 21,
-        "paySpeed": 7,
-        "easeOfHiring": 2,
-        "fit": 6,
-        "growth": 8
-      },
-      "scored": "2026-12-24"
+     "text": "Knowledge of creative tools",
+     "explain": "Runway makes video software, so knowing how editors and artists work helps."
     },
     {
-      "id": "ethos-ugc-video",
-      "group": "skills",
-      "company": "Ethos",
-      "role": "Associate Creative Director, Video",
-      "field": "Video",
-      "work": "Writes, directs and shapes short video ads for an insurance company.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote in the United States",
-      "pay": "$127,000 to $223,000 a year",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://job-boards.greenhouse.io/ethoslife/jobs/8938109002",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "Mixed employee reviews. No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 66,
-        "pay": 23,
-        "legitimacy": 20,
-        "paySpeed": 7,
-        "easeOfHiring": 2,
-        "fit": 8,
-        "growth": 6
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "zoo-designer",
-      "group": "skills",
-      "company": "Zoo",
-      "role": "Designer",
-      "field": "Websites",
-      "work": "Designs the website, app and marketing for AI-based engineering software.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote in the United States or Los Angeles",
-      "pay": "$125,000 to $165,000 a year",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://zoo.dev/jobs/4762540005",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 67,
-        "pay": 23,
-        "legitimacy": 20,
-        "paySpeed": 7,
-        "easeOfHiring": 3,
-        "fit": 6,
-        "growth": 8
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "dataannotation-generalist",
-      "group": "platforms",
-      "company": "DataAnnotation",
-      "role": "Generalist",
-      "field": null,
-      "work": "Compares, rates and writes AI chatbot answers.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote",
-      "pay": "$25 to $50 an hour",
-      "paySource": "the company's questions page",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://www.dataannotation.tech/",
-      "note": "Run by Surge Labs, the company behind Surge AI. An assessment of about an hour can be taken once, and an identity check follows.",
-      "payTiming": "Weekly",
-      "record": "Some workers report locked accounts and withheld pay. A $6.45 million California pay settlement has preliminary court approval; the company denies the claims.",
-      "score": {
-        "total": 63,
-        "pay": 17,
-        "legitimacy": 9,
-        "paySpeed": 13,
-        "easeOfHiring": 7,
-        "fit": 9,
-        "growth": 8
-      },
-      "scored": "2026-12-24",
-      "requirements": [
-        {
-          "text": "Strong writing and fluent English",
-          "explain": "Much of the work is explaining a choice in a few clear sentences. Exact reasons, correct grammar and plain wording matter more than style.",
-          "lesson": "training-rewriting"
-        },
-        {
-          "text": "Critical thinking",
-          "explain": "This means testing an answer instead of trusting it: checking facts, spotting a missing instruction and noticing when a confident statement has no support.",
-          "lesson": "training-hallucination"
-        },
-        {
-          "text": "A bachelor’s degree or equivalent real-world experience",
-          "explain": "Work experience counts in place of a degree. Specialist tracks such as law, medicine and coding ask for more."
-        },
-        {
-          "text": "Following detailed instructions",
-          "explain": "Projects come with written guidelines that can run many pages. The guideline decides, even when a reviewer would have chosen differently.",
-          "lesson": "training-annotation"
-        },
-        {
-          "text": "A Starter Assessment of about an hour, taken once",
-          "explain": "It is a sample of the real work: comparing answers, checking facts and explaining choices. There is no second try, so it is worth practicing first.",
-          "lesson": "training-rubrics"
-        },
-        {
-          "text": "A PayPal account",
-          "explain": "Payments go through PayPal, to the email address linked to that account."
-        }
-      ],
-      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-dataannotation-generalist"
-    },
-    {
-      "id": "suno-creative-strategist",
-      "group": "models",
-      "company": "Suno",
-      "role": "Paid Social Creative Strategist",
-      "field": "Video",
-      "work": "Plans and directs social video ads for a company that builds AI music models.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Los Angeles or remote",
-      "pay": "$80 to $120 an hour, about 20 to 40 hours a week",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.ashbyhq.com/suno/984a5e2f-9370-4912-95f5-17ea1988171c",
-      "note": "The posting names remote work but also marks the job on-site. Ask before applying.",
-      "payTiming": "Not posted",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 68,
-        "pay": 23,
-        "legitimacy": 19,
-        "paySpeed": 4,
-        "easeOfHiring": 3,
-        "fit": 7,
-        "growth": 12
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "dept-art-direction",
-      "group": "skills",
-      "company": "DEPT",
-      "role": "Associate Director, Art Direction",
-      "field": "Design",
-      "work": "Leads design, video and AI image work for brand campaigns.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote in listed states",
-      "pay": "$120,000 to $180,000 a year",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://job-boards.greenhouse.io/dept/jobs/8500986",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "Mixed employee reviews, including reports of several rounds of layoffs. No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 63,
-        "pay": 23,
-        "legitimacy": 17,
-        "paySpeed": 7,
-        "easeOfHiring": 2,
-        "fit": 6,
-        "growth": 8
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "toptal-web-designer",
-      "group": "skills",
-      "company": "Toptal",
-      "role": "Web Designer, freelance",
-      "field": "Websites",
-      "work": "Takes website design projects from clients the network brings in.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote",
-      "pay": "You set your own rate",
-      "paySource": "the company's application page",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://www.toptal.com/freelance-jobs/designers/web",
-      "note": "Screening takes 2 to 5 weeks.",
-      "payTiming": "Every two weeks, about two weeks after each invoice, according to the payments company Winvesta",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 55,
-        "pay": 13,
-        "legitimacy": 19,
-        "paySpeed": 5,
-        "easeOfHiring": 2,
-        "fit": 8,
-        "growth": 8
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "elevenlabs-audio-engineering",
-      "group": "skills",
-      "company": "ElevenLabs",
-      "role": "Audio Engineer, freelance",
-      "field": "Audio",
-      "work": "Edits, mixes and cleans up voice recordings in a digital audio workstation.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote",
-      "pay": "Not posted",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.ashbyhq.com/elevenlabs/4389da7f-b5c9-4660-aaf2-d097f4caba07",
-      "note": null,
-      "payTiming": "Not posted",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 58,
-        "pay": 5,
-        "legitimacy": 22,
-        "paySpeed": 4,
-        "easeOfHiring": 5,
-        "fit": 10,
-        "growth": 12
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "elevenlabs-transcription",
-      "group": "models",
-      "company": "ElevenLabs",
-      "role": "Transcription and Subtitling Specialist",
-      "field": "Audio",
-      "work": "Transcribes and subtitles audio and video for a company that builds AI voice models.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote, United States included",
-      "pay": "Paid by the task; amount not posted",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.ashbyhq.com/elevenlabs/ef0a1e14-40ee-43d2-aab9-59fc9f6a4b8c",
-      "note": null,
-      "payTiming": "Not posted",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 55,
-        "pay": 5,
-        "legitimacy": 22,
-        "paySpeed": 4,
-        "easeOfHiring": 7,
-        "fit": 7,
-        "growth": 10
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "meridial-audio-editing",
-      "group": "vendors",
-      "company": "Meridial (Invisible Technologies)",
-      "role": "Audio Editing Specialist, AI Trainer",
-      "field": "Audio",
-      "work": "Use audio editing experience to review and correct AI output.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote in North America",
-      "pay": "$8 to $65 an hour, set by experience and location",
-      "paySource": "the job page",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://job-boards.greenhouse.io/agency/jobs/4703526101",
-      "note": null,
-      "payTiming": "Every two weeks",
-      "record": "Low worker ratings on Trustpilot, with some reports of withheld pay.",
-      "score": {
-        "total": 49,
-        "pay": 12,
-        "legitimacy": 6,
-        "paySpeed": 7,
-        "easeOfHiring": 6,
-        "fit": 10,
-        "growth": 8
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "pika-product-designer",
-      "group": "models",
-      "company": "Pika",
-      "role": "Product Designer",
-      "field": "App design",
-      "work": "Designs the web app for a company that builds AI video and image tools.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote in the United States, Pacific or Eastern time",
-      "pay": "Not posted",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.ashbyhq.com/pika/cc4dffe4-2cad-4287-a28b-b875ee35b541",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 54,
-        "pay": 7,
-        "legitimacy": 20,
-        "paySpeed": 7,
-        "easeOfHiring": 3,
-        "fit": 6,
-        "growth": 11
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "taskade-product-designer",
-      "group": "skills",
-      "company": "Taskade",
-      "role": "Product Designer",
-      "field": "App design",
-      "work": "Designs an AI app builder for web, desktop and phones.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "Remote, San Francisco or Singapore",
-      "pay": "Not posted",
-      "paySource": "the company's posting",
-      "posted": "2026-03-09",
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://www.taskade.com/jobs/product-designer",
-      "note": null,
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "No reports of unpaid work found on December 24, 2026.",
-      "score": {
-        "total": 50,
-        "pay": 7,
-        "legitimacy": 18,
-        "paySpeed": 7,
-        "easeOfHiring": 3,
-        "fit": 6,
-        "growth": 9
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "turing-music-audio",
-      "group": "vendors",
-      "company": "Turing",
-      "role": "Music and Audio Expert",
-      "field": "Audio",
-      "work": "Listens to short clips and labels the instruments heard, to train AI audio models.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote",
-      "pay": "Up to about $150 to $160 for a two-day project",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://work.turing.com/r/kSotiQjcfk",
-      "note": "Asks for a music degree, 3 years of experience and a 15-minute test.",
-      "payTiming": "Monthly, by the 5th business day of the next month",
-      "record": "Mixed worker ratings: 3.3 of 5 on Trustpilot. Few reports of late pay.",
-      "score": {
-        "total": 50,
-        "pay": 8,
-        "legitimacy": 15,
-        "paySpeed": 5,
-        "easeOfHiring": 4,
-        "fit": 9,
-        "growth": 9
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "superside-motion",
-      "group": "skills",
-      "company": "Superside",
-      "role": "Creative, Motion Design",
-      "field": "Video",
-      "work": "Makes motion graphics and animated ads for company clients, with AI tools in daily use.",
-      "schedule": "Full time",
-      "status": null,
-      "location": "Remote; eligible countries not listed",
-      "pay": "Not posted",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://careers.superside.com/jobs/creative-motion-design",
-      "note": null,
-      "payTiming": "Not posted",
-      "record": "Mixed employee reviews. A layoff tracker lists 60 jobs cut in March 2026.",
-      "score": {
-        "total": 48,
-        "pay": 7,
-        "legitimacy": 17,
-        "paySpeed": 4,
-        "easeOfHiring": 3,
-        "fit": 8,
-        "growth": 9
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "telus-content-reviewer",
-      "group": "vendors",
-      "company": "TELUS Digital",
-      "role": "Content Reviewer, United States",
-      "field": null,
-      "work": "Rates search results and AI answers for accuracy and usefulness.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote in the United States",
-      "pay": "About $14 an hour, paid by the task",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.telusdigital.com/jobs/18017466-content-reviewer-united-states",
-      "note": "A qualifying test and an identity check come before paid work.",
-      "payTiming": "Monthly, up to 30 business days after the month ends",
-      "record": "Part of a large public company. Trustpilot rating is 1.2 of 5 across all its divisions, and some reviewers report unpaid work.",
-      "score": {
-        "total": 37,
-        "pay": 7,
-        "legitimacy": 10,
-        "paySpeed": 3,
-        "easeOfHiring": 7,
-        "fit": 5,
-        "growth": 5
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "surge-creative-director",
-      "group": "vendors",
-      "company": "Surge AI",
-      "role": "Creative Director",
-      "field": null,
-      "work": "Leads brand and creative work for a company that supplies training data to AI labs.",
-      "schedule": null,
-      "status": null,
-      "location": "Remote",
-      "pay": "Not posted",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://surgehq.ai/careers/creative-director",
-      "note": null,
-      "payTiming": "Not posted",
-      "record": "The same company runs DataAnnotation. A $6.45 million California pay settlement has preliminary court approval; the company denies the claims.",
-      "score": {
-        "total": 39,
-        "pay": 7,
-        "legitimacy": 9,
-        "paySpeed": 4,
-        "easeOfHiring": 3,
-        "fit": 6,
-        "growth": 10
-      },
-      "scored": "2026-12-24"
-    },
-    {
-      "id": "scale-creative-advisor",
-      "group": "vendors",
-      "company": "Scale AI",
-      "role": "Creative Advisor, Human Frontier Collective",
-      "field": null,
-      "work": "Shows Scale's research teams how creative work gets made, reviews what AI models produce and makes new work on paid briefs.",
-      "schedule": "Side work",
-      "status": null,
-      "location": "United States",
-      "pay": "$300 an hour",
-      "paySource": "the company's posting",
-      "posted": null,
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4747295005",
-      "requirements": [
-        {
-          "text": "Leading creators in their field; no years of experience or degree named",
-          "explain": "The posting sets no test for this. Published work, awards, a known audience or years of paid work in one field are the usual evidence."
-        },
-        {
-          "text": "A résumé and a link to a portfolio, then one past project for review",
-          "explain": "A portfolio is a page or file that shows finished work. About five strong pieces with a sentence on each is better than everything ever made."
-        },
-        {
-          "text": "No AI experience needed",
-          "explain": "The posting says so directly. What it asks for is knowledge of the creative field itself."
-        },
-        {
-          "text": "The work includes defining what good looks like in a field and judging AI output against it",
-          "lesson": "training-rubrics",
-          "explain": "This is a rubric: a written standard that says what a strong, average or weak piece looks like, and why."
-        },
-        {
-          "text": "Being connected to other creators in the field is a plus",
-          "explain": "The company also asks advisors to suggest other people for the program. It helps to know colleagues who might want to take part."
-        }
-      ],
-      "note": "Hours and project scope are given at the interview. Anyone turned down waits 90 days to be considered again for the same role.",
-      "payTiming": "Not posted",
-      "record": "A $12.5 million California pay settlement covering contractors on its Outlier and Remotasks platforms won final court approval on October 30, 2026; the company denies the claims.",
-      "score": {
-        "total": 65,
-        "pay": 25,
-        "legitimacy": 9,
-        "paySpeed": 4,
-        "easeOfHiring": 5,
-        "fit": 9,
-        "growth": 13
-      },
-      "scored": "2026-12-24",
-      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-scale-creative-advisor"
-    },
-    {
-      "id": "apple-music-artist-bookings",
-      "group": "models",
-      "company": "Apple",
-      "role": "Artist Bookings and Promotions Coordinator, Apple Music",
-      "field": null,
-      "work": "Books artists for Apple Music radio shows, video and studio performances, greets them on site and plans how the content is promoted.",
-      "schedule": "Full time",
-      "status": "Employee",
-      "location": "On site in Culver City, California",
-      "pay": "$93,800 to $141,300 a year",
-      "paySource": "the company's posting",
-      "posted": "2026-12-21",
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://jobs.apple.com/en-us/details/200700506-0670/artist-bookings-and-promotions-coordinator",
-      "requirements": [
-        {
-          "text": "Strong interpersonal skills and attention to detail",
-          "explain": "The job deals with artists, managers and publicists all day. A wrong time or a misspelled name on a door list is the kind of error it exists to prevent."
-        },
-        {
-          "text": "Planning, organizing, creative and critical thinking skills",
-          "explain": "In an interview, this usually means describing a real event you planned: the schedule, the problem that came up and how you solved it."
-        },
-        {
-          "text": "Occasional travel in the United States and abroad",
-          "explain": "Events and recordings happen in other cities. Expect a question about how much notice you need and whether you hold a passport."
-        },
-        {
-          "text": "Preferred: making presentations in Apple Keynote",
-          "explain": "Keynote is Apple’s program for slides, similar to PowerPoint. The basics can be learned in an afternoon on a Mac, iPad or iPhone, or in a browser."
-        },
-        {
-          "text": "Preferred: knowledge of music, pop culture and entertainment",
-          "explain": "Expect to talk about current artists, new releases and what makes a good interview."
-        },
-        {
-          "text": "Preferred: partnership and leadership experience in large organizations",
-          "explain": "This means working with outside organizations, such as labels and venues, or guiding a team inside a big company. It is preferred, not required."
-        }
-      ],
-      "note": "No years of experience or degree named. The posting says the job might be eligible for relocation help.",
-      "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
-      "record": "A $30.5 million California settlement over unpaid bag-check time for store workers won court approval in August 2022. Later lawsuits over overtime and equal pay have been reported.",
-      "score": {
-        "total": 65,
-        "pay": 22,
-        "legitimacy": 15,
-        "paySpeed": 7,
-        "easeOfHiring": 3,
-        "fit": 7,
-        "growth": 11
-      },
-      "scored": "2026-12-24",
-      "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-apple-music-artist-bookings"
-    },
-    {
-      "id": "deepmind-music-producer",
-      "group": "models",
-      "company": "Google DeepMind, through Braintrust",
-      "role": "Music Producer and Audio Post Specialist, AI Training",
-      "field": "Audio",
-      "work": "Makes multi-track music and voice, effects and music mixes for video ads, and checks loudness and sync, to train and test AI audio models.",
-      "schedule": "Side work",
-      "status": "Contractor",
-      "location": "Remote in the United States",
-      "pay": "$55 to $80 an hour",
-      "paySource": "the job page",
-      "posted": "2026-12-02",
-      "added": "2026-12-24",
-      "checked": "2026-12-24",
-      "url": "https://app.usebraintrust.com/jobs/19243",
-      "requirements": [
-        {
-          "text": "At least five years of professional studio or agency work in music production, commercial composition or audio post-production",
-          "explain": "This is a firm bar: about five years of paid work for clients or a studio. Personal projects may not count, so the résumé should name employers, clients and dates."
-        },
-        {
-          "text": "Professional experience with Logic Pro, Pro Tools or Reaper",
-          "explain": "These are three recording and editing programs. Skill in another one, such as Ableton Live or Audition, carries over, but the posting names these three."
-        },
-        {
-          "text": "Multi-track arrangements, scoring to video, voiceover cleanup, Foley and sound effects",
-          "explain": "Scoring to video means writing music timed to picture. Voiceover cleanup removes noise and clicks. Foley is recorded everyday sound, such as footsteps, matched to the action on screen."
-        },
-        {
-          "text": "Working knowledge of broadcast loudness (LUFS) standards, mastering and audio and video sync",
-          "explain": "LUFS measures how loud a program sounds over time, not only its peaks. Broadcasters and streaming services set a target. Mastering is the last step that brings a mix to that level. Sync means the sound lines up with the picture."
-        },
-        {
-          "text": "Explaining audio-quality problems and fixes clearly in writing",
-          "lesson": "training-rubrics",
-          "explain": "A reviewer has to name the fault and the fix: “The vocal is covered by the guitars between 0:30 and 1:10. Lower the guitars in the verse.”"
-        },
-        {
-          "text": "A live portfolio of professional work",
-          "explain": "Live means a page that anyone can open and play, not a file sent on request."
-        },
-        {
-          "text": "Based in the United States",
-          "explain": "The work can be done remotely, but the person has to live in the United States."
-        }
-      ],
-      "note": "The page gives both 20 and 39 hours a week. A 15-minute AI interview comes first, then a 45-minute technical interview. Applying takes a Braintrust account.",
-      "payTiming": "After the client pays each invoice; standard terms are 30 days",
-      "record": "A reviewer quoted by SideHusl said payment is not guaranteed after being chosen for a project.",
-      "score": {
-        "total": 71,
-        "pay": 21,
-        "legitimacy": 18,
-        "paySpeed": 4,
-        "easeOfHiring": 4,
-        "fit": 10,
-        "growth": 14
-      },
-      "scored": "2026-12-24"
+     "text": "A plus: working prototypes made with AI tools such as Claude Code or Cursor",
+     "explain": "These tools write the code for a working model from a description.",
+     "lesson": "training-prompting"
     }
-  ]
+   ]
+  },
+  {
+   "id": "perplexity-motion-designer",
+   "group": "models",
+   "company": "Perplexity",
+   "role": "Motion Designer",
+   "field": "Video",
+   "work": "Makes motion graphics and video for the company's social channels.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote in the United States, New York or San Francisco",
+   "pay": "$180,000 to $210,000 a year",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.ashbyhq.com/perplexity/39d520eb-6b81-4b61-8b23-5efcdac4cad9",
+   "note": "The posting lists remote work in the United States but also marks the job hybrid.",
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 74,
+    "pay": 24,
+    "legitimacy": 21,
+    "paySpeed": 7,
+    "easeOfHiring": 2,
+    "fit": 7,
+    "growth": 13
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "Senior-level experience in motion graphics, animation and video production",
+     "explain": "No number of years is given. The posting expects someone who can lead the work alone."
+    },
+    {
+     "text": "A strong portfolio of social, campaign and launch work",
+     "explain": "Finished pieces made for real releases carry the most weight."
+    },
+    {
+     "text": "Command of timing, spacing, composition and rhythm",
+     "explain": "These are the basics of animation: how fast things move and where the eye goes."
+    },
+    {
+     "text": "Expert After Effects and Adobe Creative Suite, and ease with Figma",
+     "explain": "After Effects is Adobe’s animation program. Figma is a shared design tool that runs in a browser."
+    },
+    {
+     "text": "Handling several projects at once",
+     "explain": "Launch dates overlap, so planning matters as much as craft."
+    }
+   ]
+  },
+  {
+   "id": "deepmind-music-producer",
+   "group": "models",
+   "company": "Google DeepMind, through Braintrust",
+   "role": "Music Producer and Audio Post Specialist, AI Training",
+   "field": "Audio",
+   "work": "Makes multi-track music and voice, effects and music mixes for video ads, and checks loudness and sync, to train and test AI audio models.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote in the United States",
+   "pay": "$55 to $80 an hour",
+   "paySource": "the job page",
+   "posted": "2026-12-02",
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://app.usebraintrust.com/jobs/19243",
+   "requirements": [
+    {
+     "text": "At least five years of professional studio or agency work in music production, commercial composition or audio post-production",
+     "explain": "This is a firm bar: about five years of paid work for clients or a studio. Personal projects may not count, so the résumé should name employers, clients and dates."
+    },
+    {
+     "text": "Professional experience with Logic Pro, Pro Tools or Reaper",
+     "explain": "These are three recording and editing programs. Skill in another one, such as Ableton Live or Audition, carries over, but the posting names these three."
+    },
+    {
+     "text": "Multi-track arrangements, scoring to video, voiceover cleanup, Foley and sound effects",
+     "explain": "Scoring to video means writing music timed to picture. Voiceover cleanup removes noise and clicks. Foley is recorded everyday sound, such as footsteps, matched to the action on screen."
+    },
+    {
+     "text": "Working knowledge of broadcast loudness (LUFS) standards, mastering and audio and video sync",
+     "explain": "LUFS measures how loud a program sounds over time, not only its peaks. Broadcasters and streaming services set a target. Mastering is the last step that brings a mix to that level. Sync means the sound lines up with the picture."
+    },
+    {
+     "text": "Explaining audio-quality problems and fixes clearly in writing",
+     "lesson": "training-rubrics",
+     "explain": "A reviewer has to name the fault and the fix: “The vocal is covered by the guitars between 0:30 and 1:10. Lower the guitars in the verse.”"
+    },
+    {
+     "text": "A live portfolio of professional work",
+     "explain": "Live means a page that anyone can open and play, not a file sent on request."
+    },
+    {
+     "text": "Based in the United States",
+     "explain": "The work can be done remotely, but the person has to live in the United States."
+    }
+   ],
+   "note": "The page gives both 20 and 39 hours a week. A 15-minute AI interview comes first, then a 45-minute technical interview. Applying takes a Braintrust account.",
+   "payTiming": "After the client pays each invoice; standard terms are 30 days",
+   "record": "A reviewer quoted by SideHusl said payment is not guaranteed after being chosen for a project.",
+   "score": {
+    "total": 71,
+    "pay": 21,
+    "legitimacy": 18,
+    "paySpeed": 4,
+    "easeOfHiring": 4,
+    "fit": 10,
+    "growth": 14
+   },
+   "scored": "2026-12-25"
+  },
+  {
+   "id": "turquoise-design-engineer",
+   "group": "skills",
+   "company": "Turquoise Health",
+   "role": "Senior Design Engineer",
+   "field": "Websites",
+   "work": "Builds the website interface and design system for health-care pricing software.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote in the United States",
+   "pay": "$172,000 to $220,000 a year",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.ashbyhq.com/turquoise-health/806f5f93-6eb6-4aea-9483-f8f7458e6730",
+   "note": "Two levels are open: $172,000 to $195,000 and $192,000 to $220,000. No visa sponsorship.",
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 68,
+    "pay": 24,
+    "legitimacy": 21,
+    "paySpeed": 7,
+    "easeOfHiring": 2,
+    "fit": 6,
+    "growth": 8
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "5 or more years building production web interfaces with HTML, CSS and JavaScript or TypeScript",
+     "explain": "Production means live sites that people use. This is an engineering requirement."
+    },
+    {
+     "text": "1 or more years building or maintaining a design system",
+     "explain": "A design system is a shared set of buttons, forms and rules that keeps a product consistent."
+    },
+    {
+     "text": "Production-level Vue, or React, Svelte or Angular",
+     "explain": "These are frameworks, or ready-made structures, for building web apps."
+    },
+    {
+     "text": "Experience with WCAG accessibility standards",
+     "explain": "WCAG is the published standard for making websites work for people with disabilities."
+    },
+    {
+     "text": "A portfolio showing work before and after",
+     "explain": "The company wants to see what changed and why."
+    },
+    {
+     "text": "Current authorization to work in the United States",
+     "explain": "The company does not sponsor visas for this job."
+    }
+   ]
+  },
+  {
+   "id": "suno-creative-strategist",
+   "group": "models",
+   "company": "Suno",
+   "role": "Paid Social Creative Strategist",
+   "field": "Video",
+   "work": "Plans and directs social video ads for a company that builds AI music models.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Los Angeles or remote",
+   "pay": "$80 to $120 an hour, about 20 to 40 hours a week",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.ashbyhq.com/suno/984a5e2f-9370-4912-95f5-17ea1988171c",
+   "note": "The posting names remote work but also marks the job on-site. Ask before applying.",
+   "payTiming": "Not posted",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 68,
+    "pay": 23,
+    "legitimacy": 19,
+    "paySpeed": 4,
+    "easeOfHiring": 3,
+    "fit": 7,
+    "growth": 12
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "Proven work as a creative strategist in high-volume performance advertising",
+     "explain": "Performance advertising is judged by sales or sign-ups, not by how many people saw it."
+    },
+    {
+     "text": "Live Meta or TikTok campaigns, with results to discuss",
+     "explain": "Expect to be asked for real numbers."
+    },
+    {
+     "text": "A solid grasp of direct-response advertising",
+     "explain": "These are ads that ask for an action now. The first seconds are called the hook."
+    },
+    {
+     "text": "Deep audience and market research",
+     "explain": "Finding out what people say they want, in their own words."
+    },
+    {
+     "text": "Fluency in Motion or a similar analytics tool",
+     "explain": "Motion compares the results of ads side by side."
+    },
+    {
+     "text": "Reading hook rate, hold rate and click-through rate",
+     "explain": "They show how many people stop, how many keep watching and how many click."
+    },
+    {
+     "text": "Eligible to work in the United States",
+     "explain": "The company checks this at hiring."
+    }
+   ]
+  },
+  {
+   "id": "zoo-designer",
+   "group": "skills",
+   "company": "Zoo",
+   "role": "Designer",
+   "field": "Websites",
+   "work": "Designs the website, app and marketing for AI-based engineering software.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote in the United States or Los Angeles",
+   "pay": "$125,000 to $165,000 a year",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://zoo.dev/jobs/4762540005",
+   "note": null,
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 67,
+    "pay": 23,
+    "legitimacy": 20,
+    "paySpeed": 7,
+    "easeOfHiring": 3,
+    "fit": 6,
+    "growth": 8
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "A bachelor’s degree in design, marketing, engineering or a related field, or equivalent experience",
+     "explain": "Professional work can stand in for the degree."
+    },
+    {
+     "text": "4 or more years in a broad design role for a technical product",
+     "explain": "Broad means graphics, web, brand and product work together."
+    },
+    {
+     "text": "A strong portfolio of design systems, software and websites",
+     "explain": "A design system is the shared set of parts and rules behind a product’s look."
+    },
+    {
+     "text": "Professional Figma skills",
+     "explain": "Figma is the shared design tool most software teams use."
+    },
+    {
+     "text": "Adobe tools such as Photoshop, Illustrator, InDesign or After Effects",
+     "explain": "One or more of these is used for print, brand and motion work."
+    },
+    {
+     "text": "Using AI tools to automate design work",
+     "explain": "For example, producing many sizes of one graphic from a single instruction.",
+     "lesson": "training-prompting"
+    }
+   ]
+  },
+  {
+   "id": "workada-video",
+   "group": "platforms",
+   "company": "Workada",
+   "role": "Video Specialist",
+   "field": "Video",
+   "work": "Record your screen while doing about an hour of ordinary editing in Premiere Pro, After Effects, Vidyard or Shotcut. The recordings train AI models to use the software.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote in the United States",
+   "pay": "Up to $50 an hour for Premiere Pro and After Effects, up to $25 for Vidyard and Shotcut",
+   "paySource": "the job page",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://workada.com/opportunities/217d6e03-6e51-472f-a4db-2247c6b82ede",
+   "note": "Asks for 2 years of professional editing, a reel and your own copy of the program. An identity check comes after you are accepted.",
+   "payTiming": "Three times a week",
+   "record": "Some workers report being removed without warning.",
+   "score": {
+    "total": 67,
+    "pay": 14,
+    "legitimacy": 17,
+    "paySpeed": 15,
+    "easeOfHiring": 8,
+    "fit": 8,
+    "growth": 5
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "At least 2 years of professional editing or motion work",
+     "explain": "Paid work for clients or an employer counts. Personal projects usually do not."
+    },
+    {
+     "text": "A reel to share",
+     "explain": "A reel is a short video, often one to two minutes, that shows an editor’s best work."
+    },
+    {
+     "text": "Premiere Pro, After Effects or Shotcut already installed, or a Vidyard account",
+     "explain": "The company does not supply the software, so any subscription is the worker’s cost."
+    },
+    {
+     "text": "A Mac or Windows computer that can run installed software",
+     "explain": "A tablet or a Chromebook will not do."
+    },
+    {
+     "text": "Agreeing to have the screen recorded with the company’s Bloom app",
+     "explain": "The recording is the product. Everything on the screen while it runs can be seen."
+    },
+    {
+     "text": "An identity check",
+     "explain": "The company confirms who the worker is, usually from an official document, after acceptance."
+    },
+    {
+     "text": "Only sample files or files the worker owns",
+     "explain": "Client work and private files must stay off the screen."
+    }
+   ]
+  },
+  {
+   "id": "ethos-ugc-video",
+   "group": "skills",
+   "company": "Ethos",
+   "role": "Associate Creative Director, Video",
+   "field": "Video",
+   "work": "Writes, directs and shapes short video ads for an insurance company.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote in the United States",
+   "pay": "$127,000 to $223,000 a year",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://job-boards.greenhouse.io/ethoslife/jobs/8938109002",
+   "note": null,
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "Mixed employee reviews. No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 66,
+    "pay": 23,
+    "legitimacy": 20,
+    "paySpeed": 7,
+    "easeOfHiring": 2,
+    "fit": 8,
+    "growth": 6
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "7 or more years in senior creative leadership",
+     "explain": "This means leading a team and answering for its results, not only making the work."
+    },
+    {
+     "text": "High-performing video ads made for each platform",
+     "explain": "An ad for TikTok and an ad for YouTube need different lengths, shapes and openings."
+    },
+    {
+     "text": "A sharp eye for short-form video",
+     "explain": "Framing, pacing and editing in clips that are often under a minute."
+    },
+    {
+     "text": "Paid social ads at scale",
+     "explain": "Making and testing many versions of an ad at once."
+    },
+    {
+     "text": "Directing shoots with creators and talent",
+     "explain": "Running the set and getting a natural performance."
+    },
+    {
+     "text": "Comfort with AI tools for concepts, scripts and production",
+     "explain": "AI is part of the daily work here.",
+     "lesson": "training-prompting"
+    }
+   ]
+  },
+  {
+   "id": "babel-voice",
+   "group": "platforms",
+   "company": "Babel Audio",
+   "role": "English Voice Actor, United States and Canada",
+   "field": "Audio",
+   "work": "Record spoken English for speech and voice AI.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote in the United States or Canada",
+   "pay": "$75 per recorded hour",
+   "paySource": "the job page",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://www.babel.audio/jobs/english_voice_acting_va",
+   "note": "The company keeps permanent rights to the recordings.",
+   "payTiming": "Every Tuesday for the week before",
+   "record": "Some workers report unpaid tryouts.",
+   "score": {
+    "total": 66,
+    "pay": 18,
+    "legitimacy": 15,
+    "paySpeed": 12,
+    "easeOfHiring": 9,
+    "fit": 7,
+    "growth": 5
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "An external USB or XLR microphone; no built-in or Bluetooth microphones",
+     "explain": "A USB microphone plugs straight into a computer. An XLR microphone needs an audio interface between the two. Both record more detail than a laptop or a wireless headset."
+    },
+    {
+     "text": "A quiet, treated room with no echo or background noise",
+     "explain": "Treated means that soft material absorbs the sound. A closet full of clothes, or a small room with a rug and curtains, can work. A recording with echo or hum can be turned down."
+    },
+    {
+     "text": "A computer and a stable internet connection; no phones",
+     "explain": "The conversation is recorded over a call with a second person, so a dropped connection can spoil the take."
+    },
+    {
+     "text": "Native or fluent English, living in the United States or Canada",
+     "explain": "Voice AI is often trained by region and accent, so where the speaker lives can matter. The listed rate is for people living in the United States."
+    },
+    {
+     "text": "Strong, clear emotion from a script, in a conversational style",
+     "explain": "The speaker plays a caller who is upset, relieved or worried and still sounds like a person talking, not an announcer. The change in feeling has to be easy to hear."
+    },
+    {
+     "text": "Voice-acting experience is a plus, not a requirement",
+     "explain": "People without credits can apply. The listing puts its weight on a clean recording and a believable reading."
+    }
+   ],
+   "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-babel-voice"
+  },
+  {
+   "id": "apple-music-artist-bookings",
+   "group": "models",
+   "company": "Apple",
+   "role": "Artist Bookings and Promotions Coordinator, Apple Music",
+   "field": null,
+   "work": "Books artists for Apple Music radio shows, video and studio performances, greets them on site and plans how the content is promoted.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "On site in Culver City, California",
+   "pay": "$93,800 to $141,300 a year",
+   "paySource": "the company's posting",
+   "posted": "2026-12-21",
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.apple.com/en-us/details/200700506-0670/artist-bookings-and-promotions-coordinator",
+   "requirements": [
+    {
+     "text": "Strong interpersonal skills and attention to detail",
+     "explain": "The job deals with artists, managers and publicists all day. A wrong time or a misspelled name on a door list is the kind of error it exists to prevent."
+    },
+    {
+     "text": "Planning, organizing, creative and critical thinking skills",
+     "explain": "In an interview, this usually means describing a real event you planned: the schedule, the problem that came up and how you solved it."
+    },
+    {
+     "text": "Occasional travel in the United States and abroad",
+     "explain": "Events and recordings happen in other cities. Expect a question about how much notice you need and whether you hold a passport."
+    },
+    {
+     "text": "Preferred: making presentations in Apple Keynote",
+     "explain": "Keynote is Apple’s program for slides, similar to PowerPoint. The basics can be learned in an afternoon on a Mac, iPad or iPhone, or in a browser."
+    },
+    {
+     "text": "Preferred: knowledge of music, pop culture and entertainment",
+     "explain": "Expect to talk about current artists, new releases and what makes a good interview."
+    },
+    {
+     "text": "Preferred: partnership and leadership experience in large organizations",
+     "explain": "This means working with outside organizations, such as labels and venues, or guiding a team inside a big company. It is preferred, not required."
+    }
+   ],
+   "note": "No years of experience or degree named. The posting says the job might be eligible for relocation help.",
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "A $30.5 million California settlement over unpaid bag-check time for store workers won court approval in August 2022. Later lawsuits over overtime and equal pay have been reported.",
+   "score": {
+    "total": 65,
+    "pay": 22,
+    "legitimacy": 15,
+    "paySpeed": 7,
+    "easeOfHiring": 3,
+    "fit": 7,
+    "growth": 11
+   },
+   "scored": "2026-12-25",
+   "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-apple-music-artist-bookings"
+  },
+  {
+   "id": "scale-creative-advisor",
+   "group": "vendors",
+   "company": "Scale AI",
+   "role": "Creative Advisor, Human Frontier Collective",
+   "field": null,
+   "work": "Shows Scale's research teams how creative work gets made, reviews what AI models produce and makes new work on paid briefs.",
+   "schedule": "Side work",
+   "status": null,
+   "location": "United States",
+   "pay": "$300 an hour",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4747295005",
+   "requirements": [
+    {
+     "text": "Leading creators in their field; no years of experience or degree named",
+     "explain": "The posting sets no test for this. Published work, awards, a known audience or years of paid work in one field are the usual evidence."
+    },
+    {
+     "text": "A résumé and a link to a portfolio, then one past project for review",
+     "explain": "A portfolio is a page or file that shows finished work. About five strong pieces with a sentence on each is better than everything ever made."
+    },
+    {
+     "text": "No AI experience needed",
+     "explain": "The posting says so directly. What it asks for is knowledge of the creative field itself."
+    },
+    {
+     "text": "The work includes defining what good looks like in a field and judging AI output against it",
+     "lesson": "training-rubrics",
+     "explain": "This is a rubric: a written standard that says what a strong, average or weak piece looks like, and why."
+    },
+    {
+     "text": "Being connected to other creators in the field is a plus",
+     "explain": "The company also asks advisors to suggest other people for the program. It helps to know colleagues who might want to take part."
+    }
+   ],
+   "note": "Hours and project scope are given at the interview. Anyone turned down waits 90 days to be considered again for the same role.",
+   "payTiming": "Not posted",
+   "record": "A $12.5 million California pay settlement covering contractors on its Outlier and Remotasks platforms won final court approval on October 30, 2026; the company denies the claims.",
+   "score": {
+    "total": 65,
+    "pay": 25,
+    "legitimacy": 9,
+    "paySpeed": 4,
+    "easeOfHiring": 5,
+    "fit": 9,
+    "growth": 13
+   },
+   "scored": "2026-12-25",
+   "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-scale-creative-advisor"
+  },
+  {
+   "id": "dept-art-direction",
+   "group": "skills",
+   "company": "DEPT",
+   "role": "Associate Director, Art Direction",
+   "field": "Design",
+   "work": "Leads design, video and AI image work for brand campaigns.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote in listed states",
+   "pay": "$120,000 to $180,000 a year",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://job-boards.greenhouse.io/dept/jobs/8500986",
+   "note": "The form asks which of the listed states an applicant lives in.",
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "Mixed employee reviews, including reports of several rounds of layoffs. No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 63,
+    "pay": 23,
+    "legitimacy": 17,
+    "paySpeed": 7,
+    "easeOfHiring": 2,
+    "fit": 6,
+    "growth": 8
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "5 or more years in art direction or design",
+     "explain": "Agency or fast-growing brand work is what the posting names."
+    },
+    {
+     "text": "Mastery of layout, type and visual storytelling",
+     "explain": "The portfolio is the evidence."
+    },
+    {
+     "text": "Leading small teams or freelancers",
+     "explain": "This includes giving notes and approving the work of others."
+    },
+    {
+     "text": "Expert Figma, Adobe Creative Suite, motion design or AI image generation",
+     "explain": "The posting says “or”, so one strong area can count."
+    },
+    {
+     "text": "Explaining visual choices to clients",
+     "explain": "In plain words, tied to what the client is trying to achieve."
+    },
+    {
+     "text": "Living in one of the listed states",
+     "explain": "The application form asks for the state. The page itself names New York, California and Illinois along with remote work."
+    }
+   ]
+  },
+  {
+   "id": "dataannotation-generalist",
+   "group": "platforms",
+   "company": "DataAnnotation",
+   "role": "Generalist",
+   "field": null,
+   "work": "Compares, rates and writes AI chatbot answers.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote",
+   "pay": "Up to $50 an hour",
+   "paySource": "the company page",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://www.dataannotation.tech/",
+   "note": "Run by Surge Labs, the company behind Surge AI. An assessment of about an hour can be taken once, and an identity check follows.",
+   "payTiming": "Weekly",
+   "record": "Some workers report locked accounts and withheld pay. A $6.45 million California pay settlement has preliminary court approval; the company denies the claims.",
+   "score": {
+    "total": 61,
+    "pay": 15,
+    "legitimacy": 9,
+    "paySpeed": 13,
+    "easeOfHiring": 7,
+    "fit": 9,
+    "growth": 8
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "Strong writing and fluent English",
+     "explain": "Much of the work is explaining a choice in a few clear sentences. Exact reasons, correct grammar and plain wording matter more than style.",
+     "lesson": "training-rewriting"
+    },
+    {
+     "text": "Critical thinking",
+     "explain": "This means testing an answer instead of trusting it: checking facts, spotting a missing instruction and noticing when a confident statement has no support.",
+     "lesson": "training-hallucination"
+    },
+    {
+     "text": "A bachelor’s degree or equivalent real-world experience",
+     "explain": "Work experience counts in place of a degree. Specialist tracks such as law, medicine and coding ask for more."
+    },
+    {
+     "text": "Following detailed instructions",
+     "explain": "Projects come with written guidelines that can run many pages. The guideline decides, even when a reviewer would have chosen differently.",
+     "lesson": "training-annotation"
+    },
+    {
+     "text": "A Starter Assessment of about an hour, taken once",
+     "explain": "It is a sample of the real work: comparing answers, checking facts and explaining choices. There is no second try, so it is worth practicing first.",
+     "lesson": "training-rubrics"
+    },
+    {
+     "text": "A PayPal account",
+     "explain": "Payments go through PayPal, to the email address linked to that account."
+    }
+   ],
+   "jobLesson": "/ai-training/lessons/2026-12-24/#training-job-dataannotation-generalist"
+  },
+  {
+   "id": "elevenlabs-audio-engineering",
+   "group": "skills",
+   "company": "ElevenLabs",
+   "role": "Audio Engineer, freelance",
+   "field": "Audio",
+   "work": "Edits, mixes and cleans up voice recordings in a digital audio workstation.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote",
+   "pay": "Not posted",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.ashbyhq.com/elevenlabs/4389da7f-b5c9-4660-aaf2-d097f4caba07",
+   "note": "Asks for 3 to 5 or more years in audio engineering or related work, strong audio software skills such as Ableton or Pro Tools, client experience and a trained ear for voices. The page is titled freelance but marked full time.",
+   "payTiming": "Not posted",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 58,
+    "pay": 5,
+    "legitimacy": 22,
+    "paySpeed": 4,
+    "easeOfHiring": 5,
+    "fit": 10,
+    "growth": 12
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "3 to 5 or more years in audio engineering, sound design, mixing or mastering",
+     "explain": "Related audio fields count as well."
+    },
+    {
+     "text": "Direct work with clients, creative teams or technical staff",
+     "explain": "The engineer hears the request firsthand and turns it into a result."
+    },
+    {
+     "text": "Strong skill with audio software",
+     "explain": "Pro Tools, Reaper, Logic and Ableton are the examples given. One used well is a fair start."
+    },
+    {
+     "text": "A deep ear for voice character, timbre, clarity and performance",
+     "explain": "Timbre is the color of a voice: what makes two people singing the same note sound different."
+    },
+    {
+     "text": "Turning unclear requests into clear audio solutions",
+     "explain": "A client may say only “warmer” or “more trustworthy.” The engineer has to find out what that means.",
+     "lesson": "training-context"
+    },
+    {
+     "text": "Good organization",
+     "explain": "The work is sold by time, so hours, versions and changes have to be tracked."
+    }
+   ],
+   "jobLesson": "/ai-training/lessons/2026-12-25/#training-job-elevenlabs-audio-engineering"
+  },
+  {
+   "id": "handshake-music-analyst",
+   "group": "vendors",
+   "company": "Handshake AI",
+   "role": "Music Content Analyst, AI Trainer",
+   "field": "Audio",
+   "work": "Listen to songs, check and correct the lyrics, label each section and count the singers. The results teach AI systems to understand music.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote in the United States",
+   "pay": "Up to $50 an hour, depending on the project",
+   "paySource": "the job page",
+   "posted": null,
+   "url": "https://joinhandshake.com/ai/opportunities/music-content-analyst-ai-trainer",
+   "note": "Asks for a strong ear for pitch, harmony and arrangement, knowledge of song structure, professional work as a performing, recording or touring musician, and a bachelor’s degree. An identity check comes after sign-up; about 10 to 20 hours a week.",
+   "payTiming": "Weekly, after a review of the hours",
+   "record": "Nearly two dozen contractors told Business Insider in November 2026 that they were underpaid, with $64,000 in dispute; the company says it changed its pay system in October. A July 2026 lawsuit over contractor status is paused for mediation.",
+   "score": {
+    "total": 58,
+    "pay": 14,
+    "legitimacy": 7,
+    "paySpeed": 12,
+    "easeOfHiring": 7,
+    "fit": 10,
+    "growth": 8
+   },
+   "requirements": [
+    {
+     "text": "A bachelor’s degree, in music or a related field",
+     "explain": "The overview also welcomes professional experience as a musician in place of formal music education."
+    },
+    {
+     "text": "Professional experience as a performing, recording or touring musician",
+     "explain": "Paid shows, sessions and releases are the evidence."
+    },
+    {
+     "text": "A strong ear for pitch, harmony, vocal layering and arrangement",
+     "explain": "Vocal layering is several voice parts stacked together. The job includes counting the singers."
+    },
+    {
+     "text": "Knowledge of song structures across styles",
+     "explain": "Naming the verse, chorus, bridge and other sections, in rock, pop, country and more."
+    },
+    {
+     "text": "High attention to detail",
+     "explain": "Lyrics are checked word by word against the recording.",
+     "lesson": "training-annotation"
+    },
+    {
+     "text": "Working independently for about 10 to 20 hours a week",
+     "explain": "There are no set hours."
+    },
+    {
+     "text": "Valid United States work authorization",
+     "explain": "The program is open to people in the United States."
+    }
+   ],
+   "added": "2026-12-25",
+   "checked": "2026-12-25",
+   "scored": "2026-12-25",
+   "jobLesson": "/ai-training/lessons/2026-12-25/#training-job-handshake-music-analyst"
+  },
+  {
+   "id": "elevenlabs-transcription",
+   "group": "models",
+   "company": "ElevenLabs",
+   "role": "Transcription and Subtitling Specialist",
+   "field": "Audio",
+   "work": "Transcribes and subtitles audio and video for a company that builds AI voice models.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote, United States included",
+   "pay": "Paid by the task; amount not posted",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.ashbyhq.com/elevenlabs/ef0a1e14-40ee-43d2-aab9-59fc9f6a4b8c",
+   "note": null,
+   "payTiming": "Not posted",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 55,
+    "pay": 5,
+    "legitimacy": 22,
+    "paySpeed": 4,
+    "easeOfHiring": 7,
+    "fit": 7,
+    "growth": 10
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "Native or near-native fluency in a supported language",
+     "explain": "English is one of them."
+    },
+    {
+     "text": "Prior transcription or subtitling work",
+     "explain": "Transcription puts speech into text. Subtitling also times the text to the picture."
+    },
+    {
+     "text": "Strong attention to detail",
+     "explain": "Names, numbers and punctuation all have to match the recording.",
+     "lesson": "training-annotation"
+    },
+    {
+     "text": "Working independently and on time",
+     "explain": "Jobs are paid by the task, with no set hours."
+    },
+    {
+     "text": "A plus: AI transcription or captioning software",
+     "explain": "These tools make a first draft that a person corrects."
+    }
+   ]
+  },
+  {
+   "id": "toptal-web-designer",
+   "group": "skills",
+   "company": "Toptal",
+   "role": "Web Designer, freelance",
+   "field": "Websites",
+   "work": "Takes website design projects from clients the network brings in.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote",
+   "pay": "You set your own rate",
+   "paySource": "the company's application page",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://www.toptal.com/freelance-jobs/designers/web",
+   "note": "Screening takes 2 to 5 weeks.",
+   "payTiming": "Every two weeks, about two weeks after each invoice, according to the payments company Winvesta",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 55,
+    "pay": 13,
+    "legitimacy": 19,
+    "paySpeed": 5,
+    "easeOfHiring": 2,
+    "fit": 8,
+    "growth": 8
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "Passing Toptal’s screening process",
+     "explain": "It has several stages and takes about 2 to 5 weeks."
+    },
+    {
+     "text": "Clear communication",
+     "explain": "Checked early, in a conversation in English."
+    },
+    {
+     "text": "Expertise in web design",
+     "explain": "Shown through past work and live questions."
+    },
+    {
+     "text": "A real-world assessment",
+     "explain": "A sample project like one a client would order."
+    },
+    {
+     "text": "A profile listing expertise, years of experience and availability",
+     "explain": "Clients choose from these profiles after acceptance."
+    }
+   ]
+  },
+  {
+   "id": "pika-product-designer",
+   "group": "models",
+   "company": "Pika",
+   "role": "Product Designer",
+   "field": "App design",
+   "work": "Designs the web app for a company that builds AI video and image tools.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote in the United States, Pacific or Eastern time",
+   "pay": "Not posted",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.ashbyhq.com/pika/cc4dffe4-2cad-4287-a28b-b875ee35b541",
+   "note": null,
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 54,
+    "pay": 7,
+    "legitimacy": 20,
+    "paySpeed": 7,
+    "easeOfHiring": 3,
+    "fit": 6,
+    "growth": 11
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "A degree or relevant education in design or a similar field",
+     "explain": "Relevant education is accepted, not only a degree."
+    },
+    {
+     "text": "A portfolio of released web-based creative tools",
+     "explain": "Editors, canvases and timelines are the examples given."
+    },
+    {
+     "text": "Owning product design at a startup, consumer technology company or agency",
+     "explain": "Owning means making the decisions and answering for them."
+    },
+    {
+     "text": "Fluency in Figma and AI prototyping tools",
+     "explain": "AI prototyping tools turn a description into a working model.",
+     "lesson": "training-prompting"
+    },
+    {
+     "text": "Running projects from brief to final check",
+     "explain": "The designer stays with the work until it is released."
+    }
+   ]
+  },
+  {
+   "id": "taskade-product-designer",
+   "group": "skills",
+   "company": "Taskade",
+   "role": "Product Designer",
+   "field": "App design",
+   "work": "Designs an AI app builder for web, desktop and phones.",
+   "schedule": "Full time",
+   "status": "Employee",
+   "location": "Remote, San Francisco or Singapore",
+   "pay": "Not posted",
+   "paySource": "the company's posting",
+   "posted": "2026-03-09",
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://www.taskade.com/jobs/product-designer",
+   "note": null,
+   "payTiming": "Not posted. Scored as ordinary payroll, about every two weeks",
+   "record": "No reports of unpaid work found on December 24, 2026.",
+   "score": {
+    "total": 50,
+    "pay": 7,
+    "legitimacy": 18,
+    "paySpeed": 7,
+    "easeOfHiring": 3,
+    "fit": 6,
+    "growth": 9
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "4 or more years designing products",
+     "explain": "Productivity, collaboration, developer or AI tools are preferred."
+    },
+    {
+     "text": "Expert Figma, and familiarity with Framer",
+     "explain": "Framer builds working web pages from a design."
+    },
+    {
+     "text": "Interaction design for complex apps",
+     "explain": "Editors, flow builders, chat and dashboards, where one screen does many things."
+    },
+    {
+     "text": "Designing for web, mobile and desktop",
+     "explain": "The same feature has to work on all three."
+    },
+    {
+     "text": "Explaining design reasons clearly",
+     "explain": "Much of this happens in writing, because the team is remote."
+    }
+   ]
+  },
+  {
+   "id": "turing-music-audio",
+   "group": "vendors",
+   "company": "Turing",
+   "role": "Music and Audio Expert",
+   "field": "Audio",
+   "work": "Listens to short clips and labels the instruments heard, to train AI audio models.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote",
+   "pay": "Up to about $150 to $160 for a two-day project",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://work.turing.com/r/kSotiQjcfk",
+   "note": "Asks for a music degree, 3 years of experience and a 15-minute test.",
+   "payTiming": "Monthly, by the 5th business day of the next month",
+   "record": "Mixed worker ratings: 3.3 of 5 on Trustpilot. Few reports of late pay.",
+   "score": {
+    "total": 50,
+    "pay": 8,
+    "legitimacy": 15,
+    "paySpeed": 5,
+    "easeOfHiring": 4,
+    "fit": 9,
+    "growth": 9
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "A bachelor’s degree in music or a related field",
+     "explain": "The posting lists it as a requirement."
+    },
+    {
+     "text": "3 or more years in music performance, production, audio engineering or similar work",
+     "explain": "Performance counts on its own."
+    },
+    {
+     "text": "A trained ear that can recognize instruments by sound",
+     "explain": "The test and the work both depend on it."
+    },
+    {
+     "text": "Strong written and spoken English",
+     "explain": "Instructions and feedback are in English."
+    },
+    {
+     "text": "Focused, repetitive listening",
+     "explain": "Many short clips in a row, judged the same way each time.",
+     "lesson": "training-annotation"
+    },
+    {
+     "text": "A qualifying test of about 15 minutes",
+     "explain": "It comes before any paid work."
+    }
+   ]
+  },
+  {
+   "id": "meridial-audio-editing",
+   "group": "vendors",
+   "company": "Meridial (Invisible Technologies)",
+   "role": "Audio Editing Specialist, AI Trainer",
+   "field": "Audio",
+   "work": "Use audio editing experience to review and correct AI output.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote in North America",
+   "pay": "$8 to $65 an hour, set by experience and location",
+   "paySource": "the job page",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://job-boards.greenhouse.io/agency/jobs/4703526101",
+   "note": null,
+   "payTiming": "Every two weeks",
+   "record": "Low worker ratings on Trustpilot, with some reports of withheld pay.",
+   "score": {
+    "total": 49,
+    "pay": 12,
+    "legitimacy": 6,
+    "paySpeed": 7,
+    "easeOfHiring": 6,
+    "fit": 10,
+    "growth": 8
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "Studio experience, an editing portfolio or hands-on audio software work",
+     "explain": "The posting names Pro Tools, Audition, Logic Pro, Reaper and Ableton Live."
+    },
+    {
+     "text": "Sound design, noise reduction, mixing, mastering and vocal processing",
+     "explain": "The tasks test whether an AI system understands this work."
+    },
+    {
+     "text": "Clear communication that shows the reasoning",
+     "explain": "The written explanation is what trains the AI system.",
+     "lesson": "training-rubrics"
+    },
+    {
+     "text": "A secure computer and high-speed internet",
+     "explain": "Contractors supply their own."
+    },
+    {
+     "text": "Preferred: a degree in audio engineering, music production or a close field",
+     "explain": "Listed as ideal, not required. The form still asks for a degree and a subject."
+    }
+   ]
+  },
+  {
+   "id": "superside-motion",
+   "group": "skills",
+   "company": "Superside",
+   "role": "Creative, Motion Design",
+   "field": "Video",
+   "work": "Makes motion graphics and animated ads for company clients, with AI tools in daily use.",
+   "schedule": "Full time",
+   "status": null,
+   "location": "Remote; eligible countries not listed",
+   "pay": "Not posted",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://careers.superside.com/jobs/creative-motion-design",
+   "note": null,
+   "payTiming": "Not posted",
+   "record": "Mixed employee reviews. A layoff tracker lists 60 jobs cut in March 2026.",
+   "score": {
+    "total": 48,
+    "pay": 7,
+    "legitimacy": 17,
+    "paySpeed": 4,
+    "easeOfHiring": 3,
+    "fit": 8,
+    "growth": 9
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "A bachelor’s degree or higher in design, creative work, communications or a related field",
+     "explain": "The posting lists it as a requirement."
+    },
+    {
+     "text": "A strong portfolio of motion design, animation and video",
+     "explain": "This is usually the first thing reviewed."
+    },
+    {
+     "text": "Everyday use of AI creative tools",
+     "explain": "The posting names Flora, Krea, Figma AI and Claude, and says this is required.",
+     "lesson": "training-prompting"
+    },
+    {
+     "text": "Mastery of After Effects, Illustrator and Photoshop",
+     "explain": "Adobe’s programs for animation, drawing and images."
+    },
+    {
+     "text": "Experience with Rive and Lottie animations",
+     "explain": "Both make small, light animations for apps and websites."
+    },
+    {
+     "text": "Excellent spoken and written English",
+     "explain": "Clients are spread across many countries."
+    }
+   ]
+  },
+  {
+   "id": "invisible-generalist",
+   "group": "vendors",
+   "company": "Meridial (Invisible Technologies)",
+   "role": "AI Training Generalist",
+   "field": null,
+   "work": "Review answers from AI systems, find inconsistencies and give written feedback, following guidelines and examples.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote in the United States",
+   "pay": "$20 an hour",
+   "paySource": "the job page",
+   "posted": null,
+   "url": "https://job-boards.greenhouse.io/agency/jobs/4864006101",
+   "note": "No experience needed. Asks for independent work, close attention to detail and clear written reasons; the form asks for a résumé, education and a LinkedIn profile.",
+   "payTiming": "Every two weeks",
+   "record": "Low worker ratings on Trustpilot, with some reports of withheld pay. Contrary Research had found no worker-status lawsuit as of October 2026.",
+   "score": {
+    "total": 46,
+    "pay": 11,
+    "legitimacy": 6,
+    "paySpeed": 7,
+    "easeOfHiring": 9,
+    "fit": 5,
+    "growth": 8
+   },
+   "requirements": [
+    {
+     "text": "No prior experience",
+     "explain": "The posting is marked entry level and says guidance and examples are given."
+    },
+    {
+     "text": "Close attention to detail",
+     "explain": "Small contradictions inside an answer are what the reviewer is there to catch.",
+     "lesson": "training-annotation"
+    },
+    {
+     "text": "Clear written communication",
+     "explain": "Each judgment needs a short reason that another person can follow.",
+     "lesson": "training-rubrics"
+    },
+    {
+     "text": "Explaining reasoning and noting uncertainty",
+     "explain": "The posting values a reviewer who says what could not be confirmed.",
+     "lesson": "training-hallucination"
+    },
+    {
+     "text": "Working independently",
+     "explain": "Tasks come project by project, and work is not guaranteed."
+    },
+    {
+     "text": "A secure computer and high-speed internet",
+     "explain": "Contractors supply their own."
+    },
+    {
+     "text": "United States work authorization",
+     "explain": "The company does not sponsor visas."
+    }
+   ],
+   "added": "2026-12-25",
+   "checked": "2026-12-25",
+   "scored": "2026-12-25",
+   "jobLesson": "/ai-training/lessons/2026-12-25/#training-job-invisible-generalist"
+  },
+  {
+   "id": "surge-creative-director",
+   "group": "vendors",
+   "company": "Surge AI",
+   "role": "Creative Director",
+   "field": null,
+   "work": "Leads brand and creative work for a company that supplies training data to AI labs.",
+   "schedule": null,
+   "status": null,
+   "location": "Remote",
+   "pay": "Not posted",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://surgehq.ai/careers/creative-director",
+   "note": null,
+   "payTiming": "Not posted",
+   "record": "The same company runs DataAnnotation. A $6.45 million California pay settlement has preliminary court approval; the company denies the claims.",
+   "score": {
+    "total": 39,
+    "pay": 7,
+    "legitimacy": 9,
+    "paySpeed": 4,
+    "easeOfHiring": 3,
+    "fit": 6,
+    "growth": 10
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "A portfolio of campaigns, stories or experiences where technology and culture meet",
+     "explain": "Personal projects and writing are welcome."
+    },
+    {
+     "text": "Balancing strategy with hands-on work",
+     "explain": "The director also makes things."
+    },
+    {
+     "text": "Making complex ideas clear and memorable",
+     "explain": "The company’s subject is AI training data, which few people know.",
+     "lesson": "training-rewriting"
+    },
+    {
+     "text": "Curiosity and collaboration",
+     "explain": "The work crosses research, design and writing."
+    },
+    {
+     "text": "A résumé and 2 to 3 sentences on interest in Surge",
+     "explain": "Applications go in by email."
+    }
+   ]
+  },
+  {
+   "id": "telus-content-reviewer",
+   "group": "vendors",
+   "company": "TELUS Digital",
+   "role": "Content Reviewer, United States",
+   "field": null,
+   "work": "Rates search results and AI answers for accuracy and usefulness.",
+   "schedule": "Side work",
+   "status": "Contractor",
+   "location": "Remote in the United States",
+   "pay": "About $14 an hour, paid by the task",
+   "paySource": "the company's posting",
+   "posted": null,
+   "added": "2026-12-24",
+   "checked": "2026-12-25",
+   "url": "https://jobs.telusdigital.com/jobs/18017466-content-reviewer-united-states",
+   "note": "A qualifying test and an identity check come before paid work.",
+   "payTiming": "Monthly, up to 30 business days after the month ends",
+   "record": "Part of a large public company. Trustpilot rating is 1.2 of 5 across all its divisions, and some reviewers report unpaid work.",
+   "score": {
+    "total": 37,
+    "pay": 7,
+    "legitimacy": 10,
+    "paySpeed": 3,
+    "easeOfHiring": 7,
+    "fit": 5,
+    "growth": 5
+   },
+   "scored": "2026-12-25",
+   "requirements": [
+    {
+     "text": "Professional fluency in English",
+     "explain": "The guidelines and the test are in English."
+    },
+    {
+     "text": "Living in the United States for the last 3 years in a row",
+     "explain": "The work judges whether content suits local readers."
+    },
+    {
+     "text": "Active use of Gmail and social media",
+     "explain": "Some tasks are based on ordinary accounts and feeds."
+    },
+    {
+     "text": "Knowledge of regional news and current events",
+     "explain": "A reviewer has to know when a story is out of date or wrong."
+    },
+    {
+     "text": "Strong fact-checking",
+     "explain": "Checking a claim against a reliable source before rating it.",
+     "lesson": "training-hallucination"
+    },
+    {
+     "text": "A reliable computer, broadband and a recent smartphone",
+     "explain": "Android 5.0 or iOS 14, or later."
+    },
+    {
+     "text": "A qualification test, an identity check and about 2.5 hours of training",
+     "explain": "All three come before paid work."
+    }
+   ]
+  }
+ ]
 }
