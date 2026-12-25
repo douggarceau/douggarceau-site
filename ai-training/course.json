@@ -1,12 +1,12 @@
 {
  "title": "AI Career Training",
  "lead": [
-  "Ten skills that AI training and evaluation jobs commonly test, and a lesson for each day’s featured jobs. Every lesson has a list of what you must know, a professional video, practice and a test.",
+  "Ten skills that AI training and evaluation jobs commonly test, four for audio, video, design and transcription jobs, two on getting hired, and a lesson for each day’s featured jobs. Every lesson has a list of what you must know, a professional video, practice and a test.",
   "Allow about half an hour for each lesson, not counting the video. Write down your answers before you open the ones here. If you miss two or more questions on a test, go through that lesson again."
  ],
  "lesson": "Lesson 1: Ten Things You Must Know Before You Apply",
  "fine": "This course is independent. No employer endorses it, and finishing it does not guarantee work. Each project’s own rules come before anything here.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "skills": [
   {
    "id": "prompting",
@@ -1279,6 +1279,683 @@
     "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
     "note": "A one-hour talk for a general audience on training, fine-tuning and RLHF."
    }
+  }
+ ],
+ "more": [
+  {
+   "title": "Lesson 2: Skills for Audio, Video, Design and Transcription Jobs",
+   "skills": [
+    {
+     "id": "audio-editing",
+     "title": "Audio Editing and Loudness",
+     "know": [
+      "**Work in order:** repair, edit, balance, then loudness. Noise that is left in gets louder at every later step.",
+      "**Keep the original.** Work on a copy, and save the untouched recording with a clear name and date.",
+      "**Know the faults by name.** Hum is a steady low tone. Hiss is steady high noise. A plosive is the burst of air on P and B. Sibilance is a harsh S. Clipping is flat-topped distortion from recording too loud.",
+      "**Use the least repair that works.** Too much noise removal makes a voice sound watery or metallic.",
+      "**Equalization changes tone. Compression narrows the gap between loud and quiet.** Fix tone problems first, so the compressor does not react to them.",
+      "**LUFS measures loudness over time. Peak level measures the single highest point.** Two files can share a peak and differ greatly in loudness.",
+      "**Common targets:** United States television, −24 LKFS, which is the same scale as LUFS. Podcasts, about −16 LUFS in stereo. The client’s own specification always comes first.",
+      "**Leave room at the top.** A true peak of −1 dB or lower is a common limit for files that will be converted to a smaller format.",
+      "**Report a fault with a time, a cause and a fix.** “0:42, plosive on ‘before,’ reduce the low end on that word.”"
+     ],
+     "video": {
+      "title": "How to Use Everything in iZotope RX 10 for Music Creators",
+      "by": "iZotope",
+      "length": "57 minutes",
+      "url": "https://www.youtube.com/watch?v=0OnTbxlI8s0",
+      "note": "The software company’s own walk-through. Its chapters cover noise, clicks, plosives, hum, clipping, guitar noise and bleed."
+     },
+     "practice": [
+      {
+       "title": "Practice 1: Put the steps in order",
+       "task": [
+        {
+         "p": "A 20-minute interview has a steady hum, two loud coughs, one guest much quieter than the other and a finished level of −22 LUFS. The client wants −16 LUFS. Put these steps in order and say why."
+        },
+        {
+         "list": [
+          "Raise the whole file to −16 LUFS.",
+          "Remove the hum.",
+          "Match the level of the two voices.",
+          "Cut the coughs."
+         ]
+        }
+       ],
+       "answer": [
+        {
+         "olist": [
+          "Remove the hum.",
+          "Cut the coughs.",
+          "Match the level of the two voices.",
+          "Raise the whole file to −16 LUFS, then check that the true peak is still under the limit."
+         ]
+        },
+        {
+         "p": "Loudness comes last because every earlier step changes it. Raising the file first would also raise the hum. Removing the coughs before the hum can also work; loudness first cannot."
+        }
+       ]
+      },
+      {
+       "title": "Practice 2: Write the fault report",
+       "task": [
+        {
+         "p": "Record one minute of speech on any device, or use an old recording. Listen on headphones. List every fault with its time, its likely cause and the fix."
+        }
+       ],
+       "answer": [
+        {
+         "p": "Check each line for three things: a time, a named fault and an action. “The sound is bad in places” has none of them. “0:18 to 0:25, traffic behind the voice, reduce noise lightly or record again” has all three."
+        },
+        {
+         "p": "Then look for what you missed: echo, breaths, mouth clicks, changes in distance from the microphone and words cut off at an edit."
+        }
+       ]
+      }
+     ],
+     "test": [
+      {
+       "q": "Two files both peak at −1 dB. One sounds much louder. How is that possible?",
+       "a": [
+        {
+         "p": "Peak shows only the highest point. The louder file has a higher average level over time, which LUFS measures."
+        }
+       ]
+      },
+      {
+       "q": "A finished file measures −20 LUFS and the target is −16. How much gain does it need, and what do you check afterward?",
+       "a": [
+        {
+         "p": "4 dB of gain. Then check the true peak, because it also rises by 4 dB and may pass the limit."
+        }
+       ]
+      },
+      {
+       "q": "After noise removal, the voice sounds watery. What do you do?",
+       "a": [
+        {
+         "p": "Undo it and use a lighter setting, or repair only the worst parts. A little steady noise is better than a damaged voice."
+        }
+       ]
+      },
+      {
+       "q": "What is the difference between a plosive and clipping?",
+       "a": [
+        {
+         "p": "A plosive is a burst of air hitting the microphone, usually on P or B. Clipping is distortion from a level that was too high. A plosive can often be reduced; heavy clipping often cannot be fully repaired."
+        }
+       ]
+      },
+      {
+       "q": "The client’s sheet says −24 LKFS. An article says −14 LUFS is best. Which do you deliver?",
+       "a": [
+        {
+         "p": "−24 LKFS. The client’s specification comes first."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "video-editing",
+     "title": "Video Editing and Motion",
+     "know": [
+      "**Edit in passes:** organize, rough cut, fine cut, sound, color, titles, export. Finish one before starting the next.",
+      "**Cut for a reason.** A new shot should give new information, a reaction or a change of place.",
+      "**A J-cut lets the next shot’s sound start before its picture. An L-cut lets the last shot’s sound run on under the next picture.** Both make conversation flow.",
+      "**Sound counts as much as picture.** Viewers put up with a soft image longer than with speech they cannot follow.",
+      "**Color correction comes before color grading.** First make the shots match and look natural. Then choose a style.",
+      "**Easing makes movement look natural.** Objects speed up and slow down. Movement at one constant speed looks mechanical.",
+      "**Shape the frame for the platform.** Widescreen is 1920 by 1080. Vertical phone video is 1080 by 1920. Keep faces and text away from the edges, where buttons can cover them.",
+      "**The first three seconds decide a short video.** Open with the point, not a logo.",
+      "**Deliver what was asked for:** format, frame size, frame rate, length, captions and file name. Watch the whole export before sending it."
+     ],
+     "video": {
+      "title": "Premiere Pro For Beginners | 2025 Edition",
+      "by": "Adobe Video, with Valentina Vee",
+      "length": "about 3 hours 27 minutes",
+      "url": "https://www.youtube.com/watch?v=48Fn-PQILIY",
+      "note": "Adobe’s own workshop, from opening the program to the final export. It is divided into chapters, so it can be watched in parts."
+     },
+     "practice": [
+      {
+       "title": "Practice 1: Plan a 30-second cut",
+       "task": [
+        {
+         "p": "You have a five-minute interview with a baker, shots of bread and ovens, and one photo of the shop. Plan a 30-second vertical video: what is on screen and what is heard, by the second."
+        }
+       ],
+       "answer": [
+        {
+         "list": [
+          "**0 to 3 seconds:** the strongest sentence from the interview, over a close shot of bread coming out of the oven.",
+          "**3 to 12:** the baker on camera, with the speaker’s name in a title.",
+          "**12 to 24:** shots of the work, with the voice continuing underneath. That is an L-cut.",
+          "**24 to 30:** the shop photo with the address, and the last sentence."
+         ]
+        },
+        {
+         "p": "Yours can differ. Check that the first shot makes the point, the voice carries across the cuts, and the text stays clear of the edges."
+        }
+       ]
+      },
+      {
+       "title": "Practice 2: Check a delivery",
+       "task": [
+        {
+         "p": "The brief: vertical, 1080 by 1920, 30 frames a second, 30 seconds or less, captions included, file name “bakery-v2.” You receive a file called “final FINAL.mp4”: 1920 by 1080, 30 frames a second, 34 seconds, no captions. List every fault."
+        }
+       ],
+       "answer": [
+        {
+         "list": [
+          "Wrong shape: it is widescreen, not vertical.",
+          "Four seconds too long.",
+          "No captions.",
+          "Wrong file name."
+         ]
+        },
+        {
+         "p": "The frame rate is the only item that is right. Turning a wide video vertical also means choosing a new crop for each shot, not only changing the export setting."
+        }
+       ]
+      }
+     ],
+     "test": [
+      {
+       "q": "The next person’s voice begins while the first person is still on screen. What is that cut called?",
+       "a": [
+        {
+         "p": "A J-cut."
+        }
+       ]
+      },
+      {
+       "q": "At 30 frames a second, how long is a shot of 45 frames?",
+       "a": [
+        {
+         "p": "One and a half seconds."
+        }
+       ]
+      },
+      {
+       "q": "Two shots of the same room look different: one orange, one blue. Is fixing that correction or grading?",
+       "a": [
+        {
+         "p": "Correction. The shots have to match before a style is added."
+        }
+       ]
+      },
+      {
+       "q": "A title slides in at one constant speed and stops dead. What makes it look better?",
+       "a": [
+        {
+         "p": "Easing, so that it slows down as it arrives."
+        }
+       ]
+      },
+      {
+       "q": "Can you use a song from a streaming service in a paid client video?",
+       "a": [
+        {
+         "p": "Not without a license. A subscription covers listening, not use in a video."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "web-design",
+     "title": "Website and App Design",
+     "know": [
+      "**Start with the task.** Write down who will use the page and the one thing they came to do.",
+      "**Structure before style.** Sketch the order of the page in plain boxes. Settle that before choosing colors or type.",
+      "**Show what matters by size, weight, space and position.** If everything is loud, nothing stands out.",
+      "**Use few choices, many times.** One or two typefaces, a short set of sizes and one accent color.",
+      "**A design system is a shared set of parts:** colors, type sizes, spacing, buttons and forms, with rules for using them.",
+      "**Design every state.** A button needs normal, hover, pressed, focus and disabled. A list needs empty, loading and error.",
+      "**Phones first.** Many visitors arrive on one. Check a narrow screen, large fingers and slow connections.",
+      "**Meet the accessibility standard, WCAG.** At level AA, ordinary text needs a contrast ratio of at least 4.5 to 1. Everything has to work from a keyboard, and pictures that carry meaning need a text description.",
+      "**Test with a real person.** Give a task, stay quiet and watch where they stop."
+     ],
+     "video": {
+      "title": "Figma Course - Web Design Tutorial for Beginners",
+      "by": "freeCodeCamp.org",
+      "length": "about 3 hours 14 minutes",
+      "url": "https://www.youtube.com/watch?v=D56hs0Twfco",
+      "note": "Chapters cover layout, components, constraints, and a desktop and a mobile design. It is about five years old, so some buttons in Figma have moved."
+     },
+     "practice": [
+      {
+       "title": "Practice 1: Put the page in order",
+       "task": [
+        {
+         "p": "A repair shop’s page has these parts. Put them in order for someone whose car has broken down, using a phone."
+        },
+        {
+         "list": [
+          "The history of the shop",
+          "Phone number and hours",
+          "Photos of the staff",
+          "What the shop repairs",
+          "Address and map",
+          "Customer reviews"
+         ]
+        }
+       ],
+       "answer": [
+        {
+         "olist": [
+          "Phone number and hours",
+          "What the shop repairs",
+          "Address and map",
+          "Customer reviews",
+          "Photos of the staff",
+          "The history of the shop"
+         ]
+        },
+        {
+         "p": "The first three can trade places. The history does not belong near the top: it does not help with the task. The phone number should also be a link that starts a call."
+        }
+       ]
+      },
+      {
+       "title": "Practice 2: Find the faults in the code",
+       "task": [
+        {
+         "p": "This code puts a picture and a button on a page. Find three faults."
+        },
+        {
+         "copy": "<img src=\"menu.jpg\">\n<div onclick=\"order()\" style=\"color:#999; background:#fff\">Click here</div>"
+        }
+       ],
+       "answer": [
+        {
+         "list": [
+          "The picture has no text description. Add alt text that says what the picture shows.",
+          "The button is a div, so a keyboard cannot reach it. Use a real button element.",
+          "“Click here” does not say what happens. “Order now” does."
+         ]
+        },
+        {
+         "p": "There is a fourth: light gray, #999, on white is only about 2.8 to 1, well under the 4.5 to 1 minimum."
+        }
+       ]
+      }
+     ],
+     "test": [
+      {
+       "q": "A client asks for the logo, the sale, the newsletter and the phone number all to be the largest thing on the page. What do you say?",
+       "a": [
+        {
+         "p": "Only one can lead. Ask which one matters most to the visitor, then rank the rest."
+        }
+       ]
+      },
+      {
+       "q": "Gray text on white has a contrast ratio of 3 to 1. Does it pass level AA for ordinary text?",
+       "a": [
+        {
+         "p": "No. Ordinary text needs at least 4.5 to 1. Large text needs 3 to 1."
+        }
+       ]
+      },
+      {
+       "q": "What is the difference between a wireframe and a mockup?",
+       "a": [
+        {
+         "p": "A wireframe shows structure in plain boxes. A mockup shows the finished look."
+        }
+       ]
+      },
+      {
+       "q": "A form says only “Error.” What should it say?",
+       "a": [
+        {
+         "p": "Which field is wrong and how to fix it, next to that field. For example: “Enter the date as month, day, year.”"
+        }
+       ]
+      },
+      {
+       "q": "Why keep one button design in a shared library instead of drawing a new one for each page?",
+       "a": [
+        {
+         "p": "Every page stays consistent, and one change updates them all."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transcription",
+     "title": "Transcripts, Captions and Subtitles",
+     "know": [
+      "**A transcript is the words as text. Captions are timed to the video and include sounds. Subtitles are timed and usually assume that the viewer can hear.**",
+      "**Ask which style is wanted.** Verbatim keeps every “um” and false start. Clean verbatim leaves them out without changing the meaning.",
+      "**Never fix what a speaker said.** Correct the spelling, not the facts or the grammar.",
+      "**Mark what you cannot hear.** Use the project’s own tag, such as [inaudible 02:14]. Never guess a name or a number.",
+      "**Check every proper name.** Look up people, places and products.",
+      "**Break lines where the sentence breaks.** Keep a name, or an article and its noun, on one line.",
+      "**Common limits:** two lines on screen, about 42 characters a line, and from about one to seven seconds each. The project’s own numbers come first.",
+      "**Know the two usual file types.** SRT puts a comma before the thousandths of a second. WebVTT puts a period there and begins with the word WEBVTT.",
+      "**Treat machine text as a draft.** Play the whole recording against it. The errors that matter most are names, numbers and missing “not.”"
+     ],
+     "video": {
+      "title": "Closed Captioning Legal Requirements, Best Practices, and Workflows for Media and Entertainment",
+      "by": "3Play Media, a captioning company",
+      "length": "36 minutes",
+      "url": "https://www.youtube.com/watch?v=530RNVNJjeA",
+      "note": "Use it for caption formats, accuracy and workflow. It is about 12 years old, so do not rely on it for current law."
+     },
+     "practice": [
+      {
+       "title": "Practice 1: Correct a machine transcript",
+       "task": [
+        {
+         "p": "The speaker said: “We did not get the permit until May 15th, so Dr. Reyes moved the opening to June.” The machine wrote the line below. Find the errors and say which one matters most."
+        },
+        {
+         "quote": "We did get the permit until May 50th so doctor raise moved the opening to June."
+        }
+       ],
+       "answer": [
+        {
+         "list": [
+          "“Not” is missing.",
+          "“May 50th” should be “May 15th.”",
+          "“Doctor raise” should be “Dr. Reyes.”",
+          "The commas are missing."
+         ]
+        },
+        {
+         "p": "The missing “not” matters most, because it reverses the meaning. The date and the name come next."
+        }
+       ]
+      },
+      {
+       "title": "Practice 2: Break the lines",
+       "task": [
+        {
+         "p": "Break this into captions of no more than two lines and 42 characters a line."
+        },
+        {
+         "quote": "The council voted on Tuesday night to repair the old bridge before the winter storms arrive."
+        }
+       ],
+       "answer": [
+        {
+         "p": "One good answer is two captions:"
+        },
+        {
+         "copy": "The council voted on Tuesday night\nto repair the old bridge\n\nbefore the winter storms arrive."
+        },
+        {
+         "p": "Each line ends where the sentence pauses. A break after “the old” would be wrong, because it splits the phrase “the old bridge.”"
+        }
+       ]
+      }
+     ],
+     "test": [
+      {
+       "q": "A door slams off camera. Does that go in captions, subtitles or both?",
+       "a": [
+        {
+         "p": "Captions, if it matters to the scene: [door slams]. Ordinary subtitles leave it out."
+        }
+       ]
+      },
+      {
+       "q": "The speaker says “I seen him leave.” Do you write “I saw him leave”?",
+       "a": [
+        {
+         "p": "No. Write what was said."
+        }
+       ]
+      },
+      {
+       "q": "Is 00:01:04,500 written the SRT way or the WebVTT way?",
+       "a": [
+        {
+         "p": "SRT. The comma shows it. WebVTT would use a period."
+        }
+       ]
+      },
+      {
+       "q": "You are almost sure a name is “Kowalski.” What do you do?",
+       "a": [
+        {
+         "p": "Look for it in the project’s materials or a reliable source. If it cannot be confirmed, mark it the way the project asks."
+        }
+       ]
+      },
+      {
+       "q": "A job pays $1.00 per audio minute. A 30-minute file takes you 2 hours. What do you earn an hour?",
+       "a": [
+        {
+         "p": "$15. The file pays $30, divided by 2 hours."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lesson 3: How to Get Hired",
+   "skills": [
+    {
+     "id": "resume-portfolio",
+     "title": "Résumés and Portfolios",
+     "know": [
+      "**Write for one posting.** Read its requirements, then put your matching evidence near the top.",
+      "**Use the posting’s own words where they are true.** Software and busy readers look for them.",
+      "**Start each line with a verb and end with a result.** “Edited 40 concert reviews a month and cut the delay from two weeks to one day.”",
+      "**Use real numbers.** How many, how often, how large, how fast. If you do not know, give an honest estimate and say so.",
+      "**One page is usual. Two is fine for a long career.** Leave out work that does not help this application.",
+      "**Keep the layout plain.** One column, ordinary headings and real text. Tables, text boxes and pictures of words can confuse the software that reads résumés.",
+      "**A portfolio is a selection.** Three to five strong pieces, best first, each with your role and the result.",
+      "**Say what you did and what others did.** Name the team, the tools and any use of AI if the posting asks.",
+      "**Never invent.** A false degree, title or date can end a job years later."
+     ],
+     "video": {
+      "title": "Career Champions 2025: Resume Workshop",
+      "by": "Penn Career Services, University of Pennsylvania",
+      "length": "41 minutes",
+      "url": "https://www.youtube.com/watch?v=xHzUFb_ZI5E",
+      "note": "University career advisors on building a strong résumé from varied experience."
+     },
+     "practice": [
+      {
+       "title": "Practice 1: Rewrite three lines",
+       "task": [
+        {
+         "p": "Rewrite each line with a verb, a number and a result. Use made-up facts for practice only."
+        },
+        {
+         "list": [
+          "Responsible for social media.",
+          "Helped with a podcast.",
+          "Good with audio software."
+         ]
+        }
+       ],
+       "answer": [
+        {
+         "list": [
+          "“Wrote and scheduled 15 posts a week for a music venue; ticket clicks rose from 200 to 340 a month.”",
+          "“Recorded, edited and published 24 podcast episodes, each within two days of taping.”",
+          "“Cleaned and mixed 60 interviews in Adobe Audition to the station’s loudness standard.”"
+         ]
+        },
+        {
+         "p": "Each says what was done, how much and what came of it. In a real résumé, every number has to be true."
+        }
+       ]
+      },
+      {
+       "title": "Practice 2: Match a posting",
+       "task": [
+        {
+         "p": "A posting asks for four things: two years of video editing, Premiere Pro, a reel, and clear writing. Make two columns: what it asks for, and your proof. Mark any gap."
+        }
+       ],
+       "answer": [
+        {
+         "p": "Each requirement needs one piece of proof, such as a job, a project or a link. If a requirement marked as required has no proof, the job is probably not a match yet. If only a “preferred” item is missing, it is still reasonable to apply."
+        },
+        {
+         "p": "The proof column becomes the top third of the résumé."
+        }
+       ]
+      }
+     ],
+     "test": [
+      {
+       "q": "Which is stronger? A: “Hard-working team player.” B: “Trained four new editors in three weeks.”",
+       "a": [
+        {
+         "p": "B. It can be checked."
+        }
+       ]
+      },
+      {
+       "q": "A posting says “required: bachelor’s degree or equivalent experience.” You have no degree but 10 years in the field. Can you apply?",
+       "a": [
+        {
+         "p": "Yes. Show the experience plainly, near the top."
+        }
+       ]
+      },
+      {
+       "q": "Why can a two-column résumé with icons be a problem?",
+       "a": [
+        {
+         "p": "Screening software may read the columns in the wrong order or skip words inside pictures."
+        }
+       ]
+      },
+      {
+       "q": "Your best project is five years old. Leave it out?",
+       "a": [
+        {
+         "p": "No, if it matches the job. Give the year and say what it shows."
+        }
+       ]
+      },
+      {
+       "q": "A site asks for your bank details before any interview. What do you do?",
+       "a": [
+        {
+         "p": "Stop. A real employer asks for payment details only after hiring."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "interviews",
+     "title": "Interviews and Paid Tests",
+     "know": [
+      "**Prepare six short stories.** A problem solved, a deadline met, a mistake fixed, a disagreement settled, something learned quickly and your best work.",
+      "**Tell each one in four parts:** the situation, your task, what you did and the result. This is called the STAR method.",
+      "**Keep an answer to about two minutes.** Most of it should be what you did.",
+      "**Learn the company in 10 minutes:** what it sells, who pays for it, one recent change and why this job exists.",
+      "**For an AI interview, speak to the question.** Use a quiet room, a plain background and full sentences. A computer may be scoring the words.",
+      "**For a timed test, read the instructions twice.** Do the example first. Leave time to check.",
+      "**Do the test yourself.** Many projects ban outside AI tools and close accounts for using them.",
+      "**Ask about pay plainly:** the rate, whether test time is paid, how hours are counted and when payment arrives.",
+      "**Know the warning signs.** A fee, gift cards, a check to deposit, pressure to decide today, or an interview only by text message."
+     ],
+     "video": {
+      "title": "How to prepare effectively for upcoming interviews",
+      "by": "Penn Career Services, University of Pennsylvania",
+      "length": "47 minutes",
+      "url": "https://www.youtube.com/watch?v=jG4Heyh5I2g",
+      "note": "Its chapters cover research before the interview, types of questions and how to structure STAR stories."
+     },
+     "practice": [
+      {
+       "title": "Practice 1: Build one story",
+       "task": [
+        {
+         "p": "Answer aloud in two minutes or less: “Tell me about a time something went wrong close to a deadline.” Then write it in four lines: situation, task, action, result."
+        }
+       ],
+       "answer": [
+        {
+         "p": "A made-up example:"
+        },
+        {
+         "list": [
+          "**Situation:** “The night before a 32-page issue went to the printer, a full-page ad was pulled.”",
+          "**Task:** “I had two hours to fill the page.”",
+          "**Action:** “I called a photographer who had shot a show that week, wrote a 150-word caption story and had a second editor check it.”",
+          "**Result:** “The issue went out on time, and the photo page became a regular feature.”"
+         ]
+        },
+        {
+         "p": "Check that the action part is the longest and says “I,” not only “we.”"
+        }
+       ]
+      },
+      {
+       "title": "Practice 2: Work out the real rate",
+       "task": [
+        {
+         "p": "A project pays $30 an hour for approved work. The test takes 2 hours and is not paid. In the first week you do 8 paid hours. What is your real hourly rate for that week?"
+        }
+       ],
+       "answer": [
+        {
+         "p": "8 × $30 is $240. Divide by all 10 hours worked, and it is $24 an hour. The longer the project lasts, the less the unpaid test matters."
+        }
+       ]
+      }
+     ],
+     "test": [
+      {
+       "q": "The interviewer asks about a skill you do not have. What do you say?",
+       "a": [
+        {
+         "p": "Say so plainly, name the closest thing you have done and explain how you would learn it."
+        }
+       ]
+      },
+      {
+       "q": "An answer is all “we did this, we did that.” What is missing?",
+       "a": [
+        {
+         "p": "Your own part. Say what you did."
+        }
+       ]
+      },
+      {
+       "q": "Name two good questions to ask at the end.",
+       "a": [
+        {
+         "p": "For example: “What does good work look like in the first month?” and “What is the next step, and when?” Avoid asking what the company’s own page already answers."
+        }
+       ]
+      },
+      {
+       "q": "A recruiter sends a check and asks you to buy equipment and return the rest. What is it?",
+       "a": [
+        {
+         "p": "A scam. The check will bounce, and the money sent back is gone."
+        }
+       ]
+      },
+      {
+       "q": "A test’s rules say no AI tools, but the deadline is close. Can you use one for the last answer?",
+       "a": [
+        {
+         "p": "No. It breaks the rules, and it can close the account."
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

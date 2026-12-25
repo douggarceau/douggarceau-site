@@ -36,13 +36,13 @@ function pieces(s){
   });
   return out;
 }
-function words(n){n=n.cloneNode(true);n.querySelectorAll("button,.more,.ls").forEach(function(x){x.remove()});return n.textContent}
+function words(n){n=n.cloneNode(true);n.querySelectorAll("button,.more,.ls,.dn,.fin").forEach(function(x){x.remove()});return n.textContent}
 function read(box,brief){
   var q=[];
   function add(e,s,wait){pieces(say(s)).forEach(function(t,i){q.push({e:e,t:t,wait:i?0:wait||0})})}
   function end(s){s=s.trim();return /[.!?:"”]$/.test(s)?s:s+"."}
   function go(e,first){
-    if(e.matches(".ls,.fine,button"))return;
+    if(e.matches(".ls,.fine,.fin,button"))return;
     if(e.matches("details.an")){add(e,"Answer.",first?0:4000);[].forEach.call(e.querySelector(".in").children,function(x){go(x)});return}
     if(e.tagName==="DETAILS")return;
     if(e.matches(".cp")){var s=e.querySelector("pre").textContent;add(e,s[0]==="="?formula(s):/^curl /.test(s)?"The command is on the page, with a Copy button.":s);return}
@@ -116,11 +116,29 @@ function addListen(d){
 }
 if(S){if(S.getVoices)S.getVoices();addEventListener("pagehide",function(){hush()})}
 
+/* Finished: a check box at the end of each lesson. It is kept only in the reader's own browser. */
+var KEY="ai-training-finished",fin={},tally=null;
+try{fin=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function total(){
+  var n=Object.keys(fin).length,first=root.querySelector(".whole>.tr>.lead");
+  if(!tally&&first){tally=el("p","lead");tally.setAttribute("role","status");first.parentElement.insertBefore(tally,first.parentElement.querySelector("h3"))}
+  if(tally){tally.hidden=!n;tally.textContent=n?"Lessons you have finished: "+n+". This is saved only in this browser.":""}
+}
+function addFinished(d){
+  var box=d.querySelector(":scope>.in"),sum=d.querySelector("summary>span"),id=d.id;
+  if(!box||box.querySelector(":scope>.fin"))return;
+  var l=el("label","fin"),c=el("input"),tag=el("small","dn","Finished");
+  c.type="checkbox";c.checked=!!fin[id];tag.hidden=!c.checked;
+  l.append(c," I have finished this lesson");box.append(l);sum.append(tag);
+  c.onchange=function(){if(c.checked)fin[id]=1;else delete fin[id];tag.hidden=!c.checked;try{localStorage.setItem(KEY,JSON.stringify(fin))}catch(e){}total()};
+}
+
 function setup(from){
   from.querySelectorAll(".cp").forEach(addCopy);
   if(S&&window.SpeechSynthesisUtterance)from.querySelectorAll('details[id^="training-"]').forEach(addListen);
+  from.querySelectorAll('details[id^="training-"]').forEach(addFinished);
 }
-setup(root);
+setup(root);total();
 
 /* An earlier day's lessons load from that day's own page when its dropdown opens. The plain links stay if they can't. */
 root.querySelectorAll("details.day[data-src]").forEach(function(d){
