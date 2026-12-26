@@ -1,0 +1,81 @@
+{
+ "filed": "data/tomoe_turning_prereg9.json",
+ "T18": {
+  "units": 8,
+  "right": 1,
+  "left": 7,
+  "required": 10,
+  "share_right": 0.125,
+  "testable": false,
+  "result": "untestable (fewer than 10 units)"
+ },
+ "exploratory": {
+  "two_sided_binomial_p": 0.0703,
+  "note": "exploratory only; T18 has too few units. Kyoto City held-out units for comparison: 16 R / 3 L (cycles 29-30)",
+  "fisher_two_sided_kyoto_vs_osaka": 0.00094
+ },
+ "units": [
+  [
+   "Osaka-jo OS07-11 (2008)",
+   "8",
+   "L",
+   "Toyotomi to mid-17th century (feature SX01)",
+   "gold-leaf; direction word verbatim"
+  ],
+  [
+   "Annual report FY2007 (2009), NX07-1",
+   "13",
+   "L",
+   "19th century (well SE01 fill)",
+   "verbatim"
+  ],
+  [
+   "Annual report FY2007 (2009), NX07-1",
+   "14+15",
+   "R",
+   "early Tokugawa (tile 15)",
+   "15 stated same mold as 14; counted once"
+  ],
+  [
+   "Annual report FY2009 (2011), OS09-8",
+   "5",
+   "L",
+   "late 18th century (pit SK08 fill)",
+   "verbatim"
+  ],
+  [
+   "Annual report FY2006 (2008), US06-2",
+   "31",
+   "L",
+   "not stated",
+   "'all left-wound', no shared mold stated"
+  ],
+  [
+   "Annual report FY2006 (2008), US06-2",
+   "32",
+   "L",
+   "not stated",
+   "as 31"
+  ],
+  [
+   "Annual report FY2006 (2008), US06-2",
+   "33",
+   "L",
+   "not stated",
+   "as 31"
+  ],
+  [
+   "Annual report FY2006 (2008), US06-2",
+   "34",
+   "L",
+   "not stated",
+   "as 31"
+  ]
+ ],
+ "excluded": {
+  "Osaka Prefecture reports (Osaka-jo 5 and 6)": "another institute; Osaka-jo 5 tiles 708 R, 709-710 L seen only in a model summary, unverified",
+  "OS09-8 tile 6, US06-2 tile 41": "not round eave tiles (eave and ridge-end tiles)",
+  "about 40 whirl round eave tiles in the same reports": "no direction word"
+ },
+ "reading_rule_found": false
+}

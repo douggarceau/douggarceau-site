@@ -48,6 +48,10 @@ On Quartzsite and Ghost, no page shows how many events there are: no front-page 
   - `easeOfHiring`, 10: short or no test, no degree or experience bar, no wait list, open in Rhode Island 8 to 10; a test or some experience asked 5 to 7; degree or several years asked 3 to 4; senior jobs with several interviews, or weeks of screening, 2 to 3.
   - `fit`, 10: audio, video, music, writing, website and app design work 7 to 10; other work 4 to 6.
 
+## Home page: Future Watch line (owner, Dec 26, 2026)
+- "dont clutter the main page. one headline with dropdown below open ai and anthropic take priority": `#fw-line`, the last thin line in the AI box, shows one Future Watch headline, with up to five stories in a closed dropdown. Never open it by default or add more to it.
+- It fills itself from `/future-watch/`: OpenAI and Anthropic stories from the last 10 days first, then the other top stories. Put new OpenAI and Anthropic stories in `#fw-news`, inside the "OpenAI and Anthropic stories" comments, newest first, and in that company's archive page. `data-sum` on a story is its one-sentence summary.
+
 ## Home page: AI Career Training (owner, Dec 24, 2026)
 - The Blizzard of ’78 box (`#next-book`) is last on the home page (owner, Dec 24, 2026: "I want put down onto the bottom").
 - Blizzard of ’78 Data (`/blizzard-78-data/`, owner, Dec 24, 2026: "blizzard of 78 data. put everything in there") is linked under that box. `data.json` and the spreadsheets there are written by `tools/build_page.py` in the Blizzard data folder; never edit them by hand. Plain dropdown lists, no cards, no sign-up, a search box that covers every entry, and nothing personal about the owner.
