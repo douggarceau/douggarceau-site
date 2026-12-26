@@ -1,0 +1,24 @@
+{
+ "investigation": "INV-012",
+ "filed": "2026-12-26T02:20Z (cycle 31), before any web search or source was opened in this session",
+ "question": "Q-058: do excavation reports from a second institute, not the Kyoto City Archaeological Research Institute, also describe most whirl round eave tiles as 'right-wound'?",
+ "second_institute": {
+  "first_choice": "Osaka City: reports of the Osaka City Cultural Properties Association (Osaka-shi Bunkazai Kyokai) and its successor, the Osaka Cultural Heritage Research Institute (Osaka Bunkazai Kenkyujo), including Osaka Castle and Toyotomi-era sites.",
+  "fallback": "If fewer than 10 eligible units are found from Osaka City, reports of the Nara City Board of Education (Nara-shi Kyoiku Iinkai) or the Shiga Prefecture cultural properties association may be added, chosen from titles only, and the switch recorded.",
+  "selection": "Reports chosen from titles or search snippets only, before their tile sections are read."
+ },
+ "definitions": {
+  "direction": "The report's own word: migi-maki / migi-mawari = R; hidari-maki / hidari-mawari = L. Clockwise words recorded but not converted unless the report states a rule.",
+  "unit": "One whirl design (type or mold) when the report gives types, otherwise one tile; tiles said to share a mold or type count once.",
+  "era": "Any era; era recorded where the report gives it, descriptive only.",
+  "eligible_report": "A report of the named second institute with at least one whirl tile with a stated direction word."
+ },
+ "predictions": {
+  "T18": "Pooled over eligible reports of the second institute: at least 70% of units are R, and a two-sided exact binomial test against 50/50 gives p < 0.05. Requires at least 10 units; with fewer, untestable.",
+  "T19": "Descriptive only: share of R by era, and whether any report states a reading rule (which physical turn 'right' means)."
+ },
+ "rejection": "If T18 has enough data and the share of R is under 70%, the Kyoto City lean is treated as not shared by the second institute, which favours a house style of description or a local habit over a common usage of the words. If the share of L is at least 70%, the words or the habit differ between the two bodies.",
+ "caution": "Even if T18 holds, both bodies may share a convention of wording without saying what physical turn it means; agreement in words is not agreement in shape.",
+ "multiple_testing": "Only T18 is a significance test this session.",
+ "closing_rule": "Cycle 30 'next': if neither a stated rule (Q-056/Q-057) nor an eligible second corpus is found this session, INV-012 is closed as exhausted."
+}
