@@ -42,10 +42,25 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(2.35rem,6vw,4.25rem
   .skip,.mast>p:first-child,.tabs,.hub>aside,.controls,#count,#updates{display:none}
   h1,h2,h3{break-after:avoid}.record,.refs li{break-inside:avoid}
 }
+
+.research-banner{background:#750014;color:#fff}
+.research-banner-inner{width:min(100% - 2rem,76rem);margin-inline:auto;padding:1.1rem 0;display:flex;align-items:baseline;justify-content:space-between;gap:.35rem 1.5rem;flex-wrap:wrap}
+.research-banner,.research-banner a{font-family:"Neue Haas Grotesk Display","Neue Haas Grotesk Display Pro","Neue Haas Grotesk",Arial,sans-serif;color:#fff}
+.research-banner a{font-size:clamp(1.35rem,3vw,2rem);font-weight:700;line-height:1;text-decoration:none;letter-spacing:-.025em}
+.research-banner a:hover{text-decoration:underline}
+.research-banner a:focus-visible{outline-color:#fff}
+.research-banner span{font-family:"Neue Haas Grotesk Text","Neue Haas Grotesk Text Pro","Neue Haas Grotesk",Arial,sans-serif;font-size:1rem}
+@media print{.research-banner{background:#fff;color:#750014;border-bottom:2px solid #750014}.research-banner a{color:#750014}.research-banner-inner{width:auto;padding:.4rem 0}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to research</a>
+<div class="research-banner">
+  <div class="research-banner-inner">
+    <a href="/future-watch/">Future Watch</a>
+    <span>Transhumanism Research</span>
+  </div>
+</div>
 <header class="mast">
   <p><a href="/#transhumanism">Homepage</a> / <a href="/future-watch/">Future Watch</a> / Transhumanism</p>
   <p class="report-kind">Future Watch Research Report</p>
