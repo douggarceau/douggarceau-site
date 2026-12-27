@@ -9,34 +9,70 @@ function step(row, offset) {
   const shown = rows.filter(other => !other.parentNode.hidden);
   return shown[shown.indexOf(row) + offset];
 }
-rows.forEach(row => {
-  const video = row.querySelector("video");
+const rowControls = new WeakMap();
+const captionFiles = new Set([
+  "clip-033-military-loader-beside-a-trailer-truck.vtt",
+  "clip-041-young-soldier-interviewed-on-a-loader.vtt",
+  "clip-042-stranded-driver-interviewed.vtt",
+  "clip-043-stranded-driver-talking-at-the-wheel.vtt",
+  "clip-045-workers-in-yellow-rain-suits.vtt",
+  "clip-058-man-carrying-skis.vtt",
+  "clip-085-revere-homeowner-on-the-flood-damage.vtt"
+]);
+function setupRow(row) {
   const steps = row.querySelector(".ln");
-  const info = steps.querySelector(".info");
-  info.addEventListener("toggle", () => {
-    const box = steps.getBoundingClientRect();
-    if (info.open && (box.top < 0 || box.top > innerHeight * 0.6)) steps.scrollIntoView({ block: "start" });
-  });
+  const video = row.querySelector("video");
+  if (video) {
+    const title = row.querySelector("summary b").textContent.trim();
+    video.setAttribute("aria-label", title);
+    const filename = new URL(video.src).pathname.split("/").pop().replace(/\.mp4$/, ".vtt");
+    if (captionFiles.has(filename)) {
+      const track = document.createElement("track");
+      track.kind = "captions";
+      track.label = "English (automatic)";
+      track.srclang = "en";
+      track.src = "/blizzard-78-data/captions/" + filename;
+      video.append(track);
+    }
+  }
+  cacheSearchText(row.parentNode);
   const buttons = [["← Previous", -1], ["Next →", 1]].map(([text, offset]) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = text;
-    button.addEventListener("click", () => { const target = step(row, offset); if (target) openRow(target); });
+    button.addEventListener("click", () => {
+      const target = step(row, offset);
+      if (target) openRow(target);
+    });
     steps.insertBefore(button, steps.querySelector(".zoom, .info"));
     return button;
   });
-  row.addEventListener("toggle", () => {
-    if (row.open) {
-      rows.forEach(other => { if (other !== row && other.open) other.open = false; });
-      buttons[0].disabled = !step(row, -1);
-      buttons[1].disabled = !step(row, 1);
-      row.scrollIntoView({block:"start"});
-      if (video) { const started = video.play(); if (started) started.catch(() => {}); }
-    } else if (video) {
-      video.pause();
-    }
-  });
-});
+  const controls = {video, buttons};
+  rowControls.set(row, controls);
+  return controls;
+}
+list.addEventListener("toggle", event => {
+  const details = event.target;
+  if (details.matches(".info")) {
+    if (!details.open) return;
+    const steps = details.closest(".ln");
+    if (!steps) return;
+    const box = steps.getBoundingClientRect();
+    if (box.top < 0 || box.top > innerHeight * 0.6) steps.scrollIntoView({block:"start"});
+    return;
+  }
+  if (!details.matches(".tb > li > details")) return;
+  if (!details.open) {
+    rowControls.get(details)?.video?.pause();
+    return;
+  }
+  const {video, buttons} = rowControls.get(details) || setupRow(details);
+  rows.forEach(other => { if (other !== details && other.open) other.open = false; });
+  buttons[0].disabled = !step(details, -1);
+  buttons[1].disabled = !step(details, 1);
+  details.scrollIntoView({block:"start"});
+  if (video) video.play()?.catch(() => {});
+}, true);
 list.addEventListener("click", event => {
   const button = event.target.closest(".zoom");
   if (!button) return;
@@ -78,7 +114,14 @@ addEventListener("popstate", () => show(location.hash.slice(1)));
 /* Search and date order. */
 const box = document.getElementById("q"), note = document.getElementById("foundCount");
 const plain = text => text.toLowerCase().replace(/[\u2018\u2019]/g, "'");
-rows.forEach(row => { row.parentNode._text = plain(row.textContent); });
+const searchableText = new WeakMap();
+function cacheSearchText(node) {
+  if (!searchableText.has(node)) searchableText.set(node, plain(node.textContent));
+  return searchableText.get(node);
+}
+function matchesWords(node, words) {
+  return !words.length || words.every(word => cacheSearchText(node).includes(word));
+}
 /* Warwick only: one press hides everything that is not Warwick, in the lists, the map and the day by day. */
 let warwick = false;
 const button = document.getElementById("ww");
@@ -90,30 +133,28 @@ function setWarwick(on) {
 }
 button.addEventListener("click", () => { setWarwick(!warwick); search(); });
 const happened = Array.from(list.querySelectorAll('.days li[id^="EVT-"]'));
-happened.forEach(li => { li._text = plain(li.textContent); });
 /* People, then and now, rights and the missing list: only the lines that hold the words stay, and the groups around them. */
 const kind = document.getElementById("vr");
 const leaves = Array.from(list.querySelectorAll(".sift .lf"));
-leaves.forEach(li => { li._text = plain(li.textContent); });
 const groups = Array.from(list.querySelectorAll(".sift li:not(.lf)")).filter(li => li.querySelector(".lf")).reverse();
 kind.addEventListener("change", () => search());
 function search() {
   const words = plain(box.value).split(/\s+/).filter(Boolean);
   let found = 0, events = 0;
   rows.forEach(row => {
-    const li = row.parentNode, hit = words.every(word => li._text.includes(word)) && (!warwick || li.hasAttribute("data-w")) && (!kind.value || li.dataset.r === kind.value);
+    const li = row.parentNode, hit = matchesWords(li, words) && (!warwick || li.hasAttribute("data-w")) && (!kind.value || li.dataset.r === kind.value);
     li.hidden = !hit;
     if (hit) found++; else row.open = false;
   });
   happened.forEach(li => {
-    li.hidden = !words.every(word => li._text.includes(word));
+    li.hidden = !matchesWords(li, words);
     if (!li.hidden && (!warwick || li.hasAttribute("data-w"))) events++;
   });
   list.querySelectorAll(".days .hr").forEach(hour => { hour.hidden = words.length > 0 && !hour.querySelector('li[id^="EVT-"]:not([hidden])'); });
   list.querySelectorAll(".days > li").forEach(day => { day.hidden = words.length > 0 && !day.querySelector(".hr:not([hidden])"); });
   const tally = {};
   leaves.forEach(li => {
-    li.hidden = !words.every(word => li._text.includes(word));
+    li.hidden = !matchesWords(li, words);
     if (!li.hidden && words.length && (!warwick || li.hasAttribute("data-w"))) { const part = li.closest("#list > ul > li").id; tally[part] = (tally[part] || 0) + 1; }
   });
   groups.forEach(li => { li.hidden = words.length > 0 && !li.querySelector(".lf:not([hidden])"); });
