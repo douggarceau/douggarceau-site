@@ -1,0 +1,78 @@
+/* Transhumanism research publication surfaces. */
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper) {
+  --paper: #ffffff;
+  --paper-ink: #000000;
+  --paper-red: #750014;
+  --paper-rule: #8b959e;
+  --paper-text: "Neue Haas Grotesk Text", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk", Helvetica, Arial, sans-serif;
+  --publication-page: var(--paper);
+  --publication-panel: var(--paper);
+  --publication-ink: var(--paper-ink);
+  --publication-edge: var(--paper-rule);
+  --publication-text: var(--paper-text);
+  --publication-ui: var(--paper-text);
+  --publication-title: var(--paper-display);
+  --paper-display: "Neue Haas Grotesk Display", "Neue Haas Grotesk Display Pro", var(--paper-text);
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--paper-text);
+}
+:is(#transhumanism,#fw-transhumanism) {
+  border: 1px solid var(--paper-rule);
+  border-top: 5px solid var(--paper-red);
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper) :is(h1,h2,h3,h4) {
+  font-family: var(--paper-display);
+  color: var(--paper-ink);
+}
+:is(#transhumanism,#fw-transhumanism) :is(h2,h3,h4) {
+  font-family: var(--paper-display) !important;
+  color: var(--paper-ink) !important;
+}
+:is(#transhumanism,#fw-transhumanism) :is(p,li,a,time,.fw-meta) {
+  font-family: var(--paper-text) !important;
+  color: var(--paper-ink);
+}
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper) a {
+  color: var(--paper-red);
+  text-underline-offset: .16em;
+}
+:is(#transhumanism,#fw-transhumanism) :is(a,.lk a) {
+  color: var(--paper-red) !important;
+  overflow-wrap: anywhere;
+}
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper) a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#transhumanism .lk a {
+  background: var(--paper);
+  border: 1px solid var(--paper-red);
+  border-radius: 0;
+}
+#transhumanism .lk a:hover { text-decoration: underline; }
+#transhumanism .rows > li, #fw-transhumanism .fw-row + .fw-row {
+  border-color: var(--paper-rule);
+}
+#fw-transhumanism .fw-row { padding-inline: 0; }
+#fw-transhumanism .fw-meta, #fw-transhumanism .fw-meta time {
+  color: #444;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.transhumanism-paper { font: 1.0625rem/1.55 var(--paper-text); }
+.transhumanism-paper .research-banner { background: var(--paper-red); }
+.transhumanism-paper .research-banner a { color: var(--paper); }
+.transhumanism-paper :is(.research-banner,.meta,.tabs,.side-links,.controls,.report-kind,.mast p:first-child) { font-family: var(--paper-text); }
+.transhumanism-paper .news-record { border-top: 1px solid var(--paper-rule); padding-block: 1rem; scroll-margin-top: 1rem; }
+.transhumanism-paper .news-record > :last-child { margin-bottom: 0; }
+@media print {
+  .transhumanism-paper { font-size: 11pt; }
+  .transhumanism-paper .research-banner { background: var(--paper); }
+  .transhumanism-paper .research-banner a { color: var(--paper-red); }
+  .transhumanism-paper .news-record { break-inside: avoid; }
+}
