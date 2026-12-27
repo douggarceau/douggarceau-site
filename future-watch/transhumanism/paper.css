@@ -76,3 +76,7 @@
   .transhumanism-paper .research-banner a { color: var(--paper-red) !important; }
   .transhumanism-paper .news-record { break-inside: avoid; }
 }
+
+.seal-heading{display:flex;align-items:center;gap:.65rem}
+.seal-heading .labs-seal{display:grid;align-content:center;justify-items:center;gap:.12rem;inline-size:3rem;aspect-ratio:1;flex:none;border:3px double #750014;border-radius:50%;background:#fff;color:#750014;font:700 .95rem/1 Georgia,serif}
+.seal-heading .labs-seal small{border-top:1px solid currentColor;padding-top:.14rem;font:700 .43rem/1 Arial,sans-serif!important;color:#750014;letter-spacing:0}
