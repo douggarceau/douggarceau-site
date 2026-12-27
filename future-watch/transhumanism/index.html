@@ -7,34 +7,55 @@
 <meta name="description" content="An evidence-based roadmap to human–AI integration, bionics, whole-brain emulation, and the question of uploading consciousness.">
 <link rel="canonical" href="https://douggarceau.com/future-watch/transhumanism/">
 <style>
-:root{color-scheme:light;--navy:#102b49;--blue:#175781;--paper:#f0f5fa;--ink:#192f42;--muted:#41596e;--line:#cad8e4}
+:root{color-scheme:light;--ink:#202020;--muted:#545454;--line:#b8b8b8;--accent:#81272e;--measure:48rem;--serif:"STIX Two Text","Times New Roman",serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
-a{color:var(--blue);text-underline-offset:.16em}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b36408;outline-offset:4px}
-h1,h2,h3{line-height:1.15;margin:.15em 0 .45em}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(2rem,5vw,3.75rem)}h2{font-size:1.65rem}h3{font-size:1.12rem}p{margin:.45em 0 .8em}
-.mast{background:var(--navy);color:white;padding:clamp(1.3rem,4vw,3rem) max(1rem,calc((100% - 86rem)/2));border-bottom:4px solid #75a9ce}
-.mast a{color:#dceeff}.mast p{max-width:75ch}
-.tabs{background:white;border-bottom:1px solid var(--line);padding:.75rem max(1rem,calc((100% - 86rem)/2));display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;font-weight:650}
-.hub{max-width:88rem;margin:auto;padding:1.25rem 1rem;display:grid;grid-template-columns:minmax(12rem,.8fr) minmax(0,2.55fr) minmax(12rem,.95fr);gap:1rem;align-items:start}
-.panel,.brief,.analysis>article{background:#fff;border:1px solid var(--line);border-radius:.55rem;padding:1rem 1.2rem;margin:0 0 1rem}
-.brief{border-left:4px solid var(--blue)}.column{min-width:0}
-.side-links{padding:0;list-style:none}.side-links li{border-bottom:1px solid var(--line);padding:.45rem 0}.side-links li:last-child{border:0}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem}.controls[hidden]{display:none}.controls label{font-weight:650}.controls input,.controls select{width:100%;font:inherit;padding:.45rem;background:white;color:inherit;border:1px solid #8199ae;border-radius:.25rem}
-.record{padding:.85rem 0;border-top:1px solid var(--line)}.record p:last-child{margin-bottom:0}.meta{color:var(--muted);font-size:.88rem}.analysis dd{margin:0 0 .85rem}.analysis dt{color:var(--navy)}
+body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.6 var(--serif)}
+a{color:var(--accent);text-underline-offset:.16em}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(2.35rem,6vw,4.25rem);font-weight:700;letter-spacing:-.025em}h2{font-size:1.65rem}h3{font-size:1.16rem}p{margin:.55em 0 .95em}
+.mast,.tabs,.hub{width:min(100% - 2rem,76rem);margin-inline:auto}
+.mast{padding:1rem 0 2.2rem;border-bottom:1px solid var(--line)}
+.mast p:first-child,.report-kind,.tabs,.meta,.controls,.side-links,.skip{font: .875rem/1.5 system-ui,sans-serif}
+.report-kind{border-bottom:3px double var(--ink);padding:.8rem 0 .55rem;margin:1.5rem 0 1.8rem;font-weight:700}
+.subtitle{max-width:var(--measure);font-size:1.27rem}
+.byline{margin:.7rem 0 .1rem;font-weight:700}
+.report-date{color:var(--muted);margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-weight:650}
+.hub{padding:1.65rem 0 2rem;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,4fr) minmax(10rem,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.column{min-width:0;max-width:var(--measure)}
+.panel,.brief,.analysis>article{margin:0 0 1.75rem}
+.brief{border-bottom:3px double var(--ink);padding-bottom:1rem}
+.analysis>article,.column>.panel{border-top:1px solid var(--line);padding-top:1rem;scroll-margin-top:1rem}
+.column>.panel h2,.directory h2,.hub>aside h2{font-size:1.35rem}
+.side-links{padding:0;list-style:none}.side-links li{border-bottom:1px solid var(--line);padding:.55rem 0}.side-links li:last-child{border:0}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem}.controls[hidden]{display:none}.controls label{font-weight:650}.controls input,.controls select{width:100%;font:inherit;padding:.43rem;background:white;color:inherit;border:1px solid #777;border-radius:0}
+.record{padding:.7rem 0;border-top:1px solid var(--line)}.record p:last-child{margin-bottom:0}.meta{color:var(--muted)}.analysis dd{margin:0 0 .8rem}.analysis dt{font-weight:700}
+.refs li{margin-bottom:.5rem;overflow-wrap:anywhere}
 .skip{position:absolute;left:1rem;top:-6rem;background:white;padding:.5rem;z-index:1}.skip:focus{top:1rem}
-@media(max-width:67rem){.hub{grid-template-columns:minmax(11rem,1fr) minmax(0,3fr)}.directory{grid-column:2}}
-@media(max-width:44rem){.hub{display:block}.controls{grid-template-columns:1fr}.side-links{margin-bottom:0}}
+@media(max-width:66rem){.hub{grid-template-columns:minmax(10rem,1fr) minmax(0,4fr)}.directory{grid-column:2}}
+@media(max-width:46rem){.hub{display:block}.controls{grid-template-columns:1fr}.hub>aside{padding-bottom:.4rem}.side-links{margin-bottom:0}}
+@media print{
+  @page{size:letter;margin:.75in}
+  body{font-size:11pt;color:#000;line-height:1.42}
+  a{color:inherit;text-decoration:none}
+  .mast,.hub{width:auto}.hub{display:block;padding-top:1rem}.column{max-width:none}
+  .mast{padding:0 0 1rem}.mast h1{font-size:28pt}.subtitle{font-size:13pt}
+  .skip,.mast>p:first-child,.tabs,.hub>aside,.controls,#count,#updates{display:none}
+  h1,h2,h3{break-after:avoid}.record,.refs li{break-inside:avoid}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to research</a>
 <header class="mast">
   <p><a href="/#transhumanism">Homepage</a> / <a href="/future-watch/">Future Watch</a> / Transhumanism</p>
+  <p class="report-kind">Future Watch Research Report</p>
   <h1>When can we begin to live forever?</h1>
-  <p>A research hub for merging with AI, extending what the body can do with machines, and asking whether consciousness could continue on a computer.</p>
+  <p class="subtitle">Human–AI integration, machine embodiment, and the prospects for digital continuity</p>
+  <p class="byline">By Doug Garceau</p>
+  <p class="report-date"><time datetime="2026-12-27">December 27, 2026</time></p>
 </header>
 <nav class="tabs" aria-label="Research hub">
-  <a href="#evidence">Papers and trials</a><a href="#updates">Latest updates</a><a href="#milestones">Milestones</a><a href="#directory">Labs and datasets</a><a href="#route">Where to start</a>
+  <a href="#evidence">Papers and trials</a><a href="#updates">Latest updates</a><a href="#milestones">Milestones</a><a href="#directory">Labs and datasets</a><a href="#route">Where to start</a><a href="#references">References</a>
 </nav>
 <main class="hub" id="main">
   <aside class="panel" aria-labelledby="topics">
@@ -48,8 +69,7 @@ h1,h2,h3{line-height:1.15;margin:.15em 0 .45em}h1,h2{font-family:Georgia,serif}h
   </aside>
   <div class="column">
     <section class="brief" aria-labelledby="assessment">
-      <p class="meta">Research baseline · <time datetime="2026-12-27">December 27, 2026</time></p>
-      <h2 id="assessment">Where the evidence stands</h2>
+      <h2 id="assessment">Abstract</h2>
       <p>Human studies have demonstrated decoding attempted speech and restoring selected movement functions. Elective neural augmentation, functional emulation of a particular human brain, and transfer of conscious experience have no demonstrated pathway to availability or evidence-based date.</p>
     </section>
     <section class="panel" id="evidence" aria-labelledby="evidence-heading">
@@ -75,7 +95,7 @@ h1,h2,h3{line-height:1.15;margin:.15em 0 .45em}h1,h2{font-family:Georgia,serif}h
       <p><a href="/future-watch/#fw-transhumanism">Open the full news feed</a></p>
     </section>
     <div class="analysis"><article id="route">
-<h2>Where you can start</h2>
+<h2>1. Where you can start</h2>
 <p>You can start integrating AI into your daily work now. A brain link for elective augmentation, a functional emulation of your brain, and the transfer of your conscious experience have no evidence-based availability dates. Each requires a different breakthrough.</p>
 <ol>
 <li><strong>Build a voice-first AI workstation.</strong> Use a headset or microphone to dictate, ask for context, and check the results aloud. Give it access to a selected set of your notes and projects with clear permissions. Measure how often it retrieves the right source, how much time it saves, and what you still have to correct.</li>
@@ -84,27 +104,27 @@ h1,h2,h3{line-height:1.15;margin:.15em 0 .45em}h1,h2{font-family:Georgia,serif}h
 </ol>
 </article>
 <article id="interfaces">
-<h2>What it means to merge with AI</h2>
-<p>A brain–computer interface can turn a specific pattern of neural activity into a computer command. In a 2024 single-participant ALS study, a speech decoder reached about 32 words per minute at 97.5% word accuracy after training. A separate 2025 study used cortical recordings to drive streaming voice synthesis. These systems decode attempted speech. An AI assistant could receive those words on a computer and return a reply through audio. <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2314132">NEJM speech study</a> · <a href="https://www.nature.com/articles/s41593-025-01905-6">Nature Neuroscience streaming study</a></p>
-<p>Direct neural input is a separate engineering problem. A system that delivers a useful sensation needs controlled stimulation and reproducible perception. A system that delivers the meaning of an AI-generated explanation would need to demonstrate that users can understand new information through stimulation alone. Useful tests would use blinded, unfamiliar messages, report error rates and calibration, and show sustained performance across participants. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/implanted-brain-computer-interface-bci-devices-patients-paralysis-or-amputation-non-clinical-testing">FDA guidance for implanted BCIs</a></p>
+<h2>2. What it means to merge with AI</h2>
+<p>A brain–computer interface can turn a specific pattern of neural activity into a computer command. In a 2024 single-participant ALS study, a speech decoder reached about 32 words per minute at 97.5% word accuracy after training. A separate 2025 study used cortical recordings to drive streaming voice synthesis. These systems decode attempted speech. An AI assistant could receive those words on a computer and return a reply through audio. <a href="#ref-1" aria-label="Reference 1, NEJM speech study">[1]</a> · <a href="#ref-2" aria-label="Reference 2, Nature Neuroscience streaming study">[2]</a></p>
+<p>Direct neural input is a separate engineering problem. A system that delivers a useful sensation needs controlled stimulation and reproducible perception. A system that delivers the meaning of an AI-generated explanation would need to demonstrate that users can understand new information through stimulation alone. Useful tests would use blinded, unfamiliar messages, report error rates and calibration, and show sustained performance across participants. <a href="#ref-3" aria-label="Reference 3, FDA guidance for implanted BCIs">[3]</a></p>
 </article>
 <article id="bionics">
-<h2>What machines can take over from the body</h2>
-<p>Powered exoskeletons and bionic prostheses address concrete functions such as walking, grasping and sensing. FDA records describe the ReWalk 7 as a prescription lower-limb exoskeleton with specified spinal-cord injury indications, training and supervision requirements. A separate brain–spine interface study used cortical signals to control spinal stimulation in one person with chronic tetraplegia. <a href="https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241822.pdf">FDA ReWalk 7 decision and indications</a> · <a href="https://www.nature.com/articles/s41586-023-06094-5">Nature brain–spine interface study</a></p>
+<h2>3. What machines can take over from the body</h2>
+<p>Powered exoskeletons and bionic prostheses address concrete functions such as walking, grasping and sensing. FDA records describe the ReWalk 7 as a prescription lower-limb exoskeleton with specified spinal-cord injury indications, training and supervision requirements. A separate brain–spine interface study used cortical signals to control spinal stimulation in one person with chronic tetraplegia. <a href="#ref-4" aria-label="Reference 4, FDA ReWalk 7 decision and indications">[4]</a> · <a href="#ref-5" aria-label="Reference 5, Nature brain–spine interface study">[5]</a></p>
 <p>Track real-world independence, operating time, falls and other adverse events, the number of participants, and how often a specialist must intervene. A machine can replace or restore one function while the person continues to rely on their living brain. That makes bionics a route to greater capability and independence.</p>
 </article>
 <article id="emulation">
-<h2>What it would take to upload a brain</h2>
-<p>Researchers have reconstructed approximately 139,000 neurons and 50 million chemical synapses in an adult fruit fly brain. A nanoscale reconstruction of about one cubic millimeter of human temporal cortex mapped roughly 150 million synapses. These are structural datasets. A functional emulation would also need to establish which dynamic states matter, how to measure or infer them, and how to reproduce the effects of learning and new inputs. <a href="https://www.nature.com/articles/s41586-024-07558-y">Nature fly connectome</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38723085/">Science human cortex reconstruction</a></p>
+<h2>4. What it would take to upload a brain</h2>
+<p>Researchers have reconstructed approximately 139,000 neurons and 50 million chemical synapses in an adult fruit fly brain. A nanoscale reconstruction of about one cubic millimeter of human temporal cortex mapped roughly 150 million synapses. These are structural datasets. A functional emulation would also need to establish which dynamic states matter, how to measure or infer them, and how to reproduce the effects of learning and new inputs. <a href="#ref-6" aria-label="Reference 6, Nature fly connectome">[6]</a> · <a href="#ref-7" aria-label="Reference 7, Science human cortex reconstruction">[7]</a></p>
 <p>The test for emulation is prediction. Can a model predict previously unseen neural activity and behavior, adapt to new experiences, and respond correctly to interventions? A model of a particular person would also need to demonstrate preservation of that person's memories and abilities using tasks excluded from training. Cloud hosting supplies computation and storage. The unresolved problem is knowing what to measure and what to run.</p>
 </article>
 <article id="continuity">
-<h2>Would the person who wakes up be you?</h2>
+<h2>5. Would the person who wakes up be you?</h2>
 <p>A digital replica can use your recorded history and imitate your manner of speaking. An emulation would aim to reproduce how the underlying brain works. Continuity is the further claim that <em>your current first-person experience</em> carries on in that system. Suppose the original person and the copy could speak at the same time and both said they remembered being you. Their testimony would give evidence about what each remembers and reports. It would leave the personal continuity question unresolved.</p>
 <p>Gradual neural replacement is another proposal. It would require replacing local functions while preserving their interaction with the rest of the brain through learning and change. Maintaining function throughout such a process would be a demanding scientific milestone. Whether it would establish continuity of experience is an open question, with no accepted test that could certify a transfer.</p>
 </article>
 <article id="milestones">
-<h2>What would change the answer?</h2>
+<h2>6. What would change the answer?</h2>
 <dl>
 <dt><strong>Human–AI integration</strong></dt><dd>Independent replication of durable at-home brain-to-device control, followed by direct neural input that communicates novel information reliably.</dd>
 <dt><strong>Bionics and machine embodiment</strong></dt><dd>Multi-participant evidence of sustained independence with usable sensory feedback and realistic maintenance demands.</dd>
@@ -113,7 +133,7 @@ h1,h2,h3{line-height:1.15;margin:.15em 0 .45em}h1,h2{font-family:Georgia,serif}h
 </dl>
 <p><a href="/future-watch/#fw-transhumanism">Follow the Transhumanism news feed</a></p>
 </article>
-</div>
+<section class="panel" id="references"><h2>References</h2><ol class="refs"><li id="ref-1"><a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2314132">NEJM speech study</a></li><li id="ref-2"><a href="https://www.nature.com/articles/s41593-025-01905-6">Nature Neuroscience streaming study</a></li><li id="ref-3"><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/implanted-brain-computer-interface-bci-devices-patients-paralysis-or-amputation-non-clinical-testing">FDA guidance for implanted BCIs</a></li><li id="ref-4"><a href="https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241822.pdf">FDA ReWalk 7 decision and indications</a></li><li id="ref-5"><a href="https://www.nature.com/articles/s41586-023-06094-5">Nature brain–spine interface study</a></li><li id="ref-6"><a href="https://www.nature.com/articles/s41586-024-07558-y">Nature fly connectome</a></li><li id="ref-7"><a href="https://pubmed.ncbi.nlm.nih.gov/38723085/">Science human cortex reconstruction</a></li></ol></section></div>
   </div>
   <aside class="panel directory" id="directory" aria-labelledby="directory-heading">
     <h2 id="directory-heading">Labs and datasets</h2>
