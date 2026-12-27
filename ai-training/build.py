@@ -55,10 +55,20 @@ def requirement(x):
 
 def job_lesson(s):
     """One featured job. Requirements come from ai-jobs/jobs.json; the lesson keeps a copy for when the listing closes."""
-    if s['job'] in jobs: s['requirements'] = jobs[s['job']].get('requirements', [])
+    job = jobs.get(s['job'])
+    if job:
+        s['requirements'] = job.get('requirements', [])
+    closed = job.get('closed') if job else None
+    sources = []
+    for name, url in s['sources']:
+        if closed and url == job['url']:
+            continue
+        sources.append(out_link(url, name))
+    status = '<p class="fine">Archived lesson. This job listing has closed.</p>' if closed else ''
+    citations = '<p class="fine">Sources: ' + ', '.join(sources) + '.</p>' if sources else ''
     out = [f'<details id="training-job-{s["job"]}"><summary><span>{html.escape(s["title"])}</span></summary><div class="in">',
            '<h4 class="co">The company</h4>', block({'list': s['company']}),
-           '<p class="fine">Sources: ' + ', '.join(out_link(u, n) for n, u in s['sources']) + '.</p>',
+           status, citations,
            '<h4>What the posting asks for</h4><ul>', *map(requirement, s['requirements']), '</ul>',
            '<h4>You must know:</h4>', block({'list': s['know']}), video(s['video']), *practice_and_test(s)]
     return ''.join(out) + '</div></details>'
