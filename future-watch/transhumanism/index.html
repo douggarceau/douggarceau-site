@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human–AI Integration Through Brain–Computer Interfaces | Transhumanism Research</title>
+<title>Human–AI Integration and the Continuity of Consciousness | Transhumanism Research</title>
 <meta name="description" content="A technical research report on bidirectional human–AI coupling, with whole-brain emulation, preserved neural tissue, and subjective continuity as longer-horizon questions.">
 <link rel="canonical" href="https://douggarceau.com/future-watch/transhumanism/">
 <style>
@@ -70,7 +70,7 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(1.7rem,3.6vw,2.6rem
 <header class="mast">
   <p><a href="/#transhumanism">Homepage</a> / <a href="/future-watch/">Future Watch</a> / Transhumanism</p>
   <p class="report-kind">Doug Garceau AI Labs Research Report</p>
-  <h1>Human–AI Integration Through Brain–Computer Interfaces</h1>
+  <h1>Human–AI Integration and the Continuity of Consciousness</h1>
   <p class="byline">By Doug Garceau</p>
   <p class="report-date"><time datetime="2026-12-27">December 27, 2026</time></p>
 </header>
@@ -91,7 +91,13 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(1.7rem,3.6vw,2.6rem
   <div class="column">
     <section class="brief" aria-labelledby="assessment">
       <h2 id="assessment">Abstract</h2>
-      <p>The primary research question is whether brain–computer interfaces can support durable, bidirectional information exchange between a person and an AI system. Implanted decoders already support specified communication and control tasks. The next threshold is reproducible neural input, tested on information the participant could not obtain through ordinary sensory cues. Whole-brain emulation, computational interfacing with preserved neural tissue, and subjective continuity are longer-horizon questions with independent validation criteria.</p>
+      <p>What would it take to merge a human mind with AI, and what evidence could show that first-person experience continued after an upload? Implanted decoders already support specific communication and control tasks. A faithful emulation could reproduce memories and behavior. If a continuation and a duplicate predict the same observations, those observations establish fidelity while leaving subjective continuity unresolved.</p>
+      <h3>Research milestones</h3>
+      <ol>
+        <li><a href="#interfaces">Two-way neural communication</a>. Demonstrate reliable information exchange in both directions, including a stimulation channel tested without ordinary sensory cues.</li>
+        <li><a href="#emulation">Individual-specific brain emulation</a>. Predict previously unseen behavior and neural responses better than a generic model and an anatomy-only baseline.</li>
+        <li><a href="#continuity">First-person continuity</a>. Specify an observation that would distinguish continuation of experience from a faithful duplicate. The evidence reviewed here supplies no validated test.</li>
+      </ol>
     </section>
     <div class="analysis"><article id="route">
 <h2>1. Scope and methods</h2>
@@ -158,7 +164,18 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(1.7rem,3.6vw,2.6rem
     </section>
     <section class="panel" id="updates" aria-labelledby="updates-heading">
       <h2 id="updates-heading" class="seal-heading"><span class="labs-seal" aria-hidden="true"><strong>DG</strong><small>AI LABS</small></span>Latest Transhumanism updates</h2>
-      <div id="news"><article class="news-record" id="bci-evidence-level-dec26"><div class="meta">Human augmentation · Sponsor and trial registry check · <time datetime="2026-12-26">Dec 26</time></div><h3>Implant outcomes depend on use outside supervised sessions</h3><p>The December 26 check of Neuralink and its LINK registry surfaced the previously reported first ALS study implant. A new surgery or updated outcome remained unverified for this edition. For investigators evaluating human augmentation, the registered safety and unassisted-use outcomes are the appropriate milestones to track. They address assistive device control. Whole-brain emulation would require an entirely different body of evidence.</p><p><a href="https://clinicaltrials.gov/study/NCT07990801">LINK trial registry →</a> · <a href="https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study/">Sponsor’s surgery disclosure →</a> · <a href="/future-watch/research/#extended-life">Embodiment and emulation evidence →</a></p></article></div>
+      <div id="milestone-filter" class="controls" hidden>
+        <label for="news-milestone">Filter updates by milestone
+          <select id="news-milestone">
+            <option value="">All updates</option>
+            <option value="neural-communication">Two-way neural communication</option>
+            <option value="brain-emulation">Individual-specific brain emulation</option>
+            <option value="first-person-continuity">First-person continuity</option>
+          </select>
+        </label>
+      </div>
+      <p id="news-empty" role="status" hidden>No published updates for this milestone.</p>
+      <div id="news"><article class="news-record" id="bci-evidence-level-dec26" data-milestone="neural-communication"><div class="meta">Two-way neural communication · Sponsor and trial registry check · <time datetime="2026-12-26">Dec 26</time></div><h3>Implant outcomes depend on use outside supervised sessions</h3><p>The December 26 check of Neuralink and its LINK registry surfaced the previously reported first ALS study implant. A new surgery or updated outcome remained unverified for this edition. For investigators evaluating human augmentation, the registered safety and unassisted-use outcomes are the appropriate milestones to track. They address assistive device control. Whole-brain emulation would require an entirely different body of evidence.</p><p class="milestone-impact">Milestone evidence: Trial scope identifies safety and unassisted use as outcomes to watch. This update supplies no new outcome or evidence of reliable two-way information transfer.</p><p><a href="https://clinicaltrials.gov/study/NCT07990801">LINK trial registry →</a> · <a href="https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study/">Sponsor’s surgery disclosure →</a> · <a href="/future-watch/research/#extended-life">Embodiment and emulation evidence →</a></p></article></div>
       <p id="news-status" role="status"></p>
       <noscript><p><a href="/future-watch/#fw-transhumanism">Read the Transhumanism news archive</a></p></noscript>
     </section>
@@ -197,6 +214,18 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(1.7rem,3.6vw,2.6rem
   }
   query.addEventListener("input", updateResults);
   controls.addEventListener("change", updateResults);
+  const list = document.getElementById("news");
+  const milestoneFilter = document.getElementById("news-milestone");
+  function filterNews() {
+    let visible = 0;
+    for (const article of list.children) {
+      article.hidden = Boolean(milestoneFilter.value) && article.dataset.milestone !== milestoneFilter.value;
+      if (!article.hidden) visible++;
+    }
+    document.getElementById("news-empty").hidden = visible > 0;
+  }
+  milestoneFilter.addEventListener("change", filterNews);
+  document.getElementById("milestone-filter").hidden = false;
   fetch("/future-watch/").then(response => {
     if (!response.ok) throw new Error("News unavailable");
     return response.text();
@@ -208,11 +237,11 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(1.7rem,3.6vw,2.6rem
       second.querySelector("time").dateTime.localeCompare(first.querySelector("time").dateTime));
     if (!stories.length) throw new Error("News unavailable");
 
-    const list = document.getElementById("news");
     list.replaceChildren(...stories.map(story => {
       const article = document.createElement("article");
       article.className = "news-record";
       article.id = story.id;
+      article.dataset.milestone = story.dataset.milestone || "";
       const metadata = document.createElement("p");
       metadata.className = "meta";
       metadata.textContent = story.querySelector(".fw-meta")?.textContent
@@ -243,6 +272,7 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(1.7rem,3.6vw,2.6rem
       }
       return article;
     }));
+    filterNews();
     const article = document.getElementById(location.hash.slice(1));
     if (article && list.contains(article)) article.scrollIntoView();
   }).catch(() => {
