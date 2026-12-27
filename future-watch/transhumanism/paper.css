@@ -66,13 +66,13 @@
 }
 .transhumanism-paper { font: 1.0625rem/1.55 var(--paper-text); }
 .transhumanism-paper .research-banner { background: var(--paper-red); }
-.transhumanism-paper .research-banner a { color: var(--paper); }
+.transhumanism-paper .research-banner a { color: var(--paper) !important; }
 .transhumanism-paper :is(.research-banner,.meta,.tabs,.side-links,.controls,.report-kind,.mast p:first-child) { font-family: var(--paper-text); }
 .transhumanism-paper .news-record { border-top: 1px solid var(--paper-rule); padding-block: 1rem; scroll-margin-top: 1rem; }
 .transhumanism-paper .news-record > :last-child { margin-bottom: 0; }
 @media print {
   .transhumanism-paper { font-size: 11pt; }
   .transhumanism-paper .research-banner { background: var(--paper); }
-  .transhumanism-paper .research-banner a { color: var(--paper-red); }
+  .transhumanism-paper .research-banner a { color: var(--paper-red) !important; }
   .transhumanism-paper .news-record { break-inside: avoid; }
 }
