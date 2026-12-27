@@ -1,0 +1,43 @@
+{
+ "filed": "data/tomoe_turning_prereg9.json",
+ "new_osaka_city_units_this_session": 0,
+ "T18": {
+  "units": 8,
+  "right": 1,
+  "left": 7,
+  "required": 10,
+  "testable": false,
+  "result": "untestable after the two sessions allowed (8 units, 10 required)"
+ },
+ "bound": {
+  "best_case_share_right_at_10_units": 0.3,
+  "extra_all_right_units_needed_for_70pct": 16,
+  "note": "Even if the next two units were both R, the share would be 30 percent, far under 70 percent; T18 could be met only after 16 further units in a row, all R."
+ },
+ "exploratory": {
+  "binomial_p_8_units": 0.0703,
+  "fisher_vs_kyoto": 0.00094
+ },
+ "volumes_read_this_session": [
+  "Osaka City FY2003 annual volume (2004): no whirl tiles",
+  "Osaka City FY2012 annual volume (2014): 2 whirl tiles, no direction word",
+  "Osaka-jo OS06-7 (2007), re-read: whirl tiles, no direction word (already counted as none in cycle 31)",
+  "Three Osaka City catalogue sheets (re-read): no whirl round eave tiles",
+  "Fallback, Nara City annual reports FY2019 (2022) and FY2020 (2023): no whirl tile described"
+ ],
+ "excluded_other_institute": {
+  "report": "Osaka Prefecture Cultural Properties Center, Osaka-jo ato 5 (2015)",
+  "tiles": {
+   "708": "R",
+   "709+710": "L (stated likely same mold; one unit)"
+  },
+  "units_R": 1,
+  "units_L": 1,
+  "note": "Read verbatim this session (cycle 31 saw it only in a summary). Not counted: another institute, not named in the filed fallback. 14 further whirl tiles there and 17 in Osaka-jo ato 6 (2016) have no direction word."
+ },
+ "refused": [
+  "Osaka City FY2001-2002 volume (file 66114)",
+  "Namba 1-chome site B report (file 66295)"
+ ],
+ "reading_rule_found": false
+}
