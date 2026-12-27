@@ -85,7 +85,7 @@
 .project-nav .career-paper-link {
   padding: .55rem .8rem;
   border: 1px solid var(--paper-red);
-  color: var(--paper-red);
+  color: var(--paper-red) !important;
   font: 650 .9rem/1.35 var(--paper-text);
 }
 :is(#ai-training,#ai-jobs) {
