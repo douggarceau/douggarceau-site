@@ -53,7 +53,7 @@
   var s = document.createElement('script'); s.src = '/research-support.js?v=5'; s.defer = true; document.head.appendChild(s);
 })();
 
-(function(){if(!location.pathname.startsWith('/constance/'))return;
+(function(){if(!location.pathname.startsWith('/the-names-he-carried/research/nans-data/'))return;
  var sheet=document.createElement('link');
  sheet.rel='stylesheet';sheet.href='/reading.css?v=1';document.head.appendChild(sheet);
 })();

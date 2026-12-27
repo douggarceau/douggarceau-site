@@ -10,6 +10,8 @@
 - The Names He Carried box on the home page holds the cover, Read the book and one plain link, Research File. No dropdowns, questions or theories.
 - Anything that is not the book goes in the Research File, `research/index.html` (owner: "if its non book related it goes in the research file"). Link new findings from there, never from either front page.
 
+- Nan’s Data (Constance Darcy Douglas) lives at `the-names-he-carried/research/nans-data/`, linked only from the Research File (owner, Dec 27, 2026: "for now remove nans book put it under nans data inside the research folder. its not really a book yet"). Never call it a book or link it from a front page until the owner says so. `/constance/` only forwards there.
+
 ## Agnes Brown section (/agnes-brown/)
 - /agnes-brown/index.html is the hub that lists every Agnes page. Never replace it with a single article; put each new article in its own folder (e.g. /agnes-brown/<topic>/index.html).
 - Register every new page in agnes-brown/pages.json, then run `python3 agnes-brown/build.py` to rebuild the hub list.
