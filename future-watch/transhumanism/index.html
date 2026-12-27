@@ -44,7 +44,7 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(2.35rem,6vw,4.25rem
 }
 
 .research-banner{background:#750014;color:#fff}
-.research-banner-inner{width:min(100% - 2rem,76rem);margin-inline:auto;padding:1.1rem 0;display:flex;align-items:baseline;justify-content:space-between;gap:.35rem 1.5rem;flex-wrap:wrap}
+.research-banner-inner{width:min(100% - 2rem,76rem);margin-inline:auto;padding:1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.35rem 1.5rem;flex-wrap:wrap}
 .research-banner,.research-banner a{font-family:"Neue Haas Grotesk Display","Neue Haas Grotesk Display Pro","Neue Haas Grotesk",Arial,sans-serif;color:#fff}
 .research-banner a{font-size:clamp(1.35rem,3vw,2rem);font-weight:700;line-height:1;text-decoration:none;letter-spacing:-.025em}
 .research-banner a:hover{text-decoration:underline}
@@ -52,7 +52,11 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(2.35rem,6vw,4.25rem
 .research-banner span{font-family:"Neue Haas Grotesk Text","Neue Haas Grotesk Text Pro","Neue Haas Grotesk",Arial,sans-serif;font-size:1rem}
 @media print{.research-banner{background:#fff;color:#750014;border-bottom:2px solid #750014}.research-banner a{color:#750014}.research-banner-inner{width:auto;padding:.4rem 0}}
 .research-banner .labs-wordmark{display:inline-flex;gap:.65rem;align-items:center}
-.research-banner .labs-monogram{display:grid;place-items:center;inline-size:2.25rem;block-size:2.25rem;border:2px solid currentColor;font:700 .8rem/1 Arial,sans-serif;letter-spacing:.06em;flex:none}
+.research-banner .labs-seal{display:grid;align-content:center;justify-items:center;gap:.12rem;inline-size:clamp(4.75rem,10vw,6.5rem);aspect-ratio:1;flex:none;border:4px double #750014;outline:2px solid #fff;border-radius:50%;background:#fff;color:#750014;font-family:Georgia,serif;line-height:1;letter-spacing:0}
+.research-banner .labs-seal strong{font-size:clamp(1.3rem,4vw,2rem)}
+.research-banner .labs-seal small{border-top:1px solid currentColor;padding-top:.2rem;font:700 .58rem/1 Arial,sans-serif;letter-spacing:.08em}
+@media(max-width:36rem){.research-banner-inner{gap:.65rem}.research-banner .labs-wordmark{min-width:0;line-height:1.15}}
+@media print{.research-banner .labs-seal{inline-size:3.75rem}}
 </style>
 <link rel="stylesheet" href="/future-watch/transhumanism/paper.css?v=1">
 </head>
@@ -60,7 +64,7 @@ h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(2.35rem,6vw,4.25rem
 <a class="skip" href="#main">Skip to research</a>
 <div class="research-banner">
   <div class="research-banner-inner">
-    <a class="labs-wordmark" href="/#transhumanism"><span class="labs-monogram" aria-hidden="true">DG</span> Doug Garceau AI Labs</a>
+    <a class="labs-wordmark" href="/#transhumanism"><span class="labs-seal" aria-hidden="true"><strong>DG</strong><small>AI LABS</small></span> Doug Garceau AI Labs</a>
     <span>Transhumanism Research</span>
   </div>
 </div>
