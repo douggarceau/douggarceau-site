@@ -2,7 +2,7 @@
 cast metal seals in the excavated Sapalli-culture corpus (Uzbekistan, Bronze Age)?
 
 Data: the catalogue design field of K. Kaniuth and A. Shaydullaev, 'The Sapalli Culture Seal Corpus', Corpus of
-Indus Seals and Inscriptions 3.3 (Helsinki 2022), catalogue pp. 476-495, read as text in cycle 19.
+Indus Seals and Inscriptions 3.3 (Helsinki 2022), data section pp. 667-675 (per-entry design field; pp. 476-495 are plate labels only), read as text in cycle 19 and re-verified in cycle 33.
 Only actual seals made of metal or stone are compared (impressions, clay, terracotta and wood pieces, cylinder seals
 and beads are left out). Counts are typed in below entry by entry so they can be checked against the catalogue.
 
@@ -27,7 +27,7 @@ stone_total = 9 + 4 + 1 + 2
 stone = {"chiral": ["Sap-14 (swastika?)", "Dza-16 (spiral)"], "cross": ["Sap-10", "Dza-10", "Dza-11", "Dza-12"]}
 
 out = {"investigation": "INV-010", "agenda": "Q-039", "cycle": 19, "source": URL,
-       "pages": "catalogue pp. 476-495 (design field)", "metal_seals": metal_total, "stone_seals": stone_total,
+       "pages": "data section pp. 667-675 (design field); plates pp. 476-495", "verified": "2026-12-27 (cycle 33)", "metal_seals": metal_total, "stone_seals": stone_total,
        "entries": {"metal": metal, "stone": stone}, "tests": []}
 for k in ["chiral", "cross"]:
     a, b = len(metal[k]), len(stone[k])

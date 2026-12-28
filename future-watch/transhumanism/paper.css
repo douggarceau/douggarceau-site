@@ -1,0 +1,180 @@
+/* Transhumanism research publication surfaces. */
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper,#ai-training,#ai-jobs,.career-textbook,.career-paper-link) {
+  --paper: #ffffff;
+  --paper-ink: #000000;
+  --paper-red: #750014;
+  --paper-rule: #8b959e;
+  --paper-text: "Neue Haas Grotesk Text", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk", Helvetica, Arial, sans-serif;
+  --publication-page: var(--paper);
+  --publication-panel: var(--paper);
+  --publication-ink: var(--paper-ink);
+  --publication-edge: var(--paper-rule);
+  --publication-text: var(--paper-text);
+  --publication-ui: var(--paper-text);
+  --publication-title: var(--paper-display);
+  --paper-display: "Neue Haas Grotesk Display", "Neue Haas Grotesk Display Pro", var(--paper-text);
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--paper-text);
+}
+:is(#transhumanism,#fw-transhumanism) {
+  border: 1px solid var(--paper-rule);
+  border-top: 5px solid var(--paper-red);
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper) :is(h1,h2,h3,h4) {
+  font-family: var(--paper-display);
+  color: var(--paper-ink);
+}
+:is(#transhumanism,#fw-transhumanism) :is(h2,h3,h4) {
+  font-family: var(--paper-display) !important;
+  color: var(--paper-ink) !important;
+}
+:is(#transhumanism,#fw-transhumanism) :is(p,li,a,time,.fw-meta) {
+  font-family: var(--paper-text) !important;
+  color: var(--paper-ink);
+}
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper) a {
+  color: var(--paper-red);
+  text-underline-offset: .16em;
+}
+:is(#transhumanism,#fw-transhumanism) :is(a,.lk a) {
+  color: var(--paper-red) !important;
+  overflow-wrap: anywhere;
+}
+:is(#transhumanism,#fw-transhumanism,.transhumanism-paper) a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#transhumanism .lk a {
+  background: var(--paper);
+  border: 1px solid var(--paper-red);
+  border-radius: 0;
+}
+#transhumanism .lk a:hover { text-decoration: underline; }
+#transhumanism .rows > li, #fw-transhumanism .fw-row + .fw-row {
+  border-color: var(--paper-rule);
+}
+#fw-transhumanism .fw-row { padding-inline: 0; }
+#fw-transhumanism .fw-meta, #fw-transhumanism .fw-meta time {
+  color: #444;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.transhumanism-paper { font: 1.0625rem/1.55 var(--paper-text); }
+.transhumanism-paper .research-banner { background: var(--paper-red); }
+.transhumanism-paper .research-banner a { color: var(--paper) !important; }
+.transhumanism-paper :is(.research-banner,.meta,.tabs,.side-links,.controls,.report-kind,.mast p:first-child) { font-family: var(--paper-text); }
+.transhumanism-paper .news-record { border-top: 1px solid var(--paper-rule); padding-block: 1rem; scroll-margin-top: 1rem; }
+.transhumanism-paper .news-record > :last-child { margin-bottom: 0; }
+@media print {
+  .transhumanism-paper { font-size: 11pt; }
+  .transhumanism-paper .research-banner { background: var(--paper); }
+  .transhumanism-paper .research-banner a { color: var(--paper-red) !important; }
+  .transhumanism-paper .news-record { break-inside: avoid; }
+}
+
+.seal-heading{display:flex;align-items:center;gap:.65rem}
+.seal-heading .labs-seal{display:grid;align-content:center;justify-items:center;gap:.12rem;inline-size:3rem;aspect-ratio:1;flex:none;border:3px double #750014;border-radius:50%;background:#fff;color:#750014;font:700 .95rem/1 Georgia,serif}
+.seal-heading .labs-seal small{border-top:1px solid currentColor;padding-top:.14rem;font:700 .43rem/1 Arial,sans-serif!important;color:#750014;letter-spacing:0}
+
+/* Career center and textbook pages use the same publication palette. */
+.project-nav .career-paper-link {
+  padding: .55rem .8rem;
+  border: 1px solid var(--paper-red);
+  color: var(--paper-red) !important;
+  font: 650 .9rem/1.35 var(--paper-text);
+}
+:is(#ai-training,#ai-jobs) {
+  --ink: var(--paper-ink);
+  --lt: #404040;
+  --yel: var(--paper-red);
+  --line: var(--paper-rule);
+  --hd: var(--paper-display);
+  --lb: var(--paper-text);
+  --tx: var(--paper-text);
+  border: 1px solid var(--paper-rule);
+  border-top: 5px solid var(--paper-red);
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(.75rem, 2.5vw, 1.5rem);
+  margin: 0 0 1rem;
+  font: 1.0625rem/1.55 var(--paper-text);
+}
+:is(#ai-training,#ai-jobs) :is(h1,h2,h3,h4) {
+  color: var(--paper-ink);
+}
+:is(#ai-training,#ai-jobs) :is(details,.jl .job,.tip,.cp,blockquote,input,select,button) {
+  background: var(--paper);
+  border-color: var(--paper-rule);
+  border-radius: 0;
+}
+:is(#ai-training,#ai-jobs) details > summary {
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+:is(#ai-training,#ai-jobs) summary:hover {
+  color: var(--paper-red);
+}
+:is(#ai-training,#ai-jobs) :is(.plain li,.qs > li,.newrow) {
+  border-color: var(--paper-rule);
+}
+:is(#ai-training,#ai-jobs) :is(a,.lk a) {
+  color: var(--paper-red);
+  text-underline-offset: .16em;
+}
+:is(#ai-training,#ai-jobs) :is(.lk a,.lk a.go,.sbtn,.jm) {
+  background: var(--paper);
+  border: 1px solid var(--paper-red);
+  border-radius: 0;
+  color: var(--paper-red);
+}
+:is(#ai-training,#ai-jobs) :is(.lk a,.sbtn,.jm):hover {
+  background: var(--paper-red);
+  color: var(--paper);
+}
+:is(#ai-training,#ai-jobs) :is(a,summary,input,select,button):focus-visible,
+.project-nav .career-paper-link:focus-visible {
+  outline: 2px solid var(--paper-red);
+  outline-offset: 3px;
+}
+#ai-training .fin input { accent-color: var(--paper-red); }
+#ai-training .in .now { background: #f7edf0; box-shadow: none; }
+#ai-jobs .jt :is(input,select) { color: var(--paper-ink); }
+
+.career-textbook { margin: 0; font: 1.0625rem/1.55 var(--paper-text); }
+.career-textbook .wrap { width: min(100% - 2rem, 76rem); }
+.career-paper-banner { background: var(--paper-red); color: var(--paper); padding: .55rem 0; }
+.career-paper-banner a {
+  color: var(--paper);
+  text-decoration: none;
+  font: 700 clamp(1rem, 2vw, 1.25rem)/1.15 var(--paper-display);
+}
+.career-paper-banner a:hover { text-decoration: underline; }
+.career-paper-banner a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+.career-textbook main.wrap { margin-block: 1.25rem; }
+.career-textbook #ai-training {
+  max-width: 48rem;
+  margin-inline: auto;
+  border: 0;
+  padding: 0 0 1rem;
+}
+.career-textbook #ai-training h1.tt {
+  font: 700 clamp(1.7rem, 3.6vw, 2.6rem)/1.16 var(--paper-display);
+  margin-block: 0 .5rem;
+}
+.career-textbook #ai-training > .lead {
+  border-bottom: 1px solid var(--paper-rule);
+  padding-bottom: .8rem;
+  margin-bottom: 1.25rem;
+}
+.career-textbook footer { border-color: var(--paper-red); color: #404040; }
+@media print {
+  .career-textbook { font-size: 11pt; }
+  .career-paper-banner { background: #fff; border-bottom: 2px solid var(--paper-red); }
+  .career-paper-banner a { color: var(--paper-red); }
+}

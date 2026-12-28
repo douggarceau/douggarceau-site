@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human–AI Integration and the Continuity of Consciousness | Transhumanism Research Hub</title>
+<meta name="description" content="An ongoing research hub tracking human–AI integration, brain emulation, and the continuity of consciousness through research updates, papers, and trials.">
+<link rel="canonical" href="https://douggarceau.com/future-watch/transhumanism/">
+<style>
+:root{color-scheme:light;--ink:#202020;--muted:#545454;--line:#b8b8b8;--accent:#750014;--measure:48rem;--serif:"STIX Two Text","Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.6 var(--serif)}
+a{color:var(--accent);text-underline-offset:.16em}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1,h2,h3{line-height:1.16;margin:0 0 .5em}h1{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.025em}h2{font-size:1.65rem}h3{font-size:1.16rem}p{margin:.55em 0 .95em}
+.mast,.tabs,.hub{width:min(100% - 2rem,76rem);margin-inline:auto}
+.mast{padding:.85rem 0 1.25rem;border-bottom:1px solid var(--line)}
+.mast p:first-child,.report-kind,.tabs,.meta,.controls,.side-links,.skip{font: .875rem/1.5 system-ui,sans-serif}
+.report-kind{border-bottom:3px double var(--ink);padding:.8rem 0 .55rem;margin:.7rem 0 1rem;font-weight:700}
+
+.byline{margin:.7rem 0 .1rem;font-weight:700}
+.report-date{color:var(--muted);margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-weight:650}
+.hub{padding:1.65rem 0 2rem;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,4fr) minmax(10rem,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.column{min-width:0;max-width:var(--measure)}
+.panel,.brief,.analysis>article{margin:0 0 1.75rem}
+.brief{border-bottom:3px double var(--ink);padding-bottom:1rem}
+.analysis>article,.column>.panel{border-top:1px solid var(--line);padding-top:1rem;scroll-margin-top:1rem}
+.column>.panel h2,.directory h2,.hub>aside h2{font-size:1.35rem}
+.side-links{padding:0;list-style:none}.side-links li{border-bottom:1px solid var(--line);padding:.55rem 0}.side-links li:last-child{border:0}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem}.controls[hidden]{display:none}.controls label{font-weight:650}.controls input,.controls select{width:100%;font:inherit;padding:.43rem;background:white;color:inherit;border:1px solid #777;border-radius:0}
+.record{padding:.7rem 0;border-top:1px solid var(--line)}.record p:last-child{margin-bottom:0}.meta{color:var(--muted)}.analysis dd{margin:0 0 .8rem}.analysis dt{font-weight:700}
+.refs li{margin-bottom:.5rem;overflow-wrap:anywhere}
+.skip{position:absolute;left:1rem;top:-6rem;background:white;padding:.5rem;z-index:1}.skip:focus{top:1rem}
+@media(max-width:66rem){.hub{grid-template-columns:minmax(10rem,1fr) minmax(0,4fr)}.directory{grid-column:2}}
+@media(max-width:46rem){.hub{display:block}.controls{grid-template-columns:1fr}.hub>aside{padding-bottom:.4rem}.side-links{margin-bottom:0}}
+@media print{
+  @page{size:letter;margin:.75in}
+  body{font-size:11pt;color:#000;line-height:1.42}
+  a{color:inherit;text-decoration:none}
+  .mast,.hub{width:auto}.hub{display:block;padding-top:1rem}.column{max-width:none}
+  .mast{padding:0 0 1rem}.mast h1{font-size:28pt}
+  .skip,.mast>p:first-child,.tabs,.hub>aside,.controls,#count{display:none}
+  h1,h2,h3{break-after:avoid}.record,.refs li{break-inside:avoid}
+}
+
+.research-banner{background:#750014;color:#fff}
+.research-banner-inner{width:min(100% - 2rem,76rem);margin-inline:auto;padding:.55rem 0;display:flex;align-items:center;justify-content:space-between;gap:.35rem 1.5rem;flex-wrap:wrap}
+.research-banner,.research-banner a{font-family:"Neue Haas Grotesk Display","Neue Haas Grotesk Display Pro","Neue Haas Grotesk",Arial,sans-serif;color:#fff}
+.research-banner a{font-size:clamp(1rem,2vw,1.25rem);font-weight:700;line-height:1;text-decoration:none;letter-spacing:-.025em}
+.research-banner a:hover{text-decoration:underline}
+.research-banner a:focus-visible{outline-color:#fff}
+.research-banner span{font-family:"Neue Haas Grotesk Text","Neue Haas Grotesk Text Pro","Neue Haas Grotesk",Arial,sans-serif;font-size:1rem}
+@media print{.research-banner{background:#fff;color:#750014;border-bottom:2px solid #750014}.research-banner a{color:#750014}.research-banner-inner{width:auto;padding:.4rem 0}}
+.research-banner .labs-wordmark{display:inline-flex;gap:.65rem;align-items:center}
+.research-banner .labs-seal{display:grid;align-content:center;justify-items:center;gap:.12rem;inline-size:clamp(3rem,6vw,4rem);aspect-ratio:1;flex:none;border:4px double #750014;outline:2px solid #fff;border-radius:50%;background:#fff;color:#750014;font-family:Georgia,serif;line-height:1;letter-spacing:0}
+.research-banner .labs-seal strong{font-size:clamp(.95rem,2vw,1.3rem)}
+.research-banner .labs-seal small{border-top:1px solid currentColor;padding-top:.2rem;font:700 .46rem/1 Arial,sans-serif;letter-spacing:.08em}
+@media(max-width:36rem){.research-banner-inner{gap:.65rem}.research-banner .labs-wordmark{min-width:0;line-height:1.15}}
+@media print{.research-banner .labs-seal{inline-size:3.75rem}}
+</style>
+<link rel="stylesheet" href="/future-watch/transhumanism/paper.css?v=2">
+</head>
+<body class="transhumanism-paper">
+<a class="skip" href="#main">Skip to research</a>
+<div class="research-banner">
+  <div class="research-banner-inner">
+    <a class="labs-wordmark" href="/#transhumanism"><span class="labs-seal" aria-hidden="true"><strong>DG</strong><small>AI LABS</small></span> Doug Garceau AI Labs</a>
+  </div>
+</div>
+<header class="mast">
+  <p><a href="/#transhumanism">Homepage</a> / <a href="/future-watch/">Future Watch</a> / Transhumanism</p>
+  <p class="report-kind">Doug Garceau AI Labs Transhumanism Research Hub</p>
+  <h1>Human–AI Integration and the Continuity of Consciousness</h1>
+  <p>Research on brain implants, human–AI interfaces, whole-brain emulation, and consciousness uploading.</p>
+</header>
+<nav class="tabs" aria-label="Research hub">
+  <a href="#updates">Latest findings</a><a href="#evidence">Papers and trials</a><a href="#milestones">Milestones</a><a href="#assessment">Research framework</a><a href="#interfaces">Human–AI integration</a><a href="#preserved-neural-tissue">Preserved neural tissue</a><a href="#references">References</a>
+</nav>
+<main class="hub" id="main">
+  <aside class="panel" aria-labelledby="topics">
+    <h2 id="topics">Research areas</h2>
+    <ul class="side-links">
+      <li><a href="#interfaces">Human–AI and brain interfaces</a></li>
+      <li><a href="#bionics">Bionics and exoskeletons</a></li>
+      <li><a href="#emulation">Connectomics and emulation</a></li>
+      <li><a href="#continuity">Consciousness and identity</a></li>
+      <li><a href="#clone-memory">DNA cloning and memory</a></li>
+    </ul>
+  </aside>
+  <div class="column">
+    <section class="panel" id="updates" aria-labelledby="updates-heading">
+      <h2 id="updates-heading" class="seal-heading"><span class="labs-seal" aria-hidden="true"><strong>DG</strong><small>AI LABS</small></span>Latest research findings</h2>
+      <div id="milestone-filter" class="controls" hidden>
+        <label for="news-milestone">Filter updates by milestone
+          <select id="news-milestone">
+            <option value="">All updates</option>
+            <option value="neural-communication">Two-way neural communication</option>
+            <option value="brain-emulation">Individual-specific brain emulation</option>
+            <option value="first-person-continuity">First-person continuity</option>
+          </select>
+        </label>
+      </div>
+      <p id="news-empty" role="status" hidden>No published updates for this milestone.</p>
+      <div id="news"><article class="news-record" id="bci-evidence-level-dec26" data-milestone="neural-communication"><div class="meta">Two-way neural communication · Sponsor and trial registry check · <time datetime="2026-12-26">Dec 26</time></div><h3>Implant outcomes depend on use outside supervised sessions</h3><p>The December 26 check of Neuralink and its LINK registry surfaced the previously reported first ALS study implant. A new surgery or updated outcome remained unverified for this edition. For investigators evaluating human augmentation, the registered safety and unassisted-use outcomes are the appropriate milestones to track. They address assistive device control. Whole-brain emulation would require an entirely different body of evidence.</p><p class="milestone-impact">Milestone evidence: Trial scope identifies safety and unassisted use as outcomes to watch. This update supplies no new outcome or evidence of reliable two-way information transfer.</p><p><a href="https://clinicaltrials.gov/study/NCT07990801">LINK trial registry →</a> · <a href="https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study/">Sponsor’s surgery disclosure →</a> · <a href="/future-watch/research/#extended-life">Embodiment and emulation evidence →</a></p></article></div>
+      <p id="news-status" role="status"></p>
+      <noscript><p><a href="/future-watch/#fw-transhumanism">Read the Transhumanism news archive</a></p></noscript>
+    </section>
+    <section class="panel" id="evidence" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Papers, trials and regulatory records</h2>
+      <div class="controls" id="controls" hidden>
+        <label>Search records<input id="query" type="search" placeholder="Speech, walking, cortex"></label>
+        <label>Research area<select id="topic"><option value="">All areas</option><option value="interfaces">Brain interfaces</option><option value="bionics">Bionics and exoskeletons</option><option value="emulation">Connectomics and emulation</option></select></label>
+        <label>Evidence type<select id="type"><option value="">All evidence</option><option>Peer-reviewed study</option><option>Trial registry</option><option>Regulatory record</option></select></label>
+      </div>
+      <p class="meta" id="count" role="status">8 curated records</p>
+      <article class="record" data-topic="interfaces" data-type="Peer-reviewed study"><p class="meta">Peer-reviewed study · Brain–computer interfaces</p><h3><a href="https://pubmed.ncbi.nlm.nih.gov/39141853/">Brain-to-text in ALS</a></h3><p>One participant communicated at about 32 words per minute after training. Track independent replication and performance outside supervised sessions.</p></article>
+<article class="record" data-topic="interfaces" data-type="Peer-reviewed study"><p class="meta">Peer-reviewed study · Brain–computer interfaces</p><h3><a href="https://pubmed.ncbi.nlm.nih.gov/40164740/">Streaming brain-to-voice</a></h3><p>Cortical recordings drove continuous synthesized speech in one participant. Track intelligibility, latency and calibration burden.</p></article>
+<article class="record" data-topic="interfaces" data-type="Trial registry"><p class="meta">Trial registry · Brain–computer interfaces</p><h3><a href="https://clinicaltrials.gov/study/NCT00912041">BrainGate2</a></h3><p>Intracortical interface feasibility in people with tetraplegia. Check the live record for recruitment, sites and eligibility.</p></article>
+<article class="record" data-topic="interfaces" data-type="Trial registry"><p class="meta">Trial registry · Brain–computer interfaces</p><h3><a href="https://clinicaltrials.gov/study/NCT06429735">Neuralink PRIME</a></h3><p>Early feasibility of implanted external-device control for people with severe paralysis. Check the registry for current status.</p></article>
+<article class="record" data-topic="bionics" data-type="Regulatory record"><p class="meta">Regulatory record · Bionics and exoskeletons</p><h3><a href="https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241822.pdf">ReWalk 7 personal exoskeleton</a></h3><p>FDA clearance documentation specifies intended users, settings, training and companion requirements.</p></article>
+<article class="record" data-topic="bionics" data-type="Peer-reviewed study"><p class="meta">Peer-reviewed study · Bionics and exoskeletons</p><h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10232367/">A digital brain–spine bridge</a></h3><p>Cortical signals controlled spinal stimulation for walking in one person with chronic tetraplegia.</p></article>
+<article class="record" data-topic="emulation" data-type="Peer-reviewed study"><p class="meta">Peer-reviewed study · Connectomics and emulation</p><h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446842/">Adult fly brain connectome</a></h3><p>A wiring map of 139,255 neurons. A structural benchmark for future functional models.</p></article>
+<article class="record" data-topic="emulation" data-type="Peer-reviewed study"><p class="meta">Peer-reviewed study · Connectomics and emulation</p><h3><a href="https://pubmed.ncbi.nlm.nih.gov/38723085/">Human cortical reconstruction</a></h3><p>Nanoscale reconstruction of about one cubic millimeter of human cortex. Track scale and whether models predict real neural dynamics.</p></article>
+    </section>
+    <section class="brief" aria-labelledby="assessment">
+      <h2 id="assessment">Research framework</h2>
+      <p>What would it take to merge a human mind with AI, and what evidence could show that first-person experience continued after an upload? Implanted decoders already support specific communication and control tasks. A faithful emulation could reproduce memories and behavior. If a continuation and a duplicate predict the same observations, those observations establish fidelity while leaving subjective continuity unresolved.</p>
+      <h3>Research milestones</h3>
+      <ol>
+        <li><a href="#interfaces">Two-way neural communication</a>. Demonstrate reliable information exchange in both directions, including a stimulation channel tested without ordinary sensory cues.</li>
+        <li><a href="#emulation">Individual-specific brain emulation</a>. Predict previously unseen behavior and neural responses better than a generic model and an anatomy-only baseline.</li>
+        <li><a href="#continuity">First-person continuity</a>. Specify an observation that would distinguish continuation of experience from a faithful duplicate. The evidence reviewed here supplies no validated test.</li>
+      </ol>
+    </section>
+    <div class="analysis"><article id="route">
+<h2>1. Scope and methods</h2>
+<p>This research program evaluates three propositions: reliable bidirectional human–AI integration, individual-specific functional brain emulation, and first-person continuity across substrate change. This initial report is a targeted synthesis of primary papers, trial registrations and regulatory records. Its scope is computational and engineered systems.</p>
+<p>Participants, cohorts and biological specimens are the units of inference appropriate to the study. Repeated sessions, arrays and publications can describe the same participant. Trial registrations establish protocols and endpoints; outcome claims require reported results. Subsequent updates will record study design, comparator, denominator, follow-up, uncertainty, adverse events and the conclusion changed by the new evidence.</p>
+</article>
+<article id="interfaces">
+<h2>2. Bidirectional neural interfaces</h2>
+<p>In a 2026 longitudinal study, one participant with ALS used a speech and cursor brain–computer interface for more than 3,800 hours at home over nearly two years. Care partners could set up and remove the equipment. Formal prompted testing exceeded 99% word accuracy; the participant judged 92% of sentences in personal use at least mostly correct. These measures differ in task, unit and ascertainment. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a> <a href="#ref-8">[8]</a></p>
+<p>A separate BrainGate analysis covered 14 participants, 20 arrays and 2,289 sessions across a 20-year research program. Individual recordings extended up to 7.3 years. Longitudinal endpoints should include signal stability, recalibration burden, unsupervised use, interruptions and adverse events. <a href="#ref-3">[3]</a> <a href="#ref-9">[9]</a></p>
+<p>A semantic neural input channel would require preregistered tests of previously unseen messages, a matched control, masking where feasible and exclusion of ordinary sensory cues. Report errors, transfer across sessions and between-participant variation.</p>
+</article>
+<article id="bionics">
+<h2>3. Sensorimotor restoration and machine embodiment</h2>
+<p>In one participant with tetraplegia, artificial touch reduced median robotic-arm assessment time from 20.9 to 10.2 seconds. Another single-participant study linked cortical signals to spinal stimulation. These results motivate controlled assessment of functional benefit during independent use. <a href="#ref-5">[5]</a> <a href="#ref-10">[10]</a></p>
+<p>In a randomized study of 161 veterans with spinal cord injury, four months of access to an exoskeleton produced no significant improvement in either primary patient-reported health outcome. Use was limited, partly by companion availability. Trials should quantify achieved device use, comparator performance, adverse events and function with assistance on and off. <a href="#ref-4">[4]</a> <a href="#ref-11">[11]</a></p>
+</article>
+<article id="emulation">
+<h2>4. Individual-specific brain emulation</h2>
+<p>FlyWire mapped 139,255 neurons and approximately 50 million chemical synapses in one adult fruit fly. A separate computational study generated experimentally testable sensorimotor predictions from connectome-constrained models. The human cortical reconstruction cited here covers approximately one cubic millimeter. Anatomical coverage and predictive fidelity are independent measurements. <a href="#ref-6">[6]</a> <a href="#ref-7">[7]</a> <a href="#ref-12">[12]</a></p>
+<p>An individual-specific model should improve prediction over a generic model and an anatomy-only baseline on withheld behavior, neural recordings and perturbations. Specify which synaptic parameters, physiological states and plasticity rules were measured or inferred. Tests of retained knowledge require pre-acquisition baselines and independent assessment after reconstruction.</p>
+</article>
+<article id="preserved-neural-tissue">
+<h2>5. Preserved neural tissue and computational interfaces</h2>
+<p>A biological route would retain neural tissue and couple it to an external computational system. Structural preservation, cellular viability, coordinated network activity and retained individual cognition are separate endpoints. In the BrainEx study, isolated porcine brains showed restoration of selected circulatory and cellular functions without global electrocorticographic activity. In a separate study, a cultured brain organoid served as a biological reservoir for specific computation tasks. The two studies evaluate different substrates and functions. Neither establishes that a preserved human brain can communicate with an AI system or retain a person’s memories or conscious experience. <a href="#ref-14">[14]</a> <a href="#ref-15">[15]</a></p>
+</article>
+<article id="continuity">
+<h2>6. Subjective continuity and identifiability</h2>
+<p>Autobiographical and behavioral correspondence can test functional fidelity. Both a hypothesized continuation and an accurate duplicate could produce the same reports. If those hypotheses predict identical observations under the protocol, the data cannot identify which holds. The evidence reviewed here supplies no validated observation that resolves this ambiguity. <a href="#ref-13">[13]</a></p>
+<p>Gradual neural replacement would allow tests of functional stability during staged substitution. Its implications for first-person continuity would still depend on a theory that specifies discriminating observations.</p>
+</article>
+<article id="clone-memory">
+<h2>7. DNA cloning and AI-mediated memory reconstruction</h2>
+<p>Could a genetic clone receive a person's memories from an AI system? A clone would develop as a separate individual. Shared DNA supplies genetic information. Autobiographical memories arise through experience and neural activity, and would need a separate source. An AI built from recordings and documents could reconstruct an account of a life, with gaps and uncertainties. Learning that account would give the recipient knowledge about the person. Implanting a first-person recollection would require a different capability. <a href="#ref-16">[16]</a> <a href="#ref-17">[17]</a></p>
+<p>In a landmark mouse study, researchers induced a fear association with a context in which the animal had never received the aversive stimulus. That result concerns a narrowly defined association in the same animal. Research has yet to demonstrate transfer of a person's autobiographical memories into another human brain. A meaningful test would need to distinguish learned facts from authentic recollection, quantify false memories and retention, and establish whether results generalize beyond a single task. <a href="#ref-17">[17]</a></p>
+<p>Even if a recipient could recall events from another person's life, matching memories would establish a degree of similarity. Whether the original person's experience continued would remain a separate question. Any hypothetical recipient would have their own interests, autonomy, and right to consent.</p>
+</article>
+<article id="milestones">
+<h2>8. Prospective research milestones</h2>
+<dl>
+<dt>Neural interfaces</dt><dd>Replicate sustained home use in independent cohorts and quantify information transfer through the stimulation channel.</dd>
+<dt>Machine embodiment</dt><dd>Demonstrate durable functional benefit against a comparator using prespecified safety and independence endpoints.</dd>
+<dt>Brain emulation</dt><dd>Predict held-out activity, behavior and perturbation responses, then establish individual-specific gains over generic baselines.</dd>
+<dt>Personal continuity</dt><dd>Specify a test whose predicted result differs between subjective continuation and functional duplication.</dd>
+</dl>
+</article>
+</div>
+
+
+<section class="panel" id="references"><h2>References</h2><ol class="refs"><li id="ref-1"><a href="https://pubmed.ncbi.nlm.nih.gov/39141853/">NEJM speech study</a></li><li id="ref-2"><a href="https://pubmed.ncbi.nlm.nih.gov/40164740/">Nature Neuroscience streaming study</a></li><li id="ref-3"><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/implanted-brain-computer-interface-bci-devices-patients-paralysis-or-amputation-non-clinical-testing">FDA guidance for implanted BCIs</a></li><li id="ref-4"><a href="https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241822.pdf">FDA ReWalk 7 decision and indications</a></li><li id="ref-5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10232367/">Nature brain–spine interface study</a></li><li id="ref-6"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446842/">Nature fly connectome</a></li><li id="ref-7"><a href="https://pubmed.ncbi.nlm.nih.gov/38723085/">Science human cortex reconstruction</a></li><li id="ref-8"><a href="https://pubmed.ncbi.nlm.nih.gov/42297978/">Card et al. Long-term independent use of an intracortical brain–computer interface for speech and cursor control. Nature Medicine (2026).</a></li><li id="ref-9"><a href="https://pubmed.ncbi.nlm.nih.gov/43099185/">Performance of intracortical microelectrode arrays in people with implanted brain–computer interfaces over a 20-year period. Nature Medicine (2026).</a></li><li id="ref-10"><a href="https://pubmed.ncbi.nlm.nih.gov/34016775/">Flesher et al. A brain-computer interface that evokes tactile sensations improves robotic arm control. Science (2021).</a></li><li id="ref-11"><a href="https://pubmed.ncbi.nlm.nih.gov/39230903/">Spungen et al. Exoskeletal-assisted walking in veterans with paralysis. JAMA Network Open (2024).</a></li><li id="ref-12"><a href="https://pubmed.ncbi.nlm.nih.gov/39358519/">Shiu et al. A Drosophila computational brain model reveals sensorimotor processing. Nature (2024).</a></li><li id="ref-13"><a href="https://consc.net/papers/uploading.pdf">Chalmers. Mind uploading: A philosophical analysis. Intelligence Unbound (2014).</a></li><li id="ref-14"><a href="https://pubmed.ncbi.nlm.nih.gov/30996318/">Vrselja et al. Restoration of brain circulation and cellular functions hours post-mortem. Nature (2019).</a></li><li id="ref-15"><a href="https://scholars.mssm.edu/en/publications/brain-organoid-reservoir-computing-for-artificial-intelligence/">Cai et al. Brain organoid reservoir computing for artificial intelligence. Nature Electronics (2023).</a> · <a href="https://news.iu.edu/luddy/live/news/44589-luddy-professor-pioneered-ground-breaking-organoid">Indiana University research overview</a></li><li id="ref-16"><a href="https://www.genome.gov/about-genomics/fact-sheets/Cloning-Fact-Sheet">NHGRI. Cloning Fact Sheet.</a></li><li id="ref-17"><a href="https://pubmed.ncbi.nlm.nih.gov/23888038/">Ramirez et al. Creating a false memory in the hippocampus. Science, 2013.</a></li></ol></section>
+  </div>
+  <aside class="panel directory" id="directory" aria-labelledby="directory-heading">
+    <h2 id="directory-heading">Labs and datasets</h2>
+    <ul class="side-links">
+      <li><a href="https://yangtan.mit.edu/our-research/k-lisa-yang-center-for-bionics/">MIT K. Lisa Yang Center for Bionics</a><p class="meta">Biomechatronics and neural interfaces</p></li>
+      <li><a href="https://www.braingate.org/clinical-trials/">BrainGate clinical network</a><p class="meta">Intracortical interfaces and human studies</p></li>
+      <li><a href="https://flywire.ai/">FlyWire Consortium</a><p class="meta">Open fly brain connectome</p></li>
+      <li><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a><p class="meta">Study protocols, eligibility and recruitment</p></li>
+    </ul>
+    <details><summary>How evidence is assessed</summary><p>Trial listings establish protocols and eligibility. Published outcomes establish what happened and in whom. Regulatory records establish the authorized use. For human studies, check participant count, follow-up, adverse events and whether outcomes hold during independent daily use.</p></details>
+  </aside>
+</main>
+<script>
+  const controls = document.getElementById("controls");
+  const query = document.getElementById("query");
+  const topic = document.getElementById("topic");
+  const type = document.getElementById("type");
+  const count = document.getElementById("count");
+  const records = Array.from(document.querySelectorAll(".record"));
+  controls.hidden = false;
+  function updateResults() {
+    const terms = query.value.trim().toLowerCase().split(/\s+/);
+    const matches = records.filter(record => {
+      const searchable = record.textContent.toLowerCase();
+      const visible = (!topic.value || record.dataset.topic === topic.value)
+        && (!type.value || record.dataset.type === type.value)
+        && terms.every(term => searchable.includes(term));
+      record.hidden = !visible;
+      return visible;
+    });
+    count.textContent = matches.length ? matches.length + (matches.length === 1 ? " record" : " records") : "No matching records.";
+  }
+  query.addEventListener("input", updateResults);
+  controls.addEventListener("change", updateResults);
+  const list = document.getElementById("news");
+  const milestoneFilter = document.getElementById("news-milestone");
+  function filterNews() {
+    let visible = 0;
+    for (const article of list.children) {
+      article.hidden = Boolean(milestoneFilter.value) && article.dataset.milestone !== milestoneFilter.value;
+      if (!article.hidden) visible++;
+    }
+    document.getElementById("news-empty").hidden = visible > 0;
+  }
+  milestoneFilter.addEventListener("change", filterNews);
+  document.getElementById("milestone-filter").hidden = false;
+  fetch("/future-watch/").then(response => {
+    if (!response.ok) throw new Error("News unavailable");
+    return response.text();
+  }).then(html => {
+    const page = new DOMParser().parseFromString(html, "text/html");
+    const stories = Array.from(page.querySelectorAll("#fw-transhumanism .fw-row[id]"))
+      .filter(story => story.querySelector("h4") && story.querySelector("time[datetime]"));
+    stories.sort((first, second) =>
+      second.querySelector("time").dateTime.localeCompare(first.querySelector("time").dateTime));
+    if (!stories.length) throw new Error("News unavailable");
+
+    list.replaceChildren(...stories.map(story => {
+      const article = document.createElement("article");
+      article.className = "news-record";
+      article.id = story.id;
+      article.dataset.milestone = story.dataset.milestone || "";
+      const metadata = document.createElement("p");
+      metadata.className = "meta";
+      metadata.textContent = story.querySelector(".fw-meta")?.textContent
+        || story.querySelector("time").textContent;
+      const heading = document.createElement("h3");
+      heading.textContent = story.querySelector("h4").textContent;
+      article.append(metadata, heading);
+
+      for (const source of story.querySelectorAll("p")) {
+        const paragraph = document.createElement("p");
+        for (const child of source.childNodes) {
+          if (child.nodeName === "A") {
+            try {
+              const url = new URL(child.getAttribute("href"), location.origin);
+              if (url.protocol !== "https:" && url.protocol !== "http:") continue;
+              const link = document.createElement("a");
+              link.href = url.href;
+              link.textContent = child.textContent;
+              paragraph.append(link);
+            } catch {
+              paragraph.append(child.textContent);
+            }
+          } else {
+            paragraph.append(child.textContent);
+          }
+        }
+        article.append(paragraph);
+      }
+      return article;
+    }));
+    filterNews();
+    const article = document.getElementById(location.hash.slice(1));
+    if (article && list.contains(article)) article.scrollIntoView();
+  }).catch(() => {
+    const status = document.getElementById("news-status");
+    const link = document.createElement("a");
+    link.href = "/future-watch/#fw-transhumanism";
+    link.textContent = "Open the Transhumanism news archive";
+    status.replaceChildren("The updates could not load. ", link);
+  });
+</script>
+</body>
+</html>
