@@ -72,7 +72,7 @@ input[type=search],select{display:block;width:100%;min-width:0;background:#0A142
 .tool summary{border-radius:0;padding:14px 12px;gap:16px}
 .tool summary span:first-child{flex:1;min-width:0}
 .tool summary b{font:700 19px/1.32 var(--lb);color:var(--yel)}
-.tool summary small{font:400 18px/1.38 var(--tx);color:var(--ink)}
+.tool summary small{display:block;margin-top:4px;font:400 18px/1.38 var(--tx);color:var(--ink)}
 .tool .mode{font:600 14px/1.4 var(--lb);color:var(--lt)}
 .tool[open] summary{border-radius:0}
 .tool .in{background:#112542;padding:10px 18px 18px}
@@ -111,430 +111,430 @@ input[type=search],select{display:block;width:100%;min-width:0;background:#0A142
 <section class="group" id="photo-clues" aria-labelledby="h-photo-clues">
 <div class="grouphead"><h2 id="h-photo-clues">Photo clues</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-126" data-method="Browser" data-terms="jpeg mp4 camera motion pictures hidden metadata embedded" data-pick>
-<summary><span><b>Motion Photo Viewer</b><small>Could a still photograph contain a playable video?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Motion Photo Viewer</b> <small>Could a still photograph contain a playable video?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Open an original Motion Photo from a supported Pixel or Samsung phone and save its embedded MP4 to inspect nearby frames.</p><p class="caveat">Screenshots and social media copies often lose the video component.</p>
 <div class="links"><a href="https://dj0001.github.io/Motion-Photo-Viewer/" target="_blank" rel="noopener noreferrer">Open dj0001.github.io <span aria-hidden="true">↗</span></a><a href="https://github.com/dj0001/Motion-Photo-Viewer" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-126">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-127" data-method="Desktop" data-terms="apple iphone portrait depth heic photos hidden metadata">
-<summary><span><b>Portrait Depth Extraction</b><small>Is a map of distances hidden inside an iPhone portrait?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Portrait Depth Extraction</b> <small>Is a map of distances hidden inside an iPhone portrait?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Open an original Portrait mode photo and extract its depth map to see how the phone separated nearby objects from the background.</p><p class="caveat">The camera’s depth estimates can fail around glass, hair and edges.</p>
 <div class="links"><a href="https://github.com/juniorxsound/Portrait-Depth-Extraction" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-127">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-128" data-method="Desktop" data-terms="scene reconstruction perspective camera angle geometry">
-<summary><span><b>fSpy</b><small>Where was the camera relative to the room?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>fSpy</b> <small>Where was the camera relative to the room?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Mark parallel architectural edges in one photograph. Their vanishing points help estimate the camera’s orientation, focal length and position in a 3D reconstruction.</p><p class="caveat">A known dimension is needed to set real-world scale.</p>
 <div class="links"><a href="https://fspy.io/basics/" target="_blank" rel="noopener noreferrer">Open fspy.io <span aria-hidden="true">↗</span></a><a href="#tool-128">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-129" data-method="Technical" data-terms="thermal heat hidden metadata jpeg temperature">
-<summary><span><b>FlirImageExtractor</b><small>Can a JPEG hold the temperature of each pixel?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>FlirImageExtractor</b> <small>Can a JPEG hold the temperature of each pixel?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Extract the visible photograph and the thermal measurements from a compatible FLIR camera file. Export a grid of estimated temperatures for comparison.</p><p class="caveat">Needs a radiometric original. A screenshot of the color scale lacks those readings.</p>
 <div class="links"><a href="https://github.com/ITVRoC/FlirImageExtractor" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-129">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-130" data-method="Desktop" data-terms="gravestone cemetery raking light genealogy headstone coins tombstone archaeology" data-pick>
-<summary><span><b>RelightLab</b><small>Can changing the light reveal a worn inscription?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>RelightLab</b> <small>Can changing the light reveal a worn inscription?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Photograph a coin or headstone from a fixed position with light coming from different angles. Combine the shots and move virtual light across the surface.</p><p class="caveat">A single existing photograph cannot supply the different lighting angles.</p>
 <div class="links"><a href="https://github.com/cnr-isti-vclab/relight" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-130">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-131" data-method="Technical" data-terms="broken glass pieces fragments objects 3d puzzle sculpture">
-<summary><span><b>Multi-Part Shape Assembly</b><small>How might the pieces of a broken object fit together?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>Multi-Part Shape Assembly</b> <small>How might the pieces of a broken object fit together?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Supply a 3D scan of each fragment as a cloud of points. This research software predicts how to rotate and position the pieces to suggest a fit.</p><p class="caveat">Requires 3D measurements of the fragments. One photograph is insufficient.</p>
 <div class="links"><a href="https://github.com/Wuziyi616/multi_part_assembly" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-131">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-132" data-method="Desktop" data-terms="snow blizzard white blown highlights">
-<summary><span><b>RawDigger</b><small>Did the camera really lose all the detail in that snowbank?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>RawDigger</b> <small>Did the camera really lose all the detail in that snowbank?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Check each color channel of the camera’s RAW file for overexposure. A white JPEG preview may conceal usable differences in the sensor readings.</p><p class="caveat">The program is commercial. Fully saturated channels have no remaining highlight detail.</p>
 <div class="links"><a href="https://www.rawdigger.com/" target="_blank" rel="noopener noreferrer">Open rawdigger.com <span aria-hidden="true">↗</span></a><a href="#tool-132">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-133" data-method="Desktop" data-terms="movement fractures measurement">
-<summary><span><b>DICe</b><small>Where did a surface stretch before a visible crack appeared?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>DICe</b> <small>Where did a surface stretch before a visible crack appeared?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Compare a sequence of controlled photographs of a textured sample to map displacement and strain across the surface as it bends.</p><p class="caveat">Camera movement and smooth surfaces can invalidate the measurements.</p>
 <div class="links"><a href="https://github.com/dicengine/dice" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-133">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-134" data-method="Desktop" data-terms="">
-<summary><span><b>Hugin</b><small>Do several partial photographs form one continuous street scene?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Hugin</b> <small>Do several partial photographs form one continuous street scene?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Match overlapping architectural details across shots taken from the same spot. Stitch a panorama to see how storefronts and road signs fit together.</p><p class="caveat">Different vantage points or moving objects can create misleading seams.</p>
 <div class="links"><a href="https://hugin.sourceforge.io/" target="_blank" rel="noopener noreferrer">Open hugin.sourceforge.io <span aria-hidden="true">↗</span></a><a href="#tool-134">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-135" data-method="Desktop" data-terms="photo negatives scan">
-<summary><span><b>darktable Negadoctor</b><small>Can a digital camera serve as a film scanner?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>darktable Negadoctor</b> <small>Can a digital camera serve as a film scanner?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Photograph a backlit negative, then adjust film base color and exposure in Negadoctor to turn the frame into a viewable positive.</p><p class="caveat">Faded dyes make the original colors uncertain.</p>
 <div class="links"><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/negadoctor/" target="_blank" rel="noopener noreferrer">Open docs.darktable.org <span aria-hidden="true">↗</span></a><a href="#tool-135">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="sound-clues" aria-labelledby="h-sound-clues">
 <div class="grouphead"><h2 id="h-sound-clues">Sound clues</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-136" data-method="Technical" data-terms="vinyl LP audio music needle record player optical sound" data-pick>
-<summary><span><b>VinylScan</b><small>Can a flatbed scanner play a record without a needle?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>VinylScan</b> <small>Can a flatbed scanner play a record without a needle?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Combine several high-resolution scans of the same record side. This experimental program reads the geometry of the grooves to produce a WAV audio file.</p><p class="caveat">The beta requires scans at 2,400 dpi or higher. Expect imperfect audio.</p>
 <div class="links"><a href="https://github.com/gligli/VinylScan" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-136">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-137" data-method="Browser" data-terms="radio audio picture ham sstv">
-<summary><span><b>Online SSTV Decoder</b><small>Is that strange radio squeal actually a picture?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Online SSTV Decoder</b> <small>Is that strange radio squeal actually a picture?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Load a public slow-scan television recording and watch a decoder reconstruct its image line by line. Save the result as a picture.</p><p class="caveat">Only supported slow-scan transmissions contain the required image information.</p>
 <div class="links"><a href="https://sstv-decoder.mathieurenaud.fr/" target="_blank" rel="noopener noreferrer">Open sstv-decoder.mathieurenaud.fr <span aria-hidden="true">↗</span></a><a href="#tool-137">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-138" data-method="Technical" data-terms="wow flutter audio restore tape cassette hum speed">
-<summary><span><b>Python Audio Restoration Suite</b><small>Can electrical hum help correct an old cassette’s speed?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>Python Audio Restoration Suite</b> <small>Can electrical hum help correct an old cassette’s speed?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Use a known hum frequency as a reference to adjust a drifting tape transfer. Compare the pitch stability before and after correction.</p><p class="caveat">Hum introduced during digitization may have no relationship to original tape speed.</p>
 <div class="links"><a href="https://github.com/HENDRIX-ZT2/pyaudiorestoration" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-138">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-139" data-method="Technical" data-terms="AI audio machine learning background noise sounds">
-<summary><span><b>YAMNet</b><small>What else happened in the background of a recording?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>YAMNet</b> <small>What else happened in the background of a recording?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Score audio segments against 521 sound categories and plot the strongest predictions over time to locate possible events worth replaying.</p><p class="caveat">Similar sounds and overlapping sources can produce misleading labels.</p>
 <div class="links"><a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank" rel="noopener noreferrer">Open tensorflow.org <span aria-hidden="true">↗</span></a><a href="#tool-139">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-140" data-method="Technical" data-terms="nature wildlife bat ultrasound">
-<summary><span><b>BatDetect2</b><small>Which ultrasonic calls are hidden in a night recording?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>BatDetect2</b> <small>Which ultrasonic calls are hidden in a night recording?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Analyze high-frequency wildlife recordings to locate individual bat calls and generate candidate species labels for review against local species lists.</p><p class="caveat">Requires ultrasonic audio. The included model targets UK species.</p>
 <div class="links"><a href="https://github.com/macaodha/batdetect2" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-140">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-141" data-method="Desktop" data-terms="song match">
-<summary><span><b>MusicBrainz Picard</b><small>Can an unlabeled music file identify itself?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>MusicBrainz Picard</b> <small>Can an unlabeled music file identify itself?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Generate an acoustic fingerprint from the recording and compare it with AcoustID matches to recover likely track information even when tags are missing.</p><p class="caveat">Different releases can share the same recording. Verify the edition separately.</p>
 <div class="links"><a href="https://picard.musicbrainz.org/" target="_blank" rel="noopener noreferrer">Open picard.musicbrainz.org <span aria-hidden="true">↗</span></a><a href="#tool-141">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-142" data-method="Browser" data-terms="song music notes">
-<summary><span><b>Basic Pitch</b><small>Could a hummed melody become editable musical notes?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Basic Pitch</b> <small>Could a hummed melody become editable musical notes?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Record a tune or provide a single-instrument performance. Convert the pitches and bends to a MIDI file to compare or edit individual notes.</p><p class="caveat">Dense arrangements can confuse pitch and note boundaries.</p>
 <div class="links"><a href="https://basicpitch.spotify.com/" target="_blank" rel="noopener noreferrer">Open basicpitch.spotify.com <span aria-hidden="true">↗</span></a><a href="#tool-142">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-143" data-method="Desktop" data-terms="karaoke stems backing track">
-<summary><span><b>Ultimate Vocal Remover</b><small>Can a finished song be taken apart by instrument?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Ultimate Vocal Remover</b> <small>Can a finished song be taken apart by instrument?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Run a local separation model on a recording to estimate separate vocal, bass, drum and accompaniment tracks that you can audition individually.</p><p class="caveat">Estimated tracks may contain bleed and processing artifacts.</p>
 <div class="links"><a href="https://github.com/Anjok07/ultimatevocalremovergui" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-143">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-144" data-method="Technical" data-terms="modems sounds data">
-<summary><span><b>Minimodem</b><small>Do those old computer modem tones spell out a message?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>Minimodem</b> <small>Do those old computer modem tones spell out a message?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Decode a saved demonstration of modem tones that switch between frequencies to represent bits. Inspect the resulting data with the correct transmission settings.</p><p class="caveat">The recording must use a supported protocol and matching data rate.</p>
 <div class="links"><a href="https://github.com/kamalmostafa/minimodem" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-144">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-145" data-method="Browser" data-terms="podcast audio">
-<summary><span><b>Auphonic</b><small>Can two interview microphones be untangled after recording?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Auphonic</b> <small>Can two interview microphones be untangled after recording?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Process separate microphone tracks to reduce one speaker leaking into the other microphone, balance voices and generate a cleaner listening copy.</p><p class="caveat">Bleed reduction requires separate tracks. Check confidentiality before uploading.</p>
 <div class="links"><a href="https://auphonic.com/" target="_blank" rel="noopener noreferrer">Open auphonic.com <span aria-hidden="true">↗</span></a><a href="#tool-145">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="video-reconstruction" aria-labelledby="h-video-reconstruction">
 <div class="grouphead"><h2 id="h-video-reconstruction">Video reconstruction</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-146" data-method="Technical" data-terms="repair crash mp4 damaged video corrupt">
-<summary><span><b>untrunc</b><small>Can a healthy clip help rescue a broken one?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>untrunc</b> <small>Can a healthy clip help rescue a broken one?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Pair a truncated MP4 or MOV with a working video recorded using similar settings. Try rebuilding enough of the damaged file to make it playable.</p><p class="caveat">It cannot restore frames the camera never wrote.</p>
 <div class="links"><a href="https://github.com/anthwlock/untrunc" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-146">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-147" data-method="Technical" data-terms="motion amplification vibration">
-<summary><span><b>MIT Eulerian Video Magnification</b><small>Is a supposedly stationary object vibrating?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>MIT Eulerian Video Magnification</b> <small>Is a supposedly stationary object vibrating?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Amplify small changes in a fixed shot of a structure or instrument to reveal subtle oscillations that are easy to miss at normal speed.</p><p class="caveat">Camera shake and compression artifacts can also be amplified.</p>
 <div class="links"><a href="https://people.csail.mit.edu/mrub/vidmag/" target="_blank" rel="noopener noreferrer">Open people.csail.mit.edu <span aria-hidden="true">↗</span></a><a href="#tool-147">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-148" data-method="Desktop" data-terms="digital tape transfer errors">
-<summary><span><b>DVRescue</b><small>Can a second tape playback fix errors in the first?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>DVRescue</b> <small>Can a second tape playback fix errors in the first?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Inspect a digital videotape capture for read errors, retry troublesome sections on a compatible deck and incorporate better readings into the saved file.</p><p class="caveat">The original DV tape must still contain readable data.</p>
 <div class="links"><a href="https://mediaarea.net/DVRescue" target="_blank" rel="noopener noreferrer">Open mediaarea.net <span aria-hidden="true">↗</span></a><a href="#tool-148">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-149" data-method="Technical" data-terms="VHS restore video archival">
-<summary><span><b>VHS-Decode</b><small>Can you save a videotape before a VCR processes the picture?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>VHS-Decode</b> <small>Can you save a videotape before a VCR processes the picture?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Capture the raw radio-frequency signal from a compatible deck, then decode it in software so future processing can revisit the original signal.</p><p class="caveat">Requires specialized capture hardware and expertise with videotape equipment.</p>
 <div class="links"><a href="https://github.com/oyvindln/vhs-decode" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-149">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-150" data-method="Desktop" data-terms="OCR subtitles news TV">
-<summary><span><b>VideoSubFinder</b><small>Can captions burned into a broadcast become searchable text?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>VideoSubFinder</b> <small>Can captions burned into a broadcast become searchable text?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Locate the frames where captions appear and isolate lettering from the picture. Feed the cleaned images to a separate optical character recognition program.</p><p class="caveat">Stylized text and busy backgrounds can defeat extraction.</p>
 <div class="links"><a href="https://sourceforge.net/projects/videosubfinder/" target="_blank" rel="noopener noreferrer">Open sourceforge.net <span aria-hidden="true">↗</span></a><a href="#tool-150">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-151" data-method="Desktop" data-terms="stabilization camera shake">
-<summary><span><b>Gyroflow</b><small>Can a motion sensor steady a chaotic video after filming?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Gyroflow</b> <small>Can a motion sensor steady a chaotic video after filming?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Use recorded gyroscope data to compensate for camera rotation and level the horizon, making fixed landmarks easier to compare across frames.</p><p class="caveat">Needs compatible motion data and can crop the frame edges.</p>
 <div class="links"><a href="https://gyroflow.xyz/" target="_blank" rel="noopener noreferrer">Open gyroflow.xyz <span aria-hidden="true">↗</span></a><a href="#tool-151">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-152" data-method="Technical" data-terms="television hidden TV videotape" data-pick>
-<summary><span><b>VHS-Teletext</b><small>Did an old TV recording preserve that day’s text news pages?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>VHS-Teletext</b> <small>Did an old TV recording preserve that day’s text news pages?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Read teletext signals saved alongside a television broadcast on VHS. Combine repeated fragments and export any recovered pages as HTML.</p><p class="caveat">Requires a teletext broadcast and capture hardware that preserves the vertical blanking interval.</p>
 <div class="links"><a href="https://github.com/ali1234/vhs-teletext" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-152">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-153" data-method="Desktop" data-terms="motion speed measurement">
-<summary><span><b>Tracker</b><small>How fast did an object move across an old film?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Tracker</b> <small>How fast did an object move across an old film?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Set a reference length in the plane of motion, mark the object frame by frame and graph its position against time to estimate speed.</p><p class="caveat">Incorrect playback rates and depth changes distort speed estimates.</p>
 <div class="links"><a href="https://opensourcephysics.github.io/tracker-website/" target="_blank" rel="noopener noreferrer">Open opensourcephysics.github.io <span aria-hidden="true">↗</span></a><a href="#tool-153">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-154" data-method="Technical" data-terms="video cuts">
-<summary><span><b>PySceneDetect</b><small>Where does a long broadcast jump to another shot?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>PySceneDetect</b> <small>Where does a long broadcast jump to another shot?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Generate a table of likely scene boundaries with representative stills. Use the timestamps to locate abrupt cuts in a recording without replaying every minute.</p><p class="caveat">Flashes can mimic cuts, and a cut alone cannot establish deceptive editing.</p>
 <div class="links"><a href="https://www.scenedetect.com/" target="_blank" rel="noopener noreferrer">Open scenedetect.com <span aria-hidden="true">↗</span></a><a href="#tool-154">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-155" data-method="Technical" data-terms="films audio subtitles">
-<summary><span><b>ffsubsync</b><small>Can subtitles be realigned without understanding the language?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>ffsubsync</b> <small>Can subtitles be realigned without understanding the language?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Compare the timing of speech and silence against the intervals when subtitles appear. Estimate the offset and save a synchronized subtitle file.</p><p class="caveat">Different edits of the same program may require manual corrections.</p>
 <div class="links"><a href="https://github.com/smacke/ffsubsync" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-155">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="file-recovery" aria-labelledby="h-file-recovery">
 <div class="grouphead"><h2 id="h-file-recovery">File recovery</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-156" data-method="Desktop" data-terms="lost deleted files recover CD DVD older versions" data-pick>
-<summary><span><b>IsoBuster</b><small>Could an old CD still hold a previous draft?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>IsoBuster</b> <small>Could an old CD still hold a previous draft?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Browse the separate recording sessions on a write-once CD or DVD. An earlier session can preserve a file replaced in the latest directory.</p><p class="caveat">The disc needs a readable earlier session containing the file.</p>
 <div class="links"><a href="https://www.isobuster.com/multisessions.php" target="_blank" rel="noopener noreferrer">Open isobuster.com <span aria-hidden="true">↗</span></a><a href="#tool-156">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-157" data-method="Desktop" data-terms="photos salvage previews cache deleted missing">
-<summary><span><b>Lightroom Classic ExtractPreviews</b><small>Is a missing photograph still in the catalog?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Lightroom Classic ExtractPreviews</b> <small>Is a missing photograph still in the catalog?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Select a lost image that still has a visible preview in Lightroom Classic. Adobe’s script can save the cached picture as a JPEG.</p><p class="caveat">Requires Lightroom Classic. Resolution varies and the original metadata is lost.</p>
 <div class="links"><a href="https://helpx.adobe.com/lightroom-classic/desktop/kb/extract-previews-for-lost-images-lightroom.html" target="_blank" rel="noopener noreferrer">Open helpx.adobe.com <span aria-hidden="true">↗</span></a><a href="#tool-157">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-158" data-method="Desktop" data-terms="hard disk restore recovery deleted drive reformatted file system">
-<summary><span><b>DMDE</b><small>Did the old folder tree survive a reformat?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>DMDE</b> <small>Did the old folder tree survive a reformat?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Scan a copy of your disk to look for surviving file system records. DMDE can sometimes reconstruct folders and their contents after formatting.</p><p class="caveat">Overwritten data is lost, and filenames may disappear before file contents do.</p>
 <div class="links"><a href="https://dmde.com/" target="_blank" rel="noopener noreferrer">Open dmde.com <span aria-hidden="true">↗</span></a><a href="#tool-158">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-159" data-method="Technical" data-terms="database recovery deleted records">
-<summary><span><b>SQLite Recovery</b><small>Could a damaged database bring back deleted rows?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>SQLite Recovery</b> <small>Could a damaged database bring back deleted rows?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Run SQLite’s recovery function on a copy of a damaged database. Old rows can resurface when their space has yet to be reused.</p><p class="caveat">Recovered values can change or appear in the wrong table. Verify each finding.</p>
 <div class="links"><a href="https://www.sqlite.org/recovery.html" target="_blank" rel="noopener noreferrer">Open sqlite.org <span aria-hidden="true">↗</span></a><a href="#tool-159">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-160" data-method="Technical" data-terms="floppy disks computer data restoration">
-<summary><span><b>FluxEngine</b><small>Can a modern computer read a word processor floppy?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>FluxEngine</b> <small>Can a modern computer read a word processor floppy?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Capture magnetic transitions with a compatible floppy interface, then decode unusual disk formats, including those used by some Brother word processors.</p><p class="caveat">Requires a compatible drive and controller. Have a specialist handle damaged or irreplaceable disks.</p>
 <div class="links"><a href="https://cowlark.com/fluxengine/" target="_blank" rel="noopener noreferrer">Open cowlark.com <span aria-hidden="true">↗</span></a><a href="#tool-160">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-161" data-method="Desktop" data-terms="Macintosh Apple">
-<summary><span><b>CiderPress II</b><small>Can you open a newsletter trapped on an Apple II disk image?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>CiderPress II</b> <small>Can you open a newsletter trapped on an Apple II disk image?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Explore a disk image from an Apple II or early Macintosh. Convert supported documents and graphics and preserve extra Mac file data during export.</p><p class="caveat">The graphical interface requires Windows. Other platforms use the command line.</p>
 <div class="links"><a href="https://ciderpress2.com/" target="_blank" rel="noopener noreferrer">Open ciderpress2.com <span aria-hidden="true">↗</span></a><a href="#tool-161">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-162" data-method="Desktop" data-terms="raid NAS repair">
-<summary><span><b>R-Studio Virtual RAID</b><small>Can a dead storage enclosure be rebuilt in software?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>R-Studio Virtual RAID</b> <small>Can a dead storage enclosure be rebuilt in software?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Combine images of surviving drives into a virtual disk array. Search it for files without writing the reconstructed layout back to the original disks.</p><p class="caveat">Paid recovery software. The required number of readable drives depends on the array layout.</p>
 <div class="links"><a href="https://www.r-studio.com/RAID_Recovery_Presentation.shtml" target="_blank" rel="noopener noreferrer">Open r-studio.com <span aria-hidden="true">↗</span></a><a href="#tool-162">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-163" data-method="Desktop" data-terms="broken archive repair">
-<summary><span><b>DiskInternals ZIP Repair</b><small>Does one damaged ZIP entry ruin the whole collection?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>DiskInternals ZIP Repair</b> <small>Does one damaged ZIP entry ruin the whole collection?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Scan a broken ZIP archive that refuses to open. The repair wizard rebuilds its structure and moves intact files into a fresh archive.</p><p class="caveat">Corrupted entries may still be missing from the recovered copy.</p>
 <div class="links"><a href="https://www.diskinternals.com/zip-repair/" target="_blank" rel="noopener noreferrer">Open diskinternals.com <span aria-hidden="true">↗</span></a><a href="#tool-163">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-164" data-method="Technical" data-terms="parity errors">
-<summary><span><b>par2cmdline</b><small>Can a small repair file rebuild pieces of a large archive?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>par2cmdline</b> <small>Can a small repair file rebuild pieces of a large archive?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Create PAR2 recovery files while the archive is healthy. Use their redundant data later to reconstruct damaged blocks across a collection.</p><p class="caveat">Repair capacity depends on how much recovery data you saved in advance.</p>
 <div class="links"><a href="https://github.com/Parchive/par2cmdline" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-164">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-165" data-method="Technical" data-terms="TI calculator conversion">
-<summary><span><b>Deark</b><small>Can you rescue drawings from a graphing calculator?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>Deark</b> <small>Can you rescue drawings from a graphing calculator?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Decode an old picture file from a supported Texas Instruments calculator or MacPaint and convert the drawing into a format modern software can read.</p><p class="caveat">Support varies with the calculator model and file format.</p>
 <div class="links"><a href="https://entropymine.com/deark/" target="_blank" rel="noopener noreferrer">Open entropymine.com <span aria-hidden="true">↗</span></a><a href="#tool-165">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="documents-and-scans" aria-labelledby="h-documents-and-scans">
 <div class="grouphead"><h2 id="h-documents-and-scans">Documents and scans</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-166" data-method="Technical" data-terms="shreds shredded paper reconstruction torn strips" data-pick>
-<summary><span><b>Paper Deshredder</b><small>Could one photograph help reassemble a shredded letter?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>Paper Deshredder</b> <small>Could one photograph help reassemble a shredded letter?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Photograph the strips of your own grayscale document on a brightly colored background. This experimental Python tool tries to rotate and arrange them into a page.</p><p class="caveat">It expects upright, straight rectangular strips. Crosscut confetti will not work.</p>
 <div class="links"><a href="https://github.com/JMANN240/deshredder" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-166">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-167" data-method="Technical" data-terms="genealogy history handwriting OCR ledgers">
-<summary><span><b>eScriptorium</b><small>Could a handwritten register become searchable text?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>eScriptorium</b> <small>Could a handwritten register become searchable text?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Use a handwriting model to locate lines and transcribe scanned pages. Compare predictions with the handwriting and correct names and dates manually.</p><p class="caveat">Requires access to a running installation and a model suited to the script.</p>
 <div class="links"><a href="https://escriptorium.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Open escriptorium.readthedocs.io <span aria-hidden="true">↗</span></a><a href="#tool-167">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-168" data-method="Technical" data-terms="OCR spreadsheet">
-<summary><span><b>img2table</b><small>Can a photograph of a ledger become a spreadsheet?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>img2table</b> <small>Can a photograph of a ledger become a spreadsheet?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Detect rows and columns in an image or PDF, use text recognition to fill the cells, then export the reconstructed table to Excel.</p><p class="caveat">Check merged headings, decimals and column alignment against the original.</p>
 <div class="links"><a href="https://github.com/xavctn/img2table" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-168">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-169" data-method="Desktop" data-terms="music sheet playback score">
-<summary><span><b>Audiveris</b><small>Could you hear music preserved only on paper?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Audiveris</b> <small>Could you hear music preserved only on paper?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Scan printed sheet music, correct the notes that the software misreads, then export MusicXML for playback in a compatible score editor.</p><p class="caveat">Complex scores require manual correction before playback sounds reliable.</p>
 <div class="links"><a href="https://github.com/Audiveris/audiveris" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-169">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-170" data-method="Technical" data-terms="PDF fonts typography hidden clues metadata">
-<summary><span><b>pdfplumber</b><small>Does one digit use a different font from its neighbors?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>pdfplumber</b> <small>Does one digit use a different font from its neighbors?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Inspect individual characters in a PDF, including their font names, sizes and positions. Compare a questionable figure with surrounding entries.</p><p class="caveat">Font changes can be routine. Image-only scans lack these character records.</p>
 <div class="links"><a href="https://github.com/jsvine/pdfplumber" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-170">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-171" data-method="Desktop" data-terms="scanned pages book">
-<summary><span><b>ScanTailor Advanced</b><small>Can you flatten a bound page without pressing the spine?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>ScanTailor Advanced</b> <small>Can you flatten a bound page without pressing the spine?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Split a scan of two facing pages, straighten tilted lines and adjust a dewarping grid to reduce curvature near the binding.</p><p class="caveat">Text hidden inside the binding cannot be recovered by dewarping.</p>
 <div class="links"><a href="https://github.com/4lex4/scantailor-advanced" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-171">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-172" data-method="Technical" data-terms="mojibake accents">
-<summary><span><b>ftfy</b><small>Why did an apostrophe turn into several strange characters?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>ftfy</b> <small>Why did an apostrophe turn into several strange characters?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Repair text that passed through incompatible character encodings, including repeated conversions that garbled names, quotation marks or accents in old archives.</p><p class="caveat">Characters permanently replaced by question marks may be unrecoverable.</p>
 <div class="links"><a href="https://ftfy.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Open ftfy.readthedocs.io <span aria-hidden="true">↗</span></a><a href="#tool-172">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-173" data-method="Browser" data-terms="fonts typography">
-<summary><span><b>WhatTheFont</b><small>Which typeface matches an old newspaper masthead?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>WhatTheFont</b> <small>Which typeface matches an old newspaper masthead?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Upload a public clipping of the lettering, compare candidate typefaces, then type the same headline into the previews to check individual letter shapes.</p><p class="caveat">A close visual match cannot establish when the clipping was printed.</p>
 <div class="links"><a href="https://www.myfonts.com/pages/whatthefont" target="_blank" rel="noopener noreferrer">Open myfonts.com <span aria-hidden="true">↗</span></a><a href="#tool-173">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-174" data-method="Browser" data-terms="PDF charts data spreadsheet graph">
-<summary><span><b>WebPlotDigitizer</b><small>Can you recover the numbers behind a printed graph?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>WebPlotDigitizer</b> <small>Can you recover the numbers behind a printed graph?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Mark known axis values on a chart image, then trace the curve or select points and export approximate measurements to a spreadsheet.</p><p class="caveat">Line width and image resolution limit the precision of recovered values.</p>
 <div class="links"><a href="https://automeris.io/docs/digitize/" target="_blank" rel="noopener noreferrer">Open automeris.io <span aria-hidden="true">↗</span></a><a href="#tool-174">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-175" data-method="Desktop" data-terms="Word Excel PowerPoint hidden data metadata tracked changes">
-<summary><span><b>Microsoft Document Inspector</b><small>What could a draft disclose when you share it?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Microsoft Document Inspector</b> <small>What could a draft disclose when you share it?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Inspect a copy of your Office document for leftover comments, tracked changes and invisible objects before sending it to readers.</p><p class="caveat">Some removals cannot be undone. Keep the original file.</p>
 <div class="links"><a href="https://support.microsoft.com/en-us/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks" target="_blank" rel="noopener noreferrer">Open support.microsoft.com <span aria-hidden="true">↗</span></a><a href="#tool-175">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="web-and-social-media" aria-labelledby="h-web-and-social-media">
 <div class="grouphead"><h2 id="h-web-and-social-media">Web and social media</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-176" data-method="Extension" data-terms="wikipedia version history revisions authors" data-pick>
-<summary><span><b>Who Wrote That?</b><small>Which edit introduced a disputed Wikipedia sentence?</small></span><span class="mode">Browser extension</span></summary>
+<summary><span><b>Who Wrote That?</b> <small>Which edit introduced a disputed Wikipedia sentence?</small></span><span class="mode">Browser extension</span></summary>
 <div class="in"><p>Click a phrase to see the revision that added it. Hover to highlight other wording attributed to the same editor on that page.</p><p class="caveat">The account that entered a claim may have quoted it from another source.</p>
 <div class="links"><a href="https://www.mediawiki.org/wiki/Who_Wrote_That%3F" target="_blank" rel="noopener noreferrer">Open mediawiki.org <span aria-hidden="true">↗</span></a><a href="#tool-176">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-177" data-method="Browser" data-terms="social media viral network posts">
-<summary><span><b>OSoMeNet</b><small>How did a link spread across Bluesky?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>OSoMeNet</b> <small>How did a link spread across Bluesky?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Search for a public story and play the timeline. Watch which clusters of posts shared it early and when the conversation jumped to other groups.</p><p class="caveat">Results are sampled or limited. The first visible post may be a repost.</p>
 <div class="links"><a href="https://osome.iu.edu/tools/osomenet/" target="_blank" rel="noopener noreferrer">Open osome.iu.edu <span aria-hidden="true">↗</span></a><a href="https://osome.iu.edu/tools/osomenet/About" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-177">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-178" data-method="Technical" data-terms="edits news articles RSS revisions">
-<summary><span><b>NewsDiff</b><small>Which words disappeared from a news story after publication?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>NewsDiff</b> <small>Which words disappeared from a news story after publication?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Follow a public news feed and store successive versions of its articles. A word-by-word comparison highlights edits to headlines, quotes and paragraphs.</p><p class="caveat">Coverage starts with the first capture. Some minor changes are filtered out.</p>
 <div class="links"><a href="https://github.com/rmdes/newsdiff" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-178">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-179" data-method="Technical" data-terms="photos archive AI cluster image similarity">
-<summary><span><b>PixPlot</b><small>Which images in a huge archive look alike even without captions?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>PixPlot</b> <small>Which images in a huge archive look alike even without captions?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Give the program a folder of images. It arranges them on a zoomable map by visual similarity, helping you spot repeated scenes or designs.</p><p class="caveat">Similar colors and layouts can group unrelated pictures together.</p>
 <div class="links"><a href="https://github.com/pleonard212/pix-plot" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-179">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-180" data-method="Technical" data-terms="coordination posts time">
-<summary><span><b>CooRTweet</b><small>Which public pages keep sharing the same material seconds apart?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>CooRTweet</b> <small>Which public pages keep sharing the same material seconds apart?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Use a permitted export of public posts with timestamps and shared links. Set a time window to find repeated patterns of simultaneous sharing in R.</p><p class="caveat">Shared breaking news or automated feeds can resemble deliberate coordination.</p>
 <div class="links"><a href="https://cran.r-project.org/web/packages/CooRTweet/index.html" target="_blank" rel="noopener noreferrer">Open cran.r-project.org <span aria-hidden="true">↗</span></a><a href="https://cran.r-project.org/web/packages/CooRTweet/CooRTweet.pdf" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-180">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-181" data-method="Browser" data-terms="web history image archive">
-<summary><span><b>Arquivo.pt</b><small>Can you find a vanished page if you only remember a phrase?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Arquivo.pt</b> <small>Can you find a vanished page if you only remember a phrase?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Search the text of archived pages by keyword and date. Switch to image search to look for old illustrations or logos from the same era.</p><p class="caveat">The collection is strongest for Portuguese websites. Some images are missing.</p>
 <div class="links"><a href="https://arquivo.pt/?l=en" target="_blank" rel="noopener noreferrer">Open arquivo.pt <span aria-hidden="true">↗</span></a><a href="https://sobre.arquivo.pt/en/help/search-2/" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-181">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-182" data-method="Browser" data-terms="Flash emulator internet history">
-<summary><span><b>OldWeb.today</b><small>How did an interactive story look in a 1990s browser?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>OldWeb.today</b> <small>How did an interactive story look in a 1990s browser?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Load an archived site in an emulated browser. Compare how the menus, graphics and interactive elements appeared in different generations of software.</p><p class="caveat">Archived scripts and linked files may be incomplete.</p>
 <div class="links"><a href="https://oldweb.today/" target="_blank" rel="noopener noreferrer">Open oldweb.today <span aria-hidden="true">↗</span></a><a href="https://github.com/oldweb-today/oldweb-today" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-182">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-183" data-method="Technical" data-terms="archive website snapshot">
-<summary><span><b>MemGator</b><small>Which web archive saved the page closest to a key date?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>MemGator</b> <small>Which web archive saved the page closest to a key date?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Enter a public URL to collect a chronological list of captures from several web archives. Look for copies just before and after the event.</p><p class="caveat">Archives may be offline or omit captures. A gap cannot establish deletion.</p>
 <div class="links"><a href="https://github.com/oduwsdl/MemGator" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-183">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-184" data-method="Browser" data-terms="posts social media trends">
-<summary><span><b>Junkipedia</b><small>Did the same talking point surface on several platforms?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Junkipedia</b> <small>Did the same talking point surface on several platforms?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Search for a distinctive phrase in public content across supported social networks. Compare posts, publication times and patterns of engagement.</p><p class="caveat">Access requires approval. The collection covers only part of each platform.</p>
 <div class="links"><a href="https://www.junkipedia.org/" target="_blank" rel="noopener noreferrer">Open junkipedia.org <span aria-hidden="true">↗</span></a><a href="#tool-184">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-185" data-method="Browser" data-terms="news articles journalism">
-<summary><span><b>Media Cloud</b><small>Did local papers cover a story before it went national?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Media Cloud</b> <small>Did local papers cover a story before it went national?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Run the same query across different groups of news outlets. Compare peaks in coverage, then read the stories behind each peak.</p><p class="caveat">An account may be needed. A peak cannot establish which outlet broke the story.</p>
 <div class="links"><a href="https://search.mediacloud.org/" target="_blank" rel="noopener noreferrer">Open search.mediacloud.org <span aria-hidden="true">↗</span></a><a href="https://www.mediacloud.org/" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-185">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="maps-and-time" aria-labelledby="h-maps-and-time">
 <div class="grouphead"><h2 id="h-maps-and-time">Maps and time</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-186" data-method="Browser" data-terms="Warwick Apponaug Rhode Island RI history fire maps buildings" data-pick>
-<summary><span><b>Sanborn Map Viewer</b><small>What stood on that Apponaug corner in 1922?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Sanborn Map Viewer</b> <small>What stood on that Apponaug corner in 1922?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Open the 1922 Pawtuxet Valley and Warwick atlas. Find Apponaug in the index, then compare building outlines and construction materials with an old street photograph.</p><p class="caveat">Check the sheet key and date before interpreting its colors.</p>
 <div class="links"><a href="https://www.loc.gov/resource/g3774pm.g3774pm_g080981922/" target="_blank" rel="noopener noreferrer">Open loc.gov <span aria-hidden="true">↗</span></a><a href="#tool-186">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-187" data-method="Browser" data-terms="Warwick Rhode Island RI history imagery demolition">
-<summary><span><b>Historic Aerials</b><small>When did a neighborhood disappear under a highway?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Historic Aerials</b> <small>When did a neighborhood disappear under a highway?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Find a stretch of road in Warwick. Drag the comparison slider between aerial photographs from different years to bracket the demolition of a block.</p><p class="caveat">Available years vary. The interval between photographs can span decades.</p>
 <div class="links"><a href="https://historicaerials.com/viewer" target="_blank" rel="noopener noreferrer">Open historicaerials.com <span aria-hidden="true">↗</span></a><a href="#tool-187">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-188" data-method="Browser" data-terms="geolocation mountain horizon">
-<summary><span><b>PeakFinder</b><small>Does the mountain skyline fit the photo caption?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>PeakFinder</b> <small>Does the mountain skyline fit the photo caption?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Enter a possible viewpoint in the White Mountains. Compare the sequence of summits and gaps along its simulated horizon with a public photograph.</p><p class="caveat">Similar ridgelines can match from several nearby viewpoints.</p>
 <div class="links"><a href="https://www.peakfinder.com/" target="_blank" rel="noopener noreferrer">Open peakfinder.com <span aria-hidden="true">↗</span></a><a href="#tool-188">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-189" data-method="Browser" data-terms="line of sight">
-<summary><span><b>HeyWhatsThat</b><small>Could a witness at that overlook see the bay?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>HeyWhatsThat</b> <small>Could a witness at that overlook see the bay?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Generate a visibility map from a public overlook, then examine the elevation profile toward a landmark to see where terrain interrupts the view.</p><p class="caveat">Trees, buildings and weather can obstruct an otherwise clear sightline.</p>
 <div class="links"><a href="https://www.heywhatsthat.com/" target="_blank" rel="noopener noreferrer">Open heywhatsthat.com <span aria-hidden="true">↗</span></a><a href="#tool-189">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-190" data-method="Browser" data-terms="astronomy sky night">
-<summary><span><b>Astrometry.net</b><small>Which patch of sky is in an unlabeled photograph?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Astrometry.net</b> <small>Which patch of sky is in an unlabeled photograph?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Submit a shareable star field through the web service. It matches star patterns to celestial coordinates and identifies cataloged objects inside the frame.</p><p class="caveat">Those coordinates describe the sky. The camera’s ground location remains unknown.</p>
 <div class="links"><a href="https://astrometry.net/use.html" target="_blank" rel="noopener noreferrer">Open astrometry.net <span aria-hidden="true">↗</span></a><a href="#tool-190">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-191" data-method="Desktop" data-terms="moon sky astronomy Jamestown Rhode Island RI">
-<summary><span><b>Stellarium</b><small>Was the Moon actually over the harbor that evening?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Stellarium</b> <small>Was the Moon actually over the harbor that evening?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Set the observer location to Jamestown, Rhode Island, enter the reported date and local time, then compare the simulated Moon position with the scene.</p><p class="caveat">Check time zones, daylight saving and which way the camera faced.</p>
 <div class="links"><a href="https://stellarium.org/" target="_blank" rel="noopener noreferrer">Open stellarium.org <span aria-hidden="true">↗</span></a><a href="#tool-191">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-192" data-method="Browser" data-terms="historic maps names">
-<summary><span><b>David Rumsey Text on Maps</b><small>Can you search words printed inside antique maps?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>David Rumsey Text on Maps</b> <small>Can you search words printed inside antique maps?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Choose Text on Maps and try different spellings of a mill, village or estate. Inspect matching labels even when the map title omits them.</p><p class="caveat">Decorative type and faded labels can defeat automated text recognition.</p>
 <div class="links"><a href="https://www.davidrumsey.com/" target="_blank" rel="noopener noreferrer">Open davidrumsey.com <span aria-hidden="true">↗</span></a><a href="#tool-192">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-193" data-method="Browser" data-terms="georeference overlay historic maps">
-<summary><span><b>Map Warper</b><small>Where would a vanished street land on today’s map?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Map Warper</b> <small>Where would a vanished street land on today’s map?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Upload a public historical street plan and align surviving intersections with a modern map. Use the corrected overlay to trace the vanished street.</p><p class="caveat">Uploading requires an account. Poorly spaced reference points can distort the overlay.</p>
 <div class="links"><a href="https://www.mapwarper.net/" target="_blank" rel="noopener noreferrer">Open mapwarper.net <span aria-hidden="true">↗</span></a><a href="#tool-193">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-194" data-method="Browser" data-terms="railway historical">
-<summary><span><b>USGS TopoView</b><small>When did a rail line disappear from government maps?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>USGS TopoView</b> <small>When did a rail line disappear from government maps?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Find the same quadrangle in successive survey editions, hold the map scale constant and compare railroad symbols, sidings and station names.</p><p class="caveat">Map publication can lag construction or abandonment by years.</p>
 <div class="links"><a href="https://www.usgs.gov/tools/topoview" target="_blank" rel="noopener noreferrer">Open usgs.gov <span aria-hidden="true">↗</span></a><a href="#tool-194">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-195" data-method="Browser" data-terms="weather radar precipitation">
-<summary><span><b>Iowa Environmental Mesonet NEXRAD Loop</b><small>Did a storm cross town before the video began?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Iowa Environmental Mesonet NEXRAD Loop</b> <small>Did a storm cross town before the video began?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Choose an archived date and time, replay the sequence of radar maps and compare the moving precipitation band with the reported scene.</p><p class="caveat">The archive starts in 1995, too late for the 1978 blizzard.</p>
 <div class="links"><a href="https://mesonet.agron.iastate.edu/current/mcview.phtml" target="_blank" rel="noopener noreferrer">Open mesonet.agron.iastate.edu <span aria-hidden="true">↗</span></a><a href="#tool-195">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="earth-and-water" aria-labelledby="h-earth-and-water">
 <div class="grouphead"><h2 id="h-earth-and-water">Earth and water</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-196" data-method="Browser" data-terms="lidar history archaeology stone walls farm" data-pick>
-<summary><span><b>NH Stone Wall Mapper</b><small>Can you spot old farm boundaries beneath a forest?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>NH Stone Wall Mapper</b> <small>Can you spot old farm boundaries beneath a forest?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Compare aerial photography with shaded laser elevation data in New Hampshire. Look for straight ridges and rectangular enclosures alongside mapped stone walls.</p><p class="caveat">Volunteer markings need verification. A ridge could also be a ditch bank.</p>
 <div class="links"><a href="https://www.arcgis.com/apps/webappviewer/index.html?id=f4d57ec1a6b8414190ca0662456dffb0" target="_blank" rel="noopener noreferrer">Open arcgis.com <span aria-hidden="true">↗</span></a><a href="https://granit.unh.edu/pages/nh-stone-walls" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-196">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-197" data-method="Browser" data-terms="Blizzard of 78 Rhode Island RI Newport floods weather tide">
-<summary><span><b>NOAA Sea Level Trends and Extremes</b><small>How unusual was the water during the Blizzard of 1978?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>NOAA Sea Level Trends and Extremes</b> <small>How unusual was the water during the Blizzard of 1978?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Open Newport station 8452660 and compare the February 1978 peak with other months. NOAA lists February 7 among the station’s historical extremes.</p><p class="caveat">Water levels at Newport cannot establish flood depth at a specific house.</p>
 <div class="links"><a href="https://tidesandcurrents.noaa.gov/trends-and-extremes/main-product.html?tab=extremes&amp;plot=extreme-water-levels&amp;station-id=8452660" target="_blank" rel="noopener noreferrer">Open tidesandcurrents.noaa.gov <span aria-hidden="true">↗</span></a><a href="#tool-197">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-198" data-method="Browser" data-terms="coast Rhode Island RI Jamestown hurricane flood storm">
-<summary><span><b>Rhode Island STORMTOOLS</b><small>Which Jamestown streets might the 1938 hurricane have flooded?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Rhode Island STORMTOOLS</b> <small>Which Jamestown streets might the 1938 hurricane have flooded?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Zoom to the waterfront and compare reconstructed coastal flooding for the 1938 hurricane, Carol, Bob and Sandy. Switch scenarios to explore higher seas.</p><p class="caveat">The coastal model omits freshwater flooding from rainfall and rivers.</p>
 <div class="links"><a href="https://stormtools-mainpage-crc-uri.hub.arcgis.com/" target="_blank" rel="noopener noreferrer">Open official site <span aria-hidden="true">↗</span></a><a href="#tool-198">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-199" data-method="Browser" data-terms="shipwreck Rhode Island RI historic boats">
-<summary><span><b>Shipwrecks of the Northeast</b><small>Which historic wrecks cluster near Rhode Island lighthouses?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Shipwrecks of the Northeast</b> <small>Which historic wrecks cluster near Rhode Island lighthouses?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Open the layer in Map Viewer and zoom along the coast. Read the ship symbols, loss dates and vessel names alongside historic lifesaving stations.</p><p class="caveat">This historical map is unsuitable for navigation or locating wrecks precisely.</p>
 <div class="links"><a href="https://www.arcgis.com/home/item.html?id=e61b919ede3a41e58db001c7a81e42ec" target="_blank" rel="noopener noreferrer">Open arcgis.com <span aria-hidden="true">↗</span></a><a href="#tool-199">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-200" data-method="Browser" data-terms="flow watershed">
-<summary><span><b>River Runner</b><small>Where would a raindrop falling here reach the sea?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>River Runner</b> <small>Where would a raindrop falling here reach the sea?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Drop a virtual raindrop at an inland location in the contiguous United States. Follow its route through connected streams and rivers to the outlet.</p><p class="caveat">Storm drains and local diversions may route real runoff differently.</p>
 <div class="links"><a href="https://river-runner.samlearner.com/" target="_blank" rel="noopener noreferrer">Open river-runner.samlearner.com <span aria-hidden="true">↗</span></a><a href="#tool-200">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-201" data-method="Browser" data-terms="spill marine pollution">
-<summary><span><b>NOAA WebGNOME</b><small>How might a reported oil slick have drifted?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>NOAA WebGNOME</b> <small>How might a reported oil slick have drifted?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Build a hypothetical spill scenario and vary the wind and currents. Compare the resulting paths to identify shorelines worth checking in public incident reports.</p><p class="caveat">The model depends on release estimates, currents and weather assumptions.</p>
 <div class="links"><a href="https://gnome.orr.noaa.gov/" target="_blank" rel="noopener noreferrer">Open gnome.orr.noaa.gov <span aria-hidden="true">↗</span></a><a href="#tool-201">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-202" data-method="Browser" data-terms="ships Narragansett Rhode Island RI ferry">
-<summary><span><b>AccessAIS</b><small>Where do cargo ships and ferries share a channel?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>AccessAIS</b> <small>Where do cargo ships and ferries share a channel?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Select part of Narragansett Bay and a historical month. Compare past cargo and passenger vessel traffic to see where the routes overlap.</p><p class="caveat">The map displays only the last month of a selected range.</p>
 <div class="links"><a href="https://coast.noaa.gov/accessais/" target="_blank" rel="noopener noreferrer">Open coast.noaa.gov <span aria-hidden="true">↗</span></a><a href="#tool-202">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-203" data-method="Browser" data-terms="night satellite construction">
-<summary><span><b>Radiance Light Trends</b><small>When did that dark industrial district start glowing?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Radiance Light Trends</b> <small>When did that dark industrial district start glowing?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Outline the district and chart monthly satellite measurements of nighttime brightness. Compare any abrupt change with construction records and opening dates.</p><p class="caveat">Nearby lights can brighten the same satellite pixel.</p>
 <div class="links"><a href="https://lighttrends.lightpollutionmap.info/" target="_blank" rel="noopener noreferrer">Open official site <span aria-hidden="true">↗</span></a><a href="#tool-203">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-204" data-method="Browser" data-terms="lake satellite changes">
-<summary><span><b>Global Surface Water Explorer</b><small>Was this dry field once part of a pond?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Global Surface Water Explorer</b> <small>Was this dry field once part of a pond?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Choose a location near a former shoreline and compare the yearly water maps. Look for stretches of regular flooding followed by a permanent change.</p><p class="caveat">Small ponds, tree cover and gaps in observations complicate interpretation.</p>
 <div class="links"><a href="https://global-surface-water.appspot.com/map" target="_blank" rel="noopener noreferrer">Open global-surface-water.appspot.com <span aria-hidden="true">↗</span></a><a href="#tool-204">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-205" data-method="Browser" data-terms="heat wildfire satellite">
-<summary><span><b>NASA FIRMS Fire Map</b><small>Did satellites spot heat near a reported fire?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>NASA FIRMS Fire Map</b> <small>Did satellites spot heat near a reported fire?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Compare the incident location and time with infrared hotspot detections from several satellites. Look for repeated detections across successive passes.</p><p class="caveat">Industrial heat can trigger detections. Cloud cover can hide fires.</p>
 <div class="links"><a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener noreferrer">Open firms.modaps.eosdis.nasa.gov <span aria-hidden="true">↗</span></a><a href="#tool-205">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="money-and-influence" aria-labelledby="h-money-and-influence">
 <div class="grouphead"><h2 id="h-money-and-influence">Money and influence</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-206" data-method="Technical" data-terms="contracts bid awards">
-<summary><span><b>OCDS Cardinal</b><small>Which competitive contracts attracted only one bidder?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>OCDS Cardinal</b> <small>Which competitive contracts attracted only one bidder?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Run the single-bid indicator on public procurement data in the Open Contracting Data Standard. Compare flagged awards across agencies and suppliers.</p><p class="caveat">A specialist market may have only one qualified supplier.</p>
 <div class="links"><a href="https://github.com/open-contracting/cardinal-rs" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="https://cardinal.readthedocs.io/en/latest/cli/indicators/R/018.html" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-206">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-207" data-method="Browser" data-terms="lobbying model bills copy lawmakers law">
-<summary><span><b>LegiScan</b><small>Did the same unusual sentence appear in bills across several states?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>LegiScan</b> <small>Did the same unusual sentence appear in bills across several states?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Search for a distinctive clause in the full text of legislation. Compare matching bills, their introduction dates and subsequent amendments.</p><p class="caveat">Standard legal language often repeats. A match cannot identify the drafter.</p>
 <div class="links"><a href="https://legiscan.com/search" target="_blank" rel="noopener noreferrer">Open legiscan.com <span aria-hidden="true">↗</span></a><a href="https://legiscan.com/fulltext-search" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-207">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-208" data-method="Technical" data-terms="companies matching records">
-<summary><span><b>Splink</b><small>Is one contractor listed under several spellings?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>Splink</b> <small>Is one contractor listed under several spellings?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Compare company names, business locations and other fields across two public spending files. Rank possible matches even when there is no common vendor ID.</p><p class="caveat">Review candidate matches manually before adding up the payments.</p>
 <div class="links"><a href="https://github.com/moj-analytical-services/splink" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-208">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-209" data-method="Browser" data-terms="taxpayer assistance grants corporate">
-<summary><span><b>Subsidy Tracker</b><small>Which outside companies received subsidies for projects in town?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Subsidy Tracker</b> <small>Which outside companies received subsidies for projects in town?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Search for subsidies by project location, then compare recipients with the locations of their parent companies. Inspect the individual award records.</p><p class="caveat">Some awards lack parent-company information. Check overlapping state and local records.</p>
 <div class="links"><a href="https://subsidytracker.goodjobsfirst.org/" target="_blank" rel="noopener noreferrer">Open subsidytracker.goodjobsfirst.org <span aria-hidden="true">↗</span></a><a href="https://subsidytracker.goodjobsfirst.org/pages/user-guide-access" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-209">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-210" data-method="Browser" data-terms="990 philanthropy donor charity">
-<summary><span><b>Grantmakers.io</b><small>Which foundations have funded the same local project?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Grantmakers.io</b> <small>Which foundations have funded the same local project?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Search private foundation filings by grant recipient or purpose. Compare the funders, amounts and descriptions, checking each award against the underlying return.</p><p class="caveat">Search limits apply. Electronic private foundation returns omit other funding sources.</p>
 <div class="links"><a href="https://www.grantmakers.io/search/grants/" target="_blank" rel="noopener noreferrer">Open grantmakers.io <span aria-hidden="true">↗</span></a><a href="https://www.grantmakers.io/about/the-dataset/" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-210">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-211" data-method="Desktop" data-terms="Excel spreadsheet financial error">
-<summary><span><b>ExceLint</b><small>Could a single bad formula throw off an entire budget?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>ExceLint</b> <small>Could a single bad formula throw off an entire budget?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Check a copy of the Excel workbook for suspect formulas. Compare the cells it flags with neighboring rows and recalculate the affected totals.</p><p class="caveat">Requires an Excel add-in. Intentional exceptions can look like errors.</p>
 <div class="links"><a href="https://github.com/ExceLint/ExceLint-addin" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-211">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-212" data-method="Browser" data-terms="municipal town debt">
-<summary><span><b>MSRB EMMA</b><small>What risks did a town disclose to bond buyers?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>MSRB EMMA</b> <small>What risks did a town disclose to bond buyers?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Choose a municipality and open its bond documents. Compare the official statement for a project with subsequent financial reports and notices of significant events.</p><p class="caveat">Check the issuer carefully. A separate authority may have financed the project.</p>
 <div class="links"><a href="https://emma.msrb.org/" target="_blank" rel="noopener noreferrer">Open emma.msrb.org <span aria-hidden="true">↗</span></a><a href="https://emma.msrb.org/EmmaHelp/BrowsingMunicipalSecuritiesByIssuers" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-212">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-213" data-method="Browser" data-terms="agents lobbying foreign">
-<summary><span><b>FARA Filings</b><small>Which firm represented a foreign client during a public campaign?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>FARA Filings</b> <small>Which firm represented a foreign client during a public campaign?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Search the Justice Department’s registration history by foreign client or representative. Compare the dates and documents with the campaign’s public timeline.</p><p class="caveat">Registration describes a disclosed relationship. It does not imply wrongdoing.</p>
 <div class="links"><a href="https://www.justice.gov/nsd-fara" target="_blank" rel="noopener noreferrer">Open justice.gov <span aria-hidden="true">↗</span></a><a href="https://www.justice.gov/nsd-fara/frequently-asked-questions" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-213">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-214" data-method="Browser" data-terms="union consultant">
-<summary><span><b>Labor Department LM-20 Search</b><small>Did an employer hire outside help during an organizing campaign?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Labor Department LM-20 Search</b> <small>Did an employer hire outside help during an organizing campaign?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Look for Form LM-20 filings describing agreements between employers and labor relations consultants. Compare the dates and stated activities with contemporary news reports.</p><p class="caveat">Only reportable agreements appear. Check amendments before drawing conclusions.</p>
 <div class="links"><a href="https://olmsapps.dol.gov/Disclosure/OnlineSR.jsp?ReportId=LM20" target="_blank" rel="noopener noreferrer">Open olmsapps.dol.gov <span aria-hidden="true">↗</span></a><a href="https://www.dol.gov/agencies/olms/public-disclosure-room" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-214">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-215" data-method="Technical" data-terms="corporate connections board">
-<summary><span><b>LittleSis Oligrapher</b><small>Which board seats connect a foundation to a contractor?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>LittleSis Oligrapher</b> <small>Which board seats connect a foundation to a contractor?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Build a relationship diagram from published records and imported data. Annotate each connection with its source and the dates it was in effect.</p><p class="caveat">A shared director alone tells you little about any particular decision.</p>
 <div class="links"><a href="https://github.com/public-accountability/oligrapher" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-215">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
 <section class="group" id="research-and-statistics" aria-labelledby="h-research-and-statistics">
 <div class="grouphead"><h2 id="h-research-and-statistics">Research and statistics</h2><a href="#finder" class="jump">Search ↑</a></div>
 <details class="tool" id="tool-216" data-method="Technical" data-terms="study error mean impossible average GRIM" data-pick>
-<summary><span><b>scrutiny</b><small>Could ten whole-number ratings really average 4.26?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>scrutiny</b> <small>Could ten whole-number ratings really average 4.26?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Use the GRIM test in R to check a reported mean against the sample size. Ten whole-number ratings can only average in steps of 0.1.</p><p class="caveat">Weighted scores, missing responses and multi-item scales change the calculation.</p>
 <div class="links"><a href="https://cran.r-project.org/web/packages/scrutiny/index.html" target="_blank" rel="noopener noreferrer">Open cran.r-project.org <span aria-hidden="true">↗</span></a><a href="https://cran.r-project.org/web/packages/scrutiny/scrutiny.pdf#page=44" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-216">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-217" data-method="Technical" data-terms="p-value error paper checks">
-<summary><span><b>statcheck</b><small>Does a paper’s reported p-value match its own numbers?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>statcheck</b> <small>Does a paper’s reported p-value match its own numbers?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Scan statistical results in the supported APA format. Recalculate p-values from the printed test statistics and degrees of freedom, then review any discrepancies.</p><p class="caveat">Rounding, adjustments and one-sided tests can explain apparent errors.</p>
 <div class="links"><a href="https://cran.r-project.org/web/packages/statcheck/" target="_blank" rel="noopener noreferrer">Open cran.r-project.org <span aria-hidden="true">↗</span></a><a href="#tool-217">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-218" data-method="Browser" data-terms="scientific articles questionable wording">
-<summary><span><b>Problematic Paper Screener</b><small>Did an article replace technical terms with bizarre synonyms?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Problematic Paper Screener</b> <small>Did an article replace technical terms with bizarre synonyms?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Look up papers flagged for awkward substitutions known as tortured phrases. Read the surrounding passages to see whether technical terms still make sense.</p><p class="caveat">Check the full passage and other evidence before alleging misconduct.</p>
 <div class="links"><a href="https://dbrech.irit.fr/pls/apex/f?p=9999:1" target="_blank" rel="noopener noreferrer">Open dbrech.irit.fr <span aria-hidden="true">↗</span></a><a href="#tool-218">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-219" data-method="Technical" data-terms="clinical trials protocol history amendments research">
-<summary><span><b>Clinical Trial Registry Change Monitor</b><small>Did a trial change its main outcome after enrollment began?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>Clinical Trial Registry Change Monitor</b> <small>Did a trial change its main outcome after enrollment began?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Compare successive ClinicalTrials.gov records and flag changes to the primary outcome after enrollment started. Read the original wording alongside the amendment.</p><p class="caveat">This research prototype can flag legitimate clarifications. Check the protocol and dates.</p>
 <div class="links"><a href="https://github.com/trajanovd/clinical-trial-change-monitor" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-219">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-220" data-method="Extension" data-terms="study comments scrutiny">
-<summary><span><b>PubPeer</b><small>Has someone already questioned a figure in this paper?</small></span><span class="mode">Browser extension</span></summary>
+<summary><span><b>PubPeer</b> <small>Has someone already questioned a figure in this paper?</small></span><span class="mode">Browser extension</span></summary>
 <div class="in"><p>Use the browser extension to surface published discussions of the paper you are reading. Compare any specific criticism with the original figure and author responses.</p><p class="caveat">Comments vary in quality and may be unresolved.</p>
 <div class="links"><a href="https://pubpeer.com/extensions" target="_blank" rel="noopener noreferrer">Open pubpeer.com <span aria-hidden="true">↗</span></a><a href="#tool-220">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-221" data-method="Browser" data-terms="references studies citations">
-<summary><span><b>Scite</b><small>Do the papers citing a result actually agree with it?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>Scite</b> <small>Do the papers citing a result actually agree with it?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Read passages from later papers grouped by whether they support, contrast with or mention a finding. Compare the methods behind any disagreement.</p><p class="caveat">Classification can be wrong. Some features require a subscription.</p>
 <div class="links"><a href="https://scite.ai/" target="_blank" rel="noopener noreferrer">Open scite.ai <span aria-hidden="true">↗</span></a><a href="#tool-221">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-222" data-method="Browser" data-terms="invention patents research">
-<summary><span><b>The Lens</b><small>Which patents cite a particular academic discovery?</small></span><span class="mode">Browser</span></summary>
+<summary><span><b>The Lens</b> <small>Which patents cite a particular academic discovery?</small></span><span class="mode">Browser</span></summary>
 <div class="in"><p>Find a scholarly paper and follow its links to patent documents that cite it. Compare applicants, dates and the surrounding references.</p><p class="caveat">A citation can come from an examiner. It does not establish commercial use.</p>
 <div class="links"><a href="https://www.lens.org/" target="_blank" rel="noopener noreferrer">Open lens.org <span aria-hidden="true">↗</span></a><a href="https://support.lens.org/knowledge-base/scholarly-works-search/" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-222">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-223" data-method="Desktop" data-terms="article retracted DOI paper citations">
-<summary><span><b>Retraction Watch data from Crossref</b><small>Which citations in a bibliography have since been withdrawn?</small></span><span class="mode">Desktop software</span></summary>
+<summary><span><b>Retraction Watch data from Crossref</b> <small>Which citations in a bibliography have since been withdrawn?</small></span><span class="mode">Desktop software</span></summary>
 <div class="in"><p>Match the DOI codes in a bibliography to the Retraction Watch spreadsheet from Crossref. Compare publication and withdrawal dates, then check the notices.</p><p class="caveat">Check for reinstatements and identifier gaps. Correction coverage is incomplete.</p>
 <div class="links"><a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/" target="_blank" rel="noopener noreferrer">Open crossref.org <span aria-hidden="true">↗</span></a><a href="#tool-223">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-224" data-method="Technical" data-terms="accounting statistics anomalies">
-<summary><span><b>benford.analysis</b><small>Do certain leading digits appear unusually often in an expense file?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>benford.analysis</b> <small>Do certain leading digits appear unusually often in an expense file?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Use this R package to compare leading digits with Benford’s law in amounts spanning several orders of magnitude. Examine the records behind unusual clusters.</p><p class="caveat">Fixed prices, thresholds and assigned numbers can make this comparison misleading.</p>
 <div class="links"><a href="https://cran.r-project.org/web/packages/benford.analysis/index.html" target="_blank" rel="noopener noreferrer">Open cran.r-project.org <span aria-hidden="true">↗</span></a><a href="https://cran.r-project.org/web/packages/benford.analysis/benford.analysis.pdf" target="_blank" rel="noopener noreferrer">Source guide <span aria-hidden="true">↗</span></a><a href="#tool-224">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 <details class="tool" id="tool-225" data-method="Technical" data-terms="research paper compare revisions">
-<summary><span><b>latexdiff</b><small>Which qualifications vanished between two versions of a paper?</small></span><span class="mode">Technical setup</span></summary>
+<summary><span><b>latexdiff</b> <small>Which qualifications vanished between two versions of a paper?</small></span><span class="mode">Technical setup</span></summary>
 <div class="in"><p>Compare two LaTeX source files and generate a marked-up manuscript. Look for changes to the conclusions, assumptions and language describing uncertainty.</p><p class="caveat">You need both source versions. A pair of PDFs is insufficient.</p>
 <div class="links"><a href="https://github.com/ftilmann/latexdiff" target="_blank" rel="noopener noreferrer">Project on GitHub <span aria-hidden="true">↗</span></a><a href="#tool-225">Link to this tool</a><button type="button" class="save" aria-pressed="false" hidden>☆ Save</button></div></div></details>
 </section>
