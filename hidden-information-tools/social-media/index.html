@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Social Media Inspector · Doug Garceau</title>
+<meta name="description" content="Check a saved photo or pasted post in your browser, with 16 guides to outside tools for photos, posts, video and sound.">
+<link rel="canonical" href="https://douggarceau.com/hidden-information-tools/social-media/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="Social Media Inspector"><meta property="og:description" content="Check a saved photo or pasted post in your browser, with 16 guides to outside tools for photos, posts, video and sound."><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/social-media/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!-- Written by tools/hidden-information/build.py. Edit the files there, not this page. -->
+<style>
+:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--red:#B5123A;--line:#3b5678;--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1428;color:var(--ink);font:18px/1.5 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px}.skip:focus{top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.box{background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;scroll-margin-top:14px}
+h2{font:700 24px/1.2 var(--hd);color:var(--yel)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0A1428}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font:600 16px/1.3 var(--lb);color:var(--ink);border-radius:8px}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1B3460}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--yel);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details[open]>summary{background:#1B3460;border-radius:8px 8px 0 0}
+.in{padding:4px 16px 14px}
+footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:var(--lt);font-size:15px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#portfolio-head>.mast{box-sizing:border-box!important;width:100%!important;max-width:838px!important;min-height:232px!important;margin:16px auto 0!important;padding:20px 12px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important;background:linear-gradient(165deg,#223C65,#172C4A)!important;border:0!important;border-bottom:4px solid #D41C1C!important;border-radius:0!important;box-shadow:0 14px 30px rgba(4,13,32,.35)!important}
+#portfolio-head>.mast::before,#portfolio-head>.mast::after{display:none!important}
+#portfolio-head>.mast .mname{margin:0!important;padding:0!important;font:900 clamp(38px,9.2vw,92px)/1 "Playfair Display",Georgia,serif!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#F3E9D2!important;text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.45)!important;white-space:nowrap!important}
+#portfolio-head>.mast .msub{order:-1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important}
+#portfolio-head>.mast .msub i{display:block!important;flex:0 1 90px!important;min-width:18px;height:2px!important;background:#FFFFFF!important;border:0!important;opacity:1!important}
+#portfolio-head>.mast .msub span{font:700 clamp(9px,1.55vw,15px)/1.2 "Playfair Display",Georgia,serif!important;letter-spacing:.3em!important;text-transform:uppercase!important;color:#FFFFFF!important;padding-left:.3em!important;white-space:nowrap!important}
+#portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
+@media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}}
+#portfolio-head>.mast .mname{font-size:clamp(28px,6.6vw,66px)!important;white-space:normal!important}
+#portfolio-head>.mast .mname{font-size:clamp(18px,4.7vw,50px)!important}
+main{padding:26px 0 0}main>.box{margin-bottom:20px}
+.box a{color:var(--yel);text-underline-offset:3px;text-decoration-color:#6688AE}.box a:hover{text-decoration-color:var(--yel)}
+h2{margin:26px 0 4px}.box>h2:first-child{margin-top:0}
+h3{font:700 19px/1.3 var(--hd);color:var(--ink)}
+.box p{max-width:760px;margin:6px 0;font-size:17px}.soft,.note{font:500 14px/1.45 var(--lb)!important;color:var(--lt)}
+.ex{border-top:1px solid #24405f;margin-top:16px;padding-top:14px;scroll-margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+input[type=text],textarea{flex:1 1 260px;min-width:0;width:100%;min-height:48px;padding:10px 12px;font:500 16px/1.4 var(--lb);color:var(--ink);background:#0A1428;border:1px solid #6688AE;border-radius:6px}textarea{min-height:92px;resize:vertical;display:block}::placeholder{color:#A9B6C6}
+.box button{min-height:48px;padding:10px 20px;font:700 16px var(--lb);background:var(--yel);color:#0A1428;border:0;border-radius:6px;cursor:pointer}.box button:hover{background:#fff}.box button.plain{background:none;color:var(--ink);border:1px solid #6688AE}.box button.plain:hover{border-color:var(--yel);background:#1B3460}
+input[type=file]{max-width:100%;margin-top:8px;color:var(--lt);font:500 15px var(--lb)}input[type=file]::file-selector-button{min-height:48px;margin-right:12px;padding:10px 20px;font:700 16px var(--lb);background:var(--yel);color:#0A1428;border:0;border-radius:6px;cursor:pointer}
+.out{overflow-wrap:anywhere}.out:not(:empty){margin-top:12px}.out h4{font:700 17px/1.3 var(--hd);color:var(--yel);margin:14px 0 2px}
+.out dl{margin:0;display:grid;grid-template-columns:minmax(100px,200px) minmax(0,1fr);gap:0 16px;font-size:16px;line-height:1.42}.out dt,.out dd{margin:0;padding:7px 0;border-bottom:1px solid #24405f}.out dt{font:600 14px/1.6 var(--lb);color:var(--lt)}
+.mark{background:var(--red);color:#fff;border-radius:3px;padding:0 4px;font:600 13px var(--lb)}
+details{scroll-margin-top:14px;margin-top:8px}summary small{display:block;margin-top:3px;font:500 14px/1.35 var(--lb);color:var(--lt)}summary b{font-weight:600}
+pre{margin:8px 0;padding:12px 14px;background:#0F1F36;border:1px solid #24405f;border-radius:6px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.42;margin:8px 0}td,th{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #24405f}th{font:600 14px/1.5 var(--lb);color:var(--lt);width:34%}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.box{padding:14px}.in{padding:4px 12px 12px}.out dl{grid-template-columns:104px minmax(0,1fr);gap:0 12px}}
+label{display:block;min-width:0;font:600 14px/1.4 var(--lb);color:var(--lt)}label input,label select,label textarea{margin-top:5px}
+input[type=search],select{display:block;width:100%;min-width:0;min-height:48px;padding:10px 12px;font:500 16px/1.3 var(--lb);color:var(--ink);background:#0A1428;border:1px solid #6688AE;border-radius:6px}select{-webkit-appearance:none;appearance:none;padding-right:34px;background:linear-gradient(45deg,transparent 50%,var(--yel) 50%) right 17px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--yel) 50%) right 12px center/6px 6px no-repeat,#0A1428;cursor:pointer}
+.two{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end;margin:10px 0}
+#status{margin-top:14px;color:var(--yel)}#report{margin-top:16px;padding-top:14px;border-top:1px solid #24405f;scroll-margin-top:14px}#report:focus{outline:none}.out dd{unicode-bidi:isolate;white-space:pre-wrap}
+.rows{list-style:none;padding:0 16px 6px}.rows li{border-top:1px solid #24405f;padding:14px 0}.rows li:first-child{border-top:0}.box .rows p{margin:4px 0 0}.box .rows .more{font:500 15px/1.6 var(--lb)}.rows .more a{margin-right:16px}
+.in{overflow-wrap:anywhere}#tally{font:600 15px/1.4 var(--lb)!important}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.rows{padding:0 12px 4px}}
+@media print{:root{color-scheme:light}body,.box,details,summary,.out dl,pre,#portfolio-head>.mast{background:none!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}body *,#portfolio-head>.mast .mname,#portfolio-head>.mast .msub span{color:#000!important;text-shadow:none!important}.box,details{border-color:#999!important}.row,.save,.remove,.three,.two,#checks,label,footer,.mflags,.skip,.no-print,summary:after{display:none!important}details::details-content{content-visibility:visible!important;height:auto!important;block-size:auto!important}.rows li{break-inside:avoid;padding-right:0}}
+@media(max-width:360px){#portfolio-head>.mast .msub i{display:none!important}}
+</style></head>
+<body><a class="skip" href="#top">Skip to the checks</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname">Social Media Inspector</h1><div class="msub"><i></i><span>SAVED PICTURES AND COPIED POSTS</span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<section class="box">
+<p>Check the file behind a picture, or the characters and links inside a post.</p>
+<p class="soft">These two checks run in your browser. Your photo and pasted text stay on this device. The guides below open other websites, which have their own privacy policies.</p>
+<noscript><p>The two checks need JavaScript turned on. The guides below work without it.</p></noscript>
+<div id="checks" class="no-print" hidden>
+<div class="ex" id="saved-picture"><h3>Saved picture</h3>
+<p>Shows camera and software names, dates, and which records the file still holds. Location and device numbers are left out.</p>
+<label for="photo">JPEG, PNG or WebP, up to 32 MB</label><input type="file" id="photo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+<div class="row"><button type="button" id="analyze">Check the picture</button></div></div>
+<div class="ex" id="copied-post"><h3>Copied post</h3>
+<p>Finds invisible formatting, mixed alphabets, link domains and campaign tags. It never opens the links.</p>
+<label>Post text or link<textarea id="post" rows="3" maxlength="30000" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" placeholder="Paste a caption or link"></textarea></label>
+<div class="row"><button type="button" id="inspect">Check the post</button><button type="button" class="plain" id="example">Try example</button></div></div>
+<div class="row"><button type="button" class="plain" id="clear">Clear all</button></div>
+</div>
+<p role="status" id="status" hidden></p>
+<div class="out" id="report" role="region" aria-labelledby="title" hidden tabindex="-1"><h4 id="title"></h4><dl id="readout"></dl><p id="why"></p><div class="row"><button type="button" id="save">Save report</button></div></div>
+</section>
+<section class="box">
+<h2>Reading the Results</h2>
+<details><summary><span><b>Compare three dates</b><small>Taken, exported and posted</small></span></summary><div class="in"><p>The camera may record when a picture was taken, an editor may record when it was exported, and a site records when it was posted. If the camera time has no UTC offset, its time zone is unknown. Any of these fields can be edited, or lost when the file is shared.</p></div></details>
+<details><summary><span><b>Check the right copy</b><small>A screenshot has its own data</small></span></summary><div class="in"><p>For an older post, compare an original picture you have permission to inspect with the version saved from the site. A missing field can come from an export or from the site saving the picture again.</p></div></details>
+<details><summary><span><b>Declared AI edits</b><small>Two labels to look for</small></span></summary><div class="in"><p>The source label <em>trainedAlgorithmicMedia</em> describes generated content. <em>compositeWithTrainedAlgorithmicMedia</em> describes a picture that includes generated material. Anyone can edit these labels, so check signed credentials and the picture’s history separately.</p></div></details>
+<details><summary><span><b>Limits</b><small>What these two checks cannot do</small></span></summary><div class="in"><p>The picture check reads selected EXIF fields, common uncompressed XMP and PNG text, and a few format markers. It cannot validate signatures, detect AI watermarks, recover removed fields or tell whether a scene was staged.</p><p>The post check reads up to 30,000 text units and the first ten http or https links. Formatting characters have ordinary uses in emoji, right-to-left writing and typography, and copying can change them. Whoever makes a link chooses its campaign labels, so they do not show who posted it.</p></div></details>
+<details><summary><span><b>Other checks on this site</b><small>Exact post time, video data and hidden tag letters</small></span></summary><div class="in"><p><a href="/hidden-information-tools/#post-link-time">Exact time inside a post link</a></p><p><a href="/hidden-information-tools/#photo-video-data">Hidden data in a photo or video, location included</a></p><p><a href="/hidden-information-tools/#hidden-characters">Invisible characters inside text</a></p></div></details>
+</section>
+<section class="box" id="guides">
+<h2>More Ways to Check a Claim</h2>
+<p>These open outside services and guides. Read their privacy terms before sharing a file. Some need an account, a certain browser or a program on your computer.</p>
+<div id="filters" hidden><div class="two"><label>Search the guides<input type="search" id="query" placeholder="Try “captions”, “edits” or “watermark”" autocomplete="off" spellcheck="false"></label><label>Topic<select id="topic"><option value="">All topics</option><option value="Photo records">Photo records</option><option value="Picture history">Picture history</option><option value="Posts &amp; links">Posts &amp; links</option><option value="Video &amp; audio">Video &amp; audio</option></select></label><button type="button" class="plain" id="reset">Reset</button></div><p id="tally" role="status"></p></div>
+<details class="cat" data-cat="Photo records"><summary><span><b>Photo records</b><small>IPTC Get Photo Metadata, ExifReader, Adobe Content Authenticity Inspect, SynthID Detector</small></span></summary><ul class="rows"><li><h3>Do two captions survive in one photo?</h3><p>Enter a public image URL and compare the old IIM and newer XMP fields. A mismatch may reveal a change made in one copy of a caption or credit. A routine export can also cause it.</p><p class="more"><a href="https://getpmd.iptc.org/" target="_blank" rel="noopener noreferrer">IPTC Get Photo Metadata</a> <a href="https://getpmd.iptc.org/getiptcpmd-guide.html" target="_blank" rel="noopener noreferrer">Guide</a></p></li><li><h3>Is a separate thumbnail embedded?</h3><p>Inspect a saved picture for a small preview, color profile and separate EXIF and XMP dates. A preview can be regenerated independently of the full picture.</p><p class="more"><a href="https://mattiasw.github.io/ExifReader/global/" target="_blank" rel="noopener noreferrer">ExifReader</a> <a href="https://github.com/mattiasw/ExifReader" target="_blank" rel="noopener noreferrer">Guide</a></p></li><li><h3>Was a crop or edit recorded and signed?</h3><p>Review Content Credentials and any disclosed ingredients or edits. Check validation status. Even a valid history cannot establish whether a caption tells the truth.</p><p class="more"><a href="https://inspect.cr/" target="_blank" rel="noopener noreferrer">Adobe Content Authenticity Inspect</a> <a href="https://opensource.contentauthenticity.org/docs/getting-started/inspect/" target="_blank" rel="noopener noreferrer">Guide</a> <a href="/hidden-information-tools/#adobe-content-authenticity-inspect">Notes on this site</a></p></li><li><h3>Is a supported AI watermark present?</h3><p>Test a shareable image, video or audio file for a SynthID watermark. A negative result cannot exclude edits or AI generation by another system.</p><p class="more"><a href="https://synthid.com/" target="_blank" rel="noopener noreferrer">SynthID Detector</a> <a href="https://deepmind.google/models/synthid/" target="_blank" rel="noopener noreferrer">Guide</a></p></li></ul></details>
+<details class="cat" data-cat="Picture history"><summary><span><b>Picture history</b><small>Google About this image, Nayuki PNG file chunk inspector, ImageMagick Identify, JPEGsnoop</small></span></summary><ul class="rows"><li><h3>Did a supposedly new image circulate years ago?</h3><p>Follow Google’s guide to see when it first encountered this picture or a similar one. Open the dated source page and compare details. The first indexed match is only a clue.</p><p class="more"><a href="https://support.google.com/websearch/answer/14177408?hl=en" target="_blank" rel="noopener noreferrer">Google About this image</a></p></li><li><h3>Are there extra records inside a screenshot?</h3><p>Examine a PNG locally for text chunks, software labels, modification time or animation frames. A screenshot describes the screenshot file itself.</p><p class="more"><a href="https://www.nayuki.io/page/png-file-chunk-inspector" target="_blank" rel="noopener noreferrer">Nayuki PNG file chunk inspector</a></p></li><li><h3>Did only the metadata change?</h3><p>The desktop command-line tool reports a signature derived from decoded pixels. Compare signatures for two files decoded under the same conditions. A match says nothing about which came first.</p><p class="more"><a href="https://imagemagick.org/identify/" target="_blank" rel="noopener noreferrer">ImageMagick Identify</a></p></li><li><h3>Did an export change the compression pattern?</h3><p>This Windows utility examines JPEG compression signatures. A platform can recompress images automatically. A changed signature alone is weak evidence for intentional editing.</p><p class="more"><a href="https://github.com/ImpulseAdventure/JPEGsnoop" target="_blank" rel="noopener noreferrer">JPEGsnoop</a></p></li></ul></details>
+<details class="cat" data-cat="Posts &amp; links"><summary><span><b>Posts &amp; links</b><small>Bluesky Search, X edit history, Unicode Confusables, TikTok Commercial Content Library</small></span></summary><ul class="rows"><li><h3>Can I find text that never appeared in the caption?</h3><p>Search a distinctive phrase in quotation marks. Matches can come from the attached image’s accessibility description. The description is supplied text and can be wrong.</p><p class="more"><a href="https://bsky.app/search" target="_blank" rel="noopener noreferrer">Bluesky Search</a> <a href="https://bsky.social/about/blog/05-31-2024-search" target="_blank" rel="noopener noreferrer">Guide</a></p></li><li><h3>Did the wording change after publication?</h3><p>Open an accessible post marked as edited and review earlier published versions. Compare the exact wording and the date. Only edits shown by X are covered.</p><p class="more"><a href="https://help.x.com/en/using-x/edit-post" target="_blank" rel="noopener noreferrer">X edit history</a></p></li><li><h3>Why do two apparently identical words differ?</h3><p>Check a short word for visually similar letters from other writing systems. Mixed scripts are common in multilingual writing. Compare the actual characters before drawing conclusions.</p><p class="more"><a href="https://util.unicode.org/UnicodeJsps/confusables.jsp" target="_blank" rel="noopener noreferrer">Unicode Confusables</a></p></li><li><h3>Was a different organization listed as the payer?</h3><p>Look for the advertiser, payer and first and last display dates. The ad library covers ads shown in the EEA, UK and Switzerland. Its absence tells you little about US-only ads.</p><p class="more"><a href="https://library.tiktok.com/ads" target="_blank" rel="noopener noreferrer">TikTok Commercial Content Library</a></p></li></ul></details>
+<details class="cat" data-cat="Video &amp; audio"><summary><span><b>Video &amp; audio</b><small>MW Metadata, Filmot, YouTube Show transcript, Google Ads Transparency Center</small></span></summary><ul class="rows"><li><h3>What records sit behind a YouTube Short?</h3><p>Paste a public video or Shorts link. Compare thumbnails and public metadata, or export the video record. The publication time can be different from the upload and filming dates. API quotas apply.</p><p class="more"><a href="https://mattw.io/youtube-metadata/" target="_blank" rel="noopener noreferrer">MW Metadata</a> <a href="https://github.com/mattwright324/youtube-metadata" target="_blank" rel="noopener noreferrer">Guide</a> <a href="/hidden-information-tools/#mw-metadata">Notes on this site</a></p></li><li><h3>Can a sentence identify the longer interview?</h3><p>Search a distinctive spoken phrase in quotes across indexed YouTube captions. Try both automatic and manual subtitles, then listen to the original. Coverage and transcription accuracy vary.</p><p class="more"><a href="https://filmot.com/" target="_blank" rel="noopener noreferrer">Filmot</a></p></li><li><h3>What did the speaker say just before the cut?</h3><p>On a captioned video, open Show transcript and select a line to jump to the corresponding moment. Listen around the quote before you cite it.</p><p class="more"><a href="https://support.google.com/youtube/answer/15930243?hl=en" target="_blank" rel="noopener noreferrer">YouTube Show transcript</a></p></li><li><h3>Did this clip also run as an ad?</h3><p>Search the advertiser or website, then compare creative material by region and date. Match the exact version before attributing a repost to a campaign.</p><p class="more"><a href="https://adstransparency.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Transparency Center</a> <a href="https://support.google.com/My-Ad-Center-Help/answer/12155361?hl=en" target="_blank" rel="noopener noreferrer">Guide</a></p></li></ul></details>
+<p id="empty" hidden>No guide matches. Try another word or press Reset.</p>
+<h2>References</h2>
+<details><summary><span><b>Standards these checks follow</b><small>Checked December 28, 2026</small></span></summary><div class="in"><p><a href="https://iptc.org/standards/photo-metadata/research/" target="_blank" rel="noopener noreferrer">How sites remove photo metadata</a></p><p><a href="https://developer.adobe.com/xmp/docs/xmp-namespaces/xmp/" target="_blank" rel="noopener noreferrer">XMP dates</a></p><p><a href="https://iptc.org/news/new-digital-source-type-term-added-to-support-inpainting-outpainting-in-generative-ai/" target="_blank" rel="noopener noreferrer">IPTC source labels</a></p><p><a href="https://www.w3.org/TR/png-3/" target="_blank" rel="noopener noreferrer">PNG fields</a></p><p><a href="https://developers.google.com/speed/webp/docs/riff_container" target="_blank" rel="noopener noreferrer">WebP fields</a></p><p><a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-23/" target="_blank" rel="noopener noreferrer">Unicode controls</a></p><p><a href="https://support.google.com/analytics/answer/10917952?hl=en" target="_blank" rel="noopener noreferrer">Campaign tags</a></p></div></details>
+</section>
+</main>
+<footer><div class="wrap"><a href="/hidden-information-tools/">Hidden Information Tools</a><a href="/hidden-information-tools/clandestine-intelligence/">Clandestine Intelligence</a><a href="/hidden-information-tools/directory/">Investigative Tools</a><a href="/#tools">All tools</a></div></footer>
+<script>
+'use strict';
+function clean(v){return String(v).replace(/[\p{Cc}\p{Cf}]/gu,' ').trim().slice(0,180)}
+function inspectPost(text){
+ const findings=[],hidden=new Map(),foundLinks=[];
+ const marks={173:"soft hyphen",847:"combining grapheme joiner",1564:"Arabic letter mark",8203:"zero-width space",8204:"zero-width non-joiner",8205:"zero-width joiner",8206:"left-to-right mark",8207:"right-to-left mark",8234:"left-to-right embedding",8235:"right-to-left embedding",8236:"end directional formatting",8237:"left-to-right override",8238:"right-to-left override",8288:"word joiner",8294:"left-to-right isolate",8295:"right-to-left isolate",8296:"first strong isolate",8297:"end directional isolate",65279:"zero-width no-break space"};
+ const scripts=new Set();
+ let position=0;
+ for(const ch of text){
+  position++;const cp=ch.codePointAt(0);
+  if(marks[cp]||/\p{Cf}/u.test(ch)){
+    if(!hidden.has(cp))hidden.set(cp,{count:0,first:position});
+    hidden.get(cp).count++;
+  }
+  if(/\p{Script=Latin}/u.test(ch))scripts.add('Latin');
+  if(/\p{Script=Greek}/u.test(ch))scripts.add('Greek');
+  if(/\p{Script=Cyrillic}/u.test(ch))scripts.add('Cyrillic');
+ }
+ findings.push(['Text length',position.toLocaleString('en-US')+' Unicode code points. A single emoji can contain several.']);
+ if(!hidden.size)findings.push(['Format controls','No selected invisible formatting characters found.']);
+ for(const [cp,r] of hidden) findings.push(['U+'+cp.toString(16).toUpperCase().padStart(4,'0')+' · '+(marks[cp]||'format control'),r.count+' occurrence'+(r.count===1?'':'s')+'. First at position '+r.first+'.']);
+ if(scripts.size>1)findings.push(['Mixed writing systems',[...scripts].join(', ')+'. Check look-alike letters in a disputed phrase. Multilingual text is common.']);
+ const urls=text.match(/https?:\/\/[^\s<>"\u201c\u201d]+/giu)||[];
+ for(let s of urls.slice(0,10)){
+  try{
+   const u=new URL(s.replace(/[.,!?;:)\]}]+$/u,''));
+   if(!['http:','https:'].includes(u.protocol))continue;
+   const values=[],tracking=new Set();let extra=0;
+   for(const [k,v] of u.searchParams){
+    if(/^utm_(source|medium|campaign|content|term)$/i.test(k)&&values.length<6)values.push(clean(k)+' = '+clean(v));
+    else if(/^(gclid|fbclid|msclkid|ttclid|dclid)$/i.test(k))tracking.add(clean(k));
+    else extra++;
+   }
+   let desc=values.join(' · ')||'No common UTM campaign labels.';
+   if(tracking.size)desc+='  Click labels present ('+[...tracking].join(', ')+'). Values hidden.';
+   if(extra)desc+='  '+extra+' other setting'+(extra===1?'':'s')+' in the link left out.';
+   foundLinks.push(['Link '+(foundLinks.length+1)+' · '+clean(u.hostname),desc]);
+  }catch{}
+ }
+ findings.push(...foundLinks);
+ if(!foundLinks.length)findings.push(['Links','No readable http or https link detected.']);
+ if(urls.length>10)findings.push(['Limit','Only the first ten links were checked.']);
+ return findings;
+}
+function inspectPhoto(input){
+ const bytes=new Uint8Array(input),size=bytes.length,view=new DataView(bytes.buffer);
+ if(size<12||size>32*1024*1024)throw Error('Choose a JPEG, PNG or WebP file up to 32 MB.');
+ const latin=new TextDecoder('iso-8859-1'),utf8=new TextDecoder();
+ const str=(p,n)=>latin.decode(bytes.subarray(p,p+n)),be16=p=>view.getUint16(p),u32=(p,le=false)=>view.getUint32(p,le);
+ const items=new Map(),notes=new Set(),warn=s=>notes.add(s);
+ function add(k,v){let text=clean(v);if(!text)return;if(!items.has(k))items.set(k,new Set());const f=items.get(k);if(f.size<4)f.add(text)}
+ function dimensions(x,y){if(x&&y)add('Stored size',x+' × '+y+' pixels')}
+ function exif(p,end){
+  add('Metadata blocks','EXIF');
+  if(str(p,6)==='Exif\0\0')p+=6;
+  const le=str(p,2)==='II';
+  if(end-p<8||(!le&&str(p,2)!=='MM')||view.getUint16(p+2,le)!==42){warn('An EXIF block could not be read.');return}
+  const r16=q=>view.getUint16(q,le),r32=q=>view.getUint32(q,le);
+  const visited=new Set();
+  const keys={0x010f:'Camera make',0x0110:'Camera model',0x0131:'Software',0x0132:'EXIF modification time',0x9003:'EXIF capture time',0x9004:'EXIF digitization time',0x9010:'Modification UTC offset',0x9011:'Capture UTC offset',0x9012:'Digitization UTC offset',0xa434:'Lens model'};
+  function readIfd(off,level){
+   if(!off||visited.has(off)||level>2)return;
+   const base=p+off;visited.add(off);
+   if(off<8||base+2>end){warn('One EXIF directory lies outside the saved block.');return}
+   const total=r16(base);
+   if(total>2048||base+2+12*total>end){warn('An EXIF directory is incomplete or unusually large.');return}
+   let sub=0;
+   for(let j=0;j<total;j++){
+    const q=base+2+j*12,id=r16(q),kind=r16(q+2),n=r32(q+4);
+    if(id===0x8769&&kind===4&&n===1)sub=r32(q+8);
+    if(id===0x0112&&kind===3&&n===1)add('EXIF orientation','Code '+r16(q+8));
+    if(keys[id]&&kind===2&&n>0&&n<=4096){
+     const a=n<=4?q+8:p+r32(q+8);
+     if(a>=p&&a+n<=end)add(keys[id],str(a,n).split('\0')[0]);
+    }
+   }
+   if(sub)readIfd(sub,level+1);
+  }
+  readIfd(r32(p+4),0);
+ }
+ function xmp(p,end){
+  add('Metadata blocks','XMP');
+  if(end-p>1024*1024){warn('Large XMP packet detected. Only its presence is reported.');return}
+  const x=utf8.decode(bytes.subarray(p,end));
+  for(const [field,label] of Object.entries({CreatorTool:'XMP creation software',CreateDate:'XMP creation time',ModifyDate:'XMP modification time',MetadataDate:'XMP metadata update',DigitalSourceType:'Declared digital source'})){
+    const tag='[A-Za-z_][\\w.-]*:'+field;
+    const re=new RegExp('(?:\\s'+tag+'\\s*=\\s*["\\x27]([^"\\x27<>]{1,320})["\\x27]|<'+tag+'\\s*>([^<>]{1,320})<\\/)','g');
+    let m,seen=0;while((m=re.exec(x))&&seen++<4)add(label,m[1]||m[2]);
+  }
+ }
+ function pngText(p,end,type){
+  let j=p;while(j<Math.min(p+80,end)&&bytes[j]!==0)j++;
+  if(j>=end||j>=p+80||bytes[j]!==0)return;
+  const key=str(p,j-p);let val=j+1;
+  add('Metadata blocks','PNG '+type);
+  if(type==='zTXt'){warn('Compressed PNG text was not expanded.');return}
+  if(type==='iTXt'){
+   if(val+2>end||bytes[val]!==0){warn('Compressed or incomplete PNG text was skipped.');return}
+   val+=2;
+   for(let z=0;z<2;z++){while(val<end&&bytes[val]!==0)val++;val++;if(val>end)return}
+  }
+  if(key==='XML:com.adobe.xmp')xmp(val,end);
+  else if(/^(software|creation time|modification time)$/i.test(key))add('PNG '+key,(type==='iTXt'?utf8:latin).decode(bytes.subarray(val,Math.min(val+220,end))));
+  else if(/^(parameters|prompt|workflow)$/i.test(key))add('PNG field name',key+' (value omitted)');
+ }
+ const invalid=()=>{throw Error('The file header is incomplete or unsupported. Try another copy.')};
+ let p=0,count=0;
+ if(bytes[0]===255&&bytes[1]===216&&bytes[2]===255){
+  add('File format','JPEG');p=2;
+  while(p+2<=size&&count++<4096){
+   if(bytes[p]!==255)invalid();
+   while(p<size&&bytes[p]===255)p++;
+   if(p>=size)invalid();
+   const mark=bytes[p++];
+   if(mark===0xda||mark===0xd9)break;
+   if(mark===1||(mark>=0xd0&&mark<=0xd8))continue;
+   if(p+2>size)invalid();
+   const len=be16(p),end=p+len,start=p+2;
+   if(len<2||end>size)invalid();
+   if(mark===0xe1){
+    if(len>=8&&str(start,6)==='Exif\0\0')exif(start,end);
+    else if(str(start,Math.min(len-2,29))==='http://ns.adobe.com/xap/1.0/\0')xmp(start+29,end);
+   }
+   if(mark===0xed&&len>=16&&str(start,13)==='Photoshop 3.0')add('Metadata blocks','Photoshop resources');
+   if(mark===0xe2&&len>=14&&str(start,11)==='ICC_PROFILE')add('Metadata blocks','ICC color profile');
+   if(mark===0xeb&&len>10&&str(start,2)==='JP'&&str(start,Math.min(len-2,1024)).includes('c2pa'))add('Credential clue','Possible C2PA data. Validate with Adobe Inspect.');
+   if(mark>=0xc0&&mark<=0xcf&&![0xc4,0xc8,0xcc].includes(mark)&&len>=7)dimensions(be16(start+3),be16(start+1));p=end;
+  }
+ }else if(bytes[0]===137&&str(1,7)==='PNG\r\n\x1a\n'){
+  add('File format','PNG');p=8;
+  while(p+12<=size&&count++<4096){
+   const len=u32(p),tag=str(p+4,4),start=p+8,end=start+len;if(end+4>size)invalid();
+   if(tag==='IHDR'&&len===13)dimensions(u32(start),u32(start+4));
+   if(tag==='eXIf')exif(start,end);
+   if(tag==='caBX')add('Credential clue','Possible C2PA data. Validate with Adobe Inspect.');
+   if(tag==='iCCP')add('Metadata blocks','ICC color profile');
+   if(['tEXt','zTXt','iTXt'].includes(tag))pngText(start,end,tag);
+   if(tag==='tIME'&&len===7){
+    const pad=n=>String(n).padStart(2,'0');
+    add('PNG last modification',be16(start)+'-'+pad(bytes[start+2])+'-'+pad(bytes[start+3])+' '+[...bytes.subarray(start+4,end)].map(pad).join(':')+' UTC');
+   }
+   p=end+4;if(tag==='IEND')break;
+  }
+ }else if(str(0,4)==='RIFF'&&str(8,4)==='WEBP'){
+  add('File format','WebP');p=12;
+  const limit=Math.min(size,8+u32(4,true));if(limit<size||8+u32(4,true)>size)warn('The declared WebP file size differs from the saved copy.');
+  while(p+8<=limit&&count++<4096){
+   const len=u32(p+4,true),tag=str(p,4),start=p+8,end=start+len;if(end>limit)invalid();
+   if(tag==='VP8X'&&len>=10){const u24=j=>bytes[j]|bytes[j+1]<<8|bytes[j+2]<<16;dimensions(1+u24(start+4),1+u24(start+7))}
+   if(tag==='VP8 '&&len>=10)dimensions(view.getUint16(start+6,true)&16383,view.getUint16(start+8,true)&16383);
+   if(tag==='VP8L'&&len>=5){const q=u32(start+1,true);dimensions((q&16383)+1,((q>>>14)&16383)+1)}
+   if(tag==='EXIF')exif(start,end);
+   if(tag==='XMP ')xmp(start,end);
+   if(tag==='ICCP')add('Metadata blocks','ICC color profile');
+   if(tag==='C2PA')add('Credential clue','Possible C2PA data. Validate with Adobe Inspect.');
+   p=end+(len%2);
+  }
+ }else throw Error('Choose a JPEG, PNG or WebP file. The actual file type is checked, even if its name is different.');
+ if(!items.has('Stored size'))invalid();
+ if(count>=4096)warn('The chunk limit was reached. The results may be incomplete.');
+ if(![...items.keys()].some(k=>/time|software|camera|source|lens|update|field name/i.test(k)))warn('No selected camera, date, software or source fields were readable. The published copy may have lost them.');
+ return [...Array.from(items,([k,v])=>[k,[...v].join(' · ')]),...[...notes].map(n=>['Readout note',n])];
+}
+(()=>{
+const $=id=>document.getElementById(id);
+let current='',job=0;
+/* job goes up on every change, so a slow file read that finishes late is thrown away */
+function hide(){job++;current='';$('status').hidden=true;$('status').textContent='';$('report').hidden=true;$('title').textContent='';$('why').textContent='';$('readout').replaceChildren()}
+function status(s){$('status').textContent=s;$('status').hidden=false}
+function render(title,rows,why){
+ $('status').hidden=true;$('title').textContent=title;$('why').textContent=why;const dl=$('readout');dl.replaceChildren();
+ for(const [k,v] of rows){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=v;dl.append(t,d)}
+ current=[title,'Checked in the browser at '+new Date().toISOString(),'',...rows.map(([a,b])=>a+': '+b),'',why,'Selected fields only. Check important claims a second way.'].join('\n');
+ $('report').hidden=false;$('report').focus({preventScroll:true});$('report').scrollIntoView({block:'nearest'});
+}
+$('post').oninput=hide;$('photo').onchange=hide;
+$('analyze').onclick=async()=>{
+ hide();const file=$('photo').files[0],id=job;
+ if(!file)return status('Choose a saved JPEG, PNG or WebP picture first.');
+ if(!file.size||file.size>32*1024*1024)return status('Choose a picture that is not empty and is no larger than 32 MB.');
+ status('Reading the picture…');
+ try{
+  const bytes=await file.arrayBuffer();if(id!==job)return;
+  const rows=inspectPhoto(bytes);rows.splice(1,0,['File size',file.size.toLocaleString('en-US')+' bytes']);
+  render('Picture results',rows,'These fields describe this saved copy. Camera and software names can be edited. A missing time zone, a missing field or a change in compression does not show that anyone meant to deceive.');
+ }catch(e){if(id===job)status(e instanceof RangeError?'Could not read this picture’s header. Try another copy.':e.message)}
+};
+function checkText(example){
+ hide();const text=$('post').value.slice(0,30000);
+ if(!text.trim())return status('Paste the post’s text or a link, or press Try example.');
+ render(example?'Example results':'Post results',inspectPost(text),
+ example?'This made-up example has an invisible space inside “Harbor” and a spring campaign label. No link was opened.':
+ 'Formatting characters can be normal in emoji and in multilingual writing. Anyone can change the labels in a link. Only the written address was read. No link was opened.');
+}
+$('inspect').onclick=()=>checkText(false);
+$('example').onclick=()=>{$('post').value='Har\u200bbor restoration update https://example.org/report?utm_source=newsletter&utm_medium=social&utm_campaign=spring';checkText(true)};
+$('clear').onclick=()=>{hide();$('photo').value='';$('post').value='';status('Cleared.')};
+$('save').onclick=()=>{
+ if(!current)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([current],{type:'text/plain;charset=utf-8'}));
+ a.href=url;a.download='social-media-check-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+const plain=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const cats=[...document.querySelectorAll('.cat')],guides=cats.flatMap(d=>[...d.querySelectorAll('li')].map(li=>({d,li,words:plain(d.dataset.cat+' '+li.textContent+' '+[...li.querySelectorAll('a')].map(a=>a.href).join(' '))})));
+let was=false;
+function filter(){
+ const terms=plain($('query').value).split(' ').filter(Boolean),t=$('topic').value,on=!!(terms.length||t);let n=0;
+ for(const g of guides){const ok=(!t||g.d.dataset.cat===t)&&terms.every(w=>g.words.includes(w));g.li.hidden=!ok;if(ok)n++}
+ for(const d of cats){d.hidden=!d.querySelector('li:not([hidden])');if(on)d.open=!d.hidden;else if(was)d.open=false}was=on;
+ $('tally').textContent=on?n+' of '+guides.length+' guides':guides.length+' guides in '+cats.length+' topics';$('empty').hidden=n!==0;
+}
+$('query').oninput=filter;$('topic').onchange=filter;$('reset').onclick=()=>{$('query').value='';$('topic').value='';filter()};
+$('filters').hidden=false;$('checks').hidden=false;filter();
+})();
+</script>
+</body></html>

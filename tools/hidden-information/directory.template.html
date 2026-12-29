@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Investigative Tools · Doug Garceau</title>
+<meta name="description" content="A searchable list of 125 tools for public records, photos, maps, video, audio, documents and timelines.">
+<link rel="canonical" href="https://douggarceau.com/hidden-information-tools/directory/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="Investigative Tools"><meta property="og:description" content="A searchable list of 125 tools for public records, photos, maps, video, audio, documents and timelines."><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/directory/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta name="twitter:card" content="summary_large_image">
+<!--FONTS-->
+<!-- Written by tools/hidden-information/build.py. Edit the files there, not this page. -->
+<style>
+<!--CSS-->.box p.intro{margin:0 0 4px}label{display:block;min-width:0;font:600 14px/1.4 var(--lb);color:var(--lt)}label input,label select{display:block;margin-top:5px}
+input[type=search],input[type=url],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;font:500 16px/1.3 var(--lb);color:var(--ink);background:#0A1428;border:1px solid #6688AE;border-radius:6px}select{-webkit-appearance:none;appearance:none;padding-right:34px;background:linear-gradient(45deg,transparent 50%,var(--yel) 50%) right 17px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--yel) 50%) right 12px center/6px 6px no-repeat,#0A1428;cursor:pointer;text-overflow:ellipsis}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.row{gap:8px;margin-top:12px}.box .row button.plain{min-height:44px;padding:8px 14px;font-size:15px}.box button[aria-pressed=true]{background:#1B3460;color:var(--yel);border-color:var(--yel)}.box button:disabled{opacity:.55;cursor:default}
+#count{margin:14px 0 0;font:700 16px/1.4 var(--lb);color:var(--ink)}#status{font:500 15px/1.45 var(--lb);color:var(--yel)}#status:empty{display:none}
+.rows{list-style:none;padding:0 16px 6px}.rows li{position:relative;border-top:1px solid #24405f;padding:14px 92px 14px 0}.rows li:first-child{border-top:0}
+.name a{font:700 18px/1.3 var(--hd);overflow-wrap:anywhere}.name span{display:block;font:500 14px/1.4 var(--lb);color:var(--lt);overflow-wrap:anywhere}
+.box .rows p{margin:4px 0 0}.box .rows .how,.box .rows .more{font:500 14px/1.5 var(--lb);color:var(--lt)}.rows .more a{margin-right:14px}
+.box .rows .save{position:absolute;right:0;top:12px;min-height:44px;min-width:78px;padding:8px 10px;font-size:14px}.box .rows .remove{min-height:44px;margin-top:8px;padding:8px 14px;font-size:14px}
+.js{display:none!important}.ready .js:not([hidden]){display:revert!important}.ready .row.js:not([hidden]){display:flex!important}
+.rows li:target,.rows li.found{box-shadow:inset 3px 0 var(--yel);padding-left:14px}
+#error{color:var(--yel);font-weight:700}#error:empty{display:none}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.rows{padding:0 12px 4px}.rows li{padding-right:0}.rows .name{padding-right:88px}}
+@media(max-width:360px){#portfolio-head>.mast .msub i{display:none!important}}
+<!--PRINT-->
+</style></head>
+<body><a class="skip" href="#top">Skip to the tools</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname">Investigative Tools</h1><div class="msub"><i></i><span>RECORDS, PHOTOS, MAPS AND SOUND</span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<section class="box" aria-label="Search the tools">
+<p class="intro">Find a public record, check a claim or examine a file you have permission to use.</p>
+<p class="soft">125 tools in ten categories, reviewed December 28 and 29, 2026. A tool’s name opens its own site in a new tab.</p>
+<noscript><p class="note">Every tool is listed below. Searching and saving need JavaScript turned on.</p></noscript>
+<div class="js" role="search">
+<label>What do you want to investigate?<input type="search" id="query" placeholder="Try “shadow”, “contract” or “Rhode Island”" autocomplete="off" spellcheck="false"></label>
+<div class="three">
+<label>Category<select id="cat"><option value="">All categories</option><!--CATEGORIES--></select></label>
+<label>How it runs<select id="method"><option value="">All methods</option><!--METHODS--></select></label>
+<label>Access<select id="access"><option value="">All access types</option><!--ACCESS--></select></label>
+</div>
+<div class="row"><button type="button" class="plain" id="focus25" aria-pressed="false">Clandestine 25</button><button type="button" class="plain" id="public" aria-pressed="false">Public web</button><button type="button" class="plain" id="ri" aria-pressed="false">Rhode Island</button><button type="button" class="plain" id="quick" aria-pressed="false">10 quick starts</button><button type="button" class="plain" id="saved" aria-pressed="false">Shortlist (0)</button><button type="button" class="plain" id="reset">Reset filters</button></div>
+<p id="count" role="status"></p><p id="status" role="status"></p>
+</div>
+<div id="groups">
+<!--ROWS--></div>
+<div id="empty" hidden><p>No tool matches. Clear a filter, or save a tool before opening your shortlist.</p><div class="row"><button type="button" id="showall">Show all tools</button></div></div>
+</section>
+<section class="box">
+<h2 class="js">Your List</h2>
+<details class="js" id="own"><summary><span><b>Add a tool to your own list</b><small>Kept in this browser only</small></span></summary><div class="in">
+<form id="form" novalidate>
+<p class="soft">Use a public https address. Leave out case details and private information. Nothing is sent anywhere.</p>
+<label>Name<input type="text" id="newname" maxlength="95" autocomplete="off"></label>
+<label>Official website<input type="url" id="newurl" placeholder="https://" maxlength="1200" autocomplete="off"></label>
+<label>What it does<input type="text" id="newtask" maxlength="320" autocomplete="off"></label>
+<div class="three"><label>Category<select id="newcat"><!--CATEGORIES--></select></label><label>How it runs<select id="newmethod"><!--METHODS--></select></label><label>Access<select id="newaccess"><!--ACCESS--></select></label></div>
+<p id="error" role="alert"></p><div class="row"><button type="submit">Add to my list</button></div>
+</form></div></details>
+<details class="js" id="sheet"><summary><span><b>Save these results as a spreadsheet</b><small>CSV file with links and your shortlist marks</small></span></summary><div class="in"><p>The file holds the tools showing now. Reset the filters first to save all of them.</p><div class="row"><button type="button" id="export">Save as CSV</button></div></div></details>
+<h2>Using the List</h2>
+<details><summary><span><b>Permission</b><small>What you may and may not examine</small></span></summary><div class="in"><p>Use public sources, your own files and records you have authority to examine. Buying a used computer is no assurance of permission to inspect the previous owner’s private files or accounts. The four case viewers need an authorized report or an invitation. They do not unlock phones.</p><p>Check confidentiality before sending anything to an online tool, and a site’s terms before reusing its information.</p></div></details>
+<details><summary><span><b>What the access labels mean</b><small>Public web, no-cost option, account, license and case access</small></span></summary><div class="in"><p><strong>Public web:</strong> a public task you can try in a desktop browser. Some features have limits.</p><p><strong>No-cost option:</strong> a program or feature its maker offers at no charge.</p><p><strong>Account or limits:</strong> quotas, registration or possible fees.</p><p><strong>License or institution:</strong> a professional product that may need a license or an institution.</p><p><strong>Case access:</strong> needs a report or an invitation from the examiner.</p><p>Prices, licenses, system requirements and eligibility change. Check them on the tool’s own site before installing anything.</p></div></details>
+<details><summary><span><b>Reading a result</b><small>Work on copies and check each finding a second way</small></span></summary><div class="in"><p>A timestamp, a visual oddity or a connection in a database is a lead to check. Missing content credentials prove nothing about whether a picture is real. A listing here does not certify legal use, reliability or whether a court would accept the result.</p></div></details>
+<details><summary><span><b>Further reading</b><small>Evidence guidance and the law</small></span></summary><div class="in"><p><a href="https://www.swgde.org/documents/published-complete-listing/18-f-002-best-practices-for-digital-evidence-collection/" target="_blank" rel="noopener noreferrer">Digital evidence collection guidance</a></p><p><a href="https://webserver.rilegislature.gov/Statutes/TITLE11/11-52/11-52-3.HTM" target="_blank" rel="noopener noreferrer">Rhode Island General Laws § 11-52-3</a></p><p><a href="https://www.justice.gov/jm/jm-9-48000-computer-fraud" target="_blank" rel="noopener noreferrer">U.S. Justice Department guidance on computer access</a></p><p><a href="https://www.rcfp.org/reporters-recording-guide/rhode-island/" target="_blank" rel="noopener noreferrer">Recording law in Rhode Island</a></p><p><a href="https://www.rcfp.org/reporters-recording-guide/massachusetts/" target="_blank" rel="noopener noreferrer">Recording law in Massachusetts</a></p><p><a href="https://www.law.cornell.edu/uscode/text/18/2701" target="_blank" rel="noopener noreferrer">Federal stored communications law</a></p><p><a href="https://www.bellingcat.com/resources/2024/09/24/bellingcat-online-investigations-toolkit/" target="_blank" rel="noopener noreferrer">Bellingcat on its investigation toolkit</a></p></div></details>
+</section>
+</main>
+<footer><div class="wrap"><a href="/hidden-information-tools/">Hidden Information Tools</a><a href="/hidden-information-tools/clandestine-intelligence/">Clandestine Intelligence</a><a href="/hidden-information-tools/social-media/">Social Media Inspector</a><a href="/#tools">All tools</a></div></footer>
+<script type="application/json" id="records"><!--DATA--></script>
+<script>(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($('records').textContent),base=rows.length;
+const cats=[...document.querySelectorAll('.cat')],categories=cats.map(d=>d.dataset.cat);
+const methods=new Set(rows.map(r=>r.method)),kinds=new Set(rows.map(r=>r.access));
+const items=new Map([...document.querySelectorAll('.rows li')].map(li=>[Number(li.dataset.id),li]));
+const starters=new Set([1,3,11,18,20,24,27,31,32,34]),KEY='investigative-tools.1',OLD=['investigation.directory.2026-12.2','investigation.directory.2026-12.1'];
+const warning='This browser is not keeping saved items, so your shortlist and your own tools last only while this page is open. Save a CSV to keep a copy.';
+const plain=s=>String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const safeURL=v=>{try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')&&v.length<=1200)return u.href}catch(e){}return ''};
+const words=r=>r.words||(r.words=plain([r.id,r.name,r.task,r.keywords,r.category,r.method,r.access,r.url].join(' ')));
+let saved=new Set(),shown=[],onlySaved=false,quick=false,featured=false,limited=false,next=1,wasFiltered=false;
+function notify(t){$('status').textContent=[t,limited?warning:''].filter(Boolean).join(' ')}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({saved:[...saved],own:rows.slice(base).map(({id,name,task,url,category,method,access})=>({id,name,task,url,category,method,access}))}));limited=false}catch(e){limited=true}}
+/* a tool the reader adds: checked, given its own kind of id, and built from text only */
+function addOwn(raw){
+  if(!raw||typeof raw!=='object'||!categories.includes(raw.category)||!methods.has(raw.method)||!kinds.has(raw.access))return null;
+  const name=String(raw.name||'').trim().slice(0,95),task=String(raw.task||'').trim().slice(0,320),url=safeURL(String(raw.url||'').trim());
+  if(!name||!task||!url||rows.some(r=>r.name.toLowerCase()===name.toLowerCase()||safeURL(r.url)===url))return null;
+  let id=/^own-[1-9]\d{0,5}$/.test(raw.id)&&!items.has(raw.id)?raw.id:'';
+  while(!id){if(!items.has('own-'+next))id='own-'+next;next++}
+  const r={id,name,category:raw.category,task,method:raw.method,access:raw.access,url,reference:url,keywords:'',reviewed:'Added by you'};
+  const li=document.createElement('li'),mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+  li.dataset.id=id;const nm=mk('div','name'),a=mk('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';nm.append(a,mk('span','',new URL(url).hostname+' · added by you'));
+  const s=mk('button','plain save','Save'),x=mk('button','plain remove','Remove');s.type=x.type='button';x.setAttribute('aria-label','Remove '+name+' from your own tools');
+  li.append(nm,mk('p','',task),mk('p','how',r.method+' · '+r.access),s,x);cats[categories.indexOf(r.category)].querySelector('.rows').append(li);
+  rows.push(r);items.set(id,li);return r}
+/* lists saved by the two earlier single-file versions; an own tool numbered 101 there is never the 101 here */
+function readOld(){
+  for(const [n,key] of OLD.entries()){const t=localStorage.getItem(key);if(t===null)continue;
+    const st=JSON.parse(t)||{},last=n?100:125,ids=new Map(rows.filter(r=>r.id<=last).map(r=>[r.id,r.id]));
+    if(Array.isArray(st.custom))for(const raw of st.custom){
+      if(!raw||typeof raw!=='object'||(n?!(raw.id>100):!(raw.id<0)))continue;
+      const u=safeURL(String(raw.url||'')),twin=u&&rows.find(r=>safeURL(r.url)===u),one={name:raw.name,task:raw.task,url:raw.url,category:raw.category,method:raw.method,access:kinds.has(raw.access)?raw.access:'No-cost option'};
+      const r=twin||addOwn(one)||addOwn({...one,name:String(raw.name||'').slice(0,80)+' (yours)'});if(r)ids.set(raw.id,r.id)}
+    if(Array.isArray(st.saved))saved=new Set(st.saved.filter(i=>ids.has(i)).map(i=>ids.get(i)));return}}
+try{const now=localStorage.getItem(KEY);if(now===null)readOld();else{const st=JSON.parse(now)||{};if(Array.isArray(st.own))st.own.forEach(addOwn);if(Array.isArray(st.saved))saved=new Set(st.saved.filter(i=>items.has(i)))}persist()}
+catch(e){persist()}
+function render(){
+  const terms=plain($('query').value).split(' ').filter(Boolean),cat=$('cat').value,method=$('method').value,access=$('access').value;
+  const filtered=!!(terms.length||cat||method||access||onlySaved||quick||featured),live=new Set();shown=[];
+  for(const r of rows){
+    const li=items.get(r.id),on=saved.has(r.id),ok=(!cat||r.category===cat)&&(!method||r.method===method)&&(!access||r.access===access)&&(!onlySaved||on)&&(!quick||starters.has(r.id))&&(!featured||(r.id>=101&&r.id<=125))&&terms.every(t=>words(r).includes(t));
+    li.hidden=!ok;const b=li.querySelector('.save');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Saved':'Save';b.setAttribute('aria-label',(on?'Take '+r.name+' off':'Save '+r.name+' to')+' your shortlist');
+    if(ok){shown.push(r);live.add(r.category)}}
+  shown.sort((a,b)=>categories.indexOf(a.category)-categories.indexOf(b.category));
+  cats.forEach(d=>{d.hidden=!live.has(d.dataset.cat);if(filtered)d.open=!d.hidden;else if(wasFiltered)d.open=false});wasFiltered=filtered;
+  const own=rows.length-base,ownShown=shown.filter(r=>typeof r.id==='string').length,site=shown.length-ownShown;
+  $('count').textContent=(filtered?site+' of '+base+' tools':base+' tools in '+categories.length+' categories')+(own?', and '+(filtered?ownShown+' of '+own:own)+' added by you':'');
+  $('saved').textContent='Shortlist ('+saved.size+')';$('export').disabled=!shown.length;$('empty').hidden=!!shown.length;
+  [['focus25',featured],['saved',onlySaved],['quick',quick],['public',access==='Public web'],['ri',plain($('query').value)==='rhode island']].forEach(p=>$(p[0]).setAttribute('aria-pressed',String(p[1])))}
+function clear(){['query','cat','method','access'].forEach(i=>$(i).value='');onlySaved=quick=featured=false;notify('')}
+function reset(){clear();render()}
+$('query').oninput=()=>{notify('');render()};['cat','method','access'].forEach(i=>$(i).onchange=()=>{notify('');render()});
+$('reset').onclick=reset;$('showall').onclick=()=>{reset();$('query').focus()};
+$('saved').onclick=()=>{const v=!onlySaved;clear();onlySaved=v;render()};
+$('quick').onclick=()=>{const v=!quick;clear();quick=v;render()};
+$('focus25').onclick=()=>{const v=!featured;clear();featured=v;render()};
+$('public').onclick=()=>{const v=$('access').value!=='Public web';clear();if(v)$('access').value='Public web';render()};
+$('ri').onclick=()=>{const v=plain($('query').value)!=='rhode island';clear();if(v)$('query').value='Rhode Island';render()};
+$('groups').onclick=ev=>{
+  const b=ev.target.closest('button');if(!b)return;const li=b.closest('li'),id=/^own-/.test(li.dataset.id)?li.dataset.id:Number(li.dataset.id);
+  if(b.classList.contains('remove')){rows.splice(rows.findIndex(r=>r.id===id),1);items.delete(id);saved.delete(id);li.remove();$('query').focus()}
+  else if(!saved.delete(id))saved.add(id);
+  persist();notify('');render()};
+/* spreadsheets run a cell that starts with = + - or @, so those get a leading apostrophe */
+const cell=x=>{let s=String(x??'');if(/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const cols=['id','name','category','task','method','access','url','reference','keywords','reviewed','saved'];
+const csv=()=>'\uFEFF'+[cols.map(cell),...shown.map(r=>cols.map(c=>cell(c==='saved'?(saved.has(r.id)?'yes':'no'):r[c])))].map(r=>r.join(',')).join('\r\n')+'\r\n';
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='investigative-tools.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000)};
+$('form').onsubmit=ev=>{ev.preventDefault();
+  const r=addOwn({name:$('newname').value,task:$('newtask').value,url:$('newurl').value,category:$('newcat').value,method:$('newmethod').value,access:$('newaccess').value});
+  if(!r){$('error').textContent='Not added. Fill in the name and what it does, use a public https address, and check that the tool is not already listed.';return}
+  $('error').textContent='';$('form').reset();$('own').open=false;clear();persist();$('query').value=r.name;render();notify('Added '+r.name+'. Reset the filters to see the whole list.');$('query').focus()};
+document.documentElement.classList.add('ready');render();notify('');
+/* /directory/#tool-102 opens that tool's category and shows it */
+function jump(){const m=/^#tool-(\d+)$/.exec(location.hash),li=m&&items.get(Number(m[1]));if(!li)return;clear();render();cats.forEach(d=>d.open=d.contains(li));items.forEach(x=>x.classList.toggle('found',x===li));li.scrollIntoView({block:'center'})}
+addEventListener('hashchange',jump);jump();addEventListener('load',()=>requestAnimationFrame(jump),{once:true});
+})();
+</script>
+</body></html>

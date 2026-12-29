@@ -1,0 +1,146 @@
+[
+ {
+  "id": 1,
+  "topic": "Photo records",
+  "question": "Do two captions survive in one photo?",
+  "description": "Enter a public image URL and compare the old IIM and newer XMP fields. A mismatch may reveal a change made in one copy of a caption or credit. A routine export can also cause it.",
+  "label": "IPTC Get Photo Metadata",
+  "url": "https://getpmd.iptc.org/",
+  "guide": "https://getpmd.iptc.org/getiptcpmd-guide.html"
+ },
+ {
+  "id": 2,
+  "topic": "Photo records",
+  "question": "Is a separate thumbnail embedded?",
+  "description": "Inspect a saved picture for a small preview, color profile and separate EXIF and XMP dates. A preview can be regenerated independently of the full picture.",
+  "label": "ExifReader",
+  "url": "https://mattiasw.github.io/ExifReader/global/",
+  "guide": "https://github.com/mattiasw/ExifReader"
+ },
+ {
+  "id": 3,
+  "topic": "Photo records",
+  "question": "Was a crop or edit recorded and signed?",
+  "description": "Review Content Credentials and any disclosed ingredients or edits. Check validation status. Even a valid history cannot establish whether a caption tells the truth.",
+  "label": "Adobe Content Authenticity Inspect",
+  "url": "https://inspect.cr/",
+  "guide": "https://opensource.contentauthenticity.org/docs/getting-started/inspect/"
+ },
+ {
+  "id": 4,
+  "topic": "Photo records",
+  "question": "Is a supported AI watermark present?",
+  "description": "Test a shareable image, video or audio file for a SynthID watermark. A negative result cannot exclude edits or AI generation by another system.",
+  "label": "SynthID Detector",
+  "url": "https://synthid.com/",
+  "guide": "https://deepmind.google/models/synthid/"
+ },
+ {
+  "id": 5,
+  "topic": "Picture history",
+  "question": "Did a supposedly new image circulate years ago?",
+  "description": "Follow Google’s guide to see when it first encountered this picture or a similar one. Open the dated source page and compare details. The first indexed match is only a clue.",
+  "label": "Google About this image",
+  "url": "https://support.google.com/websearch/answer/14177408?hl=en",
+  "guide": null
+ },
+ {
+  "id": 6,
+  "topic": "Picture history",
+  "question": "Are there extra records inside a screenshot?",
+  "description": "Examine a PNG locally for text chunks, software labels, modification time or animation frames. A screenshot describes the screenshot file itself.",
+  "label": "Nayuki PNG file chunk inspector",
+  "url": "https://www.nayuki.io/page/png-file-chunk-inspector",
+  "guide": null
+ },
+ {
+  "id": 7,
+  "topic": "Picture history",
+  "question": "Did only the metadata change?",
+  "description": "The desktop command-line tool reports a signature derived from decoded pixels. Compare signatures for two files decoded under the same conditions. A match says nothing about which came first.",
+  "label": "ImageMagick Identify",
+  "url": "https://imagemagick.org/identify/",
+  "guide": null
+ },
+ {
+  "id": 8,
+  "topic": "Picture history",
+  "question": "Did an export change the compression pattern?",
+  "description": "This Windows utility examines JPEG compression signatures. A platform can recompress images automatically. A changed signature alone is weak evidence for intentional editing.",
+  "label": "JPEGsnoop",
+  "url": "https://github.com/ImpulseAdventure/JPEGsnoop",
+  "guide": null
+ },
+ {
+  "id": 9,
+  "topic": "Posts & links",
+  "question": "Can I find text that never appeared in the caption?",
+  "description": "Search a distinctive phrase in quotation marks. Matches can come from the attached image’s accessibility description. The description is supplied text and can be wrong.",
+  "label": "Bluesky Search",
+  "url": "https://bsky.app/search",
+  "guide": "https://bsky.social/about/blog/05-31-2024-search"
+ },
+ {
+  "id": 10,
+  "topic": "Posts & links",
+  "question": "Did the wording change after publication?",
+  "description": "Open an accessible post marked as edited and review earlier published versions. Compare the exact wording and the date. Only edits shown by X are covered.",
+  "label": "X edit history",
+  "url": "https://help.x.com/en/using-x/edit-post",
+  "guide": null
+ },
+ {
+  "id": 11,
+  "topic": "Posts & links",
+  "question": "Why do two apparently identical words differ?",
+  "description": "Check a short word for visually similar letters from other writing systems. Mixed scripts are common in multilingual writing. Compare the actual characters before drawing conclusions.",
+  "label": "Unicode Confusables",
+  "url": "https://util.unicode.org/UnicodeJsps/confusables.jsp",
+  "guide": null
+ },
+ {
+  "id": 12,
+  "topic": "Posts & links",
+  "question": "Was a different organization listed as the payer?",
+  "description": "Look for the advertiser, payer and first and last display dates. The ad library covers ads shown in the EEA, UK and Switzerland. Its absence tells you little about US-only ads.",
+  "label": "TikTok Commercial Content Library",
+  "url": "https://library.tiktok.com/ads",
+  "guide": null
+ },
+ {
+  "id": 13,
+  "topic": "Video & audio",
+  "question": "What records sit behind a YouTube Short?",
+  "description": "Paste a public video or Shorts link. Compare thumbnails and public metadata, or export the video record. The publication time can be different from the upload and filming dates. API quotas apply.",
+  "label": "MW Metadata",
+  "url": "https://mattw.io/youtube-metadata/",
+  "guide": "https://github.com/mattwright324/youtube-metadata"
+ },
+ {
+  "id": 14,
+  "topic": "Video & audio",
+  "question": "Can a sentence identify the longer interview?",
+  "description": "Search a distinctive spoken phrase in quotes across indexed YouTube captions. Try both automatic and manual subtitles, then listen to the original. Coverage and transcription accuracy vary.",
+  "label": "Filmot",
+  "url": "https://filmot.com/",
+  "guide": null
+ },
+ {
+  "id": 15,
+  "topic": "Video & audio",
+  "question": "What did the speaker say just before the cut?",
+  "description": "On a captioned video, open Show transcript and select a line to jump to the corresponding moment. Listen around the quote before you cite it.",
+  "label": "YouTube Show transcript",
+  "url": "https://support.google.com/youtube/answer/15930243?hl=en",
+  "guide": null
+ },
+ {
+  "id": 16,
+  "topic": "Video & audio",
+  "question": "Did this clip also run as an ad?",
+  "description": "Search the advertiser or website, then compare creative material by region and date. Match the exact version before attributing a repost to a campaign.",
+  "label": "Google Ads Transparency Center",
+  "url": "https://adstransparency.google.com/",
+  "guide": "https://support.google.com/My-Ad-Center-Help/answer/12155361?hl=en"
+ }
+]
