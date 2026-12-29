@@ -565,6 +565,24 @@
    "question": "Across the whole CISI 3.3 corpus (eastern Iran to Afghanistan), are cast metal compartmented seals ever described with a swastika or spiral, or do such designs appear only on stone, as at Sapalli?",
    "why": "Cycle 33: the volume's data section codes material and design for about 2,350 objects with the same vocabulary as the Sapalli entries, so a single full copy would give enough seals of each material (about 44 per material) for the test Q-039 could not power.",
    "first_test": "Find a full copy of CISI 3.3 (library scan or publisher PDF); before coding, file the prediction that the stone share of chiral designs exceeds the metal share; then code every seal entry by material and design with the definitions in scripts/bmac_material_designs.py and run the Fisher test with a correction for the number of designs compared."
+  },
+  {
+   "id": "Q-062",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 6,
+   "status": "queued",
+   "question": "Did Gignoux and Gyselen's study of Sasanian women's seals already count what women hold, alone and with men?",
+   "why": "INV-013 cycle 34: Brunner's 1979 tally shows the flower with lone women and clasped hands with couples beyond chance; a later specialist study of women's seals may already cover this, which decides novelty.",
+   "first_test": "Find a library record or open copy of 'Sceaux de femmes a l'epoque sassanide' and record any table of attributes by group."
+  },
+  {
+   "id": "Q-063",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 7,
+   "status": "queued",
+   "question": "On Sasanian seals, how often do men hold a flower, compared with women shown alone?",
+   "why": "INV-013 cycle 34: a Fitzwilliam record describes a man holding a lily and asks whether it is Anahita, and Brunner says the tulip gesture is not restricted to women; if men hold flowers as often, the flower is not a woman's sign.",
+   "first_test": "In the same neutral museum record samples used for INV-013, count male figures and male busts holding a flower; compare with lone women by Fisher test."
   }
  ],
  "investigations": [
@@ -3076,6 +3094,106 @@
      "work": "Continued INV-012 on Q-059, the second and last session allowed for T18 under the rules filed in cycle 31 (data/tomoe_turning_prereg9.json, unchanged); Symbol Research is the only division with a target, no operator review notes pending, INV-010 still waits for photographs. Re-ran tomoe_turning10.py: identical output (p values checked with scipy). Eight web searches; about 24 page fetches. Osaka City: fiscal 2003 volume (no whirls), fiscal 2012 volume (two whirls, no direction word), Osaka-jo OS06-7 and three catalogue sheets re-read by mistake (already read in cycle 31; no direction words). Refused: fiscal 2001-2002 volume and the Namba 1-chome site B report. Filed fallback, Nara City annual reports fiscal 2019 and 2020: no whirl tile described. Osaka Prefecture Osaka-jo 5 and 6 read verbatim and excluded (another institute): 708 R, 709/710 L, one mold. Added tomoe_turning11.py (bound: 16 all-'right' units needed). T18 untestable; INV-012 closed as exhausted under the cycle 31 plan. Added Q-060."
     }
    ]
+  },
+  {
+   "id": "INV-013",
+   "title": "On Sasanian stamp seals (Iran, about AD 224-651), does what a woman holds depend on whether she is shown alone or with a man, and does that hold on seals no one has tallied?",
+   "why": "Sasanian stamp seals were personal signatures, and many show a woman. Christopher Brunner's 1979 study tallied what the women hold on 86 published seals but reported the counts without a test against chance, and nobody seems to have checked his tally on seals outside his list. If a flower marks a woman's own seal while a ring or clasped hands mark a couple's (marriage or contract) seal, the attribute carries a fixed social meaning that could help date or sort unlabelled seals. It is overlooked because the seals are small, mostly unprovenanced and described one by one in scattered museum records. Region (Iran and Mesopotamia) and era (3rd to 7th century AD) differ from the lab's earlier work (Bronze Age Central Asia, medieval American Southeast, early modern Japan).",
+   "primary_evidence": [
+    {
+     "description": "Brunner's catalogue of eight Sasanian seals in the Moore collection (stone, shape, design and Pahlavi readings for each; e.g. no. 7, a woman raising a tulip with the inscription 'Daughter of Warazan, Borasp'), followed by a comparison tally of 86 published seals showing a woman: alone 57, with a man 19, with child(ren) 9, with man and child 1, and a table of what she holds by group (tulip 41 alone / 5 with man; ring 8 / 6; hands clasped 0 / 4; couch 1 / 4; parasol 0 / 3; gesture 12 / 3). He calls 'reliance on the gods' the most common seal formula (p. 36) and says the tulip gesture is general and not restricted to women (p. 44). The seals themselves are primary artifacts; this is the published description of them.",
+     "source": "Sasanian stamp seals, 3rd-7th century AD, described by C. J. Brunner",
+     "edition": "C. J. Brunner, 'Sasanian Seals in the Moore Collection: Motive and Meaning in Some Popular Subjects', Metropolitan Museum Journal 14 (1979), pp. 33-50 (MetPublications PDF)",
+     "pages": "pp. 33-40 (Moore nos. 1-8), pp. 44-45 (tally by group and attribute)",
+     "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Sasanian_Seals_in_the_Moore_Collection_The_Metropolitan_Museum_Journal_v_14_1979.pdf",
+     "verified": "2026-12-28"
+    },
+    {
+     "description": "Fitzwilliam Museum records of Sasanian stamp seals (held-out set, not tallied by Brunner): ANE.65.1982 woman dancing (no flower named); ANE.295.1982 woman holding a flower in an archway; ANE.202.1982 Anahita standing, holding a lily, with a Pahlavi inscription; ANE.182.1891 two women facing each other holding up a flower; ANE.70.1982 a standing man holding a lily, which the cataloguer queries as Anahita.",
+     "source": "Sasanian stamp seals, about AD 201-500, Fitzwilliam Museum, Cambridge",
+     "edition": "Fitzwilliam Museum online collection records (data.fitzmuseum.cam.ac.uk), read 2026-12-28",
+     "pages": "object records 89038, 89268, 89175, 88840, 89043 (and seven records without a woman)",
+     "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89268?format=txt",
+     "verified": "2026-12-28"
+    },
+    {
+     "description": "Fitzwilliam ANE.182.1891: brown chalcedony conoid seal, AD 400-500, two women (possibly deities) facing each other holding up a flower, stars behind one and crescents behind the other.",
+     "source": "Sasanian stamp seal, AD 400-500",
+     "edition": "Fitzwilliam Museum online record, read 2026-12-28",
+     "pages": "object 88840",
+     "url": "https://data.fitzmuseum.cam.ac.uk/id/object/88840",
+     "verified": "2026-12-28"
+    },
+    {
+     "description": "Fitzwilliam ANE.65.1982: circular face with a woman dancing, mantle or diadem above; no held object named.",
+     "source": "Sasanian stamp seal, about AD 201-400",
+     "edition": "Fitzwilliam Museum online record, read 2026-12-28",
+     "pages": "object 89038",
+     "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89038",
+     "verified": "2026-12-28"
+    }
+   ],
+   "interpretation": "Cycle 34 (opening session). Brunner's own 1979 tally, tested here for the first time (scripts/sasanian_women_attributes.py): a tulip is held by 41 of 57 women shown alone (72%) against 5 of 19 women shown with a man (26%), two-sided Fisher p = 0.0008, still significant after a Holm correction over the eight attributes (p = 0.007); clasped hands occur only with a man (0 of 57 vs 4 of 19, Holm p = 0.02); the ring leans toward couples (14% vs 32%) but does not pass (Holm p = 0.40). So in the discovery set the flower behaves like a mark of a woman's own seal and clasped hands like a mark of a couple's seal, well beyond chance. Confidence: moderate that this pattern is real in Brunner's set; low that it generalizes, because the held-out check this session found only 2 or 3 lone-woman seals (1 or 2 with a flower) and no couple seals in twelve neutral Fitzwilliam records, so filed tests W2 and W3 are untestable and W1 is merely consistent. Strongest alternative: Brunner's 86 seals are a selection of what scholars chose to publish and illustrate, and the groups are defined partly by the attributes themselves (a couple holding a ring between them may be what makes a 'couple' recognizable), so the association may be built into how scenes are recognized and catalogued rather than into Sasanian practice. A further caution from the held-out set: the Fitzwilliam cataloguer describes a man holding a lily and asks whether it is the goddess Anahita, which echoes Brunner's warning that the tulip gesture is not restricted to women; flower-holding men must be counted before the flower can be called a woman's sign.",
+   "prior_work": "Brunner 1979 (above) compiled the tally and interpreted the tulip as beauty, fertility and prosperity and the ring as contract (mihr), but gave no test against chance and no held-out check; his reading is prior work, so the association itself is not new. Gignoux and Gyselen, 'Sceaux de femmes a l'epoque sassanide', is cited in the Freer|Sackler essay by Daryaee and Gholami (https://publications.asia.si.edu/seals/sasanian-seals-bullae-at-fsg.php, note 12) but no open copy was found (search 'Gignoux Gyselen Sceaux de femmes a l'epoque sassanide' returned only other Gyselen works); it may already tabulate attributes and must be read before any claim of novelty. The Freer|Sackler essay itself groups seals by legend, not by attribute, and says nothing about women's attributes. Searches run: Brunner 1978 catalogue PDF; Sasanian seal woman holding flower; Harvard and Fitzwilliam seal records; Gignoux and Gyselen.",
+   "next": "Next INV-013 session: collect more held-out woman seals without selecting on the flower, first from museum collections not used by Brunner (Fitzwilliam, Harvard, Princeton, Freer|Sackler, LACMA), searching on neutral words ('woman', 'female', 'couple', 'two figures'), until at least 8 lone-woman and 3 couple seals are counted, then score W1-W3 exactly as filed. Also count men holding a flower in the same records (new agenda Q-063), and look for an open copy of Gignoux and Gyselen's study of women's seals (Q-062). INV-010 still waits for photographs.",
+   "plain": "Seals from ancient Iran (about 1,500 years old) often show a woman, and a scholar counted in 1979 what she holds. The lab checked his numbers against chance for the first time: women shown alone hold a tulip far more often than women shown with a man, and clasped hands appear only on seals with a couple. That pattern is too strong to be luck in his list, but the lab could find only two or three new seals of a lone woman in a museum's records, so it cannot yet say whether the pattern holds outside his list. Next it will look for more seals in other museums without choosing them by the flower.",
+   "hypotheses": [
+    {
+     "id": "H-060",
+     "statement": "On Sasanian seals, a woman shown alone holds a flower more often than a woman shown with a man (filed as W1-W3 in data/sasanian_women_prereg.json before any held-out record was read).",
+     "test": "Discovery: Fisher exact test on Brunner's tally with Holm correction. Held-out: W1 at least half of lone women hold a flower; W2 lone share above couple share (needs at least 3 couple seals); W3 one-sided binomial against 25% (needs at least 8 lone women).",
+     "result": "Discovery passes (41/57 vs 5/19, p = 0.0008, Holm 0.007). Held-out: W1 consistent (1 of 2 strict, 2 of 3 with the named goddess), W2 and W3 untestable this session."
+    },
+    {
+     "id": "H-061",
+     "statement": "Clasped hands are a couple's sign: they never appear on seals of a woman alone.",
+     "test": "Fisher exact on Brunner's tally; held-out count of clasped hands by group.",
+     "result": "Discovery 0/57 vs 4/19, Holm p = 0.02. No held-out couple seal found yet."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "The Freer collection holds 106 Sasanian seals and one bulla, 34 seals with Pahlavi legends; the essay groups them by legend content, not by attribute",
+     "source": "Daryaee and Gholami, 'Sasanian Seals and Bullae at the Freer Gallery of Art and Arthur M. Sackler Gallery' (institutional)",
+     "url": "https://publications.asia.si.edu/seals/sasanian-seals-bullae-at-fsg.php",
+     "kind": "institutional"
+    },
+    {
+     "claim": "The Met's own Sasanian seal catalogue (Brunner 1978, 150 pages, 252 illustrations) is offered as a PDF on MetPublications; the PDF host refused the fetch this session",
+     "source": "MetPublications page",
+     "url": "https://www.metmuseum.org/met-publications/sasanian-stamp-seals-in-the-metropolitan-museum-of-art",
+     "kind": "institutional"
+    }
+   ],
+   "missing_evidence": [
+    "Held-out woman seals not selected by the flower: at least 8 lone-woman and 3 couple seals",
+    "Gignoux and Gyselen, 'Sceaux de femmes a l'epoque sassanide' (no open copy found)",
+    "Brunner 1978, Sasanian Stamp Seals in the Metropolitan Museum of Art (PDF host refused this session)",
+    "Photographs of the seals to check catalogue words (Met image host refused)",
+    "A count of men holding flowers in the same records, to test whether the flower is a woman's sign at all"
+   ],
+   "novelty": {
+    "verdict": "not new as an observation; untested beyond Brunner's list",
+    "notes": "Brunner 1979 already reported the counts and read their meaning; what is new here is only the test against chance and the plan for a held-out check. No claim made."
+   },
+   "next_steps": [
+    "Count at least 8 held-out lone-woman and 3 couple seals from museums Brunner did not use, by neutral search words, then score W1-W3",
+    "Q-062: find Gignoux and Gyselen on women's seals",
+    "Q-063: count flower-holding men in the same records",
+    "Add coded seals to research/symbols.json"
+   ],
+   "status": "Under investigation",
+   "outcome": "Cycle 34: discovery tally significant (tulip with lone women, clasped hands with couples); held-out check too small to score. No discovery.",
+   "division": "Symbol Research",
+   "opened": "2026-12-28",
+   "updated": "2026-12-28",
+   "sessions": [
+    {
+     "date": "2026-12-28",
+     "cycle": 34,
+     "work": "Opened (Symbol Research is the only division with a target; INV-010, its only non-final investigation, still has no productive step: Met image host and the Brunner 1978 PDF host refused again; INV-012 closed; last new investigation opened in cycle 22, so the every-other-session rule allows it). Eight web searches (one extended); about 24 page fetches. Read Brunner 1979 in full (Moore nos. 1-8, tally pp. 44-45), the Freer|Sackler essay and twelve Fitzwilliam seal records. Tested Brunner's tally for the first time (scripts/sasanian_women_attributes.py); filed W1-W3 (data/sasanian_women_prereg.json) before reading held-out records; scored the held-out set (data/sasanian_women_heldout.json): too small. Added SYM-022 to SYM-024, Q-062 and Q-063."
+    }
+   ]
   }
  ],
  "lost_knowledge": [
@@ -3622,6 +3740,19 @@
    ],
    "summary": "INV-010 / Q-040: no larger excavated Bactria-Margiana seal corpus could be read. The Margiana and Dashly sections of CISI 3.3 (pp. 412-508) exist, but the open ORBi copy carries only the front matter and bibliography, and the Gonur seals are deferred to CISI 3.4. The Sapalli test of cycle 19 was re-verified entry by entry (page reference corrected) and re-run unchanged (metal 0/17 vs stone 2/16 chiral, p = 0.23). No discovery.",
    "plain": "Tonight the lab went back to its study of pinwheel designs on 4,000-year-old seals from Central Asia. It looked for a bigger list of excavated seals to test whether pinwheels are mostly cut in stone rather than cast in copper, but the only open copy of the big seal book has none of the seal pages, and the largest site's seals are not published yet. The lab re-checked the smaller list it used before, found every entry right, and fixed one page number. The study waits for photographs or the missing pages. Discoveries so far: zero."
+  },
+  {
+   "n": 34,
+   "date": "2026-12-28",
+   "actions": [
+    "Scheduled run (nightly timer, 9:19 PM Eastern). Symbol Research is the only division with a target; INV-010 still blocked (Met image host and Brunner 1978 PDF host refused), so opened INV-013 on Sasanian women's seals",
+    "Eight web searches (one extended); about 24 page fetches: Brunner 1979 (Met Journal 14), Freer|Sackler Sasanian seal essay, twelve Fitzwilliam seal records; Met collection records gave no design text; Abstracta Iranica page blocked by a bot check",
+    "First test of Brunner's tally: tulip with lone women 41/57 vs 5/19 with a man, Fisher p = 0.0008 (Holm 0.007); clasped hands only with couples, Holm p = 0.02",
+    "Filed W1-W3 before reading held-out records; held-out Fitzwilliam set gave only 2-3 lone women and no couples, so W2 and W3 untestable",
+    "Added SYM-022 to SYM-024, Q-062 and Q-063"
+   ],
+   "summary": "INV-013 opened: on Brunner's 1979 tally of 86 published Sasanian seals showing a woman, a tulip goes with women shown alone (72% vs 26% with a man, Holm p = 0.007) and clasped hands only with couples (Holm p = 0.02). The association is Brunner's own observation, so not new; the filed held-out check on Fitzwilliam records found too few seals (2-3 lone women, no couples) to score. No discovery.",
+   "plain": "Tonight the lab started a new study of seals from ancient Iran that show a woman. Using a scholar's 1979 count, it found that women shown alone hold a tulip far more often than women shown with a man, and that clasped hands appear only with couples, too often to be luck. The scholar had already noticed this, so it is not a new finding, and a museum's records gave too few new seals to check it fairly. Next the lab will gather more seals from other museums without picking them by the flower. Discoveries so far: zero."
   }
  ],
  "categories": [

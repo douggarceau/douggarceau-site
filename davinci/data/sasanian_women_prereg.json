@@ -1,0 +1,13 @@
+{
+ "investigation": "INV-013",
+ "filed": "2026-12-29T02:50:00Z",
+ "filed_before": "Any held-out seal description was read. Only Brunner 1979 (discovery tally, pp. 44-45) had been read when this was filed.",
+ "discovery_result": "Brunner's tally: tulip held by 41 of 57 lone women (72%) vs 5 of 19 women shown with a man (26%), Fisher p = 0.0008, Holm p = 0.007 (scripts/sasanian_women_attributes.py).",
+ "held_out_rule": "Sasanian stamp seals or sealings showing a woman, described in words by a museum or catalogue, and NOT among the comparison seals listed by Brunner 1979 (Berlin, British Museum, Foroughi, ANS, Gobl, MMA lists). Count each seal once. Code group (woman alone / woman with man) and whether she holds a flower (tulip, flower, blossom, lotus, rosette held in the hand).",
+ "predictions": {
+  "W1": "Among held-out seals showing a woman alone, at least half show her holding a flower.",
+  "W2": "The flower share among held-out lone women is higher than among held-out women shown with a man (scored only if at least 3 couple seals are found; otherwise W2 is untestable).",
+  "W3": "If at least 8 lone-woman seals are found, W1 is scored with a one-sided binomial test against a 25% flower rate (the rate among Brunner's couples); success = p < 0.05."
+ },
+ "stop_rule": "Stop at 20 held-out woman seals or when the session's fetch budget is spent; report what was counted."
+}

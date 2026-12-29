@@ -1,0 +1,21 @@
+{
+ "investigation": "INV-013",
+ "date": "2026-12-28",
+ "prereg": "data/sasanian_women_prereg.json (filed before any held-out record was read)",
+ "sampling": "Twelve Fitzwilliam Museum stamp-seal records returned by one neutral web search ('Sasanian stamp seal woman standing'; the word 'flower' was not in the query). None cites Brunner, Bivar, Gignoux or Gyselen, so none is known to be in Brunner's 1979 list. Records read 2026-12-28.",
+ "records": [
+  {"url": "https://data.fitzmuseum.cam.ac.uk/id/object/89038", "acc": "ANE.65.1982", "design": "woman dancing, mantle or diadem above", "group": "woman alone", "flower": false},
+  {"url": "https://data.fitzmuseum.cam.ac.uk/id/object/89268?format=txt", "acc": "ANE.295.1982", "design": "woman holding flower (Anahita ?), standing in archway; record dates it AD 301-500 but does not say Sasanian", "group": "woman alone", "flower": true},
+  {"url": "https://data.fitzmuseum.cam.ac.uk/id/object/89175", "acc": "ANE.202.1982", "design": "Anahita standing, holding lily, Pahlavi inscription (not read)", "group": "female figure alone (named as a goddess; record does not say woman)", "flower": true},
+  {"url": "https://data.fitzmuseum.cam.ac.uk/id/object/88840", "acc": "ANE.182.1891", "design": "two women (possibly deities) facing each other holding up a flower between them", "group": "two women (no Brunner group)", "flower": true},
+  {"url": "https://data.fitzmuseum.cam.ac.uk/id/object/89043", "acc": "ANE.70.1982", "design": "standing man holding lily and sceptre (?), cataloguer adds 'Anahita ?'", "group": "not a woman by the record's words", "flower": true}
+ ],
+ "other_records_no_woman": ["89176 bird-man with garland", "89174 two magi at fire altar", "89108 stag with branch or flower", "88964 male bust", "88860 male bust", "89167 crescent", "89172 magus before altar"],
+ "scores": {
+  "lone_women_strict": {"n": 2, "flower": 1, "note": "89038, 89268"},
+  "lone_women_including_named_goddess": {"n": 3, "flower": 2},
+  "W1": "Consistent (1 of 2 or 2 of 3 at least half) but not a test: far too few seals.",
+  "W2": "Untestable: no seal of a woman with a man was found (0 of the 3 needed).",
+  "W3": "Untestable: fewer than 8 lone-woman seals (2 or 3). Binomial p against 25% would be 0.44 (1 of 2) or 0.16 (2 of 3), shown only to make the point that nothing can be concluded."
+ }
+}
