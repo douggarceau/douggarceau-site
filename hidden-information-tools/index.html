@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden Information Tools · Doug Garceau</title>
+<meta name="description" content="Read the time inside a post link, the hidden data in a photo or video, and invisible characters in text, with a list of outside tools for photos, video, posts and sound.">
+<link rel="canonical" href="https://douggarceau.com/hidden-information-tools/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="Hidden Information Tools"><meta property="og:description" content="Read the time inside a post link, the hidden data in a photo or video, and invisible characters in text, with a list of outside tools for photos, video, posts and sound."><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Same colors, fonts and masthead as the home page. Each tool is one <details> row with its own id; the Tools box on
+   the home page links to those ids, so add a tool here first, then add its line there. */
+:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--red:#B5123A;--line:#3b5678;--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1428;color:var(--ink);font:18px/1.5 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px}.skip:focus{top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.box{background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;scroll-margin-top:14px}
+h2{font:700 24px/1.2 var(--hd);color:var(--yel)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0A1428}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font:600 16px/1.3 var(--lb);color:var(--ink);border-radius:8px}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1B3460}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--yel);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details[open]>summary{background:#1B3460;border-radius:8px 8px 0 0}
+.in{padding:4px 16px 14px}
+footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:var(--lt);font-size:15px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#portfolio-head>.mast{box-sizing:border-box!important;width:100%!important;max-width:838px!important;min-height:232px!important;margin:16px auto 0!important;padding:20px 12px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important;background:linear-gradient(165deg,#223C65,#172C4A)!important;border:0!important;border-bottom:4px solid #D41C1C!important;border-radius:0!important;box-shadow:0 14px 30px rgba(4,13,32,.35)!important}
+#portfolio-head>.mast::before,#portfolio-head>.mast::after{display:none!important}
+#portfolio-head>.mast .mname{margin:0!important;padding:0!important;font:900 clamp(38px,9.2vw,92px)/1 "Playfair Display",Georgia,serif!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#F3E9D2!important;text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.45)!important;white-space:nowrap!important}
+#portfolio-head>.mast .msub{order:-1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important}
+#portfolio-head>.mast .msub i{display:block!important;flex:0 1 90px!important;min-width:18px;height:2px!important;background:#FFFFFF!important;border:0!important;opacity:1!important}
+#portfolio-head>.mast .msub span{font:700 clamp(9px,1.55vw,15px)/1.2 "Playfair Display",Georgia,serif!important;letter-spacing:.3em!important;text-transform:uppercase!important;color:#FFFFFF!important;padding-left:.3em!important;white-space:nowrap!important}
+#portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
+@media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}}
+#portfolio-head>.mast .mname{font-size:clamp(28px,6.6vw,66px)!important;white-space:normal!important}
+#portfolio-head>.mast .mname{font-size:clamp(18px,4.7vw,50px)!important}
+main{padding:26px 0 0}main>.box{margin-bottom:20px}
+.box a{color:var(--yel);text-underline-offset:3px;text-decoration-color:#6688AE}.box a:hover{text-decoration-color:var(--yel)}
+h2{margin:26px 0 4px}.box>h2:first-child{margin-top:0}
+h3{font:700 19px/1.3 var(--hd);color:var(--ink)}
+.box p{max-width:760px;margin:6px 0;font-size:17px}.soft,.note{font:500 14px/1.45 var(--lb)!important;color:var(--lt)}
+.ex{border-top:1px solid #24405f;margin-top:16px;padding-top:14px;scroll-margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+input[type=text],textarea{flex:1 1 260px;min-width:0;width:100%;min-height:48px;padding:10px 12px;font:500 16px/1.4 var(--lb);color:var(--ink);background:#0A1428;border:1px solid #6688AE;border-radius:6px}textarea{min-height:92px;resize:vertical;display:block}::placeholder{color:#A9B6C6}
+.box button{min-height:48px;padding:10px 20px;font:700 16px var(--lb);background:var(--yel);color:#0A1428;border:0;border-radius:6px;cursor:pointer}.box button:hover{background:#fff}.box button.plain{background:none;color:var(--ink);border:1px solid #6688AE}.box button.plain:hover{border-color:var(--yel);background:#1B3460}
+input[type=file]{max-width:100%;margin-top:8px;color:var(--lt);font:500 15px var(--lb)}input[type=file]::file-selector-button{min-height:48px;margin-right:12px;padding:10px 20px;font:700 16px var(--lb);background:var(--yel);color:#0A1428;border:0;border-radius:6px;cursor:pointer}
+.out{overflow-wrap:anywhere}.out:not(:empty){margin-top:12px}.out h4{font:700 17px/1.3 var(--hd);color:var(--yel);margin:14px 0 2px}
+.out dl{margin:0;display:grid;grid-template-columns:minmax(100px,200px) minmax(0,1fr);gap:0 16px;font-size:16px;line-height:1.42}.out dt,.out dd{margin:0;padding:7px 0;border-bottom:1px solid #24405f}.out dt{font:600 14px/1.6 var(--lb);color:var(--lt)}
+.mark{background:var(--red);color:#fff;border-radius:3px;padding:0 4px;font:600 13px var(--lb)}
+details{scroll-margin-top:14px;margin-top:8px}summary small{display:block;margin-top:3px;font:500 14px/1.35 var(--lb);color:var(--lt)}summary b{font-weight:600}
+pre{margin:8px 0;padding:12px 14px;background:#0F1F36;border:1px solid #24405f;border-radius:6px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.42;margin:8px 0}td,th{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #24405f}th{font:600 14px/1.5 var(--lb);color:var(--lt);width:34%}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.box{padding:14px}.in{padding:4px 12px 12px}.out dl{grid-template-columns:104px minmax(0,1fr);gap:0 12px}}
+</style></head>
+<body><a class="skip" href="#top">Skip to the tools</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname">Hidden Information Tools</h1><div class="msub"><i></i><span>PHOTOS, VIDEO, POSTS AND SOUND</span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<section class="box">
+<h2 id="examine-a-link-photo-video-or-text">Examine a Link, Photo, Video or Text</h2>
+<p class="soft">These three work in your own browser. Nothing you put in them is sent anywhere.</p>
+<noscript><p>These three need JavaScript turned on.</p></noscript>
+
+<div class="ex" id="post-link-time">
+<h3>1. Exact time inside a post link</h3>
+<p>Many sites build the moment of posting into the post’s number. Paste a link from X, TikTok, Instagram, LinkedIn, Bluesky, Mastodon or Discord.</p>
+<div class="row"><input type="text" id="link" aria-label="Post link" placeholder="Paste the post link" autocomplete="off" spellcheck="false"><button type="button" id="linkgo">Read the time</button><button type="button" class="plain" id="linkex">Example</button></div>
+<div class="out" id="linkout" aria-live="polite"></div>
+</div>
+
+<div class="ex" id="photo-video-data">
+<h3>2. Hidden data inside a photo or video</h3>
+<p>Reads camera, serial number, editing software, dates, map location, embedded preview picture, AI labels, Facebook’s tracking code, and anything attached after the end of the file.</p>
+<input type="file" id="file" aria-label="Photo or video file" accept="image/*,video/*">
+<div class="out" id="fileout" aria-live="polite"></div>
+</div>
+
+<div class="ex" id="hidden-characters">
+<h3>3. Invisible characters inside text</h3>
+<p>Text can carry characters nobody sees, and letters from other alphabets that look like ours. Paste a post, bio or message.</p>
+<textarea id="txt" aria-label="Text to examine" placeholder="Paste the text" spellcheck="false"></textarea>
+<div class="row"><button type="button" id="txtgo">Examine the text</button><button type="button" class="plain" id="txtex">Example</button></div>
+<div class="out" id="txtout" aria-live="polite"></div>
+</div>
+</section>
+<section class="box">
+<h2 id="tools-for-photos">Tools for Photos</h2>
+<details id="forensically"><summary><span><b>Forensically</b><small>Start here: 13 tests on one page</small></span></summary><div class="in"><p>Finds copied areas, pasted edges and uneven noise, and shows metadata, location, the leftover preview and readable text in the file. The site says pictures stay on your computer.</p><p><a href="https://www.29a.ch/photo-forensics" target="_blank" rel="noopener">Open Forensically</a></p></div></details>
+<details id="fotoforensics"><summary><span><b>FotoForensics</b><small>Highlights areas saved at different quality</small></span></summary><div class="in"><p>Its error level analysis can point to a pasted or retouched area. <strong>Uploads are not private:</strong> the site keeps them at least three months, and anyone with the direct link can open them.</p><p><a href="https://fotoforensics.com/faq.php" target="_blank" rel="noopener">Open FotoForensics (rules and questions page)</a></p></div></details>
+<details id="aperisolve"><summary><span><b>Aperi’Solve</b><small>Looks for files and messages hidden in a picture</small></span></summary><div class="in"><p>Splits the picture into its color layers and runs more than a dozen hidden-data programs at once. Hidden files it finds can be downloaded; do not open one you do not trust.</p><p><a href="https://www.aperisolve.com" target="_blank" rel="noopener">Open Aperi’Solve</a></p></div></details>
+<details id="tineye"><summary><span><b>TinEye</b><small>Finds the oldest known copy</small></span></summary><div class="in"><p>Sort by Oldest to find where a picture first appeared. Sort by Most Changed to find edited versions.</p><p><a href="https://blog.tineye.com/how-to-use-tineye-search/" target="_blank" rel="noopener">How to use TinEye</a></p></div></details>
+<details id="adobe-content-authenticity-inspect"><summary><span><b>Adobe Content Authenticity Inspect</b><small>Reads the signed history of a picture</small></span></summary><div class="in"><p>Some cameras and programs sign a record of who made a picture, how, and whether AI was used. Adobe says files are not stored.</p><p><a href="https://contentauthenticity.adobe.com/" target="_blank" rel="noopener">Open Adobe Content Authenticity</a></p></div></details>
+<details id="gemini-ai-check"><summary><span><b>Gemini AI check</b><small>Looks for Google’s AI watermark</small></span></summary><div class="in"><p>Add an image, video or sound file and ask “Is this AI-generated?” It also reads signed history. Google lists a limit of about 10 image checks a day.</p><p><a href="https://support.google.com/gemini/answer/16722517?hl=en" target="_blank" rel="noopener">Google’s instructions</a></p></div></details>
+<details id="xifr"><summary><span><b>xIFr</b><small>Right-click a picture in Firefox to read its data</small></span></summary><div class="in"><p>Shows camera settings, credits and a map without downloading the picture first. Firefox only, and mainly JPEG.</p><p><a href="https://addons.mozilla.org/en-US/firefox/addon/xifr/" target="_blank" rel="noopener">Get xIFr</a></p></div></details>
+
+<h2 id="tools-for-video">Tools for Video</h2>
+<details id="invid-weverify"><summary><span><b>InVID WeVerify</b><small>Start here: the newsroom toolkit for Chrome</small></span></summary><div class="in"><p>Breaks a video from Facebook, Instagram, YouTube or X into still frames, searches each one, reads metadata and magnifies details. Some parts are limited to journalists and fact-checkers who register. Updated December 22, 2026.</p><p><a href="https://chromewebstore.google.com/detail/fake-news-debunker-invid/mhccpoafgdgbhnjfhkcmgknndkeenfhe" target="_blank" rel="noopener">Get InVID WeVerify</a></p></div></details>
+<details id="mw-metadata"><summary><span><b>MW Metadata</b><small>Everything YouTube holds on a video or channel</small></span></summary><div class="in"><p>Shows tags, location tags, links and posting hours for a whole channel, and lists deleted, private and unlisted videos still sitting in its playlists.</p><p><a href="https://mattw.io/youtube-metadata/bulk" target="_blank" rel="noopener">Open MW Metadata</a></p></div></details>
+<details id="mw-geofind"><summary><span><b>MW Geofind</b><small>YouTube videos tagged near a place</small></span></summary><div class="in"><p>Pick a spot, a distance and dates, and see tagged videos on a map.</p><p><a href="https://mattw.io/youtube-geofind/location" target="_blank" rel="noopener">Open MW Geofind</a></p></div></details>
+<details id="mediainfo"><summary><span><b>MediaInfo</b><small>How a video or sound file was made</small></span></summary><div class="in"><p>Shows format, encoder, frame rate, tracks and tags. A file said to be straight from a phone but written by editing software is worth a second look.</p><p><a href="https://mediaarea.net/MediaInfoOnline" target="_blank" rel="noopener">Open MediaInfo Online</a></p></div></details>
+<details id="deepfake-o-meter"><summary><span><b>DeepFake-O-Meter</b><small>Several fake-video detectors at once</small></span></summary><div class="in"><p>From the University at Buffalo. Takes photos, video and sound, and needs an account. Detectors make mistakes, so treat the score as one clue.</p><p><a href="https://zinc.cse.buffalo.edu/ubmdfl/deep-o-meter/" target="_blank" rel="noopener">Open DeepFake-O-Meter</a></p></div></details>
+
+<h2 id="tools-for-posts-and-links">Tools for Posts and Links</h2>
+<details id="unfurl"><summary><span><b>Unfurl</b><small>Takes a link apart piece by piece</small></span></summary><div class="in"><p>Draws a diagram of everything packed into a web address, including times, ID numbers and search terms.</p><p><a href="https://dfir.blog/unfurl" target="_blank" rel="noopener">Open Unfurl</a></p></div></details>
+<details id="hidden-character-finder"><summary><span><b>Hidden character finder</b><small>Names every invisible character</small></span></summary><div class="in"><p>A second opinion on examiner 3. Gives the position and name of each character and a cleaned copy of the text.</p><p><a href="https://www.w3schools.com/tools/tool_hidden_characters.php" target="_blank" rel="noopener">Open the finder at W3Schools</a></p></div></details>
+<details id="auto-archiver"><summary><span><b>Auto Archiver</b><small>Saves a post before it disappears</small></span></summary><div class="in"><p>Saves posts, pictures and video with their data and a digital fingerprint. Built by the investigative group Bellingcat. Hard to set up.</p><p><a href="https://github.com/bellingcat/auto-archiver" target="_blank" rel="noopener">Auto Archiver on GitHub</a></p></div></details>
+
+<h2 id="tools-for-sound">Tools for Sound</h2>
+<details id="sonic-visualiser"><summary><span><b>Sonic Visualiser</b><small>See what is inside a recording</small></span></summary><div class="in"><p>Desktop program that draws a detailed spectrogram. Shows edits, hum, cut-off frequencies left by compression, and hidden pictures.</p><p><a href="https://www.sonicvisualiser.org/" target="_blank" rel="noopener">Get Sonic Visualiser</a></p></div></details>
+
+<h2 id="tools-for-time-and-place">Tools for Time and Place</h2>
+<details id="suncalc"><summary><span><b>SunCalc</b><small>Sun and shadows for any place, date and hour</small></span></summary><div class="in"><p>Test whether the shadows in a picture fit the time and place claimed.</p><p><a href="https://www.suncalc.org" target="_blank" rel="noopener">Open SunCalc</a></p></div></details>
+<details id="shadow-finder"><summary><span><b>Shadow Finder</b><small>Maps where a shadow could have fallen</small></span></summary><div class="in"><p>Needs the date, the time, and the height and shadow length of one upright object. Needs a Google sign-in.</p><p><a href="https://bellingcat.com/resources/2024/08/22/shadow-geolocate-geolocation-locate-image-tool-open-source-bellingcat-measure" target="_blank" rel="noopener">Bellingcat’s guide and link</a></p></div></details>
+
+<h2 id="programs-to-install">Programs to Install</h2>
+<details id="exiftool"><summary><span><b>ExifTool</b><small>The standard for reading metadata</small></span></summary><div class="in"><p>Reads more kinds of hidden data, from more file types, than any web page. No buttons: you type commands. Version 13.71 came out December 23, 2026. This command shows everything in a photo:</p><pre>exiftool -a -u -g1 photo.jpg</pre><p><a href="https://exiftool.org/" target="_blank" rel="noopener">Get ExifTool</a></p></div></details>
+<details id="sherloq"><summary><span><b>Sherloq</b><small>More than 30 photo tests in one program</small></span></summary><div class="in"><p>Includes the sensor fingerprint, signs of repeated saving, copied areas and lighting direction. Its author calls it unfinished, so expect rough edges.</p><p><a href="https://github.com/GuidoBartoli/sherloq" target="_blank" rel="noopener">Sherloq on GitHub</a></p></div></details>
+<details id="bellingcats-online-investigation-toolkit"><summary><span><b>Bellingcat’s Online Investigation Toolkit</b><small>The full catalog</small></span></summary><div class="in"><p>A long list of investigation tools, each with a plain guide to cost, difficulty and limits.</p><p><a href="https://bellingcat.gitbook.io/toolkit" target="_blank" rel="noopener">Open the toolkit</a></p></div></details>
+</section>
+<section class="box">
+<h2 id="lesser-known-methods">Lesser-Known Methods</h2>
+<details id="power-grid-hum"><summary><span><b>Power grid hum</b><small>Dates a recording from the electricity behind it</small></span></summary><div class="in"><p>Electric current wavers slightly all day, and recordings pick up its hum. Analysts match that pattern to grid records to check when a recording was made, which grid it came from, and whether it was spliced. Video can show it too, through flickering lights. It is called electric network frequency analysis.</p><p><a href="https://www.nature.com/nature-index/topics/l4/electric-network-frequency-analysis-in-digital-media-forensics" target="_blank" rel="noopener">Summary at Nature Index</a></p></div></details>
+<details id="camera-sensor-fingerprint"><summary><span><b>Camera sensor fingerprint</b><small>Ties a photo to one camera</small></span></summary><div class="in"><p>Each camera sensor leaves a faint noise pattern of its own. With enough pictures from a camera, analysts can test whether another picture came from it. A recent Interpol review warns that phone processing and heavy compression make it less dependable than its reputation. Sherloq, above, includes a version of the test.</p><p><a href="https://pure.uva.nl/ws/files/338374987/Interpol_review_of_forensic_image_and_video_analysis_2022-2025.pdf" target="_blank" rel="noopener">Interpol review, 2022 to 2025 (PDF)</a></p></div></details>
+<details id="facebooks-code-in-saved-pictures"><summary><span><b>Facebook’s code in saved pictures</b><small>Shows a picture passed through Facebook or Instagram</small></span></summary><div class="in"><p>Facebook and Instagram write an identifier starting with FBMD into a field called Special Instructions. A picture carrying it was saved from one of them, even if the poster says it is an original. Meta has not said exactly what it is for. Examiner 2 above looks for it.</p><p><a href="https://brave.com/privacy-updates/40-remove-tracking-metadata/" target="_blank" rel="noopener">Explanation from Brave</a></p></div></details>
+<details id="pictures-hidden-in-sound"><summary><span><b>Pictures hidden in sound</b><small>Visible only in a spectrogram</small></span></summary><div class="in"><p>A spectrogram draws sound as an image, and musicians have hidden art there. Aphex Twin put a face in a <em>Windowlicker</em> B-side, and Nine Inch Nails put a hand in “My Violent Heart”. Sonic Visualiser, above, will show them.</p><p><a href="https://mixmag.net/feature/spectrogram-art-music-aphex-twin" target="_blank" rel="noopener">History at Mixmag</a></p></div></details>
+<details id="files-hidden-inside-pictures"><summary><span><b>Files hidden inside pictures</b><small>Called steganography</small></span></summary><div class="in"><p>A message or a whole file can sit in the lowest-value bits of the pixels, or be attached after the picture ends. The picture looks normal. Aperi’Solve, above, runs a set of tests for it. Social sites usually recompress pictures, which tends to destroy what was hidden in the pixels.</p></div></details>
+<details id="the-leftover-preview-picture"><summary><span><b>The leftover preview picture</b><small>Can show the photo before it was cropped</small></span></summary><div class="in"><p>Cameras store a small preview inside the photo. Some editing programs change the main picture and leave the old preview. Examiner 2 and Forensically both show it.</p></div></details>
+<details id="shadows-as-a-clock"><summary><span><b>Shadows as a clock</b><small>Works out the time or the place</small></span></summary><div class="in"><p>The length and direction of a shadow fit only certain times and places. SunCalc checks a time for a known place. Shadow Finder does the reverse: give it the time and the shadow, and it maps where on Earth that fits.</p></div></details>
+<details id="invisible-ai-watermarks"><summary><span><b>Invisible AI watermarks</b><small>Survive in the picture itself</small></span></summary><div class="in"><p>Google’s AI tools mark images, video and sound with SynthID, which cannot be seen or heard. Gemini can look for it. It finds only Google’s mark, so a clean result does not mean the picture is real.</p></div></details>
+
+<h2 id="what-social-sites-remove">What Social Sites Remove</h2>
+<p>Most big social sites strip camera data and location from the copy the public sees. The original file, sent another way, usually still has it.</p>
+<table>
+<tr><th>Reported to remove it for viewers</th><td>Instagram, Facebook, X, Reddit, Discord, Signal, and WhatsApp in photo mode</td></tr>
+<tr><th>Reported to leave it in</th><td>Email attachments, iMessage, Telegram, and WhatsApp when sent as a document</td></tr>
+</table>
+<p class="soft">From a <a href="https://dev.to/samma1997/which-apps-strip-photo-metadata-the-complete-2026-guide-5ghh" target="_blank" rel="noopener">2026 comparison</a> written by the maker of a metadata removal tool, not independently tested here. A result of “nothing found” proves nothing by itself, and metadata can be altered.</p>
+</section>
+<p class="note">Tool details were looked up December 28, 2026.</p>
+</main>
+<footer><div class="wrap"><a href="/">Doug Garceau home page</a><a href="/#tools">All tools</a></div></footer>
+<script>(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
+function say(o,x){o.replaceChildren(el("p",x))}
+function list(o,title,rows){if(!rows.length)return;if(title)o.append(el("h4",title));var d=el("dl");rows.forEach(function(r){d.append(el("dt",r[0]));var v=el("dd");if(r[1] instanceof Node)v.append(r[1]);else v.textContent=r[1];d.append(v)});o.append(d)}
+function when(ms,z){return new Intl.DateTimeFormat("en-US",{timeZone:z,dateStyle:"full",timeStyle:"medium"}).format(new Date(ms))}
+
+/* 1. Post links */
+var B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",B32="234567abcdefghijklmnopqrstuvwxyz";
+function num(s,a){var n=0n,b=BigInt(a.length);for(var c of s)n=n*b+BigInt(a.indexOf(c));return n}
+function decodeLink(s){
+  var m;s=s.trim();
+  if(m=s.match(/(?:twitter|x)\.com\/[^\s]*status(?:es)?\/(\d+)/i)){if(BigInt(m[1])<30000000000n)return{site:"X",err:"This post is from before November 2010, when X’s numbers did not yet hold the time."};return{site:"X",ms:Number(BigInt(m[1])>>22n)+1288834974657}}
+  if(m=s.match(/tiktok\.com\/[^\s]*(?:video|photo)\/(\d{15,})/i))return{site:"TikTok",ms:Number(BigInt(m[1])>>32n)*1000};
+  if(/tiktok\.com/i.test(s))return{err:"This is a short TikTok link. Open it, then copy the long address with the word “video” and a number in it."};
+  if(m=s.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]{8,})/i))return{site:"Instagram",ms:Number(num(m[1].slice(0,11),B64)>>23n)+1314220021721,note:"This is when the upload began. The public post time is usually within seconds, later for long videos."};
+  if(/linkedin\.com/i.test(s)&&(m=s.match(/(?:activity|share|ugcPost)[-:](\d{19})/i)))return{site:"LinkedIn",ms:Number(BigInt(m[1])>>22n)};
+  if(m=s.match(/bsky\.app\/profile\/[^\/]+\/post\/([2-7a-z]{13})/i))return{site:"Bluesky",ms:Number((num(m[1],B32)>>10n)/1000n),note:"The poster’s own app writes this number, so it can be set to a false time."};
+  if(m=s.match(/discord(?:app)?\.com\/channels\/[\d@me]+\/\d+\/(\d{17,20})/i))return{site:"Discord",ms:Number(BigInt(m[1])>>22n)+1420070400000};
+  if(m=s.match(/\/@[^\/\s]+\/(\d{17,19})\b/))return{site:"Mastodon",ms:Number(BigInt(m[1])>>16n)};
+  if(/youtu|facebook|reddit|threads/i.test(s))return{err:"Links from this site do not hold a time that can be read here. For YouTube, use MW Metadata below."};
+  return{err:"No readable post number in that. Paste the full link to one post."};
+}
+function doLink(){var o=$("linkout"),r;if(!$("link").value.trim()){say(o,"Paste a link first.");return}
+  try{r=decodeLink($("link").value)}catch(e){r={err:"That link could not be read."}}
+  if(!r.err&&(r.ms<1230768000000||r.ms>Date.now()+864e5))r={err:"The number in that link does not give a sensible date. Check that the whole link was copied."};
+  if(r.err){say(o,r.err);return}
+  o.replaceChildren();list(o,"",[["Site",r.site],["Eastern time",when(r.ms,"America/New_York")],["Universal time",when(r.ms,"UTC")]]);if(r.note)o.append(el("p",r.note))}
+$("linkgo").onclick=doLink;$("link").onkeydown=function(e){if(e.key==="Enter")doLink()};
+$("linkex").onclick=function(){$("link").value="https://twitter.com/MarsCuriosity/status/232348380431544320";doLink()};
+
+/* 3. Text */
+var NAMES={0xAD:"Soft hyphen",0x34F:"Combining joiner",0x61C:"Arabic direction mark",0x115F:"Hangul filler",0x1160:"Hangul filler",0x180E:"Mongolian separator",0x200B:"Zero-width space",0x200C:"Zero-width non-joiner",0x200D:"Zero-width joiner",0x200E:"Left-to-right mark",0x200F:"Right-to-left mark",0x202A:"Direction control",0x202B:"Direction control",0x202C:"Direction control",0x202D:"Direction override",0x202E:"Direction override (can reverse how text reads)",0x2060:"Word joiner",0x2061:"Invisible math mark",0x2062:"Invisible math mark",0x2063:"Invisible math mark",0x2064:"Invisible math mark",0x2066:"Direction control",0x2067:"Direction control",0x2068:"Direction control",0x2069:"Direction control",0x3164:"Hangul filler",0xFEFF:"Byte order mark",0xFFA0:"Hangul filler",0xA0:"Non-breaking space",0x202F:"Narrow non-breaking space"};
+function examine(s){var a=Array.from(s),hits={},out=[],tag="",total=0;
+  var pic=function(c){return !!c&&/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}]/u.test(c)};
+  a.forEach(function(ch,i){var c=ch.codePointAt(0),n=NAMES[c];
+    if(c===0x200D&&(pic(a[i-1])||a[i-1]==="\uFE0F")&&pic(a[i+1]))n=null;
+    if(c>=0xFE00&&c<=0xFE0F&&!(c===0xFE0F&&(pic(a[i-1])||/[0-9#*]/.test(a[i-1]||""))))n="Variation selector (can carry hidden data)";
+    if(c>=0xE0100&&c<=0xE01EF)n="Variation selector (can carry hidden data)";
+    if(c>=0xE0000&&c<=0xE007F){n="Invisible tag letter";if(c>=0xE0020&&c<0xE007F)tag+=String.fromCharCode(c-0xE0000)}
+    if(n){hits[n]=(hits[n]||0)+1;total++;out.push(["m","U+"+c.toString(16).toUpperCase()])}else out.push(["t",ch])});
+  var mixed=(s.match(/[\p{L}]+/gu)||[]).filter(function(w){return /[A-Za-z]/.test(w)&&/[\p{Script=Cyrillic}\p{Script=Greek}]/u.test(w)});
+  return{hits:hits,total:total,out:out,tag:tag,mixed:mixed}}
+function doText(){var o=$("txtout"),s=$("txt").value;if(!s){say(o,"Paste some text first.");return}
+  var r=examine(s);o.replaceChildren();
+  if(!r.total&&!r.mixed.length){say(o,"No invisible or look-alike characters found.");return}
+  var rows=Object.keys(r.hits).map(function(k){return[k,String(r.hits[k])]});
+  if(r.tag)rows.push(["Hidden message",r.tag]);
+  if(r.mixed.length)rows.push(["Words with look-alike letters",r.mixed.join(", ")]);
+  list(o,"Found",rows);
+  if(r.total){o.append(el("h4","Where they are"));var p=el("p");p.style.whiteSpace="pre-wrap";r.out.slice(0,6000).forEach(function(x){if(x[0]==="m"){var k=el("span",x[1]);k.className="mark";p.append(k)}else p.append(x[1])});o.append(p)}
+  o.append(el("p","Some of these get in by accident through copying. A long run of them, or a hidden message, is deliberate."))}
+$("txtgo").onclick=doText;
+$("txtex").onclick=function(){$("txt").value="Doors at 8\u200B tonight."+Array.from("posted by a script").map(function(c){return String.fromCodePoint(0xE0000+c.charCodeAt(0))}).join("")+" See you at the p\u0430rk.";doText()};
+
+/* 2. Files */
+var TAGS={0x10E:"Description",0x10F:"Camera maker",0x110:"Camera model",0x131:"Software",0x132:"File changed",0x13B:"Artist",0x13C:"Computer",0x8298:"Copyright",0x9003:"Picture taken",0x9004:"Picture digitized",0x9011:"Time zone",0x9286:"Comment",0xA420:"Picture ID",0xA430:"Camera owner",0xA431:"Camera serial number",0xA433:"Lens maker",0xA434:"Lens",0xA435:"Lens serial number"};
+function tiff(b,base){
+  var v=new DataView(b.buffer,b.byteOffset,b.length),le=v.getUint16(base)===0x4949,r=[],gps={},thumb=null,seen={};
+  var u16=function(p){return v.getUint16(p,le)},u32=function(p){return v.getUint32(p,le)};
+  if(u16(base+2)!==42)return null;
+  function ifd(off,kind){if(!off||seen[off]||base+off+2>b.length)return 0;seen[off]=1;var p=base+off,n=u16(p),t={};if(p+2+n*12>b.length)return 0;
+    for(var i=0;i<n;i++){var e=p+2+i*12,id=u16(e),ty=u16(e+2),ct=u32(e+4),sz=[0,1,1,2,4,8,1,1,2,4,8,4,8][ty]||1,at=ct*sz<=4?e+8:base+u32(e+8),val;if(at+ct*sz>b.length)continue;
+      if(ty===2||ty===7||ty===1&&ct>4)val=new TextDecoder("utf-8").decode(b.subarray(at,at+Math.min(ct,4000))).replace(/^(ASCII|UNICODE)\0+/,"").replace(/\0/g,"").trim();
+      else if(ty===5||ty===10){val=[];for(var k=0;k<Math.min(ct,4);k++){var d=u32(at+k*8+4);val.push(d?u32(at+k*8)/d:0)}}
+      else val=ty===3?u16(at):ty===4?u32(at):b[at];
+      t[id]=val;if(kind==="gps")gps[id]=val;else if(kind!=="thumb"&&TAGS[id]&&typeof val==="string"&&val)r.push([TAGS[id],val])}
+    if(kind==="main"){if(t[0x8769])ifd(t[0x8769],"exif");if(t[0x8825])ifd(t[0x8825],"gps")}
+    if(kind==="thumb"&&t[0x201]&&t[0x202])thumb=b.slice(base+t[0x201],base+t[0x201]+t[0x202]);
+    return p+2+n*12+4<=b.length?u32(p+2+n*12):0}
+  var next=ifd(u32(base+4),"main");if(next)ifd(next,"thumb");
+  return{rows:r,gps:gps,thumb:thumb}}
+function mapLink(la,lo){var a=el("a",la.toFixed(6)+", "+lo.toFixed(6)+" (open map)");a.href="https://www.openstreetmap.org/?mlat="+la+"&mlon="+lo+"#map=16/"+la+"/"+lo;a.target="_blank";a.rel="noopener noreferrer";return a}
+function find(b,s,from,to){var c=Array.from(s).map(function(x){return x.charCodeAt(0)});to=Math.min(to||b.length,b.length)-c.length;for(var i=from||0;i<=to;i++){i=b.indexOf(c[0],i);if(i<0||i>to)return -1;for(var j=1;j<c.length&&b[i+j]===c[j];j++);if(j===c.length)return i}return -1}
+var txt=function(b,a,z){return new TextDecoder("utf-8").decode(b.subarray(a,z))};
+function readFile(b,name){
+  var S=[],cam=[],ed=[],flags=[],thumb=null,v=new DataView(b.buffer,b.byteOffset,b.length),i,p,q;
+  var jpg=b[0]===0xFF&&b[1]===0xD8,png=b[0]===0x89&&b[1]===0x50,mov=find(b,"ftyp",4,12)===4,heif=mov&&/hei|hev|mif1|msf1|avif/.test(txt(b,8,24)),vid=mov&&!heif;
+  /* camera data */
+  var at=[];p=find(b,"Exif\0\0");while(p>=0&&at.length<4){at.push(p+6);p=find(b,"Exif\0\0",p+6)}
+  if(png&&(p=find(b,"eXIf"))>0)at.push(p+4);if(find(b,"WEBP",8,12)===8&&(p=find(b,"EXIF",12))>0)at.push(p+8);
+  for(i of at){if(i+8>b.length)continue;var m=v.getUint16(i);if(m!==0x4949&&m!==0x4D4D)continue;var t;try{t=tiff(b,i)}catch(e){t=null}if(!t)continue;
+    cam=t.rows;thumb=t.thumb;var g=t.gps;
+    if(Array.isArray(g[2])&&Array.isArray(g[4])){var f=function(x){return x[0]+(x[1]||0)/60+(x[2]||0)/3600},la=f(g[2])*(g[1]==="S"?-1:1),lo=f(g[4])*(g[3]==="W"?-1:1);if(la||lo){cam.unshift(["Location",mapLink(la,lo)]);if(g[6])cam.push(["Height above sea level",Math.round(g[6][0]*3.28084)+" feet"]);if(g[17])cam.push(["Camera pointed",Math.round(g[17][0])+" degrees from north"])}}
+    if(cam.length)break}
+  /* credits block */
+  var IP={5:"Title",40:"Special instructions",80:"Credited to",90:"City",95:"State",101:"Country",105:"Headline",110:"Credit",115:"Source",116:"Copyright",120:"Caption"};
+  p=find(b,"8BIM\x04\x04");if(p>0){p+=6;p+=(b[p]+2)&~1;var end=Math.min(b.length,p+4+v.getUint32(p));p+=4;while(p+5<=end&&b[p]===0x1C){var ds=b[p+2],ln=v.getUint16(p+3);if(b[p+1]===2&&IP[ds])ed.push([IP[ds],txt(b,p+5,p+5+ln).slice(0,600)]);p+=5+ln}}
+  p=find(b,"FBMD");if(p>=0&&/^FBMD[0-9a-f]{8}/i.test(txt(b,p,p+12)))flags.push(["Facebook code","Found an FBMD code. This copy was saved from Facebook or Instagram."]);
+  /* editing record */
+  p=find(b,"<x:xmpmeta");q=p<0?-1:find(b,"</x:xmpmeta>",p);
+  if(q>0){var x=txt(b,p,q),X={"xmp:CreatorTool":"Program","photoshop:City":"City","photoshop:Credit":"Credit","photoshop:Source":"Source","photoshop:DateCreated":"Date created","xmp:MetadataDate":"Data last changed","xmpMM:OriginalDocumentID":"Original document ID","photoshop:Instructions":"Special instructions"};
+    Object.keys(X).forEach(function(k){var m=x.match(new RegExp(k+'(?:="([^"]*)"|>([^<]*)<)'));m=m&&(m[1]||m[2]);if(m&&m.trim())ed.push([X[k],m.trim().slice(0,400)])});
+    var sw=Array.from(new Set(Array.from(x.matchAll(/stEvt:softwareAgent(?:="([^"]*)"|>([^<]*)<)/g)).map(function(m){return m[1]||m[2]})));if(sw.length)ed.push(["Edited with",sw.join(", ")]);
+    if(/algorithmicMedia/i.test(x))flags.push(["AI label","The file says it was made or changed with AI."])}
+  if(!flags.some(function(f){return f[0]==="AI label"})&&find(b,"rainedAlgorithmicMedia")>=0)flags.push(["AI label","The file says it was made or changed with AI."]);
+  if(find(b,"c2pa")>=0&&find(b,"jumb")>=0)flags.push(["Signed history","This file carries Content Credentials. Read them with Adobe’s Inspect tool below."]);
+  /* PNG notes */
+  if(png){p=8;var iend=0;while(p+12<=b.length){var L=v.getUint32(p),ty=txt(b,p+4,p+8);if(p+12+L>b.length)break;if(/^(tEXt|iTXt|zTXt)$/.test(ty)){var raw=b.subarray(p+8,p+8+L),z=raw.indexOf(0),k=txt(raw,0,z),val;if(k!=="XML:com.adobe.xmp"){if(ty==="tEXt")val=txt(raw,z+1,L);else if(ty==="iTXt"&&!raw[z+1]){var y=raw.indexOf(0,z+3);y=raw.indexOf(0,y+1);val=txt(raw,y+1,L)}else val="(compressed text, use ExifTool to read it)";ed.push(["Note: "+k,val.slice(0,1500)]);if(/^(parameters|prompt|workflow)$/i.test(k))flags.push(["AI prompt","The note called “"+k+"” is where AI image programs store their instructions."])}}p+=12+L;if(ty==="IEND"){iend=p;break}}
+    if(iend&&b.length-iend>16)flags.push(["Extra data",(b.length-iend).toLocaleString()+" bytes are attached after the picture ends. Run it through Aperi’Solve."])}
+  if(jpg){p=2;while(p+4<b.length&&b[p]===0xFF&&b[p+1]!==0xDA){if(b[p+1]===0xFF){p++;continue}if(b[p+1]===0xFE)ed.push(["File comment",txt(b,p+4,p+2+v.getUint16(p+2)).slice(0,600)]);p+=2+v.getUint16(p+2)}
+    q=find(b,"\xFF\xD9",p);if(q>0&&b.length-q-2>16)flags.push(["Extra data",(b.length-q-2).toLocaleString()+" bytes are attached after the picture ends. Phones often store a second picture or short clip here; otherwise run it through Aperi’Solve."])}
+  if(vid){p=find(b,"mvhd");if(p>0){var sec=b[p+4]===1?Number(v.getBigUint64(p+8)):v.getUint32(p+8);if(sec>2082844800)cam.push(["Recorded or exported",when((sec-2082844800)*1000,"America/New_York")+" Eastern"])}
+    p=find(b,"\xA9xyz");var iso=p>0?txt(b,p,p+60):"";if(!iso&&(p=find(b,"location.ISO6709"))>0)iso=txt(b,p,Math.min(p+4000,b.length));
+    var c=iso.match(/([+-]\d{2}\.\d+)([+-]\d{3}\.\d+)/);if(c)cam.unshift(["Location",mapLink(+c[1],+c[2])]);
+    p=find(b,"com.apple.quicktime");if(p>0)flags.push(["iPhone or Mac data","Apple’s own data block is present, which many social sites remove."]);
+    if((p=find(b,"Lavf"))>0)flags.push(["Re-processed","Written by Lavf, the engine behind many sites and converters. It did not come straight from a camera."])}
+  return{cam:cam,ed:ed,flags:flags,thumb:thumb,kind:jpg?"JPEG picture":png?"PNG picture":heif?"HEIC or AVIF picture":vid?"MP4 or MOV video":find(b,"WEBP",8,12)===8?"WebP picture":"Other file"}}
+$("file").onchange=async function(){var f=this.files[0],o=$("fileout");if(!f)return;say(o,"Reading…");
+  try{var M=1048576,part=f.size>80*M,b;if(part){var a=new Uint8Array(await f.slice(0,16*M).arrayBuffer()),z=new Uint8Array(await f.slice(f.size-16*M).arrayBuffer());b=new Uint8Array(a.length+z.length);b.set(a);b.set(z,a.length)}else b=new Uint8Array(await f.arrayBuffer());
+    var r=readFile(b,f.name);o.replaceChildren();
+    list(o,"File",[["Name",f.name],["Type",r.kind],["Size",(f.size/M).toFixed(2)+" MB"]]);
+    list(o,"Points to notice",r.flags);list(o,"Camera and place",r.cam);list(o,"Editing, credits and notes",r.ed);
+    if(r.thumb&&r.thumb[0]===0xFF){o.append(el("h4","Preview stored inside the file"));var s="";r.thumb.forEach(function(c){s+=String.fromCharCode(c)});var im=el("img");im.alt="Small preview picture stored inside the file";im.src="data:image/jpeg;base64,"+btoa(s);im.style.maxWidth="100%";o.append(im);o.append(el("p","If this differs from the picture you see, the picture was changed after it was taken."))}
+    if(!r.flags.length&&!r.cam.length&&!r.ed.length)o.append(el("p","No hidden data found. That is normal for a picture saved from a social site or a screenshot."));
+    if(part)o.append(el("p","This is a large file, so only the beginning and end were read."));
+  }catch(e){say(o,"That file could not be read here. Try ExifTool, listed below.")}};
+/* open the row named in the address */
+function openRow(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}
+addEventListener("hashchange",openRow);openRow();
+})();
+</script>
+</body></html>

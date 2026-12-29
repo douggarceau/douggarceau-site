@@ -56,6 +56,12 @@ On Quartzsite and Ghost, no page shows how many events there are: no front-page 
   - `easeOfHiring`, 10: short or no test, no degree or experience bar, no wait list, open in Rhode Island 8 to 10; a test or some experience asked 5 to 7; degree or several years asked 3 to 4; senior jobs with several interviews, or weeks of screening, 2 to 3.
   - `fit`, 10: audio, video, music, writing, website and app design work 7 to 10; other work 4 to 6.
 
+## Home page: Tools (owner, Dec 29, 2026)
+- "could u put that list on the left on my homepage at the bottom. i want to start building a tools sections": the Tools box (`#tools`) is the last box in the left column of the home page, above the Blizzard of ’78 box, which stays last on the page. On a phone it comes after Software and Games.
+- One closed dropdown for each set of tools, never open by default. Inside, plain lines: the tool's name and what it does. No pictures, cards or counts.
+- First set: Hidden Information Tools, `/hidden-information-tools/`. Every tool there is a `<details>` row with its own id, and the home page line links to that id. Add a tool to that page first, then add its line on the home page.
+- New tool pages get their own top-level folder. Never put one in `/tools/`: that folder holds build scripts and is kept off the live site.
+
 ## Home page: Future Watch line (owner, Dec 26, 2026)
 - "dont clutter the main page. one headline with dropdown below open ai and anthropic take priority": `#fw-line`, the last thin line in the AI box, shows one Future Watch headline, with up to five stories in a closed dropdown. Never open it by default or add more to it.
 - It fills itself from `/future-watch/`: OpenAI and Anthropic stories from the last 10 days first, then the other top stories. Put new OpenAI and Anthropic stories in `#fw-news`, inside the "OpenAI and Anthropic stories" comments, newest first, and in that company's archive page. `data-sum` on a story is its one-sentence summary.
