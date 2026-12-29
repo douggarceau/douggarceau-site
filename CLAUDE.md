@@ -58,7 +58,7 @@ On Quartzsite and Ghost, no page shows how many events there are: no front-page 
 
 ## Home page: Tools (owner, Dec 29, 2026)
 - "could u put that list on the left on my homepage at the bottom. i want to start building a tools sections": the Tools box (`#tools`) is the last box in the left column of the home page, above the Blizzard of ’78 box, which stays last on the page. On a phone it comes after Software and Games.
-- One closed dropdown for each set of tools, never open by default. Inside, plain lines: the tool's name and what it does. No pictures, cards or counts.
+- The line on the home page says only "Tools" (owner, Dec 29, 2026: "i want the link to say only tools"). One closed dropdown, never open by default. Inside, plain lines grouped by kind: the tool's name and what it does. No pictures, cards or counts.
 - First set: Hidden Information Tools, `/hidden-information-tools/`. Every tool there is a `<details>` row with its own id, and the home page line links to that id. Add a tool to that page first, then add its line on the home page.
 - New tool pages get their own top-level folder. Never put one in `/tools/`: that folder holds build scripts and is kept off the live site.
 
