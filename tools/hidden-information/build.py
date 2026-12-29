@@ -1,6 +1,6 @@
 """Writes three pages under hidden-information-tools/: directory/, clandestine-intelligence/ and social-media/.
 
-Edit tools.json (the 125 tools), social-guides.json (the 16 guides) or the three templates here, then run:
+Edit tools.json (the directory), social-guides.json (the 16 guides) or the three templates here, then run:
     python3 tools/hidden-information/build.py && node tools/hidden-information/check.js
 Never edit the finished pages by hand. Colors, fonts and masthead come from hidden-information-tools/index.html.
 """
@@ -64,13 +64,20 @@ def page(template, **parts):
 
 # Directory
 tools = json.loads((here / 'tools.json').read_text(encoding='utf-8'))
-assert len({t['id'] for t in tools}) == len(tools) == 125
+# Permanent IDs also appear in bookmarks and shortlists. Keep the second collection at 576–625.
+ids = {t['id'] for t in tools}
+assert len(ids) == len(tools) and ids >= set(range(1,126)) | set(range(576,626))
+for field in ('name', 'url'):
+    assert len({t[field].casefold() for t in tools}) == len(tools), field
 assert all(t['method'] in METHODS and t['access'] in ACCESS for t in tools)
 
 
 def tool(t, featured=False):
     host = urlsplit(t['url']).hostname.removeprefix('www.')
-    more = [out(t['reference'], 'More about it')] if t['reference'] != t['url'] else []
+    ref_label = 'More about it'
+    if 576 <= t['id'] <= 625:
+        ref_label = 'Source code' if urlsplit(t['reference']).hostname == 'github.com' else 'Project information'
+    more = [out(t['reference'], ref_label)] if t['reference'] != t['url'] else []
     if t['id'] in SAME_TOOL:
         more.append(here_link(SAME_TOOL[t['id']]))
     if featured:
@@ -85,13 +92,17 @@ def tool(t, featured=False):
 
 
 groups = group(tools, 'category')
+def group_anchor(items):
+    return ' id="forensics"' if any(t['id'] == 576 for t in items) else ''
+
+
 listing = ''.join(
-    f'<details class="cat" data-cat="{e(c)}"><summary><span><b>{e(c)}</b><small>{e(", ".join(t["name"] for t in ts[:3]))} and others</small></span></summary>'
+    f'<details class="cat"{group_anchor(ts)} data-cat="{e(c)}"><summary><span><b>{e(c)}</b><small>{e(", ".join(t["name"] for t in ts[:3]))} and others</small></span></summary>'
     f'<ul class="rows">{"".join(map(tool, ts))}</ul></details>\n' for c, ts in groups.items())
 data = json.dumps(tools, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 (site / 'directory').mkdir(exist_ok=True)
 (site / 'directory/index.html').write_text(
-    page('directory.template.html', ROWS=listing, DATA=data, CATEGORIES=options(groups), METHODS=options(METHODS), ACCESS=options(ACCESS)), encoding='utf-8')
+    page('directory.template.html', COUNT=str(len(tools)), GROUPS=str(len(groups)), ROWS=listing, DATA=data, CATEGORIES=options(groups), METHODS=options(METHODS), ACCESS=options(ACCESS)), encoding='utf-8')
 
 # Clandestine Intelligence: the same records, numbers 101 to 125
 by_id = {t['id']: t for t in tools}
@@ -99,7 +110,7 @@ listing = ''.join(
     f'<details class="cat" id="{slug}"><summary><span><b>{e(label)}</b><small>{e(", ".join(by_id[i]["name"] for i in range(101 + n * 5, 106 + n * 5)))}</small></span></summary>'
     f'<ul class="rows">{"".join(tool(by_id[i], True) for i in range(101 + n * 5, 106 + n * 5))}</ul></details>\n' for n, (slug, label) in enumerate(TOPICS_25))
 (site / 'clandestine-intelligence').mkdir(exist_ok=True)
-(site / 'clandestine-intelligence/index.html').write_text(page('clandestine.template.html', ROWS=listing), encoding='utf-8')
+(site / 'clandestine-intelligence/index.html').write_text(page('clandestine.template.html', COUNT=str(len(tools)), ROWS=listing), encoding='utf-8')
 
 # Social Media Inspector
 guides = json.loads((here / 'social-guides.json').read_text(encoding='utf-8'))

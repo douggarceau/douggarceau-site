@@ -4,9 +4,9 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Investigative Tools · Doug Garceau</title>
-<meta name="description" content="A searchable list of 125 tools for public records, photos, maps, video, audio, documents and timelines.">
+<meta name="description" content="Search <!--COUNT--> tools for public records, digital forensics, photos, maps, video, audio, documents and timelines.">
 <link rel="canonical" href="https://douggarceau.com/hidden-information-tools/directory/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="Investigative Tools"><meta property="og:description" content="A searchable list of 125 tools for public records, photos, maps, video, audio, documents and timelines."><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/directory/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="Investigative Tools"><meta property="og:description" content="Search <!--COUNT--> tools for public records, digital forensics, photos, maps, video, audio, documents and timelines."><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/directory/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta name="twitter:card" content="summary_large_image">
 <!--FONTS-->
 <!-- Written by tools/hidden-information/build.py. Edit the files there, not this page. -->
 <style>
@@ -31,7 +31,7 @@ input[type=search],input[type=url],select{width:100%;min-width:0;min-height:48px
 <main id="top" class="wrap">
 <section class="box" aria-label="Search the tools">
 <p class="intro">Find a public record, check a claim or examine a file you have permission to use.</p>
-<p class="soft">125 tools in ten categories, reviewed December 28 and 29, 2026. A tool’s name opens its own site in a new tab.</p>
+<p class="soft"><!--COUNT--> tools in <!--GROUPS--> categories, reviewed December 28 and 29, 2026. A tool’s name opens its own site in a new tab.</p>
 <noscript><p class="note">Every tool is listed below. Searching and saving need JavaScript turned on.</p></noscript>
 <div class="js" role="search">
 <label>What do you want to investigate?<input type="search" id="query" placeholder="Try “shadow”, “contract” or “Rhode Island”" autocomplete="off" spellcheck="false"></label>
@@ -40,7 +40,7 @@ input[type=search],input[type=url],select{width:100%;min-width:0;min-height:48px
 <label>How it runs<select id="method"><option value="">All methods</option><!--METHODS--></select></label>
 <label>Access<select id="access"><option value="">All access types</option><!--ACCESS--></select></label>
 </div>
-<div class="row"><button type="button" class="plain" id="focus25" aria-pressed="false">Clandestine 25</button><button type="button" class="plain" id="public" aria-pressed="false">Public web</button><button type="button" class="plain" id="ri" aria-pressed="false">Rhode Island</button><button type="button" class="plain" id="quick" aria-pressed="false">10 quick starts</button><button type="button" class="plain" id="saved" aria-pressed="false">Shortlist (0)</button><button type="button" class="plain" id="reset">Reset filters</button></div>
+<div class="row"><button type="button" class="plain" id="forensic50" aria-pressed="false">Digital forensics · 50</button><button type="button" class="plain" id="focus25" aria-pressed="false">Clandestine 25</button><button type="button" class="plain" id="public" aria-pressed="false">Public web</button><button type="button" class="plain" id="ri" aria-pressed="false">Rhode Island</button><button type="button" class="plain" id="quick" aria-pressed="false">10 quick starts</button><button type="button" class="plain" id="saved" aria-pressed="false">Shortlist (0)</button><button type="button" class="plain" id="reset">Reset filters</button></div>
 <p id="count" role="status"></p><p id="status" role="status"></p>
 </div>
 <div id="groups">
@@ -80,7 +80,7 @@ const warning='This browser is not keeping saved items, so your shortlist and yo
 const plain=s=>String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const safeURL=v=>{try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')&&v.length<=1200)return u.href}catch(e){}return ''};
 const words=r=>r.words||(r.words=plain([r.id,r.name,r.task,r.keywords,r.category,r.method,r.access,r.url].join(' ')));
-let saved=new Set(),shown=[],onlySaved=false,quick=false,featured=false,limited=false,next=1,wasFiltered=false;
+let saved=new Set(),shown=[],onlySaved=false,quick=false,featured=false,forensic=false,limited=false,next=1,wasFiltered=false;
 function notify(t){$('status').textContent=[t,limited?warning:''].filter(Boolean).join(' ')}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({saved:[...saved],own:rows.slice(base).map(({id,name,task,url,category,method,access})=>({id,name,task,url,category,method,access}))}));limited=false}catch(e){limited=true}}
 /* a tool the reader adds: checked, given its own kind of id, and built from text only */
@@ -105,13 +105,18 @@ function readOld(){
       const u=safeURL(String(raw.url||'')),twin=u&&rows.find(r=>safeURL(r.url)===u),one={name:raw.name,task:raw.task,url:raw.url,category:raw.category,method:raw.method,access:kinds.has(raw.access)?raw.access:'No-cost option'};
       const r=twin||addOwn(one)||addOwn({...one,name:String(raw.name||'').slice(0,80)+' (yours)'});if(r)ids.set(raw.id,r.id)}
     if(Array.isArray(st.saved))saved=new Set(st.saved.filter(i=>ids.has(i)).map(i=>ids.get(i)));return}}
-try{const now=localStorage.getItem(KEY);if(now===null)readOld();else{const st=JSON.parse(now)||{};if(Array.isArray(st.own))st.own.forEach(addOwn);if(Array.isArray(st.saved))saved=new Set(st.saved.filter(i=>items.has(i)))}persist()}
+try{const now=localStorage.getItem(KEY);if(now===null)readOld();else{const st=JSON.parse(now)||{};const mapped=new Map();if(Array.isArray(st.own))for(const own of st.own){
+ if(!own||typeof own.id!=='string'||!own.id.startsWith('own-'))continue;
+ const url=safeURL(String(own.url||'')),match=url&&rows.find(r=>safeURL(r.url)===url);
+ const item=match||addOwn(own)||addOwn({...own,name:String(own.name||'').slice(0,78)+' (personal)'});
+ if(item)mapped.set(own.id,item.id)
+}if(Array.isArray(st.saved))saved=new Set(st.saved.map(i=>mapped.get(i)??i).filter(i=>items.has(i)))}persist()}
 catch(e){persist()}
 function render(){
   const terms=plain($('query').value).split(' ').filter(Boolean),cat=$('cat').value,method=$('method').value,access=$('access').value;
-  const filtered=!!(terms.length||cat||method||access||onlySaved||quick||featured),live=new Set();shown=[];
+  const filtered=!!(terms.length||cat||method||access||onlySaved||quick||featured||forensic),live=new Set();shown=[];
   for(const r of rows){
-    const li=items.get(r.id),on=saved.has(r.id),ok=(!cat||r.category===cat)&&(!method||r.method===method)&&(!access||r.access===access)&&(!onlySaved||on)&&(!quick||starters.has(r.id))&&(!featured||(r.id>=101&&r.id<=125))&&terms.every(t=>words(r).includes(t));
+    const li=items.get(r.id),on=saved.has(r.id),ok=(!cat||r.category===cat)&&(!method||r.method===method)&&(!access||r.access===access)&&(!onlySaved||on)&&(!quick||starters.has(r.id))&&(!forensic||(r.id>=576&&r.id<=625))&&(!featured||(r.id>=101&&r.id<=125))&&terms.every(t=>words(r).includes(t));
     li.hidden=!ok;const b=li.querySelector('.save');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Saved':'Save';b.setAttribute('aria-label',(on?'Take '+r.name+' off':'Save '+r.name+' to')+' your shortlist');
     if(ok){shown.push(r);live.add(r.category)}}
   shown.sort((a,b)=>categories.indexOf(a.category)-categories.indexOf(b.category));
@@ -119,13 +124,14 @@ function render(){
   const own=rows.length-base,ownShown=shown.filter(r=>typeof r.id==='string').length,site=shown.length-ownShown;
   $('count').textContent=(filtered?site+' of '+base+' tools':base+' tools in '+categories.length+' categories')+(own?', and '+(filtered?ownShown+' of '+own:own)+' added by you':'');
   $('saved').textContent='Shortlist ('+saved.size+')';$('export').disabled=!shown.length;$('empty').hidden=!!shown.length;
-  [['focus25',featured],['saved',onlySaved],['quick',quick],['public',access==='Public web'],['ri',plain($('query').value)==='rhode island']].forEach(p=>$(p[0]).setAttribute('aria-pressed',String(p[1])))}
-function clear(){['query','cat','method','access'].forEach(i=>$(i).value='');onlySaved=quick=featured=false;notify('')}
+  [['forensic50',forensic],['focus25',featured],['saved',onlySaved],['quick',quick],['public',access==='Public web'],['ri',plain($('query').value)==='rhode island']].forEach(p=>$(p[0]).setAttribute('aria-pressed',String(p[1])))}
+function clear(){['query','cat','method','access'].forEach(i=>$(i).value='');onlySaved=quick=featured=forensic=false;notify('')}
 function reset(){clear();render()}
 $('query').oninput=()=>{notify('');render()};['cat','method','access'].forEach(i=>$(i).onchange=()=>{notify('');render()});
 $('reset').onclick=reset;$('showall').onclick=()=>{reset();$('query').focus()};
 $('saved').onclick=()=>{const v=!onlySaved;clear();onlySaved=v;render()};
 $('quick').onclick=()=>{const v=!quick;clear();quick=v;render()};
+$('forensic50').onclick=()=>{const v=!forensic;clear();forensic=v;render()};
 $('focus25').onclick=()=>{const v=!featured;clear();featured=v;render()};
 $('public').onclick=()=>{const v=$('access').value!=='Public web';clear();if(v)$('access').value='Public web';render()};
 $('ri').onclick=()=>{const v=plain($('query').value)!=='rhode island';clear();if(v)$('query').value='Rhode Island';render()};
@@ -145,7 +151,7 @@ $('form').onsubmit=ev=>{ev.preventDefault();
   $('error').textContent='';$('form').reset();$('own').open=false;clear();persist();$('query').value=r.name;render();notify('Added '+r.name+'. Reset the filters to see the whole list.');$('query').focus()};
 document.documentElement.classList.add('ready');render();notify('');
 /* /directory/#tool-102 opens that tool's category and shows it */
-function jump(){const m=/^#tool-(\d+)$/.exec(location.hash),li=m&&items.get(Number(m[1]));if(!li)return;clear();render();cats.forEach(d=>d.open=d.contains(li));items.forEach(x=>x.classList.toggle('found',x===li));li.scrollIntoView({block:'center'})}
+function jump(){if(location.hash==='#forensics'){clear();forensic=true;render();document.getElementById('top').scrollIntoView({block:'start'});return}const m=/^#tool-(\d+)$/.exec(location.hash),li=m&&items.get(Number(m[1]));if(!li)return;clear();render();cats.forEach(d=>d.open=d.contains(li));items.forEach(x=>x.classList.toggle('found',x===li));li.scrollIntoView({block:'center'})}
 addEventListener('hashchange',jump);jump();addEventListener('load',()=>requestAnimationFrame(jump),{once:true});
 })();
 </script>
