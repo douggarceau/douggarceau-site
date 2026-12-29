@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title><!--TITLE--> · Doug Garceau</title>
+<meta name="description" content="<!--ABOUT-->">
+<link rel="canonical" href="https://douggarceau.com/hidden-information-tools/<!--SLUG-->/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doug Garceau"><meta property="og:title" content="<!--TITLE-->"><meta property="og:description" content="<!--ABOUT-->"><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/<!--SLUG-->/"><meta property="og:image" content="https://douggarceau.com/og/douggarceau.png?v=mast1"><meta name="twitter:card" content="summary_large_image">
+<!--FONTS-->
+<!-- Written by tools/hidden-information/build.py. Edit lists/<!--SLUG-->.json there, not this page. -->
+<style>
+<!--CSS-->.box p.intro{margin:0 0 4px}label{display:block;min-width:0;font:600 14px/1.4 var(--lb);color:var(--lt)}label input,label select{display:block;margin-top:5px}
+input[type=search],input[type=url],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;font:500 16px/1.3 var(--lb);color:var(--ink);background:#0A1428;border:1px solid #6688AE;border-radius:6px}select{-webkit-appearance:none;appearance:none;padding-right:34px;background:linear-gradient(45deg,transparent 50%,var(--yel) 50%) right 17px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--yel) 50%) right 12px center/6px 6px no-repeat,#0A1428;cursor:pointer;text-overflow:ellipsis}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.row{gap:8px;margin-top:12px}.box .row button.plain{min-height:44px;padding:8px 14px;font-size:15px}.box button[aria-pressed=true]{background:#1B3460;color:var(--yel);border-color:var(--yel)}.box button:disabled{opacity:.55;cursor:default}
+#count{margin:14px 0 0;font:700 16px/1.4 var(--lb);color:var(--ink)}#status{font:500 15px/1.45 var(--lb);color:var(--yel)}#status:empty{display:none}
+.rows{list-style:none;padding:0 16px 6px}.rows li{position:relative;border-top:1px solid #24405f;padding:14px 92px 14px 0}.rows li:first-child{border-top:0}
+.name a{font:700 18px/1.3 var(--hd);overflow-wrap:anywhere}.name span{display:block;font:500 14px/1.4 var(--lb);color:var(--lt);overflow-wrap:anywhere}
+.box .rows p{margin:4px 0 0}.box .rows .how,.box .rows .more{font:500 14px/1.5 var(--lb);color:var(--lt)}.rows .more a{margin-right:14px}
+.box .rows .save{position:absolute;right:0;top:12px;min-height:44px;min-width:78px;padding:8px 10px;font-size:14px}.box .rows .remove{min-height:44px;margin-top:8px;padding:8px 14px;font-size:14px}
+.js{display:none!important}.ready .js:not([hidden]){display:revert!important}.ready .row.js:not([hidden]){display:flex!important}
+.rows li:target,.rows li.found{box-shadow:inset 3px 0 var(--yel);padding-left:14px}
+#error{color:var(--yel);font-weight:700}#error:empty{display:none}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.rows{padding:0 12px 4px}.rows li{padding-right:0}.rows .name{padding-right:88px}}
+@media(max-width:360px){#portfolio-head>.mast .msub i{display:none!important}}
+<!--PRINT-->
+</style></head>
+<body><a class="skip" href="#top">Skip to the list</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname"><!--TITLE--></h1><div class="msub"><i></i><span><!--BAND--></span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<section class="box" aria-label="Search the list">
+<p class="intro"><!--INTRO--></p>
+<p><!--RULE--></p>
+<p class="soft"><!--COUNT--> <!--NOUN--> in <!--GROUPS--> categories, each checked at its own site on <!--CHECKED-->. A name opens that site in a new tab. Prices and features change, so check there first.</p>
+<noscript><p class="note">Every entry is listed below. Searching and saving need JavaScript turned on.</p></noscript>
+<div class="js" role="search">
+<label><!--ASK--><input type="search" id="query" placeholder="<!--TRY-->" autocomplete="off" spellcheck="false"></label>
+<div class="three">
+<label>Category<select id="cat"><option value="">All categories</option><!--CATEGORIES--></select></label>
+<label>Cost<select id="cost"><option value="">Any cost</option><!--COSTS--></select></label>
+</div>
+<div class="row"><button type="button" class="plain" id="saved" aria-pressed="false">Shortlist (0)</button><button type="button" class="plain" id="reset">Reset</button></div>
+<p id="count" role="status"></p><p id="status" role="status"></p>
+</div>
+<div id="groups">
+<!--ROWS--></div>
+<div id="empty" hidden><p>Nothing matches. Try another word, or save an entry before opening your shortlist.</p><div class="row"><button type="button" id="showall">Show the whole list</button></div></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="/hidden-information-tools/">Hidden Information Tools</a><a href="/hidden-information-tools/directory/">Investigative Tools</a><a href="/#tools">All tools</a></div></footer>
+<script>(function(){
+"use strict";
+const $=id=>document.getElementById(id),KEY='tool-list.<!--SLUG-->.1',NOUN='<!--NOUN-->';
+const plain=s=>String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const cats=[...document.querySelectorAll('.cat')];
+/* search covers the name, description, category, where it runs, cost, address and extra words of every entry */
+const rows=cats.flatMap(d=>[...d.querySelectorAll('li')].map(li=>({d,li,id:Number(li.dataset.id),name:li.querySelector('.name a').textContent,cost:li.dataset.cost,words:plain(d.dataset.cat+' '+li.dataset.id+' '+li.dataset.words+' '+li.querySelector('.name a').href+' '+[...li.children].filter(x=>x.tagName!=='BUTTON').map(x=>x.textContent).join(' '))})));
+let saved=new Set(),only=false,was=false,limited=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(s))saved=new Set(s.filter(i=>rows.some(r=>r.id===i)))}catch(e){limited=true}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify([...saved]));limited=false}catch(e){limited=true}}
+function render(){
+  const terms=plain($('query').value).split(' ').filter(Boolean),cat=$('cat').value,cost=$('cost').value,on=!!(terms.length||cat||cost||only);let n=0;
+  for(const r of rows){
+    const s=saved.has(r.id),ok=(!cat||r.d.dataset.cat===cat)&&(!cost||r.cost===cost)&&(!only||s)&&terms.every(t=>r.words.includes(t)),b=r.li.querySelector('.save');
+    r.li.hidden=!ok;if(ok)n++;b.setAttribute('aria-pressed',String(s));b.textContent=s?'Saved':'Save';b.setAttribute('aria-label',(s?'Take '+r.name+' off':'Save '+r.name+' to')+' your shortlist')}
+  for(const d of cats){d.hidden=!d.querySelector('li:not([hidden])');if(on)d.open=!d.hidden;else if(was)d.open=false}was=on;
+  $('count').textContent=on?n+' of '+rows.length+' '+NOUN:rows.length+' '+NOUN+' in '+cats.length+' categories';$('saved').textContent='Shortlist ('+saved.size+')';$('saved').setAttribute('aria-pressed',String(only));$('empty').hidden=n!==0;
+  $('status').textContent=limited?'This browser is not keeping saved items, so your shortlist lasts only while this page is open.':''}
+function reset(){['query','cat','cost'].forEach(i=>$(i).value='');only=false;render()}
+$('query').oninput=render;$('cat').onchange=render;$('cost').onchange=render;$('reset').onclick=reset;$('showall').onclick=()=>{reset();$('query').focus()};
+$('saved').onclick=()=>{const v=!only;reset();only=v;render()};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=Number(b.closest('li').dataset.id);if(!saved.delete(id))saved.add(id);persist();render()};
+function jump(){const m=/^#item-(\d+)$/.exec(location.hash),r=m&&rows.find(x=>x.id===Number(m[1]));if(!r)return;reset();r.d.open=true;r.li.scrollIntoView({block:'center'})}
+addEventListener('hashchange',jump);document.documentElement.classList.add('ready');render();jump();addEventListener('load',()=>requestAnimationFrame(jump),{once:true});
+})();
+</script>
+</body></html>

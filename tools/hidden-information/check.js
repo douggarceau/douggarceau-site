@@ -16,4 +16,9 @@ assert.equal(inspectPost('https://example.com/ '.repeat(15)).filter(r=>r[0].star
 const png=Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'));
 assert(JSON.stringify(inspectPhoto(png.buffer)).includes('PNG'));assert.throws(()=>inspectPhoto(new Uint8Array(16).buffer));
 assert(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|WebSocket/i.test(x));
+for(const info of JSON.parse(fs.readFileSync(path.join(__dirname,'lists/index.json'),'utf8'))){
+  const t=page(info.slug),list=JSON.parse(fs.readFileSync(path.join(__dirname,'lists',info.slug+'.json'),'utf8'));new Function(script(t));
+  assert.deepEqual([...t.matchAll(/<li id="item-(\d+)"/g)].map(m=>+m[1]),list.map(i=>i.id));assert(t.includes("connect-src 'none'"));
+  for(const i of list)assert(t.includes('href="'+i.url.replace(/&/g,'&amp;').replace(/'/g,'&#x27;')+'"'),i.name);
+  console.log('Passed: '+info.slug+', '+list.length+' entries.')}
 console.log('Passed: 125 tools, 25 featured, 16 guides, links, image and post checks.');

@@ -57,7 +57,8 @@ def page(template, **parts):
     for k, v in dict(parts, FONTS=fonts, CSS=css, PRINT=PRINT.strip()).items():
         t = t.replace(f'<!--{k}-->', v)
     assert not re.search(r'<!--[A-Z_]+-->', t)
-    assert not re.search(r'\bfree\b', re.sub(r'https://\S+', '', t), re.I), 'The word "free" is never used on this site.'
+    words = re.sub(r'https://\S+|Free Music Archive', '', t)
+    assert not re.search(r'\bfree\b', words, re.I), 'The word "free" is never used on this site, except inside a proper name.'
     return t
 
 
@@ -119,4 +120,36 @@ listing = ''.join(
     f'<ul class="rows">{"".join(map(guide, gs))}</ul></details>\n' for c, gs in topics.items())
 (site / 'social-media').mkdir(exist_ok=True)
 (site / 'social-media/index.html').write_text(page('social-media.template.html', GUIDES=listing, TOPICS=options(topics)), encoding='utf-8')
+# One page for each list in lists/index.json, its entries in lists/<slug>.json
+COSTS = ['No charge', 'No charge, paid plan available', 'Included with the device or service', 'Buy the device', 'Device plus monthly plan', 'Paid plan', 'Paid', 'See the maker’s site']
+KEYS = {'id', 'name', 'category', 'does', 'runs', 'cost', 'url', 'keywords', 'checked', 'note'}
+for info in json.loads((here / 'lists/index.json').read_text(encoding='utf-8')):
+    items = json.loads((here / 'lists' / (info['slug'] + '.json')).read_text(encoding='utf-8'))
+    assert [i['id'] for i in items] == list(range(1, len(items) + 1)), info['slug']
+    for field in ('name', 'url'):
+        values = [i[field].lower() for i in items]
+        assert len(set(values)) == len(values), (info['slug'], field)
+    assert all(set(i) <= KEYS and i['cost'] in COSTS for i in items), info['slug']
+
+    def entry(i):
+        host = urlsplit(i['url']).hostname.removeprefix('www.')
+        note = f'<p class="how">{e(i["note"])}</p>' if i.get('note') else ''
+        return (f'<li id="item-{i["id"]}" data-id="{i["id"]}" data-cost="{e(i["cost"])}" data-words="{e(i["keywords"])}"><div class="name">{out(i["url"], i["name"])}<span>{e(host)}</span></div>'
+                f'<p>{e(i["does"])}</p>{note}<p class="how">{e(i["runs"])} · {e(i["cost"])}</p>'
+                f'<button type="button" class="plain save js" aria-pressed="false" aria-label="Save {e(i["name"])} to your shortlist">Save</button></li>')
+
+    by_category = group(items, 'category')
+    listing = ''.join(
+        f'<details class="cat" data-cat="{e(c)}"><summary><span><b>{e(c)}</b><small>{e(", ".join(i["name"] for i in xs[:3]))}{" and others" if len(xs) > 3 else ""}</small></span></summary>'
+        f'<ul class="rows">{"".join(map(entry, xs))}</ul></details>\n' for c, xs in by_category.items())
+    days = sorted({i['checked'] for i in items})
+    assert len(days) == 1, 'Say each day in the template before mixing dates.'
+    year, month, day = map(int, days[0].split('-'))
+    months = 'January February March April May June July August September October November December'.split()
+    (site / info['slug']).mkdir(exist_ok=True)
+    (site / info['slug'] / 'index.html').write_text(page(
+        'list.template.html', ROWS=listing, SLUG=info['slug'], TITLE=e(info['title']), BAND=e(info['band']), NOUN=info['noun'], ABOUT=e(info['about']), INTRO=e(info['intro']),
+        RULE=e(info['rule']), ASK=e(info['ask']), TRY=e(info['try']), COUNT=str(len(items)), GROUPS=str(len(by_category)), CHECKED=f'{months[month - 1]} {day}, {year}',
+        CATEGORIES=options(by_category), COSTS=options([c for c in COSTS if any(i['cost'] == c for i in items)])), encoding='utf-8')
+    print(info['slug'], len(items), 'entries in', len(by_category), 'categories')
 print(len(tools), 'tools in', len(groups), 'categories;', len(guides), 'guides in', len(topics), 'topics')
