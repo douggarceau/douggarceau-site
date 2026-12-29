@@ -235,6 +235,14 @@ before the winter storms arrive.</pre></div><p>Each line ends where the sentence
 <!-- Tools (owner, Dec 29, 2026): bottom of the left column, one closed line that says only "Tools".
      To add a tool, add an <li> to its list below, or a new <h3> and <ul class="skl"> for a new kind of tool. -->
 <section class="box" id="tools" aria-labelledby="h-tools"><details class="whole"><summary><h2 id="h-tools">Tools</h2></summary><div class="in"><div class="lk"><a class="go" href="/hidden-information-tools/">Open</a></div>
+<details id="new-ai-tools-30-days"><summary><span>New AI Tools — Last 30 Days</span></summary><div class="in"><p class="fine">New AI products and agent-native tools only; excludes routine updates and relaunches.</p><p class="fine" id="new-ai-tools-count" role="status" aria-live="polite"></p><ul class="skl" id="new-ai-tools-list">
+<!-- new-ai-tools-30d:begin -->
+<li data-release-date="2026-12-27" data-state="active"><a href="https://bloodbrowser.context.dev/docs" target="_blank" rel="noopener noreferrer">Blood Browser</a><small><time datetime="2026-12-27">2026-12-27</time> · Headless browser designed for AI-agent web extraction and approved automation. <a href="https://www.context.dev/blog/introducing-blood-browser" target="_blank" rel="noopener noreferrer">Launch</a></small></li>
+<li data-release-date="2026-12-17" data-state="active"><a href="https://www.raycast.com/agents" target="_blank" rel="noopener noreferrer">Raycast Agents</a><small><time datetime="2026-12-17">2026-12-17</time> · Mac agent workspace for long-running tasks and coding. <a href="https://www.raycast.com/blog/introducing-raycast-agents" target="_blank" rel="noopener noreferrer">Launch</a></small></li>
+<li data-release-date="2026-12-16" data-state="active"><a href="https://www.zots.dev/" target="_blank" rel="noopener noreferrer">Zots</a><small><time datetime="2026-12-16">2026-12-16</time> · Menu-bar control and coordination for coding agents. <a href="https://dev.to/entelligence-ai/meet-zots-the-control-panel-for-your-coding-agents-1fgl" target="_blank" rel="noopener noreferrer">Launch</a></small></li>
+<li data-release-date="2026-12-10" data-state="active"><a href="https://proton.me/blog/lumo-code-api" target="_blank" rel="noopener noreferrer">Lumo Code</a><small><time datetime="2026-12-10">2026-12-10</time> · Privacy-oriented open-source coding agent from Proton. <a href="https://proton.me/blog/lumo-code-api" target="_blank" rel="noopener noreferrer">Launch</a></small></li>
+<!-- new-ai-tools-30d:end -->
+</ul><p class="fine" id="new-ai-tools-empty" hidden>No verified launches in the current 30-day window.</p></div></details>
 <details id="new-and-developing-ai-tools"><summary><span>New and Developing AI Tools</span></summary><div class="in">
 <p class="fine">Recent releases and documented previews, betas or early access; checked December 29, 2026.</p>
 <h3>New releases</h3><ul class="skl">
@@ -365,5 +373,11 @@ a.slice(0,5).forEach(function(x){var i=document.createElement("li"),h=document.c
 <script defer src="/sleigh-bell.js?v=20261216a"></script>
 <script id="tool-directory-filter">
 (function(){document.querySelectorAll(".tool-directory").forEach(function(dir){var form=dir.querySelector(".tools-filter"),input=form.querySelector("input"),status=form.querySelector("[role=status]"),groups=Array.from(dir.querySelectorAll(".tool-group"));function render(){var q=input.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean),n=0;groups.forEach(function(group){var hits=0,label=group.querySelector("summary").textContent.toLowerCase();group.querySelectorAll(".tool-entry").forEach(function(row){var hay=(label+" "+row.textContent).toLowerCase(),match=words.every(function(w){return hay.includes(w)});row.hidden=!match;if(match)hits++});group.hidden=hits===0;if(q&&hits)group.open=true;n+=hits});status.textContent=n+" of 100 tools"+(n?"":" — try a different search");}form.addEventListener("submit",function(e){e.preventDefault();render()});input.addEventListener("input",render);form.addEventListener("reset",function(e){e.preventDefault();input.value="";groups.forEach(function(g){g.open=false});render();input.focus()});form.hidden=false;render()})})();
+</script>
+<script id="new-ai-tools-rolling-window">
+(function(){var list=document.getElementById("new-ai-tools-list"),count=document.getElementById("new-ai-tools-count"),empty=document.getElementById("new-ai-tools-empty");if(!list||!count||!empty)return;
+function refresh(){var d=new Date(),today=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),shown=0;list.querySelectorAll("li[data-release-date]").forEach(function(row){var date=Date.parse(row.dataset.releaseDate+"T00:00:00Z"),age=(today-date)/86400000,visible=Number.isFinite(age)&&age>=0&&age<30&&row.dataset.state==="active";row.hidden=!visible;if(visible)shown++;});count.textContent=shown+" verified launches";empty.hidden=shown>0;}
+refresh();window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});setInterval(refresh,60000);
+})();
 </script>
 </body></html>
