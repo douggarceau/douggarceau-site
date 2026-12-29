@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Internet Search · Tools</title>
+<meta name="description" content="Search websites, archived news, books, code, research papers, images, maps and public data.">
+<link rel="canonical" href="https://douggarceau.com/hidden-information-tools/internet-search/">
+<meta property="og:title" content="Internet Search · 100 listings"><meta property="og:type" content="website"><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/internet-search/"><meta property="og:description" content="Search websites, archived news, books, code, research papers, images, maps and public data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shared site typography, palette and masthead. */
+:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--red:#B5123A;--line:#3b5678;--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1428;color:var(--ink);font:18px/1.5 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px}.skip:focus{top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.box{background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;scroll-margin-top:14px}
+h2{font:700 24px/1.2 var(--hd);color:var(--yel)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0A1428}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font:600 16px/1.3 var(--lb);color:var(--ink);border-radius:8px}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1B3460}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--yel);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details[open]>summary{background:#1B3460;border-radius:8px 8px 0 0}
+.in{padding:4px 16px 14px}
+footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:var(--lt);font-size:15px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#portfolio-head>.mast{box-sizing:border-box!important;width:100%!important;max-width:838px!important;min-height:232px!important;margin:16px auto 0!important;padding:20px 12px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important;background:linear-gradient(165deg,#223C65,#172C4A)!important;border:0!important;border-bottom:4px solid #D41C1C!important;border-radius:0!important;box-shadow:0 14px 30px rgba(4,13,32,.35)!important}
+#portfolio-head>.mast::before,#portfolio-head>.mast::after{display:none!important}
+#portfolio-head>.mast .mname{margin:0!important;padding:0!important;font:900 clamp(38px,9.2vw,92px)/1 "Playfair Display",Georgia,serif!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#F3E9D2!important;text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.45)!important;white-space:nowrap!important}
+#portfolio-head>.mast .msub{order:-1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important}
+#portfolio-head>.mast .msub i{display:block!important;flex:0 1 90px!important;min-width:18px;height:2px!important;background:#FFFFFF!important;border:0!important;opacity:1!important}
+#portfolio-head>.mast .msub span{font:700 clamp(9px,1.55vw,15px)/1.2 "Playfair Display",Georgia,serif!important;letter-spacing:.3em!important;text-transform:uppercase!important;color:#FFFFFF!important;padding-left:.3em!important;white-space:nowrap!important}
+#portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
+@media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}}
+#portfolio-head>.mast .mname{font-size:clamp(28px,6.6vw,66px)!important;white-space:normal!important}
+
+main{padding:26px 0 0}main>.box{margin-bottom:20px}
+.box a{color:var(--yel);text-underline-offset:3px;text-decoration-color:#6688AE}.box a:hover{text-decoration-color:var(--yel)}
+h2{margin:26px 0 4px}.box>h2:first-child{margin-top:0}
+h3{font:700 19px/1.3 var(--hd);color:var(--ink)}
+.box p{max-width:760px;margin:6px 0;font-size:17px}.soft,.note{font:500 14px/1.45 var(--lb)!important;color:var(--lt)}
+
+/* The list is readable without JavaScript. All filtering and saves stay on the device. */
+#portfolio-head>.mast .mname{font-size:clamp(24px,5.5vw,56px)!important;text-wrap:balance}
+main.wrap{max-width:1000px}
+@media(max-width:640px){main.wrap,footer .wrap{width:calc(100% - 28px)}}
+nav.crumb{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px;font:600 15px/1.4 var(--lb)}
+.crumb a,.jump{color:var(--yel);text-underline-offset:4px}
+#finder{padding:20px}
+#finder h2{margin:0 0 6px}
+#finder p{max-width:none}
+#finder .hint{font:500 14px/1.55 var(--lb);margin-top:12px}
+#finder .hint a{display:inline-block;margin:0 5px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:16px 0 10px}
+label{font:600 14px/1.4 var(--lb);display:block;min-width:0}
+input[type=search],select{display:block;width:100%;min-width:0;background:#0A1428;color:var(--ink);border:1px solid #6688AE;font:500 16px/1.3 var(--lb);min-height:48px;border-radius:6px;padding:10px;margin-top:5px;text-overflow:ellipsis}
+#actions,.links,.grouphead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#actions{margin-top:12px}
+#finder button,.tool button{min-height:42px;padding:8px 13px;border:1px solid #6688AE;color:var(--ink);background:#0a1428;font:600 15px/1.3 var(--lb);border-radius:6px;cursor:pointer}
+#finder button:hover,.tool button:hover{background:#223c65;border-color:#f3e9d2}
+#finder button[aria-pressed=true],.tool button[aria-pressed=true]{background:var(--yel);color:#0a1428;border-color:var(--yel)}
+#results{font:600 15px/1.4 var(--lb);margin-left:auto}
+.grouphead{margin:30px 0 10px;border-bottom:2px solid #617da0;padding:0 2px 9px;justify-content:space-between}
+.grouphead h2{font-size:26px;margin:0;flex:1}
+.jump{font:600 14px/1.4 var(--lb)}
+.tool{overflow-wrap:anywhere;border-radius:0;border:0;border-bottom:1px solid var(--line);margin:0;background:none;scroll-margin-top:16px}
+.tool:target{box-shadow:inset 3px 0 0 var(--yel)}
+.tool summary{border-radius:0;padding:14px 12px;gap:16px}
+.tool summary span:first-child{flex:1;min-width:0}
+.tool summary b{font:700 19px/1.32 var(--lb);color:var(--yel)}
+.tool summary small{font:400 18px/1.38 var(--tx);color:var(--ink)}
+.tool .mode{font:600 14px/1.4 var(--lb);color:var(--lt)}
+.tool[open] summary{border-radius:0}
+.tool .in{background:#112542;padding:10px 18px 18px}
+.tool p{margin:5px 0;max-width:790px}
+.tool p.caveat{color:#d2ddeb;font:500 15px/1.55 var(--lb)}
+.tool .links{margin-top:14px;gap:10px 18px}
+.links a{font:600 15px/1.4 var(--lb);color:var(--yel);text-underline-offset:4px}
+.links a:first-child{background:var(--yel);color:#0a1428;text-decoration:none;padding:11px 14px;border-radius:6px}
+.links a:first-child:hover{background:white}
+#empty{font-size:20px;padding:22px 0}
+@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}#results{margin-left:0}#finder{padding:15px}.tool summary{position:relative;gap:5px 12px;flex-wrap:wrap;padding:12px 27px 12px 6px}.tool summary span:first-child{flex:1 0 100%}.tool summary:after{position:absolute;right:6px;top:22px}.tool summary b{font-size:17px}.tool summary small{font-size:17px}.tool .mode{font-size:13px;color:#aec4e0}.tool .in{padding:8px 12px 16px}.grouphead h2{font-size:23px}.grouphead{gap:6px}.tool .links{gap:14px}.grouphead .jump{font-size:13px}}
+@media(max-width:480px){.filters{grid-template-columns:minmax(0,1fr)}#actions{gap:9px}#results{width:100%}.grouphead{margin-top:22px}#portfolio-head>.mast .msub span{letter-spacing:.2em!important}}
+@media print{body,.tool,.tool .in,.tool summary,.box{background:white!important;color:#111!important}#portfolio-head,nav,.filters,#actions,.jump,.hint,.tool button,.links a:not(:first-child),footer{display:none!important}.tool{break-inside:avoid}.tool summary b,.tool summary small,.tool p.caveat,h2,.mode,.soft{color:black!important}.links a:first-child{padding:0;color:#111!important;background:none}.links a:first-child:after{content:"  " attr(href);font-weight:400}}
+#portfolio-head>.mast .msub span{letter-spacing:.19em!important}
+#portfolio-head>.mast .mname{font-size:clamp(26px,5.2vw,56px)!important}
+#finder{padding:22px}
+#finder .intro{font-size:19px;line-height:1.45;max-width:78ch}
+#finder .hint{margin:13px 0 0}
+#finder .hint a{min-height:30px;padding:4px 0}
+#finder .guide{margin-top:12px;border-left:3px solid #8eb1d9;padding:4px 0 4px 13px;color:#e3ebf5;font:500 15px/1.52 var(--lb)}
+#finder .guide b{color:var(--yel)}
+nav.crumb{gap:4px 20px;align-items:center;line-height:1.35}
+.crumb a{display:inline-block;padding:7px 0}
+#controls{border-top:1px solid #446287;margin-top:13px;padding-top:5px}
+#controls .filters{grid-template-columns:minmax(180px,1.55fr) repeat(var(--count),minmax(0,1fr));margin-top:12px}
+#controls :disabled{opacity:.55;cursor:default}
+#actions button,.tool .links button{min-height:44px}
+#results{color:#e7eef7;font-variant-numeric:tabular-nums}
+#storage{margin-top:14px}
+#empty{padding:24px;font:500 17px/1.5 var(--lb)}
+#empty button{margin-top:14px}
+.grouphead .subtotal{font:600 14px var(--lb);color:#b7d1f0;display:inline-block;padding-left:7px}
+.tool .mode{text-align:right;max-width:27%;line-height:1.55}
+.tool .info{color:#dbe8f9;font:600 14px/1.55 var(--lb);margin:3px 0 10px}
+.tool .in .caveat{font:400 18px/1.45 var(--tx);color:#fff}
+.tool .links a{padding-block:11px;overflow-wrap:anywhere}
+.tool .links{gap:6px 18px}
+.tool .links .outlink{font-weight:700}
+summary small{display:block;margin-top:4px}
+#about{margin-top:30px}
+#about p{max-width:92ch}
+strong, b{font-weight:700}
+@media(max-width:880px){#controls .filters{grid-template-columns:repeat(var(--count),minmax(0,1fr))}#controls .filters label:first-child{grid-column:1/-1}#results{margin-left:0}}
+@media(max-width:720px){.tool .mode{text-align:left;max-width:100%}#finder{padding:16px}#finder .intro{font-size:18px}#controls .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:nth-child(4):last-child{grid-column:1/-1}.tool .in .caveat{font-size:17px}.grouphead h2{min-width:0;overflow-wrap:anywhere}.grouphead .jump{padding-block:8px}.tool .links{gap:6px 14px}nav.crumb{font-size:14px}.tool .links a{max-width:100%}}
+@media(max-width:440px){#controls .filters{grid-template-columns:minmax(0,1fr)}#finder .hint a{margin-left:0}#actions button{font-size:14px;padding:9px}#results{width:100%}#portfolio-head>.mast .msub span{font-size:9px!important;letter-spacing:.13em!important}}
+@media print{#controls,#about,.tool .mode{display:none!important}details,summary,summary b,summary small,main section.group .tool .in p{color:black!important}details::details-content{display:block!important;content-visibility:visible!important}.tool .links .outlink{color:black!important}}
+</style></head>
+<body data-directory="internet-search"><a class="skip" href="#finder">Skip to directory</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname">Internet Search</h1><div class="msub"><i></i><span>Specialized search engines</span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<nav class="crumb" aria-label="Tools navigation"><a href="/#tools">← Home</a><a href="/hidden-information-tools/">All tools</a><a href="/hidden-information-tools/data-recovery/">Recovery &amp; erasure</a><a href="/hidden-information-tools/missing-people/">Missing people</a><a href="/hidden-information-tools/webcams/">Webcams</a></nav>
+<section class="box" id="finder" aria-labelledby="guide">
+<h2 id="guide">100 places to search</h2>
+<p class="intro">Choose a search engine by the material you need. Each entry includes an example search and a limit on what the results can tell you.</p>
+<p class="guide">This directory filters tools on your device. Open a provider to run the actual search. Access labels describe the search or catalog. Full documents, licensing and downloads may cost extra.</p>
+<div id="controls" hidden><div class="filters" style="--count:2">
+<label>Search this directory<input id="search" type="search" placeholder="Try TV news, patents, maps or audio" maxlength="180" spellcheck="false" autocomplete="off"></label><label>Subject<select id="category"><option value="">All subjects</option><option>Web</option><option>Code &amp; software</option><option>Government &amp; law</option><option>Research</option><option>Patents</option><option>Datasets</option><option>Books</option><option>Archives</option><option>News</option><option>Images</option><option>Audio</option><option>Video</option><option>Maps</option></select></label><label>Access<select id="access"><option value="">All access</option><option>Account or limits</option><option>License or institution</option><option>Public web</option></select></label></div>
+<div id="actions"><button id="saved" type="button" aria-pressed="false">Saved</button><button id="reset" type="button">Reset filters</button><button id="export" type="button">Export CSV</button><span id="results" role="status">100 of 100 shown</span></div>
+<p id="storage" role="status" hidden>Browser storage is unavailable. Saved links will last only on this page.</p></div>
+<p class="hint"><b>Quick links</b> &nbsp; <a href="#tool-426">Advanced web search</a> · <a href="#tool-482">RI archives</a> · <a href="#tool-489">Boston TV news</a> · <a href="#tool-452">Research papers</a> · <a href="#tool-447">Federal notices</a></p>
+<noscript><p>Open any listing below. Use your browser’s Find command to search.</p></noscript></section>
+<div id="empty" class="box" hidden>No matches for these filters.<br><button id="clear" type="button">Show all 100</button></div>
+<section class="group" aria-labelledby="heading-0"><div class="grouphead"><h2 id="heading-0">Web <span class="subtotal">12</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-426" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>Google Advanced Search</b><small>Find a town council PDF by limiting the domain, exact phrase and file type.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · google.com</p><p class="caveat">A document can remain outside the index even if the issuing agency has posted it.</p>
+<div class="links"><a href="https://www.google.com/advanced_search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-426" aria-label="Direct link to Google Advanced Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-427" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>Microsoft Bing</b><small>Compare results for a quoted news headline with the results from another search engine.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · bing.com</p><p class="caveat">Location and language settings can affect ranking.</p>
+<div class="links"><a href="https://www.bing.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-427" aria-label="Direct link to Microsoft Bing">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-428" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>DuckDuckGo</b><small>Search an exact phrase from a news story and compare the publishers that carry it.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · duckduckgo.com</p><p class="caveat">The same wire story may appear on many sites.</p>
+<div class="links"><a href="https://duckduckgo.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-428" aria-label="Direct link to DuckDuckGo">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-429" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>Brave Search</b><small>Search a little-known project name and compare the original pages behind the results.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · search.brave.com</p><p class="caveat">Open the source before relying on a generated answer.</p>
+<div class="links"><a href="https://search.brave.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-429" aria-label="Direct link to Brave Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-430" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>Mojeek</b><small>Compare web, image and news results for an unusual place name.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · mojeek.com</p><p class="caveat">Coverage of regional and specialist sites varies.</p>
+<div class="links"><a href="https://www.mojeek.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-430" aria-label="Direct link to Mojeek">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-431" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>Ecosia</b><small>Look for a public report by its title and compare the results with a second engine.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · ecosia.org</p><p class="caveat">Ranking can vary by region and search provider.</p>
+<div class="links"><a href="https://www.ecosia.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-431" aria-label="Direct link to Ecosia">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-432" data-category="Web" data-access="Account or limits" data-terms="">
+<summary><span><b>Kagi Search</b><small>Prioritize a group of trusted publications when researching a recurring topic.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Web · kagi.com</p><p class="caveat">Regular use requires an account and a plan after trial limits.</p>
+<div class="links"><a href="https://kagi.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-432" aria-label="Direct link to Kagi Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-433" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>Wiby</b><small>Search for old personal homepages and enthusiast sites about an obscure hobby.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · wiby.me</p><p class="caveat">Its selective index leaves out many modern websites.</p>
+<div class="links"><a href="https://wiby.me/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-433" aria-label="Direct link to Wiby">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-434" data-category="Web" data-access="Public web" data-terms="">
+<summary><span><b>Marginalia Search</b><small>Look for independent, text-heavy sites about a subject crowded with commercial results.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Web · marginalia-search.com</p><p class="caveat">Small-site coverage is selective and the main interface uses modern browser features.</p>
+<div class="links"><a href="https://marginalia-search.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-434" aria-label="Direct link to Marginalia Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-435" data-category="Web" data-access="Account or limits" data-terms="">
+<summary><span><b>Perplexity</b><small>Ask a research question and follow the linked sources to the original documents.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Web · perplexity.ai</p><p class="caveat">Check the cited passages yourself. Generated summaries can overstate what a source says.</p>
+<div class="links"><a href="https://www.perplexity.ai/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-435" aria-label="Direct link to Perplexity">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-436" data-category="Web" data-access="Account or limits" data-terms="">
+<summary><span><b>WolframAlpha</b><small>Compare population figures or check a numerical claim using a computational query.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Web · wolframalpha.com</p><p class="caveat">Check the units, source year and assumptions before quoting a result.</p>
+<div class="links"><a href="https://www.wolframalpha.com/examples" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-436" aria-label="Direct link to WolframAlpha">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-437" data-category="Web" data-access="Account or limits" data-terms="">
+<summary><span><b>Google Alerts</b><small>Monitor new web mentions of a public meeting, project or organization.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Web · google.com</p><p class="caveat">Delivery requires setup and can miss material that search engines never index.</p>
+<div class="links"><a href="https://www.google.com/alerts" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-437" aria-label="Direct link to Google Alerts">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-1"><div class="grouphead"><h2 id="heading-1">Code &amp; software <span class="subtotal">8</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-438" data-category="Code &amp; software" data-access="Account or limits" data-terms="">
+<summary><span><b>GitHub Code Search</b><small>Search for a library call within a language or repository using the documented filters.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · docs.github.com</p><p class="caveat">Code search requires sign-in. This link opens the syntax guide.</p>
+<div class="links"><a href="https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-438" aria-label="Direct link to GitHub Code Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-439" data-category="Code &amp; software" data-access="Public web" data-terms="">
+<summary><span><b>grep.app</b><small>Find examples of a function name across indexed public GitHub repositories.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · grep.app</p><p class="caveat">Its index covers a subset of all repositories.</p>
+<div class="links"><a href="https://grep.app/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-439" aria-label="Direct link to grep.app">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-440" data-category="Code &amp; software" data-access="Account or limits" data-terms="">
+<summary><span><b>searchcode</b><small>Inspect how a public repository uses a particular function or dependency.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · searchcode.com</p><p class="caveat">The current service analyzes one repository at a time.</p>
+<div class="links"><a href="https://searchcode.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-440" aria-label="Direct link to searchcode">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-441" data-category="Code &amp; software" data-access="Account or limits" data-terms="">
+<summary><span><b>Sourcegraph Public Code Search</b><small>Look for implementations of a programming interface across public repositories.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · sourcegraph.com</p><p class="caveat">The site needs JavaScript and some features require an account.</p>
+<div class="links"><a href="https://sourcegraph.com/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-441" aria-label="Direct link to Sourcegraph Public Code Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-442" data-category="Code &amp; software" data-access="Public web" data-terms="">
+<summary><span><b>PyPI</b><small>Look up a Python package and review the project links and release files.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · pypi.org</p><p class="caveat">Confirm the package owner and project name before installing anything.</p>
+<div class="links"><a href="https://pypi.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-442" aria-label="Direct link to PyPI">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-443" data-category="Code &amp; software" data-access="Public web" data-terms="">
+<summary><span><b>crates.io</b><small>Find a Rust library and compare its release history with related crates.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · crates.io</p><p class="caveat">The web interface requires JavaScript and popularity does not establish quality.</p>
+<div class="links"><a href="https://crates.io/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-443" aria-label="Direct link to crates.io">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-444" data-category="Code &amp; software" data-access="Public web" data-terms="">
+<summary><span><b>Go Packages</b><small>Find a Go function by symbol and open the documentation for its package.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · pkg.go.dev</p><p class="caveat">Check that the documented version matches your project.</p>
+<div class="links"><a href="https://pkg.go.dev/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-444" aria-label="Direct link to Go Packages">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-445" data-category="Code &amp; software" data-access="Public web" data-terms="">
+<summary><span><b>AlternativeTo</b><small>Look for alternatives to a discontinued app and filter by operating system.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Code &amp;amp; software · alternativeto.net</p><p class="caveat">Community recommendations can go out of date. Verify pricing with the publisher.</p>
+<div class="links"><a href="https://alternativeto.net/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-445" aria-label="Direct link to AlternativeTo">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-2"><div class="grouphead"><h2 id="heading-2">Government &amp; law <span class="subtotal">5</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-446" data-category="Government &amp; law" data-access="Public web" data-terms="">
+<summary><span><b>GovInfo</b><small>Find an official U.S. hearing transcript by committee, date or collection.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Government &amp;amp; law · govinfo.gov</p><p class="caveat">An unpublished or unprocessed hearing may be absent.</p>
+<div class="links"><a href="https://www.govinfo.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-446" aria-label="Direct link to GovInfo">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-447" data-category="Government &amp; law" data-access="Public web" data-terms="">
+<summary><span><b>Federal Register Document Search</b><small>Find proposed rules about a topic and compare agency notices by publication date.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Government &amp;amp; law · federalregister.gov</p><p class="caveat">A proposal may change before any final rule takes effect.</p>
+<div class="links"><a href="https://www.federalregister.gov/documents/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-447" aria-label="Direct link to Federal Register Document Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-448" data-category="Government &amp; law" data-access="Public web" data-terms="">
+<summary><span><b>Justia U.S. Law</b><small>Look up a court decision or a state statute by name and jurisdiction.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Government &amp;amp; law · law.justia.com</p><p class="caveat">Confirm important passages and amendments with the issuing court or legislature.</p>
+<div class="links"><a href="https://law.justia.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-448" aria-label="Direct link to Justia U.S. Law">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-449" data-category="Government &amp; law" data-access="Public web" data-terms="">
+<summary><span><b>Electronic Code of Federal Regulations</b><small>Search federal regulations by topic or locate a known section to see its text.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Government &amp;amp; law · ecfr.gov</p><p class="caveat">Check the currency date and any pending changes shown for the title.</p>
+<div class="links"><a href="https://www.ecfr.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-449" aria-label="Direct link to Electronic Code of Federal Regulations">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-450" data-category="Government &amp; law" data-access="Public web" data-terms="">
+<summary><span><b>USPTO Trademark Search</b><small>Look up a brand and compare the goods or services on existing U.S. trademark records.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Government &amp;amp; law · uspto.gov</p><p class="caveat">The agency’s search page links to the database. Results alone cannot establish clearance.</p>
+<div class="links"><a href="https://www.uspto.gov/trademarks/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-450" aria-label="Direct link to USPTO Trademark Search">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-3"><div class="grouphead"><h2 id="heading-3">Research <span class="subtotal">11</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-451" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>Google Scholar</b><small>Follow the Cited by link on an early AI paper to find studies that challenged or replicated it.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · scholar.google.com</p><p class="caveat">A citation can be critical, so check the citing passage before treating it as support.</p>
+<div class="links"><a href="https://scholar.google.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-451" aria-label="Direct link to Google Scholar">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-452" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>OpenAlex</b><small>Search for remote work and employee health to find studies using different wording for the same topics.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · openalex.org</p><p class="caveat">A keyword match can come from a subject tag even if the phrase never appears in the abstract.</p>
+<div class="links"><a href="https://openalex.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-452" aria-label="Direct link to OpenAlex">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-453" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>PubMed</b><small>Use the Single Citation Matcher to identify a biomedical study from a partial journal reference.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · pubmed.ncbi.nlm.nih.gov</p><p class="caveat">A citation or abstract may be visible even when the publisher restricts the full article.</p>
+<div class="links"><a href="https://pubmed.ncbi.nlm.nih.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-453" aria-label="Direct link to PubMed">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-454" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>arXiv</b><small>Search a researcher’s name and an AI subcategory for early versions of a paper.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · arxiv.org</p><p class="caveat">A preprint may change substantially before peer review or journal publication.</p>
+<div class="links"><a href="https://arxiv.org/search/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-454" aria-label="Direct link to arXiv">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-455" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>dblp Computer Science Bibliography</b><small>Check which computer science conference published a named paper and compare its authors with a later version.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · dblp.org</p><p class="caveat">A proceedings record establishes publication details but does not supply the underlying experimental data.</p>
+<div class="links"><a href="https://dblp.org/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-455" aria-label="Direct link to dblp Computer Science Bibliography">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-456" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>Crossref Metadata Search</b><small>Recover a missing DOI by searching a fragment of the title alongside an author’s surname.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · search.crossref.org</p><p class="caveat">The search covers deposited metadata, so wording found only inside a paper may be missed.</p>
+<div class="links"><a href="https://search.crossref.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-456" aria-label="Direct link to Crossref Metadata Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-457" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>NASA Technical Reports Server</b><small>Look for engineering reports and conference papers behind a claim about aircraft noise.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · ntrs.nasa.gov</p><p class="caveat">The public collection focuses on work NASA created or funded, and some records contain metadata only.</p>
+<div class="links"><a href="https://ntrs.nasa.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-457" aria-label="Direct link to NASA Technical Reports Server">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-458" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>IDEAS / RePEc</b><small>Find an early working paper on housing costs and compare it with the eventual journal article.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · ideas.repec.org</p><p class="caveat">Multiple versions of one paper can appear as distinct records and inflate study counts.</p>
+<div class="links"><a href="https://ideas.repec.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-458" aria-label="Direct link to IDEAS / RePEc">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-459" data-category="Research" data-access="Public web" data-terms="">
+<summary><span><b>PhilPapers</b><small>Look under philosophy of mind for competing arguments about whether a digital copy would preserve personal identity.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Research · philpapers.org</p><p class="caveat">An index entry may point to a book or paywalled article with no public full text.</p>
+<div class="links"><a href="https://philpapers.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-459" aria-label="Direct link to PhilPapers">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-460" data-category="Research" data-access="Account or limits" data-terms="">
+<summary><span><b>ResearchGate Publications</b><small>Search an exact paper title and compare the author list with related publications on the same topic.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Research · researchgate.net</p><p class="caveat">The publication page may lack a downloadable copy, and requesting one can require an account.</p>
+<div class="links"><a href="https://www.researchgate.net/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-460" aria-label="Direct link to ResearchGate Publications">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-461" data-category="Research" data-access="Account or limits" data-terms="">
+<summary><span><b>JSTOR Advanced Search</b><small>Find historical scholarship on New England blizzards by combining nearby terms with a publication date range.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Research · jstor.org</p><p class="caveat">Search results can include material outside your access, so check availability before relying on a source.</p>
+<div class="links"><a href="https://www.jstor.org/action/showAdvancedSearch" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-461" aria-label="Direct link to JSTOR Advanced Search">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-4"><div class="grouphead"><h2 id="heading-4">Patents <span class="subtotal">5</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-462" data-category="Patents" data-access="Public web" data-terms="">
+<summary><span><b>Google Patents</b><small>Search for an invention by company and filing period, then include non-patent literature to find earlier descriptions.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Patents · patents.google.com</p><p class="caveat">A company name may miss filings recorded under subsidiaries or former names.</p>
+<div class="links"><a href="https://patents.google.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-462" aria-label="Direct link to Google Patents">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-463" data-category="Patents" data-access="Public web" data-terms="">
+<summary><span><b>WIPO PATENTSCOPE</b><small>Search published international patent applications for a device using its classification code and keywords in several languages.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Patents · wipo.int</p><p class="caveat">National documents come from participating offices, and unpublished applications are outside the public search.</p>
+<div class="links"><a href="https://www.wipo.int/en/web/patentscope/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-463" aria-label="Direct link to WIPO PATENTSCOPE">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-464" data-category="Patents" data-access="Public web" data-terms="">
+<summary><span><b>USPTO Patent Public Search</b><small>Look up the US publication number printed in a product brochure to check what the patent document describes.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Patents · ppubs.uspto.gov</p><p class="caveat">The basic lookup expects a particular number format and shorter patent numbers may need leading zeros.</p>
+<div class="links"><a href="https://ppubs.uspto.gov/basic/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-464" aria-label="Direct link to USPTO Patent Public Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-465" data-category="Patents" data-access="Public web" data-terms="">
+<summary><span><b>Espacenet</b><small>Use the European Patent Office’s translation tool to compare foreign patent documents about the same technology.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Patents · epo.org</p><p class="caveat">Machine translation can alter technical meanings, so check important passages against the original document.</p>
+<div class="links"><a href="https://www.epo.org/en/searching-for-patents/technical/espacenet" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-465" aria-label="Direct link to Espacenet">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-466" data-category="Patents" data-access="Public web" data-terms="">
+<summary><span><b>Australian Patent Search</b><small>Search Australian filings with abstract text included to find devices whose titles omit the key component.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Patents · ipsearch.ipaustralia.gov.au</p><p class="caveat">Expand the search to other offices before drawing conclusions about international filings.</p>
+<div class="links"><a href="https://ipsearch.ipaustralia.gov.au/patents" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-466" aria-label="Direct link to Australian Patent Search">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-5"><div class="grouphead"><h2 id="heading-5">Datasets <span class="subtotal">9</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-467" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>Data.gov Catalog</b><small>Draw a box around Narragansett Bay to locate public datasets whose geographic coverage intersects it.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · catalog.data.gov</p><p class="caveat">A location filter can miss relevant datasets whose publishers omitted geographic boundaries.</p>
+<div class="links"><a href="https://catalog.data.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-467" aria-label="Direct link to Data.gov Catalog">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-468" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>Google Dataset Search</b><small>Look for air quality monitoring datasets across government agencies, universities and research repositories.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · datasetsearch.research.google.com</p><p class="caveat">The original provider controls file access, licensing and the date of the last update.</p>
+<div class="links"><a href="https://datasetsearch.research.google.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-468" aria-label="Direct link to Google Dataset Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-469" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>Explore Census Data</b><small>Compare renter households across Rhode Island towns using the same American Community Survey table and period.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · data.census.gov</p><p class="caveat">Small-area survey estimates can have large margins of error, so check uncertainty before ranking towns.</p>
+<div class="links"><a href="https://data.census.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-469" aria-label="Direct link to Explore Census Data">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-470" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>World Bank Open Data</b><small>Compare internet use across countries using one indicator and a common reporting year.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · data.worldbank.org</p><p class="caveat">A country’s most recent value may come from an earlier year than its neighbors’ figures.</p>
+<div class="links"><a href="https://data.worldbank.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-470" aria-label="Direct link to World Bank Open Data">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-471" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>Eurostat Data Browser</b><small>Find monthly unemployment tables and filter them to the same age range across European countries.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · ec.europa.eu</p><p class="caveat">Check whether the series uses seasonal adjustment before comparing monthly changes.</p>
+<div class="links"><a href="https://ec.europa.eu/eurostat/en/data/database" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-471" aria-label="Direct link to Eurostat Data Browser">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-472" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>Our World in Data</b><small>Search for long-run electricity generation charts and trace the figures to the underlying data provider.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · ourworldindata.org</p><p class="caveat">Third-party charts and datasets can carry separate reuse terms.</p>
+<div class="links"><a href="https://ourworldindata.org/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-472" aria-label="Direct link to Our World in Data">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-473" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>UK National Data Library</b><small>Find flood and transport datasets by filtering the UK directory for publisher, subject and file format.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · data.gov.uk</p><p class="caveat">Check each publisher’s geographic coverage before assuming that figures represent the entire United Kingdom.</p>
+<div class="links"><a href="https://www.data.gov.uk/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-473" aria-label="Direct link to UK National Data Library">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-474" data-category="Datasets" data-access="Public web" data-terms="">
+<summary><span><b>NASA Open Data Portal</b><small>Locate airborne lidar observations from a named NASA mission and follow the record to its scientific archive.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Datasets · data.nasa.gov</p><p class="caveat">The catalog describes data that often reside in a separate archive with its own file formats.</p>
+<div class="links"><a href="https://data.nasa.gov/dataset/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-474" aria-label="Direct link to NASA Open Data Portal">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-475" data-category="Datasets" data-access="Account or limits" data-terms="">
+<summary><span><b>PhysioNet</b><small>Find public recordings that pair smartwatch heart signals with simultaneous clinical electrocardiograms.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Datasets · physionet.org</p><p class="caveat">Some collections require approved credentials even though their descriptions are public.</p>
+<div class="links"><a href="https://physionet.org/content/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-475" aria-label="Direct link to PhysioNet">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-6"><div class="grouphead"><h2 id="heading-6">Books <span class="subtotal">6</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-476" data-category="Books" data-access="Account or limits" data-terms="">
+<summary><span><b>Google Books Advanced Search</b><small>Find the earliest edition of a book containing a quoted phrase by narrowing the publication dates.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Books · books.google.com</p><p class="caveat">Some matches show only excerpts, so check the title page and the passage before citing an edition.</p>
+<div class="links"><a href="https://books.google.com/advanced_book_search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-476" aria-label="Direct link to Google Books Advanced Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-477" data-category="Books" data-access="Account or limits" data-terms="">
+<summary><span><b>HathiTrust Digital Library</b><small>Search the full text of digitized books for references to a long-closed Rhode Island factory.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Books · hathitrust.org</p><p class="caveat">A volume can match a search even when access restrictions prevent reading the pages.</p>
+<div class="links"><a href="https://www.hathitrust.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a> <a href="https://www.hathitrust.org/the-collection/search-access/" class="ref" target="_blank" rel="noopener noreferrer">Reference <span aria-hidden="true">↗</span></a><a href="#tool-477" aria-label="Direct link to HathiTrust Digital Library">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-478" data-category="Books" data-access="Public web" data-terms="">
+<summary><span><b>WorldCat</b><small>Identify libraries that catalog a particular edition of an out-of-print town history.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Books · search.worldcat.org</p><p class="caveat">A catalog record does not establish whether the item is currently available to borrow.</p>
+<div class="links"><a href="https://search.worldcat.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-478" aria-label="Direct link to WorldCat">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-479" data-category="Books" data-access="Account or limits" data-terms="">
+<summary><span><b>Open Library</b><small>Use Search Inside to look for a remembered line when the title of a book is uncertain.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Books · openlibrary.org</p><p class="caveat">Its catalog is community editable and only some titles have a searchable digital copy.</p>
+<div class="links"><a href="https://openlibrary.org/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-479" aria-label="Direct link to Open Library">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-480" data-category="Books" data-access="Public web" data-terms="">
+<summary><span><b>Project Gutenberg</b><small>Filter by author, title and language to locate an English translation of an older work.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Books · gutenberg.org</p><p class="caveat">Check the edition because pagination in the ebook can differ from a printed copy.</p>
+<div class="links"><a href="https://www.gutenberg.org/ebooks/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-480" aria-label="Direct link to Project Gutenberg">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-481" data-category="Books" data-access="Public web" data-terms="">
+<summary><span><b>Directory of Open Access Books</b><small>Search by subject or publisher for peer-reviewed books on the history of disaster response.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Books · doabooks.org</p><p class="caveat">Coverage is limited to open-access scholarly books indexed by participating publishers.</p>
+<div class="links"><a href="https://doabooks.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-481" aria-label="Direct link to Directory of Open Access Books">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-7"><div class="grouphead"><h2 id="heading-7">Archives <span class="subtotal">7</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-482" data-category="Archives" data-access="Public web" data-terms="">
+<summary><span><b>Rhode Island Archival and Manuscript Collections Online</b><small>Search repository inventories for papers about Providence transportation during the Blizzard of 1978.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Archives · riamco.org</p><p class="caveat">A collection description may be the only online record, with individual boxes available at the holding archive.</p>
+<div class="links"><a href="https://www.riamco.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-482" aria-label="Direct link to Rhode Island Archival and Manuscript Collections Online">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-483" data-category="Archives" data-access="Public web" data-terms="">
+<summary><span><b>ArchiveGrid</b><small>Identify which archives hold an editor’s papers or the records of a defunct newspaper.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Archives · researchworks.oclc.org</p><p class="caveat">Collection descriptions often summarize many boxes and may omit individual articles.</p>
+<div class="links"><a href="https://researchworks.oclc.org/archivegrid/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-483" aria-label="Direct link to ArchiveGrid">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-484" data-category="Archives" data-access="Public web" data-terms="">
+<summary><span><b>Archives Portal Europe</b><small>Trace a shipping company through records held by archives in several European countries.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Archives · archivesportaleurope.net</p><p class="caveat">Try historical spellings and the institution’s local language to avoid missing records.</p>
+<div class="links"><a href="https://www.archivesportaleurope.net/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-484" aria-label="Direct link to Archives Portal Europe">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-485" data-category="Archives" data-access="Public web" data-terms="">
+<summary><span><b>Digital Commonwealth</b><small>Search Massachusetts collections for manuscripts and books about the history of a Boston neighborhood.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Archives · digitalcommonwealth.org</p><p class="caveat">Only material contributed to the digital collections appears in these results.</p>
+<div class="links"><a href="https://www.digitalcommonwealth.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-485" aria-label="Direct link to Digital Commonwealth">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-486" data-category="Archives" data-access="Public web" data-terms="">
+<summary><span><b>Archives West</b><small>Find correspondence and diaries describing a major event in the Pacific Northwest.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Archives · archiveswest.orbiscascade.org</p><p class="caveat">Many records are finding aids and only some include digital reproductions.</p>
+<div class="links"><a href="https://archiveswest.orbiscascade.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-486" aria-label="Direct link to Archives West">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-487" data-category="Archives" data-access="Public web" data-terms="">
+<summary><span><b>Europeana</b><small>Find artwork, books, films or music from European cultural institutions in a single search.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Archives · europeana.eu</p><p class="caveat">Check each item’s rights statement and follow its link to the contributing institution.</p>
+<div class="links"><a href="https://www.europeana.eu/en/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-487" aria-label="Direct link to Europeana">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-488" data-category="Archives" data-access="Public web" data-terms="">
+<summary><span><b>U.S. National Archives Catalog</b><small>Identify federal agencies and record series holding reports on a historic emergency response.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Archives · catalog.archives.gov</p><p class="caveat">Many descriptions refer to records that have yet to be digitized.</p>
+<div class="links"><a href="https://catalog.archives.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a> <a href="https://www.archives.gov/research/catalog/help/using" class="ref" target="_blank" rel="noopener noreferrer">Reference <span aria-hidden="true">↗</span></a><a href="#tool-488" aria-label="Direct link to U.S. National Archives Catalog">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-8"><div class="grouphead"><h2 id="heading-8">News <span class="subtotal">12</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-489" data-category="News" data-access="Account or limits" data-terms="">
+<summary><span><b>Boston TV News Digital Library</b><small>Look for WCVB coverage from February 1978 and record the archive reference for a Boston blizzard report.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">News · bostonlocaltv.org</p><p class="caveat">The catalog can require browser verification and a listing does not guarantee online playback.</p>
+<div class="links"><a href="https://bostonlocaltv.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-489" aria-label="Direct link to Boston TV News Digital Library">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-490" data-category="News" data-access="Public web" data-terms="">
+<summary><span><b>GBH Open Vault</b><small>Look for a complete public affairs interview to compare with the shorter segment aired by GBH.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">News · openvault.wgbh.org</p><p class="caveat">The digital collection includes selected programs and interviews from the wider archive.</p>
+<div class="links"><a href="https://openvault.wgbh.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-490" aria-label="Direct link to GBH Open Vault">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-491" data-category="News" data-access="Public web" data-terms="">
+<summary><span><b>American Archive of Public Broadcasting</b><small>Search historical public radio and television coverage for how local stations described a national event.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">News · americanarchive.org</p><p class="caveat">Automated transcripts can mishear names, so check the recording before quoting.</p>
+<div class="links"><a href="https://americanarchive.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-491" aria-label="Direct link to American Archive of Public Broadcasting">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-492" data-category="News" data-access="Account or limits" data-terms="">
+<summary><span><b>Vanderbilt Television News Archive</b><small>Compare U.S. network evening news abstracts for the same storm on successive dates.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">News · tvnews.vanderbilt.edu</p><p class="caveat">Remote public video loans carry fees and are limited to U.S. users, with separate access at sponsoring institutions.</p>
+<div class="links"><a href="https://tvnews.vanderbilt.edu/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a> <a href="https://blog.tvnews.vanderbilt.edu/access-information/" class="ref" target="_blank" rel="noopener noreferrer">Reference <span aria-hidden="true">↗</span></a><a href="#tool-492" aria-label="Direct link to Vanderbilt Television News Archive">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-493" data-category="News" data-access="Account or limits" data-terms="">
+<summary><span><b>Paley Archive</b><small>Find a radio news program or television public affairs special by keyword, category and catalog field.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">News · paleycenter.org</p><p class="caveat">Full archive viewing is offered on site in New York City and Beverly Hills.</p>
+<div class="links"><a href="https://www.paleycenter.org/collection-2" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-493" aria-label="Direct link to Paley Archive">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-494" data-category="News" data-access="Account or limits" data-terms="">
+<summary><span><b>NewspaperArchive</b><small>Compare newspaper reports of a coastal storm across towns using location and keyword searches.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">News · newspaperarchive.com</p><p class="caveat">Search is free and full access to the collection requires a membership or trial.</p>
+<div class="links"><a href="https://newspaperarchive.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-494" aria-label="Direct link to NewspaperArchive">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-495" data-category="News" data-access="Public web" data-terms="">
+<summary><span><b>Welsh Newspapers Online</b><small>Search for an exact phrase from a historic report to identify newspapers that reprinted it.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">News · newspapers.library.wales</p><p class="caveat">Optical character recognition can miss exact phrases in damaged columns.</p>
+<div class="links"><a href="https://newspapers.library.wales/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-495" aria-label="Direct link to Welsh Newspapers Online">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-496" data-category="News" data-access="Public web" data-terms="">
+<summary><span><b>Papers Past Newspapers</b><small>Compare reports in historic New Zealand and Pacific newspapers across Māori and English editions.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">News · paperspast.natlib.govt.nz</p><p class="caveat">The collection spans selected titles and years, so check issue coverage before concluding a story was absent.</p>
+<div class="links"><a href="https://paperspast.natlib.govt.nz/newspapers" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a> <a href="https://paperspast.natlib.govt.nz/help/searching-papers-past" class="ref" target="_blank" rel="noopener noreferrer">Reference <span aria-hidden="true">↗</span></a><a href="#tool-496" aria-label="Direct link to Papers Past Newspapers">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-497" data-category="News" data-access="Account or limits" data-terms="">
+<summary><span><b>RetroNews</b><small>Search French newspaper issues for reports about an international event between 1631 and 1954.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">News · retronews.fr</p><p class="caveat">Some features are tied to a subscription and coverage varies by title.</p>
+<div class="links"><a href="https://www.retronews.fr/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-497" aria-label="Direct link to RetroNews">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-498" data-category="News" data-access="Account or limits" data-terms="">
+<summary><span><b>Irish Newspaper Archives</b><small>Choose a region on the map to compare local Irish newspapers with national reporting.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">News · irishnewsarchive.com</p><p class="caveat">Reading full issues may require subscription access.</p>
+<div class="links"><a href="https://irishnewsarchive.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-498" aria-label="Direct link to Irish Newspaper Archives">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-499" data-category="News" data-access="Public web" data-terms="">
+<summary><span><b>Texas Digital Newspaper Program</b><small>Use proximity search to find reports where a town name appears near a hurricane reference.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">News · texashistory.unt.edu</p><p class="caveat">Search terms can occur in unrelated columns on the same newspaper page.</p>
+<div class="links"><a href="https://texashistory.unt.edu/explore/collections/TDNP/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-499" aria-label="Direct link to Texas Digital Newspaper Program">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-500" data-category="News" data-access="Public web" data-terms="">
+<summary><span><b>Georgia Historic Newspapers</b><small>Browse by county to identify local newspaper titles covering a factory closing or labor dispute.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">News · gahistoricnewspapers.galileo.usg.edu</p><p class="caveat">Publication runs may have gaps, so check adjacent issues and nearby counties.</p>
+<div class="links"><a href="https://gahistoricnewspapers.galileo.usg.edu/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-500" aria-label="Direct link to Georgia Historic Newspapers">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-9"><div class="grouphead"><h2 id="heading-9">Images <span class="subtotal">6</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-501" data-category="Images" data-access="Public web" data-terms="">
+<summary><span><b>Google Advanced Image Search</b><small>Look for large black-and-white photographs of a town on a specific historical society’s domain.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Images · google.com</p><p class="caveat">An indexed copy may have been published years after the original photograph.</p>
+<div class="links"><a href="https://www.google.com/advanced_image_search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-501" aria-label="Direct link to Google Advanced Image Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-502" data-category="Images" data-access="Public web" data-terms="">
+<summary><span><b>Wikimedia Commons MediaSearch</b><small>Find images of a lighthouse and check the file page for its credited photographer and source.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Images · commons.wikimedia.org</p><p class="caveat">Contributor descriptions can contain errors, and attribution terms vary by file.</p>
+<div class="links"><a href="https://commons.wikimedia.org/wiki/Special:MediaSearch" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-502" aria-label="Direct link to Wikimedia Commons MediaSearch">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-503" data-category="Images" data-access="Public web" data-terms="">
+<summary><span><b>Creative Commons Search Portal</b><small>Send a search for harbor illustrations to Openverse or Flickr with commercial use and adaptation preferences.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Images · search.creativecommons.org</p><p class="caveat">The portal delegates the search to a chosen service, so verify the license on each original.</p>
+<div class="links"><a href="https://search.creativecommons.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-503" aria-label="Direct link to Creative Commons Search Portal">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-504" data-category="Images" data-access="Public web" data-terms="">
+<summary><span><b>Bing Images</b><small>Try a publicly released photograph in Visual Search to find similar scenes and alternative captions.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Images · bing.com</p><p class="caveat">A visual match alone cannot establish when or where either photograph was taken.</p>
+<div class="links"><a href="https://www.bing.com/images/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-504" aria-label="Direct link to Bing Images">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-505" data-category="Images" data-access="Account or limits" data-terms="">
+<summary><span><b>Unsplash</b><small>Find a coastal illustration or photograph to accompany a story about spring flooding.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Images · unsplash.com</p><p class="caveat">Some results require Unsplash+ and a stock image should be labeled as illustrative.</p>
+<div class="links"><a href="https://unsplash.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-505" aria-label="Direct link to Unsplash">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-506" data-category="Images" data-access="License or institution" data-terms="">
+<summary><span><b>Getty Images</b><small>Search the editorial collection for coverage of a specific public event and compare photographer credits.</small></span><span class="mode">License or institution</span></summary>
+<div class="in"><p class="info">Images · gettyimages.com</p><p class="caveat">Preview access does not include permission to publish a licensed photograph.</p>
+<div class="links"><a href="https://www.gettyimages.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-506" aria-label="Direct link to Getty Images">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-10"><div class="grouphead"><h2 id="heading-10">Audio <span class="subtotal">7</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-507" data-category="Audio" data-access="Account or limits" data-terms="">
+<summary><span><b>Freesound</b><small>Filter harbor field recordings by duration and license to find a short ambient sound.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Audio · freesound.org</p><p class="caveat">Check each recording’s license and expect to sign in for downloads.</p>
+<div class="links"><a href="https://freesound.org/search/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-507" aria-label="Direct link to Freesound">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-508" data-category="Audio" data-access="Public web" data-terms="">
+<summary><span><b>FindSounds</b><small>Search across websites for a particular sound effect such as a ferry horn or camera shutter.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Audio · findsounds.com</p><p class="caveat">Linked recordings can disappear and availability does not establish reuse rights.</p>
+<div class="links"><a href="https://www.findsounds.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-508" aria-label="Direct link to FindSounds">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-509" data-category="Audio" data-access="Public web" data-terms="">
+<summary><span><b>MusicBrainz Search</b><small>Use a catalog number or barcode to distinguish two editions of the same album.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Audio · musicbrainz.org</p><p class="caveat">The community database can have missing credits and does not host full recordings.</p>
+<div class="links"><a href="https://musicbrainz.org/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-509" aria-label="Direct link to MusicBrainz Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-510" data-category="Audio" data-access="Public web" data-terms="">
+<summary><span><b>Shazam</b><small>Identify a song playing during a public event and check the suggested artist and title.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Audio · shazam.com</p><p class="caveat">Sound recognition needs audio access and may miss live arrangements or noisy excerpts.</p>
+<div class="links"><a href="https://www.shazam.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-510" aria-label="Direct link to Shazam">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-511" data-category="Audio" data-access="Public web" data-terms="">
+<summary><span><b>SoundCloud</b><small>Look for a live session, remix or DJ set under the performer’s name.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Audio · soundcloud.com</p><p class="caveat">Uploader labels may be unofficial, so check the artist’s own links.</p>
+<div class="links"><a href="https://soundcloud.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-511" aria-label="Direct link to SoundCloud">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-512" data-category="Audio" data-access="Account or limits" data-terms="">
+<summary><span><b>Listen Notes</b><small>Find episodes of different podcasts that mention the same person or topic.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Audio · listennotes.com</p><p class="caveat">The free tier limits search depth and some advanced filters.</p>
+<div class="links"><a href="https://www.listennotes.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-512" aria-label="Direct link to Listen Notes">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-513" data-category="Audio" data-access="Public web" data-terms="">
+<summary><span><b>Podchaser</b><small>Use guest credits to locate interviews whose episode titles omit the guest’s name.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Audio · podchaser.com</p><p class="caveat">An appearance can be missing if the episode has incomplete credits.</p>
+<div class="links"><a href="https://www.podchaser.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-513" aria-label="Direct link to Podchaser">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-11"><div class="grouphead"><h2 id="heading-11">Video <span class="subtotal">6</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-514" data-category="Video" data-access="Public web" data-terms="">
+<summary><span><b>YouTube</b><small>Search for a public meeting by town and date and narrow results by upload date.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Video · youtube.com</p><p class="caveat">The upload date can differ from the meeting date.</p>
+<div class="links"><a href="https://www.youtube.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-514" aria-label="Direct link to YouTube">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-515" data-category="Video" data-access="Account or limits" data-terms="">
+<summary><span><b>Filmot</b><small>Search a quoted phrase in YouTube captions and compare automatic and manually supplied subtitles.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Video · filmot.com</p><p class="caveat">A CAPTCHA may appear, embedded playback may fail and automatic captions can mishear names.</p>
+<div class="links"><a href="https://filmot.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-515" aria-label="Direct link to Filmot">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-516" data-category="Video" data-access="Account or limits" data-terms="">
+<summary><span><b>Vimeo Search</b><small>Search all of Vimeo for an independent documentary by filmmaker or subject.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Video · vimeo.com</p><p class="caveat">A sign-in may be required and the library search only covers your own videos.</p>
+<div class="links"><a href="https://vimeo.com/search" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-516" aria-label="Direct link to Vimeo Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-517" data-category="Video" data-access="Public web" data-terms="">
+<summary><span><b>JustWatch</b><small>Look up a documentary title to see which local services stream, rent or sell it.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Video · justwatch.com</p><p class="caveat">Availability varies by country and can change after a listing appears.</p>
+<div class="links"><a href="https://www.justwatch.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-517" aria-label="Direct link to JustWatch">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-518" data-category="Video" data-access="Public web" data-terms="">
+<summary><span><b>Pexels Videos</b><small>Find illustrative footage of snowplows clearing a road for a video explainer.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Video · pexels.com</p><p class="caveat">Stock footage cannot verify the date or location of the event under discussion.</p>
+<div class="links"><a href="https://www.pexels.com/videos/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-518" aria-label="Direct link to Pexels Videos">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-519" data-category="Video" data-access="License or institution" data-terms="">
+<summary><span><b>Pond5 Footage</b><small>Use visual similarity search to find video clips with the same framing as a reference image.</small></span><span class="mode">License or institution</span></summary>
+<div class="in"><p class="info">Video · pond5.com</p><p class="caveat">A preview is for review and final use depends on the purchased license.</p>
+<div class="links"><a href="https://www.pond5.com/stock-footage/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-519" aria-label="Direct link to Pond5 Footage">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-12"><div class="grouphead"><h2 id="heading-12">Maps <span class="subtotal">6</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-520" data-category="Maps" data-access="Public web" data-terms="">
+<summary><span><b>OpenStreetMap</b><small>Search a named park and check the paths, entrances and nearby landmarks mapped by contributors.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Maps · openstreetmap.org</p><p class="caveat">A missing path can reflect incomplete mapping and a mapped path may be private.</p>
+<div class="links"><a href="https://www.openstreetmap.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-520" aria-label="Direct link to OpenStreetMap">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-521" data-category="Maps" data-access="Public web" data-terms="">
+<summary><span><b>Google Maps</b><small>Search for public libraries around a neighborhood and compare routes and opening hours.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Maps · google.com</p><p class="caveat">Business listings and holiday hours can be outdated.</p>
+<div class="links"><a href="https://www.google.com/maps/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-521" aria-label="Direct link to Google Maps">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-522" data-category="Maps" data-access="Public web" data-terms="">
+<summary><span><b>GeoNames Advanced Search</b><small>Resolve an uncertain place spelling with fuzzy matching and narrow results by country and feature class.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Maps · geonames.org</p><p class="caveat">Similar place names can refer to different features even within the same municipality.</p>
+<div class="links"><a href="https://www.geonames.org/advanced-search.html" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-522" aria-label="Direct link to GeoNames Advanced Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-523" data-category="Maps" data-access="Account or limits" data-terms="">
+<summary><span><b>Mapillary</b><small>Filter street imagery by capture date to check how a public intersection changed after construction.</small></span><span class="mode">Account or limits</span></summary>
+<div class="in"><p class="info">Maps · mapillary.com</p><p class="caveat">The viewer may request sign-in and image dates depend on contributor coverage.</p>
+<div class="links"><a href="https://www.mapillary.com/app/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-523" aria-label="Direct link to Mapillary">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-524" data-category="Maps" data-access="Public web" data-terms="">
+<summary><span><b>OpenSeaMap</b><small>Look up a harbor and compare charted sea marks with landmarks visible in a waterfront photograph.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Maps · map.openseamap.org</p><p class="caveat">Community coverage can be incomplete and the map should not be relied on for navigation.</p>
+<div class="links"><a href="https://map.openseamap.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-524" aria-label="Direct link to OpenSeaMap">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-525" data-category="Maps" data-access="Public web" data-terms="">
+<summary><span><b>Open Camping Map</b><small>Filter a region for campgrounds and distinguish caravan sites from tent-only locations.</small></span><span class="mode">Public web</span></summary>
+<div class="in"><p class="info">Maps · opencampingmap.org</p><p class="caveat">Community listings can omit amenities and do not show live reservations.</p>
+<div class="links"><a href="https://opencampingmap.org/en/" class="outlink" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span></a><a href="#tool-525" aria-label="Direct link to Open Camping Map">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="box" id="about"><h2>About this directory</h2><p>A search result can lead to an original document or recording. Check its author, date and context. A quoted passage or an AI summary can leave out important detail. Check the rights statement before republishing any media.</p><p class="soft">Sources reviewed December 29, 2026. Listings describe published information. Availability and performance can change. Search terms stay on this page. Saved links stay in this browser. CSV includes only the listings currently shown.</p></section>
+</main><footer><div class="wrap"><a href="/hidden-information-tools/">All tools</a><a href="#top">Back to top ↑</a></div></footer>
+<script>(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const box=$("controls"), q=$("search"), saved=$("saved"), status=$("results");
+const filters=Array.from(box.querySelectorAll("select"));
+const groups=Array.from(document.querySelectorAll(".group"));
+const rows=Array.from(document.querySelectorAll("details.tool"));
+const key="tools."+location.pathname.replace(/index\.html$/,"")+"v1";
+const stars=new Set();
+const norm=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0080-\uffff]+/g," ").trim();
+function storageNote(){$("storage").hidden=false}
+try {
+ const ids = JSON.parse(localStorage.getItem(key)||"[]");
+ if(Array.isArray(ids)) for(const id of ids) if(rows.some(r=>r.id===id))stars.add(id);
+} catch(e){storageNote()}
+const index=new Map();
+const text=(el,selector)=>el.querySelector(selector)?.textContent.trim()||"";
+function styleButton(r){
+ const b=r.querySelector("button"), on=stars.has(r.id);
+ b.setAttribute("aria-pressed",String(on));
+ b.textContent=on?"★ Saved":"☆ Save";
+ b.setAttribute("aria-label",(on?"Remove from saved — ":"Save — ")+text(r,"b"));
+}
+for(const r of rows){
+ const b=r.querySelector("button");
+ index.set(r,norm([r.id,r.textContent,Object.values(r.dataset).join(" "),r.querySelector(".outlink").hostname].join(" ")));
+ b.hidden=false;styleButton(r);
+ b.addEventListener("click",()=>{
+   if(stars.has(r.id))stars.delete(r.id);else stars.add(r.id);
+   try {localStorage.setItem(key,JSON.stringify([...stars]))}catch(e){storageNote()}
+   styleButton(r);render();
+   if(r.hidden)saved.focus();
+ });
+}
+function render(){
+ const words=norm(q.value).split(/\s+/);
+ let count=0;
+ for(const r of rows){
+   const hit=words.every(w=>index.get(r).includes(w)) && filters.every(f=>!f.value||r.dataset[f.id].split("|").includes(f.value)) && (saved.getAttribute("aria-pressed")!=="true"||stars.has(r.id));
+   r.hidden=!hit;if(hit)count++;
+ }
+ for(const group of groups){
+   const n=group.querySelectorAll("details:not([hidden])").length;
+   group.hidden=n===0;group.querySelector(".subtotal").textContent=n;
+ }
+ status.textContent=count+" of "+rows.length+" shown";
+ saved.textContent="Saved ("+stars.size+")";
+ $("empty").hidden=count>0;
+ $("export").disabled=!count;
+}
+function reset(){
+ q.value="";for(const f of filters)f.value="";
+ saved.setAttribute("aria-pressed","false");render();
+}
+function focusLink(){
+ const r=$(location.hash.slice(1));
+ if(!r||!index.has(r))return;
+ if(r.hidden)reset();
+ r.open=true;r.scrollIntoView({block:"start"});
+}
+function cell(v){
+ let s=String(v||"").trim();
+ if(/^[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+$("export").addEventListener("click",()=>{
+ const lines=[["ID","Name","Category","Task","Limit","Scope","Access","Provider details","Source","Reference","Repository","Review date","Saved"]];
+ for(const r of rows.filter(r=>!r.hidden)){
+   lines.push([r.id.slice(5),text(r,"b"),r.dataset.category,text(r,"small"),text(r,".caveat"),text(r,".mode"),r.dataset.access,text(r,".info"),r.querySelector(".outlink").href,r.querySelector(".ref")?.href||"",r.querySelector(".repo")?.href||"","2026-12-29",stars.has(r.id)?"yes":"no"]);
+ }
+ const file=new Blob(["\ufeff"+lines.map(line=>line.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const link=document.createElement("a");
+ link.download=document.body.dataset.directory+".csv";
+ link.href=URL.createObjectURL(file);document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+});
+for(const f of filters)f.addEventListener("change",render);
+q.addEventListener("input",render);
+saved.addEventListener("click",()=>{saved.setAttribute("aria-pressed",String(saved.getAttribute("aria-pressed")!=="true"));render()});
+$("reset").addEventListener("click",()=>{reset();q.focus()});
+$("clear").addEventListener("click",()=>{reset();q.focus()});
+for(const a of document.querySelectorAll('a[href^="#tool-"]'))a.addEventListener("click",()=>{if(a.hash===location.hash)focusLink()});
+window.addEventListener("hashchange",focusLink);
+box.hidden=false;render();focusLink();
+})();
+</script></body></html>

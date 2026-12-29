@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Public Webcams · Tools</title>
+<meta name="description" content="Explore public cameras at harbors, mountain summits, aquariums and observatories.">
+<link rel="canonical" href="https://douggarceau.com/hidden-information-tools/webcams/">
+<meta property="og:title" content="Public Webcams · 50 listings"><meta property="og:type" content="website"><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/webcams/"><meta property="og:description" content="Explore public cameras at harbors, mountain summits, aquariums and observatories.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shared site typography, palette and masthead. */
+:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--red:#B5123A;--line:#3b5678;--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1428;color:var(--ink);font:18px/1.5 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px}.skip:focus{top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.box{background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;scroll-margin-top:14px}
+h2{font:700 24px/1.2 var(--hd);color:var(--yel)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0A1428}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font:600 16px/1.3 var(--lb);color:var(--ink);border-radius:8px}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1B3460}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--yel);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details[open]>summary{background:#1B3460;border-radius:8px 8px 0 0}
+.in{padding:4px 16px 14px}
+footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:var(--lt);font-size:15px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#portfolio-head>.mast{box-sizing:border-box!important;width:100%!important;max-width:838px!important;min-height:232px!important;margin:16px auto 0!important;padding:20px 12px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important;background:linear-gradient(165deg,#223C65,#172C4A)!important;border:0!important;border-bottom:4px solid #D41C1C!important;border-radius:0!important;box-shadow:0 14px 30px rgba(4,13,32,.35)!important}
+#portfolio-head>.mast::before,#portfolio-head>.mast::after{display:none!important}
+#portfolio-head>.mast .mname{margin:0!important;padding:0!important;font:900 clamp(38px,9.2vw,92px)/1 "Playfair Display",Georgia,serif!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#F3E9D2!important;text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.45)!important;white-space:nowrap!important}
+#portfolio-head>.mast .msub{order:-1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important}
+#portfolio-head>.mast .msub i{display:block!important;flex:0 1 90px!important;min-width:18px;height:2px!important;background:#FFFFFF!important;border:0!important;opacity:1!important}
+#portfolio-head>.mast .msub span{font:700 clamp(9px,1.55vw,15px)/1.2 "Playfair Display",Georgia,serif!important;letter-spacing:.3em!important;text-transform:uppercase!important;color:#FFFFFF!important;padding-left:.3em!important;white-space:nowrap!important}
+#portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
+@media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}}
+#portfolio-head>.mast .mname{font-size:clamp(28px,6.6vw,66px)!important;white-space:normal!important}
+
+main{padding:26px 0 0}main>.box{margin-bottom:20px}
+.box a{color:var(--yel);text-underline-offset:3px;text-decoration-color:#6688AE}.box a:hover{text-decoration-color:var(--yel)}
+h2{margin:26px 0 4px}.box>h2:first-child{margin-top:0}
+h3{font:700 19px/1.3 var(--hd);color:var(--ink)}
+.box p{max-width:760px;margin:6px 0;font-size:17px}.soft,.note{font:500 14px/1.45 var(--lb)!important;color:var(--lt)}
+
+/* The list is readable without JavaScript. All filtering and saves stay on the device. */
+#portfolio-head>.mast .mname{font-size:clamp(24px,5.5vw,56px)!important;text-wrap:balance}
+main.wrap{max-width:1000px}
+@media(max-width:640px){main.wrap,footer .wrap{width:calc(100% - 28px)}}
+nav.crumb{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px;font:600 15px/1.4 var(--lb)}
+.crumb a,.jump{color:var(--yel);text-underline-offset:4px}
+#finder{padding:20px}
+#finder h2{margin:0 0 6px}
+#finder p{max-width:none}
+#finder .hint{font:500 14px/1.55 var(--lb);margin-top:12px}
+#finder .hint a{display:inline-block;margin:0 5px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:16px 0 10px}
+label{font:600 14px/1.4 var(--lb);display:block;min-width:0}
+input[type=search],select{display:block;width:100%;min-width:0;background:#0A1428;color:var(--ink);border:1px solid #6688AE;font:500 16px/1.3 var(--lb);min-height:48px;border-radius:6px;padding:10px;margin-top:5px;text-overflow:ellipsis}
+#actions,.links,.grouphead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#actions{margin-top:12px}
+#finder button,.tool button{min-height:42px;padding:8px 13px;border:1px solid #6688AE;color:var(--ink);background:#0a1428;font:600 15px/1.3 var(--lb);border-radius:6px;cursor:pointer}
+#finder button:hover,.tool button:hover{background:#223c65;border-color:#f3e9d2}
+#finder button[aria-pressed=true],.tool button[aria-pressed=true]{background:var(--yel);color:#0a1428;border-color:var(--yel)}
+#results{font:600 15px/1.4 var(--lb);margin-left:auto}
+.grouphead{margin:30px 0 10px;border-bottom:2px solid #617da0;padding:0 2px 9px;justify-content:space-between}
+.grouphead h2{font-size:26px;margin:0;flex:1}
+.jump{font:600 14px/1.4 var(--lb)}
+.tool{overflow-wrap:anywhere;border-radius:0;border:0;border-bottom:1px solid var(--line);margin:0;background:none;scroll-margin-top:16px}
+.tool:target{box-shadow:inset 3px 0 0 var(--yel)}
+.tool summary{border-radius:0;padding:14px 12px;gap:16px}
+.tool summary span:first-child{flex:1;min-width:0}
+.tool summary b{font:700 19px/1.32 var(--lb);color:var(--yel)}
+.tool summary small{font:400 18px/1.38 var(--tx);color:var(--ink)}
+.tool .mode{font:600 14px/1.4 var(--lb);color:var(--lt)}
+.tool[open] summary{border-radius:0}
+.tool .in{background:#112542;padding:10px 18px 18px}
+.tool p{margin:5px 0;max-width:790px}
+.tool p.caveat{color:#d2ddeb;font:500 15px/1.55 var(--lb)}
+.tool .links{margin-top:14px;gap:10px 18px}
+.links a{font:600 15px/1.4 var(--lb);color:var(--yel);text-underline-offset:4px}
+.links a:first-child{background:var(--yel);color:#0a1428;text-decoration:none;padding:11px 14px;border-radius:6px}
+.links a:first-child:hover{background:white}
+#empty{font-size:20px;padding:22px 0}
+@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}#results{margin-left:0}#finder{padding:15px}.tool summary{position:relative;gap:5px 12px;flex-wrap:wrap;padding:12px 27px 12px 6px}.tool summary span:first-child{flex:1 0 100%}.tool summary:after{position:absolute;right:6px;top:22px}.tool summary b{font-size:17px}.tool summary small{font-size:17px}.tool .mode{font-size:13px;color:#aec4e0}.tool .in{padding:8px 12px 16px}.grouphead h2{font-size:23px}.grouphead{gap:6px}.tool .links{gap:14px}.grouphead .jump{font-size:13px}}
+@media(max-width:480px){.filters{grid-template-columns:minmax(0,1fr)}#actions{gap:9px}#results{width:100%}.grouphead{margin-top:22px}#portfolio-head>.mast .msub span{letter-spacing:.2em!important}}
+@media print{body,.tool,.tool .in,.tool summary,.box{background:white!important;color:#111!important}#portfolio-head,nav,.filters,#actions,.jump,.hint,.tool button,.links a:not(:first-child),footer{display:none!important}.tool{break-inside:avoid}.tool summary b,.tool summary small,.tool p.caveat,h2,.mode,.soft{color:black!important}.links a:first-child{padding:0;color:#111!important;background:none}.links a:first-child:after{content:"  " attr(href);font-weight:400}}
+#portfolio-head>.mast .msub span{letter-spacing:.19em!important}
+#portfolio-head>.mast .mname{font-size:clamp(26px,5.2vw,56px)!important}
+#finder{padding:22px}
+#finder .intro{font-size:19px;line-height:1.45;max-width:78ch}
+#finder .hint{margin:13px 0 0}
+#finder .hint a{min-height:30px;padding:4px 0}
+#finder .guide{margin-top:12px;border-left:3px solid #8eb1d9;padding:4px 0 4px 13px;color:#e3ebf5;font:500 15px/1.52 var(--lb)}
+#finder .guide b{color:var(--yel)}
+nav.crumb{gap:4px 20px;align-items:center;line-height:1.35}
+.crumb a{display:inline-block;padding:7px 0}
+#controls{border-top:1px solid #446287;margin-top:13px;padding-top:5px}
+#controls .filters{grid-template-columns:minmax(180px,1.55fr) repeat(var(--count),minmax(0,1fr));margin-top:12px}
+#controls :disabled{opacity:.55;cursor:default}
+#actions button,.tool .links button{min-height:44px}
+#results{color:#e7eef7;font-variant-numeric:tabular-nums}
+#storage{margin-top:14px}
+#empty{padding:24px;font:500 17px/1.5 var(--lb)}
+#empty button{margin-top:14px}
+.grouphead .subtotal{font:600 14px var(--lb);color:#b7d1f0;display:inline-block;padding-left:7px}
+.tool .mode{text-align:right;max-width:27%;line-height:1.55}
+.tool .info{color:#dbe8f9;font:600 14px/1.55 var(--lb);margin:3px 0 10px}
+.tool .in .caveat{font:400 18px/1.45 var(--tx);color:#fff}
+.tool .links a{padding-block:11px;overflow-wrap:anywhere}
+.tool .links{gap:6px 18px}
+.tool .links .outlink{font-weight:700}
+summary small{display:block;margin-top:4px}
+#about{margin-top:30px}
+#about p{max-width:92ch}
+strong, b{font-weight:700}
+@media(max-width:880px){#controls .filters{grid-template-columns:repeat(var(--count),minmax(0,1fr))}#controls .filters label:first-child{grid-column:1/-1}#results{margin-left:0}}
+@media(max-width:720px){.tool .mode{text-align:left;max-width:100%}#finder{padding:16px}#finder .intro{font-size:18px}#controls .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:nth-child(4):last-child{grid-column:1/-1}.tool .in .caveat{font-size:17px}.grouphead h2{min-width:0;overflow-wrap:anywhere}.grouphead .jump{padding-block:8px}.tool .links{gap:6px 14px}nav.crumb{font-size:14px}.tool .links a{max-width:100%}}
+@media(max-width:440px){#controls .filters{grid-template-columns:minmax(0,1fr)}#finder .hint a{margin-left:0}#actions button{font-size:14px;padding:9px}#results{width:100%}#portfolio-head>.mast .msub span{font-size:9px!important;letter-spacing:.13em!important}}
+@media print{#controls,#about,.tool .mode{display:none!important}details,summary,summary b,summary small,main section.group .tool .in p{color:black!important}details::details-content{display:block!important;content-visibility:visible!important}.tool .links .outlink{color:black!important}}
+</style></head>
+<body data-directory="webcams"><a class="skip" href="#finder">Skip to directory</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname">Public Webcams</h1><div class="msub"><i></i><span>New England and beyond</span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<nav class="crumb" aria-label="Tools navigation"><a href="/#tools">← Home</a><a href="/hidden-information-tools/">All tools</a><a href="/hidden-information-tools/data-recovery/">Recovery &amp; erasure</a><a href="/hidden-information-tools/missing-people/">Missing people</a><a href="/hidden-information-tools/internet-search/">Internet search</a></nav>
+<section class="box" id="finder" aria-labelledby="guide">
+<h2 id="guide">50 public camera sites</h2>
+<p class="intro">Start with Rhode Island’s waterfront or explore a distant observatory, a wildlife habitat or the seafloor. Each link opens the operator or a public camera directory.</p>
+<p class="guide">Some cameras stream video, others refresh a still image. Check the local time, date and live indicator. Weather, maintenance and seasonal schedules can interrupt a feed.</p>
+<div id="controls" hidden><div class="filters" style="--count:2">
+<label>Search this directory<input id="search" type="search" placeholder="Try Newport, beach, harbor or penguins" maxlength="180" spellcheck="false" autocomplete="off"></label><label>Subject<select id="category"><option value="">All subjects</option><option>Coasts &amp; harbors</option><option>Road &amp; rail</option><option>Aquariums</option><option>Parks &amp; mountains</option><option>Webcam networks</option><option>City views</option><option>Science</option><option>Wildlife</option></select></label><label>Area<select id="region"><option value="">Everywhere</option><option>New England</option><option>Other locations</option></select></label></div>
+<div id="actions"><button id="saved" type="button" aria-pressed="false">Saved</button><button id="reset" type="button">Reset filters</button><button id="export" type="button">Export CSV</button><span id="results" role="status">50 of 50 shown</span></div>
+<p id="storage" role="status" hidden>Browser storage is unavailable. Saved links will last only on this page.</p></div>
+<p class="hint"><b>Quick links</b> &nbsp; <a href="#tool-526">Newport Harbor</a> · <a href="#tool-533">Boston penguins</a> · <a href="#tool-538">Acadia</a> · <a href="#tool-554">South Pole</a> · <a href="#tool-556">Deep sea</a></p>
+<noscript><p>Open any listing below. Use your browser’s Find command to search.</p></noscript></section>
+<div id="empty" class="box" hidden>No matches for these filters.<br><button id="clear" type="button">Show all 50</button></div>
+<section class="group" aria-labelledby="heading-0"><div class="grouphead"><h2 id="heading-0">Coasts &amp; harbors <span class="subtotal">12</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-526" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Newport, Rhode Island" data-goal="New England" data-region="New England">
+<summary><span><b>Sightsailing Newport</b><small>See Newport Harbor and the changing dock scene from the waterfront.</small></span><span class="mode">Newport, Rhode Island</span></summary>
+<div class="in"><p class="info">Public web · sightsailing.com</p><p class="caveat">The operator streams through a YouTube player.</p>
+<div class="links"><a href="https://sightsailing.com/live-newport-dock-cam-2/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-526" aria-label="Direct link to Sightsailing Newport">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-527" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Narragansett, Rhode Island" data-goal="New England" data-region="New England">
+<summary><span><b>Warm Winds Surf Cam</b><small>Watch the breakers at Narragansett Town Beach and compare them with the surf report.</small></span><span class="mode">Narragansett, Rhode Island</span></summary>
+<div class="in"><p class="info">Public web · warmwinds.com</p><p class="caveat">The video and the written forecast update on different schedules.</p>
+<div class="links"><a href="https://www.warmwinds.com/surf-cam" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-527" aria-label="Direct link to Warm Winds Surf Cam">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-528" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Narragansett, Rhode Island" data-goal="New England" data-region="New England">
+<summary><span><b>URI Endeavor Pier</b><small>Look across the University of Rhode Island’s research pier on Narragansett Bay.</small></span><span class="mode">Narragansett, Rhode Island</span></summary>
+<div class="in"><p class="info">Public web · web.uri.edu</p><p class="caveat">Choose the first player, labeled Endeavor Pier.</p>
+<div class="links"><a href="https://web.uri.edu/gso/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-528" aria-label="Direct link to URI Endeavor Pier">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-529" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Westerly, Rhode Island" data-goal="New England" data-region="New England">
+<summary><span><b>Westerly Town Beach</b><small>Look west along the beach to see the waves and changing shoreline.</small></span><span class="mode">Westerly, Rhode Island</span></summary>
+<div class="in"><p class="info">Public web · webcoos.org</p><p class="caveat">The town and WebCOOS publish this live view to document coastal change.</p>
+<div class="links"><a href="https://webcoos.org/cameras/westerly/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-529" aria-label="Direct link to Westerly Town Beach">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-530" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Westerly, Rhode Island" data-goal="New England" data-region="New England">
+<summary><span><b>Watch Hill Marinas</b><small>Compare the waterfront at Avondale, Lotteryville and Cove Edge.</small></span><span class="mode">Westerly, Rhode Island</span></summary>
+<div class="in"><p class="info">Public web · watchhillmarinas.com</p><p class="caveat">The marina hosts three separate camera players on one page.</p>
+<div class="links"><a href="https://www.watchhillmarinas.com/marina-webcam" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-530" aria-label="Direct link to Watch Hill Marinas">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-531" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Block Island, Rhode Island" data-goal="New England" data-region="New England">
+<summary><span><b>Block Island Boat Basin</b><small>Look across Great Salt Pond from the Oar at the boat basin.</small></span><span class="mode">Block Island, Rhode Island</span></summary>
+<div class="in"><p class="info">Public web · blockisland.com</p><p class="caveat">The site advertises 15-minute stills during posted hours. Check the image date.</p>
+<div class="links"><a href="https://www.blockisland.com/webcam/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-531" aria-label="Direct link to Block Island Boat Basin">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-534" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Cape Elizabeth, Maine" data-goal="New England" data-region="New England">
+<summary><span><b>Portland Head Light</b><small>Check the coastal view from the historic light station at Fort Williams Park.</small></span><span class="mode">Cape Elizabeth, Maine</span></summary>
+<div class="in"><p class="info">Public web · portlandheadlight.com</p><p class="caveat">Fog and low light can obscure the shoreline.</p>
+<div class="links"><a href="https://portlandheadlight.com/about-us/webcam/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-534" aria-label="Direct link to Portland Head Light">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-535" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="New England Harwich Port, Massachusetts" data-goal="New England" data-region="New England">
+<summary><span><b>Winstead Beach Cam</b><small>Look out from the inn over the sand and water on Cape Cod.</small></span><span class="mode">Harwich Port, Massachusetts</span></summary>
+<div class="in"><p class="info">Public web · winsteadinn.com</p><p class="caveat">The inn embeds its beach camera in a YouTube player.</p>
+<div class="links"><a href="https://www.winsteadinn.com/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-535" aria-label="Direct link to Winstead Beach Cam">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-544" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="Other locations United States and Caribbean" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Live Beaches</b><small>Browse beach towns by region and check surf, shoreline and boardwalk views.</small></span><span class="mode">United States and Caribbean</span></summary>
+<div class="in"><p class="info">Public web · livebeaches.com</p><p class="caveat">Some locations have several camera links and separate surf reports.</p>
+<div class="links"><a href="https://www.livebeaches.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-544" aria-label="Direct link to Live Beaches">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-545" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="Other locations US Atlantic Coast" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>SurfChex</b><small>Choose a beach or fishing pier for a view of waves and the horizon.</small></span><span class="mode">US Atlantic Coast</span></summary>
+<div class="in"><p class="info">Public web · surfchex.com</p><p class="caveat">Salt spray can obscure the lens after rough weather.</p>
+<div class="links"><a href="https://www.surfchex.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-545" aria-label="Direct link to SurfChex">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-546" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="Other locations Fort Lauderdale, Florida" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Port Everglades Webcam</b><small>Watch cruise ships move through the inlet and out to sea.</small></span><span class="mode">Fort Lauderdale, Florida</span></summary>
+<div class="in"><p class="info">Public web · portevergladeswebcam.com</p><p class="caveat">Ship activity depends on the port schedule.</p>
+<div class="links"><a href="https://www.portevergladeswebcam.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-546" aria-label="Direct link to Port Everglades Webcam">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-547" data-category="Coasts &amp; harbors" data-access="Public web" data-terms="Other locations New York Harbor, US" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>New York Harbor Webcam</b><small>Watch harbor traffic and the skyline from across the water.</small></span><span class="mode">New York Harbor, US</span></summary>
+<div class="in"><p class="info">Public web · nyharborwebcam.com</p><p class="caveat">A moving camera can change direction during viewing.</p>
+<div class="links"><a href="https://www.nyharborwebcam.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-547" aria-label="Direct link to New York Harbor Webcam">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-1"><div class="grouphead"><h2 id="heading-1">Road &amp; rail <span class="subtotal">3</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-532" data-category="Road &amp; rail" data-access="Public web" data-terms="New England Providence, Rhode Island" data-goal="New England" data-region="New England">
+<summary><span><b>RIDOT Traffic Cameras</b><small>Choose a highway to check traffic and visibility around metropolitan Providence.</small></span><span class="mode">Providence, Rhode Island</span></summary>
+<div class="in"><p class="info">Public web · dot.ri.gov</p><p class="caveat">Road cameras may go offline temporarily. This page covers the metro area.</p>
+<div class="links"><a href="https://www.dot.ri.gov/travel/cameras_metro.php" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-532" aria-label="Direct link to RIDOT Traffic Cameras">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-551" data-category="Road &amp; rail" data-access="Account or limits" data-terms="Other locations United Kingdom" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Railcam UK</b><small>Select a railway camera from the network map and watch trains pass.</small></span><span class="mode">United Kingdom</span></summary>
+<div class="in"><p class="info">Account or limits · railcam.uk</p><p class="caveat">Free registration is available. Some cameras require a subscription.</p>
+<div class="links"><a href="https://www.railcam.uk/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-551" aria-label="Direct link to Railcam UK">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-552" data-category="Road &amp; rail" data-access="Account or limits" data-terms="Other locations North America" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>RailStream</b><small>Choose a public rail junction and watch freight or passenger service.</small></span><span class="mode">North America</span></summary>
+<div class="in"><p class="info">Account or limits · railstream.net</p><p class="caveat">Selected feeds are free with ads. More cameras and rewind options cost extra.</p>
+<div class="links"><a href="https://www.railstream.net/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-552" aria-label="Direct link to RailStream">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-2"><div class="grouphead"><h2 id="heading-2">Aquariums <span class="subtotal">5</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-533" data-category="Aquariums" data-access="Public web" data-terms="New England Boston, Massachusetts" data-goal="New England" data-region="New England">
+<summary><span><b>New England Aquarium</b><small>Watch African penguins swimming and preening on Boston’s Central Wharf.</small></span><span class="mode">Boston, Massachusetts</span></summary>
+<div class="in"><p class="info">Public web · neaq.org</p><p class="caveat">The exhibit uses an embedded video player.</p>
+<div class="links"><a href="https://www.neaq.org/visit/penguin-webcam/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-533" aria-label="Direct link to New England Aquarium">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-558" data-category="Aquariums" data-access="Public web" data-terms="Other locations Monterey, California" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Monterey Bay Aquarium</b><small>Choose the sea otter, jellyfish or shark habitat and watch a feeding or swim.</small></span><span class="mode">Monterey, California</span></summary>
+<div class="in"><p class="info">Public web · montereybayaquarium.org</p><p class="caveat">Check each exhibit’s posted live hours.</p>
+<div class="links"><a href="https://www.montereybayaquarium.org/animals/live-cams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-558" aria-label="Direct link to Monterey Bay Aquarium">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-559" data-category="Aquariums" data-access="Public web" data-terms="Other locations Atlanta, Georgia" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Georgia Aquarium</b><small>Move between underwater habitat cameras to compare marine life in different exhibits.</small></span><span class="mode">Atlanta, Georgia</span></summary>
+<div class="in"><p class="info">Public web · georgiaaquarium.org</p><p class="caveat">Light and animal visibility vary by habitat.</p>
+<div class="links"><a href="https://www.georgiaaquarium.org/webcam/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-559" aria-label="Direct link to Georgia Aquarium">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-560" data-category="Aquariums" data-access="Public web" data-terms="Other locations Seattle, Washington" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Seattle Aquarium</b><small>Watch the sea otter habitat from the aquarium’s public viewing page.</small></span><span class="mode">Seattle, Washington</span></summary>
+<div class="in"><p class="info">Public web · seattleaquarium.org</p><p class="caveat">Otters can move between connected areas and out of view.</p>
+<div class="links"><a href="https://www.seattleaquarium.org/animals/live-cams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-560" aria-label="Direct link to Seattle Aquarium">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-561" data-category="Aquariums" data-access="Public web" data-terms="Other locations Clearwater, Florida" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Clearwater Marine Aquarium</b><small>Observe marine animals in the aquarium’s care through its webcam menu.</small></span><span class="mode">Clearwater, Florida</span></summary>
+<div class="in"><p class="info">Public web · cmaquarium.org</p><p class="caveat">Available habitats can change with animal care needs.</p>
+<div class="links"><a href="https://cmaquarium.org/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-561" aria-label="Direct link to Clearwater Marine Aquarium">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-3"><div class="grouphead"><h2 id="heading-3">Parks &amp; mountains <span class="subtotal">8</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-536" data-category="Parks &amp; mountains" data-access="Public web" data-terms="New England Bretton Woods, New Hampshire" data-goal="New England" data-region="New England">
+<summary><span><b>Mount Washington from Bretton Woods</b><small>See Mount Washington, the Cog Railway and the historic hotel from the opposite slopes.</small></span><span class="mode">Bretton Woods, New Hampshire</span></summary>
+<div class="in"><p class="info">Public web · mountwashington.org</p><p class="caveat">The observatory warns that ice can obscure the view.</p>
+<div class="links"><a href="https://mountwashington.org/weather-cams/view-from-bretton-woods/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-536" aria-label="Direct link to Mount Washington from Bretton Woods">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-537" data-category="Parks &amp; mountains" data-access="Public web" data-terms="New England Stratton, Vermont" data-goal="New England" data-region="New England">
+<summary><span><b>Stratton Mountain Summit</b><small>Compare the summit with the slopes around the mid-mountain lodge.</small></span><span class="mode">Stratton, Vermont</span></summary>
+<div class="in"><p class="info">Public web · stratton.com</p><p class="caveat">The resort lists the summit camera at 3,875 feet and the lodge camera at 2,575 feet.</p>
+<div class="links"><a href="https://www.stratton.com/the-mountain/webcams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-537" aria-label="Direct link to Stratton Mountain Summit">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-538" data-category="Parks &amp; mountains" data-access="Public web" data-terms="New England Acadia National Park, Maine" data-goal="New England" data-region="New England">
+<summary><span><b>Jordan Pond and the Bubbles</b><small>Look across Jordan Pond toward the rounded peaks known as the Bubbles.</small></span><span class="mode">Acadia National Park, Maine</span></summary>
+<div class="in"><p class="info">Public web · nps.gov</p><p class="caveat">The National Park Service page refreshes a still image every 60 seconds.</p>
+<div class="links"><a href="https://www.nps.gov/media/webcam/view.htm?id=A483238F-BAE9-C9E2-BE362FE8240C5E7F" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-538" aria-label="Direct link to Jordan Pond and the Bubbles">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-571" data-category="Parks &amp; mountains" data-access="Public web" data-terms="Other locations California, US" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Yosemite Conservancy</b><small>Compare Yosemite Falls, Half Dome and El Capitan from different valley viewpoints.</small></span><span class="mode">California, US</span></summary>
+<div class="in"><p class="info">Public web · yosemiteconservancy.org</p><p class="caveat">Waterfall flow varies with snowmelt and season.</p>
+<div class="links"><a href="https://www.yosemiteconservancy.org/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-571" aria-label="Direct link to Yosemite Conservancy">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-572" data-category="Parks &amp; mountains" data-access="Public web" data-terms="Other locations Montana, US" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Glacier National Park Conservancy</b><small>Select a view of the park to compare valley weather with higher terrain.</small></span><span class="mode">Montana, US</span></summary>
+<div class="in"><p class="info">Public web · glacier.org</p><p class="caveat">Winter storms and remote connections can delay image updates.</p>
+<div class="links"><a href="https://glacier.org/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-572" aria-label="Direct link to Glacier National Park Conservancy">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-573" data-category="Parks &amp; mountains" data-access="Public web" data-terms="Other locations Switzerland" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Jungfrau Region</b><small>Compare live views from Jungfraujoch, Eigergletscher and Grindelwald.</small></span><span class="mode">Switzerland</span></summary>
+<div class="in"><p class="info">Public web · jungfrau.ch</p><p class="caveat">Cloud can hide the summit while the valley remains clear.</p>
+<div class="links"><a href="https://www.jungfrau.ch/en-gb/live/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-573" aria-label="Direct link to Jungfrau Region">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-574" data-category="Parks &amp; mountains" data-access="Public web" data-terms="Other locations Europe" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Feratel Panoramas</b><small>Choose an alpine town or resort to compare mountain panoramas and local weather.</small></span><span class="mode">Europe</span></summary>
+<div class="in"><p class="info">Public web · feratel.com</p><p class="caveat">Check each panorama’s time label before comparing locations.</p>
+<div class="links"><a href="https://www.feratel.com/en/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-574" aria-label="Direct link to Feratel Panoramas">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-575" data-category="Parks &amp; mountains" data-access="Public web" data-terms="Other locations Wyoming, US" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Jackson Hole Mountain Resort</b><small>Compare snow and visibility from multiple elevations in the Tetons.</small></span><span class="mode">Wyoming, US</span></summary>
+<div class="in"><p class="info">Public web · jacksonhole.com</p><p class="caveat">Resort cameras may be unavailable during maintenance.</p>
+<div class="links"><a href="https://www.jacksonhole.com/live-mountain-cams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-575" aria-label="Direct link to Jackson Hole Mountain Resort">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-4"><div class="grouphead"><h2 id="heading-4">Webcam networks <span class="subtotal">5</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-539" data-category="Webcam networks" data-access="Public web" data-terms="Other locations Worldwide" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>EarthCam</b><small>Browse landmark cameras by destination and open an individual city view.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · earthcam.com</p><p class="caveat">Some views offer highlights or recordings alongside the live feed.</p>
+<div class="links"><a href="https://www.earthcam.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-539" aria-label="Direct link to EarthCam">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-540" data-category="Webcam networks" data-access="Public web" data-terms="Other locations Worldwide" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>SkylineWebcams</b><small>Browse live views of city squares, beaches and mountain passes by country.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · skylinewebcams.com</p><p class="caveat">Ads and access options vary by camera.</p>
+<div class="links"><a href="https://www.skylinewebcams.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-540" aria-label="Direct link to SkylineWebcams">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-541" data-category="Webcam networks" data-access="Public web" data-terms="Other locations Worldwide" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Webcam Taxi</b><small>Browse live scenic streams by country or subject, from harbors to railway stations.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · webcamtaxi.com</p><p class="caveat">Individual cameras rely on their local operators.</p>
+<div class="links"><a href="https://www.webcamtaxi.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-541" aria-label="Direct link to Webcam Taxi">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-542" data-category="Webcam networks" data-access="Public web" data-terms="Other locations Worldwide" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Windy Webcams</b><small>Use the weather map to compare daylight camera images near a destination.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · windy.com</p><p class="caveat">Check the image timestamp. A map marker can lead to a still rather than a stream.</p>
+<div class="links"><a href="https://www.windy.com/webcams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-542" aria-label="Direct link to Windy Webcams">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-543" data-category="Webcam networks" data-access="Public web" data-terms="Other locations Worldwide" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>earthTV</b><small>Choose city landmarks and compare skyline views in several time zones.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · earthtv.com</p><p class="caveat">The site also carries produced programs. Look for the live indicator.</p>
+<div class="links"><a href="https://www.earthtv.com/en/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-543" aria-label="Direct link to earthTV">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-5"><div class="grouphead"><h2 id="heading-5">City views <span class="subtotal">3</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-548" data-category="City views" data-access="Public web" data-terms="Other locations San Francisco, California" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Golden Gate Bridge Webcams</b><small>Compare the conservancy’s bridge views to see how fog changes across the bay.</small></span><span class="mode">San Francisco, California</span></summary>
+<div class="in"><p class="info">Public web · parksconservancy.org</p><p class="caveat">Wind and fog vary sharply between viewpoints.</p>
+<div class="links"><a href="https://www.parksconservancy.org/parks/golden-gate-bridge-live-webcams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-548" aria-label="Direct link to Golden Gate Bridge Webcams">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-549" data-category="City views" data-access="Public web" data-terms="Other locations London, England" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Abbey Road Crossing</b><small>Open the studio’s public camera on the famous zebra crossing.</small></span><span class="mode">London, England</span></summary>
+<div class="in"><p class="info">Public web · abbeyroad.com</p><p class="caveat">The site has separate live and archive controls.</p>
+<div class="links"><a href="https://www.abbeyroad.com/crossing" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-549" aria-label="Direct link to Abbey Road Crossing">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-550" data-category="City views" data-access="Public web" data-terms="Other locations Seattle, Washington" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Space Needle Panocam</b><small>Explore the Seattle skyline and Puget Sound in a panoramic view.</small></span><span class="mode">Seattle, Washington</span></summary>
+<div class="in"><p class="info">Public web · spaceneedle.com</p><p class="caveat">The panoramic viewer requires an interactive browser.</p>
+<div class="links"><a href="https://www.spaceneedle.com/webcam" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-550" aria-label="Direct link to Space Needle Panocam">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-6"><div class="grouphead"><h2 id="heading-6">Science <span class="subtotal">5</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-553" data-category="Science" data-access="Public web" data-terms="Other locations Chile" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>ESO Observatory Webcams</b><small>Look across high-altitude observatories and telescope enclosures in the Atacama Desert.</small></span><span class="mode">Chile</span></summary>
+<div class="in"><p class="info">Public web · eso.org</p><p class="caveat">Many views update as individual frames.</p>
+<div class="links"><a href="https://www.eso.org/public/outreach/webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-553" aria-label="Direct link to ESO Observatory Webcams">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-554" data-category="Science" data-access="Public web" data-terms="Other locations Antarctica" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>South Pole Station</b><small>See a research station and the radio telescopes in its Dark Sector.</small></span><span class="mode">Antarctica</span></summary>
+<div class="in"><p class="info">Public web · usap.gov</p><p class="caveat">The program refreshes images periodically. Antarctic weather and satellite gaps can interrupt them.</p>
+<div class="links"><a href="https://www.usap.gov/videoclipsandmaps/spwebcam.cfm" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-554" aria-label="Direct link to South Pole Station">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-555" data-category="Science" data-access="Public web" data-terms="Other locations Arizona, US" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Kitt Peak All Sky Camera</b><small>Compare recent all-sky images to see cloud cover above the observatory.</small></span><span class="mode">Arizona, US</span></summary>
+<div class="in"><p class="info">Public web · kpasca-db.tuc.noirlab.edu</p><p class="caveat">The display is a sequence of timestamped frames, best viewed at local night.</p>
+<div class="links"><a href="https://kpasca-db.tuc.noirlab.edu/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-555" aria-label="Direct link to Kitt Peak All Sky Camera">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-556" data-category="Science" data-access="Public web" data-terms="Other locations Ocean expeditions" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Nautilus Live</b><small>Follow remotely operated vehicles as scientists explore the seafloor.</small></span><span class="mode">Ocean expeditions</span></summary>
+<div class="in"><p class="info">Public web · nautiluslive.org</p><p class="caveat">Live dives depend on the expedition schedule. Replays are available between events.</p>
+<div class="links"><a href="https://nautiluslive.org/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-556" aria-label="Direct link to Nautilus Live">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-557" data-category="Science" data-access="Public web" data-terms="Other locations Ocean expeditions" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>NOAA Ocean Exploration</b><small>Follow shipboard exploration and deep-sea video during research cruises.</small></span><span class="mode">Ocean expeditions</span></summary>
+<div class="in"><p class="info">Public web · oceanexplorer.noaa.gov</p><p class="caveat">Check the current expedition schedule before expecting a live dive.</p>
+<div class="links"><a href="https://oceanexplorer.noaa.gov/livestreams/welcome.html" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-557" aria-label="Direct link to NOAA Ocean Exploration">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-7"><div class="grouphead"><h2 id="heading-7">Wildlife <span class="subtotal">9</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-562" data-category="Wildlife" data-access="Public web" data-terms="Other locations Washington, DC" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Smithsonian National Zoo</b><small>Switch among giant panda, elephant, lion and naked mole-rat cameras.</small></span><span class="mode">Washington, DC</span></summary>
+<div class="in"><p class="info">Public web · nationalzoo.si.edu</p><p class="caveat">If one species is off camera, check another habitat.</p>
+<div class="links"><a href="https://nationalzoo.si.edu/webcams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-562" aria-label="Direct link to Smithsonian National Zoo">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-563" data-category="Wildlife" data-access="Public web" data-terms="Other locations San Diego, California" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>San Diego Zoo</b><small>Browse views from the zoo and Safari Park by species.</small></span><span class="mode">San Diego, California</span></summary>
+<div class="in"><p class="info">Public web · zoo.sandiegozoo.org</p><p class="caveat">Animals may be indoors or outside a camera’s field of view.</p>
+<div class="links"><a href="https://zoo.sandiegozoo.org/live-cameras" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-563" aria-label="Direct link to San Diego Zoo">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-564" data-category="Wildlife" data-access="Public web" data-terms="Other locations Dublin, Ireland" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Dublin Zoo</b><small>Use the animal webcam page for a view of zoo habitats in Phoenix Park.</small></span><span class="mode">Dublin, Ireland</span></summary>
+<div class="in"><p class="info">Public web · dublinzoo.ie</p><p class="caveat">Check Irish daylight hours for outdoor exhibits.</p>
+<div class="links"><a href="https://www.dublinzoo.ie/animals/animal-webcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-564" aria-label="Direct link to Dublin Zoo">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-565" data-category="Wildlife" data-access="Public web" data-terms="Other locations Edinburgh, Scotland" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Edinburgh Zoo</b><small>Choose a live animal webcam and read the keepers’ notes on the animals.</small></span><span class="mode">Edinburgh, Scotland</span></summary>
+<div class="in"><p class="info">Public web · edinburghzoo.org.uk</p><p class="caveat">Habitat renovations can temporarily remove individual cameras.</p>
+<div class="links"><a href="https://www.edinburghzoo.org.uk/animals/webcams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-565" aria-label="Direct link to Edinburgh Zoo">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-566" data-category="Wildlife" data-access="Public web" data-terms="Other locations Southern and East Africa" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Africam</b><small>Choose a reserve or waterhole to watch wildlife pass through its natural habitat.</small></span><span class="mode">Southern and East Africa</span></summary>
+<div class="in"><p class="info">Public web · africam.com</p><p class="caveat">Recorded highlights and live views appear on the same service.</p>
+<div class="links"><a href="https://www.africam.com/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-566" aria-label="Direct link to Africam">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-567" data-category="Wildlife" data-access="Public web" data-terms="Other locations International" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Cornell Lab Bird Cams</b><small>Watch feeders and nests, then use the project notes to identify behavior.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Public web · allaboutbirds.org</p><p class="caveat">Nest activity is seasonal and locations change.</p>
+<div class="links"><a href="https://www.allaboutbirds.org/cams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-567" aria-label="Direct link to Cornell Lab Bird Cams">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-568" data-category="Wildlife" data-access="Public web" data-terms="Other locations United States" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Audubon Bird Cams</b><small>Check nesting puffins in Maine or watch seasonal sandhill crane activity.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · audubon.org</p><p class="caveat">Some feeds only run during migration or nesting season.</p>
+<div class="links"><a href="https://www.audubon.org/birdcams" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-568" aria-label="Direct link to Audubon Bird Cams">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-569" data-category="Wildlife" data-access="Public web" data-terms="Other locations United States" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Raptor Resource Project</b><small>Follow bald eagles, peregrine falcons and kestrels through a nesting cycle.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · raptorresource.org</p><p class="caveat">The eggs and young are visible during different months by species.</p>
+<div class="links"><a href="https://www.raptorresource.org/birdcams/" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-569" aria-label="Direct link to Raptor Resource Project">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-570" data-category="Wildlife" data-access="Public web" data-terms="Other locations California, US" data-goal="Other locations" data-region="Other locations">
+<summary><span><b>Point Reyes Elephant Seals</b><small>Watch the shoreline at Chimney Rock through the Marine Mammal Center’s camera.</small></span><span class="mode">California, US</span></summary>
+<div class="in"><p class="info">Public web · marinemammalcenter.org</p><p class="caveat">The operator warns that rough weather can interrupt the remote feed.</p>
+<div class="links"><a href="https://www.marinemammalcenter.org/animal-care/patient-journey/release/livestream" class="outlink" target="_blank" rel="noopener noreferrer">View camera site <span aria-hidden="true">↗</span></a><a href="#tool-570" aria-label="Direct link to Point Reyes Elephant Seals">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="box" id="about"><h2>About this directory</h2><p>These links lead to intentionally published public views. Players may show ads or require cookies, registration or a subscription. Check the operator’s reuse terms before sharing footage. Use these views for scenery and general conditions. Follow official advisories for travel decisions.</p><p class="soft">Sources reviewed December 29, 2026. Listings describe published information. Availability and performance can change. Search terms stay on this page. Saved links stay in this browser. CSV includes only the listings currently shown.</p></section>
+</main><footer><div class="wrap"><a href="/hidden-information-tools/">All tools</a><a href="#top">Back to top ↑</a></div></footer>
+<script>(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const box=$("controls"), q=$("search"), saved=$("saved"), status=$("results");
+const filters=Array.from(box.querySelectorAll("select"));
+const groups=Array.from(document.querySelectorAll(".group"));
+const rows=Array.from(document.querySelectorAll("details.tool"));
+const key="tools."+location.pathname.replace(/index\.html$/,"")+"v1";
+const stars=new Set();
+const norm=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0080-\uffff]+/g," ").trim();
+function storageNote(){$("storage").hidden=false}
+try {
+ const ids = JSON.parse(localStorage.getItem(key)||"[]");
+ if(Array.isArray(ids)) for(const id of ids) if(rows.some(r=>r.id===id))stars.add(id);
+} catch(e){storageNote()}
+const index=new Map();
+const text=(el,selector)=>el.querySelector(selector)?.textContent.trim()||"";
+function styleButton(r){
+ const b=r.querySelector("button"), on=stars.has(r.id);
+ b.setAttribute("aria-pressed",String(on));
+ b.textContent=on?"★ Saved":"☆ Save";
+ b.setAttribute("aria-label",(on?"Remove from saved — ":"Save — ")+text(r,"b"));
+}
+for(const r of rows){
+ const b=r.querySelector("button");
+ index.set(r,norm([r.id,r.textContent,Object.values(r.dataset).join(" "),r.querySelector(".outlink").hostname].join(" ")));
+ b.hidden=false;styleButton(r);
+ b.addEventListener("click",()=>{
+   if(stars.has(r.id))stars.delete(r.id);else stars.add(r.id);
+   try {localStorage.setItem(key,JSON.stringify([...stars]))}catch(e){storageNote()}
+   styleButton(r);render();
+   if(r.hidden)saved.focus();
+ });
+}
+function render(){
+ const words=norm(q.value).split(/\s+/);
+ let count=0;
+ for(const r of rows){
+   const hit=words.every(w=>index.get(r).includes(w)) && filters.every(f=>!f.value||r.dataset[f.id].split("|").includes(f.value)) && (saved.getAttribute("aria-pressed")!=="true"||stars.has(r.id));
+   r.hidden=!hit;if(hit)count++;
+ }
+ for(const group of groups){
+   const n=group.querySelectorAll("details:not([hidden])").length;
+   group.hidden=n===0;group.querySelector(".subtotal").textContent=n;
+ }
+ status.textContent=count+" of "+rows.length+" shown";
+ saved.textContent="Saved ("+stars.size+")";
+ $("empty").hidden=count>0;
+ $("export").disabled=!count;
+}
+function reset(){
+ q.value="";for(const f of filters)f.value="";
+ saved.setAttribute("aria-pressed","false");render();
+}
+function focusLink(){
+ const r=$(location.hash.slice(1));
+ if(!r||!index.has(r))return;
+ if(r.hidden)reset();
+ r.open=true;r.scrollIntoView({block:"start"});
+}
+function cell(v){
+ let s=String(v||"").trim();
+ if(/^[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+$("export").addEventListener("click",()=>{
+ const lines=[["ID","Name","Category","Task","Limit","Scope","Access","Provider details","Source","Reference","Repository","Review date","Saved"]];
+ for(const r of rows.filter(r=>!r.hidden)){
+   lines.push([r.id.slice(5),text(r,"b"),r.dataset.category,text(r,"small"),text(r,".caveat"),text(r,".mode"),r.dataset.access,text(r,".info"),r.querySelector(".outlink").href,r.querySelector(".ref")?.href||"",r.querySelector(".repo")?.href||"","2026-12-29",stars.has(r.id)?"yes":"no"]);
+ }
+ const file=new Blob(["\ufeff"+lines.map(line=>line.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const link=document.createElement("a");
+ link.download=document.body.dataset.directory+".csv";
+ link.href=URL.createObjectURL(file);document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+});
+for(const f of filters)f.addEventListener("change",render);
+q.addEventListener("input",render);
+saved.addEventListener("click",()=>{saved.setAttribute("aria-pressed",String(saved.getAttribute("aria-pressed")!=="true"));render()});
+$("reset").addEventListener("click",()=>{reset();q.focus()});
+$("clear").addEventListener("click",()=>{reset();q.focus()});
+for(const a of document.querySelectorAll('a[href^="#tool-"]'))a.addEventListener("click",()=>{if(a.hash===location.hash)focusLink()});
+window.addEventListener("hashchange",focusLink);
+box.hidden=false;render();focusLink();
+})();
+</script></body></html>

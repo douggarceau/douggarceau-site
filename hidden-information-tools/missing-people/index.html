@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Missing People · Tools</title>
+<meta name="description" content="Search public appeals, missing-person databases and family reunification services.">
+<link rel="canonical" href="https://douggarceau.com/hidden-information-tools/missing-people/">
+<meta property="og:title" content="Missing People · 100 listings"><meta property="og:type" content="website"><meta property="og:url" content="https://douggarceau.com/hidden-information-tools/missing-people/"><meta property="og:description" content="Search public appeals, missing-person databases and family reunification services.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shared site typography, palette and masthead. */
+:root{color-scheme:dark;--bg:#0A1428;--ink:#F4F6F9;--lt:#D2D6DB;--yel:#F3E9D2;--red:#B5123A;--line:#3b5678;--hd:"Playfair Display",Georgia,serif;--tx:"PT Serif",Georgia,serif;--lb:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1428;color:var(--ink);font:18px/1.5 var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--yel);color:#0A1428;font:800 14px var(--lb);padding:10px 16px}.skip:focus{top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.box{background:linear-gradient(#13294A,#0F1F36);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;scroll-margin-top:14px}
+h2{font:700 24px/1.2 var(--hd);color:var(--yel)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0A1428}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;font:600 16px/1.3 var(--lb);color:var(--ink);border-radius:8px}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1B3460}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--yel);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details[open]>summary{background:#1B3460;border-radius:8px 8px 0 0}
+.in{padding:4px 16px 14px}
+footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:var(--lt);font-size:15px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#portfolio-head{box-sizing:border-box!important;width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:22px auto 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#portfolio-head>.mast{box-sizing:border-box!important;width:100%!important;max-width:838px!important;min-height:232px!important;margin:16px auto 0!important;padding:20px 12px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important;background:linear-gradient(165deg,#223C65,#172C4A)!important;border:0!important;border-bottom:4px solid #D41C1C!important;border-radius:0!important;box-shadow:0 14px 30px rgba(4,13,32,.35)!important}
+#portfolio-head>.mast::before,#portfolio-head>.mast::after{display:none!important}
+#portfolio-head>.mast .mname{margin:0!important;padding:0!important;font:900 clamp(38px,9.2vw,92px)/1 "Playfair Display",Georgia,serif!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#F3E9D2!important;text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.45)!important;white-space:nowrap!important}
+#portfolio-head>.mast .msub{order:-1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important}
+#portfolio-head>.mast .msub i{display:block!important;flex:0 1 90px!important;min-width:18px;height:2px!important;background:#FFFFFF!important;border:0!important;opacity:1!important}
+#portfolio-head>.mast .msub span{font:700 clamp(9px,1.55vw,15px)/1.2 "Playfair Display",Georgia,serif!important;letter-spacing:.3em!important;text-transform:uppercase!important;color:#FFFFFF!important;padding-left:.3em!important;white-space:nowrap!important}
+#portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
+@media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}}
+#portfolio-head>.mast .mname{font-size:clamp(28px,6.6vw,66px)!important;white-space:normal!important}
+
+main{padding:26px 0 0}main>.box{margin-bottom:20px}
+.box a{color:var(--yel);text-underline-offset:3px;text-decoration-color:#6688AE}.box a:hover{text-decoration-color:var(--yel)}
+h2{margin:26px 0 4px}.box>h2:first-child{margin-top:0}
+h3{font:700 19px/1.3 var(--hd);color:var(--ink)}
+.box p{max-width:760px;margin:6px 0;font-size:17px}.soft,.note{font:500 14px/1.45 var(--lb)!important;color:var(--lt)}
+
+/* The list is readable without JavaScript. All filtering and saves stay on the device. */
+#portfolio-head>.mast .mname{font-size:clamp(24px,5.5vw,56px)!important;text-wrap:balance}
+main.wrap{max-width:1000px}
+@media(max-width:640px){main.wrap,footer .wrap{width:calc(100% - 28px)}}
+nav.crumb{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px;font:600 15px/1.4 var(--lb)}
+.crumb a,.jump{color:var(--yel);text-underline-offset:4px}
+#finder{padding:20px}
+#finder h2{margin:0 0 6px}
+#finder p{max-width:none}
+#finder .hint{font:500 14px/1.55 var(--lb);margin-top:12px}
+#finder .hint a{display:inline-block;margin:0 5px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:16px 0 10px}
+label{font:600 14px/1.4 var(--lb);display:block;min-width:0}
+input[type=search],select{display:block;width:100%;min-width:0;background:#0A1428;color:var(--ink);border:1px solid #6688AE;font:500 16px/1.3 var(--lb);min-height:48px;border-radius:6px;padding:10px;margin-top:5px;text-overflow:ellipsis}
+#actions,.links,.grouphead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#actions{margin-top:12px}
+#finder button,.tool button{min-height:42px;padding:8px 13px;border:1px solid #6688AE;color:var(--ink);background:#0a1428;font:600 15px/1.3 var(--lb);border-radius:6px;cursor:pointer}
+#finder button:hover,.tool button:hover{background:#223c65;border-color:#f3e9d2}
+#finder button[aria-pressed=true],.tool button[aria-pressed=true]{background:var(--yel);color:#0a1428;border-color:var(--yel)}
+#results{font:600 15px/1.4 var(--lb);margin-left:auto}
+.grouphead{margin:30px 0 10px;border-bottom:2px solid #617da0;padding:0 2px 9px;justify-content:space-between}
+.grouphead h2{font-size:26px;margin:0;flex:1}
+.jump{font:600 14px/1.4 var(--lb)}
+.tool{overflow-wrap:anywhere;border-radius:0;border:0;border-bottom:1px solid var(--line);margin:0;background:none;scroll-margin-top:16px}
+.tool:target{box-shadow:inset 3px 0 0 var(--yel)}
+.tool summary{border-radius:0;padding:14px 12px;gap:16px}
+.tool summary span:first-child{flex:1;min-width:0}
+.tool summary b{font:700 19px/1.32 var(--lb);color:var(--yel)}
+.tool summary small{font:400 18px/1.38 var(--tx);color:var(--ink)}
+.tool .mode{font:600 14px/1.4 var(--lb);color:var(--lt)}
+.tool[open] summary{border-radius:0}
+.tool .in{background:#112542;padding:10px 18px 18px}
+.tool p{margin:5px 0;max-width:790px}
+.tool p.caveat{color:#d2ddeb;font:500 15px/1.55 var(--lb)}
+.tool .links{margin-top:14px;gap:10px 18px}
+.links a{font:600 15px/1.4 var(--lb);color:var(--yel);text-underline-offset:4px}
+.links a:first-child{background:var(--yel);color:#0a1428;text-decoration:none;padding:11px 14px;border-radius:6px}
+.links a:first-child:hover{background:white}
+#empty{font-size:20px;padding:22px 0}
+@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}#results{margin-left:0}#finder{padding:15px}.tool summary{position:relative;gap:5px 12px;flex-wrap:wrap;padding:12px 27px 12px 6px}.tool summary span:first-child{flex:1 0 100%}.tool summary:after{position:absolute;right:6px;top:22px}.tool summary b{font-size:17px}.tool summary small{font-size:17px}.tool .mode{font-size:13px;color:#aec4e0}.tool .in{padding:8px 12px 16px}.grouphead h2{font-size:23px}.grouphead{gap:6px}.tool .links{gap:14px}.grouphead .jump{font-size:13px}}
+@media(max-width:480px){.filters{grid-template-columns:minmax(0,1fr)}#actions{gap:9px}#results{width:100%}.grouphead{margin-top:22px}#portfolio-head>.mast .msub span{letter-spacing:.2em!important}}
+@media print{body,.tool,.tool .in,.tool summary,.box{background:white!important;color:#111!important}#portfolio-head,nav,.filters,#actions,.jump,.hint,.tool button,.links a:not(:first-child),footer{display:none!important}.tool{break-inside:avoid}.tool summary b,.tool summary small,.tool p.caveat,h2,.mode,.soft{color:black!important}.links a:first-child{padding:0;color:#111!important;background:none}.links a:first-child:after{content:"  " attr(href);font-weight:400}}
+#portfolio-head>.mast .msub span{letter-spacing:.19em!important}
+#portfolio-head>.mast .mname{font-size:clamp(26px,5.2vw,56px)!important}
+#finder{padding:22px}
+#finder .intro{font-size:19px;line-height:1.45;max-width:78ch}
+#finder .hint{margin:13px 0 0}
+#finder .hint a{min-height:30px;padding:4px 0}
+#finder .guide{margin-top:12px;border-left:3px solid #8eb1d9;padding:4px 0 4px 13px;color:#e3ebf5;font:500 15px/1.52 var(--lb)}
+#finder .guide b{color:var(--yel)}
+nav.crumb{gap:4px 20px;align-items:center;line-height:1.35}
+.crumb a{display:inline-block;padding:7px 0}
+#controls{border-top:1px solid #446287;margin-top:13px;padding-top:5px}
+#controls .filters{grid-template-columns:minmax(180px,1.55fr) repeat(var(--count),minmax(0,1fr));margin-top:12px}
+#controls :disabled{opacity:.55;cursor:default}
+#actions button,.tool .links button{min-height:44px}
+#results{color:#e7eef7;font-variant-numeric:tabular-nums}
+#storage{margin-top:14px}
+#empty{padding:24px;font:500 17px/1.5 var(--lb)}
+#empty button{margin-top:14px}
+.grouphead .subtotal{font:600 14px var(--lb);color:#b7d1f0;display:inline-block;padding-left:7px}
+.tool .mode{text-align:right;max-width:27%;line-height:1.55}
+.tool .info{color:#dbe8f9;font:600 14px/1.55 var(--lb);margin:3px 0 10px}
+.tool .in .caveat{font:400 18px/1.45 var(--tx);color:#fff}
+.tool .links a{padding-block:11px;overflow-wrap:anywhere}
+.tool .links{gap:6px 18px}
+.tool .links .outlink{font-weight:700}
+summary small{display:block;margin-top:4px}
+#about{margin-top:30px}
+#about p{max-width:92ch}
+strong, b{font-weight:700}
+@media(max-width:880px){#controls .filters{grid-template-columns:repeat(var(--count),minmax(0,1fr))}#controls .filters label:first-child{grid-column:1/-1}#results{margin-left:0}}
+@media(max-width:720px){.tool .mode{text-align:left;max-width:100%}#finder{padding:16px}#finder .intro{font-size:18px}#controls .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:nth-child(4):last-child{grid-column:1/-1}.tool .in .caveat{font-size:17px}.grouphead h2{min-width:0;overflow-wrap:anywhere}.grouphead .jump{padding-block:8px}.tool .links{gap:6px 14px}nav.crumb{font-size:14px}.tool .links a{max-width:100%}}
+@media(max-width:440px){#controls .filters{grid-template-columns:minmax(0,1fr)}#finder .hint a{margin-left:0}#actions button{font-size:14px;padding:9px}#results{width:100%}#portfolio-head>.mast .msub span{font-size:9px!important;letter-spacing:.13em!important}}
+@media print{#controls,#about,.tool .mode{display:none!important}details,summary,summary b,summary small,main section.group .tool .in p{color:black!important}details::details-content{display:block!important;content-visibility:visible!important}.tool .links .outlink{color:black!important}}
+</style></head>
+<body data-directory="missing-people"><a class="skip" href="#finder">Skip to directory</a>
+<header class="wrap" id="portfolio-head"><div class="mast"><h1 class="mname">Missing People</h1><div class="msub"><i></i><span>Case searches and family tracing</span><i></i></div><span class="mflags" aria-hidden="true"></span></div></header>
+<main id="top" class="wrap">
+<nav class="crumb" aria-label="Tools navigation"><a href="/#tools">← Home</a><a href="/hidden-information-tools/">All tools</a><a href="/hidden-information-tools/data-recovery/">Recovery &amp; erasure</a><a href="/hidden-information-tools/internet-search/">Internet search</a><a href="/hidden-information-tools/webcams/">Webcams</a></nav>
+<section class="box" id="finder" aria-labelledby="guide">
+<h2 id="guide">100 ways to search for someone</h2>
+<p class="intro">Find the right place to check an appeal, report information or reconnect with a relative. Search by location, organization or type of help.</p>
+<p class="guide"><b>Immediate danger in the U.S.?</b> <a href="https://www.911.gov/calling-911/" class="" target="_blank" rel="noopener noreferrer">Call 911 <span aria-hidden="true">↗</span></a>. For a missing child, contact local law enforcement immediately, then <a href="https://www.missingkids.org/gethelpnow/isyourchildmissing" class="" target="_blank" rel="noopener noreferrer">NCMEC <span aria-hidden="true">↗</span></a> at <a href="tel:+18008435678">1-800-843-5678</a>. Elsewhere, use local emergency services.</p>
+<div id="controls" hidden><div class="filters" style="--count:3">
+<label>Search this directory<input id="search" type="search" placeholder="Try Rhode Island, children or adoption" maxlength="180" spellcheck="false" autocomplete="off"></label><label>Subject<select id="category"><option value="">All subjects</option><option>National cases</option><option>Children</option><option>International appeals</option><option>Cold cases</option><option>Unidentified people</option><option>US alerts</option><option>US state cases</option><option>Family tracing</option><option>Reunion registries</option><option>Historical records</option></select></label><label>Coverage<select id="goal"><option value="">All regions</option><option>US &amp; Canada</option><option>Worldwide</option><option>Other regions</option></select></label><label>Access<select id="access"><option value="">All access</option><option>Account or limits</option><option>Case access</option><option>Public web</option></select></label></div>
+<div id="actions"><button id="saved" type="button" aria-pressed="false">Saved</button><button id="reset" type="button">Reset filters</button><button id="export" type="button">Export CSV</button><span id="results" role="status">100 of 100 shown</span></div>
+<p id="storage" role="status" hidden>Browser storage is unavailable. Saved links will last only on this page.</p></div>
+<p class="hint"><b>Quick links</b> &nbsp; <a href="#tool-326">NamUs</a> · <a href="#tool-327">Missing children</a> · <a href="#tool-329">INTERPOL</a> · <a href="#tool-342">Rhode Island</a> · <a href="#tool-387">Separated families</a></p>
+<noscript><p>Open any listing below. Use your browser’s Find command to search.</p></noscript></section>
+<div id="empty" class="box" hidden>No matches for these filters.<br><button id="clear" type="button">Show all 100</button></div>
+<section class="group" aria-labelledby="heading-0"><div class="grouphead"><h2 id="heading-0">National cases <span class="subtotal">5</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-326" data-category="National cases" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>NamUs</b><small>Start with the national system for missing people and unidentified or unclaimed remains.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · namus.nij.ojp.gov</p><p class="caveat">Some case details are restricted to qualified users. A search result is a lead.</p>
+<div class="links"><a href="https://namus.nij.ojp.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-326" aria-label="Direct link to NamUs">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-328" data-category="National cases" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>FBI Kidnappings &amp; Missing Persons</b><small>Check FBI appeals and case posters for the investigating office and official tip route.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · fbi.gov</p><p class="caveat">Only selected federal appeals appear here.</p>
+<div class="links"><a href="https://www.fbi.gov/wanted/kidnap" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-328" aria-label="Direct link to FBI Kidnappings &amp; Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-332" data-category="National cases" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>BIA Missing and Murdered Unit</b><small>Review federal appeals concerning Indigenous people and use the unit’s official tip channel.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · bia.gov</p><p class="caveat">The published cases include homicides as well as disappearances.</p>
+<div class="links"><a href="https://www.bia.gov/service/mmu/missing-murdered-cases" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-332" aria-label="Direct link to BIA Missing and Murdered Unit">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-333" data-category="National cases" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>Black and Missing Foundation</b><small>Search community appeals for missing people of color and compare details with an official police notice.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · blackandmissinginc.com</p><p class="caveat">Coverage depends on reports shared with the foundation.</p>
+<div class="links"><a href="https://www.blackandmissinginc.com/search/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-333" aria-label="Direct link to Black and Missing Foundation">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-338" data-category="National cases" data-access="Account or limits" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>Missing People in America</b><small>Use the directory and map to locate a public appeal by region or case type.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Account or limits · missingpeopleinamerica.org</p><p class="caveat">Check status with the issuing agency before circulating a community poster.</p>
+<div class="links"><a href="https://www.missingpeopleinamerica.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-338" aria-label="Direct link to Missing People in America">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-1"><div class="grouphead"><h2 id="heading-1">Children <span class="subtotal">14</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-327" data-category="Children" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>NCMEC Missing Posters</b><small>Find an official child poster by name or place and use the reporting contact on the current poster.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · missingkids.org</p><p class="caveat">Some cases are withheld from public display.</p>
+<div class="links"><a href="https://www.missingkids.org/gethelpnow/search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-327" aria-label="Direct link to NCMEC Missing Posters">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-330" data-category="Children" data-access="Public web" data-terms="Worldwide Worldwide" data-goal="Worldwide">
+<summary><span><b>Global Missing Children’s Network</b><small>Open the international database or choose a participating country to find its child alerts.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · globalmissingkids.org</p><p class="caveat">Member agencies decide which cases to make public.</p>
+<div class="links"><a href="https://globalmissingkids.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-330" aria-label="Direct link to Global Missing Children’s Network">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-331" data-category="Children" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>Active AMBER Alerts</b><small>Check whether a circulating child abduction alert is still listed as active.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · missingkids.org</p><p class="caveat">Many missing-child cases do not meet AMBER criteria.</p>
+<div class="links"><a href="https://www.missingkids.org/gethelpnow/amber" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-331" aria-label="Direct link to Active AMBER Alerts">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-339" data-category="Children" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>Polly Klaas Foundation</b><small>Review a child’s public case page and check the foundation’s route for reporting information.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · pollyklaas.org</p><p class="caveat">The archive covers children featured by the foundation.</p>
+<div class="links"><a href="https://www.pollyklaas.org/missing-children/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-339" aria-label="Direct link to Polly Klaas Foundation">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-342" data-category="Children" data-access="Public web" data-terms="US &amp; Canada Rhode Island, US" data-goal="US &amp; Canada">
+<summary><span><b>Rhode Island Missing Children Clearinghouse</b><small>Find the State Police clearinghouse for a child’s case, referrals and help with existing reports.</small></span><span class="mode">Rhode Island, US</span></summary>
+<div class="in"><p class="info">Public web · risp.ri.gov</p><p class="caveat">The page provides an intake route. It is not a complete roster.</p>
+<div class="links"><a href="https://risp.ri.gov/safety-education/missing-person-programs/missing-children" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-342" aria-label="Direct link to Rhode Island Missing Children Clearinghouse">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-362" data-category="Children" data-access="Public web" data-terms="US &amp; Canada Hawaii, US" data-goal="US &amp; Canada">
+<summary><span><b>Hawaii Missing Child Center</b><small>Find Hawaii’s statewide child poster program and clearinghouse contact for a case.</small></span><span class="mode">Hawaii, US</span></summary>
+<div class="in"><p class="info">Public web · ag.hawaii.gov</p><p class="caveat">A published poster depends on agency coordination.</p>
+<div class="links"><a href="https://ag.hawaii.gov/cpja/mcch/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-362" aria-label="Direct link to Hawaii Missing Child Center">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-373" data-category="Children" data-access="Public web" data-terms="US &amp; Canada Canada" data-goal="US &amp; Canada">
+<summary><span><b>MissingKids.ca</b><small>Check the national children’s database for photos, current posters and reporting instructions.</small></span><span class="mode">Canada</span></summary>
+<div class="in"><p class="info">Public web · missingkids.ca</p><p class="caveat">Use the current case page when a shared poster has no date.</p>
+<div class="links"><a href="https://www.missingkids.ca/en/missing-children-database/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-373" aria-label="Direct link to MissingKids.ca">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-374" data-category="Children" data-access="Public web" data-terms="US &amp; Canada Québec, Canada" data-goal="US &amp; Canada">
+<summary><span><b>Missing Children’s Network Québec</b><small>Review Québec appeals and use the organization’s help options for families.</small></span><span class="mode">Québec, Canada</span></summary>
+<div class="in"><p class="info">Public web · missingchildrensnetwork.ngo</p><p class="caveat">The regional collection is distinct from its national links.</p>
+<div class="links"><a href="https://missingchildrensnetwork.ngo/missing-children-cases/in-quebec/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-374" aria-label="Direct link to Missing Children’s Network Québec">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-378" data-category="Children" data-access="Public web" data-terms="Other regions Belgium" data-goal="Other regions">
+<summary><span><b>Child Focus</b><small>Browse the Belgian foundation’s French-language disappearance notices and individual appeals.</small></span><span class="mode">Belgium</span></summary>
+<div class="in"><p class="info">Public web · childfocus.be</p><p class="caveat">The public list contains only appeals cleared for distribution.</p>
+<div class="links"><a href="https://childfocus.be/fr-be/Disparitions/Toutes-les-disparitions" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-378" aria-label="Direct link to Child Focus">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-380" data-category="Children" data-access="Public web" data-terms="Other regions France" data-goal="Other regions">
+<summary><span><b>116 000 Enfants Disparus</b><small>Browse French child search notices and use the appeal’s official reporting route.</small></span><span class="mode">France</span></summary>
+<div class="in"><p class="info">Public web · 116000enfantsdisparus.fr</p><p class="caveat">The public gallery is narrower than the helpline’s caseload.</p>
+<div class="links"><a href="https://116000enfantsdisparus.fr/avis-de-recherche/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-380" aria-label="Direct link to 116 000 Enfants Disparus">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-385" data-category="Children" data-access="Public web" data-terms="Other regions Europe" data-goal="Other regions">
+<summary><span><b>Missing Children Europe</b><small>Select a country to identify the organization operating its 116 000 missing-child hotline.</small></span><span class="mode">Europe</span></summary>
+<div class="in"><p class="info">Public web · missingchildreneurope.eu</p><p class="caveat">The directory routes requests to local teams and does not list every case.</p>
+<div class="links"><a href="https://missingchildreneurope.eu/hotline-116-000/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-385" aria-label="Direct link to Missing Children Europe">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-411" data-category="Children" data-access="Public web" data-terms="Other regions South Korea" data-goal="Other regions">
+<summary><span><b>Safety Dream National Police Agency</b><small>Check police notices for missing children and compare them with notices of people found in protective care.</small></span><span class="mode">South Korea</span></summary>
+<div class="in"><p class="info">Public web · safe182.go.kr</p><p class="caveat">The search controls are in Korean and distinguish missing cases from people already in care.</p>
+<div class="links"><a href="https://www.safe182.go.kr/home/lcm/lcmMssList.do" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-411" aria-label="Direct link to Safety Dream National Police Agency">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-417" data-category="Children" data-access="Public web" data-terms="Other regions Bolivia" data-goal="Other regions">
+<summary><span><b>Alerta Juliana</b><small>Review the Bolivian police’s priority alerts and official posters for missing children and teenagers.</small></span><span class="mode">Bolivia</span></summary>
+<div class="in"><p class="info">Public web · juliana.policia.bo</p><p class="caveat">The alert program focuses on minors and does not provide a general adult registry.</p>
+<div class="links"><a href="https://juliana.policia.bo/public/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-417" aria-label="Direct link to Alerta Juliana">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-422" data-category="Children" data-access="Public web" data-terms="Other regions Guatemala" data-goal="Other regions">
+<summary><span><b>ALBA-KENETH</b><small>Search official child disappearance alerts and open the corresponding poster to verify a public appeal.</small></span><span class="mode">Guatemala</span></summary>
+<div class="in"><p class="info">Public web · albakeneth.gob.gt</p><p class="caveat">The search requires JavaScript and covers missing or abducted children and adolescents.</p>
+<div class="links"><a href="https://albakeneth.gob.gt/buscar-una-alerta/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-422" aria-label="Direct link to ALBA-KENETH">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-2"><div class="grouphead"><h2 id="heading-2">International appeals <span class="subtotal">23</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-329" data-category="International appeals" data-access="Public web" data-terms="Worldwide Worldwide" data-goal="Worldwide">
+<summary><span><b>INTERPOL Yellow Notices</b><small>Look for a published international alert about a missing person or someone who cannot identify themselves.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · interpol.int</p><p class="caveat">Only notices released to the public appear in the search.</p>
+<div class="links"><a href="https://www.interpol.int/en/How-we-work/Notices/Yellow-Notices/View-Yellow-Notices" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-329" aria-label="Direct link to INTERPOL Yellow Notices">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-372" data-category="International appeals" data-access="Public web" data-terms="US &amp; Canada Canada" data-goal="US &amp; Canada">
+<summary><span><b>Canada’s Missing</b><small>Search the national collection of missing people and unidentified remains.</small></span><span class="mode">Canada</span></summary>
+<div class="in"><p class="info">Public web · canadasmissing.ca</p><p class="caveat">Only cases approved for public access appear.</p>
+<div class="links"><a href="https://canadasmissing.ca/index-eng.htm?lang=eng" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-372" aria-label="Direct link to Canada’s Missing">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-375" data-category="International appeals" data-access="Public web" data-terms="Other regions United Kingdom" data-goal="Other regions">
+<summary><span><b>Missing People Appeal Search</b><small>Search published appeals from the British charity and send information through its contact route.</small></span><span class="mode">United Kingdom</span></summary>
+<div class="in"><p class="info">Public web · missingpeople.org.uk</p><p class="caveat">Some families choose to keep an appeal private.</p>
+<div class="links"><a href="https://www.missingpeople.org.uk/appeal-search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-375" aria-label="Direct link to Missing People Appeal Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-376" data-category="International appeals" data-access="Public web" data-terms="Other regions Northern Ireland, UK" data-goal="Other regions">
+<summary><span><b>PSNI Missing Persons</b><small>Review current Northern Ireland police appeals for case updates and incident references.</small></span><span class="mode">Northern Ireland, UK</span></summary>
+<div class="in"><p class="info">Public web · psni.police.uk</p><p class="caveat">Police news pages can change when a case is resolved.</p>
+<div class="links"><a href="https://www.psni.police.uk/news/missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-376" aria-label="Direct link to PSNI Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-379" data-category="International appeals" data-access="Public web" data-terms="Other regions Netherlands" data-goal="Other regions">
+<summary><span><b>Politie Vermist</b><small>Check official Dutch police missing-person notices and look for updates to a published appeal.</small></span><span class="mode">Netherlands</span></summary>
+<div class="in"><p class="info">Public web · politie.nl</p><p class="caveat">The portal uses Dutch terms and includes selected cases.</p>
+<div class="links"><a href="https://www.politie.nl/vermist/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-379" aria-label="Direct link to Politie Vermist">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-381" data-category="International appeals" data-access="Public web" data-terms="Other regions Spain" data-goal="Other regions">
+<summary><span><b>CNDES Personas Desaparecidas</b><small>Filter Spain’s national search by age group and check whether a case is marked located.</small></span><span class="mode">Spain</span></summary>
+<div class="in"><p class="info">Public web · cndes-web.ses.mir.es</p><p class="caveat">The site also displays resolved cases. Check the status first.</p>
+<div class="links"><a href="https://cndes-web.ses.mir.es/publico/cndes/desaparecidos" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-381" aria-label="Direct link to CNDES Personas Desaparecidas">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-382" data-category="International appeals" data-access="Public web" data-terms="Other regions Poland" data-goal="Other regions">
+<summary><span><b>ITAKA Missing Persons Database</b><small>Review appeals in the Polish foundation’s database using the name as spelled locally.</small></span><span class="mode">Poland</span></summary>
+<div class="in"><p class="info">Public web · zaginieni.pl</p><p class="caveat">An alternative spelling may require another search.</p>
+<div class="links"><a href="https://zaginieni.pl/baza-zaginionych/przejrzyj-baze-zaginionych/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-382" aria-label="Direct link to ITAKA Missing Persons Database">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-383" data-category="International appeals" data-access="Public web" data-terms="Other regions Sweden" data-goal="Other regions">
+<summary><span><b>Missing People Sweden</b><small>Review the charity’s public appeals and regional search notices under Efterlysningar.</small></span><span class="mode">Sweden</span></summary>
+<div class="in"><p class="info">Public web · missingpeople.se</p><p class="caveat">Consult the latest notice before sharing or attending a search.</p>
+<div class="links"><a href="https://www.missingpeople.se/efterlysningar/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-383" aria-label="Direct link to Missing People Sweden">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-384" data-category="International appeals" data-access="Public web" data-terms="Other regions Slovenia" data-goal="Other regions">
+<summary><span><b>Slovenian Police Missing Persons</b><small>Check the national police list titled Pogrešane osebe for a public appeal.</small></span><span class="mode">Slovenia</span></summary>
+<div class="in"><p class="info">Public web · policija.si</p><p class="caveat">Some notice text remains in Slovenian.</p>
+<div class="links"><a href="https://www.policija.si/eng/?Itemid=425&amp;option=com_tiralice&amp;view=tiralice" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-384" aria-label="Direct link to Slovenian Police Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-406" data-category="International appeals" data-access="Public web" data-terms="Other regions New South Wales, Australia" data-goal="Other regions">
+<summary><span><b>NSW Police Missing Persons Enquiry</b><small>Browse public appeals or narrow the list by where and when someone went missing.</small></span><span class="mode">New South Wales, Australia</span></summary>
+<div class="in"><p class="info">Public web · apps.police.nsw.gov.au</p><p class="caveat">The registry warns that the search may omit some missing person reports.</p>
+<div class="links"><a href="https://apps.police.nsw.gov.au/missingpersonsenquiry/Search.jsp" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-406" aria-label="Direct link to NSW Police Missing Persons Enquiry">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-408" data-category="International appeals" data-access="Public web" data-terms="Other regions New Zealand" data-goal="Other regions">
+<summary><span><b>New Zealand Police Missing Persons List</b><small>Filter police appeals by location and category to find the relevant published notice.</small></span><span class="mode">New Zealand</span></summary>
+<div class="in"><p class="info">Public web · police.govt.nz</p><p class="caveat">Police only publish cases cleared for public display.</p>
+<div class="links"><a href="https://www.police.govt.nz/missing-persons/missing-persons-list" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-408" aria-label="Direct link to New Zealand Police Missing Persons List">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-409" data-category="International appeals" data-access="Public web" data-terms="Other regions India" data-goal="Other regions">
+<summary><span><b>Delhi Police ZIPNET Missing Persons</b><small>Filter missing person reports from participating police units by date range, state or station.</small></span><span class="mode">India</span></summary>
+<div class="in"><p class="info">Public web · zipnet.delhipolice.gov.in</p><p class="caveat">The search covers records supplied to ZIPNET and may omit a locally filed report.</p>
+<div class="links"><a href="https://zipnet.delhipolice.gov.in/victims/missingpersons/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-409" aria-label="Direct link to Delhi Police ZIPNET Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-410" data-category="International appeals" data-access="Public web" data-terms="Other regions Japan" data-goal="Other regions">
+<summary><span><b>Japan National Police Agency missing person appeals</b><small>Select a prefecture to reach its police department’s missing person notices.</small></span><span class="mode">Japan</span></summary>
+<div class="in"><p class="info">Public web · npa.go.jp</p><p class="caveat">The Japanese directory links to separate local pages with varying coverage.</p>
+<div class="links"><a href="https://www.npa.go.jp/bureau/safetylife/fumei/index.html" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-410" aria-label="Direct link to Japan National Police Agency missing person appeals">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-412" data-category="International appeals" data-access="Public web" data-terms="Other regions Taiwan" data-goal="Other regions">
+<summary><span><b>Taiwan National Police Agency Missing Persons Search</b><small>Search public notices by city or county and month range using the local calendar.</small></span><span class="mode">Taiwan</span></summary>
+<div class="in"><p class="info">Public web · eze8.npa.gov.tw</p><p class="caveat">Protected cases and notices withheld at the family’s request are excluded.</p>
+<div class="links"><a href="https://eze8.npa.gov.tw/E82OpendataWebE/missingPerson" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-412" aria-label="Direct link to Taiwan National Police Agency Missing Persons Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-413" data-category="International appeals" data-access="Public web" data-terms="Other regions Hong Kong" data-goal="Other regions">
+<summary><span><b>Hong Kong Police Missing Persons Units</b><small>Locate the correct regional police unit to file a report or provide information about an existing appeal.</small></span><span class="mode">Hong Kong</span></summary>
+<div class="in"><p class="info">Public web · police.gov.hk</p><p class="caveat">The page gives reporting contacts and guidance. Public notices are listed separately.</p>
+<div class="links"><a href="https://www.police.gov.hk/ppp_en/06_appeals_public/missing/mpu.html" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-413" aria-label="Direct link to Hong Kong Police Missing Persons Units">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-416" data-category="International appeals" data-access="Public web" data-terms="Other regions Argentina" data-goal="Other regions">
+<summary><span><b>SIFEBU</b><small>Browse the federal search system’s published cases and open the official notice for a possible match.</small></span><span class="mode">Argentina</span></summary>
+<div class="in"><p class="info">Public web · argentina.gob.ar</p><p class="caveat">The public list covers selected notices, so an absent entry cannot rule out a report.</p>
+<div class="links"><a href="https://www.argentina.gob.ar/seguridad/personasextraviadas" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-416" aria-label="Direct link to SIFEBU">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-418" data-category="International appeals" data-access="Public web" data-terms="Other regions Brazil" data-goal="Other regions">
+<summary><span><b>Cadastro Nacional de Pessoas Desaparecidas</b><small>Review public police notices and use the official contact shown on a matching poster to pass along a lead.</small></span><span class="mode">Brazil</span></summary>
+<div class="in"><p class="info">Public web · cnpd.mj.gov.br</p><p class="caveat">Police publish posters after case review and family authorization, so some reports remain private.</p>
+<div class="links"><a href="https://cnpd.mj.gov.br/painel-publico" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-418" aria-label="Direct link to Cadastro Nacional de Pessoas Desaparecidas">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-419" data-category="International appeals" data-access="Public web" data-terms="Other regions Brazil, Paraná" data-goal="Other regions">
+<summary><span><b>Desaparecidos Paraná</b><small>Search Paraná police records by name or the municipality where someone was last seen.</small></span><span class="mode">Brazil, Paraná</span></summary>
+<div class="in"><p class="info">Public web · desaparecidos.pr.gov.br</p><p class="caveat">The state service covers Paraná and requires a separate police report to add a missing person.</p>
+<div class="links"><a href="https://www.desaparecidos.pr.gov.br/desaparecidos/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-419" aria-label="Direct link to Desaparecidos Paraná">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-420" data-category="International appeals" data-access="Public web" data-terms="Other regions Colombia" data-goal="Other regions">
+<summary><span><b>SIRDEC public missing-person search</b><small>Check a reported disappearance using given names and the separate first and second surname fields.</small></span><span class="mode">Colombia</span></summary>
+<div class="in"><p class="info">Public web · siclico.medicinalegal.gov.co</p><p class="caveat">The search covers reports recorded in SIRDEC and cannot establish a person’s current location.</p>
+<div class="links"><a href="https://siclico.medicinalegal.gov.co/consultasPublicas/Desaparecidos.xhtml" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-420" aria-label="Direct link to SIRDEC public missing-person search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-421" data-category="International appeals" data-access="Public web" data-terms="Other regions Costa Rica" data-goal="Other regions">
+<summary><span><b>OIJ Personas Desaparecidas</b><small>Review adult disappearance notices from regional judicial investigators and check last-seen details against a possible lead.</small></span><span class="mode">Costa Rica</span></summary>
+<div class="in"><p class="info">Public web · sitiooij.poder-judicial.go.cr</p><p class="caveat">This section covers adults only, and older notices may no longer reflect case status.</p>
+<div class="links"><a href="https://sitiooij.poder-judicial.go.cr/index.php/comunicacion/personas-de-interes-policial/personas-desaparecidas-adultas" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-421" aria-label="Direct link to OIJ Personas Desaparecidas">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-423" data-category="International appeals" data-access="Public web" data-terms="Other regions Jamaica" data-goal="Other regions">
+<summary><span><b>Jamaica Constabulary Force Missing Persons</b><small>Browse the police listings by name and age and open the notice to check a possible match.</small></span><span class="mode">Jamaica</span></summary>
+<div class="in"><p class="info">Public web · jcf.gov.jm</p><p class="caveat">Published listings can lag case updates, so verify status with police before sharing an appeal.</p>
+<div class="links"><a href="https://jcf.gov.jm/missing-person-3/missing-persons/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-423" aria-label="Direct link to Jamaica Constabulary Force Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-424" data-category="International appeals" data-access="Public web" data-terms="Other regions Mexico" data-goal="Other regions">
+<summary><span><b>RNPDNO Consulta Pública</b><small>Check a missing-person report against the National Search Commission’s public register and compare the search folio.</small></span><span class="mode">Mexico</span></summary>
+<div class="in"><p class="info">Public web · consultapublicarnpdno.segob.gob.mx</p><p class="caveat">Several reports can concern one person and the public entry may show only the primary folio.</p>
+<div class="links"><a href="https://consultapublicarnpdno.segob.gob.mx/consulta" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-424" aria-label="Direct link to RNPDNO Consulta Pública">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-425" data-category="International appeals" data-access="Public web" data-terms="Other regions Panama" data-goal="Other regions">
+<summary><span><b>Procuraduría General de la Nación missing-person appeals</b><small>Review dated appeals from regional prosecutors and check which office requested help.</small></span><span class="mode">Panama</span></summary>
+<div class="in"><p class="info">Public web · ministeriopublico.gob.pa</p><p class="caveat">The archive contains past appeals and does not certify that every case remains open.</p>
+<div class="links"><a href="https://ministeriopublico.gob.pa/tag/desaparecidos/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-425" aria-label="Direct link to Procuraduría General de la Nación missing-person appeals">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-3"><div class="grouphead"><h2 id="heading-3">Cold cases <span class="subtotal">6</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-334" data-category="Cold cases" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>The Charley Project</b><small>Look up a long-running disappearance and reconstruct how the published account developed.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · charleyproject.org</p><p class="caveat">The project publicizes cases and does not investigate them.</p>
+<div class="links"><a href="https://charleyproject.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-334" aria-label="Direct link to The Charley Project">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-340" data-category="Cold cases" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>Uncovered Case Map</b><small>Find a cold case by geographic area and review the available timeline and source links.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · uncovered.com</p><p class="caveat">The map includes homicide cases. Check community contributions against primary records.</p>
+<div class="links"><a href="https://uncovered.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-340" aria-label="Direct link to Uncovered Case Map">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-341" data-category="Cold cases" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>The Vanished</b><small>Search episode notes for interviews or events missing from a brief public poster.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · thevanishedpodcast.com</p><p class="caveat">Archived reporting may predate a resolution. Confirm the current status with police.</p>
+<div class="links"><a href="https://www.thevanishedpodcast.com/episodes/tag/missing%2Bpersons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-341" aria-label="Direct link to The Vanished">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-354" data-category="Cold cases" data-access="Public web" data-terms="US &amp; Canada Minnesota, US" data-goal="US &amp; Canada">
+<summary><span><b>Minnesota BCA Unsolved Cases</b><small>Compare long-term disappearances with the bureau’s unidentified remains and homicide records.</small></span><span class="mode">Minnesota, US</span></summary>
+<div class="in"><p class="info">Public web · portal.dps.mn.gov</p><p class="caveat">Recent reports may not meet the criteria for this collection.</p>
+<div class="links"><a href="https://portal.dps.mn.gov/bca/unsolved-cases/gallery" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-354" aria-label="Direct link to Minnesota BCA Unsolved Cases">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-367" data-category="Cold cases" data-access="Public web" data-terms="US &amp; Canada Utah, US" data-goal="US &amp; Canada">
+<summary><span><b>Utah Cold Case Database</b><small>Compare published disappearances and unidentified remains cases in Utah’s cold case program.</small></span><span class="mode">Utah, US</span></summary>
+<div class="in"><p class="info">Public web · bci.utah.gov</p><p class="caveat">The database also includes homicides and cases seeking new leads.</p>
+<div class="links"><a href="https://bci.utah.gov/cold-cases/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-367" aria-label="Direct link to Utah Cold Case Database">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-371" data-category="Cold cases" data-access="Public web" data-terms="US &amp; Canada Colorado, US" data-goal="US &amp; Canada">
+<summary><span><b>Colorado Cold Case Files</b><small>Choose the case search to separate missing-person reports from unsolved homicides.</small></span><span class="mode">Colorado, US</span></summary>
+<div class="in"><p class="info">Public web · apps.colorado.gov</p><p class="caveat">The homepage can feature unrelated types of open cases.</p>
+<div class="links"><a href="https://apps.colorado.gov/apps/coldcase/index.html" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-371" aria-label="Direct link to Colorado Cold Case Files">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-4"><div class="grouphead"><h2 id="heading-4">Unidentified people <span class="subtotal">3</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-335" data-category="Unidentified people" data-access="Public web" data-terms="Worldwide International" data-goal="Worldwide">
+<summary><span><b>The Doe Network</b><small>Compare missing and unidentified case files by geography, surname or chronology.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Public web · doenetwork.org</p><p class="caveat">Send a possible match for review. Only authorities can confirm an identification.</p>
+<div class="links"><a href="https://www.doenetwork.org/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-335" aria-label="Direct link to The Doe Network">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-336" data-category="Unidentified people" data-access="Public web" data-terms="US &amp; Canada United States and Canada" data-goal="US &amp; Canada">
+<summary><span><b>DNA Doe Project</b><small>Browse active forensic genealogy projects for unidentified people and follow case updates.</small></span><span class="mode">United States and Canada</span></summary>
+<div class="in"><p class="info">Public web · dnadoeproject.org</p><p class="caveat">It covers cases accepted by the project and does not provide a general DNA search.</p>
+<div class="links"><a href="https://dnadoeproject.org/cases-active/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-336" aria-label="Direct link to DNA Doe Project">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-337" data-category="Unidentified people" data-access="Public web" data-terms="US &amp; Canada North America" data-goal="US &amp; Canada">
+<summary><span><b>DNASolves</b><small>Check the original agency listed in an Othram case announcement and follow any identification update.</small></span><span class="mode">North America</span></summary>
+<div class="in"><p class="info">Public web · dnasolves.com</p><p class="caveat">The selection reflects one lab’s projects, some of which are fundraisers.</p>
+<div class="links"><a href="https://dnasolves.com/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-337" aria-label="Direct link to DNASolves">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-5"><div class="grouphead"><h2 id="heading-5">US alerts <span class="subtotal">4</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-343" data-category="US alerts" data-access="Public web" data-terms="US &amp; Canada Rhode Island, US" data-goal="US &amp; Canada">
+<summary><span><b>Rhode Island Silver Alert</b><small>Check the state’s missing senior alert criteria and which agency can initiate an alert.</small></span><span class="mode">Rhode Island, US</span></summary>
+<div class="in"><p class="info">Public web · risp.ri.gov</p><p class="caveat">Only law enforcement can activate the program.</p>
+<div class="links"><a href="https://risp.ri.gov/safety-education/missing-person-programs/silver-alert?language=en" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-343" aria-label="Direct link to Rhode Island Silver Alert">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-348" data-category="US alerts" data-access="Public web" data-terms="US &amp; Canada Virginia, US" data-goal="US &amp; Canada">
+<summary><span><b>Virginia State Police Alerts</b><small>Check active AMBER, critically missing adult and autism-related alerts in one place.</small></span><span class="mode">Virginia, US</span></summary>
+<div class="in"><p class="info">Public web · alerts.vsp.virginia.gov</p><p class="caveat">A blank alert board does not mean there are no missing-person reports.</p>
+<div class="links"><a href="https://alerts.vsp.virginia.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-348" aria-label="Direct link to Virginia State Police Alerts">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-360" data-category="US alerts" data-access="Public web" data-terms="US &amp; Canada Washington, US" data-goal="US &amp; Canada">
+<summary><span><b>Washington State Patrol Alerts</b><small>Check the state patrol’s alerts and missing-person unit for a recent public notice.</small></span><span class="mode">Washington, US</span></summary>
+<div class="in"><p class="info">Public web · wsp.wa.gov</p><p class="caveat">Alerts cover selected cases and can be cancelled as reports change.</p>
+<div class="links"><a href="https://wsp.wa.gov/crime/alerts-missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-360" aria-label="Direct link to Washington State Patrol Alerts">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-368" data-category="US alerts" data-access="Public web" data-terms="US &amp; Canada Idaho, US" data-goal="US &amp; Canada">
+<summary><span><b>Idaho Missing Persons and Alerts</b><small>Check alerts or open the police search for missing and unidentified people.</small></span><span class="mode">Idaho, US</span></summary>
+<div class="in"><p class="info">Public web · isp.idaho.gov</p><p class="caveat">The active alert list covers fewer cases than the search system.</p>
+<div class="links"><a href="https://isp.idaho.gov/alerts/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-368" aria-label="Direct link to Idaho Missing Persons and Alerts">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-6"><div class="grouphead"><h2 id="heading-6">US state cases <span class="subtotal">21</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-344" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Massachusetts, US" data-goal="US &amp; Canada">
+<summary><span><b>Massachusetts State Police Missing Persons</b><small>Find the state reporting contact and the search route Massachusetts recommends for existing cases.</small></span><span class="mode">Massachusetts, US</span></summary>
+<div class="in"><p class="info">Public web · mass.gov</p><p class="caveat">The state directs database searches to NamUs.</p>
+<div class="links"><a href="https://www.mass.gov/info-details/missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-344" aria-label="Direct link to Massachusetts State Police Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-345" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Maine, US" data-goal="US &amp; Canada">
+<summary><span><b>Maine State Police Missing Persons</b><small>Browse state police missing-person files for the last confirmed circumstances and investigating unit.</small></span><span class="mode">Maine, US</span></summary>
+<div class="in"><p class="info">Public web · www1.maine.gov</p><p class="caveat">This is a selection of unresolved investigations.</p>
+<div class="links"><a href="https://www1.maine.gov/dps/msp/investigation-traffic/major-crime-units/unsolved/missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-345" aria-label="Direct link to Maine State Police Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-346" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada New York, US" data-goal="US &amp; Canada">
+<summary><span><b>New York Missing Persons Clearinghouse</b><small>Look up the clearinghouse’s case resources and services for vulnerable missing adults and children.</small></span><span class="mode">New York, US</span></summary>
+<div class="in"><p class="info">Public web · criminaljustice.ny.gov</p><p class="caveat">Different alert programs have separate eligibility conditions.</p>
+<div class="links"><a href="https://www.criminaljustice.ny.gov/missing/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-346" aria-label="Direct link to New York Missing Persons Clearinghouse">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-347" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Maryland, US" data-goal="US &amp; Canada">
+<summary><span><b>Maryland Missing Persons List</b><small>Review the state list and identify the proper contact for information on a case.</small></span><span class="mode">Maryland, US</span></summary>
+<div class="in"><p class="info">Public web · mdsp.maryland.gov</p><p class="caveat">Check the latest entry before sharing any older notice.</p>
+<div class="links"><a href="https://mdsp.maryland.gov/community-services/marylands-missing-persons-list" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-347" aria-label="Direct link to Maryland Missing Persons List">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-349" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Georgia, US" data-goal="US &amp; Canada">
+<summary><span><b>Georgia Bureau of Investigation</b><small>Compare the state case table by last-seen date and open an individual case for context.</small></span><span class="mode">Georgia, US</span></summary>
+<div class="in"><p class="info">Public web · gbi.georgia.gov</p><p class="caveat">The GBI list is limited to its published cases.</p>
+<div class="links"><a href="https://gbi.georgia.gov/cases/missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-349" aria-label="Direct link to Georgia Bureau of Investigation">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-350" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Florida, US" data-goal="US &amp; Canada">
+<summary><span><b>Florida MEPIC</b><small>Narrow missing and unidentified records by category, name or county and check active alerts.</small></span><span class="mode">Florida, US</span></summary>
+<div class="in"><p class="info">Public web · mepic.fdle.state.fl.us</p><p class="caveat">Cases with unknown locations can be missed by a county filter.</p>
+<div class="links"><a href="https://mepic.fdle.state.fl.us/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-350" aria-label="Direct link to Florida MEPIC">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-351" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Ohio, US" data-goal="US &amp; Canada">
+<summary><span><b>Ohio Attorney General Missing Persons Search</b><small>Search missing children and adults through the Bureau of Criminal Investigation.</small></span><span class="mode">Ohio, US</span></summary>
+<div class="in"><p class="info">Public web · ohioattorneygeneral.gov</p><p class="caveat">Published details can change as local agencies update their reports.</p>
+<div class="links"><a href="https://ohioattorneygeneral.gov/Law-Enforcement/Local-Law-Enforcement/Ohio-Missing-Persons/Missing-Persons-Search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-351" aria-label="Direct link to Ohio Attorney General Missing Persons Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-352" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Indiana, US" data-goal="US &amp; Canada">
+<summary><span><b>Indiana Missing Persons Bulletin</b><small>Search the current state police PDF for a name and identify the reporting police agency.</small></span><span class="mode">Indiana, US</span></summary>
+<div class="in"><p class="info">Public web · in.gov</p><p class="caveat">Check the bulletin date. Previously downloaded copies may be stale.</p>
+<div class="links"><a href="https://www.in.gov/isp/files/Indiana_Missing_Person_Bulletin.pdf" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-352" aria-label="Direct link to Indiana Missing Persons Bulletin">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-353" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Wisconsin, US" data-goal="US &amp; Canada">
+<summary><span><b>Wisconsin Missing Persons Clearinghouse</b><small>Filter state records by surname or county and switch to unidentified or unsolved cases where relevant.</small></span><span class="mode">Wisconsin, US</span></summary>
+<div class="in"><p class="info">Public web · missingpersons.doj.wi.gov</p><p class="caveat">These are separate lists and a search in one can miss records in another.</p>
+<div class="links"><a href="https://www.missingpersons.doj.wi.gov/wisconsin-missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-353" aria-label="Direct link to Wisconsin Missing Persons Clearinghouse">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-355" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Missouri, US" data-goal="US &amp; Canada">
+<summary><span><b>Missouri Highway Patrol Missing Persons</b><small>Switch between the children’s and adults’ lists or open the statewide case map.</small></span><span class="mode">Missouri, US</span></summary>
+<div class="in"><p class="info">Public web · mshp.dps.missouri.gov</p><p class="caveat">The patrol aggregates information from reporting agencies.</p>
+<div class="links"><a href="https://www.mshp.dps.missouri.gov/CJ51/Search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-355" aria-label="Direct link to Missouri Highway Patrol Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-356" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Iowa, US" data-goal="US &amp; Canada">
+<summary><span><b>Iowa Missing Person’s Database</b><small>Search by last contact date, originating agency or physical descriptors when a spelling is uncertain.</small></span><span class="mode">Iowa, US</span></summary>
+<div class="in"><p class="info">Public web · missingpersons.iowa.gov</p><p class="caveat">An incomplete or approximate descriptor can hide the correct record.</p>
+<div class="links"><a href="https://missingpersons.iowa.gov/missing-persons/current-missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-356" aria-label="Direct link to Iowa Missing Person’s Database">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-357" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Texas, US" data-goal="US &amp; Canada">
+<summary><span><b>Texas Missing Persons Online Bulletin</b><small>Try a known case number, alternate name or case type to locate a Texas bulletin.</small></span><span class="mode">Texas, US</span></summary>
+<div class="in"><p class="info">Public web · dps.texas.gov</p><p class="caveat">Confirm any likely match against the complete bulletin and agency details.</p>
+<div class="links"><a href="https://www.dps.texas.gov/apps/mpch/missingperson/mpindex" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-357" aria-label="Direct link to Texas Missing Persons Online Bulletin">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-358" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada California, US" data-goal="US &amp; Canada">
+<summary><span><b>California DOJ Missing Person Search</b><small>Check a California appeal against the attorney general’s published search records.</small></span><span class="mode">California, US</span></summary>
+<div class="in"><p class="info">Public web · oag.ca.gov</p><p class="caveat">A missing public entry does not rule out a police report.</p>
+<div class="links"><a href="https://oag.ca.gov/missing/search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-358" aria-label="Direct link to California DOJ Missing Person Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-359" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Oregon, US" data-goal="US &amp; Canada">
+<summary><span><b>Oregon Missing Children and Adults Clearinghouse</b><small>Find the state list and read how Oregon defines its county and date fields.</small></span><span class="mode">Oregon, US</span></summary>
+<div class="in"><p class="info">Public web · oregon.gov</p><p class="caveat">The listed county refers to residence when the person disappeared.</p>
+<div class="links"><a href="https://www.oregon.gov/osp/missing/Pages/clearinghousefunctions.aspx" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-359" aria-label="Direct link to Oregon Missing Children and Adults Clearinghouse">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-361" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Alaska, US" data-goal="US &amp; Canada">
+<summary><span><b>Alaska Missing Persons Bulletins</b><small>Read public bulletins issued when investigators believe a sighting or tip may help.</small></span><span class="mode">Alaska, US</span></summary>
+<div class="in"><p class="info">Public web · dps.alaska.gov</p><p class="caveat">The assigned agency decides when to request a bulletin.</p>
+<div class="links"><a href="https://dps.alaska.gov/ast/abi/mpbulletin/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-361" aria-label="Direct link to Alaska Missing Persons Bulletins">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-363" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Montana, US" data-goal="US &amp; Canada">
+<summary><span><b>Montana Missing Persons Database</b><small>Open the DOJ’s linked state database and review the missing-person program contacts.</small></span><span class="mode">Montana, US</span></summary>
+<div class="in"><p class="info">Public web · dojmt.gov</p><p class="caveat">The database opens on the state’s separate application site.</p>
+<div class="links"><a href="https://www.dojmt.gov/missing-persons/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-363" aria-label="Direct link to Montana Missing Persons Database">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-364" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada North Dakota, US" data-goal="US &amp; Canada">
+<summary><span><b>North Dakota Missing Persons</b><small>Check statewide public information and identify who should receive a possible lead.</small></span><span class="mode">North Dakota, US</span></summary>
+<div class="in"><p class="info">Public web · missingpersons.nd.gov</p><p class="caveat">The site directs information to law enforcement.</p>
+<div class="links"><a href="https://missingpersons.nd.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-364" aria-label="Direct link to North Dakota Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-365" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada South Dakota, US" data-goal="US &amp; Canada">
+<summary><span><b>South Dakota Missing Persons</b><small>Narrow records by reporting agency, name or age category.</small></span><span class="mode">South Dakota, US</span></summary>
+<div class="in"><p class="info">Public web · missingpersons.sd.gov</p><p class="caveat">Clear incomplete filters before ruling out a possible record.</p>
+<div class="links"><a href="https://missingpersons.sd.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-365" aria-label="Direct link to South Dakota Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-366" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Wyoming, US" data-goal="US &amp; Canada">
+<summary><span><b>Wyoming DCI Missing Persons</b><small>Review the state investigation division’s public list and associated reporting agencies.</small></span><span class="mode">Wyoming, US</span></summary>
+<div class="in"><p class="info">Public web · wyomingdci.wyo.gov</p><p class="caveat">Public summaries depend on information submitted by the originating agencies.</p>
+<div class="links"><a href="https://wyomingdci.wyo.gov/dci-homepage/missing-persons" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-366" aria-label="Direct link to Wyoming DCI Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-369" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Kansas, US" data-goal="US &amp; Canada">
+<summary><span><b>Kansas Bureau of Investigation</b><small>Search a last-seen date range or a known part of the person’s name.</small></span><span class="mode">Kansas, US</span></summary>
+<div class="in"><p class="info">Public web · kbi.ks.gov</p><p class="caveat">Enter at least one search field to retrieve results.</p>
+<div class="links"><a href="https://www.kbi.ks.gov/MissingPersons/Search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-369" aria-label="Direct link to Kansas Bureau of Investigation">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-370" data-category="US state cases" data-access="Public web" data-terms="US &amp; Canada Alabama, US" data-goal="US &amp; Canada">
+<summary><span><b>Alabama Missing Persons Search</b><small>Choose the state’s child, adult or endangered-person listings from its service menu.</small></span><span class="mode">Alabama, US</span></summary>
+<div class="in"><p class="info">Public web · app.alea.gov</p><p class="caveat">Different alert programs have their own pages and criteria.</p>
+<div class="links"><a href="https://app.alea.gov/community/Default.aspx" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-370" aria-label="Direct link to Alabama Missing Persons Search">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-7"><div class="grouphead"><h2 id="heading-7">Family tracing <span class="subtotal">11</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-377" data-category="Family tracing" data-access="Public web" data-terms="Other regions Ireland" data-goal="Other regions">
+<summary><span><b>National Missing Persons Helpline</b><small>Use the Irish helpline’s search options and reporting checklist for Gardaí.</small></span><span class="mode">Ireland</span></summary>
+<div class="in"><p class="info">Public web · missingpersons.ie</p><p class="caveat">A support organization cannot replace a police report.</p>
+<div class="links"><a href="https://www.missingpersons.ie/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-377" aria-label="Direct link to National Missing Persons Helpline">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-386" data-category="Family tracing" data-access="Case access" data-terms="US &amp; Canada United States and overseas" data-goal="US &amp; Canada">
+<summary><span><b>American Red Cross Restoring Family Links</b><small>Request help reconnecting with relatives separated by migration, war or an international disaster.</small></span><span class="mode">United States and overseas</span></summary>
+<div class="in"><p class="info">Case access · redcross.org</p><p class="caveat">Eligibility depends on how contact was lost.</p>
+<div class="links"><a href="https://www.redcross.org/about-us/our-work/international-services/restoring-family-links.html" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-386" aria-label="Direct link to American Red Cross Restoring Family Links">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-387" data-category="Family tracing" data-access="Public web" data-terms="Worldwide International" data-goal="Worldwide">
+<summary><span><b>ICRC Trace the Face</b><small>Look for a relative who has volunteered a photo while searching for their own family after migration.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Public web · tracetheface.familylinks.icrc.org</p><p class="caveat">Messages go to a caseworker. The photos show people doing the searching.</p>
+<div class="links"><a href="https://tracetheface.familylinks.icrc.org/how-does-it-works/?lang=en" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-387" aria-label="Direct link to ICRC Trace the Face">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-388" data-category="Family tracing" data-access="Case access" data-terms="Worldwide International" data-goal="Worldwide">
+<summary><span><b>ICMP Online Inquiry Center</b><small>Report a disappearance or check an inquiry through the International Commission on Missing Persons.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Case access · oic.icmp.int</p><p class="caveat">The available programs and public information depend on the country and case.</p>
+<div class="links"><a href="https://oic.icmp.int/index.php?lang=en&amp;w=mp_reg" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-388" aria-label="Direct link to ICMP Online Inquiry Center">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-389" data-category="Family tracing" data-access="Case access" data-terms="Other regions United Kingdom" data-goal="Other regions">
+<summary><span><b>Salvation Army Family Tracing</b><small>Ask a caseworker to trace a separated relative and mediate a possible reunion.</small></span><span class="mode">United Kingdom</span></summary>
+<div class="in"><p class="info">Case access · salvationarmy.org.uk</p><p class="caveat">The team reviews eligibility and a reunion depends on the other person’s wishes.</p>
+<div class="links"><a href="https://www.salvationarmy.org.uk/about-family-tracing" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-389" aria-label="Direct link to Salvation Army Family Tracing">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-390" data-category="Family tracing" data-access="Account or limits" data-terms="Worldwide International" data-goal="Worldwide">
+<summary><span><b>REFUNITE</b><small>Find the service’s access options for refugees trying to reconnect with separated family members.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Account or limits · refunite.org</p><p class="caveat">Reconnection depends on participation and access in the relevant region.</p>
+<div class="links"><a href="https://refunite.org/technology/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-390" aria-label="Direct link to REFUNITE">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-391" data-category="Family tracing" data-access="Case access" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>Red Cross Disaster Reunification</b><small>Find contact and reunification options when someone is unaccounted for after a disaster.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Case access · redcross.org</p><p class="caveat">Requests depend on the current disaster response and the information available.</p>
+<div class="links"><a href="https://www.redcross.org/get-help/disaster-relief-and-recovery-services/contact-and-locate-loved-ones.html" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-391" aria-label="Direct link to Red Cross Disaster Reunification">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-392" data-category="Family tracing" data-access="Case access" data-terms="US &amp; Canada Eastern United States" data-goal="US &amp; Canada">
+<summary><span><b>Salvation Army Eastern Territory Missing Persons</b><small>Check the program’s eligibility and application route for reconnecting with a family member.</small></span><span class="mode">Eastern United States</span></summary>
+<div class="in"><p class="info">Case access · salvationarmyusa.org</p><p class="caveat">Staff require the missing person’s consent to release personal information.</p>
+<div class="links"><a href="https://www.salvationarmyusa.org/usa-eastern-territory/missing-persons/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-392" aria-label="Direct link to Salvation Army Eastern Territory Missing Persons">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-407" data-category="Family tracing" data-access="Case access" data-terms="Other regions Australia" data-goal="Other regions">
+<summary><span><b>Australian Red Cross Find My Family</b><small>Request free, confidential family tracing or a message relay after conflict, disaster or migration.</small></span><span class="mode">Australia</span></summary>
+<div class="in"><p class="info">Case access · redcross.org.au</p><p class="caveat">People outside Australia should contact the Red Cross or Red Crescent in their own country.</p>
+<div class="links"><a href="https://www.redcross.org.au/migration/find-my-family-restoring-family-links/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-407" aria-label="Direct link to Australian Red Cross Find My Family">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-414" data-category="Family tracing" data-access="Case access" data-terms="Other regions Kenya" data-goal="Other regions">
+<summary><span><b>Kenya Red Cross Tracing Programme</b><small>Request help tracing a relative or exchanging family news after an emergency or displacement.</small></span><span class="mode">Kenya</span></summary>
+<div class="in"><p class="info">Case access · redcross.or.ke</p><p class="caveat">Staff handle individual requests and keep the tracing records outside public search.</p>
+<div class="links"><a href="https://redcross.or.ke/programmes/tracing-programme/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-414" aria-label="Direct link to Kenya Red Cross Tracing Programme">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-415" data-category="Family tracing" data-access="Case access" data-terms="Other regions Sudan" data-goal="Other regions">
+<summary><span><b>ICRC family tracing hotline via UNHCR Sudan</b><small>Find the in-country family tracing hotline and its operating hours for help reestablishing contact with relatives.</small></span><span class="mode">Sudan</span></summary>
+<div class="in"><p class="info">Case access · help.unhcr.org</p><p class="caveat">Only people calling from inside Sudan should use this hotline. The page directs overseas families to local offices.</p>
+<div class="links"><a href="https://help.unhcr.org/sudan/find-my-family/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-415" aria-label="Direct link to ICRC family tracing hotline via UNHCR Sudan">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-8"><div class="grouphead"><h2 id="heading-8">Reunion registries <span class="subtotal">4</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-393" data-category="Reunion registries" data-access="Case access" data-terms="Other regions England and Wales" data-goal="Other regions">
+<summary><span><b>Adoption Contact Register</b><small>Register a wish to connect with an adopted person or birth relative, or record a preference against contact.</small></span><span class="mode">England and Wales</span></summary>
+<div class="in"><p class="info">Case access · gov.uk</p><p class="caveat">The register has age and jurisdiction rules and may charge a fee.</p>
+<div class="links"><a href="https://www.gov.uk/adoption-records/the-adoption-contact-register" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-393" aria-label="Direct link to Adoption Contact Register">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-394" data-category="Reunion registries" data-access="Case access" data-terms="Other regions Scotland" data-goal="Other regions">
+<summary><span><b>Birthlink Adoption Contact Register</b><small>Check the Scottish register for the current procedure to record interest in contact after adoption.</small></span><span class="mode">Scotland</span></summary>
+<div class="in"><p class="info">Case access · birthlink.org.uk</p><p class="caveat">Birthlink notes a backlog after a service pause. Read the current update before applying.</p>
+<div class="links"><a href="https://birthlink.org.uk/services/adoption-contact-register/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-394" aria-label="Direct link to Birthlink Adoption Contact Register">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-395" data-category="Reunion registries" data-access="Account or limits" data-terms="Worldwide International" data-goal="Worldwide">
+<summary><span><b>Adopted.com</b><small>Compare adoption details with other participants seeking a family reunion.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Account or limits · adopted.com</p><p class="caveat">An account is required for some functions and some membership options cost money.</p>
+<div class="links"><a href="https://www.adopted.com/faqs.html" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-395" aria-label="Direct link to Adopted.com">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-396" data-category="Reunion registries" data-access="Case access" data-terms="Other regions Ireland" data-goal="Other regions">
+<summary><span><b>Birth Information and Tracing</b><small>Check the statutory tracing service or record a preference on Ireland’s Contact Preference Register.</small></span><span class="mode">Ireland</span></summary>
+<div class="in"><p class="info">Case access · birthinfo.ie</p><p class="caveat">Eligibility and procedures depend on the applicant’s relationship to the adoption.</p>
+<div class="links"><a href="https://www.birthinfo.ie/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-396" aria-label="Direct link to Birth Information and Tracing">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="group" aria-labelledby="heading-9"><div class="grouphead"><h2 id="heading-9">Historical records <span class="subtotal">9</span></h2><a class="jump" href="#finder">Filters ↑</a></div>
+<details class="tool" id="tool-397" data-category="Historical records" data-access="Account or limits" data-terms="Worldwide Worldwide" data-goal="Worldwide">
+<summary><span><b>FamilySearch Historical Records</b><small>Follow a family across census, vital or church records after losing track of a surname.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Account or limits · familysearch.org</p><p class="caveat">Some images require an account or access through a participating library.</p>
+<div class="links"><a href="https://www.familysearch.org/en/Search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-397" aria-label="Direct link to FamilySearch Historical Records">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-398" data-category="Historical records" data-access="Account or limits" data-terms="Other regions Scotland" data-goal="Other regions">
+<summary><span><b>Scotland’s People</b><small>Use the birth, marriage and death indexes to resolve a Scottish relative’s surname change.</small></span><span class="mode">Scotland</span></summary>
+<div class="in"><p class="info">Account or limits · scotlandspeople.gov.uk</p><p class="caveat">The link opens search guidance. Viewing records may require credits or an order.</p>
+<div class="links"><a href="https://www.scotlandspeople.gov.uk/index.php/news-and-articles/birth-marriage-and-death-records-search-tips" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-398" aria-label="Direct link to Scotland’s People">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-399" data-category="Historical records" data-access="Account or limits" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>Ellis Island Passenger Search</b><small>Check the ship, arrival date and family group on a New York immigration record.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Account or limits · statueofliberty.org</p><p class="caveat">A passenger list records one journey and does not establish later residence.</p>
+<div class="links"><a href="https://www.statueofliberty.org/discover/passenger-ship-search/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-399" aria-label="Direct link to Ellis Island Passenger Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-400" data-category="Historical records" data-access="Public web" data-terms="Other regions Europe" data-goal="Other regions">
+<summary><span><b>Arolsen Archives</b><small>Trace a relative displaced or persecuted during the Nazi era through surviving archival documents.</small></span><span class="mode">Europe</span></summary>
+<div class="in"><p class="info">Public web · arolsen-archives.org</p><p class="caveat">Some holdings remain outside the online archive.</p>
+<div class="links"><a href="https://arolsen-archives.org/en/search-explore/search-online-archive/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-400" aria-label="Direct link to Arolsen Archives">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-401" data-category="Historical records" data-access="Public web" data-terms="Worldwide International" data-goal="Worldwide">
+<summary><span><b>Yad Vashem Names Database</b><small>Compare Holocaust-era names, localities and testimonies for a missing relative.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Public web · collections.yadvashem.org</p><p class="caveat">Spellings and transliterations vary across testimony and archival sources.</p>
+<div class="links"><a href="https://collections.yadvashem.org/en/names/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-401" aria-label="Direct link to Yad Vashem Names Database">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-402" data-category="Historical records" data-access="Public web" data-terms="Worldwide International" data-goal="Worldwide">
+<summary><span><b>USHMM Survivors and Victims Database</b><small>Search Holocaust survivor and victim records for family members separated during the war.</small></span><span class="mode">International</span></summary>
+<div class="in"><p class="info">Public web · ushmm.org</p><p class="caveat">Some records and images require a separate request.</p>
+<div class="links"><a href="https://www.ushmm.org/remember/resources-holocaust-survivors-victims/database-of-holocaust-survivor-and-victim-names" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-402" aria-label="Direct link to USHMM Survivors and Victims Database">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-403" data-category="Historical records" data-access="Public web" data-terms="US &amp; Canada United States and overseas" data-goal="US &amp; Canada">
+<summary><span><b>Legacy Obituary Search</b><small>Check a newspaper death notice when a relative disappears from later family records.</small></span><span class="mode">United States and overseas</span></summary>
+<div class="in"><p class="info">Public web · legacy.com</p><p class="caveat">Newspaper participation varies. Verify a match against independent records.</p>
+<div class="links"><a href="https://www.legacy.com/obituaries/search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-403" aria-label="Direct link to Legacy Obituary Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-404" data-category="Historical records" data-access="Public web" data-terms="Worldwide Worldwide" data-goal="Worldwide">
+<summary><span><b>Find a Grave Memorial Search</b><small>Use the search guide to check cemetery memorials by name and approximate dates.</small></span><span class="mode">Worldwide</span></summary>
+<div class="in"><p class="info">Public web · support.findagrave.com</p><p class="caveat">Volunteer memorials can contain transcription errors.</p>
+<div class="links"><a href="https://support.findagrave.com/hc/en-us/articles/53933329331347-Memorial-Search" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-404" aria-label="Direct link to Find a Grave Memorial Search">Direct link</a><button hidden type="button">Save</button></div></div></details>
+<details class="tool" id="tool-405" data-category="Historical records" data-access="Public web" data-terms="US &amp; Canada United States" data-goal="US &amp; Canada">
+<summary><span><b>VA Nationwide Gravesite Locator</b><small>Search for a veteran or eligible family member by surname and birth or death date.</small></span><span class="mode">United States</span></summary>
+<div class="in"><p class="info">Public web · gravelocator.cem.va.gov</p><p class="caveat">Private burials outside the VA’s coverage may be absent.</p>
+<div class="links"><a href="https://gravelocator.cem.va.gov/" class="outlink" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a><a href="#tool-405" aria-label="Direct link to VA Nationwide Gravesite Locator">Direct link</a><button hidden type="button">Save</button></div></div></details></section>
+<section class="box" id="about"><h2>About this directory</h2><p>Use the agency listed on the current appeal to share leads privately. Avoid publishing sightings or personal details. Respect an adult’s decision to decline contact. Some services take requests through a caseworker. Historical records may help trace relatives, but cannot establish someone’s current whereabouts.</p><p class="soft">Sources reviewed December 29, 2026. Listings describe published information. Availability and performance can change. Search terms stay on this page. Saved links stay in this browser. CSV includes only the listings currently shown.</p></section>
+</main><footer><div class="wrap"><a href="/hidden-information-tools/">All tools</a><a href="#top">Back to top ↑</a></div></footer>
+<script>(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const box=$("controls"), q=$("search"), saved=$("saved"), status=$("results");
+const filters=Array.from(box.querySelectorAll("select"));
+const groups=Array.from(document.querySelectorAll(".group"));
+const rows=Array.from(document.querySelectorAll("details.tool"));
+const key="tools."+location.pathname.replace(/index\.html$/,"")+"v1";
+const stars=new Set();
+const norm=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0080-\uffff]+/g," ").trim();
+function storageNote(){$("storage").hidden=false}
+try {
+ const ids = JSON.parse(localStorage.getItem(key)||"[]");
+ if(Array.isArray(ids)) for(const id of ids) if(rows.some(r=>r.id===id))stars.add(id);
+} catch(e){storageNote()}
+const index=new Map();
+const text=(el,selector)=>el.querySelector(selector)?.textContent.trim()||"";
+function styleButton(r){
+ const b=r.querySelector("button"), on=stars.has(r.id);
+ b.setAttribute("aria-pressed",String(on));
+ b.textContent=on?"★ Saved":"☆ Save";
+ b.setAttribute("aria-label",(on?"Remove from saved — ":"Save — ")+text(r,"b"));
+}
+for(const r of rows){
+ const b=r.querySelector("button");
+ index.set(r,norm([r.id,r.textContent,Object.values(r.dataset).join(" "),r.querySelector(".outlink").hostname].join(" ")));
+ b.hidden=false;styleButton(r);
+ b.addEventListener("click",()=>{
+   if(stars.has(r.id))stars.delete(r.id);else stars.add(r.id);
+   try {localStorage.setItem(key,JSON.stringify([...stars]))}catch(e){storageNote()}
+   styleButton(r);render();
+   if(r.hidden)saved.focus();
+ });
+}
+function render(){
+ const words=norm(q.value).split(/\s+/);
+ let count=0;
+ for(const r of rows){
+   const hit=words.every(w=>index.get(r).includes(w)) && filters.every(f=>!f.value||r.dataset[f.id].split("|").includes(f.value)) && (saved.getAttribute("aria-pressed")!=="true"||stars.has(r.id));
+   r.hidden=!hit;if(hit)count++;
+ }
+ for(const group of groups){
+   const n=group.querySelectorAll("details:not([hidden])").length;
+   group.hidden=n===0;group.querySelector(".subtotal").textContent=n;
+ }
+ status.textContent=count+" of "+rows.length+" shown";
+ saved.textContent="Saved ("+stars.size+")";
+ $("empty").hidden=count>0;
+ $("export").disabled=!count;
+}
+function reset(){
+ q.value="";for(const f of filters)f.value="";
+ saved.setAttribute("aria-pressed","false");render();
+}
+function focusLink(){
+ const r=$(location.hash.slice(1));
+ if(!r||!index.has(r))return;
+ if(r.hidden)reset();
+ r.open=true;r.scrollIntoView({block:"start"});
+}
+function cell(v){
+ let s=String(v||"").trim();
+ if(/^[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+$("export").addEventListener("click",()=>{
+ const lines=[["ID","Name","Category","Task","Limit","Scope","Access","Provider details","Source","Reference","Repository","Review date","Saved"]];
+ for(const r of rows.filter(r=>!r.hidden)){
+   lines.push([r.id.slice(5),text(r,"b"),r.dataset.category,text(r,"small"),text(r,".caveat"),text(r,".mode"),r.dataset.access,text(r,".info"),r.querySelector(".outlink").href,r.querySelector(".ref")?.href||"",r.querySelector(".repo")?.href||"","2026-12-29",stars.has(r.id)?"yes":"no"]);
+ }
+ const file=new Blob(["\ufeff"+lines.map(line=>line.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const link=document.createElement("a");
+ link.download=document.body.dataset.directory+".csv";
+ link.href=URL.createObjectURL(file);document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+});
+for(const f of filters)f.addEventListener("change",render);
+q.addEventListener("input",render);
+saved.addEventListener("click",()=>{saved.setAttribute("aria-pressed",String(saved.getAttribute("aria-pressed")!=="true"));render()});
+$("reset").addEventListener("click",()=>{reset();q.focus()});
+$("clear").addEventListener("click",()=>{reset();q.focus()});
+for(const a of document.querySelectorAll('a[href^="#tool-"]'))a.addEventListener("click",()=>{if(a.hash===location.hash)focusLink()});
+window.addEventListener("hashchange",focusLink);
+box.hidden=false;render();focusLink();
+})();
+</script></body></html>
