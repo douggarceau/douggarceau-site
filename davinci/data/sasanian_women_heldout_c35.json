@@ -1,0 +1,151 @@
+{
+ "investigation": "INV-013",
+ "cycle": 35,
+ "prereg": "data/sasanian_women_prereg.json",
+ "exclusions": "British Museum seals (possible overlap with Brunner's comparison list); Carlos Museum 2012.044.152 ('Bust', sex not stated); Fitzwilliam O.40-1951 (no date or period); LACMA records with no design words",
+ "records": [
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89038",
+   "acc": "Fitzwilliam ANE.65.1982",
+   "design": "woman dancing",
+   "group": "woman alone",
+   "flower": false
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89268?format=txt",
+   "acc": "Fitzwilliam ANE.295.1982",
+   "design": "woman holding flower in archway",
+   "group": "woman alone",
+   "flower": true
+  },
+  {
+   "url": "https://hvrd.art/o/146551",
+   "acc": "Harvard 2002.50.101",
+   "design": "seated woman holding a flower under her nose",
+   "group": "woman alone",
+   "flower": true
+  },
+  {
+   "url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1999.6.50",
+   "acc": "Freer F1999.6.50",
+   "design": "standing female figure, braided hair, holding a flower",
+   "group": "woman alone",
+   "flower": true
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89175",
+   "acc": "Fitzwilliam ANE.202.1982",
+   "design": "Anahita standing holding lily",
+   "group": "goddess alone",
+   "flower": true
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/88840",
+   "acc": "Fitzwilliam ANE.182.1891",
+   "design": "two women facing, flower between",
+   "group": "two women",
+   "flower": true
+  },
+  {
+   "url": "https://art.thewalters.org/object/42.761/",
+   "acc": "Walters 42.761",
+   "design": "two seated figures facing (sex not stated)",
+   "group": "pair, sex unknown",
+   "flower": false
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89043",
+   "acc": "Fitzwilliam ANE.70.1982",
+   "design": "standing man holding lily (Anahita ?)",
+   "group": "man figure",
+   "flower": true
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89174",
+   "acc": "Fitzwilliam",
+   "design": "two magi at fire altar",
+   "group": "man figure",
+   "flower": false
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89172",
+   "acc": "Fitzwilliam",
+   "design": "magus before altar",
+   "group": "man figure",
+   "flower": false
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/88964",
+   "acc": "Fitzwilliam",
+   "design": "male bust",
+   "group": "man bust",
+   "flower": false
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/88860",
+   "acc": "Fitzwilliam",
+   "design": "male bust",
+   "group": "man bust",
+   "flower": false
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89032?format=txt",
+   "acc": "Fitzwilliam ANE.59.1982",
+   "design": "bearded male bust",
+   "group": "man bust",
+   "flower": false
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89031",
+   "acc": "Fitzwilliam ANE.58.1982",
+   "design": "bearded male bust",
+   "group": "man bust",
+   "flower": false
+  },
+  {
+   "url": "https://asia.si.edu/object/F1993.15.3",
+   "acc": "Freer F1993.15.3",
+   "design": "male bust, earring and necklace",
+   "group": "man bust",
+   "flower": false
+  },
+  {
+   "url": "https://art.thewalters.org/object/42.361/",
+   "acc": "Walters 42.361",
+   "design": "bust of a bearded man, legend",
+   "group": "man bust",
+   "flower": false
+  }
+ ],
+ "lone_women_strict": {
+  "n": 4,
+  "flower": 3,
+  "W1_at_least_half": true,
+  "W3": "untestable (n < 8)",
+  "binomial_p_vs_25pct_for_reference_only": 0.0508
+ },
+ "lone_women_with_goddess": {
+  "n": 5,
+  "flower": 4,
+  "W1_at_least_half": true,
+  "W3": "untestable (n < 8)",
+  "binomial_p_vs_25pct_for_reference_only": 0.0156
+ },
+ "W2": "untestable: 0 seals of a woman with a man found (3 needed)",
+ "Q063_exploratory": {
+  "men_full_figure": {
+   "n": 3,
+   "flower": 1
+  },
+  "men_bust": {
+   "n": 6,
+   "flower": 0
+  },
+  "lone_women_full_figure": {
+   "n": 4,
+   "flower": 3
+  },
+  "fisher_two_sided_women_vs_men_full_figure": 0.4857,
+  "note": "Not filed in advance; far too few to test; busts carry no hands so are not comparable."
+ }
+}
