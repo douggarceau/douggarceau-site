@@ -209,7 +209,7 @@ footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:va
 <div class="ct-filter" hidden>
 <label class="ct-field"><span class="sr">Find a creative tool by name or task</span>
 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-<input id="ct-q" type="search" placeholder="Find a tool or task" autocomplete="off"></label>
+<input id="ct-q" type="search" placeholder="Search creative tools by name or task" autocomplete="off"></label>
 <button type="button" id="ct-saved" aria-pressed="false"><span aria-hidden="true">☆</span> Saved</button>
 <button type="button" id="ct-reset" hidden>Reset</button>
 </div>
@@ -249,6 +249,7 @@ footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:va
 <details class="ct-group" id="tools-pro-effects"><summary><span>Studio animation &amp; visual effects</span><small>Motion graphics, AI, compositing &amp; 3D</small></summary>
 <p class="ct-note" data-keep>Use the production links to see where each tool fits, from a concept image to a finished shot.</p>
 <ul class="ct-list">
+<li data-terms="free open source mac windows linux modeling modelling animation 3D CGI rendering rigging visual effects web glTF GLB professional creative tools"><a class="ct-go" href="https://www.blender.org/" target="_blank" rel="noopener noreferrer"><b>Blender</b> <span>Model, animate and render 3D scenes; export models for interactive websites.</span></a><a class="ct-aux" href="https://www.blender.org/download/" aria-label="Download Blender" target="_blank" rel="noopener noreferrer">Download</a></li>
 <li data-terms="documentary titles professional creative tools"><a class="ct-go" href="https://www.adobe.com/products/aftereffects.html" target="_blank" rel="noopener noreferrer"><b>Adobe After Effects</b> <span>Animate layers and camera moves. ZDF Digital built a 3D opening sequence for a Terra X documentary.</span></a><a class="ct-aux" href="https://business.adobe.com/customer-success-stories/zdf-digital-case-study" aria-label="Case study for Adobe After Effects" target="_blank" rel="noopener noreferrer">Case study</a></li>
 <li data-terms="AI image generation professional creative tools"><a class="ct-go" href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer"><b>Adobe Firefly</b> <span>Develop campaign imagery. Paramount+ used generative images in a social promotion for the film IF.</span></a><a class="ct-aux" href="https://blog.adobe.com/en/publish/2024/12/09/behind-scenes-how-paramount-used-adobe-firefly-generative-ai-social-media-campaign-movie-if" aria-label="Case study for Adobe Firefly" target="_blank" rel="noopener noreferrer">Case study</a></li>
 <li data-terms="AI video generation professional creative tools"><a class="ct-go" href="https://runway.com/" target="_blank" rel="noopener noreferrer"><b>Runway</b> <span>Test visual concepts and characters. BBC Studios brought a live AI avatar to a segment of Morning Live.</span></a><a class="ct-aux" href="https://runway.com/news/customers/how-bbc-studios-brought-a-live-avatar-to-broadcast-television-for-the-first-time" aria-label="Case study for Runway" target="_blank" rel="noopener noreferrer">Case study</a></li>
@@ -606,16 +607,16 @@ footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:va
     }
     const seen = new Set();
     const match = text => (!noCredit || text.includes('no credit required')) && terms.every(term => text.includes(term));
-    let any = false;
+    let any = false, count = 0;
     groups.forEach((g,i) => {
       let visible = false, extra = false;
       g.rows.forEach(r => {
         r.li.hidden = filtering && (!match(r.words) || (onlySaved && !favorites.has(r.href)) || seen.has(r.href));
-        if (!r.li.hidden) { visible = true; seen.add(r.href); }
+        if (!r.li.hidden) { visible = true; count++; seen.add(r.href); }
       });
       g.extras.forEach(r => {
         r.a.hidden = onlySaved || !match(r.words);
-        if (!r.a.hidden) extra = true;
+        if (!r.a.hidden) { extra = true; count++; }
       });
       if (g.more) g.more.hidden = !extra;
       if (g.note) g.note.hidden = filtering && !g.note.hasAttribute('data-keep');
@@ -635,13 +636,16 @@ footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:va
     reset.hidden = !filtering && !field.value;
     let msg = '';
     if (!any) msg = onlySaved && !favorites.size ? 'Select a star beside a tool to save it in this browser.' : 'No matches in these lists. Try a shorter search or reset the filters.';
-    else if (onlySaved) msg = 'Saved on this browser. Select a filled star to remove a tool.';
+    else if (onlySaved) msg = count + ' saved results. Select a filled star to remove a tool.';
+    else if (filtering) msg = count + (count === 1 ? ' matching result.' : ' matching results.');
     if (!persistent) msg += ' Browser storage is unavailable. Stars last until you leave this page.';
     status.textContent = msg.trim();
     status.hidden = !msg;
   }
   function clear() { onlySaved = false; field.value = ''; render(); }
   field.addEventListener('input',render);
+  field.addEventListener('search',render);
+  field.addEventListener('keydown',event => { if (event.key === 'Enter') { event.preventDefault(); render(); } });
   saved.addEventListener('click',() => { onlySaved = !onlySaved; render(); });
   reset.addEventListener('click',() => { clear(); field.focus(); });
   groups.forEach(g => g.rows.forEach(r => {
