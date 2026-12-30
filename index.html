@@ -105,7 +105,60 @@ footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:va
 #portfolio-head>.mast .mflags{display:block!important;width:min(443px,78%);height:clamp(14px,2.4vw,22px);margin-top:2px;background:linear-gradient(90deg,#E8000B 0 7.5%,transparent 7.5% 10%,#FFD400 10% 17.5%,transparent 17.5% 20%,#FFFFFF 20% 27.5%,transparent 27.5% 30%,#0033CC 30% 37.5%,transparent 37.5% 40%,#E8000B 40% 47.5%,transparent 47.5% 50%,#FFFFFF 50% 57.5%,transparent 57.5% 60%,#FFD400 60% 67.5%,transparent 67.5% 70%,#0033CC 70% 77.5%,transparent 77.5% 80%,#E8000B 80% 87.5%,transparent 87.5% 90%,#FFFFFF 90% 97.5%,transparent 97.5%)!important}
 #portfolio-head>.madeby{text-align:center!important;margin:30px auto 0!important}
 @media(max-width:560px){#portfolio-head{width:calc(100% - 52px)!important}#portfolio-head>.mast{min-height:159px!important;gap:9px!important;padding:16px 8px 18px!important}#portfolio-head>.mast .msub{gap:8px!important}#portfolio-head>.mast .msub span{min-width:0;white-space:normal!important;text-align:center}#portfolio-head>.mast .msub i{min-width:0}}
-#portfolio-head>.madeby{margin-top:26px!important}</style><link rel="stylesheet" href="/future-watch/transhumanism/paper.css?v=3">
+#portfolio-head>.madeby{margin-top:26px!important}
+/* Creative tools – keep these controls local to the home page Tools dropdown. */
+#creative-tools{--ct-rule:#354f70;--ct-light:#b7d9ff;--ct-accent:#ffdea0;margin:.35rem 0 1rem;font:500 16px/1.48 var(--lb)}
+#creative-tools [hidden]{display:none!important}
+#creative-tools :focus-visible{outline:3px solid var(--ct-accent);outline-offset:2px}
+#creative-tools button,#creative-tools input{font:inherit;color:inherit}
+#creative-tools button{background:none;cursor:pointer;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #6886aa;border-radius:7px}
+#creative-tools .ct-filter{display:flex;flex-wrap:wrap;gap:8px;padding:7px 0 13px}
+#creative-tools .ct-field{display:flex;align-items:center;flex:1 1 165px;border:1px solid #6886aa;border-radius:7px;background:#08192f;min-width:0;padding:0 12px;gap:10px;color:var(--ct-light)}
+#creative-tools .ct-field svg{flex-shrink:0}
+#creative-tools .ct-field:focus-within{border-color:var(--ct-accent);box-shadow:0 0 0 1px var(--ct-accent)}
+#creative-tools input{width:100%;min-width:0;height:46px;padding:0;border:0;outline:0;background:none;color:var(--ink)}
+#creative-tools input::placeholder{opacity:1;color:#becee5}
+#creative-tools #ct-saved span{color:var(--ct-accent);font-size:21px;vertical-align:-1px}
+#creative-tools #ct-saved[aria-pressed=true]{background:#294566;border-color:var(--ct-accent)}
+#creative-tools .ct-group{border:0;border-top:1px solid #456184;border-radius:0;margin:0;background:none;scroll-margin-top:12px}
+#creative-tools .ct-group:last-child{border-bottom:1px solid #456184}
+#creative-tools .ct-group>summary{border-radius:0;position:relative;min-height:56px;font-size:18px;line-height:1.35;font-weight:700;padding:12px 14px;gap:18px}
+#creative-tools .ct-group>summary span{flex:auto}
+#creative-tools .ct-group>summary small{color:#c3d4eb;font-weight:500;font-size:14px;text-align:right}
+#creative-tools .ct-group[open]{background:#0a192f}
+#creative-tools .ct-group[open]>summary,#creative-tools .ct-group>summary:hover{background:linear-gradient(106deg,#1e4068,#122a4c);box-shadow:inset 3px 0 0 var(--ct-accent)}
+#creative-tools .ct-group[open]>summary span{color:var(--yel)}
+#creative-tools .ct-note,#creative-tools #ct-status{color:#cfdbed;font:400 17px/1.5 var(--tx);padding:12px 16px 8px;margin:0;max-width:86ch}
+#creative-tools .ct-more{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap;padding:4px 16px 9px}
+#creative-tools .ct-more a,#creative-tools .ct-aux{display:inline-flex;align-items:center;min-height:40px;color:var(--ct-light);font:600 15px/1.4 var(--lb);text-decoration:underline;text-decoration-color:#678db9;text-underline-offset:4px}
+#creative-tools .ct-list{padding:0 10px 6px;margin:0;list-style:none}
+#creative-tools .ct-list li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--ct-rule);padding:0 2px;margin:0;overflow-wrap:anywhere}
+#creative-tools .ct-go{display:grid;align-items:baseline;grid-template-columns:minmax(175px,24%) 1fr;flex:1;gap:5px 18px;padding:13px 5px;min-width:0;text-decoration:none}
+#creative-tools .ct-go b{font:700 17px/1.4 var(--lb);color:var(--ink)}
+#creative-tools .ct-go span{font:400 17px/1.45 var(--tx);color:#d3dfef}
+#creative-tools .ct-go i{display:inline-block;margin-right:7px;font:600 14px/1.3 var(--lb);color:var(--ct-accent)}
+#creative-tools .ct-list .ct-star{border:0;color:var(--ct-light);font-size:24px;line-height:1;padding:0}
+#creative-tools .ct-list .ct-star[aria-pressed=true]{color:var(--ct-accent)}
+#creative-tools button:hover{background:#22446e}
+#creative-tools a:hover,#creative-tools .ct-go:hover b{color:var(--ct-accent);text-decoration:underline;text-underline-offset:4px}
+#creative-tools .ct-go:hover{text-decoration:none}
+#creative-tools .ct-aux{max-width:145px}
+@media(max-width:780px){
+#creative-tools .ct-group>summary{padding:12px 9px;gap:12px;min-height:52px;font-size:17px}
+#creative-tools .ct-group>summary small{display:none}
+#creative-tools .ct-note{padding:10px 9px 4px}
+#creative-tools .ct-more{padding:4px 9px 9px;column-gap:15px}
+#creative-tools .ct-list{padding:0 7px 5px}
+#creative-tools .ct-list li{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) 44px;gap:0 4px;padding:10px 0}
+#creative-tools .ct-go{display:block;padding:3px 1px}
+#creative-tools .ct-go span{display:block;margin-top:3px}
+#creative-tools .ct-aux{grid-column:1;max-width:none}
+#creative-tools .ct-star{grid-row:1;grid-column:2}
+#creative-tools .ct-filter{gap:6px}
+#creative-tools .ct-filter button{padding:0 9px}
+}
+@media(max-width:460px){#creative-tools .ct-filter:has(#ct-reset:not([hidden])) .ct-field{flex-basis:100%}}
+</style><link rel="stylesheet" href="/future-watch/transhumanism/paper.css?v=3">
 <style id="enclave-hospital">
 /* Enclave: white and hospital blue, research-paper look, no navy (owner, Dec 27, 2026) */
 #enclave-cancer{--hb:#005eb8;--hf:"Neue Haas Grotesk Text","Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light;background:#fff;color:#1a1a1a;border:1px solid #9db4c8;border-top:5px solid var(--hb);border-radius:0;box-shadow:none;padding:clamp(1rem,3vw,1.75rem);margin:0 0 20px;font:400 17px/1.55 var(--hf)}
@@ -138,8 +191,299 @@ footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:va
 <div class="bk"><h2 id="hb"><a href="/the-names-he-carried/">The Names He Carried: The Laurence Brown Douglas Story</a></h2><p class="project-credit">Built by Doug Garceau</p><p>The life of Laurence Brown Douglas, told with the original documents. A biography by Doug Garceau.</p><a class="read" href="/the-names-he-carried/">Read the book</a><p class="rf"><a href="/the-names-he-carried/research/">Research File</a></p></div></section>
 <!-- Tools directories and release discovery: immediately below the book. -->
 <section class="box" id="tools" aria-labelledby="h-tools"><details class="whole"><summary><h2 id="h-tools">Tools</h2></summary><div class="in">
-<div class="lk"><a class="go" href="/hidden-information-tools/" style="font-size:18px;padding:14px 20px">Explore All 1,500+ Tools</a></div>
-<p class="fine">Browse by category below. The collection includes tool listings across the directories and Emerging Frontier Technologies; some products appear in more than one category.</p>
+<!-- creative-tools:start | Native lists work with scripts disabled. Keep product URLs consistent across groups for saved items. -->
+<div id="creative-tools">
+<div class="ct-filter" hidden>
+<label class="ct-field"><span class="sr">Find a creative tool by name or task</span>
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+<input id="ct-q" type="search" placeholder="Find a tool or task" autocomplete="off"></label>
+<button type="button" id="ct-saved" aria-pressed="false"><span aria-hidden="true">☆</span> Saved</button>
+<button type="button" id="ct-reset" hidden>Reset</button>
+</div>
+<p id="ct-status" role="status" aria-live="polite" hidden></p>
+<details class="ct-group" id="tools-adobe"><summary><span>Adobe</span><small>Audio, video, photography &amp; print</small></summary>
+<p class="ct-note">Web tools open in your browser. For desktop apps such as Audition, use Creative Cloud to install or open the app.</p>
+<div class="ct-more"><a class="" href="https://www.adobe.com/products/catalog.html" target="_blank" rel="noopener noreferrer">All Adobe products</a> <a class="" href="https://www.adobe.com/creativecloud/desktop-app.html" target="_blank" rel="noopener noreferrer">Creative Cloud desktop</a> <a class="" href="https://www.adobe.com/products/firefly/features/boards.html" target="_blank" rel="noopener noreferrer">Firefly Boards</a> <a class="" href="https://www.adobe.com/products/incopy.html" target="_blank" rel="noopener noreferrer">InCopy</a> <a class="" href="https://www.adobe.com/products/dreamweaver.html" target="_blank" rel="noopener noreferrer">Dreamweaver</a> <a class="" href="https://www.adobe.com/products/animate.html" target="_blank" rel="noopener noreferrer">Animate</a></div>
+<ul class="ct-list">
+<li data-terms="audio edit mix sound repair radio audio restoration"><a class="ct-go" href="https://www.adobe.com/products/audition.html" target="_blank" rel="noopener noreferrer"><b>Adobe Audition</b> <span>Remove hum from a radio interview and mix the cleaned voice with music.</span></a></li>
+<li data-terms="premiere pro"><a class="ct-go" href="https://www.adobe.com/products/premiere.html" target="_blank" rel="noopener noreferrer"><b>Adobe Premiere Pro</b> <span>Cut interviews, news film and stills into a documentary timeline.</span></a></li>
+<li data-terms="special effects animation"><a class="ct-go" href="https://www.adobe.com/products/aftereffects.html" target="_blank" rel="noopener noreferrer"><b>After Effects</b> <span>Animate a masthead, a route on a map or the opening titles of a film.</span></a></li>
+<li><a class="ct-go" href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer"><b>Adobe Firefly</b> <span>Generate illustrations, experiment with backgrounds and make short video shots.</span></a><a class="ct-aux" href="https://www.adobe.com/products/firefly/features/ai-video-generator.html" aria-label="Video generator for Adobe Firefly" target="_blank" rel="noopener noreferrer">Video generator</a></li>
+<li data-terms="enhance speech audio clean"><a class="ct-go" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener noreferrer"><b>Adobe Podcast</b> <span>Improve speech on a copy of a field recording in the browser.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener noreferrer"><b>Photoshop</b> <span>Repair dust and scratches on a duplicate scan. Keep the original for comparison.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/products/photoshop-lightroom.html" target="_blank" rel="noopener noreferrer"><b>Lightroom</b> <span>Match color and exposure across a photo essay before exporting the selection.</span></a></li>
+<li data-terms="photography library IPTC"><a class="ct-go" href="https://www.adobe.com/products/bridge.html" target="_blank" rel="noopener noreferrer"><b>Adobe Bridge</b> <span>Sort contact sheets and check captions, credits and rights metadata in a batch.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/products/illustrator.html" target="_blank" rel="noopener noreferrer"><b>Illustrator</b> <span>Draw a scalable newspaper masthead, anniversary seal or locator map.</span></a></li>
+<li data-terms="book magazine newspaper"><a class="ct-go" href="https://www.adobe.com/products/indesign.html" target="_blank" rel="noopener noreferrer"><b>InDesign</b> <span>Set up a print edition with recurring page numbers, columns and caption styles.</span></a></li>
+<li data-terms="ocr pdf preflight"><a class="ct-go" href="https://www.adobe.com/acrobat/acrobat-pro.html" target="_blank" rel="noopener noreferrer"><b>Acrobat Pro</b> <span>Make scanned pages searchable and inspect a press PDF before sending it out.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/express/" target="_blank" rel="noopener noreferrer"><b>Adobe Express</b> <span>Turn a feature image into a story banner and matching social graphics.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/products/media-encoder.html" target="_blank" rel="noopener noreferrer"><b>Media Encoder</b> <span>Queue a full film and smaller web previews for export.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/products/character-animator.html" target="_blank" rel="noopener noreferrer"><b>Character Animator</b> <span>Animate an original illustrated host for a video explainer.</span></a></li>
+<li><a class="ct-go" href="https://fonts.adobe.com/" target="_blank" rel="noopener noreferrer"><b>Adobe Fonts</b> <span>Compare headline faces at newspaper and mobile sizes.</span></a></li>
+<li><a class="ct-go" href="https://stock.adobe.com/" target="_blank" rel="noopener noreferrer"><b>Adobe Stock</b> <span>Look for footage and stills by subject. Check the license for each use.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-google"><summary><span>Google</span><small>AI, search, publishing &amp; data</small></summary>
+<div class="ct-more"><a class="" href="https://about.google/products/" target="_blank" rel="noopener noreferrer">All Google products</a> <a class="" href="https://labs.google/" target="_blank" rel="noopener noreferrer">Google Labs</a> <a class="" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Drive</a> <a class="" href="https://docs.google.com/" target="_blank" rel="noopener noreferrer">Docs</a> <a class="" href="https://www.google.com/slides/about/" target="_blank" rel="noopener noreferrer">Slides</a> <a class="" href="https://www.google.com/forms/about/" target="_blank" rel="noopener noreferrer">Forms</a> <a class="" href="https://workspace.google.com/products/vids/" target="_blank" rel="noopener noreferrer">Vids</a> <a class="" href="https://cloud.google.com/bigquery" target="_blank" rel="noopener noreferrer">BigQuery</a> <a class="" href="https://lookerstudio.google.com/" target="_blank" rel="noopener noreferrer">Data Studio</a></div>
+<ul class="ct-list">
+<li data-terms="veo video generation"><a class="ct-go" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Flow</b> <span>Build a sequence of related video shots from a script and reference images.</span></a></li>
+<li data-terms="web design ai"><a class="ct-go" href="https://stitch.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Stitch</b> <span>Generate competing website layouts and carry the chosen styles into another design.</span></a></li>
+<li><a class="ct-go" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><b>Gemini</b> <span>Explore story angles and request a research brief with sources.</span></a><a class="ct-aux" href="https://gemini.google/overview/deep-research/" aria-label="Deep Research for Gemini" target="_blank" rel="noopener noreferrer">Deep Research</a></li>
+<li data-terms="notebooklm notebook lm"><a class="ct-go" href="https://notebook.google/" target="_blank" rel="noopener noreferrer"><b>Gemini Notebook (NotebookLM)</b> <span>Ask questions across a set of interviews, articles and reports, then inspect the citations.</span></a></li>
+<li><a class="ct-go" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer"><b>Google AI Studio</b> <span>Prototype a caption checker or a searchable photo index with sample records.</span></a></li>
+<li data-terms="musicfx ai song"><a class="ct-go" href="https://www.flowmusic.app/" target="_blank" rel="noopener noreferrer"><b>Google Flow Music</b> <span>Try an original theme, change the arrangement and compare edits.</span></a></li>
+<li data-terms="journalist ocr pdf"><a class="ct-go" href="https://journaliststudio.google.com/pinpoint/" target="_blank" rel="noopener noreferrer"><b>Google Pinpoint</b> <span>Search across document collections for people, places and organizations.</span></a></li>
+<li data-terms="reverse image"><a class="ct-go" href="https://lens.google/" target="_blank" rel="noopener noreferrer"><b>Google Lens</b> <span>Identify a landmark or find visually similar copies of a photograph.</span></a></li>
+<li><a class="ct-go" href="https://trends.google.com/trends/" target="_blank" rel="noopener noreferrer"><b>Google Trends</b> <span>Compare interest in two possible feature subjects by region and time.</span></a></li>
+<li><a class="ct-go" href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Fonts</b> <span>Test a headline and body pairing with the actual title of the story.</span></a></li>
+<li data-terms="animation effects"><a class="ct-go" href="https://webdesigner.withgoogle.com/" target="_blank" rel="noopener noreferrer"><b>Google Web Designer</b> <span>Build an animated HTML5 banner with a timeline and keyframes.</span></a></li>
+<li><a class="ct-go" href="https://search.google.com/search-console/about" target="_blank" rel="noopener noreferrer"><b>Search Console</b> <span>See which queries surface published stories and check a missing page.</span></a></li>
+<li><a class="ct-go" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Analytics</b> <span>Compare reader engagement across editions, stories and devices.</span></a></li>
+<li><a class="ct-go" href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer"><b>PageSpeed Insights</b> <span>Test the mobile cost of a large lead photo or animated header.</span></a></li>
+<li data-terms="database spreadsheet"><a class="ct-go" href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Sheets</b> <span>Maintain an editorial queue with source links, status and publication dates.</span></a></li>
+<li data-terms="maps"><a class="ct-go" href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer"><b>Google Earth</b> <span>Compare terrain and place a reported location in its geographic context.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-ai-video"><summary><span>AI video generation</span><small>Top picks by production task</small></summary>
+<p class="ct-note">Ranked for editorial work, from scene production to short promos. Label any AI reconstruction and keep the original footage.</p>
+<div class="ct-more"><a class="" href="/hidden-information-tools/ai-generation/">AI generation directory</a> <a class="" href="https://boords.com/ai-storyboard-generator" target="_blank" rel="noopener noreferrer">Boords storyboards</a> <a class="" href="https://www.descript.com/" target="_blank" rel="noopener noreferrer">Descript</a> <a class="" href="https://www.topazlabs.com/topaz-video" target="_blank" rel="noopener noreferrer">Topaz Video</a></div>
+<ol class="ct-list">
+<li data-terms="veo"><a class="ct-go" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">1</i> Google Flow</b> <span>Start here for connected scenes. Plan a sequence with recurring locations and visual references.</span></a></li>
+<li><a class="ct-go" href="https://runway.com/" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">2</i> Runway</b> <span>Edit an existing shot, change the background or experiment with a camera move.</span></a></li>
+<li><a class="ct-go" href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">3</i> Adobe Firefly</b> <span>Turn an original still into a short illustrative shot for a Premiere edit.</span></a><a class="ct-aux" href="https://www.adobe.com/products/firefly/features/ai-video-generator.html" aria-label="Video generator for Adobe Firefly" target="_blank" rel="noopener noreferrer">Video generator</a></li>
+<li><a class="ct-go" href="https://ltx.io/studio" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">4</i> LTX Studio</b> <span>Break a script into a storyboard and plan each camera setup before generating footage.</span></a></li>
+<li data-terms="dream machine ray"><a class="ct-go" href="https://lumalabs.ai/app" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">5</i> Luma</b> <span>Test a transition from a starting frame to a planned ending frame.</span></a></li>
+<li><a class="ct-go" href="https://kling.ai/app/" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">6</i> Kling AI</b> <span>Use reference images to test motion, framing and subject continuity.</span></a></li>
+<li><a class="ct-go" href="https://pika.art/apps/pikaframes" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">7</i> Pika Pikaframes</b> <span>Interpolate between a series of images for an animated cover reveal or title sequence.</span></a></li>
+<li><a class="ct-go" href="https://www.canva.com/features/ai-video-generator/" target="_blank" rel="noopener noreferrer"><b><i aria-hidden="true">8</i> Canva AI Video</b> <span>Create a short promotional clip, then add the publication’s real title and logo.</span></a></li>
+</ol></details>
+<details class="ct-group" id="tools-ai-design"><summary><span>AI website design</span><small>Redesign a page or build a new one</small></summary>
+<p class="ct-note">Try a screenshot redesign first. For sites already in GitHub, preview the HTML and CSS before publishing. Hosted builders may limit what you can export.</p>
+<ul class="ct-list">
+<li data-terms="redesign existing website screenshot"><a class="ct-go" href="https://uxpilot.ai/ai-website-redesigner" target="_blank" rel="noopener noreferrer"><b>UX Pilot</b> <span>Redesign from a site address or screenshot. Try two new front pages with the same lead story.</span></a></li>
+<li><a class="ct-go" href="https://stitch.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Stitch</b> <span>Compare different page layouts and save design rules for a family of related sites.</span></a><a class="ct-aux" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/" aria-label="Design rules for Google Stitch" target="_blank" rel="noopener noreferrer">Design rules</a></li>
+<li><a class="ct-go" href="https://www.pen.dev/" target="_blank" rel="noopener noreferrer"><b>pen.dev</b> <span>Import a page into the desktop editor, adjust the layers and export HTML and CSS.</span></a><a class="ct-aux" href="https://www.pen.dev/faq" aria-label="Export options for pen.dev" target="_blank" rel="noopener noreferrer">Export options</a></li>
+<li><a class="ct-go" href="https://www.figma.com/make/" target="_blank" rel="noopener noreferrer"><b>Figma Make</b> <span>Turn a rough sketch of a news archive into a clickable search and reading experience.</span></a></li>
+<li><a class="ct-go" href="https://www.relume.ai/" target="_blank" rel="noopener noreferrer"><b>Relume</b> <span>Plan a site map and try different section orders before moving into Figma, Webflow or React.</span></a></li>
+<li><a class="ct-go" href="https://www.magicpatterns.com/" target="_blank" rel="noopener noreferrer"><b>Magic Patterns</b> <span>Prototype a shared masthead, navigation and story layout for several city editions.</span></a></li>
+<li><a class="ct-go" href="https://uizard.io/" target="_blank" rel="noopener noreferrer"><b>Uizard</b> <span>Convert a hand-drawn page into an editable mockup and compare phone layouts.</span></a></li>
+<li><a class="ct-go" href="https://www.banani.co/" target="_blank" rel="noopener noreferrer"><b>Banani</b> <span>Use a screenshot as the starting point for new desktop and mobile layouts.</span></a></li>
+<li><a class="ct-go" href="https://claude.com/product/design" target="_blank" rel="noopener noreferrer"><b>Claude Design</b> <span>In Claude’s Artifacts, compare a photo-led feature with a traditional newspaper layout.</span></a><a class="ct-aux" href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design" aria-label="How to open it for Claude Design" target="_blank" rel="noopener noreferrer">How to open it</a></li>
+<li><a class="ct-go" href="https://v0.app/" target="_blank" rel="noopener noreferrer"><b>v0</b> <span>Build a working lead-story module with a photo, caption, byline and related headlines.</span></a><a class="ct-aux" href="https://v0.app/templates/wPGu4UN8sWi" aria-label="Blog template for v0" target="_blank" rel="noopener noreferrer">Blog template</a></li>
+<li><a class="ct-go" href="https://bolt.new/" target="_blank" rel="noopener noreferrer"><b>Bolt</b> <span>Prototype an events calendar with real date filters and sample venue records.</span></a></li>
+<li><a class="ct-go" href="https://lovable.dev/" target="_blank" rel="noopener noreferrer"><b>Lovable</b> <span>Build a searchable directory prototype and compare a list with a map view.</span></a></li>
+<li><a class="ct-go" href="https://replit.com/ai" target="_blank" rel="noopener noreferrer"><b>Replit Agent</b> <span>Test a reader-facing feature such as an issue browser with saved stories.</span></a></li>
+<li><a class="ct-go" href="https://www.framer.com/ai/" target="_blank" rel="noopener noreferrer"><b>Framer AI</b> <span>Try editorial typography and page transitions for a separately hosted feature.</span></a><a class="ct-aux" href="https://www.framer.com/marketplace/templates/categories/magazines/" aria-label="Magazine templates for Framer AI" target="_blank" rel="noopener noreferrer">Magazine templates</a></li>
+<li><a class="ct-go" href="https://webflow.com/ai" target="_blank" rel="noopener noreferrer"><b>Webflow AI</b> <span>Design reusable feature pages and a hosted editorial collection.</span></a><a class="ct-aux" href="https://webflow.com/templates/category/blog-and-editorial-websites" aria-label="Editorial templates for Webflow AI" target="_blank" rel="noopener noreferrer">Editorial templates</a></li>
+<li><a class="ct-go" href="https://www.wix.com/ai-website-builder" target="_blank" rel="noopener noreferrer"><b>Wix AI</b> <span>Draft a stand-alone author or magazine site for publishing on Wix.</span></a></li>
+<li><a class="ct-go" href="https://wordpress.com/ai-website-builder/" target="_blank" rel="noopener noreferrer"><b>WordPress.com AI</b> <span>Test a publication with posts, subject pages and a dated archive.</span></a><a class="ct-aux" href="https://wordpress.org/themes/tags/news/" aria-label="News themes for WordPress.com AI" target="_blank" rel="noopener noreferrer">News themes</a></li>
+<li data-terms="github coding"><a class="ct-go" href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer"><b>OpenAI Codex</b> <span>Apply a chosen layout to existing HTML and CSS, then test it at phone and desktop widths.</span></a></li>
+<li data-terms="github coding"><a class="ct-go" href="https://claude.com/product/claude-code" target="_blank" rel="noopener noreferrer"><b>Claude Code</b> <span>Trace which files control the shared masthead and preview a change across editions.</span></a></li>
+<li data-terms="github coding"><a class="ct-go" href="https://cursor.com/" target="_blank" rel="noopener noreferrer"><b>Cursor</b> <span>Review suggested code changes side by side while refining an existing page.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-templates"><summary><span>Website templates &amp; layouts</span><small>News, magazines, archives &amp; photo essays</small></summary>
+<p class="ct-note">Open a working example or template collection. Check the credit, licensing and software requirements before reusing a design.</p>
+<div class="ct-more"><a class="" href="https://www.framer.com/marketplace/templates/categories/magazines/" target="_blank" rel="noopener noreferrer">Magazine templates</a> <a class="" href="https://webflow.com/templates/category/blog-and-editorial-websites" target="_blank" rel="noopener noreferrer">Editorial layouts</a> <a class="" href="https://wordpress.org/themes/tags/news/" target="_blank" rel="noopener noreferrer">News themes</a> <a class="" href="https://www.navbar.gallery/" target="_blank" rel="noopener noreferrer">Navigation ideas</a> <a class="" href="https://www.typewolf.com/" target="_blank" rel="noopener noreferrer">Type examples</a></div>
+<ul class="ct-list">
+<li data-terms="bootstrap newspaper magazine"><a class="ct-go" href="https://bootstrapmade.com/zenblog-bootstrap-blog-template/" target="_blank" rel="noopener noreferrer"><b>ZenBlog</b> <span>Newspaper front page with lead stories, columns and sections. The free version requires attribution.</span></a></li>
+<li><a class="ct-go" href="https://getbootstrap.com/docs/5.3/examples/blog/" target="_blank" rel="noopener noreferrer"><b>Bootstrap Blog</b> <span>A broad lead story, two supporting features and an archive column in plain HTML.</span></a></li>
+<li><a class="ct-go" href="https://html5up.net/story" target="_blank" rel="noopener noreferrer"><b>HTML5 UP Story</b> <span>Alternate full-width photographs and narrative for a long photo essay. Credit the designer.</span></a></li>
+<li data-terms="digital collection database gallery"><a class="ct-go" href="https://collectionbuilder.github.io/collectionbuilder-gh/" target="_blank" rel="noopener noreferrer"><b>CollectionBuilder-GH</b> <span>Build a GitHub Pages exhibit from a spreadsheet and a collection of historical photos.</span></a></li>
+<li><a class="ct-go" href="https://github.com/mapbox/storytelling" target="_blank" rel="noopener noreferrer"><b>Mapbox Storytelling</b> <span>Move through a map as a storm story unfolds town by town. Requires a Mapbox token.</span></a></li>
+<li><a class="ct-go" href="https://astro.build/themes/details/astro-news/" target="_blank" rel="noopener noreferrer"><b>Astro News</b> <span>Try a responsive publication front page in an Astro project.</span></a></li>
+<li><a class="ct-go" href="https://flowbite.com/blocks/application/advanced-tables/" target="_blank" rel="noopener noreferrer"><b>Flowbite Advanced Tables</b> <span>Use a filtering and sorting layout for a tool directory. Connect it to your own records.</span></a></li>
+<li><a class="ct-go" href="https://startbootstrap.github.io/startbootstrap-blog-home/" target="_blank" rel="noopener noreferrer"><b>Start Bootstrap Blog Home</b> <span>Preview a lead feature and a grid of back issues with page navigation.</span></a></li>
+<li data-terms="effects interactive"><a class="ct-go" href="https://tympanus.net/codrops/" target="_blank" rel="noopener noreferrer"><b>Codrops</b> <span>Explore experimental galleries, menu reveals and typography with working demos.</span></a></li>
+<li data-terms="inspiration navy"><a class="ct-go" href="https://www.dark.design/" target="_blank" rel="noopener noreferrer"><b>Dark Design</b> <span>Compare dark editorial layouts, dramatic type and high-contrast photography.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-effects"><summary><span>Special effects &amp; animation</span><small>Motion, 3D, type &amp; scrolling</small></summary>
+<p class="ct-note">Try one effect at a time. Keep a static version for reduced motion and check the result on a phone.</p>
+<ul class="ct-list">
+<li data-terms="waves water animated navy"><a class="ct-go" href="https://shaders.paper.design/waves" target="_blank" rel="noopener noreferrer"><b>Paper Shaders</b> <span>Adjust a wave pattern for a nautical header and keep the type on a still background.</span></a></li>
+<li data-terms="waves water animated"><a class="ct-go" href="https://www.vantajs.com/?effect=waves" target="_blank" rel="noopener noreferrer"><b>Vanta.js</b> <span>Preview a moving ocean background that responds to the pointer.</span></a></li>
+<li><a class="ct-go" href="https://gsap.com/docs/v3/Plugins/ScrollTrigger/" target="_blank" rel="noopener noreferrer"><b>GSAP ScrollTrigger</b> <span>Hold a storm map in place while dates and location labels change as the reader scrolls.</span></a><a class="ct-aux" href="https://demos.gsap.com/" aria-label="Live demos for GSAP ScrollTrigger" target="_blank" rel="noopener noreferrer">Live demos</a></li>
+<li><a class="ct-go" href="https://github.com/russellsamora/scrollama" target="_blank" rel="noopener noreferrer"><b>Scrollama</b> <span>Switch between archival photos as each paragraph comes into view.</span></a><a class="ct-aux" href="https://russellsamora.github.io/scrollama/basic/" aria-label="Live demo for Scrollama" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+<li><a class="ct-go" href="https://particles.js.org/" target="_blank" rel="noopener noreferrer"><b>tsParticles</b> <span>Test a brief snowfall on a winter feature or a particle reveal behind a title.</span></a><a class="ct-aux" href="https://particles.js.org/demos/" aria-label="Live demos for tsParticles" target="_blank" rel="noopener noreferrer">Live demos</a></li>
+<li><a class="ct-go" href="https://spline.design/" target="_blank" rel="noopener noreferrer"><b>Spline</b> <span>Build an interactive 3D object for a cover or feature opener.</span></a><a class="ct-aux" href="https://spline.design/examples" aria-label="Examples for Spline" target="_blank" rel="noopener noreferrer">Examples</a></li>
+<li><a class="ct-go" href="https://rive.app/" target="_blank" rel="noopener noreferrer"><b>Rive</b> <span>Create a play button that changes state when an audio clip starts or stops.</span></a><a class="ct-aux" href="https://rive.app/marketplace/" aria-label="Gallery for Rive" target="_blank" rel="noopener noreferrer">Gallery</a></li>
+<li><a class="ct-go" href="https://animejs.com/" target="_blank" rel="noopener noreferrer"><b>Anime.js</b> <span>Reveal an issue title line by line, then leave the headline still.</span></a></li>
+<li><a class="ct-go" href="https://motion.dev/" target="_blank" rel="noopener noreferrer"><b>Motion</b> <span>Animate the reordering of stories as the reader changes a filter.</span></a><a class="ct-aux" href="https://motion.dev/examples" aria-label="Examples for Motion" target="_blank" rel="noopener noreferrer">Examples</a></li>
+<li><a class="ct-go" href="https://threejs.org/examples/" target="_blank" rel="noopener noreferrer"><b>Three.js</b> <span>Try 3D lighting, camera movement and interactive globe examples in the browser.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-research"><summary><span>AI research &amp; new ideas</span><small>Story leads, research &amp; prototypes</small></summary>
+<p class="ct-note">Start with a question, then compare the answers against the original evidence. Use public or cleared material in online tools.</p>
+<ul class="ct-list">
+<li><a class="ct-go" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><b>ChatGPT</b> <span>Ask Deep Research to find the earliest source for a claim and show where later accounts differ.</span></a><a class="ct-aux" href="https://openai.com/index/introducing-deep-research/" aria-label="Research guide for ChatGPT" target="_blank" rel="noopener noreferrer">Research guide</a></li>
+<li><a class="ct-go" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><b>Claude</b> <span>Compare interview transcripts and propose three article angles with an evidence gap for each.</span></a><a class="ct-aux" href="https://www.anthropic.com/news/research" aria-label="Research guide for Claude" target="_blank" rel="noopener noreferrer">Research guide</a></li>
+<li><a class="ct-go" href="https://exa.ai/websets" target="_blank" rel="noopener noreferrer"><b>Exa Websets</b> <span>Build a list of archives, local publishers or venues that meet several precise conditions.</span></a></li>
+<li><a class="ct-go" href="https://elicit.com/" target="_blank" rel="noopener noreferrer"><b>Elicit</b> <span>Compare study methods and findings before writing a technology explainer.</span></a></li>
+<li><a class="ct-go" href="https://www.producthunt.com/" target="_blank" rel="noopener noreferrer"><b>Product Hunt</b> <span>Find products tackling the same problem as a new idea. Check which readers they overlook.</span></a></li>
+<li><a class="ct-go" href="https://github.com/trending" target="_blank" rel="noopener noreferrer"><b>GitHub Trending</b> <span>Look for reusable projects, then check the license, releases and unresolved issues.</span></a></li>
+<li><a class="ct-go" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer"><b>Hugging Face Spaces</b> <span>Try an AI demo for image search or transcription before building a feature around it.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-archives"><summary><span>Photo &amp; document research</span><small>Image matching, handwriting &amp; archives</small></summary>
+<p class="ct-note">Keep the original scan, collection identifier and reproduction terms with every find.</p>
+<div class="ct-more"><a class="" href="https://www.riamco.org/render?eadid=US-RUn-msg71.3&amp;view=all" target="_blank" rel="noopener noreferrer">Blizzard collections in Rhode Island</a> <a class="" href="https://www.nls.uk/tools-for-research/family-history/maps/" target="_blank" rel="noopener noreferrer">Scottish maps</a></div>
+<ul class="ct-list">
+<li data-terms="reverse image search"><a class="ct-go" href="https://tineye.com/" target="_blank" rel="noopener noreferrer"><b>TinEye</b> <span>Compare copies of a photo online. Check the photographer’s credit independently.</span></a></li>
+<li data-terms="photograph historical"><a class="ct-go" href="https://www.flickr.com/commons" target="_blank" rel="noopener noreferrer"><b>Flickr Commons</b> <span>Find institutional photo collections, then check the holding library’s record.</span></a></li>
+<li data-terms="full-text genealogy"><a class="ct-go" href="https://www.familysearch.org/en/search/full-text" target="_blank" rel="noopener noreferrer"><b>FamilySearch Full Text</b> <span>Search inside historical records for a witness, street or business missed by a name index.</span></a></li>
+<li data-terms="ocr handwriting"><a class="ct-go" href="https://www.transkribus.org/" target="_blank" rel="noopener noreferrer"><b>Transkribus</b> <span>Transcribe a handwritten register and check names against the page image.</span></a></li>
+<li data-terms="archive database"><a class="ct-go" href="https://tropy.org/" target="_blank" rel="noopener noreferrer"><b>Tropy</b> <span>Keep a photograph, its reverse, the catalog number and research notes together.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-audio"><summary><span>Music production &amp; AI audio</span><small>Recording, music generation &amp; restoration</small></summary>
+<p class="ct-note">Check the terms for each recording and generated track before publishing it.</p>
+<div class="ct-more"><a class="" href="https://www.audacityteam.org/" target="_blank" rel="noopener noreferrer">Audacity</a> <a class="" href="https://www.reaper.fm/" target="_blank" rel="noopener noreferrer">REAPER</a> <a class="" href="https://www.macwhisper.com/" target="_blank" rel="noopener noreferrer">MacWhisper</a></div>
+<ul class="ct-list">
+<li><a class="ct-go" href="https://www.apple.com/logic-pro/" target="_blank" rel="noopener noreferrer"><b>Logic Pro</b> <span>Record, arrange and mix a score against a video on the Mac.</span></a></li>
+<li><a class="ct-go" href="https://suno.com/" target="_blank" rel="noopener noreferrer"><b>Suno</b> <span>Sketch different original themes for a series and compare the introductions.</span></a></li>
+<li data-terms="elevenlabs"><a class="ct-go" href="https://elevenlabs.io/music" target="_blank" rel="noopener noreferrer"><b>Eleven Music</b> <span>Generate instrumental cues for a film and revise the section under the narration.</span></a></li>
+<li data-terms="stems"><a class="ct-go" href="https://moises.ai/" target="_blank" rel="noopener noreferrer"><b>Moises</b> <span>Separate instruments in an authorized recording to check a part or prepare a practice mix.</span></a></li>
+<li><a class="ct-go" href="https://www.izotope.com/en/products/rx.html" target="_blank" rel="noopener noreferrer"><b>iZotope RX</b> <span>Repair clicks, hum and clipping in a copy of an old broadcast before editing.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/products/audition.html" target="_blank" rel="noopener noreferrer"><b>Adobe Audition</b> <span>Mix interviews, room tone and music on separate tracks for the final program.</span></a></li>
+<li><a class="ct-go" href="https://www.flowmusic.app/" target="_blank" rel="noopener noreferrer"><b>Google Flow Music</b> <span>Explore an alternate arrangement for an original hook or theme.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-publishing"><summary><span>Publishing &amp; databases</span><small>Print, online editions &amp; searchable data</small></summary>
+<div class="ct-more"><a class="" href="/hidden-information-tools/diy-publishing/">DIY publishing directory</a> <a class="" href="https://www.affinity.studio/" target="_blank" rel="noopener noreferrer">Affinity</a> <a class="" href="https://juxtapose.knightlab.com/" target="_blank" rel="noopener noreferrer">Juxtapose before-and-after slider</a></div>
+<ul class="ct-list">
+<li><a class="ct-go" href="https://pagedjs.org/" target="_blank" rel="noopener noreferrer"><b>Paged.js</b> <span>Turn a web story into paginated print proofs with CSS page breaks and running titles.</span></a></li>
+<li><a class="ct-go" href="https://www.flipsnack.com/" target="_blank" rel="noopener noreferrer"><b>Flipsnack</b> <span>Turn a finished magazine PDF into a page-turning online issue.</span></a></li>
+<li data-terms="website search engine"><a class="ct-go" href="https://pagefind.app/" target="_blank" rel="noopener noreferrer"><b>Pagefind</b> <span>Add full-text search to static story pages after the articles have been built.</span></a></li>
+<li><a class="ct-go" href="https://openrefine.org/" target="_blank" rel="noopener noreferrer"><b>OpenRefine</b> <span>Merge spelling variants in a venue list without losing the original source fields.</span></a></li>
+<li><a class="ct-go" href="https://datasette.io/" target="_blank" rel="noopener noreferrer"><b>Datasette</b> <span>Publish a searchable public subset of a SQLite archive after removing restricted fields.</span></a></li>
+<li><a class="ct-go" href="https://www.datawrapper.de/" target="_blank" rel="noopener noreferrer"><b>Datawrapper</b> <span>Embed a chart, locator map or searchable table in a local news story.</span></a></li>
+<li><a class="ct-go" href="https://www.adobe.com/products/indesign.html" target="_blank" rel="noopener noreferrer"><b>InDesign</b> <span>Build master layouts for a magazine, newspaper supplement or illustrated book.</span></a></li>
+<li><a class="ct-go" href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Sheets</b> <span>Track corrections, source URLs and approvals in a shared publication log.</span></a></li>
+</ul></details>
+<details class="ct-group" id="tools-search"><summary><span>Search engines &amp; collections</span><small>Web, newspapers, film, maps &amp; music</small></summary>
+<p class="ct-note">These links include search engines, library catalogs and guides to collections that may require an in-person visit.</p>
+<div class="ct-more"><a class="" href="/hidden-information-tools/internet-search/">Internet search directory</a> <a class="" href="/archive-search/">Archive Search</a> <a class="" href="https://bostonlocaltv.org/" target="_blank" rel="noopener noreferrer">Boston TV News</a> <a class="" href="https://www.riamco.org/" target="_blank" rel="noopener noreferrer">Regional finding aids</a></div>
+<ul class="ct-list">
+<li><a class="ct-go" href="https://www.searchenginecolossus.com/" target="_blank" rel="noopener noreferrer"><b>Search Engine Colossus</b> <span>Discover search services by country, language or subject.</span></a></li>
+<li><a class="ct-go" href="https://searchmysite.net/" target="_blank" rel="noopener noreferrer"><b>Search My Site</b> <span>Find firsthand accounts and personal websites outside the major publications.</span></a></li>
+<li><a class="ct-go" href="https://www.qwant.com/" target="_blank" rel="noopener noreferrer"><b>Qwant</b> <span>Try another web index for a quoted headline or a European place name.</span></a></li>
+<li><a class="ct-go" href="https://archive.org/advancedsearch.php" target="_blank" rel="noopener noreferrer"><b>Internet Archive Advanced Search</b> <span>Narrow a search for magazines, radio recordings or film by date and media type.</span></a></li>
+<li><a class="ct-go" href="https://web.archive.org/" target="_blank" rel="noopener noreferrer"><b>Wayback Machine</b> <span>Look up an old publisher or venue URL and compare dated captures.</span></a></li>
+<li><a class="ct-go" href="https://arquivo.pt/" target="_blank" rel="noopener noreferrer"><b>Arquivo.pt</b> <span>Search archived web pages by keyword for a forgotten event or defunct site.</span></a></li>
+<li><a class="ct-go" href="https://www.sos.ri.gov/divisions/state-archives/discover-rhode-island-story" target="_blank" rel="noopener noreferrer"><b>Rhode Island State Archives</b> <span>Locate state collections and historical photographs, then follow the record to its custodian.</span></a></li>
+<li><a class="ct-go" href="https://warwicklibrary.org/research-databases/warwick-beacon-1960-2025" target="_blank" rel="noopener noreferrer"><b>Warwick Beacon archive</b> <span>Plan a search of local coverage from 1960 to 2025 through Warwick Public Library.</span></a></li>
+<li data-terms="blizzard newspaper evening bulletin"><a class="ct-go" href="https://provlib.org/subject-guides/microfilm-projo-research/" target="_blank" rel="noopener noreferrer"><b>Providence Journal microfilm</b> <span>For February 1978, start with the library’s microfilm guide. The searchable text service starts in 1981.</span></a></li>
+<li><a class="ct-go" href="https://seattle.gov/cityarchives/search-collections" target="_blank" rel="noopener noreferrer"><b>Seattle Municipal Archives</b> <span>Search city records for a venue, address or neighborhood photograph.</span></a></li>
+<li><a class="ct-go" href="https://www.scotlandspeople.gov.uk/" target="_blank" rel="noopener noreferrer"><b>ScotlandsPeople</b> <span>Trace names and addresses in Scottish census and vital records. Image fees may apply.</span></a></li>
+<li><a class="ct-go" href="https://www.scottishindexes.com/" target="_blank" rel="noopener noreferrer"><b>Scottish Indexes</b> <span>Check name variants and places across transcribed Scottish records.</span></a></li>
+<li><a class="ct-go" href="https://www.capitalcollections.org.uk/home" target="_blank" rel="noopener noreferrer"><b>Capital Collections</b> <span>Look for historic Edinburgh street views, illustrations and maps.</span></a></li>
+<li><a class="ct-go" href="https://www.edinburghcollected.org/" target="_blank" rel="noopener noreferrer"><b>Edinburgh Collected</b> <span>Compare community photographs and memories with dated public records.</span></a></li>
+<li><a class="ct-go" href="https://www.nls.uk/tools-for-research/family-history/lists-and-directories/" target="_blank" rel="noopener noreferrer"><b>Scottish Post Office directories</b> <span>Check an address or trade against the correct year in a digitized directory.</span></a></li>
+<li><a class="ct-go" href="https://www.britainfromabove.org.uk/" target="_blank" rel="noopener noreferrer"><b>Britain from Above</b> <span>Look for historical aerial photographs of a neighborhood or industrial site.</span></a></li>
+<li><a class="ct-go" href="https://www.pastmap.org.uk/" target="_blank" rel="noopener noreferrer"><b>PastMap</b> <span>Locate Scottish heritage records near a street or building.</span></a></li>
+<li><a class="ct-go" href="https://www.oldmapsonline.org/en" target="_blank" rel="noopener noreferrer"><b>OldMapsOnline</b> <span>Find maps by place and period before comparing changing street names.</span></a></li>
+<li><a class="ct-go" href="https://www.geograph.org.uk/" target="_blank" rel="noopener noreferrer"><b>Geograph</b> <span>Compare a historical view with more recent photographs of the same location.</span></a></li>
+<li><a class="ct-go" href="https://archive.org/details/tv" target="_blank" rel="noopener noreferrer"><b>TV News Archive</b> <span>Search broadcast captions for the date a story was discussed on air.</span></a></li>
+<li><a class="ct-go" href="https://www.criticalpast.com/" target="_blank" rel="noopener noreferrer"><b>CriticalPast</b> <span>Locate historical stock shots, then confirm the license for the intended use.</span></a></li>
+<li><a class="ct-go" href="https://www.dvidshub.net/" target="_blank" rel="noopener noreferrer"><b>DVIDS</b> <span>Search military visual records by unit or location and check the individual credit line.</span></a></li>
+<li><a class="ct-go" href="https://www.setlist.fm/" target="_blank" rel="noopener noreferrer"><b>setlist.fm</b> <span>Reconstruct a concert set list and confirm the dates with a second source.</span></a></li>
+<li><a class="ct-go" href="https://www.concertarchives.org/locations/seattle-wa" target="_blank" rel="noopener noreferrer"><b>Concert Archives</b> <span>Look for older Seattle show bills, venue names and audience photographs.</span></a></li>
+<li><a class="ct-go" href="https://muso.ai/home" target="_blank" rel="noopener noreferrer"><b>Muso.AI</b> <span>Follow recording credits from a performer to the producers and session players.</span></a></li>
+</ul></details>
+</div>
+<script>
+(function () {
+  'use strict';
+  const panel = document.getElementById('creative-tools');
+  const field = panel.querySelector('#ct-q');
+  const saved = panel.querySelector('#ct-saved');
+  const reset = panel.querySelector('#ct-reset');
+  const status = panel.querySelector('#ct-status');
+  const key = 'creative-tools:saved:1';
+  let onlySaved = false, before = null, persistent = true;
+  const favorites = new Set();
+  try {
+    const list = JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(list)) list.forEach(href => favorites.add(href));
+  } catch (_) { persistent = false; }
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+  const groups = Array.from(panel.querySelectorAll('.ct-group'), group => {
+    const title = group.querySelector('summary span').textContent;
+    const rows = Array.from(group.querySelectorAll('.ct-list li'), li => {
+      const link = li.querySelector('.ct-go');
+      const name = link.querySelector('b').textContent.trim();
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ct-star';
+      button.setAttribute('aria-label','Save '+name);
+      li.append(button);
+      return {li,button,href:link.href,name,words:norm([title,link.textContent,li.dataset.terms || '',li.querySelector('.ct-aux')?.textContent || ''].join(' '))};
+    });
+    const extras = Array.from(group.querySelectorAll('.ct-more a'), a => ({a,words:norm(title+' '+a.textContent)}));
+    return {group,rows,extras,note:group.querySelector('.ct-note'),more:group.querySelector('.ct-more')};
+  });
+  function stars() {
+    groups.forEach(g => g.rows.forEach(r => {
+      const active = favorites.has(r.href);
+      r.button.setAttribute('aria-pressed',String(active));
+      r.button.textContent = active ? '★' : '☆';
+      r.button.title = active ? 'Remove '+r.name+' from Saved' : 'Save '+r.name+' in this browser';
+    }));
+  }
+  function render() {
+    const terms = norm(field.value).split(' ').filter(Boolean);
+    const filtering = onlySaved || terms.length > 0;
+    if (filtering && !before) before = groups.map(g => g.group.open);
+    const seen = new Set();
+    const match = text => terms.every(term => text.includes(term));
+    let any = false;
+    groups.forEach((g,i) => {
+      let visible = false, extra = false;
+      g.rows.forEach(r => {
+        r.li.hidden = filtering && (!match(r.words) || (onlySaved && !favorites.has(r.href)) || seen.has(r.href));
+        if (!r.li.hidden) { visible = true; seen.add(r.href); }
+      });
+      g.extras.forEach(r => {
+        r.a.hidden = onlySaved || !match(r.words);
+        if (!r.a.hidden) extra = true;
+      });
+      if (g.more) g.more.hidden = !extra;
+      if (g.note) g.note.hidden = filtering;
+      g.group.hidden = !visible && !extra;
+      if (filtering) g.group.open = !g.group.hidden;
+      else if (before) g.group.open = before[i];
+      if (!g.group.hidden) any = true;
+    });
+    if (!filtering) before = null;
+    saved.setAttribute('aria-pressed',String(onlySaved));
+    saved.querySelector('span').textContent = onlySaved ? '★' : '☆';
+    reset.hidden = !filtering && !field.value;
+    let msg = '';
+    if (!any) msg = onlySaved && !favorites.size ? 'Select a star beside a tool to save it in this browser.' : 'No matches in these lists. Try a shorter search or reset the filters.';
+    else if (onlySaved) msg = 'Saved on this browser. Select a filled star to remove a tool.';
+    if (!persistent) msg += ' Browser storage is unavailable. Stars last until you leave this page.';
+    status.textContent = msg.trim();
+    status.hidden = !msg;
+  }
+  function clear() { onlySaved = false; field.value = ''; render(); }
+  field.addEventListener('input',render);
+  saved.addEventListener('click',() => { onlySaved = !onlySaved; render(); });
+  reset.addEventListener('click',() => { clear(); field.focus(); });
+  groups.forEach(g => g.rows.forEach(r => {
+    r.button.addEventListener('click',() => {
+      if (favorites.has(r.href)) favorites.delete(r.href);
+      else favorites.add(r.href);
+      try { localStorage.setItem(key,JSON.stringify(Array.from(favorites))); }
+      catch (_) { persistent = false; }
+      stars();
+      if (onlySaved || !persistent) render();
+      if (onlySaved && r.li.hidden) saved.focus();
+    });
+  }));
+  window.addEventListener('hashchange',() => {
+    if (location.hash.startsWith('#tools-') || location.hash === '#tools') clear();
+  });
+  stars();
+  render();
+  panel.querySelector('.ct-filter').hidden = false;
+}());
+</script>
+<!-- creative-tools:end -->
+<details id="tools-directory"><summary><span>All tool directories</span></summary><div class="in">
+<div class="lk"><a href="/hidden-information-tools/">Hidden Information Tools</a><a href="/hidden-information-tools/internet-search/">Internet Search</a><a href="#ideal-ai-stack">Ideal AI Stack</a></div>
 <nav aria-label="Tool directory categories" class="lk" id="tool-category-index">
 <a href="/hidden-information-tools/directory/">Investigative &amp; Digital Forensics · 175</a>
 <a href="/unusual-tools/">Unusual Computer Tools · 100</a>
@@ -255,6 +599,7 @@ footer{margin-top:36px;border-top:3px solid #D41C1C;padding:22px 0 32px;color:va
 <li><a href="https://support.apple.com/guide/passwords/welcome/mac" target="_blank" rel="noopener noreferrer">Apple Passwords</a><small>Manage passwords and passkeys.</small></li>
 <li><a href="https://support.apple.com/mac-backup" target="_blank" rel="noopener noreferrer">Time Machine</a><small>Automated Mac backups; keep a separate recovery copy.</small></li>
 <li><a href="https://www.obdev.at/products/littlesnitch/index.html" target="_blank" rel="noopener noreferrer">Little Snitch</a><small>Monitor and control outgoing network connections.</small></li></ul><p class="fine">Collect only data you are authorized to access; respect site terms, rate limits, privacy and licenses. Keep credentials out of prompts and require review before publishing or consequential changes. No public access to private workspaces.</p></div></details></div></details>
+</div></details>
 </div></details></section>
 <section class="box jb" id="transhumanism" aria-labelledby="h-transhumanism">
   <h2 id="h-transhumanism" class="seal-heading"><span class="labs-seal" aria-hidden="true"><strong>DG</strong><small>AI LABS</small></span><a href="/future-watch/transhumanism/#updates">Transhumanism</a></h2>
