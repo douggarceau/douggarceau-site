@@ -18,7 +18,7 @@ var st=document.createElement('style');
 st.textContent='#ny27{position:absolute;pointer-events:none;z-index:3;left:0;top:0}#ny27 svg{position:absolute;left:0;top:0;display:block;overflow:visible}'+
 '#ny27 .nym{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font:900 21px/1 "Playfair Display",Georgia,serif;letter-spacing:.06em;color:#FFD66B;text-shadow:0 0 12px rgba(255,214,107,.35)}'+
 '#ny27 .nyt{animation:nyt 2.8s ease-in-out var(--d,0s) infinite}@keyframes nyt{50%{opacity:.45}}'+
-'#nySide{position:absolute;left:0;top:0;pointer-events:none;z-index:0}#nyMast{opacity:.85;position:absolute;left:0;top:0;pointer-events:none;z-index:0}#portfolio-head .mast>*:not(#nyMast){position:relative;z-index:1}'+
+'#nySide{position:absolute;left:0;top:0;pointer-events:none;z-index:-1}#portfolio-head .mast{position:relative}#nyMast{opacity:.85;position:absolute;left:0;top:0;pointer-events:none;z-index:0}#portfolio-head .mast>*:not(#nyMast){position:relative;z-index:1}'+
 '#nySide.band~* #nav,#nySide.band~#nav{background-color:rgba(10,20,40,.3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.np-fw{display:block;width:100%;height:clamp(150px,19vw,260px);pointer-events:none;flex:none}.np-fw canvas{display:block}.np-phone .np-fw{height:180px;grid-column:1/-1;flex:1 0 100%}@media(max-width:759px){#ny27 .nym{font-size:18px}}@media(prefers-reduced-motion:reduce){#ny27 .nyt{animation:none}}@media print{#ny27,#nySide,#nyMast{display:none}}';
 document.head.appendChild(st);
 
@@ -108,7 +108,10 @@ function place(){
  var W=Math.round(v.width),H=Math.round(v.height),L=Math.round(v.left+scrollX),T=Math.round(v.top+scrollY),D=document.documentElement.clientWidth,gap=n?n.getBoundingClientRect().top-v.bottom:0;
  /* the side sky ends where the event cards begin */
  var rail=document.getElementById('rails27'),rt=1e9;if(rail)[].forEach.call(rail.querySelectorAll('*'),function(e){var q=e.getBoundingClientRect();if(q.height>8&&q.width>40)rt=Math.min(rt,q.top+scrollY)});
- var ph=L<120&&n,top=ph?Math.round(v.bottom+scrollY):20,SH=ph?Math.round(n.getBoundingClientRect().bottom-v.bottom+20):L>=120?Math.round(Math.min(700,rt<1e9?rt-14:560)-top):0;if(SH<100)SH=0;
+ /* home page: with no empty margin beside the boxes, the sky ends above the first box */
+ var mn=document.querySelector('main'),mq=mn&&mn.getBoundingClientRect();if(mq&&mq.left<100)rt=Math.min(rt,mq.top+scrollY+14);
+ var sb=document.querySelector('.strip'),t0=sb?Math.round(sb.getBoundingClientRect().bottom+scrollY):20;
+ var ph=L<120&&n,top=ph?Math.round(v.bottom+scrollY):t0,SH=ph?Math.round(n.getBoundingClientRect().bottom-v.bottom+20):L>=120?Math.round(Math.min(700,rt<1e9?rt-14:560)-top):0;if(SH<100)SH=0;
  var s=[L,T,W,H,Math.round(gap),D,Math.round(SH/12)].join();if(s===sig)return;sig=s;small=D<760;
  box.style.display=mast.cv.style.display='';box.style.width=W+'px';box.style.height=H+'px';box.style.transform='translate('+L+'px,'+T+'px)';
  str.style.display=msg.style.display='none';
