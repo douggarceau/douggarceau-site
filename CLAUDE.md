@@ -57,6 +57,8 @@ On Quartzsite and Ghost, no page shows how many events there are: no front-page 
   - `fit`, 10: audio, video, music, writing, website and app design work 7 to 10; other work 4 to 6.
 
 ## Home page: Tools (owner, Dec 29, 2026)
+- Everything tool-related, Emerging Frontier Technologies included, sits inside the one Tools dropdown, closed when the page opens (owner, Dec 30, 2026: "get all those tools under a drop down. its taking up the whole page"). Never open it by default or put a tool list outside it.
+- No Santa, Rudolph, bells or Christmas lights on the home page (owner, Dec 30, 2026: "remove the santa and bells from my home page and lights"). Fireworks from `newyear.js` run there until January 3, 2027 (same day: "go find the fireworks that were on there and put them back").
 - "could u put that list on the left on my homepage at the bottom. i want to start building a tools sections": the Tools box (`#tools`) is the last box in the left column of the home page, above the Blizzard of ’78 box, which stays last on the page. On a phone it comes after Software and Games.
 - The line on the home page says only "Tools" (owner, Dec 29, 2026: "i want the link to say only tools"). One closed dropdown, never open by default. Inside, plain lines grouped by kind: the tool's name and what it does. No pictures, cards or counts.
 - First set: Hidden Information Tools, `/hidden-information-tools/`. Every tool there is a `<details>` row with its own id, and the home page line links to that id. Add a tool to that page first, then add its line on the home page.
