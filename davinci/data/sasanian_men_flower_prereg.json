@@ -1,0 +1,14 @@
+{
+ "investigation": "INV-013",
+ "hypothesis": "H-062",
+ "filed": "2026-12-31T02:20:26Z",
+ "filed_before": "Any new seal record was read in cycle 36. Records already read in cycles 34-35 (3 full-figure men, 1 with a flower; 4 full-figure lone women, 3 with a flower) are excluded from this test and kept only as background.",
+ "held_out_rule": "Sasanian stamp seals or sealings described in words by a museum record, read from cycle 36 on, not in Brunner 1979's comparison lists (British Museum excluded as before). Code each seal once: 'man, full figure' (a standing, seated, riding or kneeling male human figure whose hands or arms are described or visible in the words), 'man, bust' (bust or head only), 'woman alone, full figure', 'woman alone, bust'. Flower = flower, tulip, lily, lotus, blossom or rosette held in the hand. Figures named as a deity are counted separately and left out of the main test.",
+ "predictions": {
+  "M1": "If the flower is a woman's sign (H-060 reading), full-figure men hold a flower in fewer than a quarter of cases.",
+  "M2": "If the flower marks the full-figure format (H-062), full-figure men hold a flower in at least a quarter of cases.",
+  "M3": "Scored only when at least 8 full-figure men are found: Fisher exact test, new full-figure lone women plus cycle 34-35 lone women vs new full-figure men; p < 0.05 with women higher supports H-060 over H-062."
+ },
+ "busts": "Busts are recorded but not scored: a bust shows no hands, so it cannot show holding.",
+ "stop_rule": "Stop when the cycle's fetch budget is spent; report what was counted, including zero."
+}
