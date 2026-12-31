@@ -1,0 +1,92 @@
+{
+ "investigation": "INV-013",
+ "cycle": 36,
+ "prereg": "data/sasanian_men_flower_prereg.json",
+ "records": [
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89045",
+   "acc": "Fitzwilliam ANE.72.1982",
+   "design": "magus, bearded, standing in adoration, holding a flower or spray of leaves",
+   "class": "man, full figure",
+   "flower": true,
+   "seen_in_flower_search": true
+  },
+  {
+   "url": "https://collections.penn.museum/collections/object/251198",
+   "acc": "Penn 48-21-7",
+   "design": "head of man, Pahlavi inscription",
+   "class": "man, bust",
+   "flower": false,
+   "seen_in_flower_search": true
+  },
+  {
+   "url": "https://artmuseum.princeton.edu/art/collections/objects/29340",
+   "acc": "Princeton y1964-20",
+   "design": "male head (subject tag: plant-derived motifs)",
+   "class": "man, bust",
+   "flower": false,
+   "seen_in_flower_search": false
+  },
+  {
+   "url": "https://artmuseum.princeton.edu/art/collections/objects/31843",
+   "acc": "Princeton y1970-87",
+   "design": "male bust",
+   "class": "man, bust",
+   "flower": false,
+   "seen_in_flower_search": false
+  },
+  {
+   "url": "https://asia.si.edu/object/F1999.6.53/",
+   "acc": "Freer F1999.6.53",
+   "design": "two reclining rams",
+   "class": "no human",
+   "flower": false,
+   "seen_in_flower_search": true
+  },
+  {
+   "url": "https://asia.si.edu/object/F1999.6.56",
+   "acc": "Freer F1999.6.56",
+   "design": "ostrich, Pahlavi inscription",
+   "class": "no human",
+   "flower": false,
+   "seen_in_flower_search": true
+  },
+  {
+   "url": "https://collections.penn.museum/collections/object/44542",
+   "acc": "Penn B7334",
+   "design": "bird on a stand or altar",
+   "class": "no human",
+   "flower": false,
+   "seen_in_flower_search": true
+  },
+  {
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89267",
+   "acc": "Fitzwilliam ANE.294.1982",
+   "design": "fire altar",
+   "class": "no human",
+   "flower": false,
+   "seen_in_flower_search": false
+  }
+ ],
+ "counts": {
+  "man, bust": 3,
+  "man, full figure": 1,
+  "no human": 4
+ },
+ "men_full_figure": {
+  "n": 1,
+  "flower": 1
+ },
+ "lone_women_full_figure_pooled": {
+  "n": 4,
+  "flower": 3
+ },
+ "M1_M2": "not scorable: share undefined with so few men",
+ "M3": "untestable (1 full-figure men; 8 needed)",
+ "fetch_note": "Of 24 record pages requested, 8 were read; 16 refused (addresses not first seen in a search result, or robots.txt unreachable). Only search-listed pages could be read, so the sample follows search wording.",
+ "background_all_cycles_men_full_figure": {
+  "n": 4,
+  "flower": 2,
+  "note": "cycles 34-35 (3, 1 with a flower) plus cycle 36; exploratory only"
+ }
+}
