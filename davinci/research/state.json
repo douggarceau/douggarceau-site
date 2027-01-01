@@ -597,10 +597,19 @@
    "id": "Q-065",
    "category": "Knowledge encoded in symbols and artwork",
    "priority": 6,
-   "status": "queued",
+   "status": "done in part (cycle 37: Walters, Cleveland, Chicago open data read; only 15 Sasanian seals in all, too few)",
    "question": "Does any museum publish its Sasanian seal records as a downloadable open dataset, so every seal can be coded without choosing records by search words?",
    "why": "INV-013 cycle 36: the lab can read only records that searches list, and searches that name a flower return flower records first, which tilts any count of what figures hold.",
    "first_test": "Look for open data downloads (CSV or JSON) from the Fitzwilliam, Penn Museum, Princeton, Yale or Harvard that include Sasanian seals; code every Sasanian seal by figure type and held object using the filed rules."
+  },
+  {
+   "id": "Q-066",
+   "category": "Knowledge encoded in symbols and artwork",
+   "priority": 5,
+   "status": "queued",
+   "question": "On Sasanian seals, how are people shown: as heads and busts, or as whole figures, and does the mix differ between collections?",
+   "why": "INV-013 cycle 37: in the Walters census chosen by nobody, 4 of 14 seals show a male head or bust and only 2 show whole figures, while search-listed records were rich in figures; the format mix itself may be a pattern, and it sets how many seals a fair test of held objects needs.",
+   "first_test": "Code every Sasanian seal in one collection read in order (Walters done: 14) as head/bust, full figure, or no human; compare the shares with a second collection by Fisher test."
   }
  ],
  "investigations": [
@@ -3205,12 +3214,44 @@
      "pages": "Freer F1999.6.53, F1999.6.56; Penn object 44542; Fitzwilliam object 89267",
      "url": "https://asia.si.edu/object/F1999.6.53/",
      "verified": "2026-12-31"
+    },
+    {
+     "description": "Walters Art Museum open collection data (whole collection as a CSV on GitHub): every record saying 'Sasanian' with a seal or intaglio object name, 14 seals, taken with no choice by the lab. Designs: 4 male heads or busts (42.772, 42.758, 42.1168, 42.361), 2 full figures of unstated sex (42.763 a figure with outstretched arms seated under an arch, authenticity questioned; 42.761 two seated figures facing each other), 8 animals, a lamassu or ornament. No woman, no flower held.",
+     "source": "Sasanian stamp seals, AD 224-651, Walters Art Museum, Baltimore",
+     "edition": "Walters Art Museum, api-thewalters-org repository, art.csv at commit 90459e6 (2026-12-14), read 2027-01-01",
+     "pages": "rows for accessions 42.361, 42.438, 42.439, 42.758, 42.761, 42.762, 42.763, 42.766, 42.772, 42.1121, 42.1167, 42.1168, 42.1169, 42.1170",
+     "url": "https://raw.githubusercontent.com/WaltersArtMuseum/api-thewalters-org/90459e68ea079ec6e95d0bbf120475ee55151eeb/art.csv",
+     "verified": "2027-01-01"
+    },
+    {
+     "description": "Cleveland Museum of Art open data (data.csv on GitHub): one Sasanian glyptic object, 1954.593, a fire altar intaglio with a bird and fish; no human. Art Institute of Chicago open data (allArtworks.jsonl): no Sasanian seal.",
+     "source": "Sasanian intaglio, about AD 400, Cleveland Museum of Art",
+     "edition": "ClevelandMuseumArt/openaccess data.csv (commit of 2026-12-18) and art-institute-of-chicago/api-data (2026-12-27), read 2027-01-01",
+     "pages": "Cleveland 1954.593",
+     "url": "https://clevelandart.org/art/1954.593",
+     "verified": "2027-01-01"
+    },
+    {
+     "description": "Brooklyn Museum Sasanian stamp seals, 1975 purchase group 75.55 (Designated Purchase Fund; the museum's 'Sasanian' maker list gives 31 works, 12 shown): 75.55.4 a figure the museum names Gayomard holding two poles with a dog below (sex not stated); 75.55.3 two human heads; 75.55.11 stag with plant; 75.55.14 gazelle with ribbons, legend 'reliance on God'; 75.55.22 flower above ribbons (no figure). Records give titles and fields only, no description. Titles listed but not opened include 'Female Bust' and 'Two Dancers with Ribbons, Crescent'.",
+     "source": "Sasanian stamp seals, 3rd-7th century AD, Brooklyn Museum",
+     "edition": "Brooklyn Museum online collection records, read 2027-01-01",
+     "pages": "objects 101582, 101581, 101589, 101592, 101600; maker list 5368",
+     "url": "https://www.brooklynmuseum.org/objects/101582",
+     "verified": "2027-01-01"
+    },
+    {
+     "description": "Freer F1993.18.20 (Moose gift, 1993): carnelian ellipsoid seal, male bust with pointed beard and diadem, Pahlavi legend read 'Reliance on the gods'. Freer F1993.15.46: eagle attacking a ram. Fitzwilliam ANE.194.1982, CG 1053, CG 1047: crescent with legend, and two personal emblems (nishan).",
+     "source": "Sasanian stamp seals, 3rd-7th century AD, Freer Gallery and Fitzwilliam Museum",
+     "edition": "National Museum of Asian Art, Smithsonian and Fitzwilliam online records, read 2027-01-01",
+     "pages": "Freer F1993.18.20, F1993.15.46; Fitzwilliam objects 89167, 124853, 124847",
+     "url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1993.18.20",
+     "verified": "2027-01-01"
     }
    ],
-   "interpretation": "Cycle 36 update (earlier findings kept). Before reading any new record, the lab filed H-062 as predictions M1-M3 (data/sasanian_men_flower_prereg.json): fewer than a quarter of full-figure men holding a flower would favour the flower as a woman's sign; a quarter or more would favour the flower as a mark of full-figure scenes; a Fisher test needs at least 8 full-figure men. Of 24 record pages requested, only 8 could be read (scripts/sasanian_men_flower_c36.py, data/sasanian_men_flower_c36.json): 1 full-figure man (Fitzwilliam ANE.72.1982, a bearded magus holding a flower or spray of leaves), 3 male heads or busts with no hands, and 4 seals with animals or a fire altar; no new woman. M1-M3 are untestable. Across all cycles, full-figure men now hold a flower in 2 of 4 records against 3 of 4 lone women, which leans toward the format reading (H-062) but is exploratory and far too small. Brunner's tally re-run unchanged (tulip 41/57 lone vs 5/19 with a man, Holm p = 0.007; clasped hands 0/57 vs 4/19, Holm p = 0.02), and the cycle 35 held-out scoring re-ran to the same numbers (W1 consistent, W2 and W3 untestable). A new method problem: the fetch tool reads only pages whose addresses first appeared in a search result, so records cannot be read in accession order; most readable records came from searches that named a flower, which tilts the sample toward flowers. Confidence: moderate that the flower goes with women shown alone in Brunner's set; low that it is a woman's sign rather than a sign of the full-figure format. Strongest alternative: the flower belongs to the full-figure pose (worshipper or noble holding a flower) for either sex, and Brunner's women-alone group is mostly full figures while his couple scenes use other formulas.",
-   "prior_work": "Brunner 1979 (above) compiled the tally and interpreted the tulip as beauty, fertility and prosperity and the ring as contract (mihr), but gave no test against chance and no held-out check; his reading is prior work, so the association itself is not new. Gignoux and Gyselen, 'Sceaux de femmes a l'epoque sassanide', is cited in the Freer|Sackler essay by Daryaee and Gholami (https://publications.asia.si.edu/seals/sasanian-seals-bullae-at-fsg.php, note 12) but no open copy was found (search 'Gignoux Gyselen Sceaux de femmes a l'epoque sassanide' returned only other Gyselen works); it may already tabulate attributes and must be read before any claim of novelty. The Freer|Sackler essay itself groups seals by legend, not by attribute, and says nothing about women's attributes. Searches run: Brunner 1978 catalogue PDF; Sasanian seal woman holding flower; Harvard and Fitzwilliam seal records; Gignoux and Gyselen. Cycle 35: the Gignoux and Gyselen study is now pinned down as Ph. Gignoux and R. Gyselen, 'Sceaux de femmes a l'epoque sassanide', in Archaeologia Iranica et Orientalis (Miscellanea in honorem L. Vanden Berghe) II, 1989, pp. 877-896, from the bibliography (p. 311) of M. Rouhani Esfahani, 'Representation des femmes dans l'argenterie sassanide', doctoral thesis, Aix-Marseille 2018 (https://theses.fr/2018AIXM0618.pdf), which uses it for seal identification and has a section on marriage seals (p. 178) but, in the parts read, no count of attributes by group. The Abstracta Iranica pages that may summarise it are behind a bot check. An abstract on Magiran, 'Social Status of Women in the Sassanid Period (Based on the Seals)' (https://www.magiran.com/paper/2243161/?lang=en), describes couple scenes of flower-giving read as marriage requests but gives no counts. Searches run: Gignoux Gyselen Sceaux de femmes; Archaeologia Iranica et Orientalis 1989; Sasanian seal couple/husband and wife; female figure/female bust seal records.",
-   "next": "Next INV-013 session: get an unbiased sample. Search with neutral words only (for example 'Sasanian stamp seal' with a museum domain, never 'flower'), read every Sasanian record those searches list in the order listed, and keep counting toward 8 full-figure men, 8 lone women and 3 couples for M1-M3 and W1-W3. Look for a downloadable open dataset of one museum's Sasanian seals (Q-065), which would allow a full count with no search bias. Keep looking for an open copy of Gignoux and Gyselen 1989 (pp. 877-896), which decides novelty.",
-   "plain": "Seals from ancient Iran about 1,500 years old often show a woman, and a scholar counted in 1979 that women shown alone hold a flower far more often than women shown with a man. Tonight the lab asked whether men hold flowers too, writing down its test before looking. It could open only 8 museum records, and just one showed a whole standing man: a priest holding a flower. Counting earlier nights, 2 of 4 such men hold a flower, against 3 of 4 lone women, so the flower may belong to a pose, not to women, but these numbers are far too small to say. The lab also found its search tools lean toward records that mention flowers, so next it will search with neutral words only.",
+   "interpretation": "Cycle 37 update (earlier findings kept). The lab took Q-065's route: whole-collection open datasets on GitHub, where no search word picks the records. The Walters census (scripts/sasanian_open_census_c37.py, data/sasanian_open_census_c37.json) has 14 Sasanian seals: 4 male heads or busts, 2 full figures whose sex the record does not state, 8 with no human. No woman appears, so the exact 95% upper bound on the share of lone-woman seals in that collection is about 19% (18% with Cleveland's single fire-altar seal added). Ten further web records (Brooklyn, Freer, Fitzwilliam) add one male bust, one pair of heads, one figure named Gayomard holding two poles (a mythic first man; sex not stated by the record, so kept out of M1-M3 under the filed rule) and seven seals with no human. M1-M3 and W1-W3 stay untestable. What the census does show: in a sample chosen by nobody, human full figures are rare (2 of 14) and heads or busts are the usual way to show a person, so the earlier search-listed records (4 strict lone women among about 40 records read in cycles 34-36, several found by flower-worded searches) were very likely enriched for figure scenes. At a lone-woman rate of 10 to 19%, reaching the filed minimum of 8 lone women needs about 43 to 80 unbiased seals, more than any open dataset found holds. Brunner's tally re-run unchanged (tulip 41/57 lone vs 5/19 with a man, Holm p = 0.007; clasped hands Holm p = 0.02); cycle 35 and 36 scores re-ran unchanged. Confidence: moderate that the flower goes with lone women in Brunner's set; low that it is a woman's sign rather than a sign of the full-figure format. Strongest alternative: the flower belongs to the full-figure worshipper pose for either sex, and Brunner's lone-woman group is mostly full figures.",
+   "prior_work": "Brunner 1979 (above) compiled the tally and interpreted the tulip as beauty, fertility and prosperity and the ring as contract (mihr), but gave no test against chance and no held-out check; his reading is prior work, so the association itself is not new. Gignoux and Gyselen, 'Sceaux de femmes a l'epoque sassanide', is cited in the Freer|Sackler essay by Daryaee and Gholami (https://publications.asia.si.edu/seals/sasanian-seals-bullae-at-fsg.php, note 12) but no open copy was found (search 'Gignoux Gyselen Sceaux de femmes a l'epoque sassanide' returned only other Gyselen works); it may already tabulate attributes and must be read before any claim of novelty. The Freer|Sackler essay itself groups seals by legend, not by attribute, and says nothing about women's attributes. Searches run: Brunner 1978 catalogue PDF; Sasanian seal woman holding flower; Harvard and Fitzwilliam seal records; Gignoux and Gyselen. Cycle 35: the Gignoux and Gyselen study is now pinned down as Ph. Gignoux and R. Gyselen, 'Sceaux de femmes a l'epoque sassanide', in Archaeologia Iranica et Orientalis (Miscellanea in honorem L. Vanden Berghe) II, 1989, pp. 877-896, from the bibliography (p. 311) of M. Rouhani Esfahani, 'Representation des femmes dans l'argenterie sassanide', doctoral thesis, Aix-Marseille 2018 (https://theses.fr/2018AIXM0618.pdf), which uses it for seal identification and has a section on marriage seals (p. 178) but, in the parts read, no count of attributes by group. The Abstracta Iranica pages that may summarise it are behind a bot check. An abstract on Magiran, 'Social Status of Women in the Sassanid Period (Based on the Seals)' (https://www.magiran.com/paper/2243161/?lang=en), describes couple scenes of flower-giving read as marriage requests but gives no counts. Searches run: Gignoux Gyselen Sceaux de femmes; Archaeologia Iranica et Orientalis 1989; Sasanian seal couple/husband and wife; female figure/female bust seal records. Cycle 37: no new prior work found; searches this session were for seal records only (Brooklyn, Penn, Yale, Harvard domains). Gignoux and Gyselen 1989 is still unread.",
+   "next": "Next INV-013 session: an open dataset is too small at the Walters, so the test needs a large catalogue. Try the Freer's full list of 106 Sasanian seals (the Freer|Sackler essay names them; read its list or the Smithsonian records in accession order F1993.15.x, F1999.6.x, F1993.18.x as far as searches list them) and the rest of Brooklyn's 31 'Sasanian' works (Female Bust, Two Dancers). Keep coding every record by the filed rules, not only those showing a woman. Keep looking for an open copy of Gignoux and Gyselen 1989, which decides novelty. If after two more sessions fewer than 8 lone women and 8 full-figure men are reached, record the held-out test as not feasible with open records and set the status accordingly.",
+   "plain": "Seals from ancient Iran about 1,500 years old often show a woman, and a scholar counted in 1979 that women shown alone hold a flower far more often than women shown with a man. Tonight the lab counted every old Iranian seal in two museums that publish their whole collection as open data, so no search could tilt the sample. Of 15 seals, none showed a woman at all: most show animals or a man's head, and only two show whole figures. That means the seals the lab found by searching earlier were unusually rich in figure scenes, and a fair test needs a much larger list of seals. Next the lab will work through the largest seal collection it can read in order.",
    "hypotheses": [
     {
      "id": "H-060",
@@ -3252,23 +3293,23 @@
     "Brunner 1979's list of British Museum comparison seals, to allow British Museum records into the held-out set",
     "Photographs of the seals to check catalogue words",
     "A count of full-figure men holding flowers (2 of 4 so far; 8 needed for M3)",
-    "A sample of seal records not chosen by search words (open dataset or full catalogue list)"
+    "A large seal list readable in order (Walters open data holds only 14 Sasanian seals; at least 43 unbiased seals are needed to expect 8 lone women)"
    ],
    "novelty": {
     "verdict": "not new as an observation; untested beyond Brunner's list",
     "notes": "Brunner 1979 already reported the counts and read their meaning; what is new here is only the test against chance and the plan for a held-out check. No claim made. Cycle 35: a specialist study of women's seals (Gignoux and Gyselen 1989) exists and is unread, so no novelty claim is possible."
    },
    "next_steps": [
-    "Neutral-word searches only; read every listed Sasanian record in order; score M1-M3 and W1-W3 when the minimums are reached",
-    "Q-065: find a downloadable open dataset of one museum's Sasanian seals",
+    "Read the Freer's Sasanian seals in accession order as far as searches list them; code every record",
+    "Read the rest of Brooklyn's 31 'Sasanian' works (Female Bust, Two Dancers)",
     "Q-062: read Gignoux and Gyselen 1989, pp. 877-896",
-    "Check Brunner 1979's British Museum list so British Museum records can be used"
+    "Decide feasibility of the held-out test after two more sessions"
    ],
    "status": "Under investigation",
-   "outcome": "Cycle 36: H-062 filed as M1-M3 before counting; 8 records read, 1 full-figure man (holding a flower); M1-M3 untestable. Search-driven sampling found to favour flower records. No discovery.",
+   "outcome": "Cycle 37: whole-collection census (Walters 14, Cleveland 1, Chicago 0 Sasanian seals) found no woman and no sexed full-figure man; 10 web records added a male bust and a Gayomard figure. Earlier search samples were enriched for figure scenes. M1-M3, W1-W3 untestable. No discovery.",
    "division": "Symbol Research",
    "opened": "2026-12-28",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "sessions": [
     {
      "date": "2026-12-28",
@@ -3284,6 +3325,11 @@
      "date": "2026-12-31",
      "cycle": 36,
      "work": "Continued (Symbol Research only division with a target; INV-013 its only non-final investigation with a productive step, no operator review notes; INV-010 still blocked). Filed H-062 as M1-M3 before reading records. Five web searches; 25 page-fetch attempts, 8 records read (16 refused because their addresses were not first listed by a search, 1 robots failure). Re-ran sasanian_women_attributes.py and sasanian_women_heldout.py (same numbers). Scored with scripts/sasanian_men_flower_c36.py: 1 full-figure man, holding a flower; 3 male busts; 4 non-human; M1-M3 untestable. Added SYM-027 and Q-065."
+    },
+    {
+     "date": "2027-01-01",
+     "cycle": 37,
+     "work": "Continued (Symbol Research only division with a target; INV-013 its only non-final investigation with a productive step; no operator review notes; INV-010 still blocked). Took Q-065: found three museum open datasets reachable on GitHub (Walters art.csv, Cleveland data.csv, Art Institute of Chicago allArtworks.jsonl); the Smithsonian's GitHub history was emptied and its S3 host refused. Census script scripts/sasanian_open_census_c37.py (data/sasanian_open_census_c37.json): Walters 14 seals, no woman (upper 95% bound 19%), 2 full figures of unstated sex. Twelve web searches; three fetch batches (21 URLs, 13 read, 8 refused: Brooklyn client errors, Harvard robots). Re-ran sasanian_women_attributes.py, sasanian_women_heldout.py and sasanian_men_flower_c36.py: same numbers. Added SYM-028, SYM-029, Q-066."
     }
    ]
   }
@@ -3872,6 +3918,20 @@
    ],
    "summary": "INV-013: H-062 (the flower marks full-figure scenes, not women) was filed as M1-M3 before counting. Only 8 records could be read; one is a full-figure man, a bearded magus holding a flower or spray of leaves (Fitzwilliam ANE.72.1982), so M1-M3 stay untestable; exploratory counts across cycles are men 2 of 4 and lone women 3 of 4. The fetch tool reads only search-listed pages, which tilts samples toward flower records; Q-065 seeks an open dataset. No discovery.",
    "plain": "Tonight the lab asked whether men on old Iranian seals hold flowers as often as women do, and wrote down its test before looking. It could open only 8 museum records, and just one showed a whole standing man, a priest holding a flower. That is too few to decide anything, though so far men and women both hold flowers fairly often. The lab also learned that its searches favour records that mention flowers, so next it will use neutral search words or a full museum list. Discoveries so far: zero."
+  },
+  {
+   "n": 37,
+   "date": "2026-12-31",
+   "actions": [
+    "Scheduled run (nightly timer, 9:19 PM Eastern). Symbol Research is the only division with a target; continued INV-013 (no operator review notes)",
+    "Q-065: read whole-collection open data from GitHub (Walters, Cleveland, Art Institute of Chicago); Smithsonian data host refused",
+    "Census with sasanian_open_census_c37.py: 14 Walters Sasanian seals, no woman, 2 full figures of unstated sex",
+    "Twelve web searches; 21 page fetches attempted, 13 read (Brooklyn, Freer, Fitzwilliam)",
+    "Re-ran sasanian_women_attributes.py, sasanian_women_heldout.py and sasanian_men_flower_c36.py: same numbers",
+    "Added SYM-028, SYM-029 and Q-066"
+   ],
+   "summary": "INV-013: a census of Sasanian seals chosen by nobody (Walters open data, 14 seals; Cleveland 1; Chicago 0) found no woman (upper 95% bound about 19%) and only 2 full figures, both of unstated sex; 10 web records added a male bust and a Gayomard figure holding two poles. Earlier search-listed samples were enriched for figure scenes; a fair held-out test needs 43 to 80 unbiased seals. M1-M3 and W1-W3 stay untestable. No discovery.",
+   "plain": "Tonight the lab counted every old Iranian seal in museums that share their whole collection as open data, so that no search could tilt the count. Of 15 seals, none showed a woman: most show animals or a man's head, and just two show whole figures. This tells the lab that the seals it found by searching on earlier nights were unusually full of scenes with people. A fair test of the flower idea will need a list of at least 40 to 80 seals, so next the lab will work through the largest collection it can read in order. Discoveries so far: zero."
   }
  ],
  "categories": [

@@ -1,0 +1,205 @@
+{
+ "investigation": "INV-013",
+ "cycle": 37,
+ "question": "Q-065",
+ "walters_source": "https://raw.githubusercontent.com/WaltersArtMuseum/api-thewalters-org/90459e68ea079ec6e95d0bbf120475ee55151eeb/art.csv",
+ "walters_rule": "every Walters record with 'Sasanian' in its text and a seal or intaglio object name; no choice by the lab",
+ "walters_n": 14,
+ "walters_counts": {
+  "man, bust or head": 4,
+  "no human": 8,
+  "sex not stated, full figure": 2
+ },
+ "walters_records": [
+  {
+   "acc": "Walters 42.772",
+   "url": "https://purl.thewalters.org/art/42.772",
+   "design": "Stamp Seal with the Head of a Bearded Man. This piece is carved in intaglio and has been perforated for hanging.",
+   "class": "man, bust or head",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.1121",
+   "url": "https://purl.thewalters.org/art/42.1121",
+   "design": "Stamp Seal with a Lamassu. This stamp seal depicts a lamassu, a winged bull with a human head, carved in intaglio.",
+   "class": "no human",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.766",
+   "url": "https://purl.thewalters.org/art/42.766",
+   "design": "Stamp Seal with Engraved Ornament of Circles on Back. This stamp seal is carved in intaglio and perforated for hanging.",
+   "class": "no human",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.762",
+   "url": "https://purl.thewalters.org/art/42.762",
+   "design": "Stamp Seal with a Lion. This stamp seal depicts a lion standing in profile to the left. A string of letters runs around the edge of the image.",
+   "class": "no human",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.1167",
+   "url": "https://purl.thewalters.org/art/42.1167",
+   "design": "Stamp Seal with Three Animals. This stamp deal depicts an animal, possibly a mouse, in profile to the left and two smaller animals on the right carved in intaglio. There is an inscription at the top.",
+   "class": "no human",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.763",
+   "url": "https://purl.thewalters.org/art/42.763",
+   "design": "Stamp Seal with a Seated Figure Under an Arch. This stamp seal depicts a figure with outstretched arms seated under an arch. The authenticity of this piece has been questioned.",
+   "class": "sex not stated, full figure",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.1170",
+   "url": "https://purl.thewalters.org/art/42.1170",
+   "design": "Stamp Seal with a Recumbent Ibex. This stamp seal depicts a recumbent ibex in profile to the left carved in intaglio. A rope or ribbon is tied around the animal's neck and streaming behind it. There is an inscription around the animal.",
+   "class": "no human",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.758",
+   "url": "https://purl.thewalters.org/art/42.758",
+   "design": "Stamp Seal with the Heads of a Man and a Stag. This intaglio depicts the heads of a man and a stag in profile in opposite directions. Two stars are beside each of the heads.",
+   "class": "man, bust or head",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.438",
+   "url": "https://purl.thewalters.org/art/42.438",
+   "design": "Stamp Seal with a Zebu and a Crescent. This stamp seal bears an image of a zebu in profile to the right with a crescent above.",
+   "class": "no human",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.1169",
+   "url": "https://purl.thewalters.org/art/42.1169",
+   "design": "Stamp Seal with a Zebu. This stamp seal shows a zebu, perhaps pawing the ground, in profile to the left carved in intaglio. There is a star above.",
+   "class": "no human",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.761",
+   "url": "https://purl.thewalters.org/art/42.761",
+   "design": "Stamp Seal with Two Seated Figures. This stamp seal depicts two figures seated and facing each other. The back of the stamp seal is decorated with circles.",
+   "class": "sex not stated, full figure",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.1168",
+   "url": "https://purl.thewalters.org/art/42.1168",
+   "design": "Intaglio with the Helmeted Head of a Man. This intaglio depicts the helmeted head of a man in profile to the left. There is a vertical inscription on the left.",
+   "class": "man, bust or head",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.361",
+   "url": "https://purl.thewalters.org/art/42.361",
+   "design": "Stamp Seal with the Bust of a Bearded Man. This stamp seal shows the bust of a bearded man in profile to the left. There is a legend above the head that is punctuated by a star and a crescent moon.",
+   "class": "man, bust or head",
+   "flower_held": false
+  },
+  {
+   "acc": "Walters 42.439",
+   "url": "https://purl.thewalters.org/art/42.439",
+   "design": "Stamp Seal with Two Rams. This stamp seal depicts two rams facing each other with a tree between them. The round top of the seal is pierced.",
+   "class": "no human",
+   "flower_held": false
+  }
+ ],
+ "walters_lone_women": 0,
+ "walters_sexed_full_figures": 0,
+ "walters_lone_woman_share_upper95": 0.193,
+ "cleveland": {
+  "source": "https://github.com/ClevelandMuseumArt/openaccess (data.csv, commit of 2026-12-18)",
+  "sasanian_glyptic": 1,
+  "record": "1954.593 Fire Altar Intaglio (fire altar, bird, fish)",
+  "class": "no human"
+ },
+ "art_institute_chicago": {
+  "source": "https://github.com/art-institute-of-chicago/api-data (allArtworks.jsonl, 2026-12-27)",
+  "sasanian_seals": 0
+ },
+ "open_census_total": 15,
+ "open_census_lone_women": 0,
+ "open_census_lone_woman_share_upper95": 0.181,
+ "web_c37_records": [
+  {
+   "acc": "Brooklyn 75.55.4",
+   "url": "https://www.brooklynmuseum.org/objects/101582",
+   "design": "Gayomard figure holding two poles, dog below",
+   "class": "mythic figure (Gayomard), full figure; sex not stated by the record"
+  },
+  {
+   "acc": "Brooklyn 75.55.3",
+   "url": "https://www.brooklynmuseum.org/objects/101581",
+   "design": "two human heads",
+   "class": "sex not stated, bust or head"
+  },
+  {
+   "acc": "Brooklyn 75.55.11",
+   "url": "https://brooklynmuseum.org/opencollection/print/object/101589",
+   "design": "recumbent stag with plant",
+   "class": "no human"
+  },
+  {
+   "acc": "Brooklyn 75.55.14",
+   "url": "https://www.brooklynmuseum.org/objects/101592",
+   "design": "gazelle with flying ribbons; legend 'reliance on God'",
+   "class": "no human"
+  },
+  {
+   "acc": "Brooklyn 75.55.22",
+   "url": "https://www.brooklynmuseum.org/opencollection/objects/101600",
+   "design": "flower surmounting ribbons",
+   "class": "no human"
+  },
+  {
+   "acc": "Freer F1993.15.46",
+   "url": "https://www.si.edu/object/stamp-seal:fsg_F1993.15.46",
+   "design": "eagle attacking a ram, crescent",
+   "class": "no human"
+  },
+  {
+   "acc": "Freer F1993.18.20",
+   "url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1993.18.20",
+   "design": "male bust, pointed beard, diadem; legend 'reliance on the gods'",
+   "class": "man, bust or head"
+  },
+  {
+   "acc": "Fitzwilliam ANE.194.1982",
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/89167",
+   "design": "crescent, Pahlavi border legend",
+   "class": "no human"
+  },
+  {
+   "acc": "Fitzwilliam CG 1053",
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/124853",
+   "design": "personal emblem (nishan), linked crescents",
+   "class": "no human"
+  },
+  {
+   "acc": "Fitzwilliam CG 1047",
+   "url": "https://data.fitzmuseum.cam.ac.uk/id/object/124847",
+   "design": "personal emblem (nishan), crescent and yoke",
+   "class": "no human"
+  }
+ ],
+ "web_c37_counts": {
+  "man, bust or head": 1,
+  "mythic figure (Gayomard), full figure; sex not stated by the record": 1,
+  "no human": 7,
+  "sex not stated, bust or head": 1
+ },
+ "planning_seals_needed_for_8_lone_women_by_rate": {
+  "0.05": 160,
+  "0.10": 80,
+  "0.15": 54,
+  "0.19": 43
+ },
+ "M1_M3": "untestable: no sexed full-figure man in the census or the cycle-37 web records",
+ "W1_W3": "untestable: no new lone woman"
+}
